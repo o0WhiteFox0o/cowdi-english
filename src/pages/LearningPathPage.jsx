@@ -832,13 +832,12 @@ export default function LearningPathPage() {
                   const label = node.type === 'lesson'
                     ? (lesson?.title || node.lessonId)
                     : (node.isTestOut ? `Kiểm tra vượt unit` : unit.checkpoint.title);
-                  const cls = `path-node ${node.type} ${node.status}`;
-                  const score = node.type === 'checkpoint' ? userData.checkpointScores?.[unit.id] : null;
-
                   const isDone = node.type === 'lesson' && userData.completedLessons?.includes(node.lessonId);
                   const nodeStars = node.type === 'lesson' && node.status === 'done'
                     ? Math.max(1, Math.min(3, Number(userData.lessonStars?.[node.lessonId] || 1)))
                     : 0;
+                  const cls = `path-node ${node.type} ${node.status}${nodeStars > 0 ? ` stars-${nodeStars}` : ''}`;
+                  const score = node.type === 'checkpoint' ? userData.checkpointScores?.[unit.id] : null;
                   const newLessonCount = (userData.completedLessons?.length || 0) + 1;
                   const willGiveGem = !isDone && (newLessonCount % 2 === 0);
                   const willGiveStone = !isDone && (newLessonCount % 10 === 0);

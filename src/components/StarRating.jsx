@@ -1,8 +1,11 @@
 /**
  * StarRating — Component hiển thị 1–3 sao dùng chung cho Bản đồ lộ trình (size="sm")
  * và Màn tổng kết bài học (size="lg").
- * Chỉ có đúng 2 trạng thái rõ ràng: đầy (vàng #F59E0B) và rỗng (chỉ viền xám #CBD5E1).
+ * Dùng đúng hình ngôi sao kawaii có viền đậm của dự án (/image/icons-ui/unit_08_cup_vang.png),
+ * nền trong suốt, 2 trạng thái rõ ràng: đầy (vàng rực) và rỗng (xám mờ giữ nguyên viền).
  */
+const STAR_IMG = '/image/icons-ui/unit_08_cup_vang.png';
+
 export default function StarRating({
   count = 0,
   total = 3,
@@ -11,7 +14,7 @@ export default function StarRating({
   className = '',
 }) {
   const safeCount = Math.max(0, Math.min(total, Math.round(Number(count) || 0)));
-  const px = size === 'lg' ? 38 : size === 'md' ? 22 : 16;
+  const px = size === 'lg' ? 42 : size === 'md' ? 24 : 20;
   const gap = size === 'lg' ? 10 : size === 'md' ? 4 : 3;
 
   return (
@@ -24,32 +27,32 @@ export default function StarRating({
         justifyContent: 'center',
         gap,
         lineHeight: 1,
+        background: 'transparent',
       }}
     >
       {Array.from({ length: total }, (_, idx) => {
         const lit = idx + 1 <= safeCount;
         return (
-          <svg
+          <img
             key={idx}
+            src={STAR_IMG}
             width={px}
             height={px}
-            viewBox="0 0 24 24"
+            alt=""
             aria-hidden="true"
+            draggable={false}
             className={`cowdi-star-svg${lit ? ' is-earned' : ' is-empty'}${animate && lit ? ' is-pop' : ''}`}
             style={{
               display: 'block',
+              objectFit: 'contain',
               flexShrink: 0,
-              filter: lit ? 'drop-shadow(0 1px 2px rgba(217, 119, 6, 0.35))' : 'none',
+              userSelect: 'none',
+              filter: lit
+                ? 'drop-shadow(0 1px 2px rgba(217, 119, 6, 0.35))'
+                : 'grayscale(1) brightness(1.15) opacity(0.32)',
+              transition: 'filter 0.2s ease, transform 0.2s ease',
             }}
-          >
-            <path
-              d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"
-              fill={lit ? '#F59E0B' : 'none'}
-              stroke={lit ? '#D97706' : '#CBD5E1'}
-              strokeWidth={lit ? '1.6' : '1.9'}
-              strokeLinejoin="round"
-            />
-          </svg>
+          />
         );
       })}
     </span>

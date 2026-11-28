@@ -285,6 +285,42 @@
   border-radius: 50%;
   border: 3px solid rgba(255,255,255,0.75);
 }
+/* Phân biệt trực quan theo số sao đạt được: 3★ sáng nhất → 2★ trầm hơn → 1★ tối nhất */
+.path-node.done.stars-2 .path-node-btn {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,255,255,0.22), transparent 60%),
+    color-mix(in srgb, var(--u, var(--leaf)) 74%, #1A2433);
+  box-shadow:
+    0 8px 0 color-mix(in srgb, var(--u, var(--leaf)) 48%, #0E1520),
+    0 10px 16px rgba(40,60,90,0.18);
+}
+.path-node.done.stars-2 .path-node-btn::before {
+  border-color: rgba(255,255,255,0.58);
+}
+.path-node.done.stars-1 .path-node-btn {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,255,255,0.12), transparent 60%),
+    color-mix(in srgb, var(--u, var(--leaf)) 48%, #1A2433);
+  box-shadow:
+    0 8px 0 color-mix(in srgb, var(--u, var(--leaf)) 30%, #0E1520),
+    0 10px 16px rgba(40,60,90,0.18);
+}
+.path-node.done.stars-1 .path-node-btn::before {
+  border-color: rgba(255,255,255,0.4);
+}
+.path-node.done.stars-1 .path-node-btn > span {
+  filter: brightness(0.86);
+}
+.path-node.done.stars-2:not(.locked):hover .path-node-btn {
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--u, var(--leaf)) 48%, #0E1520),
+    0 8px 14px rgba(40,60,90,0.18);
+}
+.path-node.done.stars-1:not(.locked):hover .path-node-btn {
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--u, var(--leaf)) 30%, #0E1520),
+    0 8px 14px rgba(40,60,90,0.18);
+}
 .path-node.locked .path-node-btn {
   background: #D6DEE6;
   box-shadow: 0 8px 0 #A9B5C2, 0 10px 16px rgba(40,60,90,0.10);
@@ -357,9 +393,8 @@
   position: relative;
   z-index: 2;
   margin-top: 8px;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: var(--paper, #FFFDF7);
+  padding: 0;
+  background: transparent;
 }
 
 .path-node-label {
