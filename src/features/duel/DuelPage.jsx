@@ -13,7 +13,7 @@ import { usePetDirector } from '../../pet-director/DirectorContext';
 import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
 import { usePoll } from '../../hooks/usePoll';
-import { useSocketStatus } from '../../lib/realtime';
+import { useSocketStatus, useRealtime, emitWithAck } from '../../lib/realtime';
 import { safeJson, formatArenaError, fetchWithRetry, makeClientRequestId } from '../../utils/safeJson';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
@@ -192,6 +192,7 @@ export default function DuelPage() {
   const [friendsLoading, setFriendsLoading] = useState(false);
   const [pendingFriendRoom, setPendingFriendRoom] = useState(null); // { roomId, friendName }
   const [incomingFriendRooms, setIncomingFriendRooms] = useState([]);
+  const [onlineFriendIds, setOnlineFriendIds] = useState(() => new Set());
   const friendRoomCancelRef = useRef(false);
 
   // Arena v2 match state
@@ -449,9 +450,15 @@ export default function DuelPage() {
     setShowFriendPicker(true);
     setFriendsLoading(true);
     try {
-      const res = await authFetch('/api/friends');
+      const [res, presAck] = await Promise.all([
+        authFetch('/api/friends'),
+        socketStatus === 'connected' ? emitWithAck('presence:list') : Promise.resolve(null),
+      ]);
       const data = await res.json();
       setFriendsList(Array.isArray(data?.friends) ? data.friends : []);
+      if (presAck?.ok && Array.isArray(presAck.data?.onlineUserIds)) {
+        setOnlineFriendIds(new Set(presAck.data.onlineUserIds.map(Number)));
+      }
     } catch {
       setFriendsList([]);
     }
@@ -465,21 +472,69 @@ export default function DuelPage() {
   mySideRef.current = arenaMatch?.mySide || 'challenger';
   quizStartTimeRef.current = quizStartTime;
 
-  // Poll lời mời thách đấu bạn bè ngay trong Lobby /duel (5s, chỉ chạy khi không có phòng đang chờ/đấu)
+  // Đồng bộ lời mời thách đấu bạn bè qua Socket.IO (chỉ gọi REST 1 lần khi vào lobby / resync)
   const fetchIncomingLobby = useCallback(async () => {
-    const res = await authFetch('/api/arena/friend-room/incoming');
-    if (!res.ok) return false;
-    const data = await res.json();
-    if (Array.isArray(data?.rooms)) {
-      setIncomingFriendRooms(data.rooms);
-    }
-    return true;
+    try {
+      const res = await authFetch('/api/arena/friend-room/incoming');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data?.rooms)) {
+        setIncomingFriendRooms(data.rooms);
+      }
+    } catch { /* ignore */ }
   }, [authFetch]);
 
-  usePoll(fetchIncomingLobby, {
-    interval: 5000,
-    maxInterval: 10000,
-    enabled: mode === 'lobby' && !pendingFriendRoom && !activeFriendRoomId && !matchmaking,
+  useEffect(() => {
+    if (mode !== 'lobby' || pendingFriendRoom || activeFriendRoomId || matchmaking) return undefined;
+    fetchIncomingLobby();
+    const onResync = () => fetchIncomingLobby();
+    window.addEventListener('cowdi:realtime-resync', onResync);
+    return () => window.removeEventListener('cowdi:realtime-resync', onResync);
+  }, [mode, pendingFriendRoom, activeFriendRoomId, matchmaking, fetchIncomingLobby]);
+
+  useRealtime('invite:list', (payload) => {
+    if (Array.isArray(payload?.rooms)) {
+      setIncomingFriendRooms(payload.rooms);
+    }
+  });
+
+  useRealtime('invite:new', (inv) => {
+    if (!inv?.roomId) return;
+    setIncomingFriendRooms((prev) => (prev.some((r) => r.roomId === inv.roomId) ? prev : [inv, ...prev]));
+  });
+
+  useRealtime('invite:closed', (payload) => {
+    const rid = payload?.roomId;
+    if (!rid) return;
+    setIncomingFriendRooms((prev) => prev.filter((r) => r.roomId !== rid));
+  });
+
+  useRealtime('presence:snapshot', (payload) => {
+    if (Array.isArray(payload?.onlineUserIds)) {
+      setOnlineFriendIds(new Set(payload.onlineUserIds.map(Number)));
+    }
+  });
+
+  useRealtime('presence:online', (payload) => {
+    const uid = Number(payload?.userId);
+    if (!uid) return;
+    setOnlineFriendIds((prev) => {
+      if (prev.has(uid)) return prev;
+      const next = new Set(prev);
+      next.add(uid);
+      return next;
+    });
+  });
+
+  useRealtime('presence:offline', (payload) => {
+    const uid = Number(payload?.userId);
+    if (!uid) return;
+    setOnlineFriendIds((prev) => {
+      if (!prev.has(uid)) return prev;
+      const next = new Set(prev);
+      next.delete(uid);
+      return next;
+    });
   });
 
   async function respondIncomingFriendRoom(roomId, accept) {
@@ -2695,10 +2750,27 @@ export default function DuelPage() {
             </div>
           ) : (
             <div className="d-grid gap-2" style={{ maxHeight: 240, overflowY: 'auto' }}>
-              {friendsList.map((fr) => (
-                <div key={fr.userId || fr.id} className="d-flex justify-content-between align-items-center p-2 border rounded bg-white">
+              {friendsList.map((fr) => {
+                const fid = Number(fr.userId || fr.id);
+                const isOnline = onlineFriendIds.has(fid);
+                return (
+                <div key={fid} className="d-flex justify-content-between align-items-center p-2 border rounded bg-white">
                   <div>
-                    <div className="fw-bold">{fr.displayName || fr.nickname || 'Bạn bè'}</div>
+                    <div className="fw-bold d-flex align-items-center gap-2">
+                      <span
+                        title={isOnline ? 'Đang trực tuyến' : 'Ngoại tuyến'}
+                        style={{
+                          width: 9,
+                          height: 9,
+                          borderRadius: '50%',
+                          backgroundColor: isOnline ? '#22c55e' : '#cbd5e1',
+                          display: 'inline-block',
+                          flexShrink: 0,
+                        }}
+                      />
+                      <span>{fr.displayName || fr.nickname || 'Bạn bè'}</span>
+                      {isOnline && <span className="badge bg-success-subtle text-success" style={{ fontSize: '0.68rem' }}>Online</span>}
+                    </div>
                     <div className="small text-muted">Mã: {fr.friendCode || '—'}</div>
                   </div>
                   <div className="d-flex gap-1">
@@ -2718,7 +2790,8 @@ export default function DuelPage() {
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

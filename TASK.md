@@ -283,7 +283,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 > Nguồn: [PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md](docs/01-project-management/PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md)
 
 - [x] Bước 1 — Hạ tầng Socket.IO (`socket.io@^4`, `socket.io-client@^4`, `server/realtime/*`, `src/lib/realtime.js`, `/health`, `nginx-spa.conf`, `GDE-DEPLOY-PRODUCTION-v1.0.md`) — 2026-11-29 · feat/arena-p0
-- [ ] Bước 2 — Lời mời và hiện diện (bỏ poll `incoming` 2s, `invite:new/closed/list`, `presence:online/offline` debounce 10s)
+- [x] Bước 2 — Lời mời và hiện diện (bỏ poll `incoming` 2s, `invite:new/closed/list`, `presence:online/offline` debounce 10s) — 2026-11-29 · feat/arena-p0
 - [ ] Bước 3 — Hàng đợi ghép Xếp hạng (bỏ poll `/matchmake`, `matchmaking:join/leave/matched/timeout/stats`)
 - [ ] Bước 4 — Phòng đấu 2 người (bỏ poll 800ms, `room:join/state/question/answer/progress/round/result`, giữ chỗ 20s)
 - [ ] Bước 5 — Dọn polling cũ và chạy dự phòng (xoá polling, fallback `GET /friend-room/:id` khi offline > 15s)
@@ -313,6 +313,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 | Ngày | GĐ | Việc đã làm | Commit | Ghi chú |
 |---|---|---|---|---|
+| 2026-11-29 | Realtime Đấu trường (Bước 2) | Chuyển lời mời thách đấu & hiện diện sang Socket.IO: `invites.js` (`invite:list/new/closed/sync`) nối hook từ `arena-manager.js`; `presence.js` (`presence:online/offline/snapshot/list`, debounce 10s, chỉ gửi cho bạn bè qua `getAcceptedFriendIds`); bỏ `usePoll` `incoming` trong `FriendDuelInviteBanner.jsx` & `DuelPage.jsx`, thêm chấm xanh bạn bè online | `feat/arena-p0` | `npm run build` pass; 31/31 test Đấu trường pass |
 | 2026-11-29 | Realtime Đấu trường (Bước 1) | Dựng hạ tầng Socket.IO: cài `socket.io@^4` & `socket.io-client@^4`; tạo `server/realtime/index.js` (handshake JWT, room `user:{id}`, max 5 socket/user, rate limit 10 ev/s, stats `/health`, khung 4 module); tạo `src/lib/realtime.js` (`getSocket`, `useRealtime`, `useSocketStatus`, ngắt khi tab ẩn > 5 phút); nối `useAuth.jsx` + chấm trạng thái ở `DuelPage.jsx`; cập nhật `nginx-spa.conf` & `GDE-DEPLOY-PRODUCTION-v1.0.md` | `feat/arena-p0` | `npm run build` pass; 108/111 test server pass (31/31 test Đấu trường pass; 3 fail sẵn ở `friends-rewards.test.mjs`) |
 | 2026-11-28 | Cửa hàng v3 (Phần A–D) | Hoàn thành trọn 4 phần Cửa hàng v3: lưới 2 hàng (`matchMedia` 4/3/2 cột, phân trang cố định); thẻ Nền ảnh thật 4:3 bỏ icon nhỏ, Hào quang 48px không khung trắng; `PetAura` lớp `behind`/`front` quanh tâm pet + cấu hình 15 hào quang & override theo loài/cấp; migration `migrate-v3-shop-catalog.sql` + seed, API shop/admin đọc từ DB (cache 60s, giá từ DB, ẩn không xoá cứng), tab Cửa hàng Admin (`AdminShopManager`) + trình căn hào quang kéo thả & xem 6 pet; thêm quyết định D24 & `shop-v3.test.mjs` | `feat/arena-p0` | `shop-v3` + `cosmetics-v2` + `arena-hotfix` + `build` pass |
 |---|---|---|---|---|

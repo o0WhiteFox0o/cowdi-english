@@ -454,9 +454,12 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
     try {
       // Khớp cặp thành công! Tạo luôn phòng đồng bộ 2 người (100% thưởng, ai rời trận xử thua)
       const selfSnap = resolveSnapshot(userSnapshot);
-      const sharedQuiz = Array.isArray(cand.quizData) && cand.quizData.length >= 5
+      // Server tự generate quiz khi ghép 2 người thật (không phụ thuộc client gửi lên)
+      const sharedQuiz = (Array.isArray(cand.quizData) && cand.quizData.length >= 5)
         ? cand.quizData
-        : (Array.isArray(options.quizData) ? options.quizData : []);
+        : (Array.isArray(options.quizData) && options.quizData.length >= 5)
+          ? options.quizData
+          : generateDuelQuiz(10, 'all');
 
       let matchedRoomId = null;
       if (sharedQuiz.length >= 5) {
@@ -480,6 +483,7 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
             opponentAnswered: 0,
           },
           result: null,
+          version: 1,
           createdAt: now,
           updatedAt: now,
         });
@@ -932,10 +936,38 @@ export async function getArenaLeaderboard(limit = 50, db = pool) {
 const arenaFriendRooms = new Map(); // roomId -> room state
 const FRIEND_ROOM_TTL_MS = 10 * 60 * 1000; // 10 phút
 
+const _realtimeHooks = {
+  onInviteCreated: null,
+  onInviteClosed: null,
+};
+
+/**
+ * Đăng ký callback realtime (tránh circular import giữa arena-manager và server/realtime).
+ */
+export function registerArenaRealtimeHooks(hooks = {}) {
+  if (typeof hooks.onInviteCreated === 'function') _realtimeHooks.onInviteCreated = hooks.onInviteCreated;
+  if (typeof hooks.onInviteClosed === 'function') _realtimeHooks.onInviteClosed = hooks.onInviteClosed;
+}
+
+function bumpRoom(room, nowMs = Date.now()) {
+  room.updatedAt = nowMs;
+  room.version = (room.version || 1) + 1;
+}
+
 function cleanupFriendRooms(now = Date.now()) {
   for (const [id, r] of arenaFriendRooms.entries()) {
     if (now - r.updatedAt > FRIEND_ROOM_TTL_MS) {
       arenaFriendRooms.delete(id);
+      if (r.status === 'pending' && _realtimeHooks.onInviteClosed) {
+        try {
+          _realtimeHooks.onInviteClosed({
+            roomId: id,
+            opponentId: r.opponent?.userId,
+            challengerId: r.challenger?.userId,
+            reason: 'expired',
+          });
+        } catch { /* ignore */ }
+      }
     }
   }
 }
@@ -1039,10 +1071,14 @@ export async function createFriendRoom({ userId, friendId, hasTicket, quizData, 
       opponentAnswered: 0,
     },
     result: null,
+    version: 1,
     createdAt: now,
     updatedAt: now,
   };
   arenaFriendRooms.set(roomId, room);
+  if (_realtimeHooks.onInviteCreated) {
+    try { _realtimeHooks.onInviteCreated(room); } catch { /* ignore */ }
+  }
   return getFriendRoomState(roomId, userId);
 }
 
@@ -1089,6 +1125,7 @@ export function getFriendRoomState(roomId, userId) {
 
   return {
     roomId: room.roomId,
+    version: room.version || 1,
     status: room.status,
     hasTicket: room.hasTicket,
     mySide: isChallenger ? 'challenger' : 'opponent',
@@ -1164,7 +1201,7 @@ export function submitFriendRoomStep(roomId, userId, { questionIndex, choice }) 
   target.answers[idx] = isCorrect;
   target.times[idx] = computedTimeMs;
   target.answeredCount = Math.max(target.answeredCount || 0, idx + 1);
-  room.updatedAt = nowMs;
+  bumpRoom(room, nowMs);
 
   // Tính số câu mà CẢ HAI bên đều đã trả lời xong
   let settledCount = 0;
@@ -1236,7 +1273,17 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
 
   if (!accept) {
     room.status = 'declined';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
+    if (_realtimeHooks.onInviteClosed) {
+      try {
+        _realtimeHooks.onInviteClosed({
+          roomId,
+          opponentId: room.opponent?.userId,
+          challengerId: room.challenger?.userId,
+          reason: 'declined',
+        });
+      } catch { /* ignore */ }
+    }
     return getFriendRoomState(roomId, userId);
   }
 
@@ -1248,7 +1295,17 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
   room.challenger.servedAt = [nowMs];
   room.opponent = { ...oppSnap, answers: [], times: [], servedAt: [nowMs], answeredCount: 0, submitted: false };
   room.status = 'accepted';
-  room.updatedAt = Date.now();
+  bumpRoom(room, nowMs);
+  if (_realtimeHooks.onInviteClosed) {
+    try {
+      _realtimeHooks.onInviteClosed({
+        roomId,
+        opponentId: room.opponent?.userId,
+        challengerId: room.challenger?.userId,
+        reason: 'accepted',
+      });
+    } catch { /* ignore */ }
+  }
   return getFriendRoomState(roomId, userId);
 }
 
@@ -1263,7 +1320,17 @@ export function cancelFriendRoom(roomId, userId) {
   }
   if (room.status === 'pending') {
     room.status = 'cancelled';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
+    if (_realtimeHooks.onInviteClosed) {
+      try {
+        _realtimeHooks.onInviteClosed({
+          roomId,
+          opponentId: room.opponent?.userId,
+          challengerId: room.challenger?.userId,
+          reason: 'cancelled',
+        });
+      } catch { /* ignore */ }
+    }
   }
   return { ok: true };
 }
@@ -1389,7 +1456,7 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
     await conn.commit();
 
     room.status = 'completed';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
     room.result = {
       matchId: matchInsert.insertId,
       winner,
@@ -1438,7 +1505,7 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
   target.answers = Array.isArray(answers) ? answers : [];
   target.times = Array.isArray(times) ? times : [];
   target.submitted = true;
-  room.updatedAt = Date.now();
+  bumpRoom(room);
 
   if (!room.challenger.submitted || !room.opponent.submitted) {
     return {
@@ -1579,7 +1646,7 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
     await conn.commit();
 
     room.status = 'completed';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
     room.result = {
       matchId: matchInsert.insertId,
       winner,
