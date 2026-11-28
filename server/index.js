@@ -19,6 +19,7 @@ import createInviteLandingRouter from './routes/inviteLanding.js';
 import pool from './config/database.js';
 import { startReminderJob } from './jobs/reminder.js';
 import { startScheduleJob } from './jobs/schedule-reminder.js';
+import { startArenaCleanupJob } from './jobs/arena-cleanup.js';
 import { isPushReady } from './config/push.js';
 
 const app  = express();
@@ -81,12 +82,16 @@ async function start() {
     app.listen(PORT, () => {
       console.log(`🚀 Backend chạy tại http://localhost:${PORT}`);
       console.log(`   Google OAuth: http://localhost:${PORT}/auth/google`);
-      if (isPushReady()) {
+      startArenaCleanupJob();
+    console.log('⏰ Arena cleanup job: started (runs every 1m)');
+    if (isPushReady()) {
         console.log('🔔 Push notifications: ENABLED');
       } else {
         console.log('🔔 Push notifications: DISABLED (missing VAPID keys)');
       }
     });
+    startArenaCleanupJob();
+    console.log('⏰ Arena cleanup job: started (runs every 1m)');
     if (isPushReady()) {
       startReminderJob();
       startScheduleJob();

@@ -23,9 +23,36 @@ import {
   submitFriendRoomAnswers,
 } from '../utils/arena-manager.js';
 import { getWallet } from '../utils/wallet.js';
+import {
+  startArenaMatch,
+  answerArenaMatch,
+  finishArenaMatch,
+  getPracticeMilkRemainingToday,
+} from '../utils/arena-match-service.js';
+import { ARENA_CONFIG } from '../../shared/game-config.js';
 import pool from '../config/database.js';
 
 const router = express.Router();
+
+// Rate limiter cơ bản theo user (P0-2):
+// - start: 1 lần / 1.5s
+// - answer: 2 lần / 1s
+// - finish: 5 lần / phút
+const rateBuckets = new Map();
+function userRateLimit(keyPrefix, maxHits, windowMs) {
+  return (req, res, next) => {
+    const uid = req.user?.id || 'anon';
+    const key = `${keyPrefix}:${uid}`;
+    const now = Date.now();
+    const list = (rateBuckets.get(key) || []).filter((ts) => now - ts < windowMs);
+    if (list.length >= maxHits) {
+      return res.status(429).json({ error: 'Thao tác quá nhanh, vui lòng thử lại sau giây lát.' });
+    }
+    list.push(now);
+    rateBuckets.set(key, list);
+    next();
+  };
+}
 
 /**
  * GET /api/arena/profile
@@ -86,44 +113,80 @@ router.post('/matchmake/cancel', requireAuth, (req, res) => {
 });
 
 /**
- * POST /api/arena/submit
- * Gửi kết quả thi đấu Đấu trường v2.
- * Server chạy engine mô phỏng v0.2, trừ vé, cấp LP, thưởng Sữa qua ledger.
+ * GET /api/arena/practice-status
+ * Trả số Sữa Luyện tập còn lại trong ngày (giờ VN) từ server.
  */
-router.post('/submit', requireAuth, async (req, res) => {
+router.get('/practice-status', requireAuth, async (req, res) => {
   try {
-    const {
-      opponentId,
-      isBot,
-      hasTicket,
-      quizData,
-      challengerAnswers,
-      challengerTimes,
-      challengerPetSnap,
-      opponentPetSnap,
-    } = req.body;
-
-    if (!Array.isArray(quizData) || quizData.length < 5) {
-      return res.status(400).json({ error: 'Dữ liệu câu hỏi trận đấu không hợp lệ.' });
-    }
-
-    const result = await submitArenaMatch({
-      userId: req.user.id,
-      opponentId: opponentId ? Number(opponentId) : null,
-      isBot: Boolean(isBot),
-      hasTicket: Boolean(hasTicket),
-      quizData,
-      challengerAnswers,
-      challengerTimes,
-      challengerPetSnap,
-      opponentPetSnap,
-    });
-
-    res.json(result);
+    const remainingToday = await getPracticeMilkRemainingToday(req.user.id);
+    const cap = ARENA_CONFIG.PRACTICE_DAILY_MILK_CAP || 120;
+    res.json({ remainingToday, cap, earnedToday: Math.max(0, cap - remainingToday) });
   } catch (err) {
-    console.error('POST /api/arena/submit error:', err);
-    res.status(500).json({ error: err.message || 'Lỗi xử lý kết quả trận đấu.' });
+    console.error('GET /api/arena/practice-status error:', err);
+    res.status(500).json({ error: 'Không thể tải trạng thái luyện tập.' });
   }
+});
+
+/**
+ * POST /api/arena/match/start
+ * Server tạo trận, đọc snapshot pet từ DB, sinh câu hỏi (không kèm đáp án),
+ * trừ vé ngay nếu mode='ranked'.
+ */
+router.post('/match/start', requireAuth, userRateLimit('match_start', 1, 1500), async (req, res) => {
+  try {
+    const { mode = 'ranked', petInstanceId, friendRoomId, category } = req.body || {};
+    const out = await startArenaMatch(req.user.id, {
+      mode,
+      petInstanceId,
+      friendRoomId,
+      category,
+    });
+    res.json(out);
+  } catch (err) {
+    console.error('POST /api/arena/match/start error:', err);
+    res.status(err.status || 400).json({ error: err.message || 'Không thể bắt đầu trận đấu.' });
+  }
+});
+
+/**
+ * POST /api/arena/match/:id/answer
+ * Server chấm câu hỏi, đo thời gian, chạy battle-engine cho lượt đó.
+ */
+router.post('/match/:id/answer', requireAuth, userRateLimit('match_answer', 2, 1000), async (req, res) => {
+  try {
+    const { questionIndex, choice } = req.body || {};
+    const out = await answerArenaMatch(req.user.id, req.params.id, {
+      questionIndex,
+      choice,
+    });
+    res.json(out);
+  } catch (err) {
+    console.error('POST /api/arena/match/:id/answer error:', err);
+    res.status(err.status || 400).json({ error: err.message || 'Không thể chấm câu trả lời.' });
+  }
+});
+
+/**
+ * POST /api/arena/match/:id/finish (idempotent)
+ * Chốt kết quả trận đấu, cấp Sữa/LP/thắng tuần đúng 1 lần.
+ */
+router.post('/match/:id/finish', requireAuth, userRateLimit('match_finish', 5, 60000), async (req, res) => {
+  try {
+    const out = await finishArenaMatch(req.user.id, req.params.id);
+    res.json(out);
+  } catch (err) {
+    console.error('POST /api/arena/match/:id/finish error:', err);
+    res.status(err.status || 400).json({ error: err.message || 'Không thể chốt kết quả trận đấu.' });
+  }
+});
+
+/**
+ * POST /api/arena/submit (Cũ — đã vô hiệu hoá ở P0-2)
+ */
+router.post('/submit', requireAuth, (_req, res) => {
+  return res.status(410).json({
+    error: 'POST /api/arena/submit đã ngưng hỗ trợ (410 Gone). Vui lòng dùng /api/arena/match/start, /answer, /finish.',
+  });
 });
 
 /**
