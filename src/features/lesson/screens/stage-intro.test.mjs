@@ -38,7 +38,9 @@ test('U4: Bài at-restaurant (Bến Sóng, BS): người dẫn Leafy C4, Boss v�
   assert.match(narratorImg, /Leafy_Super\.webp$/i);
   assert.equal(fs.existsSync(`public${narratorImg}`), true);
 
+  assert.equal(story.regionBoss.id, 'pingu');
   assert.equal(story.regionBoss.pet_id, 'pingu');
+  assert.equal(story.boss.id, 'pingu');
   assert.equal(story.regionBoss.stage, 5);
   assert.match(story.regionBoss.image, /Pingu_Legendary\.webp$/i);
   assert.equal(fs.existsSync(`public${story.regionBoss.image}`), true);

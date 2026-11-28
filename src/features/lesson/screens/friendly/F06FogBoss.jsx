@@ -108,7 +108,8 @@ export default function F06FogBoss({
     [lesson, extra.unitId, region, companionId, companionC, companionName],
   );
   const storyBoss = resolvedStory.boss;
-  const bossSpecies = storyBoss?.id ? PET_REGISTRY[storyBoss.id] : null;
+  const bossPetId = storyBoss?.pet_id || storyBoss?.pet || storyBoss?.id || null;
+  const bossSpecies = bossPetId ? PET_REGISTRY[bossPetId] : null;
   const bossElement = bossSpecies?.element || 'dark';
 
   const baseFogOpacity = useMemo(() => {
@@ -505,36 +506,38 @@ export default function F06FogBoss({
             </div>
           )}
           <div className={`pet-render-slot position-relative ff-fog-boss is-${bossAnim}`}>
-            {storyBoss?.id ? (
+            {bossPetId ? (
               <>
                 <PetAvatar
-                  petId={storyBoss.id}
-                  stage={5}
+                  petId={bossPetId}
+                  stage={storyBoss?.stage || 5}
                   mode="battle"
                   targetFacing="left"
                   canvasBubble={false}
-                  fallbackSrc={storyBoss.image || undefined}
-                  alt={storyBoss.name}
+                  fallbackSrc={storyBoss?.image || undefined}
+                  alt={storyBoss?.name || bossPetId}
                   imgStyle={{
-                    filter: battleEnd?.passed ? 'none' : `saturate(${Math.max(0.3, 1 - liveFogOpacity * 0.65)})`,
+                    filter: battleEnd?.passed
+                      ? 'none'
+                      : `saturate(${Math.max(0.55, 1 - liveFogOpacity * 0.45)}) drop-shadow(0 0 ${Math.round(liveFogOpacity * 14)}px rgba(148, 163, 184, 0.85))`,
                     transition: 'filter 0.35s ease',
                   }}
                 />
-                <img
-                  src="/image/boss/fog.svg"
-                  alt=""
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    inset: -8,
-                    width: 'calc(100% + 16px)',
-                    height: 'calc(100% + 16px)',
-                    objectFit: 'contain',
-                    opacity: liveFogOpacity,
-                    pointerEvents: 'none',
-                    transition: 'opacity 0.35s ease',
-                  }}
-                />
+                {!battleEnd?.passed && liveFogOpacity > 0.12 && (
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      inset: '58% -14px -6px -14px',
+                      borderRadius: '999px',
+                      background: 'radial-gradient(ellipse at center, rgba(226, 232, 240, 0.85) 0%, rgba(203, 213, 225, 0.5) 55%, rgba(226, 232, 240, 0) 80%)',
+                      filter: 'blur(3px)',
+                      opacity: Math.min(0.85, liveFogOpacity),
+                      pointerEvents: 'none',
+                      transition: 'opacity 0.35s ease',
+                    }}
+                  />
+                )}
               </>
             ) : (
               <FogBossSvg region={region} animState={bossAnim} size={96} />

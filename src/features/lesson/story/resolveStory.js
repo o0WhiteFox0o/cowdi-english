@@ -46,6 +46,7 @@ function resolveRegionBossObject(regionCode, safeCompanionId, unitStoryOverride 
   return {
     ...(unitStoryOverride || {}),
     ...(builtRegion || {}),
+    id: pickedPetId,
     pet_id: pickedPetId,
     pet: pickedPetId,
     name: bossName,
