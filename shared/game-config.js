@@ -428,10 +428,22 @@ export const ARENA_CONFIG = deepFreeze({
   },
   // Mùa giải
   SEASON_DURATION_WEEKS: 4,
+  // Ngưỡng kích hoạt kỹ năng pet trigger 'fast_answer' (<= 5s); khác với BATTLE.FAST_ANSWER_MS (< 3s) cho đòn Crit
   FAST_ANSWER_TRIGGER_MS: 5000, // <= 5s
   COMBO_STREAK_TRIGGER: 3,      // 3 câu đúng liên tiếp
   LOW_HP_TRIGGER_RATIO: 0.30,   // <= 30% HP
   ENERGY_FULL_TRIGGER: 5,       // 5 câu đúng
+  // Trần thưởng Sữa chế độ Luyện tập / Mini Games (D21)
+  PRACTICE_DAILY_MILK_CAP: 120,
+  // Tỉ lệ câu đúng của Bot theo bậc (D19, AR-02)
+  BOT_ACCURACY_BY_TIER: {
+    bronze:   0.60,
+    silver:   0.65,
+    gold:     0.70,
+    platinum: 0.75,
+    diamond:  0.80,
+    master:   0.85,
+  },
 });
 
 // Kỹ năng kích hoạt tự động theo 5 loại trigger (v0.2) cho 23 pet

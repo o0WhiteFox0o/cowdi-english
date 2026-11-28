@@ -13,7 +13,7 @@ import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
-import { ARENA_CONFIG, PET_SKILLS } from '../../../shared/game-config.js';
+import { ARENA_CONFIG, BATTLE, PET_SKILLS } from '../../../shared/game-config.js';
 import '../../styles/arena.css';
 
 // ── League definitions (D15: 6 bậc LP) ──────────────────────────────────────
@@ -191,6 +191,7 @@ export default function DuelPage() {
 
   // Arena v2 match state
   const [arenaMatch, setArenaMatch] = useState(null);
+  const [serverMatchId, setServerMatchId] = useState(null);
   const [activeFriendRoomId, setActiveFriendRoomId] = useState(null);
   const [oppAnsweredCount, setOppAnsweredCount] = useState(0);
   const [waitingFriendFinish, setWaitingFriendFinish] = useState(false);
@@ -754,105 +755,45 @@ export default function DuelPage() {
         return;
       }
 
-      const callMatchmake = async (allowBotFallback) => {
-        const res = await authFetch('/api/arena/matchmake', {
-          method: 'POST',
-          body: JSON.stringify({
-            petSnapshot: petSnap,
-            practice: !useTicket && !friendId,
-            allowBotFallback,
-            friendId,
-            quizData: quiz,
-          }),
-        });
-        const data = await res.json();
-        return { res, data };
-      };
-
-      // Nếu là luyện tập AI hoặc mời bạn -> vào thẳng không cần chờ hàng đợi
-      let { res, data } = await callMatchmake(!useTicket || Boolean(friendId));
-      if (!res.ok) {
-        showToast(data.error || 'Không tìm được đối thủ.', 'danger');
+      // P0-3: Đấu trường xếp hạng / luyện tập dùng vòng đời trận server-side (/api/arena/match/start)
+      const startRes = await authFetch('/api/arena/match/start', {
+        method: 'POST',
+        body: JSON.stringify({
+          mode: useTicket ? 'ranked' : 'practice',
+          petInstanceId: petData?.activePetId || null,
+          category: 'all',
+        }),
+      });
+      const startData = await startRes.json();
+      if (!startRes.ok || !startData?.matchId) {
+        showToast(startData?.error || `Không thể bắt đầu trận đấu (${startRes.status}).`, 'danger');
         setMatchmaking(false);
         return;
       }
 
-      if (data.dailyLimitReached && useTicket) {
-        showToast('Bạn đã đấu đủ 2 trận có thưởng với người bạn này hôm nay!', 'warning');
-        setMatchmaking(false);
-        return;
-      }
-
-      // Nếu đang chờ ghép cặp người chơi thực (10–15 giây)
-      if (data.status === 'waiting') {
-        const waitTotalSec = Math.round((data.waitMs || ARENA_CONFIG.MATCHMAKING_WAIT_MS || 12000) / 1000);
-        setMatchWaitLeft(waitTotalSec);
-
-        for (let sec = waitTotalSec; sec > 0; sec -= 1) {
-          if (matchCancelRef.current) {
-            setMatchmaking(false);
-            setMatchWaitLeft(0);
-            return;
-          }
-          setMatchWaitLeft(sec);
-
-          if (matchForceBotRef.current) {
-            break;
-          }
-
-          // Poll server mỗi 2 giây xem có người chơi thực vào ghép chưa
-          if (sec % 2 === 0 && sec < waitTotalSec) {
-            const poll = await callMatchmake(false);
-            if (poll.res.ok && poll.data?.status === 'matched' && poll.data?.match) {
-              data = poll.data;
-              break;
-            }
-          }
-
-          await new Promise((r) => setTimeout(r, 1000));
-        }
-
-        if (matchCancelRef.current) {
-          setMatchmaking(false);
-          setMatchWaitLeft(0);
-          return;
-        }
-
-        // Hết 12s (hoặc user bấm Đấu ngay với Máy) -> fallback Ghost Bot mang tên người chơi
-        if (!data.match) {
-          const fallback = await callMatchmake(true);
-          if (!fallback.res.ok || !fallback.data?.match) {
-            showToast(fallback.data?.error || 'Không tìm được đối thủ.', 'danger');
-            setMatchmaking(false);
-            setMatchWaitLeft(0);
-            return;
-          }
-          data = fallback.data;
-        }
-      }
-
-      setMatchWaitLeft(0);
-      if (data.room) {
-        setMatchmaking(false);
-        enterFriendRoomMatch(data.room);
-        return;
-      }
-      if (!data.match) {
-        showToast(data.error || 'Không tìm được đối thủ.', 'danger');
-        setMatchmaking(false);
-        return;
-      }
-
-      const m = data.match;
-      const oppSnap = m.petSnapshot || {};
+      const opp = startData.opponent || {};
+      const oppSnap = opp.petSnapshot || {};
       const oppSpecies = PET_REGISTRY[oppSnap.speciesId] || PET_REGISTRY.mushroom;
-      const oppImg = resolvePetImage(oppSnap.speciesId, oppSnap.evolution ?? 0);
+      const oppEvo = Math.max(0, Number(oppSnap.evolution ?? 0) || 0);
+      const oppImg = resolvePetImage(oppSnap.speciesId, oppEvo);
+      const totalQ = Number(startData.totalQuestions || 10);
+      const initialQuestions = new Array(totalQ).fill(null);
+      if (startData.question) initialQuestions[0] = startData.question;
 
-      setArenaMatch(m);
-      setArenaHasTicket(useTicket);
-      setQuestions(quiz);
-      setAnswers(new Array(quiz.length).fill(-1));
-      setQuestionTimes(new Array(quiz.length).fill(0));
+      if (useTicket) {
+        setArenaProfile((prev) => prev ? { ...prev, tickets: Math.max(0, (prev.tickets || 0) - 1) } : prev);
+      }
+
+      setServerMatchId(startData.matchId);
+      setArenaMatch({
+        ...opp,
+        isBot: Boolean(startData.isBot),
+        petSnapshot: oppSnap,
+      });
+      setArenaHasTicket(Boolean(startData.hasTicket));
+      setQuestions(initialQuestions);
+      setAnswers(new Array(totalQ).fill(-1));
+      setQuestionTimes(new Array(totalQ).fill(0));
       setCurrentQ(0);
       setSelectedOption(null);
       setQuizStartTime(Date.now());
@@ -866,12 +807,12 @@ export default function DuelPage() {
       setCloverSent(false);
       setDuelCategory('all');
       setDuelMessage(null);
-      setChallengerNick(m.displayName);
+      setChallengerNick(opp.displayName || 'Đối thủ');
       setOpponentPet({
         speciesId: oppSnap.speciesId || 'mushroom',
-        evolution: oppSnap.evolution || 1,
+        evolution: oppEvo,
         group: oppSnap.group || oppSpecies?.group || 'herb',
-        name: m.displayName || oppSpecies?.name || 'Đối thủ',
+        name: opp.displayName || oppSpecies?.name || 'Đối thủ',
         emoji: oppSpecies?.emoji || '🍄',
         image: oppImg,
         element: oppSnap.element || oppSpecies?.element || 'earth',
@@ -1043,15 +984,48 @@ export default function DuelPage() {
   }
 
   // ── Select an answer (battle version) ──────────────────────
-  function selectAnswer(optionIdx) {
+  async function selectAnswer(optionIdx) {
     if (selectedOption !== null || submitting) return;
     setSelectedOption(optionIdx);
 
     const q = questions[currentQ];
     const hasKnownCorrectAnswer = Number.isInteger(q?.correct);
-    const isCorrect = hasKnownCorrectAnswer ? optionIdx === q.correct : true;
-    const answerTime = (Date.now() - (questionStartTime || Date.now())) / 1000;
-    const isCritical = answerTime < 3 && (hasKnownCorrectAnswer ? isCorrect : true);
+    let isCorrect = hasKnownCorrectAnswer ? optionIdx === q.correct : false;
+    let answerTime = (Date.now() - (questionStartTime || Date.now())) / 1000;
+    let isCritical = answerTime * 1000 < BATTLE.FAST_ANSWER_MS && isCorrect;
+    let serverOppCorrect = null;
+    let serverFinished = false;
+
+    // P0-3: Trận Đấu trường server-side -> gửi lựa chọn lên /answer, mọi kết quả lấy từ server
+    if (mode === 'arena' && serverMatchId && !activeFriendRoomId) {
+      try {
+        const res = await authFetch(`/api/arena/match/${serverMatchId}/answer`, {
+          method: 'POST',
+          body: JSON.stringify({ questionIndex: currentQ, choice: optionIdx }),
+        });
+        const ansData = await res.json();
+        if (res.ok) {
+          isCorrect = Boolean(ansData.correct);
+          isCritical = Boolean(ansData.crit);
+          answerTime = (Number(ansData.timeMs) || 3500) / 1000;
+          serverOppCorrect = Boolean(ansData.oppCorrect);
+          serverFinished = Boolean(ansData.finished);
+          if (ansData.hp) {
+            setMyHp(ansData.hp.me);
+            setOpponentHp(ansData.hp.opp);
+          }
+          if (ansData.nextQuestion) {
+            setQuestions((prev) => {
+              const copy = [...prev];
+              copy[currentQ + 1] = ansData.nextQuestion;
+              return copy;
+            });
+          }
+        }
+      } catch {
+        // Giữ trạng thái an toàn, không tự cho đúng
+      }
+    }
 
     const newAnswers = [...answers];
     newAnswers[currentQ] = optionIdx;
@@ -1127,7 +1101,7 @@ export default function DuelPage() {
         } else if (trig === 'combo_streak' && nextCombo >= (petSkill.activation.value || 3)) {
           triggered = true;
           setComboCount(0);
-        } else if (trig === 'fast_answer' && answerTime * 1000 <= (petSkill.activation.value || 5000)) {
+        } else if (trig === 'fast_answer' && answerTime * 1000 <= (petSkill.activation.value || ARENA_CONFIG.FAST_ANSWER_TRIGGER_MS || 5000)) {
           triggered = true;
         } else if (trig === 'skill_match' && isSkillMatchClient(petSkill.specialty, q?.category)) {
           triggered = true;
@@ -1149,11 +1123,11 @@ export default function DuelPage() {
       play('wrong');
     }
 
-    // Kiểm tra trigger đối thủ (hiển thị skill đối thủ trên sân)
+    // Kiểm tra trigger đối thủ (hiển thị skill đối thủ trên sân; không dùng Math.random ở client)
     const challengerTurn = challengerResults[currentQ];
     const oppCorrect = mode === 'playing'
       ? (typeof challengerTurn === 'object' ? !!challengerTurn.correct : !!challengerTurn)
-      : (mode === 'arena' && !activeFriendRoomId ? Math.random() < 0.72 : !isCorrect);
+      : (serverOppCorrect !== null ? serverOppCorrect : !isCorrect);
     const oppSkill = opponentPet?.evolution >= 1 ? PET_SKILLS[opponentPet.speciesId] : null;
     if (oppCorrect && oppSkill?.activation && oppSkillCooldown <= 0) {
       const nextOppCombo = oppCombo + 1;
@@ -1185,7 +1159,7 @@ export default function DuelPage() {
       if (mode === 'arena' && activeFriendRoomId) {
         return; // useEffect poll (800ms) sẽ chuyển câu ngay khi settledCount >= currentQ + 1
       }
-      if (currentQ < questions.length - 1) {
+      if (!serverFinished && currentQ < questions.length - 1) {
         setCurrentQ(prev => prev + 1);
         setSelectedOption(null);
         setQuestionStartTime(Date.now());
@@ -1380,24 +1354,8 @@ export default function DuelPage() {
           return;
         }
 
-        const res = await authFetch('/api/arena/submit', {
+        const res = await authFetch(`/api/arena/match/${serverMatchId}/finish`, {
           method: 'POST',
-          body: JSON.stringify({
-            opponentId: arenaMatch?.opponentId || null,
-            isBot: Boolean(arenaMatch?.isBot),
-            hasTicket: arenaHasTicket,
-            quizData: questions.map(q => ({ category: q.category || 'vocabulary' })),
-            challengerAnswers: chAnswersBool,
-            challengerTimes: chTimesMs,
-            challengerPetSnap: {
-              speciesId: myPetInfo.speciesId || 'cowdi',
-              evolution: myPetInfo.evolution || 1,
-              skills: myPetInfo.skills || {},
-              element: myPetInfo.element,
-              group: myPetInfo.group,
-            },
-            opponentPetSnap: arenaMatch?.petSnapshot || {},
-          }),
         });
         const data = await res.json();
         if (res.ok && data.matchId) {
@@ -1411,6 +1369,9 @@ export default function DuelPage() {
 
           if (data.updatedProfile) {
             setArenaProfile(data.updatedProfile);
+          }
+          if (data.wallet && typeof syncWallet === 'function') {
+            syncWallet(data.wallet);
           }
 
           setResult({
@@ -1427,15 +1388,12 @@ export default function DuelPage() {
             hasTicket: data.hasTicket,
             isBot: Boolean(arenaMatch?.isBot),
             opponentId: arenaMatch?.opponentId || null,
-            battleLog: br.log || [],
+            battleLog: br.log || data.battleLog || [],
             isWin,
             isDraw,
             total: questions.length,
           });
           setMode('result');
-          if (data.rewardMilk > 0) {
-            addXP(data.rewardMilk);
-          }
           play(isWin ? 'duelWin' : isDraw ? 'celebration' : 'duelLose');
         } else {
           showToast(data.error || 'Lỗi nộp trận Đấu trường.', 'danger');

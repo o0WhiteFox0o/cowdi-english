@@ -106,7 +106,7 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
   const myPetSnap = await loadUserPetSnapshotFromDb(userId, petInstanceId, db);
   const profile = await ensureArenaProfile(userId, db);
 
-  const rawQuestions = generateDuelQuiz(category, questionCount);
+  const rawQuestions = generateDuelQuiz(questionCount, category);
   if (!Array.isArray(rawQuestions) || rawQuestions.length === 0) {
     throw new Error('Không thể tạo bộ câu hỏi cho trận đấu.');
   }
