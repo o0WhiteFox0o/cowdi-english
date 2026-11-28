@@ -5,6 +5,7 @@ import { LESSONS, getGroup, getGroupOfPath } from '../../data/lessons';
 import { EXAM_LESSONS } from '../../data/lessons';
 import { normalizeWordId } from '../vocab/wordProgress';
 import { usePet } from '../../hooks/usePet';
+import { useAuth } from '../../hooks/useAuth';
 import { useUser, GAME_XP_DAILY_CAP } from '../../hooks/useUser';
 import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
@@ -286,9 +287,20 @@ export default function MiniGamePage() {
   useSEO(SEO_CONFIGS['/mini-games']);
   const [game, setGame] = useState(null);
   const [gameKey, setGameKey] = useState(0);
-  const { petData, onQuizComplete, addCoins } = usePet();
-  const { userData, gameXpRemainingToday, addXP, recordQuestionResult } = useUser();
+  const { user, authFetch } = useAuth();
+  const { petData, onQuizComplete } = usePet();
+  const { userData, syncWallet, recordQuestionResult } = useUser();
+  const [practiceRemaining, setPracticeRemaining] = useState(GAME_XP_DAILY_CAP);
   const gameRunSetRef = useRef(new Set());
+  const practiceMatchIdRef = useRef(null);
+  const practiceTurnRef = useRef(0);
+  const practiceTotalQRef = useRef(15);
+  const matchEndedRef = useRef(false);
+  const matchScoreRef = useRef(0);
+  const matchRoundsRef = useRef(0);
+  const playerHpRef = useRef(100);
+  const opponentHpRef = useRef(100);
+  const matchEndTimerRef = useRef(null);
   const gameRules = useMemo(() => (
     getGroupOfPath(userData.activePath)?.rules
     || getGroup(userData.learnerGroup)?.rules
@@ -322,8 +334,47 @@ export default function MiniGamePage() {
 
   const myPetImg = useMemo(() => resolvePetImg(myPetInfo.speciesId, myPetInfo.evolution), [myPetInfo]);
 
+  useEffect(() => {
+    if (!user) return;
+    authFetch('/api/arena/practice-status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && typeof d.remainingToday === 'number') {
+          setPracticeRemaining(d.remainingToday);
+        }
+      })
+      .catch(() => {});
+  }, [user, authFetch]);
+
+  function startPracticeServerMatch() {
+    practiceMatchIdRef.current = null;
+    practiceTurnRef.current = 0;
+    if (!user) return;
+    authFetch('/api/arena/match/start', {
+      method: 'POST',
+      body: JSON.stringify({
+        mode: 'practice',
+        petInstanceId: petData?.activePetId || null,
+      }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.matchId) {
+          practiceMatchIdRef.current = d.matchId;
+          practiceTotalQRef.current = Number(d.totalQuestions || 15);
+        }
+      })
+      .catch(() => {});
+  }
+
   function resetBattle() {
+    clearTimeout(matchEndTimerRef.current);
     gameRunSetRef.current = new Set();
+    matchEndedRef.current = false;
+    matchScoreRef.current = 0;
+    matchRoundsRef.current = 0;
+    playerHpRef.current = 100;
+    opponentHpRef.current = 100;
     setPlayerHp(100);
     setOpponentHp(100);
     setBattleAnim(null);
@@ -332,17 +383,35 @@ export default function MiniGamePage() {
     setMatchScore(0);
     setMatchRounds(0);
     setGameKey((k) => k + 1);
+    startPracticeServerMatch();
+  }
+
+  function sendPracticeTurn(choiceIdx) {
+    const mId = practiceMatchIdRef.current;
+    const qIdx = practiceTurnRef.current;
+    if (!user || !mId || qIdx >= practiceTotalQRef.current) return;
+    practiceTurnRef.current = qIdx + 1;
+    authFetch(`/api/arena/match/${mId}/answer`, {
+      method: 'POST',
+      body: JSON.stringify({ questionIndex: qIdx, choice: choiceIdx }),
+    }).catch(() => {});
   }
 
   function handleCorrect(targetWord) {
-    if (matchResult) return;
+    if (matchResult || matchEndedRef.current) return;
     if (targetWord) {
       recordQuestionResult({ targetWords: [normalizeWordId(targetWord)] }, true, gameRunSetRef.current, gameRules);
     }
+    sendPracticeTurn(0);
     clearTimeout(battleAnimRef.current);
     setBattleAnim('attack-mine');
-    setMatchScore((s) => s + 1);
-    setMatchRounds((r) => r + 1);
+    const nextScore = matchScoreRef.current + 1;
+    const nextRounds = matchRoundsRef.current + 1;
+    matchScoreRef.current = nextScore;
+    matchRoundsRef.current = nextRounds;
+    setMatchScore(nextScore);
+    setMatchRounds(nextRounds);
+
     const dmg = Math.floor(Math.random() * 5) + 16; // 16-20 dmg
     setDamagePopup({ target: 'opponent', amount: dmg, isCritical: false });
 
@@ -355,23 +424,27 @@ export default function MiniGamePage() {
       setDamagePopup(null);
     }, 700);
 
-    setOpponentHp((h) => {
-      const nextHp = Math.max(0, h - dmg);
-      if (nextHp <= 0) {
-        setTimeout(() => triggerMatchEnd('victory', matchScore + 1, matchRounds + 1), 750);
-      }
-      return nextHp;
-    });
+    const nextHp = Math.max(0, opponentHpRef.current - dmg);
+    opponentHpRef.current = nextHp;
+    setOpponentHp(nextHp);
+    if (nextHp <= 0) {
+      matchEndTimerRef.current = setTimeout(() => triggerMatchEnd('victory', nextScore, nextRounds), 750);
+    }
   }
 
   function handleWrong(targetWord) {
-    if (matchResult) return;
+    if (matchResult || matchEndedRef.current) return;
     if (targetWord) {
       recordQuestionResult({ targetWords: [normalizeWordId(targetWord)] }, false, gameRunSetRef.current, gameRules);
     }
+    sendPracticeTurn(-1);
     clearTimeout(battleAnimRef.current);
     setBattleAnim('attack-opponent');
-    setMatchRounds((r) => r + 1);
+    const nextScore = matchScoreRef.current;
+    const nextRounds = matchRoundsRef.current + 1;
+    matchRoundsRef.current = nextRounds;
+    setMatchRounds(nextRounds);
+
     const dmg = Math.floor(Math.random() * 5) + 16; // 16-20 dmg
     setDamagePopup({ target: 'mine', amount: dmg, isCritical: false });
 
@@ -384,30 +457,49 @@ export default function MiniGamePage() {
       setDamagePopup(null);
     }, 700);
 
-    setPlayerHp((h) => {
-      const nextHp = Math.max(0, h - dmg);
-      if (nextHp <= 0) {
-        setTimeout(() => triggerMatchEnd('defeat', matchScore, matchRounds + 1), 750);
-      }
-      return nextHp;
-    });
+    const nextHp = Math.max(0, playerHpRef.current - dmg);
+    playerHpRef.current = nextHp;
+    setPlayerHp(nextHp);
+    if (nextHp <= 0) {
+      matchEndTimerRef.current = setTimeout(() => triggerMatchEnd('defeat', nextScore, nextRounds), 750);
+    }
   }
 
-  function triggerMatchEnd(result, finalScore, finalRounds) {
+  async function triggerMatchEnd(result, finalScore, finalRounds) {
+    if (matchEndedRef.current) return;
+    matchEndedRef.current = true;
     setMatchResult(result);
     if (result === 'victory') {
       play('perfect');
-      const raw = Math.max(15, finalScore * 6);
-      const xp = addXP(raw, 'game');
       onQuizComplete('vocab', finalScore, finalRounds);
-      addCoins(20);
-      showToast(gameXpMsg(xp, raw, '🏆 HẠ GỤC ĐỐI THỦ! +20 🥛'), 'success');
     } else {
       play('wrong');
-      const raw = Math.max(5, finalScore * 3);
-      const xp = addXP(raw, 'game');
-      showToast(gameXpMsg(xp, raw, '💔 Bạn đã bị hạ gục!'), 'info');
     }
+
+    const mId = practiceMatchIdRef.current;
+    if (user && mId) {
+      try {
+        const res = await authFetch(`/api/arena/match/${mId}/finish`, { method: 'POST' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.wallet && typeof syncWallet === 'function') syncWallet(data.wallet);
+          if (typeof data.practiceDailyRemaining === 'number') {
+            setPracticeRemaining(data.practiceDailyRemaining);
+          }
+          const earned = Number(data.rewardMilk || 0);
+          showToast(
+            earned > 0
+              ? (result === 'victory' ? `🏆 HẠ GỤC ĐỐI THỦ! +${earned} 🥛` : `+${earned} 🥛 Sữa Luyện tập!`)
+              : (result === 'victory' ? '🏆 HẠ GỤC ĐỐI THỦ! (Đã đạt trần 120 Sữa/ngày)' : '💔 Bạn đã bị hạ gục!'),
+            result === 'victory' ? 'success' : 'info'
+          );
+          return;
+        }
+      } catch {
+        // fallback toast below
+      }
+    }
+    showToast(result === 'victory' ? '🏆 HẠ GỤC ĐỐI THỦ!' : '💔 Bạn đã bị hạ gục!', result === 'victory' ? 'success' : 'info');
   }
 
   function startGame(id) {
@@ -423,9 +515,9 @@ export default function MiniGamePage() {
           <p className="text-muted">Chơi game vui mà vẫn học tiếng Anh!</p>
           <div className="d-inline-flex align-items-center gap-2 book-slip" style={{ fontSize: '.9rem' }}>
             <Icon name="star" size={18} />
-            <span>XP game hôm nay: <b>{GAME_XP_DAILY_CAP - gameXpRemainingToday}/{GAME_XP_DAILY_CAP}</b></span>
-            <div className="book-bar" style={{ width: 90 }}><i style={{ width: `${Math.round(((GAME_XP_DAILY_CAP - gameXpRemainingToday) / GAME_XP_DAILY_CAP) * 100)}%` }} /></div>
-            {gameXpRemainingToday === 0 && <small className="text-muted">— hết trần, học để nhận thêm!</small>}
+            <span>Sữa Luyện tập hôm nay: <b>{GAME_XP_DAILY_CAP - practiceRemaining}/{GAME_XP_DAILY_CAP}</b></span>
+            <div className="book-bar" style={{ width: 90 }}><i style={{ width: `${Math.round(((GAME_XP_DAILY_CAP - practiceRemaining) / GAME_XP_DAILY_CAP) * 100)}%` }} /></div>
+            {practiceRemaining === 0 && <small className="text-muted">— hết trần hôm nay, quay lại ngày mai nhé!</small>}
           </div>
         </div>
         <div className="topic-cards-grid" style={{ maxWidth: 780, margin: '0 auto' }}>
