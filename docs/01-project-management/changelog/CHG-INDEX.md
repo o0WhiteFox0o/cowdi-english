@@ -11,17 +11,17 @@
 | `FT-02` | [PATH](CHG-PATH.md) | Lộ trình học, 3 nhóm người học & kiểm tra đầu vào | 11 | 2026-11-28 |
 | `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 32 | 2026-11-26 |
 | `FT-04` | [QUESTION](CHG-QUESTION.md) | Chất lượng ngân hàng câu hỏi | 5 | 2026-11-26 |
-| `FT-05` | [SCREEN](CHG-SCREEN.md) | Hệ thống Màn học (màn T/F, trộn 6 màn) | 19 | 2026-11-28 |
-| `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 5 | 2026-11-28 |
+| `FT-05` | [SCREEN](CHG-SCREEN.md) | Hệ thống Màn học (màn T/F, trộn 6 màn) | 21 | 2026-11-28 |
+| `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 6 | 2026-11-28 |
 | `FT-07` | [FLASHCARD](CHG-FLASHCARD.md) | Flashcard & từ vựng | 2 | 2026-11-26 |
 | `FT-08` | [PET](CHG-PET.md) | Pet: bộ sưu tập, hình ảnh, chuyển động, Pet Director | 47 | 2026-11-26 |
 | `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 36 | 2026-11-28 |
-| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 12 | 2026-11-28 |
+| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 13 | 2026-11-28 |
 | `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 2 | 2026-11-27 |
 | `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 14 | 2026-11-26 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
-| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 20 | 2026-11-28 |
-| `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 24 | 2026-11-28 |
+| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 21 | 2026-11-28 |
+| `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 25 | 2026-11-28 |
 <!-- COUNTS:END -->
 
 ## 2. Tài liệu được sửa gần nhất
@@ -30,80 +30,119 @@
 
 | Tài liệu | Sửa nội dung gần nhất | Người | Commit | Số lần sửa |
 |---|---|---|---|---|
-| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-28 | Sonny | `534e0b0` bổ sung documents | 24 |
-| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-28 | Sonny | `21fd56b` feat(screens): enable screenSystemV1 by default for public rollout and add go-li | 32 |
-| [02-requirements/RTM-COWDI.md](../../02-requirements/RTM-COWDI.md) | 2026-11-28 | Sonny | `572e2da` docs(screens): sync WS-11 progress, decisions and Phase 3-4b milestones on main | 16 |
-| [04-design/README.md](../../04-design/README.md) | 2026-11-28 | Sonny | `373dcce` docs+feat(story): use lesson.story as source of truth, add project style guide & | 9 |
-| [05-implementation/art/CHK-STORY-S2-IMAGES.md](../../05-implementation/art/CHK-STORY-S2-IMAGES.md) | 2026-11-28 | Sonny | `01200af` update Story | 1 |
-| [05-implementation/content/STD-LESSON-CONTENT-v1.0.md](../../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) | 2026-11-28 | Sonny | `0afddee` feat(screens): implement phase 4b (F-07, F-10, F-11, schema v1.1 & int-u1..u3 da | 3 |
-| [05-implementation/screen-system/README.md](../../05-implementation/screen-system/README.md) | 2026-11-28 | Sonny | `572e2da` docs(screens): sync WS-11 progress, decisions and Phase 3-4b milestones on main | 2 |
-| [05-implementation/TASK-SCREEN-SYSTEM.md](../../05-implementation/TASK-SCREEN-SYSTEM.md) | 2026-11-28 | Sonny | `21fd56b` feat(screens): enable screenSystemV1 by default for public rollout and add go-li | 11 |
-| [05-implementation/TASK-STORY-INTRO-S2.md](../../05-implementation/TASK-STORY-INTRO-S2.md) | 2026-11-28 | Sonny | `01200af` update Story | 1 |
+| [00-general/DOCP-COWDI-v2.0.md](../../00-general/DOCP-COWDI-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
+| [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
+| [00-general/GLO-ABBREVIATIONS.md](../../00-general/GLO-ABBREVIATIONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
+| [00-general/GLO-GENERAL.md](../../00-general/GLO-GENERAL.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [00-general/README.md](../../00-general/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
+| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 25 |
+| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
+| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 33 |
+| [01-project-management/PROC-ECONOMY-V2-ROLLOUT.md](../PROC-ECONOMY-V2-ROLLOUT.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [01-project-management/PROMPT-ECONOMY-V2-CLAUDE-CODE.md](../PROMPT-ECONOMY-V2-CLAUDE-CODE.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [01-project-management/README.md](../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 5 |
+| [01-project-management/SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md](../SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [02-requirements/README.md](../../02-requirements/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
+| [02-requirements/RTM-COWDI.md](../../02-requirements/RTM-COWDI.md) | 2026-11-28 | Sonny | `9280e97` upload document | 17 |
+| [02-requirements/SRS-ARENA-PVP-RULES-v1.0.md](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
+| [03-architecture/README.md](../../03-architecture/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md](../../04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [04-design/economy-v2/README.md](../../04-design/economy-v2/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [04-design/economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md](../../04-design/economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md](../../04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [04-design/economy-v2/SDD-ECONOMY-COSMETICS-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-COSMETICS-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [04-design/economy-v2/SDD-ECONOMY-ELEMENT-REVIEW-v1.0.md](../../04-design/economy-v2/SDD-ECONOMY-ELEMENT-REVIEW-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [04-design/economy-v2/SDD-ECONOMY-MONETIZATION-ROADMAP-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-MONETIZATION-ROADMAP-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md](../../04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [04-design/economy-v2/SDD-GACHA-v2.1.md](../../04-design/economy-v2/SDD-GACHA-v2.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [04-design/README.md](../../04-design/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 10 |
+| [04-design/SDD-ECONOMY-BATTLE-v2.1.md](../../04-design/SDD-ECONOMY-BATTLE-v2.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md](../../04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [04-design/SDD-PET-DIRECTOR-v1.1.md](../../04-design/SDD-PET-DIRECTOR-v1.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
+| [04-design/SDD-PET-MANAGEMENT-v1.0.md](../../04-design/SDD-PET-MANAGEMENT-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [04-design/SDD-PET-MOTION.md](../../04-design/SDD-PET-MOTION.md) | 2026-11-28 | Sonny | `9280e97` upload document | 7 |
+| [04-design/SDD-SCREEN-SYSTEM-v1.0.md](../../04-design/SDD-SCREEN-SYSTEM-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 5 |
+| [04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md](../../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/art/CHK-ART-UI-AUDIT.md](../../05-implementation/art/CHK-ART-UI-AUDIT.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/art/CHK-STORY-S2-IMAGES.md](../../05-implementation/art/CHK-STORY-S2-IMAGES.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md](../../05-implementation/art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/art/GDE-ART-WORKFLOW-v1.1.md](../../05-implementation/art/GDE-ART-WORKFLOW-v1.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/art/PROMPT-ART-BATCH-P1.md](../../05-implementation/art/PROMPT-ART-BATCH-P1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/art/prompts/PROMPT-ART-BLOCKS.md](../../05-implementation/art/prompts/PROMPT-ART-BLOCKS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/art/README.md](../../05-implementation/art/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/art/STD-ART-STYLE-v1.1.md](../../05-implementation/art/STD-ART-STYLE-v1.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/content/GDE-LESSON-UI-MAPPING.md](../../05-implementation/content/GDE-LESSON-UI-MAPPING.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/content/PROMPT-LESSON-CONTENT.md](../../05-implementation/content/PROMPT-LESSON-CONTENT.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/content/PROMPT-QUESTION-QA.md](../../05-implementation/content/PROMPT-QUESTION-QA.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/content/README.md](../../05-implementation/content/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/content/STD-LESSON-CONTENT-v1.0.md](../../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
+| [05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md](../../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/GDE-PET-MOTION-ADMIN.md](../../05-implementation/GDE-PET-MOTION-ADMIN.md) | 2026-11-28 | Sonny | `9280e97` upload document | 7 |
+| [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 9 |
+| [05-implementation/REG-UI-ICONS.md](../../05-implementation/REG-UI-ICONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/RPT-FRIENDS-SURVEY.md](../../05-implementation/RPT-FRIENDS-SURVEY.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/RPT-PET-DIRECTOR-SURVEY.md](../../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md](../../05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/screen-system/PROMPT-STORY-FALLBACK.md](../../05-implementation/screen-system/PROMPT-STORY-FALLBACK.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md](../../05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [05-implementation/screen-system/README.md](../../05-implementation/screen-system/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/TASK-FRIENDS.md](../../05-implementation/TASK-FRIENDS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [05-implementation/TASK-PET-DIRECTOR.md](../../05-implementation/TASK-PET-DIRECTOR.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
+| [05-implementation/TASK-SCREEN-SYSTEM.md](../../05-implementation/TASK-SCREEN-SYSTEM.md) | 2026-11-28 | Sonny | `9280e97` upload document | 12 |
+| [05-implementation/TASK-STORY-INTRO-S2.md](../../05-implementation/TASK-STORY-INTRO-S2.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [06-verification-validation/balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md](../../06-verification-validation/balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [06-verification-validation/README.md](../../06-verification-validation/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 5 |
+| [06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md](../../06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [07-deployment-operations/README.md](../../07-deployment-operations/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
+| [07-deployment-operations/RN-v2.1-2026-11-24.md](../../07-deployment-operations/RN-v2.1-2026-11-24.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [08-reports/README.md](../../08-reports/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [08-reports/RPT-ECONOMY-SHOP-PET-WALLET-WORK-2026-11-26.md](../../08-reports/RPT-ECONOMY-SHOP-PET-WALLET-WORK-2026-11-26.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
+| [09-references/README.md](../../09-references/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [README.md](../../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 15 |
+| [templates/README.md](../../templates/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
+| [README.md](../../../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 20 |
+| [TASK.md](../../../TASK.md) | 2026-11-28 | Sonny | `9280e97` upload document | 69 |
 | [02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md](../../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md) | 2026-11-27 | Trần Trọng Phúc | `6160ec6` feat(arena): implement PvP matchmaking, live friend room, 1:2 rewards, docs and  | 1 |
-| [02-requirements/SRS-ARENA-PVP-RULES-v1.0.md](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) | 2026-11-27 | Trần Trọng Phúc | `6160ec6` feat(arena): implement PvP matchmaking, live friend room, 1:2 rewards, docs and  | 1 |
 | [05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md](../../05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | 2026-11-27 | Trần Trọng Phúc | `067cc7e` docs(audit): add logic & infinite sync loop debugging section to GDE-SYSTEM-AUDI | 2 |
-| [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-27 | Sonny | `ecbfbcd` docs(screen-system): import 4-phase Screen System specs, survey and task plan | 8 |
 | [05-implementation/REG-PRACTICE-CARD-ARTWORK.md](../../05-implementation/REG-PRACTICE-CARD-ARTWORK.md) | 2026-11-27 | Trần Trọng Phúc | `b1cc934` chore(docs,ux): update IEEE doc register, TASK journal, card artworks, unit icon | 1 |
-| [05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md](../../05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md) | 2026-11-27 | Sonny | `ecbfbcd` docs(screen-system): import 4-phase Screen System specs, survey and task plan | 1 |
-| [06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md](../../06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md) | 2026-11-27 | Sonny | `597d303` feat(screen-system): implement Phase 1 registry, 6-screen mixer, 7 Focus screens | 1 |
-| [TASK.md](../../../TASK.md) | 2026-11-27 | Trần Trọng Phúc | `979db2c` feat(gacha): add gacha core, starter pull on invite, and filter incomplete-image | 68 |
-| [04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md](../../04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md) | 2026-11-26 | Sonny | `74535c1` feat(flashcard): implement Flashcard v1.4 audio UX, memory points, DB sync & tar | 1 |
-| [04-design/SDD-PET-DIRECTOR-v1.1.md](../../04-design/SDD-PET-DIRECTOR-v1.1.md) | 2026-11-26 | Sonny | `4648d29` docs(pet-director): sync SDD v1.1.1, TASK-PET-DIRECTOR, LOG-PROGRESS, REG-DOCUME | 3 |
 | [05-implementation/content/CHK-LESSON-REVIEW.md](../../05-implementation/content/CHK-LESSON-REVIEW.md) | 2026-11-26 | Sonny | `4a95c4c` docs: sync README, RTM, LOG-PROGRESS, REG-DOCUMENTS and content QA guides with m | 2 |
-| [05-implementation/content/README.md](../../05-implementation/content/README.md) | 2026-11-26 | Sonny | `4a95c4c` docs: sync README, RTM, LOG-PROGRESS, REG-DOCUMENTS and content QA guides with m | 2 |
 | [05-implementation/content/STD-QUESTION-QUALITY-v1.0.md](../../05-implementation/content/STD-QUESTION-QUALITY-v1.0.md) | 2026-11-26 | Sonny | `f66a981` docs(content): add STD-QUESTION-QUALITY v1.0 and GEMINI-QUESTION-QA (Q0) | 1 |
 | [05-implementation/RPT-FLASHCARD-SURVEY.md](../../05-implementation/RPT-FLASHCARD-SURVEY.md) | 2026-11-26 | Sonny | `74535c1` feat(flashcard): implement Flashcard v1.4 audio UX, memory points, DB sync & tar | 1 |
 | [05-implementation/TASK-FLASHCARD-v1.4.md](../../05-implementation/TASK-FLASHCARD-v1.4.md) | 2026-11-26 | Sonny | `74535c1` feat(flashcard): implement Flashcard v1.4 audio UX, memory points, DB sync & tar | 1 |
-| [05-implementation/TASK-PET-DIRECTOR.md](../../05-implementation/TASK-PET-DIRECTOR.md) | 2026-11-26 | Sonny | `4648d29` docs(pet-director): sync SDD v1.1.1, TASK-PET-DIRECTOR, LOG-PROGRESS, REG-DOCUME | 3 |
 | [06-verification-validation/RPT-QUESTION-AUDIT-2026-11-26.md](../../06-verification-validation/RPT-QUESTION-AUDIT-2026-11-26.md) | 2026-11-26 | Sonny | `4a95c4c` docs: sync README, RTM, LOG-PROGRESS, REG-DOCUMENTS and content QA guides with m | 4 |
-| [README.md](../../../README.md) | 2026-11-26 | Sonny | `4a95c4c` docs: sync README, RTM, LOG-PROGRESS, REG-DOCUMENTS and content QA guides with m | 19 |
-| [04-design/economy-v2/README.md](../../04-design/economy-v2/README.md) | 2026-11-25 | Sonny | `2c8174e` docs(friends): add SRS, task, referral notes and Step 0 survey report | 2 |
-| [04-design/SDD-PET-MANAGEMENT-v1.0.md](../../04-design/SDD-PET-MANAGEMENT-v1.0.md) | 2026-11-25 | Sonny | `eb40fb3` feat(pet-motion): fix API image 404 via /raw, add pet sprite cut/redraw suggesti | 2 |
-| [05-implementation/RPT-FRIENDS-SURVEY.md](../../05-implementation/RPT-FRIENDS-SURVEY.md) | 2026-11-25 | Sonny | `2c8174e` docs(friends): add SRS, task, referral notes and Step 0 survey report | 1 |
-| [05-implementation/RPT-PET-DIRECTOR-SURVEY.md](../../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) | 2026-11-25 | Sonny | `edccdaf` docs(pet-director): add SDD v1.1, survey report, plan and mockups | 1 |
-| [05-implementation/TASK-FRIENDS.md](../../05-implementation/TASK-FRIENDS.md) | 2026-11-25 | Sonny | `810d5c0` docs(friends): update SRS v1.1.1, TASK-FRIENDS, LOG-PROGRESS, REG-DOCUMENTS and  | 2 |
 | [07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md](../../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) | 2026-11-25 | Sonny | `8828455` docs(gacha): sync de-xuat-gacha-v2.md and TASK.md with REFERRAL-GACHA-TICKET v0. | 4 |
-| [01-project-management/README.md](../README.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 4 |
 | [01-project-management/SCMP-COWDI-v1.0.md](../SCMP-COWDI-v1.0.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
-| [01-project-management/SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md](../SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 1 |
-| [02-requirements/README.md](../../02-requirements/README.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 3 |
 | [02-requirements/SRS-LESSON-3-LEVELS-v1.0.md](../../02-requirements/SRS-LESSON-3-LEVELS-v1.0.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 1 |
 | [04-design/SDD-LEARNING-GROUPS-v2.0.md](../../04-design/SDD-LEARNING-GROUPS-v2.0.md) | 2026-11-24 | Sonny | `1744823` feat(onboarding): show PlacementTest first for new users, fallback to GroupPicke | 2 |
-| [05-implementation/art/CHK-ART-UI-AUDIT.md](../../05-implementation/art/CHK-ART-UI-AUDIT.md) | 2026-11-24 | Sonny | `7ecd492` docs(art): add Art Kit workflow guide and UI/art audit checklist | 1 |
-| [05-implementation/art/GDE-ART-WORKFLOW-v1.1.md](../../05-implementation/art/GDE-ART-WORKFLOW-v1.1.md) | 2026-11-24 | Sonny | `7ecd492` docs(art): add Art Kit workflow guide and UI/art audit checklist | 1 |
-| [05-implementation/art/README.md](../../05-implementation/art/README.md) | 2026-11-24 | Sonny | `7ecd492` docs(art): add Art Kit workflow guide and UI/art audit checklist | 2 |
-| [05-implementation/art/STD-ART-STYLE-v1.1.md](../../05-implementation/art/STD-ART-STYLE-v1.1.md) | 2026-11-24 | Sonny | `9b3bfa8` docs(art): add project-wide Art Bible & Art Kit v1.1 standard | 1 |
 | [05-implementation/content/TPL-EXAM.md](../../05-implementation/content/TPL-EXAM.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 1 |
 | [05-implementation/content/TPL-INTERMEDIATE.md](../../05-implementation/content/TPL-INTERMEDIATE.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 1 |
 | [05-implementation/content/TPL-STARTER.md](../../05-implementation/content/TPL-STARTER.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 1 |
 | [05-implementation/GDE-PET-IMAGES-v1.0.md](../../05-implementation/GDE-PET-IMAGES-v1.0.md) | 2026-11-24 | Sonny | `9b3bfa8` docs(art): add project-wide Art Bible & Art Kit v1.1 standard | 14 |
 | [05-implementation/REG-IMAGE-CATALOG.md](../../05-implementation/REG-IMAGE-CATALOG.md) | 2026-11-24 | Sonny | `9b3bfa8` docs(art): add project-wide Art Bible & Art Kit v1.1 standard | 3 |
-| [05-implementation/REG-UI-ICONS.md](../../05-implementation/REG-UI-ICONS.md) | 2026-11-24 | Sonny | `aba7d25` fix loi Account | 1 |
-| [06-verification-validation/README.md](../../06-verification-validation/README.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 4 |
 | [06-verification-validation/RPT-LESSON-CONTENT-2026-11-24.md](../../06-verification-validation/RPT-LESSON-CONTENT-2026-11-24.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 1 |
 | [06-verification-validation/STP-COWDI-v1.0.md](../../06-verification-validation/STP-COWDI-v1.0.md) | 2026-11-24 | Sonny | `30369fa` feat(content): upgrade int-u1 (greetings, family, colors, numbers) to contentVer | 4 |
-| [07-deployment-operations/README.md](../../07-deployment-operations/README.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 3 |
-| [07-deployment-operations/RN-v2.1-2026-11-24.md](../../07-deployment-operations/RN-v2.1-2026-11-24.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
-| [README.md](../../README.md) | 2026-11-24 | Sonny | `9b3bfa8` docs(art): add project-wide Art Bible & Art Kit v1.1 standard | 14 |
 | [templates/BUG-REPORT-TEMPLATE.md](../../templates/BUG-REPORT-TEMPLATE.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
 | [templates/CHANGE-REQUEST-TEMPLATE.md](../../templates/CHANGE-REQUEST-TEMPLATE.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
 | [templates/DEPLOYMENT-CHECKLIST-TEMPLATE.md](../../templates/DEPLOYMENT-CHECKLIST-TEMPLATE.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
-| [templates/README.md](../../templates/README.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 2 |
 | [templates/RISK-ISSUE-LOG-TEMPLATE.md](../../templates/RISK-ISSUE-LOG-TEMPLATE.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
 | [templates/SPRINT-REPORT-TEMPLATE.md](../../templates/SPRINT-REPORT-TEMPLATE.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
 | [00-general/GLO-ECONOMY-BATTLE-VI-EN.md](../../00-general/GLO-ECONOMY-BATTLE-VI-EN.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 1 |
-| [00-general/GLO-GENERAL.md](../../00-general/GLO-GENERAL.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [00-general/OVW-COWDI-v1.0.md](../../00-general/OVW-COWDI-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 12 |
 | [00-general/RPT-TECH-STANDARDS-2026-09.md](../../00-general/RPT-TECH-STANDARDS-2026-09.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [01-project-management/SPMP-ECONOMY-PET-v1.0.md](../SPMP-ECONOMY-PET-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [01-project-management/STRAT-GROWTH-v1.0.md](../STRAT-GROWTH-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [01-project-management/STRAT-SHARE-TACTICS-v1.0.md](../STRAT-SHARE-TACTICS-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
-| [03-architecture/README.md](../../03-architecture/README.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [03-architecture/RPT-IEEE-NESTJS-2026-09.md](../../03-architecture/RPT-IEEE-NESTJS-2026-09.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [03-architecture/RPT-SECURITY-2026-09.md](../../03-architecture/RPT-SECURITY-2026-09.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [04-design/ERD-COWDI-v1.0.md](../../04-design/ERD-COWDI-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [04-design/SDD-DUEL-BATTLE-v1.0.md](../../04-design/SDD-DUEL-BATTLE-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
-| [04-design/SDD-ECONOMY-BATTLE-v2.1.md](../../04-design/SDD-ECONOMY-BATTLE-v2.1.md) | 2026-11-23 | Trần Trọng Phúc | `afc4f52` docs(economy-v2): setup documentation, Antigravity skills, TASK.md, and sync v2  | 2 |
 | [04-design/SDD-GAME-PET-v1.0.md](../../04-design/SDD-GAME-PET-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [04-design/SDD-INVITE-v1.0.md](../../04-design/SDD-INVITE-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [04-design/SDD-PET-INTERACTION-v1.0.md](../../04-design/SDD-PET-INTERACTION-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
@@ -118,11 +157,9 @@
 | [06-verification-validation/RPT-EVALUATION-2026-04-24.md](../../06-verification-validation/RPT-EVALUATION-2026-04-24.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 7 |
 | [06-verification-validation/RPT-SCORING-2026-04-23.md](../../06-verification-validation/RPT-SCORING-2026-04-23.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [07-deployment-operations/GDE-DEPLOY-PUSH-v1.0.md](../../07-deployment-operations/GDE-DEPLOY-PUSH-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
-| [08-reports/README.md](../../08-reports/README.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [08-reports/RPT-PROJECT-2026-04-27.md](../../08-reports/RPT-PROJECT-2026-04-27.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [08-reports/RPT-ROADMAP-2026-03-17.md](../../08-reports/RPT-ROADMAP-2026-03-17.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [08-reports/RPT-SEO-2026-09.md](../../08-reports/RPT-SEO-2026-09.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
-| [09-references/README.md](../../09-references/README.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [09-references/REF-BRAIN-MEMORY.md](../../09-references/REF-BRAIN-MEMORY.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [templates/RELEASE-NOTES-TEMPLATE.md](../../templates/RELEASE-NOTES-TEMPLATE.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [templates/SRS-TEMPLATE.md](../../templates/SRS-TEMPLATE.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
@@ -133,53 +170,22 @@
 | [templates/SPMP-TEMPLATE.md](../../templates/SPMP-TEMPLATE.md) | 2026-11-21 | Trần Trọng Phúc | `4a62536` feat: organize IEEE documentation framework, add kawaii subtopic stickers, and c | 1 |
 | [templates/STP-TEMPLATE.md](../../templates/STP-TEMPLATE.md) | 2026-11-21 | Trần Trọng Phúc | `4a62536` feat: organize IEEE documentation framework, add kawaii subtopic stickers, and c | 1 |
 | [templates/TEST-REPORT-TEMPLATE.md](../../templates/TEST-REPORT-TEMPLATE.md) | 2026-11-21 | Trần Trọng Phúc | `4a62536` feat: organize IEEE documentation framework, add kawaii subtopic stickers, and c | 1 |
-| [00-general/DOCP-COWDI-v2.0.md](../../00-general/DOCP-COWDI-v2.0.md) | — | — | chưa commit | 0 |
-| [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | — | — | chưa commit | 0 |
-| [00-general/GLO-ABBREVIATIONS.md](../../00-general/GLO-ABBREVIATIONS.md) | — | — | chưa commit | 0 |
-| [00-general/README.md](../../00-general/README.md) | — | — | chưa commit | 0 |
-| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | — | — | chưa commit | 0 |
-| [01-project-management/PROC-ECONOMY-V2-ROLLOUT.md](../PROC-ECONOMY-V2-ROLLOUT.md) | — | — | chưa commit | 0 |
-| [01-project-management/PROMPT-ECONOMY-V2-CLAUDE-CODE.md](../PROMPT-ECONOMY-V2-CLAUDE-CODE.md) | — | — | chưa commit | 0 |
-| [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md](../../04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md](../../04-design/economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md](../../04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/SDD-ECONOMY-COSMETICS-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-COSMETICS-v2.0.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/SDD-ECONOMY-ELEMENT-REVIEW-v1.0.md](../../04-design/economy-v2/SDD-ECONOMY-ELEMENT-REVIEW-v1.0.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/SDD-ECONOMY-MONETIZATION-ROADMAP-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-MONETIZATION-ROADMAP-v2.0.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md](../../04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md) | — | — | chưa commit | 0 |
-| [04-design/economy-v2/SDD-GACHA-v2.1.md](../../04-design/economy-v2/SDD-GACHA-v2.1.md) | — | — | chưa commit | 0 |
-| [04-design/SDD-PET-MOTION.md](../../04-design/SDD-PET-MOTION.md) | — | — | chưa commit | 0 |
-| [04-design/SDD-SCREEN-SYSTEM-v1.0.md](../../04-design/SDD-SCREEN-SYSTEM-v1.0.md) | — | — | chưa commit | 0 |
-| [04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md](../../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md) | — | — | chưa commit | 0 |
-| [05-implementation/art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md](../../05-implementation/art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md) | — | — | chưa commit | 0 |
-| [05-implementation/art/PROMPT-ART-BATCH-P1.md](../../05-implementation/art/PROMPT-ART-BATCH-P1.md) | — | — | chưa commit | 0 |
-| [05-implementation/art/prompts/PROMPT-ART-BLOCKS.md](../../05-implementation/art/prompts/PROMPT-ART-BLOCKS.md) | — | — | chưa commit | 0 |
-| [05-implementation/content/GDE-LESSON-UI-MAPPING.md](../../05-implementation/content/GDE-LESSON-UI-MAPPING.md) | — | — | chưa commit | 0 |
-| [05-implementation/content/PROMPT-LESSON-CONTENT.md](../../05-implementation/content/PROMPT-LESSON-CONTENT.md) | — | — | chưa commit | 0 |
-| [05-implementation/content/PROMPT-QUESTION-QA.md](../../05-implementation/content/PROMPT-QUESTION-QA.md) | — | — | chưa commit | 0 |
-| [05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md](../../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) | — | — | chưa commit | 0 |
-| [05-implementation/GDE-PET-MOTION-ADMIN.md](../../05-implementation/GDE-PET-MOTION-ADMIN.md) | — | — | chưa commit | 0 |
-| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) | — | — | chưa commit | 0 |
-| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) | — | — | chưa commit | 0 |
-| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) | — | — | chưa commit | 0 |
-| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) | — | — | chưa commit | 0 |
-| [05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md](../../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | — | — | chưa commit | 0 |
-| [05-implementation/screen-system/PROMPT-STORY-FALLBACK.md](../../05-implementation/screen-system/PROMPT-STORY-FALLBACK.md) | — | — | chưa commit | 0 |
-| [05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md](../../05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md) | — | — | chưa commit | 0 |
-| [06-verification-validation/balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md](../../06-verification-validation/balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md) | — | — | chưa commit | 0 |
-| [08-reports/RPT-ECONOMY-SHOP-PET-WALLET-WORK-2026-11-26.md](../../08-reports/RPT-ECONOMY-SHOP-PET-WALLET-WORK-2026-11-26.md) | — | — | chưa commit | 0 |
 <!-- DOCS:END -->
 
 ## 3. Theo ngày (mới nhất ở trên)
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **273** · Từ **2026-03-13** đến **2026-11-28** · Người đóng góp: Sonny (191), Trần Trọng Phúc (60), Larry Ng (22)
+> Số commit: **279** · Từ **2026-03-13** đến **2026-11-28** · Người đóng góp: Sonny (197), Trần Trọng Phúc (60), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Sửa lỗi | fix end-of-screen freeze, clarify pass goal with completion modal, and rebuild deploy.zip | `2569604` |
+| 2026-11-28 | Sonny | [STORY](CHG-STORY.md) | Sửa lỗi | render real Legendary pet from storyBoss.pet_id with true element & non-blocking mist | `96c2646` |
+| 2026-11-28 | Sonny | [ARENA](CHG-ARENA.md) | revert | restore F06FogBoss & arena.css from main and rebuild deploy.zip | `0187025` |
+| 2026-11-28 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for beginner screens fix | `71ec345` |
+| 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Sửa lỗi | fix checkpoint, pattern-fill, focus mode and bring picture lessons into friendly screens | `5bb8756` |
+| 2026-11-28 | Sonny | [DOCS](CHG-DOCS.md) | — | upload document | `9280e97` |
 | 2026-11-28 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip with session resume, map/summary UI fixes & art prompt docs | `e9f6e7c` |
 | 2026-11-28 | Sonny | [ART](CHG-ART.md) | Tài liệu | export 170 batch AI image prompts (Markdown + CSV) for P1 missing assets | `42eb1f2` |
 | 2026-11-28 | Sonny | [PATH](CHG-PATH.md) | Giao diện | remove redundant explanation hints from unit headers | `1ed8aa3` |

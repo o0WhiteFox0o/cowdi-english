@@ -22,10 +22,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **12** · Từ **2026-04-20** đến **2026-11-28** · Người đóng góp: Sonny (6), Trần Trọng Phúc (6)
+> Số commit: **13** · Từ **2026-04-20** đến **2026-11-28** · Người đóng góp: Sonny (7), Trần Trọng Phúc (6)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-28 | Sonny | revert | restore F06FogBoss & arena.css from main and rebuild deploy.zip | `0187025` |
 | 2026-11-28 | Sonny | Tính năng | fix duel quiz audio/labels, add pet facing confirmation & upgrade admin portal | `e0b6b5e` |
 | 2026-11-27 | Trần Trọng Phúc | Tính năng | optimize mobile 1-screen combat & result UI, show pet skill HUD above HP | `371bcdc` |
 | 2026-11-27 | Trần Trọng Phúc | Tính năng | implement PvP matchmaking, live friend room, 1:2 rewards, docs and TASK | `6160ec6` |

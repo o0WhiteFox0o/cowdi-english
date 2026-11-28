@@ -71,7 +71,7 @@
 ### FT-05 · SCREEN — Hệ thống Màn học
 - **Là gì:** mỗi bài học chơi thành 6 màn; 8 màn T (sách) + 11 màn F (trò chơi); luật trộn theo nhóm; sao ★ & Sữa; trang admin `/admin/screens`; thống kê ẩn danh.
 - **Code chính:** `src/features/lesson/screens/`, `src/data/config/screens.js`, `shared/lesson-stars.js`, `shared/screen-scenarios.js`, `src/admin/screens/`, `server/routes/screens.js`.
-- **Tài liệu:** Thiết kế [SDD-SCREEN-SYSTEM-v1.0](../04-design/SDD-SCREEN-SYSTEM-v1.0.md) · Gói giao việc 4 đợt [screen-system/README](../05-implementation/screen-system/README.md) (`PROMPT-SCREEN-SYSTEM-PHASE1..4`) · Khảo sát [RPT-SCREEN-SYSTEM-SURVEY](../05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md) · Kế hoạch [TASK-SCREEN-SYSTEM](../05-implementation/TASK-SCREEN-SYSTEM.md) · Báo cáo [RPT-SCREEN-COVERAGE-2026-11-27](../06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md)
+- **Tài liệu:** Thiết kế [SDD-SCREEN-SYSTEM-v1.0](../04-design/SDD-SCREEN-SYSTEM-v1.0.md) · Gói giao việc 4 đợt [screen-system/README](../05-implementation/screen-system/README.md) (`PROMPT-SCREEN-SYSTEM-PHASE1..4`) · Khảo sát [RPT-SCREEN-SYSTEM-SURVEY](../05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md) · Kế hoạch [TASK-SCREEN-SYSTEM](../05-implementation/TASK-SCREEN-SYSTEM.md) · Báo cáo [RPT-SCREEN-COVERAGE-2026-11-27](../06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md), [RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28](../06-verification-validation/RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md)
 
 <a id="ft-06"></a>
 ### FT-06 · STORY — Kịch bản dẫn nhập & cốt truyện

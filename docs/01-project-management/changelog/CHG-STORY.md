@@ -21,10 +21,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **5** · Từ **2026-11-28** đến **2026-11-28** · Người đóng góp: Sonny (5)
+> Số commit: **6** · Từ **2026-11-28** đến **2026-11-28** · Người đóng góp: Sonny (6)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-28 | Sonny | Sửa lỗi | render real Legendary pet from storyBoss.pet_id with true element & non-blocking mist | `96c2646` |
 | 2026-11-28 | Sonny | Tính năng + Tài liệu | use lesson.story as source of truth, add project style guide & update 12 lessons + 3 golden templates | `373dcce` |
 | 2026-11-28 | Sonny | Sửa lỗi | separate story/dialogue/scene/region-boss data, en-US TTS, stable shuffle & validate:levels | `0b22edd` |
 | 2026-11-28 | Sonny | Tính năng | redesign StageIntro hero, 2-line route grid, boss bar & yellow CTA (U1-U8) | `f7c7841` |

@@ -12,6 +12,7 @@
 
 | Ngày | Người | Mốc / thay đổi chính | Tài liệu / commit |
 |---|---|---|---|
+| 2026-11-28 | Sonny + Antigravity | Sửa màn Mới học Starter (`P0/P1`, `D1–D7`, Focus mode, nav 1 tab, đưa 12 bài S1–S3 vào 6 màn F), khôi phục Boss `F-06` nguyên bản + sửa hiện đúng Pet Legendary & hệ nguyên tố, vá lỗi treo cuối màn `F-08` + popup hoàn thành, chạy E2E Chrome thật **12/12 PASS** | `5bb8756`, `0187025`, `96c2646`, `2569604`, [RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28](../../06-verification-validation/RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md) |
 | 2026-11-28 | Sonny | Lưu tiến trình 6 màn để học tiếp đúng màn đang dở; sửa mic/TTS trên điện thoại (F-04, F-10, T-06, F-05) | `6d26243`, `7569da9` |
 | 2026-11-28 | Sonny | **Go-Live**: bật `screenSystemV1` mặc định cho toàn bộ người dùng (giữ công tắc tắt khẩn cấp) | `21fd56b` |
 | 2026-11-28 | Sonny | Đợt 4a + 4b: đủ 11/11 màn F (F-02, F-04, F-05, F-07, F-10, F-11), thống kê ẩn danh, schema v1.1 | `3002163`, `0afddee`, gộp `1cbc9fb`, `285ba12` |
@@ -24,10 +25,12 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **19** · Từ **2026-11-27** đến **2026-11-28** · Người đóng góp: Sonny (19)
+> Số commit: **21** · Từ **2026-11-27** đến **2026-11-28** · Người đóng góp: Sonny (21)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-28 | Sonny | Sửa lỗi | fix end-of-screen freeze, clarify pass goal with completion modal, and rebuild deploy.zip | `2569604` |
+| 2026-11-28 | Sonny | Sửa lỗi | fix checkpoint, pattern-fill, focus mode and bring picture lessons into friendly screens | `5bb8756` |
 | 2026-11-28 | Sonny | Sửa lỗi | persist 6-screen progress in localStorage to resume at current screen + retry current screen | `6d26243` |
 | 2026-11-28 | Sonny | Sửa lỗi | add onend interim scoring, TTS/mic watchdogs & stop controls across F-04/F-10/T-06/F-05/Practice/Vocab | `7569da9` |
 | 2026-11-28 | Sonny | Tính năng | arena battlefield in F-06, fix white-on-white btn & 404 region art, 5-format placement test | `e6cdb04` |
