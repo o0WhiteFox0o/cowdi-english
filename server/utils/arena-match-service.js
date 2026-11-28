@@ -4,7 +4,7 @@
 // ============================================================
 
 import pool from '../config/database.js';
-import { ARENA_CONFIG, PET_BATTLE_DATA } from '../../shared/game-config.js';
+import { ARENA_CONFIG, PET_BATTLE_DATA, ticketsEnforced } from '../../shared/game-config.js';
 import { simulateBattle } from '../../shared/battle-engine.js';
 import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { grantMilkLedger, getWallet } from './wallet.js';
@@ -94,6 +94,38 @@ export async function getPracticeMilkRemainingToday(userId, db = pool) {
   return Math.max(0, PRACTICE_DAILY_CAP - earned);
 }
 
+async function buildExistingMatchResponse(matchRow, db) {
+  const [qRows] = await db.execute(
+    'SELECT question_index, question_json, answered_at_ms FROM arena_match_questions WHERE match_id = ? ORDER BY question_index ASC',
+    [matchRow.id]
+  );
+  const nextRow = qRows.find((r) => r.answered_at_ms == null) || qRows[0] || null;
+  const firstQuestion = nextRow ? parseJSON(nextRow.question_json, null) : null;
+  const myPetSnap = parseJSON(matchRow.challenger_pet_json, { speciesId: 'cowdi', evolution: 0, skills: {} });
+  const oppPetSnap = parseJSON(matchRow.opponent_pet_json, { speciesId: 'mushroom', evolution: 0, skills: {} });
+  const deadlineIso = matchRow.deadline_at instanceof Date
+    ? matchRow.deadline_at.toISOString()
+    : (matchRow.deadline_at ? new Date(matchRow.deadline_at).toISOString() : null);
+
+  return {
+    matchId: Number(matchRow.id),
+    mode: matchRow.mode || 'ranked',
+    hasTicket: Boolean(matchRow.has_ticket),
+    isBot: Boolean(matchRow.is_bot),
+    totalQuestions: qRows.length || 10,
+    myPetSnapshot: myPetSnap,
+    opponent: {
+      userId: matchRow.opponent_id ? Number(matchRow.opponent_id) : null,
+      displayName: matchRow.is_bot ? 'Đối thủ Cowdi' : 'Bạn bè',
+      isBot: Boolean(matchRow.is_bot),
+      petSnapshot: oppPetSnap,
+    },
+    question: firstQuestion,
+    deadlineAt: deadlineIso,
+    idempotent: true,
+  };
+}
+
 /**
  * POST /api/arena/match/start
  */
@@ -101,11 +133,24 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
   const mode = ['ranked', 'friend', 'practice'].includes(params.mode) ? params.mode : 'ranked';
   const enforceTickets = params.enforceTickets !== undefined
     ? Boolean(params.enforceTickets)
-    : (ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false);
+    : ticketsEnforced();
   const petInstanceId = params.petInstanceId || null;
   const friendRoomId = params.friendRoomId || null;
   const category = params.category || 'all';
+  const clientRequestId = (typeof params.clientRequestId === 'string' && params.clientRequestId.trim())
+    ? params.clientRequestId.trim().slice(0, 64)
+    : null;
   const questionCount = mode === 'practice' ? 15 : 10;
+
+  if (clientRequestId) {
+    const [[existing]] = await db.execute(
+      'SELECT * FROM arena_matches WHERE challenger_id = ? AND client_request_id = ? LIMIT 1',
+      [userId, clientRequestId]
+    );
+    if (existing) {
+      return buildExistingMatchResponse(existing, db);
+    }
+  }
 
   const myPetSnap = await loadUserPetSnapshotFromDb(userId, petInstanceId, db);
   const profile = await ensureArenaProfile(userId, db);
@@ -199,8 +244,8 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
       `INSERT INTO arena_matches
          (challenger_id, opponent_id, is_bot, has_ticket, winner,
           challenger_score, opponent_score, challenger_lp_delta, opponent_lp_delta, reward_milk,
-          season_id, mode, status, deadline_at, challenger_pet_json, opponent_pet_json, bot_answers_json, friend_room_id)
-       VALUES (?, ?, ?, ?, 'pending', 0, 0, 0, 0, 0, ?, ?, 'pending', ?, ?, ?, ?, ?)`,
+          season_id, mode, status, deadline_at, challenger_pet_json, opponent_pet_json, bot_answers_json, friend_room_id, client_request_id)
+       VALUES (?, ?, ?, ?, 'pending', 0, 0, 0, 0, 0, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`,
       [
         userId,
         opponentId,
@@ -213,6 +258,7 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
         JSON.stringify(opponent.petSnapshot),
         JSON.stringify(botAnswers),
         friendRoomId,
+        clientRequestId,
       ]
     );
 
@@ -226,21 +272,28 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
       );
     }
 
+    // Gộp 10-15 câu thành 1 câu INSERT nhiều dòng để transaction ngắn lại
+    const qPlaceholders = [];
+    const qValues = [];
     for (let i = 0; i < rawQuestions.length; i++) {
       const q = rawQuestions[i];
       const sanitized = sanitizeQuestionForClient(q, i);
+      qPlaceholders.push('(?, ?, ?, ?, ?, ?)');
+      qValues.push(
+        matchId,
+        i,
+        JSON.stringify(sanitized),
+        Number(q.correct ?? 0),
+        q.category || 'vocabulary',
+        i === 0 ? nowMs : null
+      );
+    }
+    if (qPlaceholders.length > 0) {
       await conn.execute(
         `INSERT INTO arena_match_questions
            (match_id, question_index, question_json, correct_index, category, served_at_ms)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [
-          matchId,
-          i,
-          JSON.stringify(sanitized),
-          Number(q.correct ?? 0),
-          q.category || 'vocabulary',
-          i === 0 ? nowMs : null,
-        ]
+         VALUES ${qPlaceholders.join(', ')}`,
+        qValues
       );
     }
 
@@ -260,6 +313,15 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
     };
   } catch (err) {
     await conn.rollback();
+    if (clientRequestId && (err?.code === 'ER_DUP_ENTRY' || err?.errno === 1062)) {
+      const [[existing]] = await db.execute(
+        'SELECT * FROM arena_matches WHERE challenger_id = ? AND client_request_id = ? LIMIT 1',
+        [userId, clientRequestId]
+      );
+      if (existing) {
+        return buildExistingMatchResponse(existing, db);
+      }
+    }
     throw err;
   } finally {
     conn.release();
@@ -564,7 +626,7 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
       `UPDATE arena_matches
        SET status = ?, winner = ?, challenger_score = ?, opponent_score = ?,
            challenger_lp_delta = ?, opponent_lp_delta = ?, reward_milk = ?,
-           battle_log = ?, finished_at = NOW()
+           battle_log = ?, finished_at = UTC_TIMESTAMP()
        WHERE id = ?`,
       [
         nextStatus,
@@ -620,7 +682,7 @@ export async function cleanupExpiredArenaMatches(db = pool) {
      FROM arena_matches
      WHERE status = 'pending'
        AND deadline_at IS NOT NULL
-       AND deadline_at < DATE_SUB(NOW(), INTERVAL 60 SECOND)
+       AND deadline_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 60 SECOND)
      LIMIT 50`
   );
   let settled = 0;

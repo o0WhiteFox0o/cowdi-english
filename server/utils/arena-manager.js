@@ -4,7 +4,7 @@
 // ============================================================
 
 import pool from '../config/database.js';
-import { ARENA_CONFIG, PET_BATTLE_DATA, PET_SKILLS } from '../../shared/game-config.js';
+import { ARENA_CONFIG, PET_BATTLE_DATA, PET_SKILLS, ticketsEnforced } from '../../shared/game-config.js';
 import { simulateBattle, resolveSnapshot, computeStats } from '../../shared/battle-engine.js';
 import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { getIsoWeekString } from './wallet.js';
@@ -655,7 +655,7 @@ export async function submitArenaMatch(params, db = pool) {
     const curLp = Number(lockedRow?.lp ?? profile.lp ?? 0);
     const curWins = Number(lockedRow?.wins_this_week ?? profile.winsThisWeek ?? 0);
 
-    const ticketCost = (useTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) ? 1 : 0;
+    const ticketCost = (useTicket && ticketsEnforced()) ? 1 : 0;
     const winInc = (winner === 'challenger' && useTicket) ? 1 : 0;
     const newLp = Math.max(0, curLp + chLpDelta);
     const newTier = getTierFromLp(newLp);
@@ -1017,6 +1017,49 @@ async function loadPlayerArenaSnap(userId, fallbackSnap = null, db = pool) {
 }
 
 /**
+ * Trừ 1 vé ngay khi phòng đấu 2 người bắt đầu (cả hai bên, idempotent qua wallet_ledger).
+ * Ghi ledger 'arena_ticket' -1 với ref_id = `${roomId}:${userId}` (INSERT IGNORE, không trừ 2 lần).
+ */
+export async function chargeFriendRoomTickets(room, db = pool, { forceEnforce = false } = {}) {
+  if (!room?.hasTicket || (!forceEnforce && !ticketsEnforced())) return;
+  if (typeof db?.getConnection !== 'function') return;
+
+  const conn = await db.getConnection();
+  try {
+    await conn.beginTransaction();
+    const userIds = [room.challenger?.userId, room.opponent?.userId]
+      .map(Number)
+      .filter((id) => Number.isInteger(id) && id > 0);
+
+    for (const uid of userIds) {
+      await ensureArenaProfile(uid, conn);
+      await conn.execute(
+        'SELECT tickets FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+        [uid]
+      );
+      const refId = `${room.roomId}:${uid}`;
+      const [ins] = await conn.execute(
+        `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+         VALUES (?, 'arena_ticket', -1, 'arena_friend_room_start', ?)`,
+        [uid, refId]
+      );
+      if (ins?.affectedRows > 0) {
+        await conn.execute(
+          'UPDATE arena_profiles SET tickets = GREATEST(0, tickets - 1) WHERE user_id = ?',
+          [uid]
+        );
+      }
+    }
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+}
+
+/**
  * Tạo phòng đấu đồng bộ 2 người ngay khi ghép cặp hàng đợi thành công.
  */
 export async function createMatchedFriendRoom(challengerEntry, opponentEntry, db = pool) {
@@ -1027,7 +1070,7 @@ export async function createMatchedFriendRoom(challengerEntry, opponentEntry, db
   const candFull = await loadPlayerArenaSnap(challengerEntry.userId, challengerEntry.petSnapshot, db);
   const selfFull = await loadPlayerArenaSnap(opponentEntry.userId, opponentEntry.petSnapshot, db);
 
-  arenaFriendRooms.set(matchedRoomId, {
+  const room = {
     roomId: matchedRoomId,
     hasTicket: true,
     status: 'accepted',
@@ -1045,7 +1088,9 @@ export async function createMatchedFriendRoom(challengerEntry, opponentEntry, db
     version: 1,
     createdAt: now,
     updatedAt: now,
-  });
+  };
+  arenaFriendRooms.set(matchedRoomId, room);
+  await chargeFriendRoomTickets(room, db);
 
   return {
     roomId: matchedRoomId,
@@ -1071,7 +1116,7 @@ export async function createFriendRoom({ userId, friendId, hasTicket, quizData, 
   const opponent = await loadPlayerArenaSnap(oppId, null, db);
 
   const useTicket = Boolean(hasTicket);
-  const enforceTickets = ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false;
+  const enforceTickets = ticketsEnforced();
   if (useTicket) {
     if (enforceTickets && challenger.tickets <= 0) {
       throw new Error('Bạn không đủ vé đấu để tạo trận có thưởng.');
@@ -1326,7 +1371,7 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
   }
 
   const oppSnap = await loadPlayerArenaSnap(userId, petSnapshot, db);
-  if (room.hasTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false && oppSnap.tickets <= 0) {
+  if (room.hasTicket && ticketsEnforced() && oppSnap.tickets <= 0) {
     throw new Error('Bạn không đủ vé để tham gia trận đấu 1 vé.');
   }
   const nowMs = Date.now();
@@ -1334,6 +1379,7 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
   room.opponent = { ...oppSnap, answers: [], times: [], servedAt: [nowMs], answeredCount: 0, submitted: false };
   room.status = 'accepted';
   bumpRoom(room, nowMs);
+  await chargeFriendRoomTickets(room, db);
   if (_realtimeHooks.onInviteClosed) {
     try {
       _realtimeHooks.onInviteClosed({
@@ -1429,7 +1475,8 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
         'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
         [player.userId]
       );
-      const ticketCost = (room.hasTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) ? 1 : 0;
+      // Vé đã trừ ngay khi phòng bắt đầu; lúc forfeit không trừ lại và không hoàn vé
+      const ticketCost = 0;
       const winInc = (isWinner && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
@@ -1617,7 +1664,8 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
         'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
         [player.userId]
       );
-      const ticketCost = (room.hasTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) ? 1 : 0;
+      // Vé đã trừ ngay khi phòng bắt đầu; lúc forfeit không trừ lại và không hoàn vé
+      const ticketCost = 0;
       const winInc = (isWinner && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
@@ -1710,4 +1758,49 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
   } finally {
     conn.release();
   }
+}
+
+/**
+ * Truy cập raw room trong RAM (chỉ dùng cho server/realtime/friend-room.js).
+ */
+export function getFriendRoomRaw(roomId) {
+  return arenaFriendRooms.get(roomId) || null;
+}
+
+/**
+ * Kiểm tra userId đã trả lời câu `questionIndex` trong phòng chưa (chống chấm 2 lần).
+ */
+export function hasAnsweredFriendRoomQuestion(roomId, userId, questionIndex) {
+  const room = arenaFriendRooms.get(roomId);
+  if (!room) return false;
+  const uid = Number(userId);
+  const sideObj = Number(room.challenger.userId) === uid
+    ? room.challenger
+    : Number(room.opponent.userId) === uid
+      ? room.opponent
+      : null;
+  if (!sideObj) return false;
+  const idx = Number(questionIndex);
+  return Array.isArray(sideObj.answers) && sideObj.answers[idx] !== undefined;
+}
+
+/**
+ * Chốt trận đấu 2 người bằng toàn bộ đáp án thật đã chấm trên server (chỉ thưởng 1 lần).
+ */
+export async function finalizeFriendRoomMatch(roomId, db = pool) {
+  const room = arenaFriendRooms.get(roomId);
+  if (!room) throw new Error('Phòng đấu không tồn tại hoặc đã hết hạn.');
+  if (room.status === 'completed' && room.result) {
+    return room.result;
+  }
+  const chId = Number(room.challenger.userId);
+  const oppId = Number(room.opponent.userId);
+  const chAnswers = Array.isArray(room.challenger.answers) ? room.challenger.answers : [];
+  const chTimes = Array.isArray(room.challenger.times) ? room.challenger.times : [];
+  const oppAnswers = Array.isArray(room.opponent.answers) ? room.opponent.answers : [];
+  const oppTimes = Array.isArray(room.opponent.times) ? room.opponent.times : [];
+
+  await submitFriendRoomAnswers(roomId, chId, { answers: chAnswers, times: chTimes }, db);
+  const finalState = await submitFriendRoomAnswers(roomId, oppId, { answers: oppAnswers, times: oppTimes }, db);
+  return finalState.result;
 }

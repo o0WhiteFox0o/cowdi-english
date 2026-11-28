@@ -17,7 +17,7 @@ import { useSocketStatus, useRealtime, emitWithAck } from '../../lib/realtime';
 import { safeJson, formatArenaError, fetchWithRetry, makeClientRequestId } from '../../utils/safeJson';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
-import { ARENA_CONFIG, BATTLE, PET_SKILLS } from '../../../shared/game-config.js';
+import { ARENA_CONFIG, BATTLE, PET_SKILLS, ticketsEnforced } from '../../../shared/game-config.js';
 import '../../styles/arena.css';
 
 // ── League definitions (D15: 6 bậc LP) ──────────────────────────────────────
@@ -482,6 +482,15 @@ export default function DuelPage() {
   mySideRef.current = arenaMatch?.mySide || 'challenger';
   quizStartTimeRef.current = quizStartTime;
 
+  // Join room 'lobby:arena' khi ở /duel để nhận matchmaking:stats; rời khi unmount
+  useEffect(() => {
+    if (socketStatus !== 'connected') return undefined;
+    emitWithAck('lobby:join').catch(() => {});
+    return () => {
+      emitWithAck('lobby:leave').catch(() => {});
+    };
+  }, [socketStatus]);
+
   // Đồng bộ lời mời thách đấu bạn bè qua Socket.IO (chỉ gọi REST 1 lần khi vào lobby / resync)
   const fetchIncomingLobby = useCallback(async () => {
     try {
@@ -595,7 +604,140 @@ export default function DuelPage() {
     }
   }
 
-  // Poll real-time từng câu khi đang đấu trong Phòng Bạn bè (1,2s/lần, ?since=<version>, tạm dừng khi đang chờ nộp bài)
+  // Helper áp dụng kết quả phòng 2 người (dùng chung cho socket room:result & REST fallback)
+  const applyFriendRoomResult = useCallback((finalResult) => {
+    if (!finalResult) return;
+    const isCh = (mySideRef.current || 'challenger') === 'challenger';
+    const isWin = finalResult.winner === (mySideRef.current || 'challenger');
+    const isDraw = finalResult.winner === 'draw';
+    const br = finalResult.battleResult || {};
+    const myBr = isCh ? br.challenger : br.opponent;
+    const oppBr = isCh ? br.opponent : br.challenger;
+    const myHpPct = Math.round((myBr?.hpPct ?? 1) * 100);
+    const theirHpPct = Math.round((oppBr?.hpPct ?? 1) * 100);
+    const myProfile = isCh ? finalResult.challengerProfile : finalResult.opponentProfile;
+    const rewardMilk = isCh ? (finalResult.challengerRewardMilk || 0) : (finalResult.opponentRewardMilk || 0);
+    const lpDelta = isCh ? (finalResult.challengerLpDelta || 0) : (finalResult.opponentLpDelta || 0);
+
+    setMyHp(myHpPct);
+    setOpponentHp(theirHpPct);
+    if (myProfile) setArenaProfile(myProfile);
+    setActiveFriendRoomId(null);
+    setWaitingStepSync(false);
+    setWaitingFriendFinish(false);
+    if (finalResult.forfeitedBy) {
+      const iForfeited = Number(finalResult.forfeitedBy) === Number(user?.id);
+      if (!iForfeited) {
+        showToast('Đối thủ đã rời trận — Bạn chiến thắng!', 'success');
+      }
+    }
+    setResult({
+      mode: 'arena',
+      matchId: finalResult.matchId,
+      myScore: isCh ? finalResult.challengerScore : finalResult.opponentScore,
+      theirScore: isCh ? finalResult.opponentScore : finalResult.challengerScore,
+      myTime: Math.floor((Date.now() - (quizStartTimeRef.current || Date.now())) / 1000),
+      theirTime: Math.round((oppBr?.totalTimeMs || 0) / 1000),
+      myHpPct,
+      theirHpPct,
+      rewardMilk,
+      lpDelta,
+      hasTicket: finalResult.hasTicket,
+      isBot: false,
+      isWin,
+      isDraw,
+      battleLog: br.log || [],
+      total: questionsLenRef.current,
+    });
+    setMode('result');
+    if (rewardMilk > 0) addXP(rewardMilk);
+    play(isWin ? 'duelWin' : isDraw ? 'celebration' : 'duelLose');
+  }, [user?.id, showToast, addXP, play]);
+
+  useRealtime('room:state', (room) => {
+    if (!room || !activeFriendRoomId || room.roomId !== activeFriendRoomId) return;
+    if (room.version != null) roomVersionRef.current = Number(room.version) || 0;
+    const isCh = (room.mySide || mySideRef.current || 'challenger') === 'challenger';
+    const oppObj = isCh ? room.opponent : room.challenger;
+    setOppAnsweredCount(oppObj?.answeredCount || 0);
+    if ((room.liveBattle?.settledCount || 0) > 0) {
+      setMyHp(isCh ? room.liveBattle.challengerHpPct : room.liveBattle.opponentHpPct);
+      setOpponentHp(isCh ? room.liveBattle.opponentHpPct : room.liveBattle.challengerHpPct);
+    }
+    if (Number.isInteger(room.currentIndex) && room.currentIndex !== currentQRef.current) {
+      setCurrentQ(room.currentIndex);
+      setSelectedOption(null);
+      setWaitingStepSync(false);
+      setQuestionStartTime(Date.now());
+    }
+    if (room.status === 'completed' && room.result) {
+      applyFriendRoomResult(room.result);
+    }
+  });
+
+  useRealtime('room:question', (payload) => {
+    if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
+    const nextIdx = Number(payload?.index);
+    if (Number.isInteger(nextIdx) && nextIdx !== currentQRef.current) {
+      setCurrentQ(nextIdx);
+      setSelectedOption(null);
+      setWaitingStepSync(false);
+      setQuestionStartTime(Date.now());
+    }
+  });
+
+  useRealtime('room:progress', (payload) => {
+    if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
+    if (payload?.side && payload.side !== mySideRef.current) {
+      setOppAnsweredCount((prev) => Math.max(prev, (Number(payload.index) || 0) + 1));
+    }
+  });
+
+  useRealtime('room:round', (payload) => {
+    if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
+    const isCh = (mySideRef.current || 'challenger') === 'challenger';
+    if (payload?.hp) {
+      setMyHp(isCh ? payload.hp.challenger : payload.hp.opponent);
+      setOpponentHp(isCh ? payload.hp.opponent : payload.hp.challenger);
+    }
+    const lr = payload?.lastRound;
+    const oppHitMe = lr && (isCh ? lr.opponentCorrect : lr.challengerCorrect);
+    setWaitingStepSync(false);
+    if (oppHitMe) {
+      setBattleAnim('attack-opponent');
+      dispatch('battle_attack', { target: 'opp' });
+      play('battleAttack');
+      setTimeout(() => {
+        setBattleAnim('damage-mine');
+        dispatch('battle_hit', { target: 'mine' });
+        play('battleDamage');
+        setTimeout(() => setBattleAnim(null), 400);
+      }, 250);
+    }
+  });
+
+  useRealtime('room:opponent_reconnecting', (payload) => {
+    if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
+    if (payload?.side && payload.side !== mySideRef.current) {
+      showToast('Đối thủ đang mất kết nối, giữ chỗ 20 giây…', 'warning');
+    }
+  });
+
+  useRealtime('room:opponent_reconnected', (payload) => {
+    if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
+    if (payload?.side && payload.side !== mySideRef.current) {
+      showToast('Đối thủ đã kết nối lại!', 'info');
+    }
+  });
+
+  useRealtime('room:result', (payload) => {
+    if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
+    if (payload?.result) {
+      applyFriendRoomResult(payload.result);
+    }
+  });
+
+  // Poll dự phòng chỉ chạy khi socket KHÔNG kết nối
   const syncLiveFriendRoom = useCallback(async () => {
     if (!activeFriendRoomId) return true;
     const sinceParam = roomVersionRef.current ? `?since=${roomVersionRef.current}` : '';
@@ -709,7 +851,7 @@ export default function DuelPage() {
   usePoll(syncLiveFriendRoom, {
     interval: 1200,
     maxInterval: 10000,
-    enabled: mode === 'arena' && Boolean(activeFriendRoomId) && !waitingFriendFinish,
+    enabled: mode === 'arena' && Boolean(activeFriendRoomId) && !waitingFriendFinish && socketStatus !== 'connected',
   });
 
   // ── Enter Synchronized Friend Room Match ───────────────────
@@ -723,6 +865,9 @@ export default function DuelPage() {
     const quiz = Array.isArray(room.quizData) ? room.quizData : [];
 
     setActiveFriendRoomId(room.roomId);
+    if (socketStatus === 'connected') {
+      emitWithAck('room:join', { roomId: room.roomId }).catch(() => {});
+    }
     setOppAnsweredCount(0);
     setWaitingFriendFinish(false);
     setWaitingStepSync(false);
@@ -793,8 +938,8 @@ export default function DuelPage() {
   // ── Start Arena v2 Matchmaking (Ghép cặp 10-15s / Mời bạn / Luyện tập AI) ──
   async function startArenaMatch(useTicket = true, friendId = null, friendName = 'Bạn bè') {
     if (matchmaking) return;
-    // Tạm ẩn check vé khi test (mở lại cùng ARENA_CONFIG.TICKETS.ENFORCE_TICKETS = true)
-    if (ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS === true && useTicket && (arenaProfile?.tickets || 0) <= 0) {
+    // Dùng helper ticketsEnforced()
+    if (ticketsEnforced() && useTicket && (arenaProfile?.tickets || 0) <= 0) {
       showToast('Bạn đã hết vé đấu! Hãy học bài mới để nhận thêm vé hoặc Luyện tập AI.', 'warning');
       return;
     }
@@ -1001,7 +1146,7 @@ export default function DuelPage() {
         const initialQuestions = new Array(totalQ).fill(null);
         if (startData.question) initialQuestions[0] = startData.question;
 
-        if (useTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) {
+        if (useTicket && ticketsEnforced()) {
           setArenaProfile((prev) => prev ? { ...prev, tickets: Math.max(0, (prev.tickets || 0) - 1) } : prev);
         }
 
@@ -1267,33 +1412,50 @@ export default function DuelPage() {
     // Nếu đang ở Phòng Bạn bè đồng bộ -> gửi lựa chọn (choice) lên server chấm
     if (mode === 'arena' && activeFriendRoomId) {
       setWaitingStepSync(true);
-      try {
-        const res = await authFetch(`/api/arena/friend-room/${encodeURIComponent(activeFriendRoomId)}/answer`, {
-          method: 'POST',
-          body: JSON.stringify({
-            questionIndex: currentQ,
-            choice: optionIdx,
-          }),
+      if (socketStatus === 'connected') {
+        const ack = await emitWithAck('room:answer', {
+          roomId: activeFriendRoomId,
+          index: currentQ,
+          choice: optionIdx,
         });
-        const d = res.ok ? await res.json() : null;
-        const r = d?.room;
-        if (r) {
-          const isCh = (r.mySide || arenaMatch?.mySide || 'challenger') === 'challenger';
-          const oppObj = isCh ? r.opponent : r.challenger;
-          setOppAnsweredCount(oppObj?.answeredCount || 0);
-          const settled = r.liveBattle?.settledCount || 0;
-          if (settled > 0) {
-            setMyHp(isCh ? r.liveBattle.challengerHpPct : r.liveBattle.opponentHpPct);
-            setOpponentHp(isCh ? r.liveBattle.opponentHpPct : r.liveBattle.challengerHpPct);
-          }
-          if (r.liveBattle?.lastRound && r.liveBattle.lastRound.q === currentQ + 1) {
-            isCorrect = isCh
-              ? Boolean(r.liveBattle.lastRound.challengerCorrect)
-              : Boolean(r.liveBattle.lastRound.opponentCorrect);
-          }
+        if (!ack.ok && ack.error !== 'duplicate') {
+          // Fallback REST nếu ack lỗi tạm thời
+          try {
+            await authFetch(`/api/arena/friend-room/${encodeURIComponent(activeFriendRoomId)}/answer`, {
+              method: 'POST',
+              body: JSON.stringify({ questionIndex: currentQ, choice: optionIdx }),
+            });
+          } catch { /* ignore */ }
         }
-      } catch {
-        // ignore network blip
+      } else {
+        try {
+          const res = await authFetch(`/api/arena/friend-room/${encodeURIComponent(activeFriendRoomId)}/answer`, {
+            method: 'POST',
+            body: JSON.stringify({
+              questionIndex: currentQ,
+              choice: optionIdx,
+            }),
+          });
+          const d = res.ok ? await res.json() : null;
+          const r = d?.room;
+          if (r) {
+            const isCh = (r.mySide || arenaMatch?.mySide || 'challenger') === 'challenger';
+            const oppObj = isCh ? r.opponent : r.challenger;
+            setOppAnsweredCount(oppObj?.answeredCount || 0);
+            const settled = r.liveBattle?.settledCount || 0;
+            if (settled > 0) {
+              setMyHp(isCh ? r.liveBattle.challengerHpPct : r.liveBattle.opponentHpPct);
+              setOpponentHp(isCh ? r.liveBattle.opponentHpPct : r.liveBattle.challengerHpPct);
+            }
+            if (r.liveBattle?.lastRound && r.liveBattle.lastRound.q === currentQ + 1) {
+              isCorrect = isCh
+                ? Boolean(r.liveBattle.lastRound.challengerCorrect)
+                : Boolean(r.liveBattle.lastRound.opponentCorrect);
+            }
+          }
+        } catch {
+          // ignore network blip
+        }
       }
     }
 

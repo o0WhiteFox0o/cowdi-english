@@ -450,6 +450,13 @@ export const ARENA_CONFIG = deepFreeze({
   },
 });
 
+/**
+ * Kiểm tra có đang bật luật trừ/yêu cầu vé Đấu trường hay không.
+ */
+export function ticketsEnforced() {
+  return ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS === true;
+}
+
 // Kỹ năng kích hoạt tự động theo 5 loại trigger (v0.2) cho 23 pet
 export const PET_SKILLS = deepFreeze({
   cowdi: {

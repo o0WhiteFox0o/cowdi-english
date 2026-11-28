@@ -1,5 +1,5 @@
 import pool from '../config/database.js';
-import { ARENA_CONFIG } from '../../shared/game-config.js';
+import { ARENA_CONFIG, ticketsEnforced } from '../../shared/game-config.js';
 import { ensureArenaProfile, createMatchedFriendRoom } from '../utils/arena-manager.js';
 import { loadUserPetSnapshotFromDb } from '../utils/arena-match-service.js';
 
@@ -40,7 +40,7 @@ function broadcastStats(io, force = false) {
   if (!force && count === _lastStatsCount && now - _lastStatsEmitAt < STATS_THROTTLE_MS * 2) return;
   _lastStatsEmitAt = now;
   _lastStatsCount = count;
-  io.emit('matchmaking:stats', { waitingCount: count });
+  io.to('lobby:arena').emit('matchmaking:stats', { waitingCount: count });
 }
 
 function ensureLoop(io) {
@@ -164,8 +164,16 @@ export function register(io, socket) {
   const userId = Number(socket.data.userId);
   ensureLoop(io);
 
-  // Gửi ngay số người đang tìm trận cho tab vừa kết nối
-  socket.emit('matchmaking:stats', getMatchmakingStats());
+  socket.on('lobby:join', (_payload, ack) => {
+    socket.join('lobby:arena');
+    socket.emit('matchmaking:stats', getMatchmakingStats());
+    if (typeof ack === 'function') ack({ ok: true, data: getMatchmakingStats() });
+  });
+
+  socket.on('lobby:leave', (_payload, ack) => {
+    socket.leave('lobby:arena');
+    if (typeof ack === 'function') ack({ ok: true });
+  });
 
   socket.on('matchmaking:join', async (payload = {}, ack) => {
     const reply = (res) => { if (typeof ack === 'function') ack(res); };
@@ -177,7 +185,7 @@ export function register(io, socket) {
 
     try {
       const profile = await ensureArenaProfile(userId, pool);
-      if (ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS === true && (profile.tickets || 0) <= 0) {
+      if (ticketsEnforced() && (profile.tickets || 0) <= 0) {
         reply({ ok: false, error: 'no_tickets' });
         return;
       }
