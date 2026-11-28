@@ -664,6 +664,13 @@ export default function DuelPage() {
       setMyHp(isCh ? room.liveBattle.challengerHpPct : room.liveBattle.opponentHpPct);
       setOpponentHp(isCh ? room.liveBattle.opponentHpPct : room.liveBattle.challengerHpPct);
     }
+    if (room.question && Number.isInteger(room.currentIndex)) {
+      setQuestions((prev) => {
+        const next = Array.isArray(prev) ? [...prev] : [];
+        next[room.currentIndex] = room.question;
+        return next;
+      });
+    }
     if (Number.isInteger(room.currentIndex) && room.currentIndex !== currentQRef.current) {
       setCurrentQ(room.currentIndex);
       setSelectedOption(null);
@@ -675,9 +682,23 @@ export default function DuelPage() {
     }
   });
 
+  useRealtime('room:countdown', (payload) => {
+    if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
+    const sec = Math.max(1, Number(payload?.seconds) || 3);
+    setPvpCountdown(sec);
+  });
+
   useRealtime('room:question', (payload) => {
     if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
     const nextIdx = Number(payload?.index);
+    setPvpCountdown(null);
+    if (payload?.question && Number.isInteger(nextIdx)) {
+      setQuestions((prev) => {
+        const next = Array.isArray(prev) ? [...prev] : [];
+        next[nextIdx] = payload.question;
+        return next;
+      });
+    }
     if (Number.isInteger(nextIdx) && nextIdx !== currentQRef.current) {
       setCurrentQ(nextIdx);
       setSelectedOption(null);

@@ -1247,7 +1247,7 @@ export function getFriendRoomState(roomId, userId) {
 /**
  * Lưu đáp án từng câu và tính ngay % HP real-time khi cả 2 bên đã qua cùng câu đó.
  */
-export function submitFriendRoomStep(roomId, userId, { questionIndex, choice }) {
+export function submitFriendRoomStep(roomId, userId, { questionIndex, choice, socketMode = false }) {
   const room = arenaFriendRooms.get(roomId);
   if (!room) throw new Error('Phòng đấu không tồn tại hoặc đã hết hạn.');
   if (room.status !== 'accepted' && room.status !== 'completed') {
@@ -1277,7 +1277,8 @@ export function submitFriendRoomStep(roomId, userId, { questionIndex, choice }) 
   const rawElapsed = Math.max(0, nowMs - servedMs);
   const grace = Math.min(300, Math.max(0, rawElapsed - 200));
   const computedTimeMs = target.servedAt[idx] ? Math.max(200, rawElapsed - grace) : 3500;
-  if (idx + 1 < room.quizData.length && !target.servedAt[idx + 1]) {
+  // Chỉ đặt sẵn servedAt câu sau cho luồng REST fallback; phòng Socket.IO do startRound ghi đè
+  if (!socketMode && idx + 1 < room.quizData.length && !target.servedAt[idx + 1]) {
     target.servedAt[idx + 1] = nowMs;
   }
 
@@ -1521,8 +1522,8 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
     const [matchInsert] = await conn.execute(
       `INSERT INTO arena_matches
          (challenger_id, opponent_id, is_bot, has_ticket, winner, challenger_score, opponent_score,
-          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, battle_log)
-       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, friend_room_id, battle_log)
+       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         room.challenger.userId,
         room.opponent.userId,
@@ -1534,6 +1535,7 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
         oppLpDelta,
         chMilk,
         chProfile.seasonId || 'season_1',
+        room.roomId,
         JSON.stringify([{ type: 'forfeit', forfeitedBy: uid }]),
       ]
     );
@@ -1712,8 +1714,8 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
     const [matchInsert] = await conn.execute(
       `INSERT INTO arena_matches
          (challenger_id, opponent_id, is_bot, has_ticket, winner, challenger_score, opponent_score,
-          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, battle_log)
-       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, friend_room_id, battle_log)
+       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         room.challenger.userId,
         room.opponent.userId,
@@ -1725,6 +1727,7 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
         oppLpDelta,
         chMilk,
         chProfile.seasonId || 'season_1',
+        room.roomId,
         JSON.stringify(battleResult.log),
       ]
     );
@@ -1803,4 +1806,62 @@ export async function finalizeFriendRoomMatch(roomId, db = pool) {
   await submitFriendRoomAnswers(roomId, chId, { answers: chAnswers, times: chTimes }, db);
   const finalState = await submitFriendRoomAnswers(roomId, oppId, { answers: oppAnswers, times: oppTimes }, db);
   return finalState.result;
+}
+
+/**
+ * Job lúc khởi động server:
+ * Hoàn vé cho các dòng ledger 'arena_friend_room_start' trong 30 phút gần nhất
+ * nhưng chưa có bản ghi arena_matches tương ứng (do server restart giữa trận).
+ */
+export async function refundOrphanedFriendRoomTickets(db = pool) {
+  let refunded = 0;
+  try {
+    const [rows] = await db.execute(
+      `SELECT user_id, ref_id
+       FROM wallet_ledger
+       WHERE currency = 'arena_ticket'
+         AND amount = -1
+         AND reason = 'arena_friend_room_start'
+         AND created_at >= DATE_SUB(NOW(), INTERVAL 30 MINUTE)`
+    );
+    if (!Array.isArray(rows) || rows.length === 0) {
+      console.log('[arena-startup] Hoàn vé phòng treo: 0 vé');
+      return 0;
+    }
+
+    for (const row of rows) {
+      const refId = String(row.ref_id || '');
+      const sepIdx = refId.lastIndexOf(':');
+      if (sepIdx <= 0) continue;
+      const roomId = refId.slice(0, sepIdx);
+      const userId = Number(row.user_id);
+      if (!roomId || !Number.isInteger(userId) || userId <= 0) continue;
+      if (arenaFriendRooms.has(roomId)) continue;
+
+      const [[matchRow]] = await db.execute(
+        'SELECT id FROM arena_matches WHERE friend_room_id = ? LIMIT 1',
+        [roomId]
+      );
+      if (matchRow) continue;
+
+      const refundRef = `refund:${roomId}:${userId}`;
+      const [ins] = await db.execute(
+        `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+         VALUES (?, 'arena_ticket', 1, 'arena_room_refund', ?)`,
+        [userId, refundRef]
+      );
+      if (ins?.affectedRows > 0) {
+        await db.execute(
+          'UPDATE arena_profiles SET tickets = tickets + 1 WHERE user_id = ?',
+          [userId]
+        );
+        refunded += 1;
+      }
+    }
+    console.log(`[arena-startup] Hoàn vé phòng treo: ${refunded} vé`);
+    return refunded;
+  } catch (err) {
+    console.warn('[arena-startup] refundOrphanedFriendRoomTickets warning:', err?.message || err);
+    return refunded;
+  }
 }

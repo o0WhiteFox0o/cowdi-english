@@ -23,6 +23,7 @@ import pool from './config/database.js';
 import { startReminderJob } from './jobs/reminder.js';
 import { startScheduleJob } from './jobs/schedule-reminder.js';
 import { startArenaCleanupJob } from './jobs/arena-cleanup.js';
+import { refundOrphanedFriendRoomTickets } from './utils/arena-manager.js';
 import { isPushReady } from './config/push.js';
 import { attachRealtime, getRealtimeStats } from './realtime/index.js';
 
@@ -139,6 +140,7 @@ async function start() {
   try {
     await pool.query('SELECT 1'); // kiểm tra kết nối DB
     console.log('✅ Database kết nối thành công');
+    await refundOrphanedFriendRoomTickets();
     const httpServer = http.createServer(app);
     attachRealtime(httpServer);
     httpServer.listen(PORT, () => {

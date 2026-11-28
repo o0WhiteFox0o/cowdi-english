@@ -8,16 +8,22 @@ import {
   forfeitFriendRoom,
 } from '../utils/arena-manager.js';
 
+let JOIN_WAIT_MS = 10000;
+let COUNTDOWN_MS = 3000;
 let ROUND_DURATION_MS = 15000;
 let RECONNECT_GRACE_MS = 20000;
 
 // Cho phép test ghi đè thời gian chờ (không dùng trong production)
-export function setFriendRoomTimings({ roundMs, reconnectGraceMs } = {}) {
+export function setFriendRoomTimings({ joinWaitMs, countdownMs, roundMs, reconnectGraceMs } = {}) {
+  if (Number.isFinite(joinWaitMs) && joinWaitMs > 0) JOIN_WAIT_MS = joinWaitMs;
+  if (Number.isFinite(countdownMs) && countdownMs >= 0) COUNTDOWN_MS = countdownMs;
   if (Number.isFinite(roundMs) && roundMs > 0) ROUND_DURATION_MS = roundMs;
   if (Number.isFinite(reconnectGraceMs) && reconnectGraceMs > 0) RECONNECT_GRACE_MS = reconnectGraceMs;
 }
 
 export function resetFriendRoomTimings() {
+  JOIN_WAIT_MS = 10000;
+  COUNTDOWN_MS = 3000;
   ROUND_DURATION_MS = 15000;
   RECONNECT_GRACE_MS = 20000;
 }
@@ -27,6 +33,8 @@ const _runtimes = new Map();
 
 export function clearFriendRoomRuntimes() {
   for (const rt of _runtimes.values()) {
+    if (rt.joinWaitTimer) clearTimeout(rt.joinWaitTimer);
+    if (rt.countdownTimer) clearTimeout(rt.countdownTimer);
     if (rt.roundTimer) clearTimeout(rt.roundTimer);
     if (rt.reconnectTimers.challenger) clearTimeout(rt.reconnectTimers.challenger);
     if (rt.reconnectTimers.opponent) clearTimeout(rt.reconnectTimers.opponent);
@@ -41,10 +49,14 @@ function getOrCreateRuntime(roomId) {
       roomId,
       currentIndex: 0,
       roundDeadlineAt: null,
+      joinWaitTimer: null,
+      countdownTimer: null,
+      countdownEndsAt: null,
       roundTimer: null,
       roundStarted: false,
       settlingIndex: -1,
       finalizing: false,
+      joinedSides: { challenger: false, opponent: false },
       sockets: { challenger: null, opponent: null },
       reconnectTimers: { challenger: null, opponent: null },
     };
@@ -66,13 +78,106 @@ function getPublicQuestion(room, index) {
   };
 }
 
+/**
+ * Tạo state gọn cho room:state / room:join (KHÔNG gửi cả quizData, chỉ gửi câu hiện tại).
+ */
+function buildSocketRoomState(room, rt, userId) {
+  const base = getFriendRoomState(room.roomId, userId);
+  const { quizData, ...rest } = base;
+  return {
+    ...rest,
+    totalQuestions: Array.isArray(quizData) ? quizData.length : 0,
+    currentIndex: rt.currentIndex,
+    deadlineAt: rt.roundDeadlineAt,
+    countdownEndsAt: rt.countdownEndsAt,
+    question: rt.roundStarted ? getPublicQuestion(room, rt.currentIndex) : null,
+  };
+}
+
 function cleanupRuntime(roomId) {
   const rt = _runtimes.get(roomId);
   if (!rt) return;
+  if (rt.joinWaitTimer) clearTimeout(rt.joinWaitTimer);
+  if (rt.countdownTimer) clearTimeout(rt.countdownTimer);
   if (rt.roundTimer) clearTimeout(rt.roundTimer);
   if (rt.reconnectTimers.challenger) clearTimeout(rt.reconnectTimers.challenger);
   if (rt.reconnectTimers.opponent) clearTimeout(rt.reconnectTimers.opponent);
   _runtimes.delete(roomId);
+}
+
+function scheduleReconnectForfeit(io, roomId, side, db = pool) {
+  const room = getFriendRoomRaw(roomId);
+  const rt = _runtimes.get(roomId);
+  if (!room || !rt || room.status !== 'accepted') return;
+
+  const missingUid = side === 'challenger'
+    ? Number(room.challenger.userId)
+    : Number(room.opponent.userId);
+
+  io.to(`room:${roomId}`).emit('room:opponent_reconnecting', {
+    roomId,
+    side,
+    graceMs: RECONNECT_GRACE_MS,
+  });
+
+  if (rt.reconnectTimers[side]) clearTimeout(rt.reconnectTimers[side]);
+  rt.reconnectTimers[side] = setTimeout(async () => {
+    const latestRoom = getFriendRoomRaw(roomId);
+    const latestRt = _runtimes.get(roomId);
+    if (!latestRoom || !latestRt || latestRoom.status !== 'accepted') return;
+    if (latestRt.sockets[side]) return;
+
+    try {
+      const forfeitedState = await forfeitFriendRoom(roomId, missingUid, db);
+      io.to(`room:${roomId}`).emit('room:result', {
+        roomId,
+        result: forfeitedState.result,
+      });
+    } catch (err) {
+      console.error('[friend-room] reconnect timeout forfeit error:', err?.message || err);
+    } finally {
+      cleanupRuntime(roomId);
+    }
+  }, RECONNECT_GRACE_MS);
+  if (typeof rt.reconnectTimers[side].unref === 'function') {
+    rt.reconnectTimers[side].unref();
+  }
+}
+
+function beginCountdownAndStart(io, roomId, db = pool) {
+  const room = getFriendRoomRaw(roomId);
+  const rt = _runtimes.get(roomId);
+  if (!room || !rt || room.status !== 'accepted') return;
+  if (rt.roundStarted || rt.countdownTimer) return;
+
+  if (rt.joinWaitTimer) {
+    clearTimeout(rt.joinWaitTimer);
+    rt.joinWaitTimer = null;
+  }
+
+  const startsAt = Date.now() + COUNTDOWN_MS;
+  rt.countdownEndsAt = startsAt;
+  io.to(`room:${roomId}`).emit('room:countdown', {
+    roomId,
+    seconds: Math.ceil(COUNTDOWN_MS / 1000),
+    startsAt,
+  });
+
+  const fireStart = () => {
+    rt.countdownTimer = null;
+    rt.countdownEndsAt = null;
+    const curRoom = getFriendRoomRaw(roomId);
+    if (!curRoom || curRoom.status !== 'accepted' || rt.roundStarted) return;
+    rt.roundStarted = true;
+    startRound(io, roomId, 0, db);
+  };
+
+  if (COUNTDOWN_MS === 0) {
+    fireStart();
+  } else {
+    rt.countdownTimer = setTimeout(fireStart, COUNTDOWN_MS);
+    if (typeof rt.countdownTimer.unref === 'function') rt.countdownTimer.unref();
+  }
 }
 
 function startRound(io, roomId, index, db = pool) {
@@ -88,11 +193,12 @@ function startRound(io, roomId, index, db = pool) {
     rt.roundTimer = null;
   }
 
+  // Chỉ startRound được ghi servedAt[index] (luôn ghi đè, không giữ giá trị cũ)
   const now = Date.now();
   if (!Array.isArray(room.challenger.servedAt)) room.challenger.servedAt = [];
   if (!Array.isArray(room.opponent.servedAt)) room.opponent.servedAt = [];
-  if (!room.challenger.servedAt[index]) room.challenger.servedAt[index] = now;
-  if (!room.opponent.servedAt[index]) room.opponent.servedAt[index] = now;
+  room.challenger.servedAt[index] = now;
+  room.opponent.servedAt[index] = now;
 
   rt.currentIndex = index;
   rt.roundDeadlineAt = now + ROUND_DURATION_MS;
@@ -119,10 +225,10 @@ async function onRoundTimeout(io, roomId, index, db = pool) {
   if (rt.currentIndex !== index) return;
 
   if (room.challenger.answers?.[index] === undefined) {
-    submitFriendRoomStep(roomId, room.challenger.userId, { questionIndex: index, choice: -1 });
+    submitFriendRoomStep(roomId, room.challenger.userId, { questionIndex: index, choice: -1, socketMode: true });
   }
   if (room.opponent.answers?.[index] === undefined) {
-    submitFriendRoomStep(roomId, room.opponent.userId, { questionIndex: index, choice: -1 });
+    submitFriendRoomStep(roomId, room.opponent.userId, { questionIndex: index, choice: -1, socketMode: true });
   }
   await settleRoundAndAdvance(io, roomId, index, db);
 }
@@ -177,7 +283,7 @@ async function settleRoundAndAdvance(io, roomId, index, db = pool) {
 }
 
 /**
- * Module phòng đấu 2 người qua Socket.IO (đồng hồ 15s trên server, giữ chỗ 20s khi rớt mạng).
+ * Module phòng đấu 2 người qua Socket.IO (chờ cả 2 room:join tối đa 10s, countdown 3s, mỗi câu 15s, giữ chỗ 20s).
  */
 export function register(io, socket) {
   const userId = Number(socket.data.userId);
@@ -208,6 +314,7 @@ export function register(io, socket) {
 
     socket.join(`room:${roomId}`);
     rt.sockets[side] = socket.id;
+    rt.joinedSides[side] = true;
 
     // Huỷ timer xử thua nếu người chơi quay lại trong vòng 20 giây
     if (rt.reconnectTimers[side]) {
@@ -216,18 +323,26 @@ export function register(io, socket) {
       socket.to(`room:${roomId}`).emit('room:opponent_reconnected', { roomId, side });
     }
 
-    // Bắt đầu đồng hồ lượt 0 nếu trận vừa mở và chưa chạy
-    if (room.status === 'accepted' && !rt.roundStarted) {
-      rt.roundStarted = true;
-      startRound(io, roomId, 0, pool);
+    if (room.status === 'accepted' && !rt.roundStarted && !rt.countdownTimer) {
+      if (rt.joinedSides.challenger && rt.joinedSides.opponent) {
+        beginCountdownAndStart(io, roomId, pool);
+      } else if (!rt.joinWaitTimer) {
+        // Chờ bên kia room:join tối đa 10s; quá 10s chưa vào -> xử như rớt mạng (giữ chỗ 20s rồi forfeit)
+        const missingSide = side === 'challenger' ? 'opponent' : 'challenger';
+        rt.joinWaitTimer = setTimeout(() => {
+          rt.joinWaitTimer = null;
+          const curRoom = getFriendRoomRaw(roomId);
+          const curRt = _runtimes.get(roomId);
+          if (!curRoom || !curRt || curRoom.status !== 'accepted') return;
+          if (!curRt.joinedSides[missingSide]) {
+            scheduleReconnectForfeit(io, roomId, missingSide, pool);
+          }
+        }, JOIN_WAIT_MS);
+        if (typeof rt.joinWaitTimer.unref === 'function') rt.joinWaitTimer.unref();
+      }
     }
 
-    const state = {
-      ...getFriendRoomState(roomId, userId),
-      currentIndex: rt.currentIndex,
-      deadlineAt: rt.roundDeadlineAt,
-      question: getPublicQuestion(room, rt.currentIndex),
-    };
+    const state = buildSocketRoomState(room, rt, userId);
     socket.emit('room:state', state);
     reply({ ok: true, data: { room: state } });
   });
@@ -236,7 +351,8 @@ export function register(io, socket) {
     const reply = (res) => { if (typeof ack === 'function') ack(res); };
     const roomId = String(payload?.roomId || '').trim();
     const room = getFriendRoomRaw(roomId);
-    if (!room) {
+    const rt = _runtimes.get(roomId);
+    if (!room || !rt) {
       reply({ ok: false, error: 'room_not_found' });
       return;
     }
@@ -254,8 +370,15 @@ export function register(io, socket) {
     const side = isChallenger ? 'challenger' : 'opponent';
 
     const idx = Number(payload?.index);
-    if (!Number.isInteger(idx) || idx < 0 || idx >= (room.quizData?.length || 0)) {
-      reply({ ok: false, error: 'invalid_question_index' });
+    const now = Date.now();
+    if (
+      !rt.roundStarted ||
+      !Number.isInteger(idx) ||
+      idx !== rt.currentIndex ||
+      !rt.roundDeadlineAt ||
+      now > rt.roundDeadlineAt + 300
+    ) {
+      reply({ ok: false, error: 'not_current_question' });
       return;
     }
 
@@ -266,7 +389,7 @@ export function register(io, socket) {
     }
 
     const choice = Number.isInteger(payload?.choice) ? payload.choice : -1;
-    submitFriendRoomStep(roomId, userId, { questionIndex: idx, choice });
+    submitFriendRoomStep(roomId, userId, { questionIndex: idx, choice, socketMode: true });
     reply({ ok: true, data: { index: idx } });
 
     // Chỉ báo đối thủ là bên này đã trả lời — không lộ đúng/sai trước khi lượt chốt
@@ -315,39 +438,7 @@ export function register(io, socket) {
       const room = getFriendRoomRaw(roomId);
       if (!room || room.status !== 'accepted') continue;
 
-      const disconnectedUid = side === 'challenger'
-        ? Number(room.challenger.userId)
-        : Number(room.opponent.userId);
-
-      // Báo cho đối thủ biết bên này đang kết nối lại (giữ chỗ 20 giây, đồng hồ vẫn chạy)
-      io.to(`room:${roomId}`).emit('room:opponent_reconnecting', {
-        roomId,
-        side,
-        graceMs: RECONNECT_GRACE_MS,
-      });
-
-      if (rt.reconnectTimers[side]) clearTimeout(rt.reconnectTimers[side]);
-      rt.reconnectTimers[side] = setTimeout(async () => {
-        const latestRoom = getFriendRoomRaw(roomId);
-        const latestRt = _runtimes.get(roomId);
-        if (!latestRoom || !latestRt || latestRoom.status !== 'accepted') return;
-        if (latestRt.sockets[side]) return; // đã quay lại kịp
-
-        try {
-          const forfeitedState = await forfeitFriendRoom(roomId, disconnectedUid, pool);
-          io.to(`room:${roomId}`).emit('room:result', {
-            roomId,
-            result: forfeitedState.result,
-          });
-        } catch (err) {
-          console.error('[friend-room] reconnect timeout forfeit error:', err?.message || err);
-        } finally {
-          cleanupRuntime(roomId);
-        }
-      }, RECONNECT_GRACE_MS);
-      if (typeof rt.reconnectTimers[side].unref === 'function') {
-        rt.reconnectTimers[side].unref();
-      }
+      scheduleReconnectForfeit(io, roomId, side, pool);
     }
   });
 }
