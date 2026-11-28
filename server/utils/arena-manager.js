@@ -247,9 +247,13 @@ export function generateAiBotOpponent(userSnapshot, userLp = 0) {
 }
 
 /**
- * Sinh đáp án cho bot AI: ~70-80% trả lời đúng, thời gian từ 2.5s đến 5.5s.
+ * Sinh đáp án cho bot AI theo bậc xếp hạng của người chơi (AR-02: Đồng 60% -> Cao thủ 85%),
+ * thời gian trả lời từ 2.5s đến 5.5s do server sinh.
  */
-export function generateBotAnswers(count = 10, correctRate = 0.75) {
+export function generateBotAnswers(count = 10, tierOrRate = 0.75) {
+  const correctRate = typeof tierOrRate === 'string'
+    ? (ARENA_CONFIG.BOT_ACCURACY_BY_TIER?.[tierOrRate] ?? 0.72)
+    : (Number.isFinite(Number(tierOrRate)) ? Number(tierOrRate) : 0.72);
   const answers = [];
   for (let i = 0; i < count; i++) {
     const isCorrect = Math.random() < correctRate;
@@ -589,8 +593,8 @@ export async function submitArenaMatch(params, db = pool) {
     answersA.push({ correct: isCor, timeMs: t, category: cat });
   }
 
-  // Đáp án đối thủ (nếu là bot thì sinh ngẫu nhiên thực tế)
-  const answersB = isBot ? generateBotAnswers(count, 0.72) : generateBotAnswers(count, 0.70);
+  // Đáp án đối thủ (nếu là bot thì sinh theo bậc của người chơi trên server)
+  const answersB = isBot ? generateBotAnswers(count, profile.tier || 'bronze') : generateBotAnswers(count, 0.70);
 
   // Chạy engine mô phỏng chiến đấu với trigger kỹ năng v0.2
   const seed = `arena:${userId}:${opponentId || 'bot'}:${Date.now()}`;
