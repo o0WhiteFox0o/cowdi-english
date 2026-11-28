@@ -43,7 +43,7 @@
 .path-exam-ico { font-size: 2rem; }
 
 /* ── Trail ── */
-.path-trail { position: relative; padding-bottom: 80px; }
+.path-trail { position: relative; padding-bottom: 112px; }
 
 .path-unit { margin-bottom: 10px; }
 .path-unit-head {
@@ -79,6 +79,9 @@
 .path-nodes-inner {
   overflow: hidden;
   min-height: 0;
+}
+.path-unit:not(.collapsed) .path-nodes-inner {
+  overflow: visible;
 }
 .path-unit.collapsed .path-nodes-wrap {
   grid-template-rows: 0fr;
@@ -210,7 +213,7 @@
 
 .path-nodes {
   list-style: none;
-  margin: 0; padding: 24px 0 12px;
+  margin: 0; padding: 58px 0 14px;
   display: flex; flex-direction: column; align-items: center;
   gap: 38px;
 }
@@ -219,23 +222,26 @@
   transform: translateX(calc(var(--x, 0px) * var(--wig, 1)));
   width: 96px;
   display: flex; flex-direction: column; align-items: center;
+  scroll-margin-top: 88px;
 }
-/* dotted connector to the next node */
+/* Đường chấm nối giữa 2 node: bắt đầu bên dưới toàn bộ nhãn & chip của node trên, nằm gọn trong gap 38px */
 .path-step::after {
   content: '';
   position: absolute;
-  top: 78px;
+  top: calc(100% + 4px);
   left: 50%;
   width: 0;
-  height: 38px;
+  height: 30px;
   border-left: 4px dotted var(--paper-line);
   transform: translateX(-50%);
   z-index: 0;
+  pointer-events: none;
 }
 .path-step:last-child::after { display: none; }
 
 .path-node {
   position: relative;
+  z-index: 2;
   display: flex; flex-direction: column; align-items: center;
   background: none; border: none; padding: 0;
   text-decoration: none;
@@ -347,24 +353,94 @@
   50%     { transform: translate(-50%, -5px); }
 }
 
+.path-node-stars {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--paper, #FFFDF7);
+}
+
 .path-node-label {
-  margin-top: 14px;
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
   font-family: var(--font-hand);
   font-size: 1rem;
-  line-height: 1.1;
+  line-height: 1.2;
   text-align: center;
   color: var(--ink-soft);
-  width: 150px;
-  max-height: 2.4em;
-  overflow: hidden;
+  width: 158px;
   display: flex; flex-direction: column; align-items: center;
-  background: rgba(255,255,255,0.85);
+  background: var(--paper, #FFFDF7);
   border-radius: 8px;
-  padding: 2px 8px;
+  padding: 3px 10px;
 }
 .path-node-label small { font-size: .75rem; color: var(--ink-muted); font-family: var(--font); }
 .path-node.locked .path-node-label { color: var(--ink-muted); }
 .path-node.current .path-node-label { color: var(--ink); font-size: 1.1rem; }
+
+/* FR-MAP-04: Chip bạn bè cạnh node — luôn 1 dòng, co giãn theo tên, quá dài thì ellipsis */
+.path-friend-list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+  width: max-content;
+  max-width: min(300px, 86vw);
+}
+
+.path-friend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  max-width: 160px;
+  padding: 2px 9px 2px 4px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #D9E2EC;
+  box-shadow: 0 1px 3px rgba(40, 60, 90, 0.1);
+  color: var(--ink);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.path-friend-chip:hover {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.path-friend-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.path-friend-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.path-friend-crown {
+  flex-shrink: 0;
+  line-height: 1;
+}
+.path-friend-more {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  padding: 4px 8px;
+}
 
 /* mascot standing beside the current node */
 .path-mascot {

@@ -118,7 +118,7 @@ export const SEASON2_LESSONS = {
       speak:  { vi: 'Đò sắp chạy rồi! Con chào thầy Tom thật to nha!', en: "Hello! I'm Minh." },
       boss:   { vi: 'Có ai đứng gật gù mãi trong sương kìa. Mình lại gần hỏi thử nha!', en: 'Excuse me, are you okay?' },
     },
-    afterVi: 'Bến gỗ sáng lên! Thầy Tom chào lại cả lớp.',
+    afterVi: 'Đã sáng lên rồi! Cả bến đò rộn ràng lời chào.',
   },
   family: {
     unit: 'int-u1', landmark: 1, scene_id: 'bd_ghe_khach',
@@ -132,7 +132,7 @@ export const SEASON2_LESSONS = {
       speak:  { vi: 'Ông Tư hỏi: "Ai đây con?" Con trả lời giùm Lan nha!', en: 'She is my mother.' },
       boss:   { vi: 'Sương lại kéo về phía mũi đò. Có ai đang đứng im ở đó…', en: 'Who is that?' },
     },
-    afterVi: 'Ghế khách trên đò sáng lên! Ông Tư nhớ tên cả nhà Lan rồi.',
+    afterVi: 'Đã sáng lên rồi! Ông Tư nhớ tên cả nhà Lan rồi.',
   },
   colors: {
     unit: 'int-u1', landmark: 2, scene_id: 'bd_co_hieu',
@@ -160,7 +160,7 @@ export const SEASON2_LESSONS = {
       speak:  { vi: 'Bé Mai hỏi con mấy tuổi kìa. Trả lời bằng tiếng Anh nha!', en: 'I am ten years old.' },
       boss:   { vi: 'Đủ khách rồi, nhưng giữa sông có ai cứ gật đầu mãi trong sương…', en: 'Hello? Are you okay?' },
     },
-    afterVi: 'Cọc đếm khách sáng lên! Đò rời bến, sương mỏng dần.',
+    afterVi: 'Đã sáng lên rồi! Đò rời bến, sương mỏng dần.',
   },
 
   // ── int-u2 · Tháp Gió ───────────────────────────────────────────────────
@@ -176,7 +176,7 @@ export const SEASON2_LESSONS = {
       speak:  { vi: 'Lan tìm không ra cây bút chì. Con nói cho Lan biết nó ở đâu nha!', en: 'Your pencil is on the desk.' },
       boss:   { vi: 'Thư lên tới đỉnh tháp thì bị giữ lại. Có ai đang gạch đỏ từng chữ…', en: 'Who is in the tower?' },
     },
-    afterVi: 'Hòm thư lớp học sáng lên! Storm bay đi đưa thư rồi.',
+    afterVi: 'Đã sáng lên rồi! Ghi chú lớp học đã gọn gàng trở lại.',
   },
   weather: {
     unit: 'int-u2', landmark: 1, scene_id: 'tg_chong_chong',
@@ -234,7 +234,7 @@ export const SEASON2_LESSONS = {
       speak:  { vi: 'Mai hỏi: "Anh đang mặc gì vậy?" Con trả lời giùm nha!', en: 'I am wearing a T-shirt.' },
       boss:   { vi: 'Gió từ rừng trúc thổi tới, lạnh và im lặng lạ thường…', en: 'Why is it so quiet?' },
     },
-    afterVi: 'Dây phơi đồ sáng lên! Vali của anh Minh đã đủ đồ.',
+    afterVi: 'Đã sáng lên rồi! Mai đã chọn được bộ đồ thật ưng ý.',
   },
   house: {
     unit: 'int-u3', landmark: 1, scene_id: 'vs_nha_mai_do',
@@ -248,7 +248,7 @@ export const SEASON2_LESSONS = {
       speak:  { vi: 'Lan hỏi phòng ngủ ở đâu. Con chỉ đường cho Lan nha!', en: 'Walk up the stairs.' },
       boss:   { vi: 'Nhìn qua cửa sổ, rừng trúc đứng im phăng phắc. Không một tiếng lá…', en: 'Listen… nothing.' },
     },
-    afterVi: 'Ngôi nhà mái đỏ sáng đèn! Lan thích khu vườn nhỏ lắm.',
+    afterVi: 'Đã sáng đèn ấm cúng! Lan thích khu vườn nhỏ lắm.',
   },
   emotions: {
     unit: 'int-u3', landmark: 2, scene_id: 'vs_loi_vao_truc',
@@ -262,7 +262,7 @@ export const SEASON2_LESSONS = {
       speak:  { vi: 'Bamboo hỏi hôm nay con thấy sao. Kể Bamboo nghe nha!', en: 'I feel happy today.' },
       boss:   { vi: 'Suỵt… Bamboo vừa im lặng, và nghe thấy một tiếng gọi rất nhỏ…', en: 'Did you hear that?' },
     },
-    afterVi: 'Lối vào rừng trúc sáng lên! Bamboo học được cách lắng nghe.',
+    afterVi: 'Đã sáng lên rồi! Cả rừng trúc rì rào thật vui tai.',
   },
   hobbies: {
     unit: 'int-u3', landmark: 3, scene_id: 'vs_san_hoi',

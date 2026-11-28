@@ -33,6 +33,7 @@ import { usePetDirector } from '../pet-director/DirectorContext';
 import { PathPet, PathPetCard } from '../pet-director/PathPet';
 import Icon from '../components/Icon';
 import Emoji from '../components/Emoji';
+import StarRating from '../components/StarRating';
 
 const PATH_IDS = ALL_PATHS.map((p) => p.id);
 const WIGGLE = [0, 44, 72, 44, 0, -44, -72, -44];
@@ -859,28 +860,8 @@ export default function LearningPathPage() {
                       )}
                       <span className="path-node-btn"><span>{nodeFace(node, lesson)}</span></span>
                       {nodeStars > 0 && (
-                        <span
-                          className="path-node-stars"
-                          aria-label={`${nodeStars} trên 3 sao`}
-                          style={{
-                            display: 'inline-flex',
-                            gap: 2,
-                            marginTop: 2,
-                            fontSize: '0.88rem',
-                            lineHeight: 1,
-                          }}
-                        >
-                          {[1, 2, 3].map((i) => (
-                            <span
-                              key={i}
-                              style={{
-                                color: i <= nodeStars ? '#F59E0B' : '#CBD5E1',
-                                textShadow: i <= nodeStars ? '0 1px 2px rgba(245,158,11,0.35)' : 'none',
-                              }}
-                            >
-                              {i <= nodeStars ? '★' : '☆'}
-                            </span>
-                          ))}
+                        <span className="path-node-stars">
+                          <StarRating count={nodeStars} size="sm" />
                         </span>
                       )}
                       <span className="path-node-label">
@@ -917,18 +898,14 @@ export default function LearningPathPage() {
 
                       {/* FR-MAP-04: Avatar bạn bè cạnh node (tối đa 3 + "+N", 👑 nếu xong lộ trình) */}
                       {nodeFriends.length > 0 && (
-                        <div
-                          className="d-flex align-items-center gap-1 mt-1 flex-wrap justify-content-center"
-                          style={{ maxWidth: 210 }}
-                        >
+                        <div className="path-friend-list">
                           {visibleFriends.map((fr) => {
                             const frEvo = getEvolutionInfo(fr.petId || 'cowdi', fr.petEvolution || 0);
                             return (
                               <Link
                                 key={fr.userId}
                                 to={`/friends/${fr.userId}`}
-                                className="d-inline-flex align-items-center gap-1 bg-white border rounded-pill px-2 py-0 text-decoration-none text-dark shadow-sm"
-                                style={{ fontSize: '0.72rem', lineHeight: '1.5' }}
+                                className="path-friend-chip"
                                 title={`${fr.nickname}${fr.finished ? ' (Đã xong lộ trình 👑)' : ''}`}
                               >
                                 <img
@@ -936,18 +913,17 @@ export default function LearningPathPage() {
                                   alt={fr.nickname}
                                   width="20"
                                   height="20"
-                                  className="rounded-circle"
-                                  style={{ objectFit: 'contain' }}
+                                  className="path-friend-avatar"
                                 />
-                                <span className="fw-semibold">{fr.nickname}</span>
-                                {fr.finished && <span aria-label="Hoàn thành lộ trình">👑</span>}
+                                <span className="path-friend-name">{fr.nickname}</span>
+                                {fr.finished && <span className="path-friend-crown" aria-label="Hoàn thành lộ trình">👑</span>}
                               </Link>
                             );
                           })}
                           {extraFriendCount > 0 && (
                             <button
                               type="button"
-                              className="badge rounded-pill bg-secondary border-0"
+                              className="badge rounded-pill bg-secondary border-0 path-friend-more"
                               onClick={() => setNodeFriendsModal({ label, friends: nodeFriends })}
                             >
                               +{extraFriendCount}
@@ -1003,7 +979,10 @@ export default function LearningPathPage() {
               <Icon name="play" size={20} />
               <span>Học tiếp: {lessonMap[currentNode.lessonId]?.title}</span>
               <span className="badge bg-warning text-dark ms-1">
-                🥛 ~+{estimateLessonMilk(lessonMap[currentNode.lessonId], { isRepeat: false })}
+                🥛 ~+{estimateLessonMilk(lessonMap[currentNode.lessonId], {
+                  isRepeat: Boolean(userData.completedLessons?.includes(currentNode.lessonId)),
+                  prevStarsPaid: Number(userData.lessonStarPaid?.[currentNode.lessonId] || 0),
+                })}
               </span>
             </Link>
           ) : (

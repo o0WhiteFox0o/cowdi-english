@@ -165,7 +165,14 @@ for (const lesson of ALL_LESSONS) {
     }
   }
 
-  // 4e. Gom thống kê các ải dùng chung boss.pet_id (cùng vùng sẽ dùng chung boss vùng)
+  // 4e. Kiểm tra câu hoàn thành mốc truyện (afterVi) không lặp tiền tố tên mốc (B1)
+  if (resolved.afterVi && resolved.landmarkName) {
+    if (resolved.afterVi.trim().toLowerCase().startsWith(resolved.landmarkName.trim().toLowerCase())) {
+      addError(id, `afterVi "${resolved.afterVi}" bị lặp tiền tố tên mốc "${resolved.landmarkName}"`);
+    }
+  }
+
+  // 4f. Gom thống kê các ải dùng chung boss.pet_id (cùng vùng sẽ dùng chung boss vùng)
   const bPet = resolved.regionBoss?.pet_id;
   if (!bPet) {
     addError(id, `Không xác định được regionBoss.pet_id cho vùng ${region}`);

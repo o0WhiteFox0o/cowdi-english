@@ -1106,6 +1106,7 @@ export function UserProvider({ children }) {
   }, []);
 
   // Screen System P3 (§7b): Ghi số sao cao nhất & mức sao đã trả thưởng cho một bài (chỉ tăng)
+  // Lưu localStorage ngay lập tức để quay lại bản đồ hoặc tải lại trang luôn thấy đúng số sao mới.
   const recordLessonStars = useCallback((lessonId, stars, paidStars = stars) => {
     if (!lessonId) return;
     const s = Math.max(0, Math.min(3, Math.round(Number(stars) || 0)));
@@ -1122,6 +1123,9 @@ export function UserProvider({ children }) {
         lessonStarPaid: { ...(prev.lessonStarPaid || {}), [lessonId]: nextP },
       };
       userDataRef.current = next;
+      if (readyRef.current) {
+        saveUserData({ ...next, _lastModified: new Date().toISOString() }, currentUserIdRef.current);
+      }
       return next;
     });
   }, []);

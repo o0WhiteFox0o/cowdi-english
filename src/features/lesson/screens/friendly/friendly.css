@@ -858,3 +858,7 @@
   padding: 14px 12px;
 }
 .ff-f11-card:active { cursor: grabbing; }
+
+.cowdi-star-svg.is-pop {
+  animation: ffPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
