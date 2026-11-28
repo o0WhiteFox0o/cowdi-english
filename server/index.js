@@ -1,5 +1,8 @@
 import './config/env.js';
+import http from 'http';
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import session from 'express-session';
 import passport from './config/passport.js';
@@ -21,9 +24,12 @@ import { startReminderJob } from './jobs/reminder.js';
 import { startScheduleJob } from './jobs/schedule-reminder.js';
 import { startArenaCleanupJob } from './jobs/arena-cleanup.js';
 import { isPushReady } from './config/push.js';
+import { attachRealtime, getRealtimeStats } from './realtime/index.js';
 
 const app  = express();
 const PORT = process.env.PORT || 3001;
+const __serverDir = path.dirname(fileURLToPath(import.meta.url));
+app.use('/storage/cosmetics', express.static(path.resolve(__serverDir, 'storage/cosmetics'), { maxAge: '7d' }));
 
 // ── Trust proxy (Nginx reverse proxy trên aaPanel) ───────────────────────────
 app.set('trust proxy', 1);
@@ -67,24 +73,79 @@ app.use('/api/admin/pet-motion', petMotionAdminRouter);
 app.use('/api/pet-motion', petMotionPublicRouter);
 app.use('/api', createScreensRouter());
 app.use('/api/admin', adminRouter);
-app.use('/api/arena', arenaRouter);
+app.use('/api/arena', (req, res, next) => {
+  const startMs = Date.now();
+  res.on('finish', () => {
+    if (res.statusCode >= 400) {
+      const uid = req.user?.id ?? '-';
+      console.warn(`[arena-err] ${req.method} ${req.originalUrl} status=${res.statusCode} userId=${uid} ms=${Date.now() - startMs}`);
+    }
+  });
+  next();
+}, arenaRouter);
 app.use('/api/gacha', gachaRouter);
 app.use('/api',  apiRouter);
 
-// ── Health check ─────────────────────────────────────────────────────────────
-app.get('/health', (_req, res) => res.json({ status: 'ok', time: new Date() }));
+// ── Health check sâu (kiểm DB timeout 2s, uptimeSec, rssMB) ──────────────────
+app.get('/health', async (_req, res) => {
+  let db = 'error';
+  try {
+    await Promise.race([
+      pool.query('SELECT 1'),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('DB health timeout')), 2000)),
+    ]);
+    db = 'ok';
+  } catch {
+    db = 'error';
+  }
+  const statusCode = db === 'ok' ? 200 : 503;
+  res.status(statusCode).json({
+    status: db === 'ok' ? 'ok' : 'degraded',
+    db,
+    uptimeSec: Math.floor(process.uptime()),
+    rssMB: Math.round(process.memoryUsage().rss / 1024 / 1024),
+    realtime: getRealtimeStats(),
+    time: new Date(),
+  });
+});
+
+// ── 404 JSON cho toàn bộ /api/* & error middleware luôn trả JSON ─────────────
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: `API không tồn tại: ${req.method} ${req.originalUrl}` });
+});
+
+app.use((err, _req, res, _next) => {
+  const status = err?.status || err?.statusCode || (err?.type === 'entity.parse.failed' ? 400 : 500);
+  const message = err?.type === 'entity.parse.failed'
+    ? 'Dữ liệu JSON không hợp lệ.'
+    : (err?.message || 'Lỗi máy chủ nội bộ.');
+  console.error('[express-error]', status, message, err?.stack || '');
+  if (res.headersSent) return;
+  res.status(status).json({ error: message });
+});
+
+// ── Bắt lỗi không xử lý để log đầy đủ stack ──────────────────────────────────
+process.on('unhandledRejection', (reason) => {
+  console.error('[unhandledRejection]', reason?.stack || reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('[uncaughtException]', err?.stack || err);
+  process.exit(1);
+});
 
 // ── Khởi động ────────────────────────────────────────────────────────────────
 async function start() {
   try {
     await pool.query('SELECT 1'); // kiểm tra kết nối DB
     console.log('✅ Database kết nối thành công');
-    app.listen(PORT, () => {
+    const httpServer = http.createServer(app);
+    attachRealtime(httpServer);
+    httpServer.listen(PORT, () => {
       console.log(`🚀 Backend chạy tại http://localhost:${PORT}`);
+      console.log(`   Socket.IO: ws://localhost:${PORT}/socket.io`);
       console.log(`   Google OAuth: http://localhost:${PORT}/auth/google`);
-      startArenaCleanupJob();
-    console.log('⏰ Arena cleanup job: started (runs every 1m)');
-    if (isPushReady()) {
+      if (isPushReady()) {
         console.log('🔔 Push notifications: ENABLED');
       } else {
         console.log('🔔 Push notifications: DISABLED (missing VAPID keys)');
