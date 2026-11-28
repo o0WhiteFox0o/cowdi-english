@@ -192,6 +192,7 @@ export default function DuelPage() {
   // Arena v2 match state
   const [arenaMatch, setArenaMatch] = useState(null);
   const [serverMatchId, setServerMatchId] = useState(null);
+  const [pvpCountdown, setPvpCountdown] = useState(null);
   const [activeFriendRoomId, setActiveFriendRoomId] = useState(null);
   const [oppAnsweredCount, setOppAnsweredCount] = useState(0);
   const [waitingFriendFinish, setWaitingFriendFinish] = useState(false);
@@ -274,6 +275,20 @@ export default function DuelPage() {
   }, [user, authFetch, syncWallet]);
 
   useEffect(() => { loadLobby(); }, [loadLobby]);
+
+  // Đếm ngược 3-2-1 đồng bộ khi 2 người chơi thật ghép phòng thành công (bot/boss vào thẳng)
+  useEffect(() => {
+    if (pvpCountdown === null) return;
+    if (pvpCountdown <= 0) {
+      setPvpCountdown(null);
+      setQuizStartTime(Date.now());
+      setQuestionStartTime(Date.now());
+      return;
+    }
+    play('click');
+    const t = setTimeout(() => setPvpCountdown((c) => (c !== null ? c - 1 : null)), 1000);
+    return () => clearTimeout(t);
+  }, [pvpCountdown, play]);
 
   // Timer for quiz
   useEffect(() => {
@@ -651,6 +666,7 @@ export default function DuelPage() {
       skills: oppSnap.skills || {},
     });
     setMode('arena');
+    setPvpCountdown(3);
   }
 
   async function cancelFriendRoomWait() {
@@ -667,7 +683,8 @@ export default function DuelPage() {
 
   // ── Start Arena v2 Matchmaking (Ghép cặp 10-15s / Mời bạn / Luyện tập AI) ──
   async function startArenaMatch(useTicket = true, friendId = null, friendName = 'Bạn bè') {
-    if (useTicket && (arenaProfile?.tickets || 0) <= 0) {
+    // Tạm ẩn check vé khi test (mở lại cùng ARENA_CONFIG.TICKETS.ENFORCE_TICKETS = true)
+    if (ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS === true && useTicket && (arenaProfile?.tickets || 0) <= 0) {
       showToast('Bạn đã hết vé đấu! Hãy học bài mới để nhận thêm vé hoặc Luyện tập AI.', 'warning');
       return;
     }
@@ -755,7 +772,71 @@ export default function DuelPage() {
         return;
       }
 
-      // P0-3: Đấu trường xếp hạng / luyện tập dùng vòng đời trận server-side (/api/arena/match/start)
+      // P0: Khi Ghép cặp xếp hạng (useTicket), tìm người chơi thật qua hàng đợi trước (tối đa 12s)
+      if (useTicket) {
+        const waitTotalSec = Math.round((ARENA_CONFIG.MATCHMAKING_WAIT_MS || 12000) / 1000);
+        setMatchWaitLeft(waitTotalSec);
+        let matchedRoom = null;
+
+        const pollMatchmake = async () => {
+          const r = await authFetch('/api/arena/matchmake', {
+            method: 'POST',
+            body: JSON.stringify({
+              petInstanceId: petData?.activePetId || null,
+              allowBotFallback: false,
+            }),
+          });
+          return r.ok ? await r.json() : null;
+        };
+
+        try {
+          const first = await pollMatchmake();
+          if (first?.room) {
+            matchedRoom = first.room;
+          } else if (first?.status === 'waiting') {
+            for (let sec = waitTotalSec; sec > 0; sec -= 1) {
+              if (matchCancelRef.current) {
+                await authFetch('/api/arena/matchmake/cancel', { method: 'POST' }).catch(() => {});
+                setMatchmaking(false);
+                setMatchWaitLeft(0);
+                return;
+              }
+              setMatchWaitLeft(sec);
+              if (matchForceBotRef.current) break;
+
+              if (sec % 2 === 0 && sec < waitTotalSec) {
+                try {
+                  const poll = await pollMatchmake();
+                  if (poll?.room) {
+                    matchedRoom = poll.room;
+                    break;
+                  }
+                } catch {
+                  // bỏ qua lỗi poll tạm thời
+                }
+              }
+              await new Promise((r) => setTimeout(r, 1000));
+            }
+          }
+        } catch {
+          // fallback sang Ghost Bot bên dưới
+        }
+
+        setMatchWaitLeft(0);
+        if (matchCancelRef.current) {
+          await authFetch('/api/arena/matchmake/cancel', { method: 'POST' }).catch(() => {});
+          setMatchmaking(false);
+          return;
+        }
+        if (matchedRoom) {
+          setMatchmaking(false);
+          enterFriendRoomMatch(matchedRoom);
+          return;
+        }
+        await authFetch('/api/arena/matchmake/cancel', { method: 'POST' }).catch(() => {});
+      }
+
+      // Chưa có người chơi thật (hoặc Luyện tập AI) -> vào trận server-side (/api/arena/match/start)
       const startRes = await authFetch('/api/arena/match/start', {
         method: 'POST',
         body: JSON.stringify({
@@ -780,7 +861,7 @@ export default function DuelPage() {
       const initialQuestions = new Array(totalQ).fill(null);
       if (startData.question) initialQuestions[0] = startData.question;
 
-      if (useTicket) {
+      if (useTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) {
         setArenaProfile((prev) => prev ? { ...prev, tickets: Math.max(0, (prev.tickets || 0) - 1) } : prev);
       }
 
@@ -985,7 +1066,7 @@ export default function DuelPage() {
 
   // ── Select an answer (battle version) ──────────────────────
   async function selectAnswer(optionIdx) {
-    if (selectedOption !== null || submitting) return;
+    if (selectedOption !== null || submitting || (pvpCountdown !== null && pvpCountdown > 0)) return;
     setSelectedOption(optionIdx);
 
     const q = questions[currentQ];
@@ -1633,6 +1714,58 @@ export default function DuelPage() {
 
     const hpColor = (hp) => hp > 50 ? '#2ECC71' : hp > 25 ? '#F39C12' : '#E74C3C';
     const energyPct = Math.min(100, Math.round((energy / 5) * 100));
+
+    if (mode === 'arena' && pvpCountdown !== null && pvpCountdown > 0) {
+      const oppTierInfo = LEAGUES[arenaMatch?.tier] || LEAGUES.bronze;
+      return (
+        <div className="arena-page-container fade-in">
+          <div className="card shadow-lg border-0 mx-auto my-4 p-4 text-center" style={{ maxWidth: 620, borderRadius: 24, background: 'linear-gradient(135deg, #fffdf7 0%, #f0f9ff 100%)' }}>
+            <div className="badge bg-success bg-opacity-10 text-success px-3 py-2 mb-3 fw-bold" style={{ fontSize: '0.9rem' }}>
+              ⚔️ GHÉP PHÒNG THÀNH CÔNG — CHUẨN BỊ ĐẤU!
+            </div>
+            <div className="d-flex align-items-center justify-content-around gap-3 my-3">
+              <div className="text-center" style={{ flex: 1 }}>
+                <div className="mx-auto mb-2" style={{ width: 96, height: 96 }}>
+                  <PetAvatar
+                    speciesId={myPetInfo.speciesId}
+                    evolution={myPetInfo.evolution ?? 0}
+                    size={96}
+                    alt={myPetInfo.name}
+                  />
+                </div>
+                <div className="fw-bold">{user?.displayName || 'Bạn'}</div>
+                <div className="small text-muted">{myPetInfo.name}</div>
+              </div>
+
+              <div className="text-center px-2">
+                <div className="fw-black text-danger" style={{ fontSize: '1.5rem', letterSpacing: 2 }}>VS</div>
+                <div
+                  key={pvpCountdown}
+                  className="fw-bold text-primary mt-1"
+                  style={{ fontSize: '3.6rem', lineHeight: 1 }}
+                >
+                  {pvpCountdown}
+                </div>
+                <div className="small text-muted mt-1">Bắt đầu sau...</div>
+              </div>
+
+              <div className="text-center" style={{ flex: 1 }}>
+                <div className="mx-auto mb-2" style={{ width: 96, height: 96 }}>
+                  <PetAvatar
+                    speciesId={opponentPet?.speciesId || 'cowdi'}
+                    evolution={opponentPet?.evolution ?? 0}
+                    size={96}
+                    alt={opponentPet?.name || 'Đối thủ'}
+                  />
+                </div>
+                <div className="fw-bold">{challengerNick || opponentPet?.name || 'Đối thủ'}</div>
+                <div className="small text-muted">{oppTierInfo.icon} {oppTierInfo.name}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
 
     return (
       <div className="arena-page-container fade-in">
