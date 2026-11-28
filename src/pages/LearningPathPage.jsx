@@ -767,22 +767,15 @@ export default function LearningPathPage() {
                   <div className="d-flex align-items-center gap-2 flex-wrap">
                     <small>Unit {uIdx + 1} · {unitDone}/{unitNodes.length}</small>
                     {isPerfect100 ? (
-                      <span className="badge bg-warning text-dark"><Icon name="star" size={12} /> ⭐ 100% · đã nhận <Icon name="res_gem" size={14} /> 3</span>
+                      <span className="badge bg-warning text-dark"><Icon name="star" size={12} /> 100% · <Icon name="res_gem" size={14} /> 3</span>
                     ) : allLessonsDone && cpRealPassed ? (
-                      <span className="badge bg-light text-success">✓ Đã nhận <Icon name="res_gem" size={14} /> 1</span>
+                      <span className="badge bg-light text-success">✓ <Icon name="res_gem" size={14} /> 1</span>
                     ) : cpPlaced ? (
-                      <span className="badge bg-light text-success">✓ Đã hoàn thành (Đầu vào)</span>
-                    ) : (
-                      <small className="path-unit-gem-hint"><Icon name="res_gem" size={14} /> +1 khi xong bài và qua kiểm tra</small>
-                    )}
+                      <span className="badge bg-light text-success">✓ Đã hoàn thành</span>
+                    ) : null}
                   </div>
                   <b>{unit.title}</b>
                   <span>{unit.subtitle}</span>
-                  {cpPlaced && (
-                    <div className="path-unit-placed-note">
-                      Bạn đã vượt unit này qua kiểm tra đầu vào / tiến độ cũ. Làm bài kiểm tra unit để nhận 💎.
-                    </div>
-                  )}
                 </div>
 
                 <div className="path-unit-actions">

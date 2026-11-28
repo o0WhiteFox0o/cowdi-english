@@ -144,23 +144,6 @@
 }
 .path-unit-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .path-unit-txt small { font-size: .75rem; opacity: .9; letter-spacing: .04em; text-transform: uppercase; }
-.path-unit-txt .path-unit-gem-hint {
-  font-size: .78rem;
-  color: rgba(255, 255, 255, 0.94);
-  background: rgba(0, 0, 0, 0.16);
-  padding: 2px 8px;
-  border-radius: 999px;
-  text-transform: none;
-  letter-spacing: 0;
-}
-.path-unit-txt .path-unit-placed-note {
-  font-size: .78rem;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.18);
-  padding: 4px 8px;
-  border-radius: 8px;
-  margin-top: 4px;
-}
 .path-unit-txt b { font-family: var(--font-hand); font-size: 1.35rem; font-weight: 400; }
 .path-unit-txt span { font-size: .82rem; opacity: .92; }
 
