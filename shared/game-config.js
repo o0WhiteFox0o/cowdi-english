@@ -378,6 +378,7 @@ export const TRIGGER_PRIORITY_ORDER = deepFreeze([
 export const ARENA_CONFIG = deepFreeze({
   // Vé đấu (D4)
   TICKETS: {
+    ENFORCE_TICKETS: false, // Tạm tắt giới hạn vé để test Đấu trường; đổi thành true để mở lại
     DAILY_FREE: 3,
     PER_NEW_LESSON: 2,
     PER_UNIT_100: 3,
@@ -420,6 +421,7 @@ export const ARENA_CONFIG = deepFreeze({
   },
   // Chống lạm dụng
   MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT: 2,
+  ENFORCE_DAILY_OPPONENT_LIMIT: false, // Tạm tắt giới hạn 2 trận/ngày cùng đối thủ để test 2 máy local; đổi thành true khi mở lại
   // Cỏ ba lá
   CLOVER: {
     MAX_DAILY_GIVE: 5,

@@ -444,7 +444,8 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
     if (Math.abs(userEvo - oppEvo) > 1) continue;
     if (Math.abs(profile.lp - (cand.lp || 0)) > 150) continue;
 
-    if ((dailyOppCountMap.get(Number(otherId)) || 0) >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT) {
+    if (ARENA_CONFIG.ENFORCE_DAILY_OPPONENT_LIMIT === true &&
+        (dailyOppCountMap.get(Number(otherId)) || 0) >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT) {
       continue;
     }
 
@@ -651,7 +652,7 @@ export async function submitArenaMatch(params, db = pool) {
     const curLp = Number(lockedRow?.lp ?? profile.lp ?? 0);
     const curWins = Number(lockedRow?.wins_this_week ?? profile.winsThisWeek ?? 0);
 
-    const ticketCost = useTicket ? 1 : 0;
+    const ticketCost = (useTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) ? 1 : 0;
     const winInc = (winner === 'challenger' && useTicket) ? 1 : 0;
     const newLp = Math.max(0, curLp + chLpDelta);
     const newTier = getTierFromLp(newLp);
@@ -1001,8 +1002,9 @@ export async function createFriendRoom({ userId, friendId, hasTicket, quizData, 
   const opponent = await loadPlayerArenaSnap(oppId, null, db);
 
   const useTicket = Boolean(hasTicket);
+  const enforceTickets = ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false;
   if (useTicket) {
-    if (challenger.tickets <= 0) {
+    if (enforceTickets && challenger.tickets <= 0) {
       throw new Error('Bạn không đủ vé đấu để tạo trận có thưởng.');
     }
     const today = getTodayDateString();
@@ -1240,7 +1242,7 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
   }
 
   const oppSnap = await loadPlayerArenaSnap(userId, petSnapshot, db);
-  if (room.hasTicket && oppSnap.tickets <= 0) {
+  if (room.hasTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false && oppSnap.tickets <= 0) {
     throw new Error('Bạn không đủ vé để tham gia trận đấu 1 vé.');
   }
   const nowMs = Date.now();
@@ -1322,7 +1324,7 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
         'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
         [player.userId]
       );
-      const ticketCost = room.hasTicket ? 1 : 0;
+      const ticketCost = (room.hasTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) ? 1 : 0;
       const winInc = (isWinner && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
@@ -1509,7 +1511,7 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
         'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
         [player.userId]
       );
-      const ticketCost = room.hasTicket ? 1 : 0;
+      const ticketCost = (room.hasTicket && ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false) ? 1 : 0;
       const winInc = (isWinner && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
