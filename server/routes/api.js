@@ -20,6 +20,12 @@ import { getUserStreakState, recordActivity } from '../utils/streak-manager.js';
 import { processInviteActivationReward, releaseDeferredTicketsForMonth } from '../utils/invite-rewards.js';
 import { ensureFriendCode, getFriendshipStatus, computeDuelLeaguePointDelta } from '../utils/friends-manager.js';
 import { validateNickname } from '../../shared/friends.js';
+import { extractRequestMeta, logMilkAudit } from '../utils/milk-audit.js';
+import {
+  completeLessonOnServer,
+  completeUnitCheckpointOnServer,
+  claimServerReward,
+} from '../utils/lesson-grader.js';
 
 const router = express.Router();
 
@@ -382,9 +388,9 @@ function mergeLessonMixLog(existingList = [], incomingList = []) {
 // ── PUT /api/progress – lưu toàn bộ tiến trình ──────────────────────────────
 router.put('/progress', requireAuth, async (req, res) => {
   const d = { ...(req.body || {}) };
-  // Whitelist fields – v2: loại bỏ availableXP và skillXP khỏi whitelist; thêm 4 trường Lộ trình 3 nhóm + wordProgress (v1.4) + lessonMixLog/lastMix (Screen System P1)
+  // Whitelist fields – P0-1: BỎ totalXP khỏi whitelist; completedLessons/checkpointScores chỉ đồng bộ hiển thị, không cấp thưởng từ PUT
   const allowed = [
-    'totalXP','streak','lastActiveDate','lessonsCompleted','quizzesCompleted',
+    'streak','lastActiveDate','lessonsCompleted','quizzesCompleted',
     'perfectQuizzes','wordsLearned','completedLessons','wordStatus','wordProgress',
     'activeDays','achievements','dailyTasks','dailyDate',
     'srsData','checkpointScores','dailyJournal',
@@ -402,9 +408,11 @@ router.put('/progress', requireAuth, async (req, res) => {
   try {
     // Đọc giá trị hiện có trong DB để gộp lesson_scores theo MAX, word_progress theo mergeProgress, phát hiện bài mới lần đầu (BR-01) và tránh client cũ ghi đè null
     const [[existing]] = await pool.execute(
-      'SELECT learner_group, active_path, lesson_scores, placement, completed_lessons, word_progress, lesson_mix_log, last_mix, recent_intros, lesson_stars, lesson_star_paid FROM user_progress WHERE user_id = ?',
+      'SELECT total_xp, learner_group, active_path, lesson_scores, placement, completed_lessons, word_progress, lesson_mix_log, last_mix, recent_intros, lesson_stars, lesson_star_paid FROM user_progress WHERE user_id = ?',
       [req.user.id]
     );
+    const walletBefore = await getWallet(req.user.id);
+    const prevTotalXp = Number(existing?.total_xp || 0);
     const parseJSON = (val, fallback) => {
       if (val == null) return fallback;
       if (typeof val === 'object') return val;
@@ -471,8 +479,8 @@ router.put('/progress', requireAuth, async (req, res) => {
 
     const params = [
       req.user.id,
-      d.totalXP          ?? 0,
-      d.totalXP          ?? 0,
+      0,
+      0,
       d.streak           ?? 0,
       d.lastActiveDate   ?? null,
       d.lessonsCompleted ?? 0,
@@ -511,11 +519,6 @@ router.put('/progress', requireAuth, async (req, res) => {
           lesson_mix_log, last_mix, recent_intros, lesson_stars, lesson_star_paid)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON DUPLICATE KEY UPDATE
-         -- XP lifetime chỉ tăng; XP đã tiêu (total - available) chỉ tăng → client cũ/stale không thể "hồi" ví
-         available_xp      = GREATEST(0, CAST(GREATEST(total_xp, VALUES(total_xp)) AS SIGNED)
-                               - GREATEST(CAST(total_xp AS SIGNED) - CAST(available_xp AS SIGNED),
-                                          CAST(VALUES(total_xp) AS SIGNED) - CAST(VALUES(available_xp) AS SIGNED))),
-         total_xp          = GREATEST(total_xp, VALUES(total_xp)),
          streak            = VALUES(streak),
          last_active_date  = VALUES(last_active_date),
          lessons_completed = VALUES(lessons_completed),
@@ -545,32 +548,8 @@ router.put('/progress', requireAuth, async (req, res) => {
       params
     );
 
-    // Cấp Gem và Đá nguyên tố theo mốc bài học và theo unit (D2, D11, L6)
-    await grantLessonAndUnitRewards(
-      req.user.id,
-      rawCompleted,
-      rawCheckpointScores,
-      mergedLessonScores
-    );
-
-    // FR-RWD-02: Ghi ngày bài mới lần đầu & kiểm tra thưởng mời bạn ("học thật" BR-01..04)
+    // P0-1: Không cấp Gem/Đá/Vé/Sữa từ PUT /progress (chỉ cấp từ POST /lessons/:id/complete và POST /units/:id/checkpoint)
     let inviteReward = null;
-    try {
-      inviteReward = await processInviteActivationReward(req.user.id, {
-        newlyCompletedIds: newlyCompletedValidIds,
-      });
-    } catch (invErr) {
-      console.warn('processInviteActivationReward warning:', invErr.message);
-    }
-
-    // GĐ5 · D4: Cấp vé đấu Đấu trường (+2 vé mỗi bài học mới)
-    if (newlyCompletedValidIds.length > 0) {
-      try {
-        await grantArenaTickets(req.user.id, newlyCompletedValidIds.length * 2);
-      } catch (ticketErr) {
-        console.warn('grantArenaTickets warning:', ticketErr.message);
-      }
-    }
 
     // GĐ3: Tính streak server-side theo múi giờ, tự dùng khăn, đồng hồ Cowdi, khế ước 7 ngày
     const tz = req.headers['x-timezone'] || d.timezone || 'Asia/Ho_Chi_Minh';
@@ -588,6 +567,39 @@ router.put('/progress', requireAuth, async (req, res) => {
     // Luôn trả về ví chuẩn { milk, gem, stone, stone_shard } mới nhất từ server
     const wallet = await getWallet(req.user.id);
 
+    const incomingTotalXp = Number(d.totalXP ?? 0);
+    const totalXpAfter = Math.max(prevTotalXp, incomingTotalXp);
+    const milkDelta = wallet.milk - walletBefore.milk;
+    const xpDelta = totalXpAfter - prevTotalXp;
+    const clockBonusMilk = Number(streakResult?.clockBonusMilk || 0);
+    const contractRewardMilk = Number(streakResult?.contractProgress?.rewardMilk || 0);
+
+    // Ghi log nếu số Sữa hoặc totalXP tăng, hoặc client gửi lastMilkEarned > 0
+    if (milkDelta > 0 || xpDelta > 0 || baseMilk > 0 || clockBonusMilk > 0 || contractRewardMilk > 0) {
+      const noLessonCompleted = newlyCompletedValidIds.length === 0;
+      const suspicious = noLessonCompleted && (milkDelta > 0 || xpDelta > 0 || baseMilk > 0);
+      await logMilkAudit({
+        source: 'PUT /api/progress',
+        suspicious,
+        reason: suspicious ? 'MILK_OR_XP_INCREASE_WITHOUT_NEW_LESSON' : 'LESSON_PROGRESS_SYNC',
+        userId: req.user.id,
+        email: req.user.email || null,
+        ...extractRequestMeta(req),
+        milkBefore: walletBefore.milk,
+        milkAfter: wallet.milk,
+        milkDelta,
+        prevTotalXp,
+        incomingTotalXp,
+        totalXpAfter,
+        xpDelta,
+        newlyCompletedCount: newlyCompletedValidIds.length,
+        newlyCompletedIds: newlyCompletedValidIds.slice(0, 10),
+        lastMilkEarned: baseMilk,
+        clockBonusMilk,
+        contractRewardMilk,
+      });
+    }
+
     const streakState = await getUserStreakState(req.user.id, tz);
 
     res.json({
@@ -601,6 +613,49 @@ router.put('/progress', requireAuth, async (req, res) => {
   } catch (err) {
     console.error('PUT /api/progress error:', err);
     res.status(500).json({ error: 'Lỗi server.' });
+  }
+});
+
+// ── POST /api/lessons/:lessonId/complete – Server chấm bài & cấp Sữa/Gem/Đá/Vé ──
+router.post('/lessons/:lessonId/complete', requireAuth, async (req, res) => {
+  try {
+    const out = await completeLessonOnServer(req.user.id, req.params.lessonId, req.body || {});
+    if (!out.ok) {
+      return res.status(out.status || 400).json({ error: out.error || 'Không thể chấm bài học.' });
+    }
+    res.json(out);
+  } catch (err) {
+    console.error('POST /api/lessons/:lessonId/complete error:', err);
+    res.status(500).json({ error: 'Lỗi server khi chấm bài học.' });
+  }
+});
+
+// ── POST /api/units/:unitId/checkpoint – Server chấm kiểm tra unit & cấp thưởng ──
+router.post('/units/:unitId/checkpoint', requireAuth, async (req, res) => {
+  try {
+    const out = await completeUnitCheckpointOnServer(req.user.id, req.params.unitId, req.body || {});
+    if (!out.ok) {
+      return res.status(out.status || 400).json({ error: out.error || 'Không thể chấm kiểm tra unit.' });
+    }
+    res.json(out);
+  } catch (err) {
+    console.error('POST /api/units/:unitId/checkpoint error:', err);
+    res.status(500).json({ error: 'Lỗi server khi chấm kiểm tra unit.' });
+  }
+});
+
+// ── POST /api/rewards/claim – Cấp thưởng nhiệm vụ ngày, thành tựu, ôn tập, luyện tập ──
+router.post('/rewards/claim', requireAuth, async (req, res) => {
+  try {
+    const { kind, refId, payload } = req.body || {};
+    const out = await claimServerReward(req.user.id, { kind, refId, payload });
+    if (!out.ok) {
+      return res.status(out.status || 400).json({ error: out.error || 'Không thể nhận thưởng.' });
+    }
+    res.json(out);
+  } catch (err) {
+    console.error('POST /api/rewards/claim error:', err);
+    res.status(500).json({ error: 'Lỗi server khi cấp thưởng.' });
   }
 });
 

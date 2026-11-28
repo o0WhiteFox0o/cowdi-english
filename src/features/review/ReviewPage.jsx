@@ -165,7 +165,7 @@ export default function ReviewPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const learnUrl = user?.is_admin ? '/lessons' : '/';
-  const { userData, reviewWord, getWordsForReview, addXP } = useUser();
+  const { userData, reviewWord, getWordsForReview, addXP, claimServerReward } = useUser();
   const showToast = useToast();
   const { play } = useSound();
 
@@ -234,7 +234,12 @@ export default function ReviewPage() {
       // 6 XP/từ + 2 XP mỗi từ nhớ được (không "again"), + 20 nếu nhớ hết.
       const remembered = sessionScore.easy + sessionScore.good + sessionScore.hard + (quality >= 3 ? 1 : 0);
       const xp = totalReviewed * 6 + remembered * 2 + (remembered === totalReviewed ? 20 : 0);
-      addXP(xp);
+      if (typeof claimServerReward === 'function') {
+        claimServerReward('review', `rev_${Date.now()}`, { score: remembered, isPerfect: remembered === totalReviewed })
+          .then((res) => { if (!res) addXP(xp); });
+      } else {
+        addXP(xp);
+      }
       setSessionDone(true);
       play('celebration');
       showToast(`Ôn tập xong ${totalReviewed} từ! +${xp} XP 🎉`, 'success');

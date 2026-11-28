@@ -338,7 +338,7 @@ function ReadingPassage({ lesson, onSpeak, onSpeakSlow, addXP, showToast, play }
 export default function LessonDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { userData, addXP, addSkillXP, markLessonCompleted, recordLessonScore, recordLessonStars, incrementQuizzes, setWordStatus, getWordStatus, recordWordEncounter, recordQuestionResult, refreshWallet } = useUser();
+  const { userData, addXP, addSkillXP, markLessonCompleted, recordLessonScore, recordLessonStars, incrementQuizzes, setWordStatus, getWordStatus, recordWordEncounter, recordQuestionResult, refreshWallet, completeLessonServer, claimServerReward } = useUser();
   const { config: screenConfig, isTester: isScreenTester } = useScreenConfig();
   const { getActivePetWithDecay, onLessonComplete } = usePet();
   const showToast = useToast();
@@ -392,6 +392,8 @@ export default function LessonDetailPage() {
   const [vocabBatch, setVocabBatch] = useState(0);
   const fcRunSetRef = useRef(new Set());
   const quizRunSetRef = useRef(new Set());
+  const quizAnswersRef = useRef([]);
+  const listenAnswersRef = useRef([]);
   const [fcOrderedCards, setFcOrderedCards] = useState([]);
   const [fcReviewAtOpen, setFcReviewAtOpen] = useState(0);
   const [fcReviewOnly, setFcReviewOnly] = useState(false);
@@ -848,6 +850,7 @@ export default function LessonDetailPage() {
   function handleListenPick(i) {
     if (listenPicked !== null) return;
     setListenPicked(i);
+    listenAnswersRef.current[listenIdx] = { listenIndex: listenIdx, choice: i };
     const q = listenQs[listenIdx];
     const ok = i === q.correct;
     if (ok) {
@@ -870,7 +873,12 @@ export default function LessonDetailPage() {
       const raw = listenScore * 3 + (listenScore === listenQs.length ? 10 : 0);
       const xp = Math.max(2, Math.round(isRepeat ? raw / 3 : raw));
       setListenXpEarned(xp);
-      addXP(xp);
+      if (typeof completeLessonServer === 'function') {
+        completeLessonServer(lesson.id, { answers: listenAnswersRef.current, kind: 'listen' })
+          .then((res) => { if (!res) addXP(xp); });
+      } else {
+        addXP(xp);
+      }
       addSkillXP('listening', xp);
       play('celebration');
       dispatch('lesson_done', {
@@ -898,7 +906,12 @@ export default function LessonDetailPage() {
     // XP = avg% × số câu đã đọc × 0.2; ôn lại bài đã xong nhận 1/3
     const isRepeat = userData.completedLessons.includes(lesson.id);
     const xp = Math.max(5, Math.round(avg * scores.length * 0.2 * (isRepeat ? 1 / 3 : 1)));
-    addXP(xp);
+    if (typeof claimServerReward === 'function') {
+      claimServerReward('practice', `speak_${lesson.id}_${Date.now()}`, { score: scores.length, isPerfect: avg >= 95 })
+        .then((res) => { if (!res) addXP(xp); });
+    } else {
+      addXP(xp);
+    }
     addSkillXP('speaking', xp);
     speakAwardedRef.current = true;
     setSpeakDone(true);
@@ -954,6 +967,12 @@ export default function LessonDetailPage() {
       const w = String(v.word || '').toLowerCase();
       return w && (ans === w || qTxt.includes(`"${w}"`) || qTxt.includes(`'${w}'`) || ans === String(v.meaning || '').toLowerCase());
     });
+    quizAnswersRef.current[qIndex] = {
+      question: q.question,
+      word: matchedVocab?.word || q.targetWords?.[0] || null,
+      choice: idx,
+      choiceText: q.options?.[idx],
+    };
     emitPetAnswer(
       isCorrect,
       matchedVocab ? { word: matchedVocab.word, meaning: matchedVocab.meaning } : {}
@@ -1006,7 +1025,6 @@ export default function LessonDetailPage() {
     });
 
     const prevW = userData.wallet || {};
-    addXP(xp);
     incrementQuizzes(isPerfect);
 
     if (passed) {
@@ -1024,19 +1042,44 @@ export default function LessonDetailPage() {
       play('wrong');
     }
 
-    if (typeof refreshWallet === 'function') {
-      refreshWallet().then((newW) => {
+    if (typeof completeLessonServer === 'function') {
+      completeLessonServer(lesson.id, {
+        answers: quizAnswersRef.current,
+        kind: 'quiz',
+        groupId: group.id,
+      }).then((serverRes) => {
+        if (!serverRes) {
+          addXP(xp);
+          if (typeof refreshWallet === 'function') {
+            refreshWallet().then((newW) => {
+              if (newW) {
+                setCompletedRewards({
+                  milk: xp,
+                  gem: Math.max(0, (newW.gem || 0) - (prevW.gem || 0)),
+                  stone: Math.max(0, (newW.stone || 0) - (prevW.stone || 0)),
+                });
+              } else {
+                setCompletedRewards({ milk: xp, gem: 0, stone: 0 });
+              }
+            });
+          } else {
+            setCompletedRewards({ milk: xp, gem: 0, stone: 0 });
+          }
+          return;
+        }
+        const newW = serverRes.wallet;
         if (newW) {
           setCompletedRewards({
-            milk: xp,
+            milk: serverRes.milkEarned ?? xp,
             gem: Math.max(0, (newW.gem || 0) - (prevW.gem || 0)),
             stone: Math.max(0, (newW.stone || 0) - (prevW.stone || 0)),
           });
         } else {
-          setCompletedRewards({ milk: xp, gem: 0, stone: 0 });
+          setCompletedRewards({ milk: serverRes.milkEarned ?? xp, gem: 0, stone: 0 });
         }
       });
     } else {
+      addXP(xp);
       setCompletedRewards({ milk: xp, gem: 0, stone: 0 });
     }
 

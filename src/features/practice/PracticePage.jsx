@@ -372,8 +372,18 @@ function useSpeechRec() {
 
 export default function PracticePage() {
   useSEO(SEO_CONFIGS['/practice']);
-  const { userData, addXP, addSkillXP, incrementQuizzes, recordQuestionResult } = useUser();
-  const { getActivePetWithDecay, onQuizComplete, addCoins } = usePet();
+  const { userData, addXP, addSkillXP, incrementQuizzes, recordQuestionResult, claimServerReward } = useUser();
+  const { getActivePetWithDecay, onQuizComplete } = usePet();
+  const awardPracticeMilk = (finalScore, isPerfect, fallbackXp) => {
+    if (typeof claimServerReward === 'function') {
+      claimServerReward('practice', `prac_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, {
+        score: finalScore,
+        isPerfect: Boolean(isPerfect),
+      }).then((res) => { if (!res && fallbackXp > 0) addXP(fallbackXp); });
+    } else if (fallbackXp > 0) {
+      addXP(fallbackXp);
+    }
+  };
   const showToast = useToast();
   const { play } = useSound();
   const practiceRunSetRef = useRef(new Set());
@@ -816,12 +826,11 @@ export default function PracticePage() {
       const total = spkQs.length;
       const isPerfect = finalScore === total;
       const xp = finalScore * 10 + (isPerfect ? 20 : 0);
-      addXP(xp);
+      awardPracticeMilk(finalScore, isPerfect, xp);
       addSkillXP('speaking', xp);
       incrementQuizzes(isPerfect);
       onQuizComplete(quizType, finalScore, total);
-      addCoins(finalScore * 2 + (isPerfect ? 15 : 0));
-      showToast(`+${xp} XP! 🎤`, 'success');
+      showToast(`+${xp} 🥛! 🎤`, 'success');
       isPerfect ? play('perfect') : play('celebration');
       setScore(finalScore);
       setFinished(true);
@@ -861,14 +870,13 @@ export default function PracticePage() {
         const finalScore = idx === q.correct ? score + 1 : score;
         const isPerfect = finalScore === questions.length;
         const xp = finalScore * 10 + (isPerfect ? 20 : 0);
-        addXP(xp);
+        awardPracticeMilk(finalScore, isPerfect, xp);
         addSkillXP(QUIZ_TO_SKILL[quizType], xp);
         incrementQuizzes(isPerfect);
         onQuizComplete(quizType, finalScore, questions.length);
-        addCoins(finalScore * 2 + (isPerfect ? 15 : 0));
         setFinished(true);
         isPerfect ? play('perfect') : play('celebration');
-        showToast(`+${xp} XP! +${finalScore * 2 + (isPerfect ? 15 : 0)} 🪙 ${isPerfect ? 'Hoàn hảo! 💯' : 'Tốt lắm! 🎉'}`, 'success');
+        showToast(`+${xp} 🥛! ${isPerfect ? 'Hoàn hảo! 💯' : 'Tốt lắm! 🎉'}`, 'success');
       }
     }, 1000);
   }
@@ -892,11 +900,10 @@ export default function PracticePage() {
       const finalScore = dictScore;
       const isPerfect = finalScore === dictQuestions.length;
       const xp = finalScore * 10 + (isPerfect ? 20 : 0);
-      addXP(xp);
+      awardPracticeMilk(finalScore, isPerfect, xp);
       addSkillXP('listening', xp);
       incrementQuizzes(isPerfect);
       onQuizComplete('dictation', finalScore, dictQuestions.length);
-      addCoins(finalScore * 2 + (isPerfect ? 15 : 0));
       setFinished(true);
       setScore(finalScore);
       setQuestions(dictQuestions);
@@ -924,11 +931,10 @@ export default function PracticePage() {
       const finalScore = fillScore;
       const isPerfect = finalScore === fillQuestions.length;
       const xp = finalScore * 10 + (isPerfect ? 20 : 0);
-      addXP(xp);
+      awardPracticeMilk(finalScore, isPerfect, xp);
       addSkillXP('reading', xp);
       incrementQuizzes(isPerfect);
       onQuizComplete('fillin', finalScore, fillQuestions.length);
-      addCoins(finalScore * 2 + (isPerfect ? 15 : 0));
       setFinished(true);
       setScore(finalScore);
       isPerfect ? play('perfect') : play('celebration');
@@ -975,11 +981,10 @@ export default function PracticePage() {
       const finalScore = reorderScore;
       const isPerfect = finalScore === reorderQuestions.length;
       const xp = finalScore * 12 + (isPerfect ? 25 : 0);
-      addXP(xp);
+      awardPracticeMilk(finalScore, isPerfect, xp);
       addSkillXP('writing', xp);
       incrementQuizzes(isPerfect);
       onQuizComplete('reorder', finalScore, reorderQuestions.length);
-      addCoins(finalScore * 3 + (isPerfect ? 20 : 0));
       setFinished(true);
       setScore(finalScore);
       isPerfect ? play('perfect') : play('celebration');
@@ -1018,15 +1023,14 @@ export default function PracticePage() {
         const finalScore = isCorrect ? dynScore + 1 : dynScore;
         const isPerfect = finalScore === dynQs.length;
         const xp = finalScore * 10 + (isPerfect ? 20 : 0);
-        addXP(xp);
+        awardPracticeMilk(finalScore, isPerfect, xp);
         addSkillXP(QUIZ_TO_SKILL[quizType], xp);
         incrementQuizzes(isPerfect);
         onQuizComplete(quizType, finalScore, dynQs.length);
-        addCoins(finalScore * 2 + (isPerfect ? 15 : 0));
         setFinished(true);
         setScore(finalScore);
         isPerfect ? play('perfect') : play('celebration');
-        showToast(`+${xp} XP! +${finalScore * 2 + (isPerfect ? 15 : 0)} 🪙 ${isPerfect ? 'Hoàn hảo! 💯' : 'Tốt lắm! 🎉'}`, 'success');
+        showToast(`+${xp} 🥛! ${isPerfect ? 'Hoàn hảo! 💯' : 'Tốt lắm! 🎉'}`, 'success');
       }
     }, 800);
   }
@@ -1049,10 +1053,9 @@ export default function PracticePage() {
       const finalScore = wgScore;
       const isPerfect = finalScore === wgQs.length;
       const xp = finalScore * 10 + (isPerfect ? 20 : 0);
-      addXP(xp); addSkillXP('speaking', xp);
+      awardPracticeMilk(finalScore, isPerfect, xp); addSkillXP('speaking', xp);
       incrementQuizzes(isPerfect);
       onQuizComplete('wordGuess', finalScore, wgQs.length);
-      addCoins(finalScore * 2 + (isPerfect ? 15 : 0));
       setFinished(true); setScore(finalScore);
       isPerfect ? play('perfect') : play('celebration');
       showToast(`+${xp} XP! 🎉`, 'success');
@@ -1076,10 +1079,9 @@ export default function PracticePage() {
         const finalScore = isCorrect ? tfScore + 1 : tfScore;
         const isPerfect = finalScore === tfQs.length;
         const xp = finalScore * 8 + (isPerfect ? 20 : 0);
-        addXP(xp); addSkillXP('reading', xp);
+        awardPracticeMilk(finalScore, isPerfect, xp); addSkillXP('reading', xp);
         incrementQuizzes(isPerfect);
         onQuizComplete('trueFalse', finalScore, tfQs.length);
-        addCoins(finalScore * 2 + (isPerfect ? 15 : 0));
         setFinished(true); setScore(finalScore);
         isPerfect ? play('perfect') : play('celebration');
         showToast(`+${xp} XP! 🎉`, 'success');
@@ -1123,10 +1125,9 @@ export default function PracticePage() {
       const finalScore = wbScore;
       const isPerfect = finalScore === wbQs.length;
       const xp = finalScore * 12 + (isPerfect ? 25 : 0);
-      addXP(xp); addSkillXP('writing', xp);
+      awardPracticeMilk(finalScore, isPerfect, xp); addSkillXP('writing', xp);
       incrementQuizzes(isPerfect);
       onQuizComplete('wordBuild', finalScore, wbQs.length);
-      addCoins(finalScore * 3 + (isPerfect ? 20 : 0));
       setFinished(true); setScore(finalScore);
       isPerfect ? play('perfect') : play('celebration');
       showToast(`+${xp} XP! 🎉`, 'success');
@@ -1153,10 +1154,9 @@ export default function PracticePage() {
       const finalScore = twScore;
       const isPerfect = finalScore === twQs.length;
       const xp = finalScore * 15 + (isPerfect ? 30 : 0);
-      addXP(xp); addSkillXP('writing', xp);
+      awardPracticeMilk(finalScore, isPerfect, xp); addSkillXP('writing', xp);
       incrementQuizzes(isPerfect);
       onQuizComplete('translateWrite', finalScore, twQs.length);
-      addCoins(finalScore * 3 + (isPerfect ? 20 : 0));
       setFinished(true); setScore(finalScore);
       isPerfect ? play('perfect') : play('celebration');
       showToast(`+${xp} XP! 🎉`, 'success');
@@ -1192,9 +1192,8 @@ export default function PracticePage() {
               const totalPairs = matchTotal * 6;
               const finalMatchScore = matchScore + 1; // +1 for the last pair (matchScore closure is stale)
               const xp = finalMatchScore * 3;
-              addXP(xp);
+              awardPracticeMilk(finalMatchScore, false, xp);
               addSkillXP('speaking', xp);
-              addCoins(Math.round(finalMatchScore * 2));
               onQuizComplete('matching', finalMatchScore, totalPairs);
               setFinished(true);
               setScore(finalMatchScore);

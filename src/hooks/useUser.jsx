@@ -373,8 +373,7 @@ function mergeProgress(local, remote) {
 
   // Kinh tế v2: Server ledger là nguồn sự thật duy nhất cho ví (Sữa, Gem, Đá, Mảnh đá)
   if (remote.wallet && typeof remote.wallet.milk === 'number') {
-    const unsyncedXP = Math.max(0, (local.totalXP || 0) - (remote.totalXP || 0));
-    const effectiveMilk = Math.max(0, Number(remote.wallet.milk) + unsyncedXP);
+    const effectiveMilk = Math.max(0, Number(remote.wallet.milk) || 0);
     merged.wallet = {
       milk: effectiveMilk,
       gem: Number(remote.wallet.gem || 0),
@@ -1094,6 +1093,57 @@ export function UserProvider({ children }) {
     return null;
   }, [user, authFetch, pushProgress]);
 
+  // P0-1: Cấp thưởng Sữa qua server (/api/rewards/claim) cho nhiệm vụ ngày, thành tựu, ôn tập, luyện tập
+  const claimServerReward = useCallback(async (kind, refId, payload = {}) => {
+    if (!user) return null;
+    try {
+      const res = await authFetch('/api/rewards/claim', {
+        method: 'POST',
+        body: JSON.stringify({ kind, refId, payload }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.wallet) syncWallet(data.wallet);
+        return data;
+      }
+    } catch {}
+    return null;
+  }, [user, authFetch, syncWallet]);
+
+  // P0-1: Chấm bài học & cấp Sữa/Gem/Đá/Vé trên server
+  const completeLessonServer = useCallback(async (lessonId, body = {}) => {
+    if (!user) return null;
+    try {
+      const res = await authFetch(`/api/lessons/${encodeURIComponent(lessonId)}/complete`, {
+        method: 'POST',
+        body: JSON.stringify(body),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.wallet) syncWallet(data.wallet);
+        return data;
+      }
+    } catch {}
+    return null;
+  }, [user, authFetch, syncWallet]);
+
+  // P0-1: Chấm kiểm tra unit & cấp Sữa/Gem/Vé trên server
+  const completeCheckpointServer = useCallback(async (unitId, body = {}) => {
+    if (!user) return null;
+    try {
+      const res = await authFetch(`/api/units/${encodeURIComponent(unitId)}/checkpoint`, {
+        method: 'POST',
+        body: JSON.stringify(body),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.wallet) syncWallet(data.wallet);
+        return data;
+      }
+    } catch {}
+    return null;
+  }, [user, authFetch, syncWallet]);
+
   // Cập nhật trực tiếp userData (dùng bởi ShopPage khi tải streakState & ví mới nhất từ server)
   const updateUserData = useCallback((updater) => {
     setUserData((prev) => {
@@ -1203,6 +1253,9 @@ export function UserProvider({ children }) {
     spendXP,
     syncWallet,
     refreshWallet,
+    claimServerReward,
+    completeLessonServer,
+    completeCheckpointServer,
     gameXpRemainingToday,
     addSkillXP,
     markLessonCompleted,
