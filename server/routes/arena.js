@@ -315,11 +315,10 @@ router.post('/friend-room/:roomId/forfeit', requireAuth, async (req, res) => {
 
 router.post('/friend-room/:roomId/answer', requireAuth, (req, res) => {
   try {
-    const { questionIndex, correct, timeMs } = req.body || {};
+    const { questionIndex, choice } = req.body || {};
     const room = submitFriendRoomStep(req.params.roomId, req.user.id, {
       questionIndex,
-      correct,
-      timeMs,
+      choice,
     });
     res.json({ room });
   } catch (err) {

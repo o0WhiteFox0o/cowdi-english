@@ -480,7 +480,7 @@ test('GĐ5-14: Đồng bộ real-time từng câu (submitFriendRoomStep) cập n
     },
   };
 
-  const quizData = Array.from({ length: 10 }, () => ({ category: 'vocabulary' }));
+  const quizData = Array.from({ length: 10 }, () => ({ category: 'vocabulary', correct: 0 }));
   const room = await createFriendRoom({
     userId: 101,
     friendId: 202,
@@ -493,13 +493,13 @@ test('GĐ5-14: Đồng bộ real-time từng câu (submitFriendRoomStep) cập n
     petSnapshot: { speciesId: 'mushroom', evolution: 2, skills: sk(20, 20, 20, 20) },
   }, mockDb);
 
-  // Người 1 trả lời câu 1 -> settledCount vẫn là 0 vì người 2 chưa trả lời câu 1
-  const s1 = submitFriendRoomStep(room.roomId, 101, { questionIndex: 0, correct: true, timeMs: 2500 });
+  // Người 1 chọn đáp án đúng (choice: 0) -> settledCount vẫn là 0 vì người 2 chưa trả lời câu 1
+  const s1 = submitFriendRoomStep(room.roomId, 101, { questionIndex: 0, choice: 0 });
   assert.equal(s1.liveBattle.settledCount, 0);
   assert.equal(s1.challenger.answeredCount, 1);
 
-  // Người 2 trả lời sai câu 1 -> settledCount = 1 và HP đối thủ tụt < 100
-  const s2 = submitFriendRoomStep(room.roomId, 202, { questionIndex: 0, correct: false, timeMs: 4000 });
+  // Người 2 chọn đáp án sai (choice: 1, kể cả gửi kèm correct: true cũng bị bỏ qua) -> settledCount = 1 và HP đối thủ tụt < 100
+  const s2 = submitFriendRoomStep(room.roomId, 202, { questionIndex: 0, choice: 1, correct: true });
   assert.equal(s2.liveBattle.settledCount, 1);
   assert.ok(s2.liveBattle.opponentHpPct < 100);
   assert.equal(s2.liveBattle.challengerHpPct, 100);

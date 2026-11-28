@@ -1038,21 +1038,20 @@ export default function DuelPage() {
     setQuestionTimes(newTimes);
     timesRef.current = newTimes;
 
-    // Nếu đang ở Phòng Bạn bè đồng bộ -> gửi ngay đáp án câu hiện tại lên server
+    // Nếu đang ở Phòng Bạn bè đồng bộ -> gửi lựa chọn (choice) lên server chấm
     if (mode === 'arena' && activeFriendRoomId) {
       setWaitingStepSync(true);
-      authFetch(`/api/arena/friend-room/${encodeURIComponent(activeFriendRoomId)}/answer`, {
-        method: 'POST',
-        body: JSON.stringify({
-          questionIndex: currentQ,
-          correct: isCorrect,
-          timeMs: Math.round(answerTime * 1000),
-        }),
-      })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          const r = d?.room;
-          if (!r) return;
+      try {
+        const res = await authFetch(`/api/arena/friend-room/${encodeURIComponent(activeFriendRoomId)}/answer`, {
+          method: 'POST',
+          body: JSON.stringify({
+            questionIndex: currentQ,
+            choice: optionIdx,
+          }),
+        });
+        const d = res.ok ? await res.json() : null;
+        const r = d?.room;
+        if (r) {
           const isCh = (r.mySide || arenaMatch?.mySide || 'challenger') === 'challenger';
           const oppObj = isCh ? r.opponent : r.challenger;
           setOppAnsweredCount(oppObj?.answeredCount || 0);
@@ -1061,8 +1060,15 @@ export default function DuelPage() {
             setMyHp(isCh ? r.liveBattle.challengerHpPct : r.liveBattle.opponentHpPct);
             setOpponentHp(isCh ? r.liveBattle.opponentHpPct : r.liveBattle.challengerHpPct);
           }
-        })
-        .catch(() => {});
+          if (r.liveBattle?.lastRound && r.liveBattle.lastRound.q === currentQ + 1) {
+            isCorrect = isCh
+              ? Boolean(r.liveBattle.lastRound.challengerCorrect)
+              : Boolean(r.liveBattle.lastRound.opponentCorrect);
+          }
+        }
+      } catch {
+        // ignore network blip
+      }
     }
 
     const isSkillMatchClient = (specialty, category) => {

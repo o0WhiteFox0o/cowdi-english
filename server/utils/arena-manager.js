@@ -6,6 +6,7 @@
 import pool from '../config/database.js';
 import { ARENA_CONFIG, PET_BATTLE_DATA, PET_SKILLS } from '../../shared/game-config.js';
 import { simulateBattle, resolveSnapshot, computeStats } from '../../shared/battle-engine.js';
+import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { getIsoWeekString } from './wallet.js';
 
 /** Lấy bậc xếp hạng từ điểm LP */
@@ -420,90 +421,102 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
     return { status: 'matched', match: matched };
   }
 
-  // Lấy thông tin hiển thị của người tìm trận
+  // Lấy thông tin hiển thị của người tìm trận và số trận đã đấu trong ngày (1 query thay vì N+1 trong vòng lặp)
   const [[userRow]] = await db.execute('SELECT display_name FROM users WHERE id = ?', [userId]);
   const selfDisplayName = userRow?.display_name || 'Người chơi Cowdi';
+  const [dailyOppRows] = await db.execute(
+    `SELECT opponent_id, COUNT(*) AS total
+     FROM arena_matches
+     WHERE challenger_id = ? AND DATE(created_at) = ?
+     GROUP BY opponent_id`,
+    [userId, today]
+  );
+  const dailyOppCountMap = new Map(dailyOppRows.map((r) => [Number(r.opponent_id), Number(r.total || 0)]));
 
   // Quét hàng đợi xem có người chơi thực nào đang chờ phù hợp không
   for (const [otherId, cand] of arenaMatchQueue.entries()) {
-    if (otherId === userId || cand.matchedWith) continue;
+    if (otherId === userId || cand.matchedWith || cand.matching) continue;
     const oppEvo = Math.max(0, Number(cand.petSnapshot?.evolution) || 0);
     if (Math.abs(userEvo - oppEvo) > 1) continue;
     if (Math.abs(profile.lp - (cand.lp || 0)) > 150) continue;
 
-    const [[cntRow]] = await db.execute(
-      `SELECT COUNT(*) AS total
-       FROM arena_matches
-       WHERE challenger_id = ? AND opponent_id = ? AND DATE(created_at) = ?`,
-      [userId, otherId, today]
-    );
-    if (Number(cntRow?.total || 0) >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT) continue;
-
-    // Khớp cặp thành công! Tạo luôn phòng đồng bộ 2 người (100% thưởng, ai rời trận xử thua)
-    const selfSnap = resolveSnapshot(userSnapshot);
-    const sharedQuiz = Array.isArray(cand.quizData) && cand.quizData.length >= 5
-      ? cand.quizData
-      : (Array.isArray(options.quizData) ? options.quizData : []);
-
-    let matchedRoomId = null;
-    if (sharedQuiz.length >= 5) {
-      cleanupFriendRooms();
-      matchedRoomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      const now = Date.now();
-      const candFull = await loadPlayerArenaSnap(otherId, cand.petSnapshot, db);
-      const selfFull = await loadPlayerArenaSnap(userId, selfSnap, db);
-      arenaFriendRooms.set(matchedRoomId, {
-        roomId: matchedRoomId,
-        hasTicket: true,
-        status: 'accepted',
-        quizData: sharedQuiz,
-        challenger: { ...candFull, answers: [], times: [], answeredCount: 0, submitted: false },
-        opponent: { ...selfFull, answers: [], times: [], answeredCount: 0, submitted: false },
-        liveBattle: {
-          settledCount: 0,
-          challengerHpPct: 100,
-          opponentHpPct: 100,
-          challengerAnswered: 0,
-          opponentAnswered: 0,
-        },
-        result: null,
-        createdAt: now,
-        updatedAt: now,
-      });
+    if ((dailyOppCountMap.get(Number(otherId)) || 0) >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT) {
+      continue;
     }
 
-    cand.matchedRoomId = matchedRoomId;
-    cand.matchedWith = {
-      isBot: false,
-      opponentId: userId,
-      displayName: selfDisplayName,
-      lp: profile.lp,
-      tier: profile.tier,
-      petSnapshot: selfSnap,
-    };
-    arenaMatchQueue.delete(userId);
+    // Khóa ứng viên đồng bộ trước khi await để tránh 2 người cùng ghép trúng 1 người khi đông người chơi
+    cand.matching = true;
+    try {
+      // Khớp cặp thành công! Tạo luôn phòng đồng bộ 2 người (100% thưởng, ai rời trận xử thua)
+      const selfSnap = resolveSnapshot(userSnapshot);
+      const sharedQuiz = Array.isArray(cand.quizData) && cand.quizData.length >= 5
+        ? cand.quizData
+        : (Array.isArray(options.quizData) ? options.quizData : []);
 
-    const matchPayload = {
-      isBot: false,
-      opponentId: otherId,
-      displayName: cand.displayName,
-      lp: cand.lp,
-      tier: cand.tier,
-      petSnapshot: cand.petSnapshot,
-    };
+      let matchedRoomId = null;
+      if (sharedQuiz.length >= 5) {
+        cleanupFriendRooms();
+        matchedRoomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const now = Date.now();
+        const candFull = await loadPlayerArenaSnap(otherId, cand.petSnapshot, db);
+        const selfFull = await loadPlayerArenaSnap(userId, selfSnap, db);
+        arenaFriendRooms.set(matchedRoomId, {
+          roomId: matchedRoomId,
+          hasTicket: true,
+          status: 'accepted',
+          quizData: sharedQuiz,
+          challenger: { ...candFull, answers: [], times: [], answeredCount: 0, submitted: false },
+          opponent: { ...selfFull, answers: [], times: [], answeredCount: 0, submitted: false },
+          liveBattle: {
+            settledCount: 0,
+            challengerHpPct: 100,
+            opponentHpPct: 100,
+            challengerAnswered: 0,
+            opponentAnswered: 0,
+          },
+          result: null,
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
 
-    if (matchedRoomId && arenaFriendRooms.has(matchedRoomId)) {
+      cand.matchedRoomId = matchedRoomId;
+      cand.matchedWith = {
+        isBot: false,
+        opponentId: userId,
+        displayName: selfDisplayName,
+        lp: profile.lp,
+        tier: profile.tier,
+        petSnapshot: selfSnap,
+      };
+      cand.matching = false;
+      arenaMatchQueue.delete(userId);
+
+      const matchPayload = {
+        isBot: false,
+        opponentId: otherId,
+        displayName: cand.displayName,
+        lp: cand.lp,
+        tier: cand.tier,
+        petSnapshot: cand.petSnapshot,
+      };
+
+      if (matchedRoomId && arenaFriendRooms.has(matchedRoomId)) {
+        return {
+          status: 'matched',
+          match: matchPayload,
+          room: getFriendRoomState(matchedRoomId, userId),
+        };
+      }
+
       return {
         status: 'matched',
         match: matchPayload,
-        room: getFriendRoomState(matchedRoomId, userId),
       };
+    } catch (pairErr) {
+      cand.matching = false;
+      throw pairErr;
     }
-
-    return {
-      status: 'matched',
-      match: matchPayload,
-    };
   }
 
   // Chưa có ai phù hợp trong hàng đợi
@@ -986,15 +999,19 @@ export async function createFriendRoom({ userId, friendId, hasTicket, quizData, 
     }
   }
 
+  const serverQuiz = (Array.isArray(quizData) && quizData.length >= 5 && Number.isInteger(quizData[0]?.correct))
+    ? quizData
+    : generateDuelQuiz(10, 'all');
+
   const roomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const now = Date.now();
   const room = {
     roomId,
     hasTicket: useTicket,
     status: 'pending', // 'pending' | 'accepted' | 'declined' | 'cancelled' | 'completed'
-    quizData,
-    challenger: { ...challenger, answers: [], times: [], answeredCount: 0, submitted: false },
-    opponent: { ...opponent, answers: [], times: [], answeredCount: 0, submitted: false },
+    quizData: serverQuiz,
+    challenger: { ...challenger, answers: [], times: [], servedAt: [], answeredCount: 0, submitted: false },
+    opponent: { ...opponent, answers: [], times: [], servedAt: [], answeredCount: 0, submitted: false },
     liveBattle: {
       settledCount: 0,
       challengerHpPct: 100,
@@ -1056,7 +1073,15 @@ export function getFriendRoomState(roomId, userId) {
     status: room.status,
     hasTicket: room.hasTicket,
     mySide: isChallenger ? 'challenger' : 'opponent',
-    quizData: room.quizData,
+    // P0-4: Không gửi đáp án (correct/explanation) xuống client
+    quizData: (room.quizData || []).map((q, i) => ({
+      questionIndex: i,
+      question: q.question,
+      options: q.options,
+      category: q.category || 'vocabulary',
+      word: q.word || null,
+      audioText: q.audioText || null,
+    })),
     challenger: {
       userId: room.challenger.userId,
       displayName: room.challenger.displayName,
@@ -1083,7 +1108,7 @@ export function getFriendRoomState(roomId, userId) {
 /**
  * Lưu đáp án từng câu và tính ngay % HP real-time khi cả 2 bên đã qua cùng câu đó.
  */
-export function submitFriendRoomStep(roomId, userId, { questionIndex, correct, timeMs }) {
+export function submitFriendRoomStep(roomId, userId, { questionIndex, choice }) {
   const room = arenaFriendRooms.get(roomId);
   if (!room) throw new Error('Phòng đấu không tồn tại hoặc đã hết hạn.');
   if (room.status !== 'accepted' && room.status !== 'completed') {
@@ -1101,11 +1126,26 @@ export function submitFriendRoomStep(roomId, userId, { questionIndex, correct, t
   const idx = Math.max(0, Math.min(room.quizData.length - 1, Number(questionIndex) || 0));
   if (!Array.isArray(target.answers)) target.answers = [];
   if (!Array.isArray(target.times)) target.times = [];
+  if (!Array.isArray(target.servedAt)) target.servedAt = [];
 
-  target.answers[idx] = Boolean(correct);
-  target.times[idx] = Number(timeMs) || 3500;
+  // P0-4 (FR-01): Server chấm đáp án từ room.quizData[idx].correct và đo thời gian từ servedAt
+  const q = room.quizData[idx];
+  const parsedChoice = Number.isInteger(choice) ? choice : -1;
+  const isCorrect = Number.isInteger(q?.correct) && parsedChoice === q.correct;
+
+  const nowMs = Date.now();
+  const servedMs = Number(target.servedAt[idx] || nowMs);
+  const rawElapsed = Math.max(0, nowMs - servedMs);
+  const grace = Math.min(300, Math.max(0, rawElapsed - 200));
+  const computedTimeMs = target.servedAt[idx] ? Math.max(200, rawElapsed - grace) : 3500;
+  if (idx + 1 < room.quizData.length && !target.servedAt[idx + 1]) {
+    target.servedAt[idx + 1] = nowMs;
+  }
+
+  target.answers[idx] = isCorrect;
+  target.times[idx] = computedTimeMs;
   target.answeredCount = Math.max(target.answeredCount || 0, idx + 1);
-  room.updatedAt = Date.now();
+  room.updatedAt = nowMs;
 
   // Tính số câu mà CẢ HAI bên đều đã trả lời xong
   let settledCount = 0;
@@ -1185,7 +1225,9 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
   if (room.hasTicket && oppSnap.tickets <= 0) {
     throw new Error('Bạn không đủ vé để tham gia trận đấu 1 vé.');
   }
-  room.opponent = { ...oppSnap, answers: [], times: [], answeredCount: 0, submitted: false };
+  const nowMs = Date.now();
+  room.challenger.servedAt = [nowMs];
+  room.opponent = { ...oppSnap, answers: [], times: [], servedAt: [nowMs], answeredCount: 0, submitted: false };
   room.status = 'accepted';
   room.updatedAt = Date.now();
   return getFriendRoomState(roomId, userId);
