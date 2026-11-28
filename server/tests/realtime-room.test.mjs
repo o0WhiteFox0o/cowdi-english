@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import express from 'express';
 import jwt from 'jsonwebtoken';
 import { io as ioClient } from 'socket.io-client';
+import arenaRouter from '../routes/arena.js';
 import { attachRealtime } from '../realtime/index.js';
 import {
   setFriendRoomTimings,
@@ -273,6 +275,93 @@ test('Bước 4 (b, c, d, e + countdown + servedAt + not_current_question): Đ�
     assert.equal(rejoinAfter.data.room.status, 'completed');
     assert.equal(rejoinAfter.data.room.result.matchId, resC1.result.matchId);
     assert.equal(rejoinAfter.data.room.result.winner, resC1.result.winner);
+  } finally {
+    resetFriendRoomTimings();
+    clearFriendRoomRuntimes();
+    if (c1) c1.disconnect();
+    if (c2) c2.disconnect();
+    await new Promise((r) => server.close(r));
+  }
+});
+
+test('Vá REST trên phòng socket: câu tương lai -> not_current_question; REST answer hợp lệ chốt lượt; /submit -> 409', async () => {
+  clearFriendRoomRuntimes();
+  setFriendRoomTimings({ joinWaitMs: 300, countdownMs: 30, roundMs: 4000, reconnectGraceMs: 300 });
+
+  const app = express();
+  app.use(express.json());
+  app.use('/api/arena', arenaRouter);
+  const server = http.createServer(app);
+  attachRealtime(server, { jwtSecret: TEST_SECRET, corsOrigin: '*' });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+
+  const mockDb = createMockDb();
+  const quizData = Array.from({ length: 10 }, (_, i) => ({
+    category: 'vocabulary',
+    question: `Q${i + 1}`,
+    options: ['A', 'B', 'C', 'D'],
+    correct: 0,
+  }));
+
+  let c1;
+  let c2;
+  try {
+    const r1 = await createFriendRoom({
+      userId: 101,
+      friendId: 202,
+      hasTicket: false,
+      quizData,
+      petSnapshot: { speciesId: 'cowdi', evolution: 2, skills: { vocab: 50, grammar: 50, listen: 50, speak: 50 } },
+    }, mockDb);
+    await respondFriendRoom(r1.roomId, 202, {
+      accept: true,
+      petSnapshot: { speciesId: 'mushroom', evolution: 2, skills: { vocab: 50, grammar: 50, listen: 50, speak: 50 } },
+    }, mockDb);
+
+    c1 = ioClient(baseUrl, { path: '/socket.io', auth: { token: signToken(101) }, transports: ['websocket'] });
+    c2 = ioClient(baseUrl, { path: '/socket.io', auth: { token: signToken(202) }, transports: ['websocket'] });
+    await Promise.all([waitForEvent(c1, 'connect'), waitForEvent(c2, 'connect')]);
+
+    const q0P = waitForEvent(c1, 'room:question');
+    await emitAck(c1, 'room:join', { roomId: r1.roomId });
+    await emitAck(c2, 'room:join', { roomId: r1.roomId });
+    await q0P;
+
+    const tok202 = signToken(202);
+    // 1) REST answer câu tương lai (questionIndex = 3 khi đang ở 0) -> 400 'not_current_question'
+    const futureRes = await fetch(`${baseUrl}/api/arena/friend-room/${r1.roomId}/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok202}` },
+      body: JSON.stringify({ questionIndex: 3, choice: 0 }),
+    });
+    assert.equal(futureRes.status, 400);
+    const futureJson = await futureRes.json();
+    assert.equal(futureJson.error, 'not_current_question');
+
+    // 2) REST /submit trên phòng socket -> 409 'socket_mode_room'
+    const submitRes = await fetch(`${baseUrl}/api/arena/friend-room/${r1.roomId}/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok202}` },
+      body: JSON.stringify({ answers: [], times: [] }),
+    });
+    assert.equal(submitRes.status, 409);
+    const submitJson = await submitRes.json();
+    assert.equal(submitJson.error, 'socket_mode_room');
+
+    // 3) Đối thủ 101 trả lời câu 0 qua socket, sau đó 202 trả lời câu 0 qua REST -> lượt chốt ngay (room:round)!
+    const roundP = waitForEvent(c1, 'room:round');
+    await emitAck(c1, 'room:answer', { roomId: r1.roomId, index: 0, choice: 0 });
+    const restAns = await fetch(`${baseUrl}/api/arena/friend-room/${r1.roomId}/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok202}` },
+      body: JSON.stringify({ questionIndex: 0, choice: 1 }),
+    });
+    assert.equal(restAns.status, 200);
+    const roundEvt = await roundP;
+    assert.equal(roundEvt.index, 0);
+    assert.equal(roundEvt.lastRound.challengerCorrect, true);
+    assert.equal(roundEvt.lastRound.opponentCorrect, false);
   } finally {
     resetFriendRoomTimings();
     clearFriendRoomRuntimes();

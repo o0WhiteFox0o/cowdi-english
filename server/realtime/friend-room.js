@@ -30,6 +30,11 @@ export function resetFriendRoomTimings() {
 
 // roomId -> runtime state
 const _runtimes = new Map();
+let _ioRef = null;
+
+export function hasFriendRoomRuntime(roomId) {
+  return _runtimes.has(String(roomId || '').trim());
+}
 
 export function clearFriendRoomRuntimes() {
   for (const rt of _runtimes.values()) {
@@ -283,9 +288,74 @@ async function settleRoundAndAdvance(io, roomId, index, db = pool) {
 }
 
 /**
+ * Hàm dùng chung cho cả Socket.IO (`room:answer`) và REST fallback (`POST /friend-room/:id/answer`)
+ * khi phòng có runtime socket: kiểm tra currentIndex, deadlineAt + 300ms, chống trả lời trùng,
+ * phát `room:progress`, và chốt lượt ngay khi đủ 2 bên.
+ */
+export async function handleRoomAnswer(roomId, userId, idx, choice, { io = _ioRef, db = pool } = {}) {
+  const rid = String(roomId || '').trim();
+  const uid = Number(userId);
+  const room = getFriendRoomRaw(rid);
+  const rt = _runtimes.get(rid);
+  if (!room || !rt) {
+    return { ok: false, status: 404, error: 'room_not_found' };
+  }
+  if (room.status !== 'accepted') {
+    return { ok: false, status: 400, error: 'room_not_active' };
+  }
+
+  const isChallenger = Number(room.challenger.userId) === uid;
+  const isOpponent = Number(room.opponent.userId) === uid;
+  if (!isChallenger && !isOpponent) {
+    return { ok: false, status: 403, error: 'forbidden' };
+  }
+  const side = isChallenger ? 'challenger' : 'opponent';
+
+  const parsedIdx = Number(idx);
+  const now = Date.now();
+  if (
+    !rt.roundStarted ||
+    !Number.isInteger(parsedIdx) ||
+    parsedIdx !== rt.currentIndex ||
+    !rt.roundDeadlineAt ||
+    now > rt.roundDeadlineAt + 300
+  ) {
+    return { ok: false, status: 400, error: 'not_current_question' };
+  }
+
+  if (hasAnsweredFriendRoomQuestion(rid, uid, parsedIdx)) {
+    return { ok: true, data: { duplicate: true, index: parsedIdx } };
+  }
+
+  const parsedChoice = Number.isInteger(choice) ? choice : -1;
+  submitFriendRoomStep(rid, uid, { questionIndex: parsedIdx, choice: parsedChoice, socketMode: true });
+
+  if (io) {
+    const oppSocketId = side === 'challenger' ? rt.sockets.opponent : rt.sockets.challenger;
+    const target = oppSocketId || `room:${rid}`;
+    io.to(target).emit('room:progress', {
+      roomId: rid,
+      side,
+      index: parsedIdx,
+      answered: true,
+    });
+  }
+
+  if (
+    room.challenger.answers?.[parsedIdx] !== undefined &&
+    room.opponent.answers?.[parsedIdx] !== undefined
+  ) {
+    await settleRoundAndAdvance(io, rid, parsedIdx, db);
+  }
+
+  return { ok: true, data: { index: parsedIdx } };
+}
+
+/**
  * Module phòng đấu 2 người qua Socket.IO (chờ cả 2 room:join tối đa 10s, countdown 3s, mỗi câu 15s, giữ chỗ 20s).
  */
 export function register(io, socket) {
+  _ioRef = io;
   const userId = Number(socket.data.userId);
 
   socket.on('room:join', (payload = {}, ack) => {
@@ -349,63 +419,17 @@ export function register(io, socket) {
 
   socket.on('room:answer', async (payload = {}, ack) => {
     const reply = (res) => { if (typeof ack === 'function') ack(res); };
-    const roomId = String(payload?.roomId || '').trim();
-    const room = getFriendRoomRaw(roomId);
-    const rt = _runtimes.get(roomId);
-    if (!room || !rt) {
-      reply({ ok: false, error: 'room_not_found' });
-      return;
-    }
-    if (room.status !== 'accepted') {
-      reply({ ok: false, error: 'room_not_active' });
-      return;
-    }
-
-    const isChallenger = Number(room.challenger.userId) === userId;
-    const isOpponent = Number(room.opponent.userId) === userId;
-    if (!isChallenger && !isOpponent) {
-      reply({ ok: false, error: 'forbidden' });
-      return;
-    }
-    const side = isChallenger ? 'challenger' : 'opponent';
-
-    const idx = Number(payload?.index);
-    const now = Date.now();
-    if (
-      !rt.roundStarted ||
-      !Number.isInteger(idx) ||
-      idx !== rt.currentIndex ||
-      !rt.roundDeadlineAt ||
-      now > rt.roundDeadlineAt + 300
-    ) {
-      reply({ ok: false, error: 'not_current_question' });
-      return;
-    }
-
-    // Chống chấm 2 lần nếu client gửi lại cùng câu hỏi
-    if (hasAnsweredFriendRoomQuestion(roomId, userId, idx)) {
-      reply({ ok: true, data: { duplicate: true, index: idx } });
-      return;
-    }
-
-    const choice = Number.isInteger(payload?.choice) ? payload.choice : -1;
-    submitFriendRoomStep(roomId, userId, { questionIndex: idx, choice, socketMode: true });
-    reply({ ok: true, data: { index: idx } });
-
-    // Chỉ báo đối thủ là bên này đã trả lời — không lộ đúng/sai trước khi lượt chốt
-    socket.to(`room:${roomId}`).emit('room:progress', {
-      roomId,
-      side,
-      index: idx,
-      answered: true,
-    });
-
-    // Nếu cả 2 bên đều đã trả lời câu `idx` -> chốt lượt ngay và qua câu mới
-    if (
-      room.challenger.answers?.[idx] !== undefined &&
-      room.opponent.answers?.[idx] !== undefined
-    ) {
-      await settleRoundAndAdvance(io, roomId, idx, pool);
+    const out = await handleRoomAnswer(
+      payload?.roomId,
+      userId,
+      Number(payload?.index),
+      payload?.choice,
+      { io, db: pool }
+    );
+    if (!out.ok) {
+      reply({ ok: false, error: out.error });
+    } else {
+      reply({ ok: true, data: out.data });
     }
   });
 

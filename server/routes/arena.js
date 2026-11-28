@@ -32,6 +32,7 @@ import {
 } from '../utils/arena-match-service.js';
 import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { ARENA_CONFIG } from '../../shared/game-config.js';
+import { hasFriendRoomRuntime, handleRoomAnswer } from '../realtime/friend-room.js';
 import pool from '../config/database.js';
 
 const router = express.Router();
@@ -319,10 +320,19 @@ router.post('/friend-room/:roomId/forfeit', requireAuth, async (req, res) => {
   }
 });
 
-router.post('/friend-room/:roomId/answer', requireAuth, (req, res) => {
+router.post('/friend-room/:roomId/answer', requireAuth, async (req, res) => {
   try {
     const { questionIndex, choice } = req.body || {};
-    const room = submitFriendRoomStep(req.params.roomId, req.user.id, {
+    const rid = req.params.roomId;
+    if (hasFriendRoomRuntime(rid)) {
+      const out = await handleRoomAnswer(rid, req.user.id, Number(questionIndex), choice);
+      if (!out.ok) {
+        return res.status(out.status || 400).json({ error: out.error });
+      }
+      const room = getFriendRoomState(rid, req.user.id);
+      return res.json({ room, ...out.data });
+    }
+    const room = submitFriendRoomStep(rid, req.user.id, {
       questionIndex,
       choice,
     });
@@ -334,6 +344,9 @@ router.post('/friend-room/:roomId/answer', requireAuth, (req, res) => {
 
 router.post('/friend-room/:roomId/submit', requireAuth, async (req, res) => {
   try {
+    if (hasFriendRoomRuntime(req.params.roomId)) {
+      return res.status(409).json({ error: 'socket_mode_room' });
+    }
     const { answers, times } = req.body || {};
     const out = await submitFriendRoomAnswers(req.params.roomId, req.user.id, { answers, times });
     res.json(out);
