@@ -28,7 +28,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | 3 | Cửa hàng Giữ nhịp | `[x]` | `feat/shop-streak` | 2026-11-23 |
 | 4 | Đồ trang trí | `[x]` | `feat/cosmetics-v2` | 2026-11-24 |
 | 5 | Đấu trường | `[~]` | `feat/arena` | |
-| 5b | Sửa Đấu trường theo đánh giá tổng thể | `[ ]` | `feat/arena-p0` | |
+| 5b | Sửa Đấu trường theo đánh giá tổng thể | `[~]` | `feat/arena-p0` | |
 | 6 | Lõi gacha + thiệp mời + quay khởi đầu | `[ ]` | `feat/gacha-core-invite` | |
 | 7 | Gacha đầy đủ | `[ ]` | `feat/gacha-full` | |
 | 8 | Thanh toán | `[ ]` | `feat/payments` | |
@@ -164,13 +164,13 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 - [ ] Sữa Đấu trường ≈ 10–20% Sữa từ học trên dữ liệu thử (cần chạy Mùa 0 thử nghiệm)
 
 ## GĐ5b — Sửa Đấu trường theo đánh giá tổng thể
-- [ ] P0-1 · Sữa và bài học do server ghi nhận (`EC-01`, `EC-02`)
-- [ ] P0-2 · Vòng đời trận do server quản lý (`AM-08`…`12`)
-- [ ] P0-3 · Client Đấu trường chỉ diễn theo server (`DP-01`…`04`)
-- [ ] P0-4 · Đấu với bạn dùng chung trọng tài (`FR-01`)
-- [ ] P0-5 · Mini Games không tự cấp thưởng (`MG-01`, `MG-03`)
-- [ ] P0-6 · Cập nhật hồ sơ Đấu trường an toàn (`AR-01`)
-- [ ] P0-7 · Bot theo bậc (`AR-02`)
+- [x] P0-1 · Sữa và bài học do server ghi nhận (`EC-01`, `EC-02`) — 2026-11-28 · `6c0f49e`
+- [x] P0-2 · Vòng đời trận do server quản lý (`AM-08`…`12`) — 2026-11-28 · `6731870`
+- [x] P0-3 · Client Đấu trường chỉ diễn theo server (`DP-01`…`04`) — 2026-11-28 · `279251c`
+- [x] P0-4 · Đấu với bạn dùng chung trọng tài (`FR-01`) — 2026-11-28 · `1e3ae60`
+- [x] P0-5 · Mini Games không tự cấp thưởng (`MG-01`, `MG-03`) — 2026-11-28 · `f64565a`
+- [x] P0-6 · Cập nhật hồ sơ Đấu trường an toàn (`AR-01`) — 2026-11-28 · `9aaf78c`
+- [x] P0-7 · Bot theo bậc (`AR-02`) — 2026-11-28 · `09a5ba2`
 - [ ] P1 · Gộp Mini Games vào Đấu trường, chuẩn hoá chấm chính tả, async PvP, sửa bot C1, múi giờ chung, rương 0.5 với máy (chờ làm sau)
 - [ ] P2 · Săn Boss & hệ thống mùa đấu, giảm poll, kết nối lại 20s, Cao thủ Top 100 (chờ làm sau)
 - [ ] P3 · Hạ tầng: Redis, SSE/WebSocket, rate limit đầy đủ, dọn lỗi nhỏ giao diện (chờ làm sau)
@@ -271,6 +271,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 | Ngày | GĐ | Việc đã làm | Commit | Ghi chú |
 |---|---|---|---|---|
+| 2026-11-28 | GĐ5b — Đấu trường P0 | Hoàn thành trọn Đợt P0 ("server là trọng tài", P0-1…P0-7) trên `feat/arena-p0`: bỏ `totalXP` khỏi `PUT /progress`, thêm `POST /lessons/:id/complete`, `POST /units/:id/checkpoint`, `POST /rewards/claim`, migration `migration_p0` bảo toàn số dư; vòng đời trận `start/answer/finish` (`410 Gone` cho `/submit`), rate limit, job dọn trận quá hạn; `DuelPage` & `MiniGamePage` diễn theo server (trần 120 Sữa/ngày); chấm phòng bạn trên server (`FR-01`); khoá `FOR UPDATE` (`AR-01`); bot theo bậc (`AR-02`); thêm 10 test `arena-p0.test.mjs` | `feat/arena-p0` | 10/10 test P0 + 15/15 arena-v2 + build pass |
 | 2026-11-27 | GĐ6 — Lõi Gacha & Quay khởi đầu | Triển khai GĐ6 trên `feat/gacha-core-invite`: thêm `GACHA_CONFIG` & `isPetImageComplete` (`shared/game-config.js`, tự động loại `mushroom` và `bun` thiếu 5/5 ảnh khỏi mọi bể quay); tạo `migrate-v2-gacha.sql`, `gacha-manager.js`, `routes/gacha.js` (`/api/gacha/info`, `/buy-ticket` 50 Gem, `/pull` 67/22/8/3, lịch sử 100 lượt), cập nhật `invites.js` (`starterChoice`: Cowdi + Khăn Bạn Đầu Tiên hoặc Quay khởi đầu 50/30/13/5/2); cập nhật `usePet.jsx`, `InvitePage.jsx`, tạo `GachaPage.jsx` (`/gacha`) + nút từ `ShopPage.jsx`; thêm 4 test `gacha-v2.test.mjs` | `feat/gacha-core-invite` | 207/207 test pass, build + prebuild pass |
 | 2026-11-27 | GĐ5 — Đấu trường Mobile & Skill UI | Nâng cấp khung combat Đấu trường (`arena.css`, `DuelPage.jsx`): hiển thị chip Skill & tiến trình trigger trên HUD 2 bên, đồng bộ hiệu ứng/bong bóng skill nổi trên thanh HP (`z-index: 45`, không bị che), tách khoảng cách 2 pet & HUD trên di động, đưa màn hình chọn đáp án (lưới 2×2) và màn hình Tổng hợp kết quả gọn trong 1 màn hình | `371bcdc` | 203/203 test pass, build + prebuild pass |
 | 2026-11-27 | GĐ5 & UX Lộ trình / Art | Vá lỗi SQL `LIMIT ?` (`friends-manager.js`) & tạo bảng `pet_rigs`/`pet_motion_*`; lập danh mục [REG-PRACTICE-CARD-ARTWORK.md](docs/05-implementation/REG-PRACTICE-CARD-ARTWORK.md) (+ CSV) & thay 34 ảnh card (`PracticePage`, `MiniGamePage`, `topics`) + 10 icon Unit (`Icon.jsx`); cải tiến Lộ trình học (`path.js`, `LearningPathPage.jsx`, `path.css`: mở khoá & đánh dấu hoàn thành các Unit trước Unit đang học, đặt con bò đúng bài tiếp theo, hiệu ứng thu gọn/mở rộng mượt bằng CSS Grid) | `feat/arena` | 203/203 test pass, build + prebuild pass |

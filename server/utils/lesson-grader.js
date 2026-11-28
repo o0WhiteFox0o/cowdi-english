@@ -4,7 +4,7 @@
 // ============================================================
 
 import pool from '../config/database.js';
-import { ALL_LESSONS, UNITS, LEARNER_GROUPS, getGroupOfPath } from '../../src/data/lessons/index.js';
+import { ALL_LESSONS, UNITS, getGroup, getGroupOfPath } from '../../src/data/lessons/index.js';
 import { computeLessonResult, lessonMilk } from '../../shared/lesson-stars.js';
 import { ARENA_CONFIG, ECONOMY } from '../../shared/game-config.js';
 import { grantMilkLedger, grantLessonAndUnitRewards, getWallet } from './wallet.js';
@@ -134,7 +134,7 @@ export function gradeLessonSubmission(lessonId, answers = [], opts = {}) {
   }
 
   const groupId = opts.groupId || 'intermediate';
-  const groupRules = LEARNER_GROUPS[groupId]?.rules || LEARNER_GROUPS.intermediate.rules;
+  const groupRules = getGroup(groupId)?.rules || getGroup('intermediate')?.rules || { passRate: 0.7 };
   const passRate = groupRules.passRate || 0.7;
   const pctInt = total > 0 ? Math.round((score / total) * 100) : 0;
 
@@ -369,7 +369,7 @@ export async function completeUnitCheckpointOnServer(userId, unitId, body = {}, 
     );
 
     const resolvedGroup = groupId || existing?.learner_group || getGroupOfPath(unit.pathId)?.id || 'intermediate';
-    const cpRules = LEARNER_GROUPS[resolvedGroup]?.rules || LEARNER_GROUPS.intermediate.rules;
+    const cpRules = getGroup(resolvedGroup)?.rules || getGroup('intermediate')?.rules || { passRate: 0.7 };
     const passRate = cpRules.passRate || 0.7;
 
     const existingCompleted = parseJSON(existing?.completed_lessons, []);

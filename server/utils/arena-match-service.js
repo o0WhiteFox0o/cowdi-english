@@ -4,7 +4,7 @@
 // ============================================================
 
 import pool from '../config/database.js';
-import { ARENA_CONFIG, PET_REGISTRY } from '../../shared/game-config.js';
+import { ARENA_CONFIG, PET_BATTLE_DATA } from '../../shared/game-config.js';
 import { simulateBattle } from '../../shared/battle-engine.js';
 import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { grantMilkLedger, getWallet } from './wallet.js';
@@ -42,7 +42,7 @@ export async function loadUserPetSnapshotFromDb(userId, petInstanceId = null, db
 
   const pet = targetId ? collection[targetId] : null;
   const speciesId = pet?.speciesId || 'cowdi';
-  const reg = PET_REGISTRY[speciesId] || PET_REGISTRY.cowdi;
+  const reg = PET_BATTLE_DATA[speciesId] || PET_BATTLE_DATA.cowdi;
   const evolution = Math.max(0, Math.min(4, Number(pet?.evolution ?? 0) || 0));
 
   return {
