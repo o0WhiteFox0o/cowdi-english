@@ -1,4 +1,4 @@
--- Migration Hệ thống Màn học Đợt 4b (GEMINI-SCREEN-SYSTEM-PHASE4 §2)
+-- Migration Hệ thống Màn học Đợt 4b (PROMPT-SCREEN-SYSTEM-PHASE4 §2)
 -- Tương thích MySQL 5.5 / 5.6+ & 8.0 (RK-005).
 
 UPDATE screen_config

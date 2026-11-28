@@ -1,7 +1,7 @@
 # REG-UI-ICONS — Danh mục & Hướng dẫn Bàn giao Tạo Bộ Icon UI (Thay thế Emoji)
 
 > **Loại tài liệu:** Tài liệu sống (Living Document — Danh mục & Bàn giao Mỹ thuật/Frontend)
-> **Chuẩn tham chiếu:** ISO/IEC/IEEE 12207 & 26514 · **Quy ước:** [DOCP-COWDI-v1.1](../00-general/DOCP-COWDI-v1.1.md)
+> **Chuẩn tham chiếu:** ISO/IEC/IEEE 12207 & 26514 · **Quy ước:** [DOCP-COWDI-v2.0](../00-general/DOCP-COWDI-v2.0.md)
 > **Liên kết liên quan:** [STD-ART-STYLE-v1.1.md](art/STD-ART-STYLE-v1.1.md) · [art/palettes/cowdi_tokens.css](art/palettes/cowdi_tokens.css) · [REG-IMAGE-CATALOG.md](REG-IMAGE-CATALOG.md) · [GDE-PET-IMAGES-v1.0.md](GDE-PET-IMAGES-v1.0.md) · [LOG-PROGRESS.md](../01-project-management/LOG-PROGRESS.md) (`WS-5`, `RK-009`)
 > **File Prompt Batch (Excel/Script):** [REG-UI-ICONS-PROMPTS.csv](REG-UI-ICONS-PROMPTS.csv)
 > **Cập nhật lần cuối:** 2026-11-24 · **Trạng thái:** ⏳ Chưa bắt đầu (Sẵn sàng giao nhân sự)

@@ -4,8 +4,8 @@
 > **Tài liệu nguồn đối chiếu:**
 > - [TASK.md](../../TASK.md) (Quyết định đã chốt: D4, D9, D15, D16, D17 — ưu tiên cao nhất)
 > - [SDD-ECONOMY-BATTLE-v2.1.md](../04-design/SDD-ECONOMY-BATTLE-v2.1.md) (Mục 4–5: Chỉ số & Chiến đấu)
-> - [de-xuat-dau-truong-va-qua-tang.md](../04-design/economy-v2/de-xuat-dau-truong-va-qua-tang.md) (Thể thức, Vé, LP, Rương, Mùa)
-> - [SRS-FRIENDS-v1.1.md](../04-design/SRS-FRIENDS-v1.1.md) (Thách đấu bạn bè giao hữu)
+> - [SDD-ARENA-REWARDS-v2.0.md](../04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md) (Thể thức, Vé, LP, Rương, Mùa)
+> - [SRS-FRIENDS-v1.1.md](SRS-FRIENDS-v1.1.md) (Thách đấu bạn bè giao hữu)
 > - Mã nguồn thực thi: `shared/game-config.js`, `shared/battle-engine.js`, `server/utils/arena-manager.js`, `server/routes/arena.js`
 
 ---

@@ -5,8 +5,8 @@
 | **Mã tài liệu** | `SDD-PET-MANAGEMENT` |
 | **Phiên bản** | `1.1` · **Ngày cập nhật:** `2026-11-25` |
 | **Trạng thái** | `Approved` |
-| **Chuẩn tham chiếu** | IEEE 1016-2009 · Quy ước tài liệu: [DOCP-COWDI-v1.1](../00-general/DOCP-COWDI-v1.1.md) |
-| **Tài liệu liên quan** | [PET-MOTION.md](../PET-MOTION.md) · [HUONG-DAN-CHINH-DONG-TAC-PET.md](../HUONG-DAN-CHINH-DONG-TAC-PET.md) · [STD-ART-STYLE-v1.1.md](../05-implementation/art/STD-ART-STYLE-v1.1.md) · [CHK-ART-UI-AUDIT.md](../05-implementation/art/CHK-ART-UI-AUDIT.md) |
+| **Chuẩn tham chiếu** | IEEE 1016-2009 · Quy ước tài liệu: [DOCP-COWDI-v2.0](../00-general/DOCP-COWDI-v2.0.md) |
+| **Tài liệu liên quan** | [SDD-PET-MOTION.md](SDD-PET-MOTION.md) · [GDE-PET-MOTION-ADMIN.md](../05-implementation/GDE-PET-MOTION-ADMIN.md) · [STD-ART-STYLE-v1.1.md](../05-implementation/art/STD-ART-STYLE-v1.1.md) · [CHK-ART-UI-AUDIT.md](../05-implementation/art/CHK-ART-UI-AUDIT.md) |
 
 ## Lịch sử sửa đổi
 

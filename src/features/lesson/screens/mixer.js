@@ -1,5 +1,5 @@
 /**
- * Bộ trộn 6 màn thuần JS (STD-SCREEN-SYSTEM v1.0 §3, GEMINI-SCREEN-SYSTEM-PHASE1 §4).
+ * Bộ trộn 6 màn thuần JS (SDD-SCREEN-SYSTEM v1.0 §3, PROMPT-SCREEN-SYSTEM-PHASE1 §4).
  * Không import React, không đọc localStorage, không dùng Math.random().
  */
 

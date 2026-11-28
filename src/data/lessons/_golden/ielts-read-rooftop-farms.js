@@ -60,7 +60,7 @@ export const IELTS_READ_ROOFTOP_FARMS_LESSON = {
     'Phân biệt FALSE (trái ngược) với NOT GIVEN (không nhắc tới)',
     'Chọn tiêu đề theo ý chính của cả đoạn, không theo một từ khoá',
   ],
-  // Chuẩn lời dẫn Mở ải: docs/04-design/HUONG-DAN-VAN-PHONG-LOI-DAN.md
+  // Chuẩn lời dẫn Mở ải: docs/04-design/STD-STORY-WRITING-STYLE-v1.0.md
   story: {
     scene_id: 'region_CN',
     intro_vi: 'Nhiều thành phố lớn đang trồng rau ngay trên mái nhà. Cùng anh Khoa đọc bài và bắt từ khoá paraphrase nhé!',

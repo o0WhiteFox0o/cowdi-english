@@ -1,4 +1,4 @@
--- Migration Hệ thống Màn học Đợt 4a (GEMINI-SCREEN-SYSTEM-PHASE4 §1.2, §2)
+-- Migration Hệ thống Màn học Đợt 4a (PROMPT-SCREEN-SYSTEM-PHASE4 §1.2, §2)
 -- Tương thích MySQL 5.5 / 5.6+ & 8.0 (RK-005): không có USE <db>, không có user_id.
 
 CREATE TABLE IF NOT EXISTS screen_stat_daily (

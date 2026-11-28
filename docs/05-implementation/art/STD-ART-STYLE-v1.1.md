@@ -5,10 +5,10 @@
 | **Mã tài liệu** | `STD-ART-STYLE` |
 | **Phiên bản** | `1.1` · **Ngày ban hành:** `2026-11-24` |
 | **Trạng thái** | `Approved` (Nguyên tắc bắt buộc toàn dự án) |
-| **Chuẩn tham chiếu** | ISO/IEC/IEEE 12207 · Quy ước tài liệu: [DOCP-COWDI-v1.1](../../00-general/DOCP-COWDI-v1.1.md) |
+| **Chuẩn tham chiếu** | ISO/IEC/IEEE 12207 · Quy ước tài liệu: [DOCP-COWDI-v2.0](../../00-general/DOCP-COWDI-v2.0.md) |
 | **Phạm vi áp dụng** | Toàn bộ tài sản mỹ thuật Cowdi English: Pet (5 cấp C1–C5), Biểu cảm (E00–E11), Bộ phận `PetRig`, Comic, Minh họa bài học, Đồ trang trí, Icon & CSS Token |
-| **Nguồn máy đọc (Single Source of Truth)** | [art-spec.json](art-spec.json) · [palettes/cowdi_tokens.css](palettes/cowdi_tokens.css) · [prompts/AI_PROMPT_BLOCKS.md](prompts/AI_PROMPT_BLOCKS.md) |
-| **Tài liệu liên quan** | [art/README.md](README.md) · [PET-MOTION.md](../../PET-MOTION.md) · [GDE-PET-IMAGES-v1.0.md](../GDE-PET-IMAGES-v1.0.md) · [REG-UI-ICONS.md](../REG-UI-ICONS.md) · [REG-IMAGE-CATALOG.md](../REG-IMAGE-CATALOG.md) |
+| **Nguồn máy đọc (Single Source of Truth)** | [art-spec.json](art-spec.json) · [palettes/cowdi_tokens.css](palettes/cowdi_tokens.css) · [prompts/PROMPT-ART-BLOCKS.md](prompts/PROMPT-ART-BLOCKS.md) |
+| **Tài liệu liên quan** | [art/README.md](README.md) · [SDD-PET-MOTION.md](../../04-design/SDD-PET-MOTION.md) · [GDE-PET-IMAGES-v1.0.md](../GDE-PET-IMAGES-v1.0.md) · [REG-UI-ICONS.md](../REG-UI-ICONS.md) · [REG-IMAGE-CATALOG.md](../REG-IMAGE-CATALOG.md) |
 
 ## Lịch sử sửa đổi
 
@@ -208,7 +208,7 @@ File bóng đất có sẵn tại [ground_shadow/](ground_shadow/) (`ground_shad
 
 ### 8.1. Thứ tự 13 Layer chuẩn (từ dưới lên trên)
 
-Trùng khớp trực tiếp với `templates/canvas_2160_template.svg`, `art-spec.json#layers` và hệ thống động tác [PET-MOTION.md](../../PET-MOTION.md):
+Trùng khớp trực tiếp với `templates/canvas_2160_template.svg`, `art-spec.json#layers` và hệ thống động tác [SDD-PET-MOTION.md](../../04-design/SDD-PET-MOTION.md):
 
 | Thứ tự | Tên layer | Nội dung | Tương ứng `PetRig` |
 |---:|---|---|---|
@@ -235,13 +235,13 @@ Trùng khớp trực tiếp với `templates/canvas_2160_template.svg`, `art-spe
   *Ví dụ:* `cowdi_radish_c3_idle_E00_v01.png`, `cowdi_cowdi_c4_cheer_E02_v02.svg`.
 - **Khi xuất đóng gói vào ứng dụng Web/PWA:**
   - Chuyển sang `.webp` nền trong suốt bằng `node scripts/convert-png-to-webp.mjs --keep` (giữ file nguồn gốc trong kho mỹ thuật).
-  - Tuân thủ ánh xạ đường dẫn trong `src/data/pets.js` và [GDE-PET-IMAGES-v1.0.md](../GDE-PET-IMAGES-v1.0.md) cho pet tĩnh, hoặc nạp bộ phận PNG tách lớp tại `/admin/pet-motion` theo [PET-MOTION.md](../../PET-MOTION.md).
+  - Tuân thủ ánh xạ đường dẫn trong `src/data/pets.js` và [GDE-PET-IMAGES-v1.0.md](../GDE-PET-IMAGES-v1.0.md) cho pet tĩnh, hoặc nạp bộ phận PNG tách lớp tại `/admin/pet-motion` theo [SDD-PET-MOTION.md](../../04-design/SDD-PET-MOTION.md).
 
 ---
 
 ## 9. Quy chuẩn Tạo & Hậu kỳ Ảnh bằng AI
 
-Chi tiết đầy đủ nằm tại [prompts/AI_PROMPT_BLOCKS.md](prompts/AI_PROMPT_BLOCKS.md). Mọi người vận hành AI bắt buộc tuân thủ 5 nguyên tắc sau:
+Chi tiết đầy đủ nằm tại [prompts/PROMPT-ART-BLOCKS.md](prompts/PROMPT-ART-BLOCKS.md). Mọi người vận hành AI bắt buộc tuân thủ 5 nguyên tắc sau:
 
 1. **Cấu trúc prompt cố định:** `[STYLE BLOCK] + [CHARACTER DNA] + [VIỆC CỤ THỂ] + [NEGATIVE BLOCK]`. **Dán nguyên văn**, không tự diễn đạt lại `STYLE BLOCK` hay `NEGATIVE BLOCK`.
 2. **Luôn đính ảnh tham chiếu:** Đính kèm `2–3` sprite chuẩn làm *style reference* và sprite gốc của nhân vật làm *character reference*.
@@ -307,7 +307,7 @@ Script tự động kiểm tra 7 tiêu chí đo được từ [art-spec.json](ar
 | [GDE-PET-IMAGES-v1.0.md](../GDE-PET-IMAGES-v1.0.md) | Cấu trúc thư mục `public/assets/images/pets/`, quy tắc tên file legacy đã hard-code trong `src/data/pets.js`, mô tả ý tưởng 22 loài pet, lệnh nén WebP | §8 (Phong cách & Bảng màu nguyên tố cũ) **được thay thế** bởi `STD-ART-STYLE v1.1` (10 hệ chuẩn `Q5`, nét `#000000`, Face Kit, bóng `#A297AB`) |
 | [REG-UI-ICONS.md](../REG-UI-ICONS.md) | Danh mục 34+50 icon UI cần thay Emoji, đường dẫn `public/image/icons-ui/*.webp` | Khi vẽ icon 10 hệ nguyên tố và huy hiệu, ưu tiên đồng bộ sắc độ với bảng màu 10 hệ tại [palettes/cowdi_tokens.css](palettes/cowdi_tokens.css) |
 | [REG-IMAGE-CATALOG.md](../REG-IMAGE-CATALOG.md) | Sổ đăng ký ảnh thẻ chủ đề/mini-game cũ (`public/image/topics/`, `subtopics/`, `practice/`) | Mọi minh họa mới có sự xuất hiện của Pet hoặc bài học Starter (`sceneBrief`) áp dụng `STD-ART-STYLE v1.1` |
-| [PET-MOTION.md](../../PET-MOTION.md) | Runtime `PetRig`, 34 động tác, cấu trúc `rig.json` | Họa sĩ vẽ bộ phận mới bắt buộc xuất từ [templates/canvas_2160_template.svg](templates/canvas_2160_template.svg) với đúng 13 layer chuẩn §8.1 |
+| [SDD-PET-MOTION.md](../../04-design/SDD-PET-MOTION.md) | Runtime `PetRig`, 34 động tác, cấu trúc `rig.json` | Họa sĩ vẽ bộ phận mới bắt buộc xuất từ [templates/canvas_2160_template.svg](templates/canvas_2160_template.svg) với đúng 13 layer chuẩn §8.1 |
 
 ---
 

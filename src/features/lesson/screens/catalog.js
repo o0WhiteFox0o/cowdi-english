@@ -1,7 +1,7 @@
 /**
  * Danh mục màn thuần JS (không import React/JSX) — dùng chung cho mixer.js,
  * registry.js, unit test và script báo cáo phủ dữ liệu.
- * Chuẩn gốc: STD-SCREEN-SYSTEM-v1.0.md §2.
+ * Chuẩn gốc: SDD-SCREEN-SYSTEM-v1.0.md §2.
  */
 
 import { listenItems, speakItems, writeItems } from './items.js';

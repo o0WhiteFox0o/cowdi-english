@@ -19,11 +19,11 @@ Ngày đóng gói: 27/11/2026 · Cập nhật trạng thái: **28/11/2026** · N
 
 | File | Vai trò |
 |---|---|
-| `STD-SCREEN-SYSTEM-v1.0.md` | **Chuẩn gốc**: mã màn T/F, hai mức Tập trung / Thân thiện, luật trộn 6 màn, dẫn nhập, admin. Đọc đầu tiên |
-| `GEMINI-SCREEN-SYSTEM-PHASE1.md` | Đợt 1: registry, bộ trộn có test, tách 6 màn T, màn T-08 Viết câu, T-03 thành mẹo pet |
-| `GEMINI-SCREEN-SYSTEM-PHASE2.md` | Đợt 2: cấu hình trên server, trang `/admin/screens` |
-| `GEMINI-SCREEN-SYSTEM-PHASE3.md` | Đợt 3: 5 màn Thân thiện đầu, Mở ải, dẫn nhập không lặp, khách quen, 4 chấm của từ, sao + Sữa theo sao, Tổng kết mới |
-| `GEMINI-SCREEN-SYSTEM-PHASE4.md` | Đợt 4: 6 màn Thân thiện còn lại, trường dữ liệu mới, thống kê màn, dọn code cũ |
+| `SDD-SCREEN-SYSTEM-v1.0.md` | **Chuẩn gốc**: mã màn T/F, hai mức Tập trung / Thân thiện, luật trộn 6 màn, dẫn nhập, admin. Đọc đầu tiên |
+| `PROMPT-SCREEN-SYSTEM-PHASE1.md` | Đợt 1: registry, bộ trộn có test, tách 6 màn T, màn T-08 Viết câu, T-03 thành mẹo pet |
+| `PROMPT-SCREEN-SYSTEM-PHASE2.md` | Đợt 2: cấu hình trên server, trang `/admin/screens` |
+| `PROMPT-SCREEN-SYSTEM-PHASE3.md` | Đợt 3: 5 màn Thân thiện đầu, Mở ải, dẫn nhập không lặp, khách quen, 4 chấm của từ, sao + Sữa theo sao, Tổng kết mới |
+| `PROMPT-SCREEN-SYSTEM-PHASE4.md` | Đợt 4: 6 màn Thân thiện còn lại, trường dữ liệu mới, thống kê màn, dọn code cũ |
 
 Mẫu giao diện: canvas **Cowdi — Giao diện vượt ải bài học** https://claude.ai/artifact/VJ892VhfN5q4z3E6HZKTrR (trang "Thiết kế chính · trộn màn"). Hai trang "không dùng" chỉ để tham khảo; riêng màn E của trang "Chế độ người lớn" là mẫu cho T-08.
 
@@ -39,7 +39,7 @@ Gemini cần đọc các file này khi đợt tương ứng nhắc tới:
 | `GEMINI-FLASHCARD-AUDIO-UX.md` | 1, 3 (F3 `wordProgress`) |
 | `GEMINI-LEARNING-GROUPS.md` | 1–4 (nhóm học, `lessonPassRate`, `pretest`, migration mẫu) |
 | `STD-LESSON-CONTENT-v1.0.md` | 1, 4 (schema bài, validator) |
-| `MAP-CURRENT-UI.md` | 1, 4 (luồng tab hiện tại, tô cụm từ U5) |
+| `GDE-LESSON-UI-MAPPING.md` | 1, 4 (luồng tab hiện tại, tô cụm từ U5) |
 | `STORY-BIBLE-IMPLEMENTATION.md` | 3, 4 (vùng đất `UNIT_REGION`, `HUMAN_CAST`) |
 | `COWDI-AI-PROMPT-BLOCKS.md` | 3, 4 (soạn câu dẫn, prompt hình) |
 | `AUDIO-DESIGN-BIBLE.md` | 3, 4 (SFX) |
@@ -71,7 +71,7 @@ Gemini cần đọc các file này khi đợt tương ứng nhắc tới:
 
 ```text
 Bạn làm việc trên repo cowdi-english (React 18 + Vite, server Express + MySQL).
-Đọc STD-SCREEN-SYSTEM-v1.0.md, rồi GEMINI-SCREEN-SYSTEM-PHASE{N}.md, rồi các tài liệu tham chiếu mà file đó nhắc tới.
+Đọc SDD-SCREEN-SYSTEM-v1.0.md, rồi PROMPT-SCREEN-SYSTEM-PHASE{N}.md, rồi các tài liệu tham chiếu mà file đó nhắc tới.
 Chỉ làm ĐỢT {N}. Làm Bước 0 trước và ghi kết quả vào mô tả PR.
 Không merge. Mỗi PR: danh sách file đổi, cách test, kết quả node --test / npm test,
 ảnh chụp 360×640 các màn đã làm, số chạm vận hành mỗi màn trước/sau.

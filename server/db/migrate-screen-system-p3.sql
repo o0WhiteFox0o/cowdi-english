@@ -1,5 +1,5 @@
 -- server/db/migrate-screen-system-p3.sql
--- Hệ thống Màn học Đợt 3 (GEMINI-SCREEN-SYSTEM-PHASE3 + ADDENDUM)
+-- Hệ thống Màn học Đợt 3 (PROMPT-SCREEN-SYSTEM-PHASE3 + ADDENDUM)
 -- Tương thích MySQL 5.5 / 5.6+ & 8.0 (RK-005):
 --   - KHÔNG dùng `USE <db>;`
 --   - KHÔNG dùng kiểu JSON (dùng LONGTEXT)

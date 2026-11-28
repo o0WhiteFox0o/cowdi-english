@@ -1,6 +1,6 @@
 /**
  * Registry màn học cho React (kết hợp metadata thuần JS từ catalog.js + Component JSX).
- * Chuẩn gốc: STD-SCREEN-SYSTEM-v1.0.md §2, PHASE1 §2.
+ * Chuẩn gốc: SDD-SCREEN-SYSTEM-v1.0.md §2, PHASE1 §2.
  */
 
 import { SLOTS, SCREEN_CATALOG } from './catalog.js';

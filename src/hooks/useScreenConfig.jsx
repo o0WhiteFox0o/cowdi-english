@@ -42,7 +42,7 @@ const ScreenConfigContext = createContext({
 });
 
 /**
- * ScreenConfigProvider (GEMINI-SCREEN-SYSTEM-PHASE2 §2.1):
+ * ScreenConfigProvider (PROMPT-SCREEN-SYSTEM-PHASE2 §2.1):
  * - Tải GET /api/screens/config sau khi đăng nhập (hỗ trợ ETag / 304).
  * - Cache trong bộ nhớ + localStorage (`cowdi.screenConfig`), tự làm mới khi foreground > 10 phút.
  * - Lỗi mạng / offline → dự phòng bằng SCREEN_CONFIG tĩnh, KHÔNG bao giờ chặn bài học.

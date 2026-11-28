@@ -2,7 +2,7 @@
 
 > **Ngày lập:** 2026-11-28 · **Dành cho:** Nhân sự Mỹ thuật / Designer / AI Artist  
 > **Quy chuẩn bắt buộc:** [STD-ART-STYLE-v1.1.md](STD-ART-STYLE-v1.1.md) (Flat vector, thân thiện trẻ 4–12 tuổi, cấm 3D/tả thực/yếu tố đáng sợ)  
-> **Tài liệu liên quan:** [KICH-BAN-DAN-NHAP-MUA2-U1-U3-v1.0.md](../../04-design/KICH-BAN-DAN-NHAP-MUA2-U1-U3-v1.0.md) · [TASK-STORY-INTRO-S2.md](../TASK-STORY-INTRO-S2.md)
+> **Tài liệu liên quan:** [SDD-STORY-S2-INTRO-U1-U3-v1.0.md](../../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md) · [TASK-STORY-INTRO-S2.md](../TASK-STORY-INTRO-S2.md)
 
 ---
 

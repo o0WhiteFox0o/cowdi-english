@@ -5,8 +5,8 @@
 | **Mã tài liệu** | `SDD-PET-DIRECTOR` |
 | **Phiên bản** | `1.1.1` · **Cập nhật:** `2026-11-26` |
 | **Trạng thái** | `Approved — Đã triển khai GĐ 1–2 (feat/pet-director)` |
-| **Chuẩn tham chiếu** | IEEE 1016-2009 · Quy ước tài liệu: [DOCP-COWDI-v1.1](../00-general/DOCP-COWDI-v1.1.md) |
-| **Tài liệu nguồn & liên quan** | Gói bàn giao `cowdi-pet-director.zip` (v1.1, 2026-11-25) · [PET-MOTION.md](../PET-MOTION.md) · [SDD-PET-MANAGEMENT-v1.0.md](SDD-PET-MANAGEMENT-v1.0.md) · [RPT-PET-DIRECTOR-SURVEY.md](../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) · [TASK-PET-DIRECTOR.md](../05-implementation/TASK-PET-DIRECTOR.md) |
+| **Chuẩn tham chiếu** | IEEE 1016-2009 · Quy ước tài liệu: [DOCP-COWDI-v2.0](../00-general/DOCP-COWDI-v2.0.md) |
+| **Tài liệu nguồn & liên quan** | Gói bàn giao `cowdi-pet-director.zip` (v1.1, 2026-11-25) · [SDD-PET-MOTION.md](SDD-PET-MOTION.md) · [SDD-PET-MANAGEMENT-v1.0.md](SDD-PET-MANAGEMENT-v1.0.md) · [RPT-PET-DIRECTOR-SURVEY.md](../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) · [TASK-PET-DIRECTOR.md](../05-implementation/TASK-PET-DIRECTOR.md) |
 | **Mockup & Hình tham khảo** | [pet-director-mockups/](pet-director-mockups/) (`01-bai-hoc-pet-stage.html`, `02-lo-trinh-path-pet.html`, `03-he-thong-dao-dien.html`, `bug-chat-che-man-hinh.jpg`) |
 
 ---
@@ -43,7 +43,7 @@
 
 ## 2. Chiến lược tận dụng tối đa hệ thống `Pet-motion` hiện hành
 
-Hệ thống `Pet-motion` đang chạy Production (chi tiết tại [PET-MOTION.md](../PET-MOTION.md)) cung cấp nền tảng hoạt hoạ server-driven hoàn chỉnh. Pet Director **đứng ngay phía trên** và tái sử dụng 100% hạ tầng này thay vì xây mới:
+Hệ thống `Pet-motion` đang chạy Production (chi tiết tại [SDD-PET-MOTION.md](SDD-PET-MOTION.md)) cung cấp nền tảng hoạt hoạ server-driven hoàn chỉnh. Pet Director **đứng ngay phía trên** và tái sử dụng 100% hạ tầng này thay vì xây mới:
 
 1. **Dùng nguyên 34 clip & quy tắc duyệt động từ `/admin/pet-motion`:**
    - `PetAvatar` tự tải & cache (`motionCache.js`) dữ liệu đã duyệt theo `petId` từ `GET /api/pet-motion/:petId` và tự động lấy danh mục 23+ loài pet từ `GET /api/pet-motion/catalog`.

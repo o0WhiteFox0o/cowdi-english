@@ -36,7 +36,7 @@
 - Nếu vẽ biến thể (tiến hóa, biểu cảm, cầm đạo cụ) của pet đã có: đính thêm **sprite C3 gốc** của đúng pet đó làm *Character Reference*.
 
 ### Bước 2 — Ghép Prompt đúng công thức
-Mở [prompts/AI_PROMPT_BLOCKS.md](prompts/AI_PROMPT_BLOCKS.md) và ghép **nguyên văn** 4 khối (không tự viết lại):
+Mở [prompts/PROMPT-ART-BLOCKS.md](prompts/PROMPT-ART-BLOCKS.md) và ghép **nguyên văn** 4 khối (không tự viết lại):
 
 ```text
 [STYLE BLOCK]
@@ -155,7 +155,7 @@ python3 docs/05-implementation/art/tools/palette_lock.py ai_raw.png ai_locked.pn
 
 ### Trường hợp B — Ảnh tách lớp động tác (`/admin/pet-motion`)
 1. Xuất từng layer (`body.png`, `head.png`, `crown.png`, `armL.png`, `armR.png`, `eye0.png`, `eye1.png`, `fx.png`, `aura.png`) từ `canvas_2160_template.svg`.
-2. Mở `/admin/pet-motion`, tải ảnh bộ phận lên, sắp thứ tự `z`, bấm **Duyệt bộ phận** → kiểm tra tại tab **Xem trước khi học** (chi tiết xem [HUONG-DAN-CHINH-DONG-TAC-PET.md](../../HUONG-DAN-CHINH-DONG-TAC-PET.md)).
+2. Mở `/admin/pet-motion`, tải ảnh bộ phận lên, sắp thứ tự `z`, bấm **Duyệt bộ phận** → kiểm tra tại tab **Xem trước khi học** (chi tiết xem [GDE-PET-MOTION-ADMIN.md](../GDE-PET-MOTION-ADMIN.md)).
 
 ---
 
@@ -179,5 +179,5 @@ Khi bổ sung một loài pet mới (ví dụ `mushroom` — Nấm Rơm, `bun` m
 1. Chọn màu `base` có độ bão hòa **`S ≤ 50`**; tính màu `shade` theo công thức (`V × 0.70–0.80`, `S + 3–10`, `Hue ±5°`).
 2. Thêm khối nhân vật mới vào `characters` trong **[art-spec.json](art-spec.json)**.
 3. Cập nhật bảng màu tương ứng trong `palettes/` (`cowdi_tokens.css`, `cowdi_palette.json`, `cowdi_palette.gpl`, `cowdi_palette.ase`).
-4. Thêm 1 dòng **Character DNA** mới vào **[prompts/AI_PROMPT_BLOCKS.md](prompts/AI_PROMPT_BLOCKS.md)** và bảng §5.2 trong **[STD-ART-STYLE-v1.1.md](STD-ART-STYLE-v1.1.md)**.
+4. Thêm 1 dòng **Character DNA** mới vào **[prompts/PROMPT-ART-BLOCKS.md](prompts/PROMPT-ART-BLOCKS.md)** và bảng §5.2 trong **[STD-ART-STYLE-v1.1.md](STD-ART-STYLE-v1.1.md)**.
 5. Chạy thử `qc_check.py --char <petId_moi> --stage c3` để xác nhận script tự động nhận loài mới.

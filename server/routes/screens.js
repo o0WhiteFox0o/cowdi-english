@@ -21,7 +21,7 @@ import {
 } from '../utils/screen-config-manager.js';
 
 /**
- * Routes cấu hình Hệ thống Màn học Đợt 2 (GEMINI-SCREEN-SYSTEM-PHASE2 §2).
+ * Routes cấu hình Hệ thống Màn học Đợt 2 (PROMPT-SCREEN-SYSTEM-PHASE2 §2).
  * Mount tại `/api` trong server/index.js:
  * - Client: GET /api/screens/config (ETag / 304)
  * - Admin:  GET/PUT /api/admin/screens*, /api/admin/screen-weights/:group, /api/admin/screen-testers*, /api/admin/screen-log

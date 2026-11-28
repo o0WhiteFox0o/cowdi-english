@@ -1,7 +1,7 @@
 // Chạy bài golden qua đúng logic của LessonDetailPage hiện tại (chọn bước, Nghe câu, Nói theo,
 // ReadingPassage, generateQuizFromLesson ×200) để biết nội dung v2 có hiện ra cho người học không.
 //   node scripts/check-lesson-ui-compat.mjs
-// Kết quả ngày 24/11/2026 ghi trong docs/05-implementation/content/MAP-CURRENT-UI.md.
+// Kết quả ngày 24/11/2026 ghi trong docs/05-implementation/content/GDE-LESSON-UI-MAPPING.md.
 import fs from 'fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

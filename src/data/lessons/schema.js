@@ -104,7 +104,7 @@ export function validateLesson(lesson, { strict = lesson?.contentVersion === CON
   if (!isStr(lesson.title)) err('thiếu title');
   if (!isStr(lesson.icon)) std('thiếu icon');
 
-  // Chuẩn mới (HUONG-DAN-VAN-PHONG-LOI-DAN.md):
+  // Chuẩn mới (STD-STORY-WRITING-STYLE-v1.0.md):
   //   story: { scene_id?, intro_vi, dialogue: { speaker_id, text_en } }
   // Vẫn tương thích ngược với dạng cũ { npc, introVi }.
   const VIET_DIACRITIC_RE = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;

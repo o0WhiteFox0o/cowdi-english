@@ -44,7 +44,7 @@ function EpilogueAvatar({ speakerId, companionId, companionC, size = 48 }) {
 }
 
 /**
- * UnitStoryEpilogue — Màn kết tập sau khi qua kiểm tra unit (GEMINI-STORY-INTRO-S2 §3).
+ * UnitStoryEpilogue — Màn kết tập sau khi qua kiểm tra unit (PROMPT-STORY-S2-INTRO §3).
  * Hiện Boss C5 đã giải sương (không phủ fog) + câu Truth (freed) → Manh mối Shadow → Kết tập (epilogue).
  * Chỉ hiện 1 lần mỗi unit (ghi cờ `story_seen` cục bộ).
  */

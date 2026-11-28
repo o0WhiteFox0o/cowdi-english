@@ -1,5 +1,5 @@
 /**
- * Chọn câu dẫn không lặp trong 10 ải gần nhất (STD-SCREEN-SYSTEM §4.2, PHASE3 §4.2).
+ * Chọn câu dẫn không lặp trong 10 ải gần nhất (SDD-SCREEN-SYSTEM §4.2, PHASE3 §4.2).
  */
 
 import { mulberry32 } from './seededRandom.js';

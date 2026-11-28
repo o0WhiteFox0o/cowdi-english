@@ -58,7 +58,7 @@ INSERT IGNORE INTO screen_config (code, status, note, updated_at) VALUES
   ('F-10', 'todo',    NULL, NOW()),
   ('F-11', 'todo',    NULL, NOW());
 
--- Seed trọng số 3 nhóm học theo STD-SCREEN-SYSTEM §3.3
+-- Seed trọng số 3 nhóm học theo SDD-SCREEN-SYSTEM §3.3
 INSERT IGNORE INTO screen_weights (group_id, level, weight, updated_at) VALUES
   ('beginner',     'friendly', 1.000, NOW()),
   ('beginner',     'focus',    0.000, NOW()),

@@ -5,7 +5,7 @@ import { getScreenTitle } from '../../../../shared/screen-scenarios';
 import { speakWord, stopSpeaking } from '../../../utils/speech';
 
 /**
- * ScreenIntro — Màn chuyển ngắn trước mỗi màn (PHASE1 §5.3 + GEMINI-STORY-INTRO-S2 §1).
+ * ScreenIntro — Màn chuyển ngắn trước mỗi màn (PHASE1 §5.3 + PROMPT-STORY-S2-INTRO §1).
  * Hiện biểu tượng kỹ năng + tên màn (theo kịch bản vùng) + câu dẫn vi (có loa đọc) + dòng en nhỏ.
  * Chạm bất kỳ đâu để bỏ qua ngay; không cuộn ở 360×640.
  */

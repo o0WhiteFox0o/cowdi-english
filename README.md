@@ -10,6 +10,11 @@ Nền tảng học tiếng Anh tương tác (PWA) tích hợp hệ thống nuôi
 
 | Bạn cần làm gì? | Mở ngay tài liệu này | Chuẩn IEEE |
 |---|---|---|
+| **Mới vào dự án — đọc gì trước?** | [GDE-ONBOARDING-NEW-MEMBER.md](docs/00-general/GDE-ONBOARDING-NEW-MEMBER.md) | ISO/IEC/IEEE 26514 |
+| **Tra chữ viết tắt / mã tài liệu (SDD, SRS, WS, GĐ, T-01, F-01…)** | [GLO-ABBREVIATIONS.md](docs/00-general/GLO-ABBREVIATIONS.md) | ISO/IEC/IEEE 24765 |
+| **Chức năng X có tài liệu nào, ai phụ trách** | [REG-FEATURES.md](docs/00-general/REG-FEATURES.md) | ISO/IEC/IEEE 15289 |
+| **Ngày nào, ai, cập nhật chức năng gì** | [CHG-INDEX.md](docs/01-project-management/changelog/CHG-INDEX.md) (`npm run docs:update`) | IEEE 828 |
+| **Quy tắc viết & cập nhật tài liệu** | [DOCP-COWDI-v2.0.md](docs/00-general/DOCP-COWDI-v2.0.md) | ISO/IEC/IEEE 15289 |
 | **Xem tiến độ tổng thể, rủi ro & quyết định mở** | [LOG-PROGRESS.md](docs/01-project-management/LOG-PROGRESS.md) | IEEE 16326 |
 | **Theo dõi từng đầu việc Kinh tế v2 (GĐ0–GĐ9)** | [TASK.md](TASK.md) | IEEE 16326 |
 | **Tra cứu toàn bộ tài liệu trong dự án** | [REG-DOCUMENTS.md](docs/00-general/REG-DOCUMENTS.md) | ISO/IEC/IEEE 15289 |
@@ -18,10 +23,10 @@ Nền tảng học tiếng Anh tương tác (PWA) tích hợp hệ thống nuôi
 | **Kiểm soát yêu cầu ↔ code ↔ test** | [RTM-COWDI.md](docs/02-requirements/RTM-COWDI.md) | ISO/IEC/IEEE 29148 |
 | **Chiến lược kiểm thử & tiêu chí ra bản (Go/No-Go)** | [STP-COWDI-v1.0.md](docs/06-verification-validation/STP-COWDI-v1.0.md) | ISO/IEC/IEEE 29119 |
 | **Hướng dẫn triển khai Production (aaPanel + MySQL)** | [GDE-DEPLOY-PRODUCTION-v1.0.md](docs/07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) | ISO/IEC/IEEE 12207 |
-| **Hướng dẫn vận hành `/admin/pet-motion`** | [HUONG-DAN-CHINH-DONG-TAC-PET.md](docs/HUONG-DAN-CHINH-DONG-TAC-PET.md) | ISO/IEC/IEEE 26514 |
+| **Hướng dẫn vận hành `/admin/pet-motion`** | [GDE-PET-MOTION-ADMIN.md](docs/05-implementation/GDE-PET-MOTION-ADMIN.md) | ISO/IEC/IEEE 26514 |
 | **Chuẩn Mỹ thuật & Art Kit toàn dự án (Pet, màu 10 hệ, AI Prompt, QC)** | [STD-ART-STYLE-v1.1.md](docs/05-implementation/art/STD-ART-STYLE-v1.1.md) · [Art Kit](docs/05-implementation/art/README.md) | ISO/IEC/IEEE 12207 |
-| **Chuẩn nội dung bài học 3 cấp & chất lượng câu hỏi** | [STD-LESSON-CONTENT-v1.0.md](docs/05-implementation/content/STD-LESSON-CONTENT-v1.0.md) · [STD-QUESTION-QUALITY-v1.0.md](docs/05-implementation/content/STD-QUESTION-QUALITY-v1.0.md) · [MAP-CURRENT-UI.md](docs/05-implementation/content/MAP-CURRENT-UI.md) | ISO/IEC/IEEE 12207 |
-| **Thiết kế Pet Director V2 & Phân hệ Bạn bè** | [SDD-PET-DIRECTOR-v1.1.md](docs/04-design/SDD-PET-DIRECTOR-v1.1.md) · [SRS-FRIENDS-v1.1.md](docs/04-design/SRS-FRIENDS-v1.1.md) | IEEE 1016 / 29148 |
+| **Chuẩn nội dung bài học 3 cấp & chất lượng câu hỏi** | [STD-LESSON-CONTENT-v1.0.md](docs/05-implementation/content/STD-LESSON-CONTENT-v1.0.md) · [STD-QUESTION-QUALITY-v1.0.md](docs/05-implementation/content/STD-QUESTION-QUALITY-v1.0.md) · [GDE-LESSON-UI-MAPPING.md](docs/05-implementation/content/GDE-LESSON-UI-MAPPING.md) | ISO/IEC/IEEE 12207 |
+| **Thiết kế Pet Director V2 & Phân hệ Bạn bè** | [SDD-PET-DIRECTOR-v1.1.md](docs/04-design/SDD-PET-DIRECTOR-v1.1.md) · [SRS-FRIENDS-v1.1.md](docs/02-requirements/SRS-FRIENDS-v1.1.md) | IEEE 1016 / 29148 |
 | **Lấy biểu mẫu chuẩn IEEE (CR, Sprint, RAID, Bug, Release)** | [docs/templates/README.md](docs/templates/README.md) | Bộ chuẩn IEEE |
 
 ---
@@ -127,4 +132,4 @@ npm run dev
 
 ---
 
-> Xây dựng & vận hành bởi **Hong Son Studio Team** · Mọi tài liệu trong `docs/` tuân thủ [DOCP-COWDI-v1.1.md](docs/00-general/DOCP-COWDI-v1.1.md).
+> Xây dựng & vận hành bởi **Hong Son Studio Team** · Mọi tài liệu trong `docs/` tuân thủ [DOCP-COWDI-v2.0.md](docs/00-general/DOCP-COWDI-v2.0.md).

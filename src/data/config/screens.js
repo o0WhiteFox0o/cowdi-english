@@ -1,5 +1,5 @@
 /**
- * Cấu hình tĩnh Hệ thống Màn học Đợt 1 (STD-SCREEN-SYSTEM v1.0).
+ * Cấu hình tĩnh Hệ thống Màn học Đợt 1 (SDD-SCREEN-SYSTEM v1.0).
  * Đợt 2 sẽ tải cấu hình động từ server (GET /api/screens/config); file này thành dự phòng offline.
  */
 

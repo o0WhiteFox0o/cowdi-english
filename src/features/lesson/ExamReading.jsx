@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-// ExamReading — Màn Reading Luyện thi chuẩn v2 (U8 — MAP-CURRENT-UI.md §3)
+// ExamReading — Màn Reading Luyện thi chuẩn v2 (U8 — GDE-LESSON-UI-MAPPING.md §3)
 // • Desktop: chia đôi 2 cột (trái: bài đọc phân đoạn A–E + cột từ glossary; phải: đề thi)
 // • Mobile (< 992px): 2 tab chuyển nhanh (Bài đọc & Từ vựng | Câu hỏi)
 // • Đủ 6 dạng EXAM_Q_TYPES: tfng, ynng, mcq, heading, sentence-completion (maxWords), matching-info

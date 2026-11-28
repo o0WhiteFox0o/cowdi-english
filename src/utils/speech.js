@@ -107,7 +107,7 @@ export function scorePronunciation(expected, spoken) {
 }
 
 /**
- * Chấm gõ câu cho T-08 Viết câu (GEMINI-SCREEN-SYSTEM-PHASE1 §8.2):
+ * Chấm gõ câu cho T-08 Viết câu (PROMPT-SCREEN-SYSTEM-PHASE1 §8.2):
  * - Chuẩn hoá dấu câu cuối + rút gọn tương đương (I'm ↔ I am, don't ↔ do not, ...)
  * - Sai 1 ký tự trong từ >= 5 chữ cái: tính đúng nhưng trả typoWords để pet nhắc chính tả.
  */

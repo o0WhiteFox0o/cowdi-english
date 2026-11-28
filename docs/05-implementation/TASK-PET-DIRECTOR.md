@@ -1,7 +1,7 @@
 # TASK-PET-DIRECTOR — Kế hoạch & Checklist triển khai Pet Director V2 (Giai đoạn 1–2)
 
 > **Ngày cập nhật:** 2026-11-26 · **Trạng thái:** ✅ Đã hoàn thành toàn bộ GĐ 1–2 (Gói A–E + Tinh chỉnh bố cục V2 trên `feat/pet-director`) · **Kiểm thử:** `170/170 PASS` · `npm run build` PASS
-> **Tài liệu gốc:** [SDD-PET-DIRECTOR-v1.1.md](../04-design/SDD-PET-DIRECTOR-v1.1.md) · [RPT-PET-DIRECTOR-SURVEY.md](RPT-PET-DIRECTOR-SURVEY.md) · [PET-MOTION.md](../PET-MOTION.md)
+> **Tài liệu gốc:** [SDD-PET-DIRECTOR-v1.1.md](../04-design/SDD-PET-DIRECTOR-v1.1.md) · [RPT-PET-DIRECTOR-SURVEY.md](RPT-PET-DIRECTOR-SURVEY.md) · [SDD-PET-MOTION.md](../04-design/SDD-PET-MOTION.md)
 
 ---
 

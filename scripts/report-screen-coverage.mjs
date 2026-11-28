@@ -1,5 +1,5 @@
 /**
- * Bước 0.5 (GEMINI-SCREEN-SYSTEM-PHASE1): Chạy canRun của mọi màn T (và dự kiến F Đợt 3)
+ * Bước 0.5 (PROMPT-SCREEN-SYSTEM-PHASE1): Chạy canRun của mọi màn T (và dự kiến F Đợt 3)
  * trên toàn bộ bài học, xuất báo cáo Markdown:
  *   node scripts/report-screen-coverage.mjs
  */
@@ -76,7 +76,7 @@ const pct = (n, total) => (total ? `${Math.round((n / total) * 100)}%` : '0%');
 const md = [
   `# RPT-SCREEN-COVERAGE — Báo cáo Độ phủ Dữ liệu Màn học (${today})`,
   '',
-  `> Sinh tự động bởi \`node scripts/report-screen-coverage.mjs\` (Bước 0.5 \`GEMINI-SCREEN-SYSTEM-PHASE1\`).`,
+  `> Sinh tự động bởi \`node scripts/report-screen-coverage.mjs\` (Bước 0.5 \`PROMPT-SCREEN-SYSTEM-PHASE1\`).`,
   `> Tổng kho: **${ALL_LESSONS.length}** bài (**${nonPicture.length}** bài áp dụng Hệ thống Màn học Đợt 1; **${pictureLessons.length}** bài \`picture\` nhóm Mới học giữ nguyên \`PictureLesson\`).`,
   '',
   '## 1. Tổng hợp độ phủ theo mã màn (Đợt 1 — 7 màn T)',

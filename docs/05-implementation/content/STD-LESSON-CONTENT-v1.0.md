@@ -32,13 +32,13 @@ Tài liệu này trả lời: **một bài đạt chuẩn trông thế nào**. S
 docs/05-implementation/content/
   STD-LESSON-CONTENT-v1.0.md      ← tài liệu này
   STD-QUESTION-QUALITY-v1.0.md    ← chuẩn chất lượng câu hỏi trắc nghiệm (5 luật cứng, 14 mã validator)
-  GEMINI-QUESTION-QA.md           ← kịch bản chạy rà soát & sửa ngân hàng câu hỏi (Q0–Q6)
-  PROMPT-GEMINI-CONTENT.md        ← điểm bắt đầu cho Gemini
+  PROMPT-QUESTION-QA.md           ← kịch bản chạy rà soát & sửa ngân hàng câu hỏi (Q0–Q6)
+  PROMPT-LESSON-CONTENT.md        ← điểm bắt đầu cho Gemini
   TPL-STARTER.md                  ← mẫu brief + khung dữ liệu cấp 1
   TPL-INTERMEDIATE.md             ← mẫu cấp 2
   TPL-EXAM.md                     ← mẫu cấp 3
   CHK-LESSON-REVIEW.md            ← danh sách kiểm tra khi duyệt
-  MAP-CURRENT-UI.md               ← bài v2 hiện ra thế nào trên UI hiện tại
+  GDE-LESSON-UI-MAPPING.md               ← bài v2 hiện ra thế nào trên UI hiện tại
   briefs/<unitId>.md              ← yêu cầu của từng unit (Sonny viết hoặc duyệt)
 src/data/lessons/
   schema.js                       ← chuẩn dạng mã + validateLesson + toLegacyShape

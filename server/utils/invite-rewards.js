@@ -1,6 +1,6 @@
 // ============================================================
 // Cowdi English — Invite Activation Rewards & Anti-Fraud Service
-// Nguồn sự thật: docs/04-design/SRS-FRIENDS-v1.1.md (FR-RWD, BR-01..05)
+// Nguồn sự thật: docs/02-requirements/SRS-FRIENDS-v1.1.md (FR-RWD, BR-01..05)
 // ============================================================
 
 import crypto from 'node:crypto';

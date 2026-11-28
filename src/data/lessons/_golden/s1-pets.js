@@ -14,7 +14,7 @@ export const S1_PETS_LESSON = {
   title: 'Thú cưng',
   description: 'Gọi tên 6 con vật nuôi trong nhà',
   icon: '🐱',
-  // Chuẩn lời dẫn Mở ải: docs/04-design/HUONG-DAN-VAN-PHONG-LOI-DAN.md
+  // Chuẩn lời dẫn Mở ải: docs/04-design/STD-STORY-WRITING-STYLE-v1.0.md
   story: {
     scene_id: 'region_VS',
     intro_vi: 'Trong phòng khách Vườn Sữa có nhiều bạn thú cưng đáng yêu lắm. Con cùng Mai gọi tên từng bạn nha!',

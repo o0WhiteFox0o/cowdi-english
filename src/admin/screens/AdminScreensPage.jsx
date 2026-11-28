@@ -27,7 +27,7 @@ const TABS = [
 ];
 
 /**
- * Trang Admin `/admin/screens` (GEMINI-SCREEN-SYSTEM-PHASE2 §3).
+ * Trang Admin `/admin/screens` (PROMPT-SCREEN-SYSTEM-PHASE2 §3).
  * Bảo vệ bởi <RequireAdmin> ở client và requireAuth + requireAdmin ở server.
  */
 export default function AdminScreensPage() {

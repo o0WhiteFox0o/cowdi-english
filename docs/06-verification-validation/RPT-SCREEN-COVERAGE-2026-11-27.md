@@ -1,6 +1,6 @@
 # RPT-SCREEN-COVERAGE — Báo cáo Độ phủ Dữ liệu Màn học (2026-11-27)
 
-> Sinh tự động bởi `node scripts/report-screen-coverage.mjs` (Bước 0.5 `GEMINI-SCREEN-SYSTEM-PHASE1`).
+> Sinh tự động bởi `node scripts/report-screen-coverage.mjs` (Bước 0.5 `PROMPT-SCREEN-SYSTEM-PHASE1`).
 > Tổng kho: **221** bài (**209** bài áp dụng Hệ thống Màn học Đợt 1; **12** bài `picture` nhóm Mới học giữ nguyên `PictureLesson`).
 
 ## 1. Tổng hợp độ phủ theo mã màn (Đợt 1 — 7 màn T)
