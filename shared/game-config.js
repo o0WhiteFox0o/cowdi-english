@@ -414,7 +414,7 @@ export const ARENA_CONFIG = deepFreeze({
     LOSS: 0,
   },
   // Thời gian chờ tìm người chơi thực trước khi ghép Ghost Bot (ms)
-  MATCHMAKING_WAIT_MS: 12000,
+  MATCHMAKING_WAIT_MS: 15000,
   // Rương tuần theo số trận thắng có vé
   WEEKLY_CHESTS: {
     bronze: { id: 'bronze', winsRequired: 5,  labelVi: 'Rương Đồng',  rewardMilk: 30,  rewardGem: 0, rewardStoneShards: 0 },

@@ -185,8 +185,10 @@ export default function DuelPage() {
   const [loading, setLoading] = useState(true);
   const [matchmaking, setMatchmaking] = useState(false);
   const [matchWaitLeft, setMatchWaitLeft] = useState(0);
+  const [waitingQueueCount, setWaitingQueueCount] = useState(0);
   const matchCancelRef = useRef(false);
   const matchForceBotRef = useRef(false);
+  const matchQueueResolveRef = useRef(null);
   const [showFriendPicker, setShowFriendPicker] = useState(false);
   const [friendsList, setFriendsList] = useState([]);
   const [friendsLoading, setFriendsLoading] = useState(false);
@@ -439,6 +441,14 @@ export default function DuelPage() {
     matchCancelRef.current = true;
     setMatchmaking(false);
     setMatchWaitLeft(0);
+    if (matchQueueResolveRef.current) {
+      const resolve = matchQueueResolveRef.current;
+      matchQueueResolveRef.current = null;
+      resolve({ type: 'cancelled' });
+    }
+    if (socketStatus === 'connected') {
+      emitWithAck('matchmaking:leave').catch(() => {});
+    }
     try {
       await authFetch('/api/arena/matchmake/cancel', { method: 'POST' });
     } catch { /* ignore */ }
@@ -535,6 +545,29 @@ export default function DuelPage() {
       next.delete(uid);
       return next;
     });
+  });
+
+  useRealtime('matchmaking:stats', (payload) => {
+    const n = Number(payload?.waitingCount);
+    if (Number.isFinite(n) && n >= 0) {
+      setWaitingQueueCount(n);
+    }
+  });
+
+  useRealtime('matchmaking:matched', (payload) => {
+    if (matchQueueResolveRef.current && payload?.room) {
+      const resolve = matchQueueResolveRef.current;
+      matchQueueResolveRef.current = null;
+      resolve({ type: 'matched', room: payload.room });
+    }
+  });
+
+  useRealtime('matchmaking:timeout', () => {
+    if (matchQueueResolveRef.current) {
+      const resolve = matchQueueResolveRef.current;
+      matchQueueResolveRef.current = null;
+      resolve({ type: 'timeout' });
+    }
   });
 
   async function respondIncomingFriendRoom(roomId, accept) {
@@ -849,60 +882,84 @@ export default function DuelPage() {
         return;
       }
 
-      // P0: Khi Ghép cặp xếp hạng (useTicket), tìm người chơi thật qua hàng đợi trước (tối đa 12s)
+      // Bước 3 Socket.IO: Khi Ghép cặp xếp hạng (useTicket), vào hàng đợi realtime trên server (15s theo ARENA_CONFIG.MATCHMAKING_WAIT_MS)
       if (useTicket) {
-        const waitTotalSec = Math.round((ARENA_CONFIG.MATCHMAKING_WAIT_MS || 12000) / 1000);
-        setMatchWaitLeft(waitTotalSec);
         let matchedRoom = null;
 
-        const pollMatchmake = async () => {
-          const r = await authFetch('/api/arena/matchmake', {
-            method: 'POST',
-            body: JSON.stringify({
-              petInstanceId: petData?.activePetId || null,
-              allowBotFallback: false,
-            }),
+        if (socketStatus === 'connected') {
+          const joinAck = await emitWithAck('matchmaking:join', {
+            petInstanceId: petData?.activePetId || null,
           });
-          return r.ok ? await r.json() : null;
-        };
 
-        try {
-          const first = await pollMatchmake();
-          if (first?.room) {
-            matchedRoom = first.room;
-          } else if (first?.status === 'waiting') {
-            for (let sec = waitTotalSec; sec > 0; sec -= 1) {
-              if (matchCancelRef.current) {
-                await authFetch('/api/arena/matchmake/cancel', { method: 'POST' }).catch(() => {});
-                setMatchmaking(false);
-                setMatchWaitLeft(0);
-                return;
-              }
-              setMatchWaitLeft(sec);
-              if (matchForceBotRef.current) break;
+          if (!joinAck.ok) {
+            if (joinAck.error === 'already_queued') {
+              showToast('Bạn đang tìm trận ở một tab khác! Vui lòng hoàn tất hoặc huỷ ở tab kia.', 'warning');
+              setMatchmaking(false);
+              return;
+            }
+            if (joinAck.error === 'no_tickets') {
+              showToast('Bạn đã hết vé đấu! Hãy học bài mới để nhận thêm vé hoặc Luyện tập AI.', 'warning');
+              setMatchmaking(false);
+              return;
+            }
+            // Lỗi tạm thời khác (timeout/offline) -> rơi xuống Ghost Bot
+          } else {
+            const waitMs = Number(joinAck.data?.waitMs) || ARENA_CONFIG.MATCHMAKING_WAIT_MS || 15000;
+            const deadlineMs = Date.now() + waitMs;
+            setMatchWaitLeft(Math.ceil(waitMs / 1000));
 
-              // Poll mỗi 2 giây (không nhất thiết phải chẵn để bắt kịp đối thủ)
-              if (sec < waitTotalSec) {
-                try {
-                  const poll = await pollMatchmake();
-                  if (poll?.room) {
-                    matchedRoom = poll.room;
-                    break;
+            const outcome = await new Promise((resolve) => {
+              matchQueueResolveRef.current = resolve;
+              const uiTimer = setInterval(() => {
+                if (matchCancelRef.current) {
+                  clearInterval(uiTimer);
+                  if (matchQueueResolveRef.current === resolve) {
+                    matchQueueResolveRef.current = null;
+                    resolve({ type: 'cancelled' });
                   }
-                } catch {
-                  // bỏ qua lỗi poll tạm thời
+                  return;
                 }
-              }
-              await new Promise((r) => setTimeout(r, 1000));
+                if (matchForceBotRef.current) {
+                  clearInterval(uiTimer);
+                  if (matchQueueResolveRef.current === resolve) {
+                    matchQueueResolveRef.current = null;
+                    emitWithAck('matchmaking:leave').catch(() => {});
+                    resolve({ type: 'force_bot' });
+                  }
+                  return;
+                }
+                const remSec = Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
+                setMatchWaitLeft(remSec);
+              }, 300);
+
+              const safetyTimer = setTimeout(() => {
+                clearInterval(uiTimer);
+                if (matchQueueResolveRef.current === resolve) {
+                  matchQueueResolveRef.current = null;
+                  emitWithAck('matchmaking:leave').catch(() => {});
+                  resolve({ type: 'timeout' });
+                }
+              }, waitMs + 2500);
+
+              // Gói resolve để tự dọn timer ngay khi nhận matched/timeout từ server
+              const origResolve = resolve;
+              matchQueueResolveRef.current = (res) => {
+                clearInterval(uiTimer);
+                clearTimeout(safetyTimer);
+                matchQueueResolveRef.current = null;
+                origResolve(res);
+              };
+            });
+
+            if (outcome?.type === 'matched' && outcome.room) {
+              matchedRoom = outcome.room;
             }
           }
-        } catch {
-          // fallback sang Ghost Bot bên dưới
         }
 
         setMatchWaitLeft(0);
         if (matchCancelRef.current) {
-          await authFetch('/api/arena/matchmake/cancel', { method: 'POST' }).catch(() => {});
+          emitWithAck('matchmaking:leave').catch(() => {});
           setMatchmaking(false);
           return;
         }
@@ -911,7 +968,6 @@ export default function DuelPage() {
           enterFriendRoomMatch(matchedRoom);
           return;
         }
-        await authFetch('/api/arena/matchmake/cancel', { method: 'POST' }).catch(() => {});
       }
 
       // Chưa có người chơi thật (hoặc Luyện tập AI) -> vào trận server-side (/api/arena/match/start)
@@ -2693,28 +2749,35 @@ export default function DuelPage() {
           </div>
         </div>
       ) : (
-        <div className="row g-2 mb-2">
-          <div className="col-12 col-md-6">
-            <button
-              type="button"
-              className="btn btn-cowdi-primary w-100 py-3 fw-bold"
-              disabled={matchmaking}
-              onClick={() => startArenaMatch(true)}
-            >
-              {matchmaking ? '⏳ Đang ghép trận...' : '⚔️ Ghép cặp (1 vé · Người 8/5/2 🥛 · Máy 4/2/1 🥛)'}
-            </button>
+        <>
+          <div className="row g-2 mb-2">
+            <div className="col-12 col-md-6">
+              <button
+                type="button"
+                className="btn btn-cowdi-primary w-100 py-3 fw-bold"
+                disabled={matchmaking}
+                onClick={() => startArenaMatch(true)}
+              >
+                {matchmaking ? '⏳ Đang ghép trận...' : '⚔️ Ghép cặp (1 vé · Người 8/5/2 🥛 · Máy 4/2/1 🥛)'}
+              </button>
+            </div>
+            <div className="col-12 col-md-6">
+              <button
+                type="button"
+                className="btn btn-outline-primary w-100 py-3 fw-bold"
+                disabled={matchmaking}
+                onClick={openFriendPicker}
+              >
+                👥 Mời bạn đấu trực tiếp (100% thưởng)
+              </button>
+            </div>
           </div>
-          <div className="col-12 col-md-6">
-            <button
-              type="button"
-              className="btn btn-outline-primary w-100 py-3 fw-bold"
-              disabled={matchmaking}
-              onClick={openFriendPicker}
-            >
-              👥 Mời bạn đấu trực tiếp (100% thưởng)
-            </button>
-          </div>
-        </div>
+          {socketStatus === 'connected' && (
+            <div className="text-center small text-muted mb-2">
+              👥 Đang có <strong>{waitingQueueCount}</strong> người tìm trận
+            </div>
+          )}
+        </>
       )}
 
       {/* Secondary Action: Luyện tập AI (0 vé · 0 thưởng) */}

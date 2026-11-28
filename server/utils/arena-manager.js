@@ -1017,6 +1017,44 @@ async function loadPlayerArenaSnap(userId, fallbackSnap = null, db = pool) {
 }
 
 /**
+ * Tạo phòng đấu đồng bộ 2 người ngay khi ghép cặp hàng đợi thành công.
+ */
+export async function createMatchedFriendRoom(challengerEntry, opponentEntry, db = pool) {
+  cleanupFriendRooms();
+  const sharedQuiz = generateDuelQuiz(10, 'all');
+  const matchedRoomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const now = Date.now();
+  const candFull = await loadPlayerArenaSnap(challengerEntry.userId, challengerEntry.petSnapshot, db);
+  const selfFull = await loadPlayerArenaSnap(opponentEntry.userId, opponentEntry.petSnapshot, db);
+
+  arenaFriendRooms.set(matchedRoomId, {
+    roomId: matchedRoomId,
+    hasTicket: true,
+    status: 'accepted',
+    quizData: sharedQuiz,
+    challenger: { ...candFull, answers: [], times: [], servedAt: [now], answeredCount: 0, submitted: false },
+    opponent: { ...selfFull, answers: [], times: [], servedAt: [now], answeredCount: 0, submitted: false },
+    liveBattle: {
+      settledCount: 0,
+      challengerHpPct: 100,
+      opponentHpPct: 100,
+      challengerAnswered: 0,
+      opponentAnswered: 0,
+    },
+    result: null,
+    version: 1,
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  return {
+    roomId: matchedRoomId,
+    challengerRoom: getFriendRoomState(matchedRoomId, challengerEntry.userId),
+    opponentRoom: getFriendRoomState(matchedRoomId, opponentEntry.userId),
+  };
+}
+
+/**
  * Tạo phòng mời bạn đấu trực tiếp (2 người cùng vào phòng khi người kia đồng ý).
  */
 export async function createFriendRoom({ userId, friendId, hasTicket, quizData, petSnapshot }, db = pool) {
