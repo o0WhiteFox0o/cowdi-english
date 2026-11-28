@@ -28,6 +28,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | 3 | Cửa hàng Giữ nhịp | `[x]` | `feat/shop-streak` | 2026-11-23 |
 | 4 | Đồ trang trí | `[x]` | `feat/cosmetics-v2` | 2026-11-24 |
 | 5 | Đấu trường | `[~]` | `feat/arena` | |
+| 5b | Sửa Đấu trường theo đánh giá tổng thể | `[ ]` | `feat/arena-p0` | |
 | 6 | Lõi gacha + thiệp mời + quay khởi đầu | `[ ]` | `feat/gacha-core-invite` | |
 | 7 | Gacha đầy đủ | `[ ]` | `feat/gacha-full` | |
 | 8 | Thanh toán | `[ ]` | `feat/payments` | |
@@ -56,6 +57,10 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | D15 | Đấu trường GĐ5: Câu đúng không cộng điểm kỹ năng; Đối thủ luyện tập (AI) tính 50% LP; Ngưỡng LP: Đồng 0, Bạc 200, Vàng 500, Bạch kim 900, Kim cương 1 400, Cao thủ Top 100 Kim cương | 26/11/2026 |
 | D16 | Đấu trường v0.2: Kỹ năng pet kích hoạt tự động theo 5 loại trigger (energy_full > low_hp > combo_streak > skill_match > fast_answer); tối đa 1 kỹ năng/bên/lượt; hàng đợi animation lần lượt kèm nhãn hiển thị 1s | 26/11/2026 |
 | D17 | Giao diện Đấu trường Desktop mới: Sân đấu 2 đồi cỏ mây trời, chip Combo x3 đếm tiến trình trigger, Timer, thẻ câu hỏi bên trái, 4 đáp án lớn bên phải 2x2 | 26/11/2026 |
+| D18 | Đấu trường P0: mọi kết quả trận, thưởng, LP, tài nguyên do server sinh và chấm; client chỉ gửi lựa chọn | 28/11/2026 |
+| D19 | Bot Đấu trường mạnh dần theo bậc: Đồng 60% · Bạc 65% · Vàng 70% · Bạch kim 75% · Kim cương 80% · Cao thủ 85% câu đúng; trận với máy vẫn 50% LP | 28/11/2026 |
+| D20 | Bậc Cao thủ tạm giữ minLp 2000 (xem lại ở P2) | 28/11/2026 |
+| D21 | Mini Games sẽ gộp vào Đấu trường thành chế độ Luyện tập (làm ở P1); trần thưởng Luyện tập giữ 120 Sữa/ngày, tính trên server | 28/11/2026 |
 
 > Khi chốt thêm, thêm dòng D9, D10… và đánh dấu mục tương ứng ở "Cần chốt" là `[x]`.
 
@@ -157,6 +162,18 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 **Tiêu chí xong**
 - [ ] Sữa Đấu trường ≈ 10–20% Sữa từ học trên dữ liệu thử (cần chạy Mùa 0 thử nghiệm)
+
+## GĐ5b — Sửa Đấu trường theo đánh giá tổng thể
+- [ ] P0-1 · Sữa và bài học do server ghi nhận (`EC-01`, `EC-02`)
+- [ ] P0-2 · Vòng đời trận do server quản lý (`AM-08`…`12`)
+- [ ] P0-3 · Client Đấu trường chỉ diễn theo server (`DP-01`…`04`)
+- [ ] P0-4 · Đấu với bạn dùng chung trọng tài (`FR-01`)
+- [ ] P0-5 · Mini Games không tự cấp thưởng (`MG-01`, `MG-03`)
+- [ ] P0-6 · Cập nhật hồ sơ Đấu trường an toàn (`AR-01`)
+- [ ] P0-7 · Bot theo bậc (`AR-02`)
+- [ ] P1 · Gộp Mini Games vào Đấu trường, chuẩn hoá chấm chính tả, async PvP, sửa bot C1, múi giờ chung, rương 0.5 với máy (chờ làm sau)
+- [ ] P2 · Săn Boss & hệ thống mùa đấu, giảm poll, kết nối lại 20s, Cao thủ Top 100 (chờ làm sau)
+- [ ] P3 · Hạ tầng: Redis, SSE/WebSocket, rate limit đầy đủ, dọn lỗi nhỏ giao diện (chờ làm sau)
 
 ## GĐ6 — Lõi gacha + thiệp mời + quay khởi đầu
 - [x] Sửa `ensureInitialPet()` (`src/hooks/usePet.jsx`): chỉ tạo Cowdi khi tự đăng ký hoặc chọn Cowdi; ghi `source` (`starter`/`starter_pull`/`gift_card`/`event:<id>`) để sau này lấy lại Cowdi qua sự kiện không bị trùng; rà `activePetId = 'cowdi_1'` — 2026-11-27
