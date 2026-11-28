@@ -633,22 +633,36 @@ export async function submitArenaMatch(params, db = pool) {
     }
   }
 
-  // Thực hiện ghi nhận DB trong Transaction
+  // Thực hiện ghi nhận DB trong Transaction (AR-01: đọc & khoá dòng trong transaction + cập nhật tương đối)
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
 
-    let newLp = Math.max(0, profile.lp + chLpDelta);
-    let newTier = getTierFromLp(newLp);
-    let newTickets = useTicket ? Math.max(0, profile.tickets - 1) : profile.tickets;
-    let newWinsThisWeek = (winner === 'challenger' && useTicket) ? profile.winsThisWeek + 1 : profile.winsThisWeek;
+    const lockRes = await conn.execute(
+      'SELECT tickets, lp, tier, wins_this_week, claimed_weekly_chests, season_id FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+      [userId]
+    );
+    const lockedRow = Array.isArray(lockRes?.[0]) ? lockRes[0][0] : null;
+    const curTickets = Number(lockedRow?.tickets ?? profile.tickets ?? 0);
+    const curLp = Number(lockedRow?.lp ?? profile.lp ?? 0);
+    const curWins = Number(lockedRow?.wins_this_week ?? profile.winsThisWeek ?? 0);
 
-    // 1. Cập nhật arena_profiles
+    const ticketCost = useTicket ? 1 : 0;
+    const winInc = (winner === 'challenger' && useTicket) ? 1 : 0;
+    const newLp = Math.max(0, curLp + chLpDelta);
+    const newTier = getTierFromLp(newLp);
+    const newTickets = Math.max(0, curTickets - ticketCost);
+    const newWinsThisWeek = curWins + winInc;
+
+    // 1. Cập nhật arena_profiles bằng phép toán tương đối
     await conn.execute(
       `UPDATE arena_profiles
-       SET tickets = ?, lp = ?, tier = ?, wins_this_week = ?
+       SET tickets = GREATEST(0, tickets - ?),
+           lp = GREATEST(0, lp + ?),
+           tier = ?,
+           wins_this_week = wins_this_week + ?
        WHERE user_id = ?`,
-      [newTickets, newLp, newTier, newWinsThisWeek, userId]
+      [ticketCost, chLpDelta, newTier, winInc, userId]
     );
 
     // 2. Ghi nhận Sữa vào wallet_ledger & user_progress.total_xp (nếu có thưởng)
@@ -1300,16 +1314,25 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
 
     const applyForfeitUpdate = async (player, lpDelta, milk, isWinner) => {
       const p = await ensureArenaProfile(player.userId, conn);
+      await conn.execute(
+        'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+        [player.userId]
+      );
+      const ticketCost = room.hasTicket ? 1 : 0;
+      const winInc = (isWinner && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
-      const newTickets = room.hasTicket ? Math.max(0, p.tickets - 1) : p.tickets;
-      const newWins = (isWinner && room.hasTicket) ? p.winsThisWeek + 1 : p.winsThisWeek;
+      const newTickets = Math.max(0, p.tickets - ticketCost);
+      const newWins = p.winsThisWeek + winInc;
 
       await conn.execute(
         `UPDATE arena_profiles
-         SET tickets = ?, lp = ?, tier = ?, wins_this_week = ?
+         SET tickets = GREATEST(0, tickets - ?),
+             lp = GREATEST(0, lp + ?),
+             tier = ?,
+             wins_this_week = wins_this_week + ?
          WHERE user_id = ?`,
-        [newTickets, newLp, newTier, newWins, player.userId]
+        [ticketCost, lpDelta, newTier, winInc, player.userId]
       );
       if (milk > 0) {
         await conn.execute(
@@ -1478,16 +1501,25 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
 
     const applyPlayerUpdate = async (player, lpDelta, milk, isWinner) => {
       const p = await ensureArenaProfile(player.userId, conn);
+      await conn.execute(
+        'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+        [player.userId]
+      );
+      const ticketCost = room.hasTicket ? 1 : 0;
+      const winInc = (isWinner && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
-      const newTickets = room.hasTicket ? Math.max(0, p.tickets - 1) : p.tickets;
-      const newWins = (isWinner && room.hasTicket) ? p.winsThisWeek + 1 : p.winsThisWeek;
+      const newTickets = Math.max(0, p.tickets - ticketCost);
+      const newWins = p.winsThisWeek + winInc;
 
       await conn.execute(
         `UPDATE arena_profiles
-         SET tickets = ?, lp = ?, tier = ?, wins_this_week = ?
+         SET tickets = GREATEST(0, tickets - ?),
+             lp = GREATEST(0, lp + ?),
+             tier = ?,
+             wins_this_week = wins_this_week + ?
          WHERE user_id = ?`,
-        [newTickets, newLp, newTier, newWins, player.userId]
+        [ticketCost, lpDelta, newTier, winInc, player.userId]
       );
 
       if (milk > 0) {
