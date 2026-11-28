@@ -24,6 +24,7 @@ import { useScreenEvents } from './screenEvents';
 import { pickGuestWords } from './guestWords';
 import { selectScreenIntro } from './introSelector';
 import { getSlotIntro } from './intro';
+import { loadLessonSession, saveLessonSession, clearLessonSession } from './lessonSession';
 import RouteHeader from './RouteHeader';
 import StageIntro from './StageIntro';
 import ScreenIntro from './ScreenIntro';
@@ -50,34 +51,6 @@ async function fetchScreenIntrosForRegion(region) {
   } catch {
     return cached?.items || [];
   }
-}
-
-function sessionKey(userId, lessonId) {
-  return `cowdi_ss_session:${userId || 'anon'}:${lessonId}`;
-}
-
-function loadSession(userId, lessonId) {
-  try {
-    const raw = sessionStorage.getItem(sessionKey(userId, lessonId));
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.mix?.screens) && parsed.mix.screens.length > 0) {
-      return parsed;
-    }
-  } catch { /* bỏ qua */ }
-  return null;
-}
-
-function saveSession(userId, lessonId, state) {
-  try {
-    sessionStorage.setItem(sessionKey(userId, lessonId), JSON.stringify(state));
-  } catch { /* bỏ qua */ }
-}
-
-function clearSession(userId, lessonId) {
-  try {
-    sessionStorage.removeItem(sessionKey(userId, lessonId));
-  } catch { /* bỏ qua */ }
 }
 
 function buildItemsForSlot(slot, lesson) {
@@ -110,7 +83,7 @@ export default function ScreenHost({
   onExitOverride,
 }) {
   const navigate = useNavigate();
-  const { authFetch, isLoggedIn } = useAuth();
+  const { authFetch, isLoggedIn, user } = useAuth();
   const {
     userData,
     addXP,
@@ -131,7 +104,7 @@ export default function ScreenHost({
   const exitDialogRef = useRef(null);
   const defaultTtsRate = rules?.ttsRate || 0.85;
 
-  const userId = userData?.userId || userData?.id || 'local';
+  const userId = user?.id || userData?.userId || userData?.id || 'local';
   const attemptCount = (userData?.lessonMixLog || []).filter((x) => x.lessonId === lesson?.id).length;
 
   // Xác định vùng đất & lộ trình chứa bài hiện tại
@@ -163,10 +136,15 @@ export default function ScreenHost({
     return () => { active = false; };
   }, [region]);
 
-  const initSession = () => {
+  const initSession = (targetUserId = userId) => {
     if (!sandbox) {
-      const existing = loadSession(userId, lesson?.id);
-      if (existing) return existing;
+      const existing =
+        loadLessonSession(targetUserId, lesson?.id) ||
+        (targetUserId !== 'local' ? loadLessonSession('local', lesson?.id) : null);
+      if (existing) {
+        if (targetUserId !== 'local') saveLessonSession(targetUserId, lesson?.id, existing);
+        return existing;
+      }
     }
     // Xáo ổn định theo id của ải (không đổi mỗi lần mở lại) và đảm bảo khác thứ tự ải liền trước trong cùng unit
     const seed = seedOverride != null
@@ -191,13 +169,13 @@ export default function ScreenHost({
       avoidOrder,
     });
     const created = { seed, mix, currentIndex: 0, results: [] };
-    if (!sandbox) saveSession(userId, lesson?.id, created);
     return created;
   };
 
-  const [session, setSession] = useState(initSession);
+  const [session, setSession] = useState(() => initSession(userId));
   const [phase, setPhase] = useState(() => (session.currentIndex > 0 ? 'intro' : 'stage_intro'));
   const [paused, setPaused] = useState(false);
+  const [screenRetryNonce, setScreenRetryNonce] = useState(0);
   const [grammarOpen, setGrammarOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [friendlyGuide, setFriendlyGuide] = useState(null);
@@ -237,10 +215,11 @@ export default function ScreenHost({
   }, [phase, session.currentIndex, session.seed]);
 
   useEffect(() => {
-    const fresh = initSession();
+    const fresh = initSession(userId);
     setSession(fresh);
     setPhase(fresh.currentIndex > 0 ? 'intro' : 'stage_intro');
     setPaused(false);
+    setScreenRetryNonce(0);
     setSummaryData(null);
     setStreakCount(0);
     setSkillGains({ listen: 0, read: 0, write: 0, speak: 0 });
@@ -248,9 +227,23 @@ export default function ScreenHost({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson?.id, seedOverride, sandbox]);
 
+  // Nếu user.id đăng nhập mới nạp xong sau mount mà phiên đang ở Màn 1, tự khôi phục tiến độ đã lưu của user đó
   useEffect(() => {
-    if (!sandbox && phase !== 'summary') {
-      saveSession(userId, lesson?.id, session);
+    if (sandbox || !lesson?.id || userId === 'local') return;
+    if (session.currentIndex > 0 || phase === 'summary') return;
+    const saved = loadLessonSession(userId, lesson.id);
+    if (saved && saved.currentIndex > 0) {
+      setSession(saved);
+      setPhase('intro');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, lesson?.id, sandbox]);
+
+  useEffect(() => {
+    // Chỉ lưu khi người học đã vượt ít nhất Màn 1 (currentIndex > 0) để không bao giờ
+    // ghi đè tiến độ đã lưu khi userId mới nạp xong sau khi mount.
+    if (!sandbox && phase !== 'summary' && session.currentIndex > 0) {
+      saveLessonSession(userId, lesson?.id, session);
     }
   }, [sandbox, phase, userId, lesson?.id, session]);
 
@@ -477,7 +470,8 @@ export default function ScreenHost({
       if (typeof recordRecentIntros === 'function' && usedIntroIdsRef.current.length > 0) {
         recordRecentIntros(usedIntroIdsRef.current, attemptAt);
       }
-      clearSession(userId, lesson?.id);
+      clearLessonSession(userId, lesson?.id);
+      if (userId !== 'local') clearLessonSession('local', lesson?.id);
     }
 
     setSummaryData({
@@ -514,7 +508,10 @@ export default function ScreenHost({
     setStreakCount(0);
     setSkillGains({ listen: 0, read: 0, write: 0, speak: 0 });
     usedIntroIdsRef.current = [];
-    if (!sandbox) clearSession(userId, lesson?.id);
+    if (!sandbox) {
+      clearLessonSession(userId, lesson?.id);
+      if (userId !== 'local') clearLessonSession('local', lesson?.id);
+    }
     const nextSeed = hashString(`${userId}:${lesson?.id}:${attemptCount + 2}:${Date.now()}`);
     const mix = mixLesson({
       lesson,
@@ -525,7 +522,7 @@ export default function ScreenHost({
       seed: nextSeed,
     });
     const fresh = { seed: nextSeed, mix, currentIndex: 0, results: [] };
-    if (!sandbox) saveSession(userId, lesson?.id, fresh);
+    if (!sandbox) saveLessonSession(userId, lesson?.id, fresh);
     setSession(fresh);
     setSummaryData(null);
     setPhase('stage_intro');
@@ -689,7 +686,7 @@ export default function ScreenHost({
           {phase === 'play' && ActiveComponent && !paused && (
             <ScreenPetGuideContext.Provider value={setFriendlyGuide}>
               <ActiveComponent
-                key={`${currentEntry.code}-${session.currentIndex}-${session.seed}`}
+                key={`${currentEntry.code}-${session.currentIndex}-${session.seed}-${screenRetryNonce}`}
                 lesson={lesson}
                 group={group}
                 items={currentItems}
@@ -728,8 +725,18 @@ export default function ScreenHost({
                   <button type="button" className="btn btn-cowdi-primary ss-tap-btn" onClick={() => setPaused(false)}>
                     ▶ Tiếp tục học
                   </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline-primary ss-tap-btn"
+                    onClick={() => {
+                      setScreenRetryNonce((n) => n + 1);
+                      setPaused(false);
+                    }}
+                  >
+                    ↺ Làm lại màn {session.currentIndex + 1}
+                  </button>
                   <button type="button" className="btn btn-outline-secondary ss-tap-btn" onClick={() => setExitOpen(true)}>
-                    Thoát ra lộ trình
+                    Thoát (giữ tiến độ)
                   </button>
                 </div>
               </div>
@@ -772,7 +779,7 @@ export default function ScreenHost({
       >
         <h1 id="ss-exit-title" className="h5 fw-bold mb-2">Thoát bài học?</h1>
         <p className="text-muted small mb-3">
-          Tiến độ màn hiện tại được lưu tạm — bạn quay lại sẽ tiếp tục đúng màn này nhé.
+          Tiến độ đến màn {session.currentIndex + 1}/{screens.length} đã được lưu trên máy — quay lại sẽ học tiếp đúng màn này, không phải làm lại từ đầu nhé.
         </p>
         <div className="d-flex gap-2 justify-content-end">
           <button

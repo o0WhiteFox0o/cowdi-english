@@ -7,6 +7,7 @@ import { resolveLessonStory } from '../story/resolveStory.js';
 import { getStoryPetImage, getHumanNpcImage } from '../story/petImage.js';
 import { hashString } from './seededRandom.js';
 import { computeMiddleOrder } from './mixer.js';
+import { loadLessonSession, saveLessonSession, clearLessonSession } from './lessonSession.js';
 
 test('U7: Mọi mã màn trong registry/catalog đều có SHORT_NAME không rỗng và ≤ 11 ký tự; boss_stage ≤ 10 ký tự', () => {
   assert.ok(SCREEN_CATALOG.length >= 18);
@@ -116,4 +117,47 @@ test('U9: lesson.story trong file bài học được ưu tiên cao nhất (cả
   assert.equal(customFuture.intro_vi, 'Quán ăn ven Bến Sóng đông khách lắm. Con cùng Lan gọi món bằng tiếng Anh nha!');
   assert.equal(customFuture.dialogue.speaker_id, 'lan');
   assert.equal(customFuture.dialogue.text_en, 'Can I see the menu, please?');
+});
+
+test('U10: Lưu tiến độ 6 màn vào localStorage — xong màn 1,2,3 bị thoát vẫn vào tiếp đúng màn 4', () => {
+  const mem = new Map();
+  const mockLocal = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+
+  const stateAtScreen4 = {
+    seed: 12345,
+    mix: {
+      screens: [
+        { slot: 'intro', code: 'F-01' },
+        { slot: 'write', code: 'F-02' },
+        { slot: 'read', code: 'F-05' },
+        { slot: 'speak', code: 'F-04' },
+        { slot: 'listen', code: 'F-03' },
+        { slot: 'boss', code: 'F-06' },
+      ],
+    },
+    currentIndex: 3, // đã xong 1, 2, 3 → đang ở màn 4
+    results: [{ slot: 'intro' }, { slot: 'write' }, { slot: 'read' }],
+  };
+
+  saveLessonSession('user-99', 'greetings', stateAtScreen4, { storage: mockLocal, now: 1000 });
+  const resumed = loadLessonSession('user-99', 'greetings', { storage: mockLocal, now: 2000 });
+  assert.ok(resumed);
+  assert.equal(resumed.currentIndex, 3);
+  assert.equal(resumed.results.length, 3);
+
+  // Hết hạn sau > 7 ngày thì tự dọn
+  const expired = loadLessonSession('user-99', 'greetings', {
+    storage: mockLocal,
+    now: 1000 + 8 * 24 * 60 * 60 * 1000,
+  });
+  assert.equal(expired, null);
+
+  // Sau khi hoàn tất ải → xoá sạch tiến độ dở dang
+  saveLessonSession('user-99', 'greetings', stateAtScreen4, { storage: mockLocal, now: 1000 });
+  clearLessonSession('user-99', 'greetings', { storage: mockLocal });
+  assert.equal(loadLessonSession('user-99', 'greetings', { storage: mockLocal, now: 2000 }), null);
 });
