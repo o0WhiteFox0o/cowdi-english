@@ -39,6 +39,14 @@ foreach ($relExclude in @("storage", "node_modules", "tests", ".env", "package-l
 Copy-Item "$root\shared" -Destination "$deployDir\shared" -Recurse -Exclude "*.test.js"
 if (-not (Test-Path "$deployDir\shared\battle-engine.js")) { Write-Error "shared/ was not copied into deploy package!"; exit 1 }
 
+# 3b. Copy src/data/ (server imports duel-quiz-pool.js & lessons/index.js at runtime)
+New-Item -ItemType Directory -Path "$deployDir\src" -Force | Out-Null
+Copy-Item "$root\src\data" -Destination "$deployDir\src\data" -Recurse -Exclude "*.test.js","*.test.mjs"
+[System.IO.File]::WriteAllText("$deployDir\src\data\package.json", "{`"type`":`"module`"}`n", (New-Object System.Text.UTF8Encoding $false))
+if (-not (Test-Path "$deployDir\src\data\quiz\duel-quiz-pool.js") -or -not (Test-Path "$deployDir\src\data\lessons\index.js")) {
+  Write-Error "src/data/ was not copied properly into deploy package!"; exit 1
+}
+
 # 4. Copy scripts/ (package.json + DB migration runners)
 $deployScriptsDir = Join-Path $deployDir "scripts"
 New-Item -ItemType Directory -Path $deployScriptsDir | Out-Null
@@ -100,11 +108,11 @@ if ($backslashHits.Count -gt 0) {
   Write-Error "FORMAT ERROR: Backslash paths found in deploy.zip!"
   exit 1
 }
-if (-not ($entries -contains "sw.js") -or -not ($entries -contains "scripts/package.json")) {
-  Write-Error "Missing sw.js or scripts/package.json in deploy.zip!"
+if (-not ($entries -contains "sw.js") -or -not ($entries -contains "scripts/package.json") -or -not ($entries -contains "src/data/package.json") -or -not ($entries -contains "src/data/quiz/duel-quiz-pool.js")) {
+  Write-Error "Missing sw.js, scripts/package.json, or src/data/ in deploy.zip!"
   exit 1
 }
-Write-Host "  [OK] $($entries.Count) files | 0 forbidden files | 100% POSIX '/' paths | scripts/ included" -ForegroundColor Green
+Write-Host "  [OK] $($entries.Count) files | 0 forbidden files | 100% POSIX '/' paths | scripts/ & src/data/ included" -ForegroundColor Green
 
 # Get size info
 $zipSize = [math]::Round((Get-Item $zipPath).Length / 1024 / 1024, 2)
@@ -115,7 +123,9 @@ Write-Host ""
 Write-Host "--- Deploy to aaPanel ---" -ForegroundColor Yellow
 Write-Host "1. Upload deploy.zip to /www/wwwroot/cowdi.net/ via aaPanel File Manager"
 Write-Host "2. Unzip (Overwrite) into /www/wwwroot/cowdi.net/ then delete deploy.zip"
-Write-Host "3. Ensure Nginx has 'location ^~ /api/' per nginx-spa.conf"
-Write-Host "4. Restart Node project in aaPanel (or SSH: pm2 restart all)"
-Write-Host "5. Check https://cowdi.net (press Ctrl+Shift+R)"
+Write-Host "3. Ensure Nginx has 'location ^~ /socket.io/' & 'location ^~ /api/' per nginx-spa.conf"
+Write-Host "4. Run on server: cd server && npm install --omit=dev"
+Write-Host "5. Run: node scripts/verify-deploy.mjs (thay OK roi moi buoc tiep theo!)"
+Write-Host "6. Restart Node project in aaPanel (or SSH: pm2 restart all)"
+Write-Host "7. Check https://cowdi.net (press Ctrl+Shift+R)"
 Write-Host ""

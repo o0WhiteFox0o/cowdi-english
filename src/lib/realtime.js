@@ -11,6 +11,7 @@ let _status = 'offline'; // 'connected' | 'reconnecting' | 'offline'
 let _hiddenTimer = null;
 let _disconnectedByHidden = false;
 let _visibilityBound = false;
+let _unauthorizedNotified = false;
 
 const _statusListeners = new Set();
 const _socketChangeListeners = new Set();
@@ -106,6 +107,7 @@ export function connectRealtime(token) {
   // Token đổi -> tạo kết nối mới
   disconnectRealtime();
   _currentToken = token;
+  _unauthorizedNotified = false;
   setSocketStatus('reconnecting');
 
   const sock = io(API, {
@@ -120,14 +122,15 @@ export function connectRealtime(token) {
   });
 
   sock.on('connect', () => {
+    _unauthorizedNotified = false;
     setSocketStatus('connected');
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('cowdi:realtime-resync'));
     }
   });
 
-  sock.on('disconnect', () => {
-    setSocketStatus('offline');
+  sock.on('disconnect', (reason) => {
+    setSocketStatus(reason === 'io client disconnect' ? 'offline' : 'reconnecting');
   });
 
   sock.io.on('reconnect_attempt', () => {
@@ -141,6 +144,12 @@ export function connectRealtime(token) {
   sock.on('connect_error', (err) => {
     if (err?.message === 'unauthorized') {
       setSocketStatus('offline');
+      if (!_unauthorizedNotified) {
+        _unauthorizedNotified = true;
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('cowdi:realtime-unauthorized'));
+        }
+      }
     } else {
       setSocketStatus('reconnecting');
     }
@@ -227,4 +236,25 @@ export function useSocketStatus() {
     };
   }, []);
   return status;
+}
+
+/**
+ * Trả true khi trạng thái Socket.IO KHÁC 'connected' liên tục quá `ms` (mặc định 15 giây).
+ */
+export function useRealtimeDegraded(ms = 15000) {
+  const status = useSocketStatus();
+  const [degraded, setDegraded] = useState(false);
+
+  useEffect(() => {
+    if (status === 'connected') {
+      setDegraded(false);
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      setDegraded(true);
+    }, ms);
+    return () => clearTimeout(timer);
+  }, [status, ms]);
+
+  return degraded;
 }
