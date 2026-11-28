@@ -3,7 +3,7 @@
  * Thuần JS — không import React, dùng được trong Node test & script báo cáo phủ dữ liệu.
  */
 
-import { generateQuizFromLesson, generatePictureChallenge } from '../../../utils/quiz-gen.js';
+import { generateQuizFromLesson } from '../../../utils/quiz-gen.js';
 import { getWordId } from '../../vocab/wordProgress.js';
 import { isPictureLesson } from './pictureAdapter.js';
 
@@ -186,16 +186,9 @@ export function writeItems(lesson, limit = 4) {
   return limit > 0 ? combined.slice(0, limit) : combined;
 }
 
-/** Nguồn câu hỏi Boss (T-07 / F-06): bài `picture` dùng 3 dạng P0.1.3 (3 lựa chọn), bài thường dùng generateQuizFromLesson. */
+/** Nguồn câu hỏi Boss (T-07 / F-06): dùng generateQuizFromLesson có sẵn. */
 export function bossItems(lesson) {
   if (!lesson) return [];
-  if (isPictureLesson(lesson)) {
-    const words = (lesson.words || lesson.vocabulary || []).map((w) => ({
-      ...w,
-      category: w.category || lesson.category,
-    }));
-    return generatePictureChallenge(words, lesson.pattern || null, 6, { optionCount: 3 });
-  }
   try {
     const qs = generateQuizFromLesson(lesson);
     if (Array.isArray(qs) && qs.length > 0) return qs;

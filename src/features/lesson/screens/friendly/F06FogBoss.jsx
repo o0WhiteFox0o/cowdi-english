@@ -1,8 +1,5 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Icon from '../../../../components/Icon';
-import PictureQuestionCard from '../../../../components/learn/PictureQuestionCard';
-import { filterAndReplaceInvalidQuestions, formatWrongPetFeedback } from '../../../../components/learn/pictureQuestionGuard';
-import { isPictureLesson } from '../pictureAdapter';
 import { PetAvatar, bondOf, topSkillOf } from '../../../../pet-rig/PetAvatar';
 import { usePet } from '../../../../hooks/usePet';
 import { usePetDirector } from '../../../../pet-director/DirectorContext';
@@ -79,7 +76,6 @@ function buildGuestQuizQuestions(guestWords = [], vocabPool = [], rng) {
 export default function F06FogBoss({
   lesson,
   items = [],
-  variant = null,
   rules,
   seed = 1,
   muted = false,
@@ -88,7 +84,6 @@ export default function F06FogBoss({
   onDone,
   extra = {},
 }) {
-  const isPicture = variant === 'picture' || isPictureLesson(lesson);
   const { getActivePetWithDecay } = usePet();
   const { dispatch } = usePetDirector();
   const activePet = getActivePetWithDecay();
@@ -139,16 +134,6 @@ export default function F06FogBoss({
 
   const questions = useMemo(() => {
     const rng = createRng(attemptSeed + 606);
-    if (isPicture) {
-      const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
-      const raw = (Array.isArray(items) && items.length > 0 ? items : bossItems(lesson)).slice(0, 6);
-      const extraPool = bossItems(lesson);
-      const checked = filterAndReplaceInvalidQuestions(raw, extraPool, {
-        ttsAvailable,
-        context: `f06-boss:${lesson?.id}`,
-      });
-      return checked.questions.map((q, i) => ({ ...q, _key: `bp-${i}`, isGuest: false }));
-    }
     const base = (Array.isArray(items) && items.length > 0 ? items : bossItems(lesson)).slice(0, 10);
     const guestQs = buildGuestQuizQuestions(extra.guestWords || [], lesson?.vocabulary || [], rng);
     const combined = [
@@ -161,7 +146,7 @@ export default function F06FogBoss({
       if (moved[1]) combined.splice(Math.min(7, combined.length), 0, moved[1]);
     }
     return combined;
-  }, [items, lesson, extra.guestWords, attemptSeed, isPicture]);
+  }, [items, lesson, extra.guestWords, attemptSeed]);
 
   const lessonTotal = useMemo(() => questions.filter((q) => !q.isGuest).length, [questions]);
   const [qIdx, setQIdx] = useState(0);
@@ -206,8 +191,7 @@ export default function F06FogBoss({
       skill: current.skill || 'read',
     });
     const qAudio = current.audioText || current.speak || '';
-    // Biến thể picture dùng PictureQuestionCard tự phát âm để tránh đọc trùng 2 lần
-    if (!isPicture && !muted && qAudio) {
+    if (!muted && qAudio) {
       const t = setTimeout(() => {
         speakWord(qAudio, { rate: defaultRate, lang: 'en-US' }).catch(() => {});
       }, 240);
@@ -353,12 +337,7 @@ export default function F06FogBoss({
       const storyWrongText = Array.isArray(wrongLines) && wrongLines.length > 0
         ? wrongLines[wrongIdxRef.current++ % wrongLines.length]?.vi
         : null;
-      if (isPicture) {
-        const fb = formatWrongPetFeedback(current);
-        setPetText(fb.plain);
-      } else {
-        setPetText(storyWrongText || `Boss phản công rồi! Đáp án đúng là “${correctTxt}”. Chạm Câu tiếp để phản công!`);
-      }
+      setPetText(storyWrongText || `Boss phản công rồi! Đáp án đúng là “${correctTxt}”. Chạm Câu tiếp để phản công!`);
       nextWrongAnswers = [
         ...wrongAnswers,
         {
@@ -424,9 +403,6 @@ export default function F06FogBoss({
   }
 
   const qAudio = current?.audioText || current?.speak || '';
-  const hidePictureWrongPetLine = Boolean(
-    isPicture && current && !battleEnd && picked !== null && picked !== current.correct,
-  );
 
   return (
     <FriendlyFrame
@@ -435,11 +411,11 @@ export default function F06FogBoss({
       code="F-06"
       counter={`${Math.min(qIdx + 1, questions.length)}/${questions.length}`}
       extraRight={combo >= 2 ? <span className="ff-combo-chip">🔥 Combo x{combo}</span> : null}
-      petText={hidePictureWrongPetLine ? null : petText}
+      petText={petText}
       petTone={petTone}
     >
-      {/* ── Sân Đấu Trường Boss (biến thể picture gọn 92px để vừa 360×640 không cuộn) ── */}
-      <div className={`arena-battlefield arena-battlefield--boss${isPicture ? ' arena-battlefield--boss-picture' : ''} mb-1`}>
+      {/* ── Sân Đấu Trường Boss (đồi cỏ, mây trời, HUD 2 bên, hoạt ảnh chiến đấu & sương tan) ── */}
+      <div className="arena-battlefield arena-battlefield--boss mb-1">
         <div className="arena-sun" />
         <div className="arena-cloud arena-cloud-1" />
         <div className="arena-cloud arena-cloud-2" />
@@ -567,74 +543,59 @@ export default function F06FogBoss({
         </div>
       </div>
 
-      {/* ── Thẻ Câu hỏi & Đáp án (biến thể picture dùng chung PictureQuestionCard — D6) ── */}
+      {/* ── Thẻ Câu hỏi & 4 Đáp án chuẩn Đấu trường (không bao giờ tàng hình chữ) ── */}
       {current && !battleEnd && (
-        isPicture ? (
-          <PictureQuestionCard
-            question={current}
-            picked={picked}
-            onPick={handlePickOption}
-            onNext={() => advanceNext(lessonCorrect, guestTotal, guestCorrect, wrongAnswers)}
-            nextLabel={qIdx + 1 < questions.length ? 'Tiếp →' : 'Xem kết quả →'}
-            visualSize={96}
-            compact
-            ttsRate={defaultRate}
-            muted={muted}
-            showWrongActionBar
-          />
-        ) : (
-          <>
-            <div className="ff-card">
-              <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
-                {current.isGuest ? (
-                  <span className="ff-guest-badge">🌿 khách quen</span>
-                ) : (
-                  <span className="arena-q-category-tag">CÂU HỎI BOSS</span>
-                )}
-                {qAudio && (
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-primary rounded-pill px-3 fw-bold"
-                    style={{ fontSize: '0.78rem', minHeight: 32 }}
-                    onClick={() => speakWord(qAudio, { rate: defaultRate, lang: 'en-US' }).catch(() => {})}
-                  >
-                    <Icon name="sound" size={14} /> Nghe
-                  </button>
-                )}
-              </div>
-              <div className="fw-bold" style={{ fontSize: '1.02rem', color: '#334155', lineHeight: 1.35 }}>
-                {current.question}
-              </div>
+        <>
+          <div className="ff-card">
+            <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
+              {current.isGuest ? (
+                <span className="ff-guest-badge">🌿 khách quen</span>
+              ) : (
+                <span className="arena-q-category-tag">CÂU HỎI BOSS</span>
+              )}
+              {qAudio && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary rounded-pill px-3 fw-bold"
+                  style={{ fontSize: '0.78rem', minHeight: 32 }}
+                  onClick={() => speakWord(qAudio, { rate: defaultRate, lang: 'en-US' }).catch(() => {})}
+                >
+                  <Icon name="sound" size={14} /> Nghe
+                </button>
+              )}
             </div>
+            <div className="fw-bold" style={{ fontSize: '1.02rem', color: '#334155', lineHeight: 1.35 }}>
+              {current.question}
+            </div>
+          </div>
 
-            <div className="arena-options-grid arena-options-grid--boss">
-              {(current.options || []).map((opt, oi) => {
-                let optClass = 'arena-option-btn arena-option-btn--boss';
-                if (picked !== null) {
-                  if (oi === current.correct) optClass += ' opt-correct';
-                  else if (oi === picked) optClass += ' opt-wrong';
-                }
-                return (
-                  <button
-                    key={`${qIdx}-${oi}`}
-                    type="button"
-                    className={optClass}
-                    disabled={picked !== null}
-                    onClick={() => handlePickOption(oi)}
-                  >
-                    <span className="arena-option-key">{String.fromCharCode(65 + oi)}</span>
-                    <span>{opt}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </>
-        )
+          <div className="arena-options-grid arena-options-grid--boss">
+            {(current.options || []).map((opt, oi) => {
+              let optClass = 'arena-option-btn arena-option-btn--boss';
+              if (picked !== null) {
+                if (oi === current.correct) optClass += ' opt-correct';
+                else if (oi === picked) optClass += ' opt-wrong';
+              }
+              return (
+                <button
+                  key={`${qIdx}-${oi}`}
+                  type="button"
+                  className={optClass}
+                  disabled={picked !== null}
+                  onClick={() => handlePickOption(oi)}
+                >
+                  <span className="arena-option-key">{String.fromCharCode(65 + oi)}</span>
+                  <span>{opt}</span>
+                </button>
+              );
+            })}
+          </div>
+        </>
       )}
 
-      {/* Popup phản hồi khi trả lời sai (bài thường; biến thể picture dùng action bar trong PictureQuestionCard) */}
+      {/* Popup phản hồi khi trả lời sai */}
       <ScreenActionModal
-        open={Boolean(!isPicture && current && !battleEnd && picked !== null && picked !== current.correct)}
+        open={Boolean(current && !battleEnd && picked !== null && picked !== current.correct)}
         title="Boss phản công rồi!"
         tone="warning"
         primaryLabel={qIdx + 1 < questions.length ? 'Câu tiếp →' : 'Xem kết quả →'}
