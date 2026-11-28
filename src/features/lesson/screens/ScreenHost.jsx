@@ -18,6 +18,7 @@ import { speakWord } from '../../../utils/speech';
 import { SCREEN_CONFIG } from '../../../data/config/screens';
 import { hashString } from './seededRandom';
 import { mixLesson, computeMiddleOrder } from './mixer';
+import { pictureToScreenLesson, isPictureLesson } from './pictureAdapter';
 import { getScreen } from './registry';
 import { listenItems, speakItems, writeItems, bossItems } from './items';
 import { useScreenEvents } from './screenEvents';
@@ -69,7 +70,7 @@ function buildItemsForSlot(slot, lesson) {
  * không lặp 10 ải, khách quen, 4 chấm kỹ năng và Tổng kết mới.
  */
 export default function ScreenHost({
-  lesson,
+  lesson: rawLesson,
   group = 'intermediate',
   rules,
   config = SCREEN_CONFIG,
@@ -82,6 +83,11 @@ export default function ScreenHost({
   onSandboxEvent,
   onExitOverride,
 }) {
+  const lesson = useMemo(
+    () => (rawLesson?.format === 'picture' && rawLesson?.variant !== 'picture' ? pictureToScreenLesson(rawLesson) : rawLesson),
+    [rawLesson],
+  );
+  const screenVariant = isPictureLesson(lesson) ? 'picture' : 'standard';
   const navigate = useNavigate();
   const { authFetch, isLoggedIn, user } = useAuth();
   const {
@@ -689,6 +695,7 @@ export default function ScreenHost({
                 key={`${currentEntry.code}-${session.currentIndex}-${session.seed}-${screenRetryNonce}`}
                 lesson={lesson}
                 group={group}
+                variant={screenVariant}
                 items={currentItems}
                 rules={rules}
                 seed={session.seed}

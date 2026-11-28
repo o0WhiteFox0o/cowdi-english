@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import Icon from '../../../../components/Icon';
+import PictureVisual from '../../../../components/learn/PictureVisual';
+import { isPictureLesson } from '../pictureAdapter';
 import { usePet } from '../../../../hooks/usePet';
 import { PET_REGISTRY, getEvolutionInfo } from '../../../../data/pets';
 import {
@@ -31,6 +33,7 @@ export default function F04SpeakBridge({
   lesson,
   items,
   group = 'intermediate',
+  variant = null,
   rules,
   muted = false,
   play,
@@ -38,6 +41,7 @@ export default function F04SpeakBridge({
   onDone,
   extra = {},
 }) {
+  const isPicture = variant === 'picture' || isPictureLesson(lesson);
   const { getActivePetWithDecay } = usePet();
   const activePet = getActivePetWithDecay();
   const petSpecies = activePet ? PET_REGISTRY[activePet.speciesId] : null;
@@ -324,8 +328,8 @@ export default function F04SpeakBridge({
   }, [cursor, current?.en]);
 
   const handleManualSaid = () => {
-    const isBeginner = group === 'beginner';
-    const evalRes = evaluateSpeakAttempt({ group, score: 100, micUsed: isBeginner });
+    // GEMINI-FIX-AFTER-P4 P0.2 & D7: bấm nút "Con đã nói" (không qua mic) KHÔNG ghi skillsHit.speak
+    const evalRes = evaluateSpeakAttempt({ group, score: 100, micUsed: false });
     play?.('correct');
     onEvent?.('item_correct', {
       itemId: `f04-${cursor}`,
@@ -333,7 +337,7 @@ export default function F04SpeakBridge({
       word: current?.en,
       meaning: current?.vi,
       skill: 'speak',
-      // Q3: Khi từ chối / không có mic → KHÔNG ghi skillsHit.speak
+      // Q3 & D7: bấm "Con đã nói" → KHÔNG ghi skillsHit.speak (kể cả beginner)
       skipSkillHit: !evalRes.recordSkillHit,
     });
     advanceNext(!hadWrongThisTurn);
@@ -397,7 +401,13 @@ export default function F04SpeakBridge({
           </button>
         </div>
 
-        <div className="fw-bold" style={{ fontSize: '1.18rem', color: '#4A3420', lineHeight: 1.3 }}>
+        {isPicture && (current.image || current.swatch || current.emoji) && (
+          <div className="d-flex justify-content-center mb-2">
+            <PictureVisual wordObj={current} size={68} />
+          </div>
+        )}
+
+        <div className="fw-bold" style={{ fontSize: isPicture ? '1.45rem' : '1.18rem', color: '#4A3420', lineHeight: 1.3 }}>
           {current.en.split(/\s+/).map((tok, i) => {
             const clean = tok.toLowerCase().replace(/[^a-z0-9']/g, '');
             const hit = matchedSet.has(clean);
@@ -411,16 +421,28 @@ export default function F04SpeakBridge({
         <div className="small text-muted mt-1">{current.vi}</div>
       </div>
 
-      {/* Trạng thái Mic (chỉ hiện nút Mic khi trình duyệt chặn tự mở mic) */}
+      {/* Trạng thái Mic (chỉ hiện nút Mic khi trình duyệt chặn tự mở mic; nhóm Mới học luôn hiện nút "Con đã nói") */}
       <div className="ff-card text-center py-2">
         {phase === 'model' && (
-          <div className="small fw-bold text-primary">🔊 Đang đọc câu mẫu…</div>
+          <div className="d-flex flex-column align-items-center gap-2">
+            <div className="small fw-bold text-primary">🔊 Đang đọc câu mẫu…</div>
+            {(group === 'beginner' || isPicture) && (
+              <button type="button" className="btn btn-sm btn-success rounded-pill px-3" onClick={handleManualSaid}>
+                ✓ Con đã nói
+              </button>
+            )}
+          </div>
         )}
 
         {phase === 'countdown' && (
-          <div className="d-flex flex-column align-items-center">
+          <div className="d-flex flex-column align-items-center gap-1">
             <span className="ff-f04-countdown">{countdown}</span>
             <small className="text-muted">Chuẩn bị tự mở micro…</small>
+            {(group === 'beginner' || isPicture) && (
+              <button type="button" className="btn btn-sm btn-success rounded-pill px-3 mt-1" onClick={handleManualSaid}>
+                ✓ Con đã nói
+              </button>
+            )}
           </div>
         )}
 
@@ -436,7 +458,7 @@ export default function F04SpeakBridge({
               >
                 ⏹ Xong — chấm điểm
               </button>
-              {group === 'beginner' ? (
+              {group === 'beginner' || isPicture ? (
                 <button type="button" className="btn btn-sm btn-success rounded-pill px-3" onClick={handleManualSaid}>
                   ✓ Con đã nói
                 </button>
@@ -457,18 +479,24 @@ export default function F04SpeakBridge({
           <div className="d-flex justify-content-center gap-2 flex-wrap">
             <button
               type="button"
-              className="btn btn-cowdi-primary ff-tap-btn px-4 d-inline-flex align-items-center gap-2"
+              className="btn btn-cowdi-primary ff-tap-btn px-3 d-inline-flex align-items-center gap-2"
               onClick={() => startMicRecognition(true)}
             >
               <Icon name="speak" size={18} /> Chạm để bật Mic
             </button>
-            <button
-              type="button"
-              className="btn btn-outline-secondary ff-tap-btn px-3"
-              onClick={() => { setPhase('nomic'); }}
-            >
-              Không dùng mic
-            </button>
+            {group === 'beginner' || isPicture ? (
+              <button type="button" className="btn btn-success ff-tap-btn px-3" onClick={handleManualSaid}>
+                ✓ Con đã nói
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-outline-secondary ff-tap-btn px-3"
+                onClick={() => { setPhase('nomic'); }}
+              >
+                Không dùng mic
+              </button>
+            )}
           </div>
         )}
 

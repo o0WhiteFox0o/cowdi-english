@@ -1,4 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
+import PictureVisual from '../../../../components/learn/PictureVisual';
+import { isPictureLesson } from '../pictureAdapter';
+import { areVisuallyAmbiguous } from '../../../../../shared/question-rules';
 import { speakWord, stopSpeaking as cancelSpeech } from '../../../../utils/speech';
 import { getWordId } from '../../../vocab/wordProgress';
 import { getScreenTitle } from '../../../../../shared/screen-scenarios';
@@ -13,15 +16,16 @@ import {
 } from './f08Logic';
 
 const TARGET_PAIRS = 6;
+const PICTURE_MAX_PAIRS = 4;
 
 /**
- * F-08 Lật cặp đồng cỏ (slot 'read' — PHASE3 §2 F-08).
- * - 6 cặp (12 thẻ, lưới 3×4) = 5 từ bài + 1 khách quen (nếu có).
- * - Lật thẻ EN tự đọc; 3 chấm "lượt lật sai" chỉ để hiển thị (không thua).
- * - Sau 2 lần lật sai liên tiếp: pet gợi ý nghĩa của thẻ vừa lật.
+ * F-08 Lật cặp đồng cỏ (slot 'read' — PHASE3 §2 F-08 + P1.2 picture variant).
+ * - Chuẩn: 6 cặp (12 thẻ, lưới 3×4) EN ↔ nghĩa VI.
+ * - Biến thể `picture`: tối đa 4 cặp (8 thẻ, lưới 2×4) EN ↔ hình minh hoạ cho 360×640.
  */
 export default function F08MemoryPairs({
   lesson,
+  variant = null,
   rules,
   seed = 1,
   muted = false,
@@ -30,6 +34,7 @@ export default function F08MemoryPairs({
   onDone,
   extra = {},
 }) {
+  const isPicture = variant === 'picture' || isPictureLesson(lesson);
   const startTimeRef = useRef(Date.now());
   const defaultRate = rules?.ttsRate || 0.85;
   const mismatchTimerRef = useRef(null);
@@ -38,7 +43,7 @@ export default function F08MemoryPairs({
   const initialCards = useMemo(() => {
     const rng = createRng(seed + 808);
     const vocab = (lesson?.vocabulary || []).filter((v) => v?.word && v?.meaning);
-    const guest = (extra.guestWords || [])[0] || null;
+    const guest = isPicture ? null : ((extra.guestWords || [])[0] || null);
 
     const shuffledVocab = [...vocab];
     for (let i = shuffledVocab.length - 1; i > 0; i--) {
@@ -46,28 +51,47 @@ export default function F08MemoryPairs({
       [shuffledVocab[i], shuffledVocab[j]] = [shuffledVocab[j], shuffledVocab[i]];
     }
 
-    const lessonCount = Math.min(shuffledVocab.length, guest ? TARGET_PAIRS - 1 : TARGET_PAIRS);
-    const pairs = shuffledVocab.slice(0, lessonCount).map((v, idx) => ({
+    const maxPairs = isPicture ? PICTURE_MAX_PAIRS : TARGET_PAIRS;
+    const pickedVocab = [];
+    for (const v of shuffledVocab) {
+      if (pickedVocab.length >= (guest ? maxPairs - 1 : maxPairs)) break;
+      if (isPicture && pickedVocab.some((chosen) => areVisuallyAmbiguous(chosen, v))) continue;
+      pickedVocab.push(v);
+    }
+
+    const pairs = pickedVocab.map((v, idx) => ({
       pairId: `l-${idx}-${getWordId(v)}`,
       wordId: getWordId(v),
       word: v.word,
       meaning: v.meaning,
+      image: v.image || null,
+      emoji: v.emoji || v.illustration || null,
+      swatch: v.swatch || null,
+      audio: v.audio || null,
       isGuest: false,
     }));
-    if (guest && pairs.length < TARGET_PAIRS) {
+    if (guest && pairs.length < maxPairs) {
       pairs.push({
         pairId: `g-0-${getWordId(guest)}`,
         wordId: getWordId(guest),
         word: guest.word,
         meaning: guest.meaning,
+        image: guest.image || null,
+        emoji: guest.emoji || guest.illustration || null,
+        swatch: guest.swatch || null,
+        audio: guest.audio || null,
         isGuest: true,
       });
     }
-    return createMemoryDeck(pairs, rng);
-  }, [lesson?.vocabulary, extra.guestWords, seed]);
+    return createMemoryDeck(pairs, rng, { pictureMode: isPicture });
+  }, [lesson?.vocabulary, extra.guestWords, seed, isPicture]);
 
   const [mem, setMem] = useState(() => initMemoryState(initialCards));
-  const [petText, setPetText] = useState('Chạm từng thẻ cỏ để ghép đúng từ tiếng Anh với nghĩa nhé!');
+  const [petText, setPetText] = useState(
+    isPicture
+      ? 'Lật 2 thẻ để ghép chữ tiếng Anh với đúng hình minh hoạ nhé!'
+      : 'Chạm từng thẻ cỏ để ghép đúng từ tiếng Anh với nghĩa nhé!'
+  );
   const [petTone, setPetTone] = useState('neutral');
 
   const totalPairs = Math.floor(initialCards.length / 2);
@@ -165,13 +189,14 @@ export default function F08MemoryPairs({
       petText={petText}
       petTone={petTone}
     >
-      <div className="ff-f08-grid" role="grid" aria-label="Lưới 12 thẻ lật cặp">
+      <div className={`ff-f08-grid${isPicture ? ' ff-f08-grid--picture' : ''}`} role="grid" aria-label={isPicture ? 'Lưới 8 thẻ lật cặp chữ và hình' : 'Lưới 12 thẻ lật cặp'}>
         {mem.cards.map((card) => {
           const isMatched = mem.matchedPairIds.includes(card.pairId);
           const isFlipped = mem.flippedIds.includes(card.id) || isMatched;
           const isWrong = mem.pendingMismatch && mem.flippedIds.includes(card.id);
           let cls = 'ff-f08-tile ff-tap-btn';
           if (card.side === 'en') cls += ' is-en';
+          if (card.side === 'pic') cls += ' is-pic';
           if (isFlipped) cls += ' is-flipped';
           if (isMatched) cls += ' is-matched';
           if (isWrong) cls += ' is-wrong';
@@ -186,12 +211,16 @@ export default function F08MemoryPairs({
               aria-pressed={isFlipped}
             >
               {isFlipped ? (
-                <span>
-                  {card.isGuest && !isMatched && (
-                    <span className="d-block" style={{ fontSize: '0.62rem', color: '#8A5A00' }}>🌿 khách quen</span>
-                  )}
-                  {card.text}
-                </span>
+                card.side === 'pic' ? (
+                  <PictureVisual wordObj={card} size={46} />
+                ) : (
+                  <span>
+                    {card.isGuest && !isMatched && (
+                      <span className="d-block" style={{ fontSize: '0.62rem', color: '#8A5A00' }}>🌿 khách quen</span>
+                    )}
+                    {card.text}
+                  </span>
+                )
               ) : (
                 <span aria-hidden="true" style={{ fontSize: '1.35rem' }}>🌿</span>
               )}

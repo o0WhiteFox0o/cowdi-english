@@ -859,6 +859,33 @@
 }
 .ff-f11-card:active { cursor: grabbing; }
 
+/* Biến thể picture: F-03 3 bong bóng hình xếp ngang gọn trên 360×640 */
+.ff-f03-arena.ff-f03-arena--picture {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px;
+}
+
+.ff-f03-bubble.is-picture {
+  min-block-size: 98px;
+  padding: 8px 6px;
+  flex-direction: column;
+  animation: none;
+}
+
+/* Biến thể picture: F-08 tối đa 4 cặp (8 thẻ, lưới 2×4 gọn trên 360×640) */
+.ff-f08-grid.ff-f08-grid--picture {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ff-f08-grid.ff-f08-grid--picture .ff-f08-tile {
+  min-block-size: 72px;
+}
+
+.ff-f08-tile.is-en.is-flipped {
+  font-size: 1.05rem;
+}
+
 .cowdi-star-svg.is-pop {
   animation: ffPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
 }

@@ -50,7 +50,7 @@ const FULL_LESSON = {
 };
 
 // Chọn các bài golden không phải picture (hoặc đủ dữ liệu) để test M1
-const NON_PICTURE_GOLDEN = GOLDEN_LESSONS.filter((l) => l.type !== 'picture');
+const NON_PICTURE_GOLDEN = GOLDEN_LESSONS.filter((l) => l.format !== 'picture' && l.type !== 'picture');
 
 test('M1: 1 000 seed × bài golden — intro đầu, boss cuối, màn giữa không trùng kỹ năng', () => {
   const sampleLessons = NON_PICTURE_GOLDEN.length > 0 ? [...NON_PICTURE_GOLDEN, FULL_LESSON] : [FULL_LESSON];

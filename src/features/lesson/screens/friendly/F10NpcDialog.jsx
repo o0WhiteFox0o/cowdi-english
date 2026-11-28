@@ -290,7 +290,7 @@ export default function F10NpcDialog({
 
   const handleTapAnswer = (ans) => {
     if (!current || phase === 'replied') return;
-    // Q3: Khi chạm chọn ở chế độ không mic → KHÔNG ghi skillsHit.speak; nhóm Mới học vẫn ghi nếu đang học
+    // Q3 & D7: Khi chạm chọn (không dùng mic) → KHÔNG ghi skillsHit.speak (kể cả beginner)
     const evalRes = evaluateDialogReply({
       spoken: ans.en,
       prompt: current,

@@ -1798,6 +1798,37 @@ hr {
   }
 }
 
+/* ── Focus Mode (P0.3 / STD-LEARNING-UX P2): toàn bộ viewport dành cho bài học & Kiểm tra Unit ── */
+.book-shell.book-shell--focus {
+  padding: 0;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+
+.book-shell.book-shell--focus .book {
+  max-width: 100%;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.book-shell.book-shell--focus .book-page {
+  margin: 0;
+  border-radius: 0;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  box-shadow: none;
+}
+
+body[data-focus-mode="true"] .cowdi-invite-fab,
+body[data-focus-mode="true"] .pwa-install-banner {
+  display: none !important;
+}
+
 @media (max-width: 575.98px) {
   .lesson-step-item {
     min-width: 70px;

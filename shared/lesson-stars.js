@@ -35,7 +35,7 @@ export function computeLessonResult({
     if (!r) continue;
     const slot = r.slot;
     if (slot === 'intro') continue;
-    if (slot === 'speak' && group === 'intermediate') continue;
+    if (slot === 'speak' && (group === 'intermediate' || group === 'beginner')) continue;
     if (slot === 'boss') hasBossInResults = true;
 
     const total = Math.max(0, Number(r.total) || 0);

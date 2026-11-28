@@ -24,7 +24,91 @@ export const QUESTION_CODES = {
   LENGTH_BIAS: 'Q-LEN',
   POSITION_BIAS: 'Q-POS',
   EXPLANATION_WEAK: 'Q-EXPL',
+  PIC_PATTERN_SCENE: 'Q-PIC-PATTERN-SCENE',
+  PIC_PATTERN_L1: 'Q-PIC-PATTERN-L1',
 };
+
+/**
+ * Các nhóm từ dễ nhầm hình khi chỉ dùng emoji (STD-QUESTION-QUALITY §3.2 & D2/D3).
+ * Khi cả 2 từ chưa có ảnh riêng (`image`), không được xuất hiện cùng trong một câu hỏi.
+ */
+export const AMBIGUOUS_WORDS = [
+  ['cow', 'buffalo'],
+  ['friend', 'boy', 'girl'],
+];
+
+export const PATTERN_FILL_BLOCKED_CATEGORIES = new Set(['greeting', 'adjective']);
+export const PATTERN_FILL_EXCLUDED_WORDS = new Set(['friend']);
+
+export const NUMBER_WORD_COUNTS = {
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+};
+
+function normWordKey(w) {
+  return String(typeof w === 'string' ? w : (w?.word || '')).trim().toLowerCase();
+}
+
+/** Hai từ có thuộc cùng nhóm dễ nhầm hình khi thiếu ảnh riêng không? */
+export function areVisuallyAmbiguous(a, b) {
+  const wa = normWordKey(a);
+  const wb = normWordKey(b);
+  if (!wa || !wb || wa === wb) return false;
+  // Khi cả hai đã có ảnh riêng (/image/words/*.webp), không còn nhầm emoji
+  const hasRealImgA = typeof a === 'object' && Boolean(a?.image);
+  const hasRealImgB = typeof b === 'object' && Boolean(b?.image);
+  if (hasRealImgA && hasRealImgB) return false;
+  return AMBIGUOUS_WORDS.some((group) => group.includes(wa) && group.includes(wb));
+}
+
+/** Kiểm tra 1 từ có dùng được làm đích cho pattern-fill bằng dữ kiện hình hiện có không. */
+export function isPatternFillWordEligible(wordObj, pattern = null) {
+  if (!wordObj || !pattern?.en || !String(pattern.en).includes('___')) return false;
+  const wordKey = normWordKey(wordObj);
+  if (!wordKey) return false;
+  // Nếu bài có tranh cảnh riêng cho từng từ (sceneImages[word]) → luôn hợp lệ
+  if (pattern.sceneImages && pattern.sceneImages[wordKey]) return true;
+  const cat = String(wordObj.category || '').toLowerCase();
+  if (PATTERN_FILL_BLOCKED_CATEGORIES.has(cat)) return false;
+  if (!wordObj.image && PATTERN_FILL_EXCLUDED_WORDS.has(wordKey)) return false;
+  const hasVisual = Boolean(
+    wordObj.image ||
+    wordObj.swatch ||
+    wordObj.emoji ||
+    NUMBER_WORD_COUNTS[wordKey]
+  );
+  return hasVisual;
+}
+
+/** Kiểm tra 1 bài picture có dùng được bước Mẫu câu (pattern-fill) không (10/12 bài S1–S3; trừ s1-hello, s1-size). */
+export function isPatternFillLessonEligible(lesson) {
+  if (!lesson || lesson.format !== 'picture') return false;
+  const pattern = lesson.pattern;
+  if (!pattern?.en || !String(pattern.en).includes('___')) return false;
+  const words = (lesson.words || []).map((w) => ({ ...w, category: w.category || lesson.category }));
+  const eligibleTargets = words.filter((w) => isPatternFillWordEligible(w, pattern));
+  if (eligibleTargets.length === 0) return false;
+  // Cần ít nhất 1 đích có >= 2 nhiễu hợp lệ cùng nhóm không dễ nhầm và không nằm trong danh sách loại trừ
+  return eligibleTargets.some((target) => {
+    const validDistractors = words.filter((w) => {
+      const k = normWordKey(w);
+      if (k === normWordKey(target)) return false;
+      if (w.category && target.category && w.category !== target.category) return false;
+      if (!w.image && PATTERN_FILL_EXCLUDED_WORDS.has(k)) return false;
+      if (areVisuallyAmbiguous(target, w)) return false;
+      return true;
+    });
+    return validDistractors.length >= 2;
+  });
+}
 
 // Chỉ khớp câu lệnh bảo người học NGHE — không khớp danh từ ghép như "tai nghe", "người nghe", "bài thi nghe"
 const LISTEN_INSTRUCTION_RE = /^(?:hãy\s+|lắng\s+)?nghe\b/i;
@@ -96,6 +180,7 @@ function getVisual(q) {
     image: q?.image || s.image || pw.image || null,
     emoji: q?.emoji || s.emoji || pw.emoji || null,
     swatch: q?.swatch || s.swatch || pw.swatch || null,
+    count: s.count || null,
   };
 }
 
@@ -174,9 +259,32 @@ export function validateQuestion(q, opts = {}) {
   }
 
   // 2. Q-L2-IMAGE
-  const isImageType = type === 'image-pick-word';
-  if ((isImageType || IMAGE_PROMPT_RE.test(prompt)) && !visual.image && !visual.emoji && !visual.swatch) {
+  const isImageType = type === 'image-pick-word' || q.kind === 'pattern-fill';
+  if ((isImageType || IMAGE_PROMPT_RE.test(prompt)) && !visual.image && !visual.emoji && !visual.swatch && !visual.count) {
     pushErr(QUESTION_CODES.IMAGE_MISSING, `Lời dẫn nhắc tới hình/màu ("${prompt.slice(0, 60)}") nhưng thiếu image/emoji/swatch`);
+  }
+
+  // 2b. Q-PIC-PATTERN-L1: kiểm tra cặp dễ nhầm hình (AMBIGUOUS_WORDS) trong cùng câu picture
+  if (Array.isArray(q.choiceWords) && q.choiceWords.length > 0 && q.promptWord) {
+    for (const cw of q.choiceWords) {
+      if (areVisuallyAmbiguous(q.promptWord, cw)) {
+        pushErr(
+          QUESTION_CODES.PIC_PATTERN_L1,
+          `Cặp dễ nhầm hình "${q.promptWord.word}" và "${cw.word}" xuất hiện trong cùng câu hỏi`
+        );
+      }
+    }
+    if (q.kind === 'pattern-fill') {
+      const targetKey = normWordKey(q.promptWord);
+      if (!q.promptWord.image && PATTERN_FILL_EXCLUDED_WORDS.has(targetKey)) {
+        pushErr(QUESTION_CODES.PIC_PATTERN_L1, `Từ "${q.promptWord.word}" không được làm đích cho pattern-fill khi chưa có ảnh riêng`);
+      }
+      for (const cw of q.choiceWords) {
+        if (!cw?.image && PATTERN_FILL_EXCLUDED_WORDS.has(normWordKey(cw))) {
+          pushErr(QUESTION_CODES.PIC_PATTERN_L1, `Từ "${cw.word}" không được làm lựa chọn trong pattern-fill khi chưa có ảnh riêng`);
+        }
+      }
+    }
   }
 
   // 3. Q-L3-EMOJI
@@ -444,5 +552,47 @@ export function validateStarterWords(words = []) {
       }
     }
   }
+  return { errors, warnings };
+}
+
+/**
+ * Kiểm tra cấu hình `pattern` và bộ câu `pattern-fill` được sinh ra của bài `picture` (P0.2 & D2/D3):
+ * - Bài có `pattern` nhưng không đủ dữ kiện phân biệt (như s1-hello, s1-size) → WARNING `Q-PIC-PATTERN-SCENE` (không chặn build).
+ * - Bài khai báo `pattern.sceneImages` nhưng thiếu ảnh hoặc câu `pattern-fill` sinh ra vi phạm L1 / cặp dễ nhầm → ERROR `Q-PIC-PATTERN-L1` (chặn build).
+ */
+export function validatePicturePattern(lesson, generatedQuestions = []) {
+  const errors = [];
+  const warnings = [];
+  if (!lesson || lesson.format !== 'picture' || !lesson.pattern) {
+    return { errors, warnings };
+  }
+
+  const eligible = isPatternFillLessonEligible(lesson);
+  if (!eligible) {
+    warnings.push({
+      code: QUESTION_CODES.PIC_PATTERN_SCENE,
+      message: `Bài "${lesson.id}" có pattern "${lesson.pattern.en}" nhưng chưa có tranh cảnh / dữ kiện hình phân biệt từng đáp án — bước Mẫu câu và pattern-fill đang tắt an toàn.`,
+    });
+  } else if (!lesson.pattern.image && !lesson.pattern.sceneImages) {
+    // Thông báo nhẹ nếu đang dùng hình của từ đích thay cho tranh cảnh riêng (chỉ để theo dõi tài nguyên R2)
+    // Không báo warning gây nhiễu 10 bài đã hợp lệ bằng hình của từ đích
+  }
+
+  const patternQs = (generatedQuestions || []).filter((q) => q?.kind === 'pattern-fill');
+  if (!eligible && patternQs.length > 0) {
+    errors.push({
+      code: QUESTION_CODES.PIC_PATTERN_L1,
+      message: `Bài "${lesson.id}" không đủ dữ kiện phân biệt nhưng vẫn sinh ${patternQs.length} câu pattern-fill.`,
+    });
+  }
+
+  for (let i = 0; i < patternQs.length; i++) {
+    const q = patternQs[i];
+    const check = validateQuestion(q);
+    for (const e of check.errors) {
+      errors.push({ index: i, code: e.code === QUESTION_CODES.IMAGE_MISSING ? QUESTION_CODES.PIC_PATTERN_L1 : e.code, message: e.message });
+    }
+  }
+
   return { errors, warnings };
 }

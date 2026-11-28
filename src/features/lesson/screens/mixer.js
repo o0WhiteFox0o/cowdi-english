@@ -6,6 +6,7 @@
 import { SCREEN_CATALOG } from './catalog.js';
 import { SCREEN_CONFIG } from '../../../data/config/screens.js';
 import { mulberry32, seededShuffle } from './seededRandom.js';
+import { isPictureLesson } from './pictureAdapter.js';
 
 const SKILL_SLOTS = ['listen', 'speak', 'read', 'write'];
 
@@ -30,25 +31,32 @@ export function computeMiddleOrder(seed, avoidOrder = null) {
   return middle;
 }
 
-function pickWeighted(candidates, weightsForGroup, rng) {
-  if (candidates.length === 1) return candidates[0];
-  const weights = candidates.map((c) => {
+/**
+ * Chọn ứng viên theo trọng số mức (D5):
+ * KHÔNG BAO GIỜ chọn mức có trọng số <= 0 (trả null nếu không có ứng viên nào trọng số > 0).
+ */
+export function pickWeighted(candidates, weightsForGroup, rng) {
+  const positive = [];
+  const weights = [];
+  for (const c of candidates || []) {
     const w = weightsForGroup?.[c.level];
-    return typeof w === 'number' && w > 0 ? w : 0;
-  });
+    if (typeof w === 'number' && w > 0) {
+      positive.push(c);
+      weights.push(w);
+    }
+  }
+  if (positive.length === 0) return null;
+  if (positive.length === 1) return positive[0];
   const total = weights.reduce((a, b) => a + b, 0);
-  if (total <= 0) {
-    return candidates[Math.floor(rng() * candidates.length)];
-  }
   let r = rng() * total;
-  for (let i = 0; i < candidates.length; i++) {
+  for (let i = 0; i < positive.length; i++) {
     r -= weights[i];
-    if (r < 0) return candidates[i];
+    if (r < 0) return positive[i];
   }
-  return candidates[candidates.length - 1];
+  return positive[positive.length - 1];
 }
 
-function getEligible(registry, slot, lesson, statusMap, isTester) {
+function getEligible(registry, slot, lesson, statusMap, isTester, weightsForGroup) {
   const allowedStatuses = isTester ? new Set(['on', 'test']) : new Set(['on']);
   const out = [];
   const reasons = [];
@@ -57,6 +65,11 @@ function getEligible(registry, slot, lesson, statusMap, isTester) {
     const st = statusMap?.[s.code] ?? 'off';
     if (!allowedStatuses.has(st)) {
       reasons.push(`${s.code}: status=${st}`);
+      continue;
+    }
+    const lvlWeight = weightsForGroup?.[s.level];
+    if (typeof lvlWeight === 'number' && lvlWeight <= 0) {
+      reasons.push(`${s.code}: weight(${s.level})=0`);
       continue;
     }
     const check = typeof s.canRun === 'function' ? s.canRun(lesson) : { ok: true, missing: [] };
@@ -112,7 +125,7 @@ export function mixLesson({
       continue;
     }
 
-    const { eligible, reasons } = getEligible(registry, slot, lesson, statusMap, isTester);
+    const { eligible, reasons } = getEligible(registry, slot, lesson, statusMap, isTester, weightsForGroup);
     let pool = eligible;
     if (pool.length > 1 && lastMix?.[slot]) {
       const filtered = pool.filter((c) => c.code !== lastMix[slot]);
@@ -123,7 +136,11 @@ export function mixLesson({
     }
 
     if (pool.length === 0) {
-      if (slot === 'intro' || slot === 'boss') {
+      const canFocusFallback =
+        !isPictureLesson(lesson) &&
+        (weightsForGroup?.focus ?? 0) > 0 &&
+        (slot === 'intro' || slot === 'boss');
+      if (canFocusFallback) {
         const fallbackCode = slot === 'intro' ? 'T-01' : 'T-07';
         const fb = registry.find((s) => s.code === fallbackCode) || { code: fallbackCode, level: 'focus', slot };
         chosenBySlot.set(slot, fb);
@@ -138,6 +155,11 @@ export function mixLesson({
 
     candidatesBySlot.set(slot, pool);
     const picked = pickWeighted(pool, weightsForGroup, rng);
+    if (!picked) {
+      skipped.push(slot);
+      log.push(`${slot}: skip: không có ứng viên trọng số > 0`);
+      continue;
+    }
     chosenBySlot.set(slot, picked);
     log.push(`${slot}: chọn ${picked.code} (${picked.level}) từ [${pool.map((p) => p.code).join(', ')}]`);
   }
@@ -178,7 +200,11 @@ export function mixLesson({
     log.push(`order: sau khi skip, đổi chỗ speak từ vị trí 2 sang vị trí 3 (${finalMiddle[0]})`);
   }
 
-  const finalOrder = ['intro', ...finalMiddle, 'boss'];
+  const finalOrder = [
+    ...(chosenBySlot.has('intro') ? ['intro'] : []),
+    ...finalMiddle,
+    ...(chosenBySlot.has('boss') ? ['boss'] : []),
+  ];
   const screens = finalOrder.map((slot) => {
     const picked = chosenBySlot.get(slot);
     return { slot, code: picked.code, level: picked.level };

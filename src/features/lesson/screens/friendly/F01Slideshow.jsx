@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import Icon from '../../../../components/Icon';
 import Emoji from '../../../../components/Emoji';
+import PictureVisual from '../../../../components/learn/PictureVisual';
+import { isPictureLesson } from '../pictureAdapter';
 import { speakWord, stopSpeaking as cancelSpeech } from '../../../../utils/speech';
 import { resolveWordImage } from '../../../../utils/imageOverrides';
 import { getWordId } from '../../../vocab/wordProgress';
@@ -37,12 +39,14 @@ function highlightWordInExample(example, word) {
 export default function F01Slideshow({
   lesson,
   group = 'intermediate',
+  variant = null,
   rules,
   muted = false,
   onEvent,
   onDone,
   extra = {},
 }) {
+  const isPicture = variant === 'picture' || isPictureLesson(lesson);
   const words = useMemo(() => (lesson?.vocabulary || []).slice(0, MAX_CARDS), [lesson?.vocabulary]);
   const [index, setIndex] = useState(0);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -178,8 +182,9 @@ export default function F01Slideshow({
     );
   }
 
-  const petGuide =
-    speakingTarget === 'example'
+  const petGuide = isPicture
+    ? 'Nghe từ mới rồi nhấn Tiếp → nhé!'
+    : speakingTarget === 'example'
       ? 'Nghe kỹ câu ví dụ nhé! Thấy ổn rồi thì nhấn Tiếp → nào.'
       : 'Nghe từ mới, bấm câu ví dụ nếu muốn nghe thêm, thấy ổn thì nhấn Tiếp → nhé!';
 
@@ -215,8 +220,10 @@ export default function F01Slideshow({
           </button>
         </div>
 
-        <div className="my-1 d-flex justify-content-center align-items-center" style={{ minHeight: 62 }}>
-          {wordImgSrc && !imgFailed ? (
+        <div className="my-1 d-flex justify-content-center align-items-center" style={{ minHeight: isPicture ? 116 : 62 }}>
+          {isPicture ? (
+            <PictureVisual wordObj={current} size={112} />
+          ) : wordImgSrc && !imgFailed ? (
             <img
               src={wordImgSrc}
               alt={current.word}
@@ -228,17 +235,19 @@ export default function F01Slideshow({
           )}
         </div>
 
-        <div className="ff-f01-word">{current.word}</div>
+        <div className="ff-f01-word" style={isPicture ? { fontSize: 'clamp(1.85rem, 7vw, 2.35rem)' } : undefined}>
+          {current.word}
+        </div>
 
-        {group !== 'beginner' && current.phonetic && (
+        {!isPicture && group !== 'beginner' && current.phonetic && (
           <div className="text-muted small">{current.phonetic}</div>
         )}
 
-        <div className="fw-bold fs-6 mt-1" style={{ color: '#2E7D32' }}>
+        <div className={isPicture ? 'text-muted fw-semibold mt-1' : 'fw-bold fs-6 mt-1'} style={isPicture ? { fontSize: '0.96rem' } : { color: '#2E7D32' }}>
           {current.meaning}
         </div>
 
-        {current.example && (
+        {!isPicture && current.example && (
           <div
             className="mt-2 p-2 px-3 rounded-3 d-flex align-items-center justify-content-between gap-2 text-start"
             style={{ background: '#FFFDF7', border: '1.5px solid #F0E2C4' }}

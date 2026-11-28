@@ -5,21 +5,23 @@
  */
 
 import { listenItems, speakItems, writeItems } from './items.js';
-import { isSingleSpellableWord } from './friendly/f02Logic.js';
+import { isSingleSpellableWord, isPictureSpellableWord } from './friendly/f02Logic.js';
 import { canRunF05 } from './friendly/f05Logic.js';
 import { canRunF07 } from './friendly/f07Logic.js';
 import { canRunF10 } from './friendly/f10Logic.js';
 import { canRunF11 } from './friendly/f11Logic.js';
+import { isPictureLesson } from './pictureAdapter.js';
 import { getScreenTitle } from '../../../../shared/screen-scenarios.js';
 
 export const SLOTS = ['intro', 'listen', 'speak', 'read', 'write', 'boss'];
 
 const ok = () => ({ ok: true, missing: [] });
 const need = (cond, label) => (cond ? ok() : { ok: false, missing: [label] });
+const notForPicture = () => ({ ok: false, missing: ['không áp dụng bài picture'] });
 
 /**
- * Danh mục màn hoạt động trong Đợt 1 (7 màn Tập trung; T-03 không chiếm vị trí).
- * Các màn F-xx sẽ được thêm vào đây ở Đợt 3 & 4.
+ * Danh mục màn hoạt động (7 màn Tập trung + 11 màn Thân thiện; T-03 không chiếm vị trí).
+ * Bài `picture` (Mới học): chỉ chạy 6 màn F-01, F-02, F-03, F-04, F-06, F-08 (D4, D5).
  */
 export const SCREEN_CATALOG = [
   {
@@ -27,58 +29,58 @@ export const SCREEN_CATALOG = [
     name: 'Từ vựng',
     level: 'focus',
     slot: 'intro',
-    canRun: (l) => need((l?.vocabulary?.length || 0) >= 4, 'vocabulary ≥ 4'),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : need((l?.vocabulary?.length || 0) >= 4, 'vocabulary ≥ 4')),
   },
   {
     code: 'T-02',
     name: 'Flashcard',
     level: 'focus',
     slot: 'intro',
-    canRun: (l) => need((l?.vocabulary?.length || 0) >= 4, 'vocabulary ≥ 4'),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : need((l?.vocabulary?.length || 0) >= 4, 'vocabulary ≥ 4')),
   },
   {
     code: 'T-04',
     name: 'Đoạn văn',
     level: 'focus',
     slot: 'read',
-    canRun: (l) => need(Boolean(l?.reading?.passage), 'reading.passage'),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : need(Boolean(l?.reading?.passage), 'reading.passage')),
   },
   {
     code: 'T-05',
     name: 'Nghe câu',
     level: 'focus',
     slot: 'listen',
-    canRun: (l) => need(listenItems(l).length >= 3, 'câu nghe ≥ 3'),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : need(listenItems(l).length >= 3, 'câu nghe ≥ 3')),
   },
   {
     code: 'T-06',
     name: 'Nói theo',
     level: 'focus',
     slot: 'speak',
-    canRun: (l) => need(speakItems(l).length >= 3, 'câu nói ≥ 3'),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : need(speakItems(l).length >= 3, 'câu nói ≥ 3')),
   },
   {
     code: 'T-07',
     name: 'Quiz',
     level: 'focus',
     slot: 'boss',
-    canRun: () => ok(),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : ok()),
   },
   {
     code: 'T-08',
     name: 'Viết câu',
     level: 'focus',
     slot: 'write',
-    canRun: (l) => need(writeItems(l, 0).length >= 3, 'câu 3–8 từ ≥ 3'),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : need(writeItems(l, 0).length >= 3, 'câu 3–8 từ ≥ 3')),
   },
-  // 5 màn Thân thiện Đợt 3 (trạng thái mặc định trên server: 'test')
+  // 11 màn Thân thiện (trạng thái mặc định trên server: 'test')
   {
     code: 'F-01',
     name: getScreenTitle('F-01'),
     level: 'friendly',
     slot: 'intro',
     phase: 3,
-    canRun: (l) => need((l?.vocabulary?.length || 0) >= 4, 'vocabulary ≥ 4'),
+    canRun: (l) => need(((l?.vocabulary || l?.words)?.length || 0) >= 4, 'vocabulary ≥ 4'),
   },
   {
     code: 'F-02',
@@ -86,7 +88,13 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'write',
     phase: 4,
-    canRun: (l) => need((l?.vocabulary || []).filter(isSingleSpellableWord).length >= 4, '≥ 4 từ đơn 3–10 chữ'),
+    canRun: (l) => {
+      if (isPictureLesson(l)) {
+        const list = l?.vocabulary || l?.words || [];
+        return need(list.filter(isPictureSpellableWord).length >= 4, '≥ 4 từ đơn 3–6 chữ');
+      }
+      return need((l?.vocabulary || []).filter(isSingleSpellableWord).length >= 4, '≥ 4 từ đơn 3–10 chữ');
+    },
   },
   {
     code: 'F-03',
@@ -94,7 +102,12 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'listen',
     phase: 3,
-    canRun: (l) => need((l?.vocabulary?.length || 0) >= 6, 'vocabulary ≥ 6'),
+    canRun: (l) => {
+      if (isPictureLesson(l)) {
+        return need(((l?.vocabulary || l?.words)?.length || 0) >= 4, 'words ≥ 4');
+      }
+      return need((l?.vocabulary?.length || 0) >= 6, 'vocabulary ≥ 6');
+    },
   },
   {
     code: 'F-04',
@@ -110,7 +123,7 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'read',
     phase: 4,
-    canRun: (l) => canRunF05(l),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : canRunF05(l)),
   },
   {
     code: 'F-06',
@@ -126,7 +139,7 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'listen',
     phase: 4,
-    canRun: (l) => canRunF07(l),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : canRunF07(l)),
   },
   {
     code: 'F-08',
@@ -134,7 +147,12 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'read',
     phase: 3,
-    canRun: (l) => need((l?.vocabulary?.length || 0) >= 6, 'vocabulary ≥ 6'),
+    canRun: (l) => {
+      if (isPictureLesson(l)) {
+        return need(((l?.vocabulary || l?.words)?.length || 0) >= 4, 'words ≥ 4');
+      }
+      return need((l?.vocabulary?.length || 0) >= 6, 'vocabulary ≥ 6');
+    },
   },
   {
     code: 'F-09',
@@ -142,7 +160,7 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'write',
     phase: 3,
-    canRun: (l) => need(writeItems(l, 0).length >= 3, 'câu 3–8 từ ≥ 3'),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : need(writeItems(l, 0).length >= 3, 'câu 3–8 từ ≥ 3')),
   },
   {
     code: 'F-10',
@@ -150,7 +168,7 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'speak',
     phase: 4,
-    canRun: (l) => canRunF10(l),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : canRunF10(l)),
   },
   {
     code: 'F-11',
@@ -158,7 +176,7 @@ export const SCREEN_CATALOG = [
     level: 'friendly',
     slot: 'read',
     phase: 4,
-    canRun: (l) => canRunF11(l),
+    canRun: (l) => (isPictureLesson(l) ? notForPicture() : canRunF11(l)),
   },
 ];
 

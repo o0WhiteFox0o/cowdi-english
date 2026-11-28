@@ -1,12 +1,15 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import Icon from '../../../../components/Icon';
 import Emoji from '../../../../components/Emoji';
+import PictureVisual from '../../../../components/learn/PictureVisual';
+import { isPictureLesson } from '../pictureAdapter';
 import { speakWord, stopSpeaking } from '../../../../utils/speech';
 import { getWordId } from '../../../vocab/wordProgress';
 import { getScreenTitle } from '../../../../../shared/screen-scenarios';
 import { createRng } from '../seededRandom';
 import {
   isSingleSpellableWord,
+  isPictureSpellableWord,
   buildLetterBank,
   initSpellTurn,
   pickSpellKey,
@@ -25,6 +28,7 @@ const TARGET_WORDS = 6;
 export default function F02SpellWord({
   lesson,
   group = 'intermediate',
+  variant = null,
   rules,
   seed = 1,
   muted = false,
@@ -37,16 +41,18 @@ export default function F02SpellWord({
   const defaultRate = rules?.ttsRate || 0.85;
   const region = extra.region || 'BD';
   const screenTitle = getScreenTitle('F-02', region, 'Ghép chính tả');
+  const isPicture = variant === 'picture' || isPictureLesson(lesson);
 
   const turns = useMemo(() => {
     const rng = createRng(seed + 202);
-    const vocab = (lesson?.vocabulary || []).filter(isSingleSpellableWord);
+    const spellFilter = isPicture ? isPictureSpellableWord : isSingleSpellableWord;
+    const vocab = (lesson?.vocabulary || []).filter(spellFilter);
     const shuffled = [...vocab];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    const spellableGuest = (extra.guestWords || []).find(isSingleSpellableWord) || null;
+    const spellableGuest = (extra.guestWords || []).find(spellFilter) || null;
     const lessonCount = Math.min(shuffled.length, spellableGuest ? TARGET_WORDS - 1 : TARGET_WORDS);
     const picked = shuffled.slice(0, lessonCount).map((v) => ({ ...v, isGuest: false }));
     if (spellableGuest && picked.length < TARGET_WORDS) {
@@ -62,12 +68,14 @@ export default function F02SpellWord({
         word: clean,
         meaning: v.meaning,
         image: v.image || null,
-        illustration: v.illustration || '🔤',
+        emoji: v.emoji || null,
+        swatch: v.swatch || null,
+        illustration: v.illustration || v.emoji || '🔤',
         isGuest: Boolean(v.isGuest),
         bank,
       };
     });
-  }, [lesson?.vocabulary, extra.guestWords, seed]);
+  }, [lesson?.vocabulary, extra.guestWords, seed, isPicture]);
 
   const [cursor, setCursor] = useState(0);
   const current = turns[cursor] || null;
@@ -206,7 +214,9 @@ export default function F02SpellWord({
       {/* Gợi ý: hình + nghĩa + nút nghe */}
       <div className="ff-card d-flex align-items-center justify-content-between gap-2">
         <div className="d-flex align-items-center gap-2" style={{ minWidth: 0 }}>
-          {current.image ? (
+          {isPicture ? (
+            <PictureVisual wordObj={current} size={52} />
+          ) : current.image ? (
             <img src={current.image} alt="" width={40} height={40} style={{ objectFit: 'contain', borderRadius: 8, flexShrink: 0 }} />
           ) : (
             <Emoji e={current.illustration} size={34} />

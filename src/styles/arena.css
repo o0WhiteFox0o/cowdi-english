@@ -671,6 +671,59 @@
   }
 }
 
+/* Biến thể picture (nhóm Mới học): sân đấu Boss gọn 92px để hình >= 96px + 3 lựa chọn vừa khít 360×640 không cuộn */
+.arena-battlefield--boss.arena-battlefield--boss-picture {
+  height: 92px;
+  border-radius: 14px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-hud-card {
+  min-width: 112px;
+  max-width: 44%;
+  padding: 3px 6px;
+  top: 5px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-hud-mine {
+  left: 6px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-hud-opponent {
+  right: 6px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-pet-title {
+  font-size: 0.7rem;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-bar-wrap {
+  margin-top: 2px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-hill-mine,
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-hill-opponent {
+  height: 24px;
+  width: 110px;
+  bottom: 2px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-pet-mine {
+  left: 14%;
+  bottom: 4px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .arena-pet-opponent {
+  right: 14%;
+  bottom: 6px;
+}
+
+.arena-battlefield--boss.arena-battlefield--boss-picture .pet-render-slot img,
+.arena-battlefield--boss.arena-battlefield--boss-picture .pet-render-slot canvas,
+.arena-battlefield--boss.arena-battlefield--boss-picture .ff-fog-boss svg {
+  width: 52px !important;
+  height: 52px !important;
+}
+
 /* ── Màn hình Tổng hợp Kết quả (Gọn 1 màn hình) ── */
 .arena-result-screen {
   max-width: 520px;

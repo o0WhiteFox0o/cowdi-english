@@ -5,6 +5,7 @@ import { useScreenConfig } from '../../hooks/useScreenConfig';
 import { useToast } from '../../components/layout/Toast';
 import { ALL_LESSONS } from '../../data/lessons';
 import { SCREENS } from '../../features/lesson/screens/registry';
+import { pictureToScreenLesson } from '../../features/lesson/screens/pictureAdapter';
 import { SCREEN_CONFIG } from '../../data/config/screens';
 import CatalogTab from './CatalogTab';
 import MatrixTab from './MatrixTab';
@@ -35,14 +36,14 @@ export default function AdminScreensPage() {
   const { refresh: refreshClientConfig } = useScreenConfig();
   const showToast = useToast();
 
-  // Danh sách bài học áp dụng Hệ thống Màn học (loại trừ 12 bài picture nhóm Mới học)
-  const nonPictureLessons = useMemo(
-    () => ALL_LESSONS.filter((l) => l.format !== 'picture'),
+  // Toàn bộ bài học (bao gồm 12 bài picture S1–S3 đã chuyển qua pictureToScreenLesson)
+  const screenLessons = useMemo(
+    () => ALL_LESSONS.map((l) => (l.format === 'picture' ? pictureToScreenLesson(l) : l)),
     [],
   );
 
   const [activeTab, setActiveTab] = useState('catalog');
-  const [selectedLessonId, setSelectedLessonId] = useState(() => nonPictureLessons[0]?.id || '');
+  const [selectedLessonId, setSelectedLessonId] = useState(() => screenLessons[0]?.id || '');
   const [group, setGroup] = useState('intermediate');
   const [seed, setSeed] = useState(42);
   const [previewCode, setPreviewCode] = useState('T-08');
@@ -84,8 +85,8 @@ export default function AdminScreensPage() {
   useEffect(() => { loadSnapshot(); }, [loadSnapshot]);
 
   const selectedLesson = useMemo(
-    () => nonPictureLessons.find((l) => l.id === selectedLessonId) || nonPictureLessons[0] || null,
-    [nonPictureLessons, selectedLessonId],
+    () => screenLessons.find((l) => l.id === selectedLessonId) || screenLessons[0] || null,
+    [screenLessons, selectedLessonId],
   );
 
   // Build config object từ snapshot server cho Tab Trộn thử & Xem trước
@@ -146,15 +147,15 @@ export default function AdminScreensPage() {
       {/* Thanh chọn Bài · Nhóm · Seed · Trộn thử */}
       <div className="as-topbar mb-3">
         <div className="as-field" style={{ flex: '2 1 260px' }}>
-          <label htmlFor="as-lesson-select">Bài học ({nonPictureLessons.length} bài)</label>
+          <label htmlFor="as-lesson-select">Bài học ({screenLessons.length} bài)</label>
           <select
             id="as-lesson-select"
             className="form-select form-select-sm"
             value={selectedLesson?.id || ''}
             onChange={(e) => setSelectedLessonId(e.target.value)}
           >
-            {nonPictureLessons.map((l) => (
-              <option key={l.id} value={l.id}>{l.id} — {l.title}</option>
+            {screenLessons.map((l) => (
+              <option key={l.id} value={l.id}>{l.id} — {l.title}{l.format === 'picture' ? ' [picture]' : ''}</option>
             ))}
           </select>
         </div>
@@ -214,7 +215,7 @@ export default function AdminScreensPage() {
       {activeTab === 'catalog' && (
         <CatalogTab
           selectedLesson={selectedLesson}
-          allLessons={nonPictureLessons}
+          allLessons={screenLessons}
           serverScreens={snapshot.screens}
           weights={snapshot.weights}
           supportedCodes={snapshot.supportedCodes}
@@ -228,7 +229,7 @@ export default function AdminScreensPage() {
       )}
 
       {activeTab === 'matrix' && (
-        <MatrixTab allLessons={nonPictureLessons} />
+        <MatrixTab allLessons={screenLessons} />
       )}
 
       {activeTab === 'mix' && (

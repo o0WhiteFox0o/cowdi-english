@@ -22,6 +22,9 @@ import { PET_REGISTRY, getEvolutionInfo } from '../data/pets';
 import { useUser } from '../hooks/useUser';
 import { usePet } from '../hooks/usePet';
 import { useToast } from '../components/layout/Toast';
+import { useFocusMode } from '../components/layout/BookShell';
+import PictureQuestionCard from '../components/learn/PictureQuestionCard';
+import { filterAndReplaceInvalidQuestions } from '../components/learn/pictureQuestionGuard';
 import GroupPicker from '../features/onboarding/GroupPicker';
 import PlacementTest from '../features/placement/PlacementTest';
 import { useFriendPositions } from '../features/friends/useFriendPositions';
@@ -47,6 +50,7 @@ export default function LearningPathPage() {
   const { getActivePetWithDecay } = usePet();
   const { register, dispatch } = usePetDirector();
   const showToast = useToast();
+  const { setFocusMode } = useFocusMode();
   const pathPetRef = useRef(null);
 
   const [showGroupPicker, setShowGroupPicker] = useState(false);
@@ -243,9 +247,25 @@ export default function LearningPathPage() {
   const cpRules = pathGroup.rules.checkpoint;
   const secPerQ = cpRules.secondsPerQuestion;
 
-  // Start checkpoint test (dùng buildCheckpointQuestions mới — H5)
+  // Focus mode (P0.3 / B5): ẩn header tiền tệ, bottom nav, nút 🎁 khi đang làm Kiểm tra Unit
+  useEffect(() => {
+    setFocusMode(Boolean(testUnit));
+    return () => setFocusMode(false);
+  }, [testUnit, setFocusMode]);
+
+  // Start checkpoint test (dùng buildCheckpointQuestions mới — H5 + guard STD 5.3)
   function startCheckpoint(unit, isTestOut = false) {
-    const qs = buildCheckpointQuestions(unit, cpRules.questionCount, ALL_LESSONS, pathGroup.id);
+    const rawQs = buildCheckpointQuestions(unit, cpRules.questionCount, ALL_LESSONS, pathGroup.id);
+    const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    let qs = rawQs;
+    if (pathGroup.id === 'beginner') {
+      const extraPool = buildCheckpointQuestions(unit, cpRules.questionCount * 2, ALL_LESSONS, pathGroup.id);
+      const checked = filterAndReplaceInvalidQuestions(rawQs, extraPool, {
+        ttsAvailable,
+        context: `checkpoint:${unit?.id}`,
+      });
+      qs = checked.questions;
+    }
     if (qs.length === 0) {
       showToast('Unit này chưa đủ câu hỏi để tạo bài kiểm tra.', 'warning');
       return;
@@ -359,75 +379,113 @@ export default function LearningPathPage() {
   /* ── Checkpoint test in progress ── */
   if (testUnit && !testFinished) {
     const q = testQuestions[testIdx];
+    const isPictureCheckpoint =
+      pathGroup.id === 'beginner' ||
+      q?.kind === 'image-pick-word' ||
+      q?.kind === 'listen-pick-image' ||
+      q?.kind === 'pattern-fill';
+
     return (
-      <div className="fade-in position-relative quiz-viewport-stage">
-        <div className="quiz-top-bar">
-          <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setTestExitModal(true)}>
-            ✕ Thoát
+      <div className="fade-in position-relative focus-stage-shell">
+        {/* Focus header 48px (P0.3) */}
+        <header className="focus-header-bar">
+          <button
+            type="button"
+            className="focus-header-btn"
+            aria-label="Thoát bài kiểm tra"
+            title="Thoát"
+            onClick={() => setTestExitModal(true)}
+          >
+            ✕
           </button>
-          <span className="fw-bold small" style={{ color: testUnit.color }}>
-            <Emoji e={testUnit.icon} size={16} /> {testUnit.checkpoint.title}
-          </span>
-          <div className="d-flex align-items-center gap-2">
+          <div className="focus-header-mid">
+            <div className="focus-header-meta">
+              <span style={{ color: testUnit.color }}>
+                <Emoji e={testUnit.icon} size={15} /> {testUnit.checkpoint.title}
+              </span>
+              <span>Câu {testIdx + 1}/{testQuestions.length}</span>
+            </div>
+            <div className="focus-progress-track">
+              <div
+                className="focus-progress-fill"
+                style={{ width: `${((testIdx + 1) / testQuestions.length) * 100}%`, backgroundColor: testUnit.color }}
+              />
+            </div>
+          </div>
+          <div className="d-flex align-items-center gap-1 flex-shrink-0">
             {secPerQ && timeLeft !== null && (
               <span className={`badge ${timeLeft <= 10 ? 'bg-danger' : 'bg-info text-dark'}`}>
                 ⏱ {timeLeft}s
               </span>
             )}
             <span className="badge bg-warning text-dark">
-              <Icon name="star" size={14} /> {testScore}/{testQuestions.length}
+              <Icon name="star" size={13} /> {testScore}/{testQuestions.length}
             </span>
           </div>
-        </div>
-        <div className="progress" style={{ height: '6px' }}>
-          <div className="progress-bar" style={{ width: `${((testIdx + 1) / testQuestions.length) * 100}%`, backgroundColor: testUnit.color }}></div>
-        </div>
+        </header>
 
-        <div className="card shadow-sm quiz-question-card">
-          <div className="card-body">
-            <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
-              <span className="text-muted small">Câu {testIdx + 1}/{testQuestions.length}</span>
-              {(q.speak || q.audioText) && (
-                <button type="button" className="btn btn-sm btn-cowdi-primary" onClick={() => speakWord(q.audioText || q.speak)}>
-                  <Icon name="sound" size={15} /> Nghe phát âm
-                </button>
+        <div className="focus-stage-body">
+          {isPictureCheckpoint ? (
+            <PictureQuestionCard
+              question={q}
+              picked={testAnswered}
+              onPick={handleTestAnswer}
+              onNext={() => advanceCheckpoint(testScore)}
+              nextLabel={testIdx + 1 < testQuestions.length ? 'Tiếp →' : 'Xem kết quả →'}
+              visualSize={120}
+              ttsRate={pathGroup?.rules?.ttsRate || 0.8}
+              petAvatarSrc={petImg}
+            />
+          ) : (
+            <div className="quiz-viewport-stage">
+              <div className="card shadow-sm quiz-question-card mb-2">
+                <div className="card-body">
+                  <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+                    <span className="text-muted small">Câu {testIdx + 1}/{testQuestions.length}</span>
+                    {(q.speak || q.audioText) && (
+                      <button type="button" className="btn btn-sm btn-cowdi-primary" onClick={() => speakWord(q.audioText || q.speak)}>
+                        <Icon name="sound" size={15} /> Nghe phát âm
+                      </button>
+                    )}
+                  </div>
+                  <p className="fs-5 fw-bold mb-0">{q.question}</p>
+                </div>
+              </div>
+
+              <div className="row g-2">
+                {q.options.map((opt, i) => {
+                  let cls = 'btn w-100 quiz-option-btn';
+                  if (testAnswered !== null) {
+                    cls += i === q.correct ? ' btn-success' : i === testAnswered ? ' btn-danger' : ' btn-outline-secondary';
+                  } else {
+                    cls += ' btn-outline-primary';
+                  }
+                  return (
+                    <div className="col-12 col-md-6" key={i}>
+                      <button type="button" className={cls} onClick={() => handleTestAnswer(i)} disabled={testAnswered !== null}>
+                        {opt}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {testAnswered !== null && testAnswered !== q.correct && (
+                <div className="quiz-sticky-action-bar is-wrong fade-in mt-2">
+                  <div className="quiz-sticky-feedback text-danger">
+                    <strong>{testAnswered === -1 ? 'Hết giờ!' : 'Chưa đúng.'}</strong> Đáp án đúng: <b>{q.options[q.correct]}</b>
+                    {q.explanation && <div className="small text-dark mt-1">{q.explanation}</div>}
+                  </div>
+                  <div className="quiz-sticky-actions">
+                    <button type="button" className="btn btn-cowdi-primary px-4" onClick={() => advanceCheckpoint(testScore)}>
+                      {testIdx + 1 < testQuestions.length ? 'Tiếp →' : 'Xem kết quả →'}
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
-            <p className="fs-5 fw-bold mb-0">{q.question}</p>
-          </div>
+          )}
         </div>
-
-        <div className="row g-2">
-          {q.options.map((opt, i) => {
-            let cls = 'btn w-100 quiz-option-btn';
-            if (testAnswered !== null) {
-              cls += i === q.correct ? ' btn-success' : i === testAnswered ? ' btn-danger' : ' btn-outline-secondary';
-            } else {
-              cls += ' btn-outline-primary';
-            }
-            return (
-              <div className="col-12 col-md-6" key={i}>
-                <button type="button" className={cls} onClick={() => handleTestAnswer(i)} disabled={testAnswered !== null}>
-                  {opt}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {testAnswered !== null && testAnswered !== q.correct && (
-          <div className="quiz-sticky-action-bar is-wrong fade-in">
-            <div className="quiz-sticky-feedback text-danger">
-              <strong>{testAnswered === -1 ? 'Hết giờ!' : 'Chưa đúng.'}</strong> Đáp án đúng: <b>{q.options[q.correct]}</b>
-              {q.explanation && <div className="small text-dark mt-1">{q.explanation}</div>}
-            </div>
-            <div className="quiz-sticky-actions">
-              <button type="button" className="btn btn-cowdi-primary px-4" onClick={() => advanceCheckpoint(testScore)}>
-                {testIdx + 1 < testQuestions.length ? 'Tiếp →' : 'Xem kết quả →'}
-              </button>
-            </div>
-          </div>
-        )}
 
         {/* Modal xác nhận thoát trong app (không dùng window.confirm — SDD §5.4) */}
         {testExitModal && (
