@@ -323,7 +323,13 @@ export function generatePictureChallenge(words = [], pattern = null, count = 6, 
 
     let built = null;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const distractors = shuffleArray(sameCategoryPool).slice(0, distractorCount);
+      const distractors = [];
+      for (const candidateW of shuffleArray(sameCategoryPool)) {
+        if (distractors.length >= distractorCount) break;
+        if (distractors.some((picked) => areVisuallyAmbiguous(picked, candidateW))) continue;
+        distractors.push(candidateW);
+      }
+      if (words.length >= 3 && distractors.length < 2) continue;
       const choiceWords = shuffleArray([target, ...distractors]);
       let candidate;
 

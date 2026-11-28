@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import PictureVisual from '../../../../components/learn/PictureVisual';
 import { isPictureLesson } from '../pictureAdapter';
 import { areVisuallyAmbiguous } from '../../../../../shared/question-rules';
@@ -7,6 +7,7 @@ import { getWordId } from '../../../vocab/wordProgress';
 import { getScreenTitle } from '../../../../../shared/screen-scenarios';
 import { createRng } from '../seededRandom';
 import FriendlyFrame from './FriendlyFrame';
+import ScreenActionModal from '../ScreenActionModal';
 import {
   createMemoryDeck,
   initMemoryState,
@@ -39,6 +40,8 @@ export default function F08MemoryPairs({
   const defaultRate = rules?.ttsRate || 0.85;
   const mismatchTimerRef = useRef(null);
   const doneCalledRef = useRef(false);
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
 
   const initialCards = useMemo(() => {
     const rng = createRng(seed + 808);
@@ -86,41 +89,39 @@ export default function F08MemoryPairs({
     return createMemoryDeck(pairs, rng, { pictureMode: isPicture });
   }, [lesson?.vocabulary, extra.guestWords, seed, isPicture]);
 
+  const totalPairs = Math.floor(initialCards.length / 2);
   const [mem, setMem] = useState(() => initMemoryState(initialCards));
+  const [completedOpen, setCompletedOpen] = useState(false);
   const [petText, setPetText] = useState(
     isPicture
-      ? 'Lật 2 thẻ để ghép chữ tiếng Anh với đúng hình minh hoạ nhé!'
-      : 'Chạm từng thẻ cỏ để ghép đúng từ tiếng Anh với nghĩa nhé!'
+      ? `Ghép đủ ${totalPairs} cặp chữ với đúng hình để qua màn nhé!`
+      : `Ghép đủ ${totalPairs} cặp từ tiếng Anh với nghĩa để qua màn nhé!`
   );
   const [petTone, setPetTone] = useState('neutral');
 
-  const totalPairs = Math.floor(initialCards.length / 2);
+  const allMatched = totalPairs > 0 && mem.matchedPairIds.length >= totalPairs;
 
   useEffect(() => () => {
     clearTimeout(mismatchTimerRef.current);
     cancelSpeech();
   }, []);
 
-  // Kiểm tra hoàn thành
-  useEffect(() => {
-    if (totalPairs > 0 && mem.matchedPairIds.length >= totalPairs && !doneCalledRef.current) {
-      doneCalledRef.current = true;
-      const summary = summarizeMemoryState(mem);
-      const t = setTimeout(() => {
-        onDone?.({
-          code: 'F-08',
-          slot: 'read',
-          total: summary.total,
-          firstTryCorrect: summary.firstTryCorrect,
-          guestTotal: summary.guestTotal,
-          guestCorrect: summary.guestCorrect,
-          durationMs: Date.now() - startTimeRef.current,
-        });
-      }, 650);
-      return () => clearTimeout(t);
-    }
-    return undefined;
-  }, [mem, totalPairs, onDone]);
+  const finishScreen = useCallback((finalState) => {
+    if (doneCalledRef.current) return;
+    doneCalledRef.current = true;
+    clearTimeout(mismatchTimerRef.current);
+    cancelSpeech();
+    const summary = summarizeMemoryState(finalState);
+    onDoneRef.current?.({
+      code: 'F-08',
+      slot: 'read',
+      total: summary.total,
+      firstTryCorrect: summary.firstTryCorrect,
+      guestTotal: summary.guestTotal,
+      guestCorrect: summary.guestCorrect,
+      durationMs: Date.now() - startTimeRef.current,
+    });
+  }, []);
 
   const handleTileClick = (card) => {
     const res = flipMemoryCard(mem, card.id);
@@ -140,7 +141,13 @@ export default function F08MemoryPairs({
     } else if (res.outcome === 'match') {
       play?.('correct');
       setPetTone('good');
-      setPetText(`Ghép chuẩn rồi! “${card.side === 'en' ? card.text : res.state.cards.find((c) => c.pairId === card.pairId && c.side === 'en')?.text}” = ${card.meaning}.`);
+      const enWord = card.side === 'en' ? card.text : res.state.cards.find((c) => c.pairId === card.pairId && c.side === 'en')?.text;
+      const justFinished = totalPairs > 0 && res.state.matchedPairIds.length >= totalPairs;
+      setPetText(
+        justFinished
+          ? `🎉 Xuất sắc! Đã ghép đủ ${totalPairs}/${totalPairs} cặp từ vựng rồi!`
+          : `Ghép chuẩn rồi! “${enWord}” = ${card.meaning}.`,
+      );
       onEvent?.('item_correct', {
         itemId: card.pairId,
         wordIds: [card.wordId],
@@ -149,6 +156,9 @@ export default function F08MemoryPairs({
         skill: 'read',
         isGuest: card.isGuest,
       });
+      if (justFinished) {
+        setCompletedOpen(true);
+      }
     } else if (res.outcome === 'mismatch') {
       play?.('wrong');
       setPetTone('hint');
@@ -171,21 +181,12 @@ export default function F08MemoryPairs({
     }
   };
 
-  const missDotsActive = Math.min(3, mem.wrongFlips);
-
   return (
     <FriendlyFrame
       skill="read"
       title={getScreenTitle('F-08', extra?.region, 'Ghép cặp từ vựng')}
       code="F-08"
-      counter={`${mem.matchedPairIds.length}/${totalPairs}`}
-      extraRight={(
-        <div className="ff-f08-miss-dots" title={`Số lượt lật sai: ${mem.wrongFlips}`} aria-label={`Lượt lật sai: ${mem.wrongFlips}`}>
-          {[0, 1, 2].map((i) => (
-            <span key={i} className={`ff-f08-miss-dot${i < missDotsActive ? ' is-active' : ''}`} />
-          ))}
-        </div>
-      )}
+      counter={`${mem.matchedPairIds.length}/${totalPairs} cặp`}
       petText={petText}
       petTone={petTone}
     >
@@ -228,6 +229,29 @@ export default function F08MemoryPairs({
           );
         })}
       </div>
+
+      {allMatched && !completedOpen && (
+        <div className="d-flex justify-content-center mt-2">
+          <button
+            type="button"
+            className="btn btn-cowdi-primary ff-tap-btn"
+            style={{ minBlockSize: 42, padding: '0 20px' }}
+            onClick={() => finishScreen(mem)}
+          >
+            Sang màn tiếp theo →
+          </button>
+        </div>
+      )}
+
+      <ScreenActionModal
+        open={completedOpen}
+        title="Hoàn thành ghép cặp!"
+        tone="success"
+        primaryLabel="Sang màn tiếp theo →"
+        onPrimary={() => finishScreen(mem)}
+      >
+        Bạn đã ghép xong đủ <strong>{totalPairs}/{totalPairs}</strong> cặp từ vựng!
+      </ScreenActionModal>
     </FriendlyFrame>
   );
 }
