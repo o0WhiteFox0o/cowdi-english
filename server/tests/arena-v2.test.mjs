@@ -234,12 +234,12 @@ test('GĐ5-9: submitArenaMatch (mock DB) trừ vé, tính LP, thưởng Sữa qu
   assert.equal(res.matchId, 999);
   assert.equal(res.winner, 'challenger');
   assert.equal(res.hasTicket, true);
-  assert.equal(res.rewardMilk, 4); // Thắng Máy (Ghost Bot) = 4 Sữa (tỉ lệ 1:2 so với Người)
+  assert.equal(res.rewardMilk, 24); // 10 câu đúng * 2 + 4 bonus thắng Máy = 24 Sữa
   assert.equal(res.challengerLpDelta, 10); // Bot = 50% của +20 LP = +10 LP
-  assert.equal(res.updatedProfile.tickets, 4); // 5 - 1 = 4 vé
+  assert.equal(res.updatedProfile.tickets, ARENA_CONFIG.TICKETS.ENFORCE_TICKETS !== false ? 4 : 5); // 5 - 1 = 4 vé
   assert.equal(res.updatedProfile.winsThisWeek, 3);
   assert.equal(ledgerRows.length, 1);
-  assert.equal(ledgerRows[0][1], 4); // amount = 4 Sữa
+  assert.equal(ledgerRows[0][1], 24); // amount = 24 Sữa
 });
 
 test('GĐ5-10: claimWeeklyChest (mock DB) trao Sữa/Gem/Mảnh đá qua ledger', async () => {
@@ -326,9 +326,9 @@ test('GĐ5-11: Đấu với Người chơi (isBot = false, hasTicket = true) nh�
   }, mockDb);
 
   assert.equal(res.winner, 'challenger');
-  assert.equal(res.rewardMilk, 8);
+  assert.equal(res.rewardMilk, 28); // 10 câu đúng * 2 + 8 bonus thắng Người = 28 Sữa
   assert.equal(res.challengerLpDelta, 20);
-  assert.equal(ledgerRows[0][1], 8);
+  assert.equal(ledgerRows[0][1], 28);
 });
 
 test('GĐ5-12: Đấu không vé (luyện tập AI / giao hữu) nhận 0 Sữa & 0 LP', async () => {
@@ -455,9 +455,9 @@ test('GĐ5-13: Phòng mời bạn đồng bộ 2 người (tạo phòng -> đồ
   assert.equal(secondSubmit.waitingOpponent, false);
   assert.equal(secondSubmit.status, 'completed');
   assert.equal(secondSubmit.result.winner, 'challenger');
-  assert.equal(secondSubmit.result.challengerRewardMilk, 8);
-  assert.equal(secondSubmit.result.opponentRewardMilk, 2);
-  assert.equal(ledgerRows.length, 2); // Thưởng Sữa cho cả người thắng (8) và người thua (2)
+  assert.equal(secondSubmit.result.challengerRewardMilk, 28); // 10*2 + 8
+  assert.equal(secondSubmit.result.opponentRewardMilk, 0);    // 0*2 + 0 (thua không cộng thêm)
+  assert.equal(ledgerRows.length, 1); // Chỉ ghi ledger cho bên có Sữa > 0
 });
 
 test('GĐ5-14: Đồng bộ real-time từng câu (submitFriendRoomStep) cập nhật HP ngay khi cả 2 qua cùng câu', async () => {
@@ -567,7 +567,7 @@ test('GĐ5-15: Rời trận giữa chừng (forfeitFriendRoom) xử thua ngườ
   assert.equal(res.status, 'completed');
   assert.equal(res.result.winner, 'opponent');
   assert.equal(res.result.forfeitedBy, 101);
-  assert.equal(res.result.opponentRewardMilk, 8);
-  assert.equal(res.result.challengerRewardMilk, 2);
-  assert.equal(ledgerRows.length, 2);
+  assert.equal(res.result.opponentRewardMilk, 8); // 0 câu đúng * 2 + 8 bonus thắng
+  assert.equal(res.result.challengerRewardMilk, 0); // Thua không cộng thêm
+  assert.equal(ledgerRows.length, 1);
 });

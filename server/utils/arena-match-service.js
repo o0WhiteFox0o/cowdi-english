@@ -13,6 +13,7 @@ import {
   getTierFromLp,
   generateBotAnswers,
   generateAiBotOpponent,
+  findGhostBotOpponent,
 } from './arena-manager.js';
 
 const MATCH_DURATION_MS = 5 * 60 * 1000; // 5 phút cho 10 câu
@@ -98,6 +99,9 @@ export async function getPracticeMilkRemainingToday(userId, db = pool) {
  */
 export async function startArenaMatch(userId, params = {}, db = pool) {
   const mode = ['ranked', 'friend', 'practice'].includes(params.mode) ? params.mode : 'ranked';
+  const enforceTickets = params.enforceTickets !== undefined
+    ? Boolean(params.enforceTickets)
+    : (ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS !== false);
   const petInstanceId = params.petInstanceId || null;
   const friendRoomId = params.friendRoomId || null;
   const category = params.category || 'all';
@@ -118,13 +122,13 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
 
   if (mode === 'ranked') {
     hasTicket = true;
-    // Chọn Ghost Bot / AI opponent (P0 dùng bot theo bậc; P1 sẽ mở rộng async PvP)
-    const bot = generateAiBotOpponent(myPetSnap, { tier: profile.tier });
+    // Chọn Ghost Bot mang tên người chơi thật (nếu có) hoặc AI bot cùng cấp
+    const bot = await findGhostBotOpponent(userId, myPetSnap, profile.lp, db);
     opponent = {
       userId: null,
       displayName: bot.displayName,
-      lp: profile.lp,
-      tier: profile.tier,
+      lp: bot.lp ?? profile.lp,
+      tier: bot.tier ?? profile.tier,
       isBot: true,
       petSnapshot: bot.petSnapshot,
     };
@@ -164,7 +168,7 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
   try {
     await conn.beginTransaction();
 
-    if (mode === 'ranked') {
+    if (mode === 'ranked' && enforceTickets) {
       const [[lockedProfile]] = await conn.execute(
         'SELECT tickets, lp, tier FROM arena_profiles WHERE user_id = ? FOR UPDATE',
         [userId]
@@ -214,7 +218,7 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
 
     const matchId = matchIns.insertId;
 
-    if (mode === 'ranked') {
+    if (mode === 'ranked' && enforceTickets) {
       await conn.execute(
         `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
          VALUES (?, 'arena_ticket', -1, 'arena_match_start', ?)`,
@@ -498,9 +502,11 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
       const isWin = winner === 'challenger';
       const isDraw = winner === 'draw';
       const milkTable = isBot ? ARENA_CONFIG.REWARD_MILK_BOT : ARENA_CONFIG.REWARD_MILK;
+      const perCorrect = milkTable.PER_CORRECT ?? ARENA_CONFIG.REWARD_MILK.PER_CORRECT ?? 2;
+      const winBonus = isWin ? milkTable.WIN : 0;
       rewardMilk = (isExpired && !hasAnyAnswer)
         ? 0
-        : (isWin ? milkTable.WIN : (isDraw ? milkTable.DRAW : milkTable.LOSS));
+        : (chScore * perCorrect + winBonus);
 
       const ratio = isBot ? ARENA_CONFIG.LP.BOT_RATIO : 1.0;
       if (isWin) {

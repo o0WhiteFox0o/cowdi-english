@@ -355,7 +355,7 @@ test('P0-T3: /answer với choice sai nhưng tự gửi correct:true & timeMs nh
 test('P0-T4: Start trận xếp hạng rồi bỏ dở -> vé trừ ngay; quá deadline + 60s job tự chốt thua & 0 thưởng', async () => {
   const db = createInMemoryP0Db();
   const ticketsBefore = db.state.profiles.get(1).tickets;
-  const started = await startArenaMatch(1, { mode: 'ranked' }, db);
+  const started = await startArenaMatch(1, { mode: 'ranked', enforceTickets: true }, db);
   assert.equal(db.state.profiles.get(1).tickets, ticketsBefore - 1, 'Ticket must be deducted on start');
 
   // Tua deadline về quá khứ > 60s
@@ -371,8 +371,8 @@ test('P0-T4: Start trận xếp hạng rồi bỏ dở -> vé trừ ngay; quá d
 
 test('P0-T5: Gọi finish 2 lần -> thưởng đúng 1 lần; 2 trận -> trừ đúng 2 vé', async () => {
   const db = createInMemoryP0Db();
-  const s1 = await startArenaMatch(1, { mode: 'ranked' }, db);
-  const s2 = await startArenaMatch(1, { mode: 'ranked' }, db);
+  const s1 = await startArenaMatch(1, { mode: 'ranked', enforceTickets: true }, db);
+  const s2 = await startArenaMatch(1, { mode: 'ranked', enforceTickets: true }, db);
   assert.equal(db.state.profiles.get(1).tickets, 3, 'Two matches started -> 2 tickets deducted');
 
   const f1a = await finishArenaMatch(1, s1.matchId, db);

@@ -613,11 +613,10 @@ export async function submitArenaMatch(params, db = pool) {
     const isWin = winner === 'challenger';
     const isDraw = winner === 'draw';
 
-    // Thưởng Sữa theo tỉ lệ Máy (1) : Người (2)
-    // - Người thật: 8 / 5 / 2 Sữa
-    // - Máy (Ghost Bot): 4 / 2 / 1 Sữa
+    // Thưởng Sữa: +2 Sữa / câu đúng, thắng cộng thêm bonus (thua không cộng thêm)
     const milkTable = isBot ? ARENA_CONFIG.REWARD_MILK_BOT : ARENA_CONFIG.REWARD_MILK;
-    rewardMilk = isWin ? milkTable.WIN : (isDraw ? milkTable.DRAW : milkTable.LOSS);
+    const perCorrect = milkTable.PER_CORRECT ?? ARENA_CONFIG.REWARD_MILK.PER_CORRECT ?? 2;
+    rewardMilk = chScore * perCorrect + (isWin ? milkTable.WIN : 0);
 
     // Tính LP (Máy tính 50% theo D15)
     const ratio = isBot ? ARENA_CONFIG.LP.BOT_RATIO : 1.0;
@@ -1299,14 +1298,15 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
   let oppMilk = 0;
 
   if (room.hasTicket) {
+    const perCorrect = ARENA_CONFIG.REWARD_MILK.PER_CORRECT ?? 2;
     if (winner === 'challenger') {
-      chMilk = ARENA_CONFIG.REWARD_MILK.WIN;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
+      chMilk = chScore * perCorrect + ARENA_CONFIG.REWARD_MILK.WIN;
+      oppMilk = oppScore * perCorrect;
       chLpDelta = ARENA_CONFIG.LP.WIN;
       oppLpDelta = ARENA_CONFIG.LP.LOSS;
     } else {
-      chMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.WIN;
+      chMilk = chScore * perCorrect;
+      oppMilk = oppScore * perCorrect + ARENA_CONFIG.REWARD_MILK.WIN;
       chLpDelta = ARENA_CONFIG.LP.LOSS;
       oppLpDelta = ARENA_CONFIG.LP.WIN;
     }
@@ -1481,19 +1481,20 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
   let oppMilk = 0;
 
   if (room.hasTicket) {
+    const perCorrect = ARENA_CONFIG.REWARD_MILK.PER_CORRECT ?? 2;
     if (winner === 'challenger') {
-      chMilk = ARENA_CONFIG.REWARD_MILK.WIN;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
+      chMilk = chScore * perCorrect + ARENA_CONFIG.REWARD_MILK.WIN;
+      oppMilk = oppScore * perCorrect;
       chLpDelta = ARENA_CONFIG.LP.WIN;
       oppLpDelta = ARENA_CONFIG.LP.LOSS;
     } else if (winner === 'opponent') {
-      chMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.WIN;
+      chMilk = chScore * perCorrect;
+      oppMilk = oppScore * perCorrect + ARENA_CONFIG.REWARD_MILK.WIN;
       chLpDelta = ARENA_CONFIG.LP.LOSS;
       oppLpDelta = ARENA_CONFIG.LP.WIN;
     } else {
-      chMilk = ARENA_CONFIG.REWARD_MILK.DRAW;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.DRAW;
+      chMilk = chScore * perCorrect;
+      oppMilk = oppScore * perCorrect;
       chLpDelta = ARENA_CONFIG.LP.DRAW;
       oppLpDelta = ARENA_CONFIG.LP.DRAW;
     }

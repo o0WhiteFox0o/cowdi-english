@@ -28,7 +28,9 @@ import {
   answerArenaMatch,
   finishArenaMatch,
   getPracticeMilkRemainingToday,
+  loadUserPetSnapshotFromDb,
 } from '../utils/arena-match-service.js';
+import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { ARENA_CONFIG } from '../../shared/game-config.js';
 import pool from '../config/database.js';
 
@@ -81,19 +83,20 @@ router.get('/profile', requireAuth, async (req, res) => {
  */
 router.post('/matchmake', requireAuth, async (req, res) => {
   try {
-    const { petSnapshot, practice, allowBotFallback, friendId, quizData } = req.body || {};
+    const { petInstanceId, practice, allowBotFallback, friendId } = req.body || {};
+    const myPetSnap = await loadUserPetSnapshotFromDb(req.user.id, petInstanceId);
 
     if (practice) {
       return res.json({
         status: 'matched',
-        match: generateAiBotOpponent(petSnapshot),
+        match: generateAiBotOpponent(myPetSnap),
       });
     }
 
-    const result = await findArenaMatch(req.user.id, petSnapshot, {
+    const result = await findArenaMatch(req.user.id, myPetSnap, {
       allowBotFallback: allowBotFallback !== undefined ? Boolean(allowBotFallback) : true,
       friendId: friendId ? Number(friendId) : null,
-      quizData: Array.isArray(quizData) ? quizData : null,
+      quizData: generateDuelQuiz(10, 'all'),
     });
 
     res.json(result);

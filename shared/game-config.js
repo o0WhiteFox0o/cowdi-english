@@ -378,7 +378,7 @@ export const TRIGGER_PRIORITY_ORDER = deepFreeze([
 export const ARENA_CONFIG = deepFreeze({
   // Vé đấu (D4)
   TICKETS: {
-    ENFORCE_TICKETS: false, // Tạm tắt giới hạn vé để test Đấu trường; đổi thành true để mở lại
+    ENFORCE_TICKETS: false, // Tạm tắt phần vé; đổi thành true để mở lại
     DAILY_FREE: 3,
     PER_NEW_LESSON: 2,
     PER_UNIT_100: 3,
@@ -400,16 +400,18 @@ export const ARENA_CONFIG = deepFreeze({
     LOSS: -12,
     BOT_RATIO: 0.5, // Đối thủ luyện tập AI tính 50% LP (+10 / +2 / -6)
   },
-  // Thưởng Sữa mỗi trận có vé (qua ledger) — Tỉ lệ Máy 1 : Người 2
+  // Thưởng Sữa mỗi trận có vé (qua ledger): +2 Sữa / câu đúng, thắng cộng thêm bonus (thua không cộng thêm)
   REWARD_MILK: {
+    PER_CORRECT: 2,
     WIN: 8,
-    DRAW: 5,
-    LOSS: 2,
+    DRAW: 0,
+    LOSS: 0,
   },
   REWARD_MILK_BOT: {
+    PER_CORRECT: 2,
     WIN: 4,
-    DRAW: 2,
-    LOSS: 1,
+    DRAW: 0,
+    LOSS: 0,
   },
   // Thời gian chờ tìm người chơi thực trước khi ghép Ghost Bot (ms)
   MATCHMAKING_WAIT_MS: 12000,
@@ -421,7 +423,7 @@ export const ARENA_CONFIG = deepFreeze({
   },
   // Chống lạm dụng
   MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT: 2,
-  ENFORCE_DAILY_OPPONENT_LIMIT: false, // Tạm tắt giới hạn 2 trận/ngày cùng đối thủ để test 2 máy local; đổi thành true khi mở lại
+  ENFORCE_DAILY_OPPONENT_LIMIT: true, // Đã mở lại giới hạn 2 trận/ngày với cùng đối thủ
   // Cỏ ba lá
   CLOVER: {
     MAX_DAILY_GIVE: 5,

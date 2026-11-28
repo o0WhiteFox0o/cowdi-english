@@ -61,6 +61,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | D19 | Bot Đấu trường mạnh dần theo bậc: Đồng 60% · Bạc 65% · Vàng 70% · Bạch kim 75% · Kim cương 80% · Cao thủ 85% câu đúng; trận với máy vẫn 50% LP | 28/11/2026 |
 | D20 | Bậc Cao thủ tạm giữ minLp 2000 (xem lại ở P2) | 28/11/2026 |
 | D21 | Mini Games sẽ gộp vào Đấu trường thành chế độ Luyện tập (làm ở P1); trần thưởng Luyện tập giữ 120 Sữa/ngày, tính trên server | 28/11/2026 |
+| D22 | Thưởng Sữa Đấu trường (có vé): +2 Sữa/câu trả lời đúng (sai không cộng); kết thúc trận chỉ người thắng được cộng thêm bonus (+8 Người / +4 Máy), thua/hoà không cộng thêm | 28/11/2026 |
 
 > Khi chốt thêm, thêm dòng D9, D10… và đánh dấu mục tương ứng ở "Cần chốt" là `[x]`.
 
