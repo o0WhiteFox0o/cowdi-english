@@ -76,10 +76,8 @@ router.get('/profile', requireAuth, async (req, res) => {
 
 /**
  * POST /api/arena/matchmake
- * Ghép trận Đấu trường v2:
- * - Ghép cặp ngẫu nhiên (chờ 10–15s tìm người chơi thực; hết giờ fallback Ghost Bot mang tên người chơi).
- * - Hoặc mời bạn trực tiếp (friendId).
- * - Hoặc luyện tập AI không thưởng (practice = true).
+ * Ghép trận Đấu trường v2 (REST dự phòng/đồng bộ lại khi Socket.IO offline):
+ * - Ghép cặp ngẫu nhiên hoặc mời bạn trực tiếp hoặc luyện tập AI.
  */
 router.post('/matchmake', requireAuth, async (req, res) => {
   try {
@@ -137,12 +135,13 @@ router.get('/practice-status', requireAuth, async (req, res) => {
  */
 router.post('/match/start', requireAuth, userRateLimit('match_start', 1, 1500), async (req, res) => {
   try {
-    const { mode = 'ranked', petInstanceId, friendRoomId, category } = req.body || {};
+    const { mode = 'ranked', petInstanceId, friendRoomId, category, clientRequestId } = req.body || {};
     const out = await startArenaMatch(req.user.id, {
       mode,
       petInstanceId,
       friendRoomId,
       category,
+      clientRequestId,
     });
     res.json(out);
   } catch (err) {
@@ -245,7 +244,7 @@ router.get('/leaderboard', async (req, res) => {
   }
 });
 
-// ── Phòng mời bạn đồng bộ 2 người ────────────────────────────────────────
+// ── Phòng mời bạn đồng bộ 2 người (REST dự phòng/đồng bộ lại khi Socket.IO offline) ──
 
 router.post('/friend-room', requireAuth, async (req, res) => {
   try {
@@ -277,6 +276,10 @@ router.get('/friend-room/incoming', requireAuth, (req, res) => {
 router.get('/friend-room/:roomId', requireAuth, (req, res) => {
   try {
     const room = getFriendRoomState(req.params.roomId, req.user.id);
+    const since = req.query.since !== undefined ? Number(req.query.since) : null;
+    if (since !== null && Number.isFinite(since) && since === Number(room.version || 1)) {
+      return res.status(204).end();
+    }
     res.json({ room });
   } catch (err) {
     res.status(404).json({ error: err.message || 'Không tìm thấy phòng đấu.' });

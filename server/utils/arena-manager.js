@@ -1388,6 +1388,7 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
         opponentId: room.opponent?.userId,
         challengerId: room.challenger?.userId,
         reason: 'accepted',
+        roomForChallenger: getFriendRoomState(roomId, room.challenger.userId),
       });
     } catch { /* ignore */ }
   }

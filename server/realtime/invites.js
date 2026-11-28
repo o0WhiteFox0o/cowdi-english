@@ -22,10 +22,19 @@ export function emitInviteNew(room) {
   io.to(`user:${room.opponent.userId}`).emit('invite:new', serializeInvite(room));
 }
 
-export function emitInviteClosed({ roomId, opponentId, reason }) {
+export function emitInviteClosed({ roomId, opponentId, challengerId, reason, roomForChallenger }) {
   const io = getIO();
-  if (!io || !roomId || !opponentId) return;
-  io.to(`user:${opponentId}`).emit('invite:closed', { roomId, reason: reason || 'closed' });
+  if (!io || !roomId) return;
+  if (opponentId) {
+    io.to(`user:${opponentId}`).emit('invite:closed', { roomId, reason: reason || 'closed' });
+  }
+  if (challengerId) {
+    io.to(`user:${challengerId}`).emit('invite:status', {
+      roomId,
+      status: reason || 'closed',
+      room: roomForChallenger || null,
+    });
+  }
 }
 
 registerArenaRealtimeHooks({

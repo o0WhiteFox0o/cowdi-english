@@ -13,7 +13,7 @@ import { usePetDirector } from '../../pet-director/DirectorContext';
 import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
 import { usePoll } from '../../hooks/usePoll';
-import { useSocketStatus, useRealtime, emitWithAck } from '../../lib/realtime';
+import { useSocketStatus, useRealtime, useRealtimeDegraded, emitWithAck } from '../../lib/realtime';
 import { safeJson, formatArenaError, fetchWithRetry, makeClientRequestId } from '../../utils/safeJson';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
@@ -130,6 +130,7 @@ export default function DuelPage() {
   useSEO(SEO_CONFIGS['/duel']);
   const { user, authFetch } = useAuth();
   const socketStatus = useSocketStatus();
+  const realtimeDegraded = useRealtimeDegraded(15000);
   const { petData } = usePet();
   const { addXP, syncWallet } = useUser();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -196,6 +197,7 @@ export default function DuelPage() {
   const [incomingFriendRooms, setIncomingFriendRooms] = useState([]);
   const [onlineFriendIds, setOnlineFriendIds] = useState(() => new Set());
   const friendRoomCancelRef = useRef(false);
+  const friendInviteWaitResolveRef = useRef(null);
 
   // Arena v2 match state
   const [arenaMatch, setArenaMatch] = useState(null);
@@ -481,6 +483,26 @@ export default function DuelPage() {
   questionsLenRef.current = questions.length;
   mySideRef.current = arenaMatch?.mySide || 'challenger';
   quizStartTimeRef.current = quizStartTime;
+
+  // Join room 'lobby:arena' khi ở /duel để nhận matchmaking:stats; rời khi unmount
+  // Khi socket kết nối lại trong lúc đang đấu phòng 2 người -> tự join lại để đồng bộ state
+  useEffect(() => {
+    if (socketStatus === 'connected' && mode === 'arena' && activeFriendRoomId) {
+      emitWithAck('room:join', { roomId: activeFriendRoomId }).catch(() => {});
+    }
+  }, [socketStatus, mode, activeFriendRoomId]);
+
+  useEffect(() => {
+    if (realtimeDegraded) {
+      showToast('Mất kết nối thời gian thực, đang thử lại…', 'warning');
+    }
+  }, [realtimeDegraded, showToast]);
+
+  useRealtime('invite:status', (payload) => {
+    if (friendInviteWaitResolveRef.current && payload?.roomId) {
+      friendInviteWaitResolveRef.current(payload);
+    }
+  });
 
   // Join room 'lobby:arena' khi ở /duel để nhận matchmaking:stats; rời khi unmount
   useEffect(() => {
@@ -870,9 +892,9 @@ export default function DuelPage() {
   }, [activeFriendRoomId, authFetch, arenaMatch?.opponentId, dispatch, play, showToast, addXP]);
 
   usePoll(syncLiveFriendRoom, {
-    interval: 1200,
-    maxInterval: 10000,
-    enabled: mode === 'arena' && Boolean(activeFriendRoomId) && !waitingFriendFinish && socketStatus !== 'connected',
+    interval: 5000,
+    maxInterval: 15000,
+    enabled: mode === 'arena' && Boolean(activeFriendRoomId) && !waitingFriendFinish && realtimeDegraded,
   });
 
   // ── Enter Synchronized Friend Room Match ───────────────────
@@ -1007,40 +1029,73 @@ export default function DuelPage() {
         const roomId = createData.room.roomId;
         setPendingFriendRoom({ roomId, friendName });
 
-        // Poll trạng thái phòng tối đa 90 giây chờ bạn đồng ý
-        for (let i = 0; i < 60; i++) {
-          if (friendRoomCancelRef.current) {
-            setMatchmaking(false);
-            setPendingFriendRoom(null);
-            return;
-          }
-          await new Promise((r) => setTimeout(r, 1500));
-          if (friendRoomCancelRef.current) {
-            setMatchmaking(false);
-            setPendingFriendRoom(null);
-            return;
-          }
+        // Chờ bạn đồng ý qua Socket.IO (tối đa 90s); chỉ fallback poll 5s nếu socket đang offline
+        let inviteOutcome = null;
+        if (socketStatus === 'connected') {
+          inviteOutcome = await new Promise((resolve) => {
+            const timeout = setTimeout(() => {
+              if (friendInviteWaitResolveRef.current) friendInviteWaitResolveRef.current = null;
+              resolve({ status: 'timeout' });
+            }, 90000);
 
-          const pollRes = await authFetch(`/api/arena/friend-room/${encodeURIComponent(roomId)}`);
-          const pollData = await pollRes.json();
-          if (!pollRes.ok || !pollData?.room) break;
-          const st = pollData.room.status;
-          if (st === 'accepted') {
-            setMatchmaking(false);
-            enterFriendRoomMatch(pollData.room);
-            return;
+            const cancelCheck = setInterval(() => {
+              if (friendRoomCancelRef.current) {
+                clearInterval(cancelCheck);
+                clearTimeout(timeout);
+                friendInviteWaitResolveRef.current = null;
+                resolve({ status: 'local_cancelled' });
+              }
+            }, 300);
+
+            friendInviteWaitResolveRef.current = (payload) => {
+              if (payload?.roomId !== roomId) return;
+              clearInterval(cancelCheck);
+              clearTimeout(timeout);
+              friendInviteWaitResolveRef.current = null;
+              resolve(payload);
+            };
+          });
+        } else {
+          for (let i = 0; i < 18; i++) {
+            if (friendRoomCancelRef.current) {
+              inviteOutcome = { status: 'local_cancelled' };
+              break;
+            }
+            await new Promise((r) => setTimeout(r, 5000));
+            if (friendRoomCancelRef.current) {
+              inviteOutcome = { status: 'local_cancelled' };
+              break;
+            }
+            const pollRes = await authFetch(`/api/arena/friend-room/${encodeURIComponent(roomId)}`);
+            const pollData = await pollRes.json();
+            if (!pollRes.ok || !pollData?.room) break;
+            if (pollData.room.status !== 'pending') {
+              inviteOutcome = { status: pollData.room.status, room: pollData.room };
+              break;
+            }
           }
-          if (st === 'declined') {
-            showToast(`${friendName} đã từ chối lời mời thách đấu.`, 'info');
-            setMatchmaking(false);
-            setPendingFriendRoom(null);
-            return;
-          }
-          if (st === 'cancelled') {
-            setMatchmaking(false);
-            setPendingFriendRoom(null);
-            return;
-          }
+        }
+
+        if (inviteOutcome?.status === 'local_cancelled') {
+          setMatchmaking(false);
+          setPendingFriendRoom(null);
+          return;
+        }
+        if (inviteOutcome?.status === 'accepted' && inviteOutcome?.room) {
+          setMatchmaking(false);
+          enterFriendRoomMatch(inviteOutcome.room);
+          return;
+        }
+        if (inviteOutcome?.status === 'declined') {
+          showToast(`${friendName} đã từ chối lời mời thách đấu.`, 'info');
+          setMatchmaking(false);
+          setPendingFriendRoom(null);
+          return;
+        }
+        if (inviteOutcome?.status === 'cancelled') {
+          setMatchmaking(false);
+          setPendingFriendRoom(null);
+          return;
         }
 
         showToast('Hết thời gian chờ bạn bè phản hồi.', 'warning');
@@ -2777,6 +2832,11 @@ export default function DuelPage() {
         <h2 className="fw-bold"><span className="me-2"><Icon name="swords" size={32} /></span>Đấu trường Pet</h2>
         <p className="text-muted small">Học bài để nhận vé đấu · Đấu xếp hạng nhận Sữa & Rương tuần!</p>
       </div>
+      {realtimeDegraded && (
+        <div className="alert alert-warning py-2 px-3 small mb-3">
+          ⚠️ Mất kết nối thời gian thực, đang thử lại… (tự đồng bộ dự phòng qua HTTP)
+        </div>
+      )}
 
       {/* My Stats & Tickets Card (v2) */}
       <div className="card shadow-sm mb-3" style={{ background: league.bg, borderRadius: 16 }}>
