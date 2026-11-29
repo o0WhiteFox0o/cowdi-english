@@ -5,6 +5,11 @@ import { loadUserPetSnapshotFromDb } from '../utils/arena-match-service.js';
 
 const SCAN_INTERVAL_MS = 1000;
 const STATS_THROTTLE_MS = 5000;
+let _overrideWaitMs = null;
+
+export function setMatchmakingWaitMsForTest(ms) {
+  _overrideWaitMs = Number.isFinite(ms) && ms > 0 ? ms : null;
+}
 
 // userId -> { userId, socketId, displayName, lp, tier, petSnapshot, joinedAt, expiresAt, matched, matching }
 const _queue = new Map();
@@ -203,7 +208,7 @@ export function register(io, socket) {
         return;
       }
 
-      const waitMs = Number(ARENA_CONFIG.MATCHMAKING_WAIT_MS) || 15000;
+      const waitMs = _overrideWaitMs || Number(ARENA_CONFIG.MATCHMAKING_WAIT_MS) || 15000;
       const now = Date.now();
       _queue.set(userId, {
         userId,
