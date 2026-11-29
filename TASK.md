@@ -64,6 +64,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | D22 | Thưởng Sữa Đấu trường (có vé): +2 Sữa/câu trả lời đúng (sai không cộng); kết thúc trận chỉ người thắng được cộng thêm bonus (+8 Người / +4 Máy), thua/hoà không cộng thêm | 28/11/2026 |
 | D23 | Hotfix Đấu trường (Bước 2.4): Thêm cột `client_request_id VARCHAR(64)` + `UNIQUE (challenger_id, client_request_id)` vào `arena_matches` (`migrate-v2-arena-p0b.sql`) để `/api/arena/match/start` idempotent khi retry | 28/11/2026 |
 | D24 | Cửa hàng v3 (Phần D): Danh mục cửa hàng lưu trong DB (`shop_cosmetics`, `aura_species_overrides`); file `shared/cosmetics-data.js` chỉ còn là dữ liệu seed và fallback | 28/11/2026 |
+| D25 | Đấu trường realtime dùng Socket.IO, 1 tiến trình, REST giữ làm dự phòng; Redis adapter khi cần nhiều tiến trình | 29/11/2026 |
 
 > Khi chốt thêm, thêm dòng D9, D10… và đánh dấu mục tương ứng ở "Cần chốt" là `[x]`.
 
@@ -288,7 +289,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 - [x] Bước 4 — Phòng đấu 2 người (bỏ poll 800ms, `room:join/state/question/answer/progress/round/result`, giữ chỗ 20s) — 2026-11-29 · feat/arena-p0
 - [x] Bước 5 — Dọn polling cũ và chạy dự phòng (xoá polling, fallback `GET /friend-room/:id` khi offline > 15s) — 2026-11-29 · feat/arena-p0
 - [x] Bước 6 — Kiểm thử tải và kiểm thử nghiệp vụ (`scripts/load-test-realtime.mjs` 300 socket, `server/tests/realtime.test.mjs`) — 2026-11-29 · feat/arena-p0
-- [ ] Bước 7 — Ghi tài liệu (quyết định mới, cập nhật `PROC-ARENA-MATCHMAKING-v1.1.md`, `TASK.md`, lệnh deploy)
+- [x] Bước 7 — Ghi tài liệu (quyết định mới, cập nhật `PROC-ARENA-MATCHMAKING-v1.1.md`, `TASK.md`, lệnh deploy) — 2026-11-29 · feat/arena-p0
 
 ---
 
@@ -313,6 +314,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 | Ngày | GĐ | Việc đã làm | Commit | Ghi chú |
 |---|---|---|---|---|
+| 2026-11-29 | Realtime Đấu trường (Bước 7) | Hoàn tất Bước 7 (chốt trọn bộ Bước 1→7 Socket.IO Đấu trường): ghi quyết định `D25` vào `TASK.md`, cập nhật `PROC-ARENA-MATCHMAKING-v1.1.md` (AM-03/05/07), tổng hợp lệnh deploy (`npm install --omit=dev`, Nginx `/socket.io/`, WAF whitelist, `verify-deploy`, restart) | `feat/arena-p0` | Toàn bộ 7 bước Realtime Đấu trường đã hoàn tất; `build` + test server pass |
 | 2026-11-29 | Realtime Đấu trường (Bước 6) | Tạo `server/tests/realtime.test.mjs` (token sai, rate limit, matchmaking timeout, thưởng 1 lần) & `scripts/load-test-realtime.mjs` (mặc định `http://localhost:3001`, chặn `cowdi.net` nếu thiếu `--i-know-production`); chạy tải 300 socket / 100 lobby / 50 cặp 10 câu | `feat/arena-p0` | Load test đạt chuẩn (RSS +72MB, p95=35.26ms, 0 lỗi, 0 lệch); 100% test realtime + Đấu trường & `build` pass |
 | 2026-11-29 | Realtime Đấu trường (Bước 5) | Dọn polling cũ & thêm REST dự phòng: `invites.js` + `arena-manager.js` phát `invite:status` cho bên mời; `DuelPage.jsx` bỏ vòng poll chờ bạn đồng ý khi socket online, dùng `useRealtimeDegraded(15000)` hiện cảnh báo `"Mất kết nối thời gian thực, đang thử lại…"` & bật fallback `usePoll(syncLiveFriendRoom)` 5s có backoff, tự `room:join` lại khi socket kết nối lại; ghi chú REST dự phòng trong `server/routes/arena.js` | `feat/arena-p0` | `npm run build` pass; 33/33 test Đấu trường + phòng realtime pass |
 | 2026-11-29 | Realtime Đấu trường (Bước 4) | Chuyển phòng đấu 2 người sang Socket.IO: thêm helper `ticketsEnforced()` (`shared/game-config.js`) thay mọi chỗ check `ENFORCE_TICKETS`; trừ vé ngay lúc bắt đầu phòng (`chargeFriendRoomTickets` `INSERT IGNORE` `ref_id=roomId:userId`, bỏ trừ khi nộp/forfeit); `server/realtime/friend-room.js` (đồng hồ 15s trên server, chống chấm 2 lần, `room:round` < 1KB, `room:fx` volatile, giữ chỗ 20s `room:opponent_reconnecting` -> `forfeitFriendRoom`); `matchmaking:stats` chỉ gửi room `lobby:arena`; `DuelPage.jsx` nghe `room:*` & `lobby:join/leave`; thêm `server/tests/realtime-room.test.mjs` | `feat/arena-p0` | `npm run build` pass; 33/33 test Đấu trường + phòng realtime pass |
