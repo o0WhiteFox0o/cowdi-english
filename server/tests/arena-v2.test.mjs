@@ -26,6 +26,13 @@ import {
   submitFriendRoomAnswers,
 } from '../utils/arena-manager.js';
 
+// Dòng thưởng ghi ledger: INSERT INTO (Gem, mảnh đá…) hoặc Sữa qua grantMilkLedger (INSERT IGNORE … 'milk').
+// Không tính dòng trừ vé 'arena_ticket'.
+function isLedgerRewardInsert(sql) {
+  if (sql.includes('INSERT INTO wallet_ledger')) return true;
+  return sql.includes('INSERT IGNORE INTO wallet_ledger') && sql.includes("'milk'");
+}
+
 const sk = (l, s, r, w) => ({ listening: l, speaking: s, reading: r, writing: w });
 
 test('GĐ5-1: Cấu hình Đấu trường v2 (D4, D15, D16) đầy đủ & chính xác', () => {
@@ -188,7 +195,7 @@ test('GĐ5-9: submitArenaMatch (mock DB) trừ vé, tính LP, thưởng Sữa qu
         profileUpdates.push(params);
         return [{ affectedRows: 1 }];
       }
-      if (sql.includes('INSERT INTO wallet_ledger')) {
+      if (isLedgerRewardInsert(sql)) {
         ledgerRows.push(params);
         return [{ insertId: 1 }];
       }
@@ -251,7 +258,7 @@ test('GĐ5-10: claimWeeklyChest (mock DB) trao Sữa/Gem/Mảnh đá qua ledger'
     rollback: async () => {},
     release: () => {},
     execute: async (sql, params) => {
-      if (sql.includes('INSERT INTO wallet_ledger')) {
+      if (isLedgerRewardInsert(sql)) {
         ledgerRows.push({ sql, params });
       }
       return [{ affectedRows: 1 }];
@@ -295,7 +302,7 @@ test('GĐ5-11: Đấu với Người chơi (isBot = false, hasTicket = true) nh�
     rollback: async () => {},
     release: () => {},
     execute: async (sql, params) => {
-      if (sql.includes('INSERT INTO wallet_ledger')) ledgerRows.push(params);
+      if (isLedgerRewardInsert(sql)) ledgerRows.push(params);
       if (sql.includes('INSERT INTO arena_matches')) return [{ insertId: 1001 }];
       return [{ affectedRows: 1 }];
     },
@@ -340,7 +347,7 @@ test('GĐ5-12: Đấu không vé (luyện tập AI / giao hữu) nhận 0 Sữa 
     rollback: async () => {},
     release: () => {},
     execute: async (sql, params) => {
-      if (sql.includes('INSERT INTO wallet_ledger')) ledgerRows.push(params);
+      if (isLedgerRewardInsert(sql)) ledgerRows.push(params);
       if (sql.includes('INSERT INTO arena_matches')) return [{ insertId: 1002 }];
       return [{ affectedRows: 1 }];
     },
@@ -393,7 +400,7 @@ test('GĐ5-13: Phòng mời bạn đồng bộ 2 người (tạo phòng -> đồ
           claimed_weekly_chests: '[]', last_ticket_refill: todayStr, last_weekly_reset: todayStr, season_id: 'season_1',
         }]];
       }
-      if (sql.includes('INSERT INTO wallet_ledger')) ledgerRows.push(params);
+      if (isLedgerRewardInsert(sql)) ledgerRows.push(params);
       if (sql.includes('INSERT INTO arena_matches')) return [{ insertId: 2026 }];
       return [{ affectedRows: 1 }];
     },
@@ -521,7 +528,7 @@ test('GĐ5-15: Rời trận giữa chừng (forfeitFriendRoom) xử thua ngườ
           last_weekly_reset: new Date().toISOString().split('T')[0], season_id: 'season_1',
         }]];
       }
-      if (sql.includes('INSERT INTO wallet_ledger')) ledgerRows.push(params);
+      if (isLedgerRewardInsert(sql)) ledgerRows.push(params);
       if (sql.includes('INSERT INTO arena_matches')) return [{ insertId: 3030 }];
       return [{ affectedRows: 1 }];
     },
@@ -563,12 +570,16 @@ test('GĐ5-15: Rời trận giữa chừng (forfeitFriendRoom) xử thua ngườ
     petSnapshot: { speciesId: 'cowdi', evolution: 1, skills: sk(40, 40, 40, 40) },
   }, mockDb);
 
-  // Người 101 rời trận -> bị xử thua, người 202 thắng (8 Sữa, +20 LP)
+  // Người 101 rời trận ngay đầu trận -> bị xử thua (vẫn mất LP), người 202 thắng.
+  // Chống gian lận: người bỏ chưa trả lời ≥5 câu / đúng ≥3 câu → người thắng KHÔNG nhận thưởng thắng.
   const res = await forfeitFriendRoom(room.roomId, 101, mockDb);
   assert.equal(res.status, 'completed');
   assert.equal(res.result.winner, 'opponent');
   assert.equal(res.result.forfeitedBy, 101);
-  assert.equal(res.result.opponentRewardMilk, 8); // 0 câu đúng * 2 + 8 bonus thắng
+  assert.equal(res.result.opponentRewardMilk, 0); // 0 câu đúng, không bonus thắng vì đối thủ chưa chơi
+  assert.equal(res.result.opponentLpDelta, 0);
+  assert.equal(res.result.challengerLpDelta, -12); // Người bỏ trận (bậc Bạc) vẫn bị trừ LP
   assert.equal(res.result.challengerRewardMilk, 0); // Thua không cộng thêm
-  assert.equal(ledgerRows.length, 1);
+  assert.ok(res.result.rewardNotes.includes('opponent_not_engaged'));
+  assert.equal(ledgerRows.length, 0);
 });

@@ -1,5 +1,5 @@
 /**
- * Chọn câu dẫn nhập cho từng màn theo thứ tự ưu tiên (GEMINI-STORY-INTRO-S2 §1):
+ * Chọn câu dẫn nhập cho từng màn theo thứ tự ưu tiên (PROMPT-STORY-S2-INTRO §1):
  *   1. lessonSlotIntro(lesson.id, slot) từ shared/story-season2.js (lấy theo kỹ năng/slot)
  *   2. Kho screen_intro (mã màn × vùng, luật không lặp 10 ải)
  *   3. Fallback câu chung theo mã màn / vùng

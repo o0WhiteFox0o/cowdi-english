@@ -106,34 +106,66 @@ export default function FriendsPage() {
   }, [token, authFetch, showToast]);
 
   // Hỗ trợ mở link từ Camera/Zalo: /friends?add=CODE (khi đã đăng nhập)
+  // Tài khoản mới đủ điều kiện ⇒ chuyển sang /i/<mã cá nhân> để chọn pet khởi đầu.
   useEffect(() => {
     if (!user || !token) return;
     const addCode = searchParams.get('add');
-    if (addCode) {
-      const normalized = addCode.trim().toUpperCase();
+    if (!addCode) return;
+    const normalized = addCode.trim().toUpperCase();
+    let cancelled = false;
+    (async () => {
+      try {
+        const st = await authFetch('/api/starter/status');
+        const status = st.ok ? await st.json() : null;
+        if (!cancelled && status && (status.eligible || status.pendingInvite) && /^[A-Z0-9]{8}$/.test(normalized)) {
+          const pr = await authFetch(`/api/friends/${normalized}/personal-invite`);
+          const personal = pr.ok ? await pr.json() : null;
+          if (!cancelled && personal?.code) {
+            localStorage.removeItem('cowdi_pending_friend_add');
+            navigate(`/i/${personal.code}`, { replace: true });
+            return;
+          }
+        }
+      } catch { /* rơi về kết bạn như cũ */ }
+      if (cancelled) return;
       setSearchInput(normalized);
       setTab('add');
       searchParams.delete('add');
       setSearchParams(searchParams, { replace: true });
       localStorage.removeItem('cowdi_pending_friend_add');
       runLookup(normalized, 'qr');
-    }
-  }, [user, token, searchParams, setSearchParams, runLookup]);
+    })();
+    return () => { cancelled = true; };
+  }, [user, token, searchParams, setSearchParams, runLookup, authFetch, navigate]);
+
+  // Mã mời cá nhân: QR "Mã bạn bè" dẫn tới /i/<mã> — người mới chọn pet, người cũ kết bạn
+  const [personalInviteCode, setPersonalInviteCode] = useState('');
+  useEffect(() => {
+    if (!user || !token) return undefined;
+    let cancelled = false;
+    authFetch('/api/invites/mine/personal')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled && d?.code) setPersonalInviteCode(d.code); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [user, token, authFetch]);
 
   // Tạo QR mã bạn bè tại client (URL đầy đủ để người chưa cài App cũng quét được bằng Camera/Zalo)
   useEffect(() => {
     let cancelled = false;
     const fc = data?.friendCode;
-    if (!fc) {
+    if (!fc && !personalInviteCode) {
       setMyQrSrc('');
       return () => { cancelled = true; };
     }
-    const qrUrl = `${window.location.origin}/friends?add=${fc}`;
+    const qrUrl = personalInviteCode
+      ? `${window.location.origin}/i/${personalInviteCode}`
+      : `${window.location.origin}/friends?add=${fc}`;
     generateQrDataUrl(qrUrl, 260)
       .then((src) => { if (!cancelled) setMyQrSrc(src); })
       .catch(() => { if (!cancelled) setMyQrSrc(''); });
     return () => { cancelled = true; };
-  }, [data?.friendCode]);
+  }, [data?.friendCode, personalInviteCode]);
 
   async function handleSearchSubmit(e) {
     e.preventDefault();
@@ -662,7 +694,7 @@ export default function FriendsPage() {
               <div className="text-muted small text-start bg-light rounded-3 p-2 mt-2">
                 <div><strong>Cách quét mã QR này:</strong></div>
                 <div>• <strong>Bạn đã mở App Cowdi:</strong> vào <em>Bạn bè → 📷 Quét mã QR</em> (quét trực tiếp hoặc chọn ảnh QR).</div>
-                <div>• <strong>Bạn chưa cài App / chưa mở Cowdi:</strong> dùng <strong>Camera điện thoại hoặc Zalo</strong> quét thẳng mã này → trình duyệt tự mở Cowdi, đăng nhập và kết bạn ngay!</div>
+                <div>• <strong>Bạn chưa cài App / chưa mở Cowdi:</strong> dùng <strong>Camera điện thoại hoặc Zalo</strong> quét thẳng mã này → trình duyệt tự mở Cowdi. <strong>Bạn mới</strong> được chọn nhận Cowdi hoặc Quay pet khởi đầu; <strong>bạn đã có tài khoản</strong> thì kết bạn ngay!</div>
               </div>
             </div>
           </div>

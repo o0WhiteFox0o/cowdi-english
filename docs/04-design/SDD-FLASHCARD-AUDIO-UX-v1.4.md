@@ -6,7 +6,7 @@
 | **Phiên bản** | `1.4` · **Cập nhật:** `2026-11-26` |
 | **Người duyệt** | Product Owner (Sonny) |
 | **Trạng thái** | `Approved — Đã chốt, sẵn sàng triển khai (chờ duyệt kế hoạch & DEC-09)` |
-| **Chuẩn tham chiếu** | IEEE 1016-2009 · Quy ước tài liệu: [DOCP-COWDI-v1.1](../00-general/DOCP-COWDI-v1.1.md) |
+| **Chuẩn tham chiếu** | IEEE 1016-2009 · Quy ước tài liệu: [DOCP-COWDI-v2.0](../00-general/DOCP-COWDI-v2.0.md) |
 | **Tài liệu nguồn & liên quan** | Gói bàn giao `cowdi-flashcard-v1.4.zip` (26/11/2026) · [SDD-LEARNING-GROUPS-v2.0.md](SDD-LEARNING-GROUPS-v2.0.md) · [RPT-FLASHCARD-SURVEY.md](../05-implementation/RPT-FLASHCARD-SURVEY.md) · [TASK-FLASHCARD-v1.4.md](../05-implementation/TASK-FLASHCARD-v1.4.md) |
 | **Demo tương tác** | [flashcard-mockups/flashcard-demo.html](flashcard-mockups/flashcard-demo.html) |
 

@@ -2,6 +2,12 @@ import pool from '../config/database.js';
 import { ARENA_CONFIG, ticketsEnforced } from '../../shared/game-config.js';
 import { ensureArenaProfile, createMatchedFriendRoom } from '../utils/arena-manager.js';
 import { loadUserPetSnapshotFromDb } from '../utils/arena-match-service.js';
+import {
+  loadPairStatsForUsers,
+  getPairStatsFromMap,
+  evaluatePair,
+  sameDevice,
+} from '../utils/arena-anti-abuse.js';
 
 const SCAN_INTERVAL_MS = 1000;
 const STATS_THROTTLE_MS = 5000;
@@ -19,8 +25,14 @@ let _lastStatsEmitAt = 0;
 let _lastStatsCount = -1;
 let _ioRef = null;
 
-function getTodayDateString(date = new Date()) {
-  return date.toISOString().split('T')[0];
+/** Chỉ dùng trong test: đưa thẳng 1 người vào hàng đợi. */
+export function enqueueForTest(entry) {
+  const now = Date.now();
+  _queue.set(Number(entry.userId), {
+    socketId: null, displayName: 'Test', lp: 0, tier: 'bronze', petSnapshot: { evolution: 0 },
+    joinedAt: now, expiresAt: now + 60000, matched: false, matching: false,
+    ...entry, userId: Number(entry.userId),
+  });
 }
 
 export function getMatchmakingStats() {
@@ -79,25 +91,13 @@ export async function scanMatchmakingQueue(io, db = pool) {
   try {
     const entries = Array.from(_queue.values()).filter((e) => !e.matched && !e.matching);
 
-    // Tải trước số trận đã đấu hôm nay để check giới hạn 2 trận/ngày (khi bật)
-    const dailyPairs = new Map();
-    if (ARENA_CONFIG.ENFORCE_DAILY_OPPONENT_LIMIT === true && entries.length >= 2) {
-      const uids = entries.map((e) => e.userId);
-      const placeholders = uids.map(() => '?').join(',');
-      const today = getTodayDateString();
+    // Tải trước thống kê cặp (2 chiều, ngày/tuần giờ VN) cho luật chống gian lận
+    let pairStats = new Map();
+    if (entries.length >= 2) {
       try {
-        const [rows] = await db.execute(
-          `SELECT challenger_id, opponent_id, COUNT(*) AS total
-           FROM arena_matches
-           WHERE challenger_id IN (${placeholders}) AND DATE(created_at) = ?
-           GROUP BY challenger_id, opponent_id`,
-          [...uids, today]
-        );
-        for (const r of rows) {
-          dailyPairs.set(`${r.challenger_id}:${r.opponent_id}`, Number(r.total || 0));
-        }
+        pairStats = await loadPairStatsForUsers(entries.map((e) => e.userId), db);
       } catch {
-        /* nếu lỗi DB tạm thời, vẫn cho phép ghép tiếp */
+        /* nếu lỗi DB tạm thời, vẫn cho phép ghép tiếp (createMatchedFriendRoom kiểm tra lại) */
       }
     }
 
@@ -114,16 +114,12 @@ export async function scanMatchmakingQueue(io, db = pool) {
         if (Math.abs(evoA - evoB) > 1) continue;
         if (Math.abs((a.lp || 0) - (b.lp || 0)) > 150) continue;
 
-        if (ARENA_CONFIG.ENFORCE_DAILY_OPPONENT_LIMIT === true) {
-          const cntAB = dailyPairs.get(`${a.userId}:${b.userId}`) || 0;
-          const cntBA = dailyPairs.get(`${b.userId}:${a.userId}`) || 0;
-          if (
-            cntAB >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT ||
-            cntBA >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT
-          ) {
-            continue;
-          }
-        }
+        // Ghép ngẫu nhiên: không ghép lại cùng cặp trong 10 phút, không ghép cặp đã hết lượt có thưởng
+        // hoặc 2 tài khoản cùng thiết bị (người chơi sẽ được ghép người khác / Ghost Bot).
+        const verdict = evaluatePair(getPairStatsFromMap(pairStats, a.userId, b.userId), {
+          sameDevice: sameDevice(a.deviceId, b.deviceId),
+        });
+        if (verdict.cooldownActive || !verdict.rewarded) continue;
 
         a.matching = true;
         b.matching = true;
@@ -213,6 +209,7 @@ export function register(io, socket) {
       _queue.set(userId, {
         userId,
         socketId: socket.id,
+        deviceId: socket.data.deviceId || null,
         displayName: userRow?.display_name || 'Người chơi Cowdi',
         lp: profile.lp || 0,
         tier: profile.tier || 'bronze',

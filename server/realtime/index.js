@@ -4,6 +4,7 @@ import { register as registerPresence } from './presence.js';
 import { register as registerInvites } from './invites.js';
 import { register as registerMatchmaking } from './matchmaking.js';
 import { register as registerFriendRoom } from './friend-room.js';
+import { sanitizeDeviceId } from '../utils/arena-anti-abuse.js';
 
 let _io = null;
 
@@ -83,6 +84,8 @@ export function attachRealtime(httpServer, options = {}) {
       if (!payload?.id) return next(new Error('unauthorized'));
       socket.data.userId = Number(payload.id);
       socket.data.user = payload;
+      // Mã thiết bị (uuid lưu localStorage) — chỉ dùng chống 2 tài khoản cùng máy đấu có thưởng
+      socket.data.deviceId = sanitizeDeviceId(socket.handshake.auth?.deviceId);
       return next();
     } catch {
       return next(new Error('unauthorized'));

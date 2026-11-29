@@ -6,6 +6,9 @@ import { generateQuizFromLesson } from '../../utils/quiz-gen';
 import PictureLesson from './PictureLesson';
 import ExamReading from './ExamReading';
 import ScreenHost from './screens/ScreenHost';
+import { mixLesson } from './screens/mixer';
+import { hashString } from './screens/seededRandom';
+import { pictureToScreenLesson, canUseMixedScreensForPicture } from './screens/pictureAdapter';
 import { isScreenSystemEnabled } from '../../data/config/screens';
 import { computeLessonResult, lessonMilk } from '../../../shared/lesson-stars';
 import Flashcard from '../../components/learn/Flashcard';
@@ -445,35 +448,53 @@ export default function LessonDetailPage() {
     recognition.continuous = false;
     recognitionRef.current = recognition;
 
+    let latestSpoken = '';
+    let scored = false;
+    const scoreNow = (text) => {
+      if (scored) return;
+      scored = true;
+      setIsRecording(false);
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      setTranscript(clean);
+      const result = scorePronunciation(expectedText, clean);
+      setSpeakResult(result);
+      if (typeof idx === 'number') {
+        setSpeakScores((prev) => {
+          const cur = prev[idx];
+          if (cur != null && cur >= result.score) return prev;
+          return { ...prev, [idx]: result.score };
+        });
+      }
+      if (result.score >= 70) {
+        play('correct');
+        emitPetAnswer(true);
+      } else if (result.score >= 40) {
+        play('click');
+      } else {
+        play('wrong');
+        emitPetAnswer(false);
+      }
+    };
+
     recognition.onresult = (event) => {
       const last = event.results[event.results.length - 1];
-      setTranscript(last[0].transcript);
-      if (last.isFinal) {
-        const finalText = last[0].transcript;
-        setTranscript(finalText);
-        const result = scorePronunciation(expectedText, finalText);
-        setSpeakResult(result);
-        if (typeof idx === 'number') {
-          setSpeakScores(prev => {
-            const cur = prev[idx];
-            // chỉ ghi điểm tốt hơn lần trước
-            if (cur != null && cur >= result.score) return prev;
-            return { ...prev, [idx]: result.score };
-          });
-        }
-        setIsRecording(false);
-        if (result.score >= 70) {
-          play('correct');
-          emitPetAnswer(true);
-        } else if (result.score >= 40) {
-          play('click');
-        } else {
-          play('wrong');
-          emitPetAnswer(false);
-        }
+      const text = String(last?.[0]?.transcript || '').trim();
+      if (text) {
+        latestSpoken = text;
+        setTranscript(text);
+      }
+      if (last?.isFinal && text) {
+        scoreNow(text);
       }
     };
     recognition.onerror = (event) => {
+      if (scored) return;
+      if (latestSpoken && event.error !== 'not-allowed' && event.error !== 'service-not-allowed') {
+        scoreNow(latestSpoken);
+        return;
+      }
+      scored = true;
       setIsRecording(false);
       if (event.error === 'no-speech') {
         setRecError('Không nghe thấy giọng nói. Hãy nói to hơn nhé!');
@@ -483,7 +504,10 @@ export default function LessonDetailPage() {
         setRecError('Lỗi nhận diện giọng nói. Vui lòng thử lại.');
       }
     };
-    recognition.onend = () => setIsRecording(false);
+    recognition.onend = () => {
+      if (!scored && latestSpoken) scoreNow(latestSpoken);
+      else setIsRecording(false);
+    };
     recognition.start();
   }, [play, emitPetAnswer]);
 
@@ -2202,13 +2226,38 @@ export default function LessonDetailPage() {
   );
   };
 
-  const useScreenSystem = isScreenSystemEnabled() && group.id !== 'beginner' && lesson.format !== 'picture';
+  // P1.3: Bài `picture` chuyển qua pictureAdapter + mixer(group='beginner');
+  // nếu đủ Màn 1 + Boss + ≥2 màn kỹ năng (toàn màn F) → chạy ScreenHost; ngược lại → PictureLesson (đã sửa P0.2, P0.3)
+  let useScreenSystem = false;
+  let screenHostLesson = lesson;
+  let screenHostGroup = group.id;
+
+  if (isScreenSystemEnabled()) {
+    if (lesson.format === 'picture') {
+      const adapted = pictureToScreenLesson(lesson);
+      const probeMix = mixLesson({
+        lesson: adapted,
+        group: 'beginner',
+        lastMix: userData?.lastMix || {},
+        config: screenConfig,
+        isTester: isScreenTester,
+        seed: hashString(`stage:${lesson.id}`),
+      });
+      if (canUseMixedScreensForPicture(probeMix)) {
+        useScreenSystem = true;
+        screenHostLesson = adapted;
+        screenHostGroup = 'beginner';
+      }
+    } else if (group.id !== 'beginner') {
+      useScreenSystem = true;
+    }
+  }
 
   if (useScreenSystem) {
     return (
       <ScreenHost
-        lesson={lesson}
-        group={group.id}
+        lesson={screenHostLesson}
+        group={screenHostGroup}
         rules={rules}
         config={screenConfig}
         isTester={isScreenTester}
@@ -2219,9 +2268,16 @@ export default function LessonDetailPage() {
     );
   }
 
-  const isMainLesson = !quizMode && lesson.format !== 'picture';
+  if (lesson.format === 'picture') {
+    return (
+      <div className="fade-in position-relative" ref={confettiRef}>
+        {renderLessonBody()}
+      </div>
+    );
+  }
+
+  const isMainLesson = !quizMode;
   const isCenteredLayout =
-    lesson.format === 'picture' ||
     quizMode ||
     ['flashcard', 'listen', 'speak', 'quiz'].includes(tab);
   const isFlashcardLayout = isMainLesson && tab === 'flashcard';

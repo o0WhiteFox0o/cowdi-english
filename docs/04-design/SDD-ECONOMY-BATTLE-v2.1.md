@@ -382,14 +382,14 @@ Migration theo kiểu idempotent như các file `server/db/migrate-*.sql` hiện
 ---
 
 ## 7. Lộ trình tính năng tiếp theo (Shop & các hệ thống khác)
-Mục "Shop tạm gác" được tách thành các giai đoạn triển khai chi tiết theo `docs/01-project-management/QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md`:
-- **GĐ2 — Mô phỏng cân bằng**: script `scripts/simulate-balance.js` gọi engine thật, ma trận 10 hệ, 7 nhóm, điều chỉnh hằng số (`docs/04-design/economy-v2/lenh-claude-code-2-can-bang-he-tuong-khac.md`).
-- **GĐ3 — Cửa hàng Giữ nhịp**: chuyển tính streak lên server theo múi giờ; 4 vật phẩm Giữ nhịp mua bằng Sữa (Khăn giữ lửa 400, Vé quay lại 300, Khế ước 7 ngày cọc 300/700/1500 hoàn ×1.5, Đồng hồ Cowdi 1000); xử lý coins và đồ cũ (`docs/04-design/economy-v2/de-xuat-vat-pham-cua-hang-v2.md`).
-- **GĐ4 — Hệ thống đồ trang trí**: bảng `owned_cosmetics`, 6 bậc, đồ mốc học tự cấp, nền và hào quang mới, khung avatar, danh hiệu (`docs/04-design/economy-v2/de-xuat-trang-tri-nen-hao-quang.md`).
-- **GĐ5 — Đấu trường**: vé đấu từ học (3/ngày + 2/bài mới + 3/unit 100%), ghép trận cấp ±1 + LP, 6 bậc, thưởng trận 8/5/2 Sữa, rương tuần, thưởng mùa có Gem, mảnh đá (`docs/04-design/economy-v2/de-xuat-dau-truong-va-qua-tang.md`).
-- **GĐ6 — Lõi gacha + thiệp mời + quay khởi đầu**: sửa `ensureInitialPet` trong `src/hooks/usePet.jsx`, thiệp mời chọn Cowdi hoặc quay khởi đầu (bể 21 pet, 50/30/13/5/2) (`docs/04-design/economy-v2/de-xuat-gacha-v2.md`).
-- **GĐ7 — Gacha đầy đủ**: vé gacha 50 Gem mua lẻ, không bảo hiểm (67/22/8/3), banner 3 tuần + pet giới hạn, Thẻ tặng pet qua `InviteSheet`, Bụi sao (`docs/04-design/economy-v2/de-xuat-gacha-v2.md`).
-- **GĐ8 — Thanh toán & gói trả phí**: Thẻ mùa học tập (30 tầng), Thẻ tháng Sữa ×1.5, gói Gem, giới hạn chi tiêu cho tài khoản nhỏ tuổi (`docs/04-design/economy-v2/lo-trinh-kiem-tien-v2.md`).
+Mục "Shop tạm gác" được tách thành các giai đoạn triển khai chi tiết theo `docs/01-project-management/PROC-ECONOMY-V2-ROLLOUT.md`:
+- **GĐ2 — Mô phỏng cân bằng**: script `scripts/simulate-balance.js` gọi engine thật, ma trận 10 hệ, 7 nhóm, điều chỉnh hằng số (`docs/04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md`).
+- **GĐ3 — Cửa hàng Giữ nhịp**: chuyển tính streak lên server theo múi giờ; 4 vật phẩm Giữ nhịp mua bằng Sữa (Khăn giữ lửa 400, Vé quay lại 300, Khế ước 7 ngày cọc 300/700/1500 hoàn ×1.5, Đồng hồ Cowdi 1000); xử lý coins và đồ cũ (`docs/04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md`).
+- **GĐ4 — Hệ thống đồ trang trí**: bảng `owned_cosmetics`, 6 bậc, đồ mốc học tự cấp, nền và hào quang mới, khung avatar, danh hiệu (`docs/04-design/economy-v2/SDD-ECONOMY-COSMETICS-v2.0.md`).
+- **GĐ5 — Đấu trường**: vé đấu từ học (3/ngày + 2/bài mới + 3/unit 100%), ghép trận cấp ±1 + LP, 6 bậc, thưởng trận 8/5/2 Sữa, rương tuần, thưởng mùa có Gem, mảnh đá (`docs/04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md`).
+- **GĐ6 — Lõi gacha + thiệp mời + quay khởi đầu**: sửa `ensureInitialPet` trong `src/hooks/usePet.jsx`, thiệp mời chọn Cowdi hoặc quay khởi đầu (bể 21 pet, 50/30/13/5/2) (`docs/04-design/economy-v2/SDD-GACHA-v2.1.md`).
+- **GĐ7 — Gacha đầy đủ**: vé gacha 50 Gem mua lẻ, không bảo hiểm (67/22/8/3), banner 3 tuần + pet giới hạn, Thẻ tặng pet qua `InviteSheet`, Bụi sao (`docs/04-design/economy-v2/SDD-GACHA-v2.1.md`).
+- **GĐ8 — Thanh toán & gói trả phí**: Thẻ mùa học tập (30 tầng), Thẻ tháng Sữa ×1.5, gói Gem, giới hạn chi tiêu cho tài khoản nhỏ tuổi (`docs/04-design/economy-v2/SDD-ECONOMY-MONETIZATION-ROADMAP-v2.0.md`).
 - **GĐ9 — Theo dõi & điều chỉnh liên tục**: dashboard và theo dõi chỉ số người dùng.
 
 **Vẫn ngoài phạm vi:**

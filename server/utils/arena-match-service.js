@@ -377,6 +377,25 @@ export async function answerArenaMatch(userId, matchId, { questionIndex, choice 
     let isCorrect;
     let timeMs;
 
+    // Chỉ nhận đúng câu đang chạy: câu đầu tiên chưa trả lời, đã được phát (served_at_ms) và còn hạn trận.
+    // Chặn trả lời trước câu chưa phát (served_at_ms = null → thời gian 200 ms → chắc chắn crit).
+    if (curQ.answered_at_ms == null) {
+      const firstUnanswered = qRows.find((r) => r.answered_at_ms == null);
+      const deadlineMs = matchRow.deadline_at ? new Date(matchRow.deadline_at).getTime() : null;
+      if (
+        !firstUnanswered ||
+        Number(firstUnanswered.question_index) !== qIdx ||
+        curQ.served_at_ms == null ||
+        (deadlineMs && nowMs > deadlineMs + NETWORK_GRACE_MS)
+      ) {
+        await conn.rollback();
+        const err = new Error('Câu hỏi không còn hiệu lực hoặc chưa tới lượt.');
+        err.status = 409;
+        err.code = 'not_current_question';
+        throw err;
+      }
+    }
+
     if (curQ.answered_at_ms != null) {
       // Idempotent nếu client gửi trùng
       isCorrect = Boolean(curQ.is_correct);
@@ -614,7 +633,10 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
     } else if (matchRow.mode === 'practice') {
       const remaining = await getPracticeMilkRemainingToday(userId, conn);
       const isWin = winner === 'challenger';
-      const rawPractice = isWin ? Math.max(15, chScore * 6) : Math.max(5, chScore * 3);
+      // Không trả lời câu nào (bỏ trận / hết hạn) thì không có Sữa luyện tập
+      const rawPractice = !hasAnyAnswer
+        ? 0
+        : (isWin ? Math.max(15, chScore * 6) : Math.max(5, chScore * 3));
       rewardMilk = Math.min(remaining, rawPractice);
       if (rewardMilk > 0) {
         await grantMilkLedger(userId, rewardMilk, 'practice', `practice:${mId}`, conn);

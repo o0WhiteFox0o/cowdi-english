@@ -5,7 +5,7 @@ description: Tiếp tục triển khai Kinh tế v2 Cowdi theo TASK.md — tìm 
 
 # Tiếp tục triển khai Kinh tế v2
 
-1. Đọc `TASK.md` và `docs/01-project-management/QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md`.
+1. Đọc `TASK.md` và `docs/01-project-management/PROC-ECONOMY-V2-ROLLOUT.md`.
 2. Áp dụng toàn bộ quy tắc trong `.agents/rules/kinh-te-v2.md`.
 3. Xác định giai đoạn tiếp theo: giai đoạn đầu tiên chưa `[x]` mà mọi giai đoạn phụ thuộc đã `[x]`. Trong giai đoạn đó, chọn việc `[~]` trước rồi việc `[ ]` đầu tiên.
 4. Nếu đây là lần đầu vào giai đoạn này: khảo sát code (không sửa) và gửi kế hoạch ngắn (việc, file sẽ đổi, migration, rủi ro, điểm cần chốt). **Dừng lại chờ người dùng trả lời "ok".**

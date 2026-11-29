@@ -1,5 +1,5 @@
 /**
- * Cấu hình tĩnh Hệ thống Màn học Đợt 1 (STD-SCREEN-SYSTEM v1.0).
+ * Cấu hình tĩnh Hệ thống Màn học Đợt 1 (SDD-SCREEN-SYSTEM v1.0).
  * Đợt 2 sẽ tải cấu hình động từ server (GET /api/screens/config); file này thành dự phòng offline.
  */
 
@@ -40,6 +40,26 @@ export const SLOT_META = {
   boss:   { label: 'Boss',   color: '#4A3420', icon: 'target' },
 };
 
+/** Mô tả màn Boss (boss_stage = { mode, label_vi }) — tên màn, KHÔNG phải tên Boss.
+ *  Mọi label_vi ≤ 10 ký tự, đồng nhất phong cách, không bao giờ bị cắt "..." trong lưới 6 màn. */
+export const BOSS_STAGE_META = {
+  'T-07': { mode: 'quiz', label_vi: 'Giải đố' },
+  'F-06': { mode: 'fog',  label_vi: 'Giải sương' },
+};
+
+export function resolveBossStage(code) {
+  return BOSS_STAGE_META[code] || BOSS_STAGE_META['F-06'];
+}
+
+/** Tên ngắn ≤ 11 ký tự cho lưới 6 ô trong StageIntro (ui/stage-intro §3, test U7). */
+export const SHORT_NAME = {
+  'T-01': 'Từ vựng',   'T-02': 'Thẻ lật',    'T-04': 'Đọc hiểu',  'T-05': 'Nghe chọn',
+  'T-06': 'Nói theo',  'T-07': 'Giải đố',    'T-08': 'Viết câu',
+  'F-01': 'Thẻ từ',    'F-02': 'Ghép chữ',   'F-03': 'Nghe từ',   'F-04': 'Qua cầu',
+  'F-05': 'Săn chữ',   'F-06': 'Giải sương', 'F-07': 'Chợ nổi',   'F-08': 'Lật cặp',
+  'F-09': 'Xếp ghe',   'F-10': 'Trò chuyện', 'F-11': 'Đúng/Sai',
+};
+
 /** 1 dòng luật chơi cố định theo mã màn cho ScreenIntro (STD 4.1) */
 export const SCREEN_PLAY_RULES = {
   'T-01': 'Nghe và xem từng từ mới của bài học nhé!',
@@ -65,8 +85,9 @@ export const SCREEN_PLAY_RULES = {
 export const SCREEN_SYSTEM_FF_KEY = 'cowdi_ff_screenSystemV1';
 
 /**
- * Đọc cờ bật/tắt screenSystemV1 (PHASE1 §9):
- * localStorage.cowdi_ff_screenSystemV1 → import.meta.env.VITE_FF_SCREEN_SYSTEM_V1 → false.
+ * Đọc cờ bật/tắt screenSystemV1 (mở công khai cho toàn bộ người dùng từ 28/11/2026):
+ * localStorage.cowdi_ff_screenSystemV1 → import.meta.env.VITE_FF_SCREEN_SYSTEM_V1 → true.
+ * Vẫn hỗ trợ đặt '0' / 'false' để quay về giao diện cũ khi cần rollback khẩn cấp (trước Đợt 4c).
  */
 export function isScreenSystemEnabled() {
   try {
@@ -79,8 +100,9 @@ export function isScreenSystemEnabled() {
   try {
     const envVal = typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FF_SCREEN_SYSTEM_V1 : undefined;
     if (envVal === '1' || envVal === 'true') return true;
+    if (envVal === '0' || envVal === 'false') return false;
   } catch { /* bỏ qua */ }
-  return false;
+  return true;
 }
 
 export function setScreenSystemEnabled(enabled) {

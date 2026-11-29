@@ -5,11 +5,18 @@ Biểu mẫu: [STP](../templates/STP-TEMPLATE.md) · [Test Report](../templates/
 
 <!-- file-index -->
 ## Tài liệu trong thư mục
-Trạng thái & phiên bản: xem [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md).
 
-- [STP-COWDI-v1.0.md](STP-COWDI-v1.0.md) — **Kế hoạch kiểm thử tổng thể, danh mục 91 test tự động, tiêu chí Go/No-Go & Defect SLA**
-- [RPT-LESSON-CONTENT-2026-11-24.md](RPT-LESSON-CONTENT-2026-11-24.md) — **Báo cáo kiểm tra nội dung 206 bài học hiện có (+ 3 bài golden v2)**
-- [balance-v2/BALANCE-REPORT-v2.md](balance-v2/BALANCE-REPORT-v2.md) — Báo cáo mô phỏng cân bằng Chiến đấu v2 (kèm 6 file CSV)
-- [RPT-EVALUATION-2026-04-24.md](RPT-EVALUATION-2026-04-24.md) — Báo cáo đánh giá dự án (24/04/2026)
-- [RPT-SCORING-2026-04-23.md](RPT-SCORING-2026-04-23.md) — Báo cáo cơ chế tính điểm (23/04/2026)
-- [STP-COWDI-v0.1.md](STP-COWDI-v0.1.md) — *(Superseded bởi `STP-COWDI-v1.0.md`)*
+> Sinh tự động từ [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md) bằng `npm run docs:update` — **sửa ở REG-DOCUMENTS, không sửa ở đây**.
+> Chữ viết tắt: [GLO-ABBREVIATIONS](../00-general/GLO-ABBREVIATIONS.md).
+
+| Loại | Tài liệu | File | Chức năng | Ver | Trạng thái |
+|---|---|---|---|---|---|
+| STP | **Kế hoạch kiểm thử tổng thể**, tiêu chí Go/No-Go | [STP-COWDI-v1.0.md](STP-COWDI-v1.0.md) | COWDI | 1.0 | Approved |
+| RPT | Kiểm tra nội dung 206 bài học (+3 bài golden) | [RPT-LESSON-CONTENT-2026-11-24.md](RPT-LESSON-CONTENT-2026-11-24.md) | LESSON | — | Approved |
+| RPT | Rà soát ngân hàng câu hỏi (2.829 câu, 0 lỗi cứng) | [RPT-QUESTION-AUDIT-2026-11-26.md](RPT-QUESTION-AUDIT-2026-11-26.md) | QUESTION | — | Approved |
+| RPT | Độ phủ dữ liệu Hệ thống Màn học (209 bài) | [RPT-SCREEN-COVERAGE-2026-11-27.md](RPT-SCREEN-COVERAGE-2026-11-27.md) | SCREEN | — | Approved |
+| RPT | **Sửa luồng mời bạn & pet khởi đầu (335/335 test PASS)** | [RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md](RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) | FRIENDS, GACHA, PET | — | Approved · chờ UAT máy thật |
+| RPT | **Sửa màn Mới học (Starter), vá Boss Legendary & F-08 + E2E 11 màn F (12/12 PASS)** | [RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md](RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md) | SCREEN, QUESTION, STORY | — | Approved |
+| RPT | **Mô phỏng cân bằng Chiến đấu v2** (+6 CSV, bảng Excel) | [balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md](balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md) · [Excel](balance-v2/ECONOMY-ELEMENT-BALANCE-SHEET-v2.xlsx) | ECONOMY | — | Approved |
+| RPT | Đánh giá dự án (24/04/2026) | [RPT-EVALUATION-2026-04-24.md](RPT-EVALUATION-2026-04-24.md) | COWDI | — | Approved |
+| RPT | Cơ chế tính điểm (23/04/2026) | [RPT-SCORING-2026-04-23.md](RPT-SCORING-2026-04-23.md) | LESSON | — | Superseded một phần bởi SDD-ECONOMY-BATTLE-v2.1 |

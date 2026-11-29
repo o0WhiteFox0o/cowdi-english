@@ -216,20 +216,23 @@ function createInMemoryP0Db(seed = {}) {
     }
 
     if (/^INSERT INTO arena_match_questions/i.test(q)) {
-      state.questions.push({
-        id: state.nextQId++,
-        match_id: Number(params[0]),
-        question_index: Number(params[1]),
-        question_json: params[2],
-        correct_index: Number(params[3]),
-        category: params[4],
-        served_at_ms: params[5],
-        answered_at_ms: null,
-        user_choice: null,
-        is_correct: null,
-        time_ms: null,
-      });
-      return [{ affectedRows: 1 }];
+      // INSERT nhiều dòng (6 tham số / dòng)
+      for (let k = 0; k + 5 < params.length; k += 6) {
+        state.questions.push({
+          id: state.nextQId++,
+          match_id: Number(params[k]),
+          question_index: Number(params[k + 1]),
+          question_json: params[k + 2],
+          correct_index: Number(params[k + 3]),
+          category: params[k + 4],
+          served_at_ms: params[k + 5],
+          answered_at_ms: null,
+          user_choice: null,
+          is_correct: null,
+          time_ms: null,
+        });
+      }
+      return [{ affectedRows: Math.floor(params.length / 6) }];
     }
 
     if (/^SELECT \* FROM arena_matches WHERE id = \?/i.test(q)) {
@@ -406,8 +409,9 @@ test('P0-T8: Mini game (practice) qua trần 120 Sữa/ngày -> server ngừng c
   const started = await startArenaMatch(1, { mode: 'practice' }, db);
   // Trả lời đúng 10 câu
   const qRows = db.state.questions.filter((q) => q.match_id === started.matchId);
-  for (const q of qRows) {
-    await answerArenaMatch(1, started.matchId, { questionIndex: q.question_index, choice: q.correct_index }, db);
+  for (const q of qRows.sort((a, b) => a.question_index - b.question_index)) {
+    const a = await answerArenaMatch(1, started.matchId, { questionIndex: q.question_index, choice: q.correct_index }, db);
+    if (a.finished) break; // Luyện tập kết thúc khi một bên hết máu
   }
   const fin = await finishArenaMatch(1, started.matchId, db);
   assert.ok(fin.rewardMilk <= 5, `Expected <= 5 milk remaining under 120 cap, got ${fin.rewardMilk}`);
@@ -469,4 +473,30 @@ test('P0-T10: Migration P0 bảo toàn số dư Sữa cũ của người dùng &
   const botAns = generateBotAnswers(10, 'master');
   assert.equal(botAns.length, 10);
   assert.ok(botAns.every((a) => typeof a.correct === 'boolean' && a.timeMs >= 2500));
+});
+
+test('P0-T11: /answer câu chưa phát (nhảy cóc) -> 409 not_current_question; trả lời đúng thứ tự vẫn được', async () => {
+  const db = createInMemoryP0Db();
+  const started = await startArenaMatch(1, { mode: 'ranked' }, db);
+  const qRows = db.state.questions.filter((q) => q.match_id === started.matchId);
+  const q2 = qRows.find((q) => q.question_index === 2);
+
+  await assert.rejects(
+    () => answerArenaMatch(1, started.matchId, { questionIndex: 2, choice: q2.correct_index }, db),
+    (err) => err.code === 'not_current_question' && err.status === 409,
+  );
+
+  const q0 = qRows.find((q) => q.question_index === 0);
+  const ans0 = await answerArenaMatch(1, started.matchId, { questionIndex: 0, choice: q0.correct_index }, db);
+  assert.equal(ans0.correct, true);
+  // Gửi lại câu 0 (mạng chập) vẫn idempotent
+  const again = await answerArenaMatch(1, started.matchId, { questionIndex: 0, choice: 3 }, db);
+  assert.equal(again.correct, true);
+});
+
+test('P0-T12: Luyện tập bỏ trận không trả lời câu nào -> 0 Sữa', async () => {
+  const db = createInMemoryP0Db();
+  const started = await startArenaMatch(1, { mode: 'practice' }, db);
+  const fin = await finishArenaMatch(1, started.matchId, db);
+  assert.equal(fin.rewardMilk, 0);
 });

@@ -1,7 +1,7 @@
 # RPT-SCREEN-SYSTEM-SURVEY — Báo cáo Khảo sát Mã nguồn Bước 0 (Hệ thống Màn học 4 Đợt)
 
 > **Ngày khảo sát:** 2026-11-27 · **Nhánh nền kiểm tra:** `main` tại commit `74535c1`  
-> **Chuẩn gốc:** [STD-SCREEN-SYSTEM-v1.0.md](../04-design/STD-SCREEN-SYSTEM-v1.0.md) · **Gói đặc tả:** [screen-system/README.md](screen-system/README.md) (`PHASE1`–`PHASE4`)  
+> **Chuẩn gốc:** [SDD-SCREEN-SYSTEM-v1.0.md](../04-design/SDD-SCREEN-SYSTEM-v1.0.md) · **Gói đặc tả:** [screen-system/README.md](screen-system/README.md) (`PHASE1`–`PHASE4`)  
 > **Mục tiêu:** Đối chiếu thực tế mã nguồn hiện hành với các yêu cầu Bước 0 của Đợt 1–4, phát hiện các điểm lệch / rủi ro kỹ thuật và tài liệu còn thiếu trước khi bắt tay viết code.
 
 ---
@@ -67,9 +67,9 @@ So với danh mục mục 2 của [screen-system/README.md](screen-system/README
 | `PET-DIRECTOR-INTEGRATION.md` | Có bản tương đương: [SDD-PET-DIRECTOR-v1.1.md](../04-design/SDD-PET-DIRECTOR-v1.1.md) | Đủ thông tin |
 | `GEMINI-FLASHCARD-AUDIO-UX.md` | Có bản tương đương: [SDD-FLASHCARD-AUDIO-UX-v1.4.md](../04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md) | Đủ thông tin |
 | `GEMINI-LEARNING-GROUPS.md` | Có bản tương đương: [SDD-LEARNING-GROUPS-v2.0.md](../04-design/SDD-LEARNING-GROUPS-v2.0.md) | Đủ thông tin |
-| `STD-LESSON-CONTENT-v1.0.md` & `MAP-CURRENT-UI.md` | Đã có trong `docs/05-implementation/content/` | Đủ thông tin |
-| `COWDI-AI-PROMPT-BLOCKS.md` | Có một phần tại `docs/05-implementation/art/prompts/AI_PROMPT_BLOCKS.md` | Đợt 3–4 (nếu có thêm block câu dẫn thì cần bổ sung) |
-| **`STD-LEARNING-UX-v1.0.md`** | **Chưa có trong repo** | Đợt 1–4 (hiện các quy tắc chính P0/P1/P4 đã được trích dẫn khá rõ trong `STD-SCREEN-SYSTEM` & `PHASE1`) |
+| `STD-LESSON-CONTENT-v1.0.md` & `GDE-LESSON-UI-MAPPING.md` | Đã có trong `docs/05-implementation/content/` | Đủ thông tin |
+| `COWDI-AI-PROMPT-BLOCKS.md` | Có một phần tại `docs/05-implementation/art/prompts/PROMPT-ART-BLOCKS.md` | Đợt 3–4 (nếu có thêm block câu dẫn thì cần bổ sung) |
+| **`STD-LEARNING-UX-v1.0.md`** | **Chưa có trong repo** | Đợt 1–4 (hiện các quy tắc chính P0/P1/P4 đã được trích dẫn khá rõ trong `SDD-SCREEN-SYSTEM` & `PHASE1`) |
 | **`AUDIT-LEARNING-UX-2026-11-27.md`** | **Chưa có trong repo** | Đợt 1 (chi tiết A1–A3 & A5 câu template — đã xác định lỗi cốt lõi trong `speech.js`/`LessonDetailPage.jsx`, nhưng nếu PO có file này nên bổ sung để khớp 100% tiêu chí A5) |
 | **`STORY-BIBLE-IMPLEMENTATION.md`** | **Chưa có trong repo** | **Chặn Đợt 3–4**: cần danh sách `UNIT_REGION` (BD, TG, VS...), `HUMAN_CAST` (Ông Tư, v.v.), và `BOSS_TINT` |
 | **`AUDIO-DESIGN-BIBLE.md`** | **Chưa có trong repo** | Đợt 3–4: mapping SFX đúng/sai/combo/sao tăng dần |

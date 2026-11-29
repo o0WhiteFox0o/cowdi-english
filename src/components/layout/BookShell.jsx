@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo, createContext, useContext } from 'react';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useUser } from '../../hooks/useUser';
 import { useAuth } from '../../hooks/useAuth';
@@ -10,12 +10,21 @@ import { COWDI_MESSAGES } from '../../data/config/messages';
 import InviteSheet from '../../features/invite/InviteSheet';
 import Icon from '../Icon';
 import { EmojiText } from '../Emoji';
+import {
+  ME_PATHS,
+  matchesPathList,
+  resolveActiveMobileTab,
+  isLessonFocusRoute,
+} from './navRoutes';
 
-/* ── Route groups for highlighting the active tab/section ── */
-const LEARN_PATHS    = ['/', '/learning-path', '/placement', '/lessons', '/vocabulary'];
-const PRACTICE_PATHS = ['/practice', '/review', '/mini-games', '/duel', '/typing'];
-const PET_PATHS      = ['/pet', '/collection', '/shop'];
-const ME_PATHS       = ['/overview', '/progress', '/friends', '/student-ranking', '/leaderboard', '/account', '/admin'];
+const FocusModeContext = createContext({
+  isFocusMode: false,
+  setFocusMode: () => {},
+});
+
+export function useFocusMode() {
+  return useContext(FocusModeContext);
+}
 
 /* Desktop nav — chỉ giữ mục dùng thường xuyên; mục ít dùng chuyển vào popup "Thêm" */
 const TAB_GROUPS = [
@@ -164,7 +173,30 @@ export default function BookShell({ children }) {
   const avatarUrl = user?.avatar_url;
   const displayName = user?.display_name || 'Khách';
 
-  const isIn = (paths) => paths.some((p) => pathname === p || pathname.startsWith(p + '/'));
+  const isIn = (paths) => matchesPathList(pathname, paths);
+  const activeMobileTab = resolveActiveMobileTab(pathname);
+
+  /* Focus mode (P0.3 / STD-LEARNING-UX P2): ẩn header tiền tệ, bottom nav, nút 🎁 trên route bài học và Kiểm tra Unit */
+  const [manualFocusMode, setManualFocusMode] = useState(false);
+  const routeFocusMode = isLessonFocusRoute(pathname);
+  const isFocusMode = routeFocusMode || manualFocusMode;
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    if (isFocusMode) {
+      document.body.dataset.focusMode = 'true';
+    } else {
+      delete document.body.dataset.focusMode;
+    }
+    return () => {
+      delete document.body.dataset.focusMode;
+    };
+  }, [isFocusMode]);
+
+  const focusCtxValue = useMemo(
+    () => ({ isFocusMode, setFocusMode: setManualFocusMode }),
+    [isFocusMode],
+  );
 
   /* Daily tip — stable for the day */
   const tip = useMemo(() => {
@@ -213,8 +245,10 @@ export default function BookShell({ children }) {
   };
 
   return (
-    <div className="book-shell">
-      {/* ═══════════ Mobile top bar (< 992px) ═══════════ */}
+    <FocusModeContext.Provider value={focusCtxValue}>
+    <div className={`book-shell${isFocusMode ? ' book-shell--focus' : ''}`}>
+      {/* ═══════════ Mobile top bar (< 992px) — ẩn ở Focus mode (P0.3) ═══════════ */}
+      {!isFocusMode && (
       <header className="book-mobile-top">
         <Link to="/" className="book-mobile-brand">
           <img src="/assets/images/logo/MiniLogoCowdi.svg" alt="" />
@@ -257,12 +291,18 @@ export default function BookShell({ children }) {
           )}
         </div>
       </header>
+      )}
 
       <div className="book">
-        <span className="book-corner tl" /><span className="book-corner tr" />
-        <span className="book-corner bl" /><span className="book-corner br" />
+        {!isFocusMode && (
+          <>
+            <span className="book-corner tl" /><span className="book-corner tr" />
+            <span className="book-corner bl" /><span className="book-corner br" />
+          </>
+        )}
 
         {/* ═══════════ Left page — nav (≥ 992px) ═══════════ */}
+        {!isFocusMode && (
         <aside className="book-side">
           <Link to="/" className="book-plaque text-decoration-none">
             <img src="/assets/images/logo/MiniLogoCowdi.svg" alt="" />
@@ -380,14 +420,18 @@ export default function BookShell({ children }) {
             </button>
           </div>
         </aside>
+        )}
 
         {/* Spiral binding */}
+        {!isFocusMode && (
         <div className="book-rings" aria-hidden="true">
           {Array.from({ length: 7 }, (_, i) => <span key={i} className="book-ring" />)}
         </div>
+        )}
 
         {/* ═══════════ Right page — graph paper ═══════════ */}
         <section className="book-page">
+          {!isFocusMode && (
           <div className="book-page-top">
             <div className="book-hud">
               <span className="book-pill" title="Chuỗi ngày học liên tiếp">
@@ -448,19 +492,23 @@ export default function BookShell({ children }) {
               </button>
             </div>
           </div>
+          )}
 
           <div className="book-content">{children}</div>
-          <div className="book-page-curl" />
+          {!isFocusMode && <div className="book-page-curl" />}
 
+          {!isFocusMode && (
           <div className="book-ribbons" aria-hidden="true">
             <Link to="/learning-path" className="book-ribbon teal" title="Lộ trình học" tabIndex={-1}><Icon name="star" size={20} /></Link>
             <Link to="/pet" className="book-ribbon pink" title="Pet của tôi" tabIndex={-1}><Icon name="heart" size={20} /></Link>
             <Link to="/collection" className="book-ribbon yellow" title="Cowdi Dex" tabIndex={-1}><Icon name="ui_dex" size={20} /></Link>
           </div>
+          )}
         </section>
       </div>
 
-      {/* ═══════════ Mobile bottom tabs (< 992px) ═══════════ */}
+      {/* ═══════════ Mobile bottom tabs (< 992px) — đúng 1 tab active (B6), ẩn ở Focus mode (B5) ═══════════ */}
+      {!isFocusMode && (
       <nav className="book-bottom-nav" aria-label="Điều hướng di động" ref={popupRef}>
         {openTab && mobileMenus[openTab] && (
           <div className="bottom-popup-menu">
@@ -489,27 +537,48 @@ export default function BookShell({ children }) {
           </div>
         )}
 
-        <NavLink to="/" end className={({ isActive }) => `book-bottom-tab ${isActive ? 'active' : ''}`} onClick={() => setOpenTab(null)}>
+        <Link
+          to="/"
+          className={`book-bottom-tab ${activeMobileTab === 'path' ? 'active' : ''}`}
+          aria-current={activeMobileTab === 'path' ? 'page' : undefined}
+          onClick={() => setOpenTab(null)}
+        >
           <span className="book-bottom-tab-icon"><Icon name="road" size={28} /></span>
           <span>Lộ trình</span>
-        </NavLink>
-        <button type="button" className={`book-bottom-tab ${isIn(LEARN_PATHS) ? 'active' : ''} ${openTab === 'learn' ? 'open' : ''}`}
-          onClick={() => handleTabTap('learn')}>
+        </Link>
+        <button
+          type="button"
+          className={`book-bottom-tab ${activeMobileTab === 'learn' ? 'active' : ''} ${openTab === 'learn' ? 'open' : ''}`}
+          aria-current={activeMobileTab === 'learn' ? 'page' : undefined}
+          onClick={() => handleTabTap('learn')}
+        >
           <span className="book-bottom-tab-icon"><Icon name="book" size={28} /></span>
           <span>Học</span>
         </button>
-        <button type="button" className={`book-bottom-tab ${isIn(PRACTICE_PATHS) ? 'active' : ''} ${openTab === 'practice' ? 'open' : ''}`}
-          onClick={() => handleTabTap('practice')}>
+        <button
+          type="button"
+          className={`book-bottom-tab ${activeMobileTab === 'practice' ? 'active' : ''} ${openTab === 'practice' ? 'open' : ''}`}
+          aria-current={activeMobileTab === 'practice' ? 'page' : undefined}
+          onClick={() => handleTabTap('practice')}
+        >
           <span className="book-bottom-tab-icon"><Icon name="dumbbell" size={28} /></span>
           <span>Luyện</span>
         </button>
-        <button type="button" className={`book-bottom-tab ${isIn(PET_PATHS) ? 'active' : ''} ${openTab === 'pet' ? 'open' : ''}`}
-          onClick={() => handleTabTap('pet')}>
+        <button
+          type="button"
+          className={`book-bottom-tab ${activeMobileTab === 'pet' ? 'active' : ''} ${openTab === 'pet' ? 'open' : ''}`}
+          aria-current={activeMobileTab === 'pet' ? 'page' : undefined}
+          onClick={() => handleTabTap('pet')}
+        >
           <span className="book-bottom-tab-icon"><img src={petImg} alt="" /></span>
           <span>Pet</span>
         </button>
-        <button type="button" className={`book-bottom-tab ${isIn(ME_PATHS) ? 'active' : ''} ${openTab === 'me' ? 'open' : ''}`}
-          onClick={() => handleTabTap('me')}>
+        <button
+          type="button"
+          className={`book-bottom-tab ${activeMobileTab === 'me' ? 'active' : ''} ${openTab === 'me' ? 'open' : ''}`}
+          aria-current={activeMobileTab === 'me' ? 'page' : undefined}
+          onClick={() => handleTabTap('me')}
+        >
           <span className="book-bottom-tab-icon">
             {avatarUrl
               ? <img src={avatarUrl} alt="" className="rounded-circle" referrerPolicy="no-referrer" />
@@ -518,9 +587,10 @@ export default function BookShell({ children }) {
           <span>Tôi</span>
         </button>
       </nav>
+      )}
 
-      {/* Floating invite button (mobile, logged in) */}
-      {user && (
+      {/* Floating invite button (mobile, logged in) — ẩn ở Focus mode (B5) */}
+      {user && !isFocusMode && (
         <button type="button" onClick={() => setInviteOpen(true)} className="d-lg-none cowdi-invite-fab"
           aria-label="Mời bạn học cùng" title="Mời bạn học cùng">
           <Icon name="gift" size={28} />
@@ -529,6 +599,7 @@ export default function BookShell({ children }) {
 
       <InviteSheet open={inviteOpen} onClose={() => setInviteOpen(false)} />
     </div>
+    </FocusModeContext.Provider>
   );
 }
 

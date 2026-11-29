@@ -95,9 +95,10 @@ export const INVITE_REWARDS = deepFreeze({
   RECEIVER_MILK: 500,
   TICKETS_MAX_PER_MONTH: 3,
   ANTI_FRAUD_HOURS: 24,
-  DAILY_INVITE_LIMIT: 5,
-  WEEKLY_INVITE_LIMIT: 20,
-  EXPIRY_DAYS: 7,
+  // D1 (29/11/2026): bỏ giới hạn số lượt mời; mã cá nhân không hết hạn,
+  // thiệp có lời nhắn hết hạn sau 30 ngày (CARD_EXPIRY_DAYS).
+  CARD_EXPIRY_DAYS: 30,
+  NEW_ACCOUNT_MAX_AGE_DAYS: 7,
   MILESTONES: [
     { count: 3,  tickets: 1, titleId: 'title_invite_guide',      titleVi: 'Người dẫn đường' },
     { count: 5,  tickets: 1, titleId: null,                      titleVi: null },
@@ -424,6 +425,20 @@ export const ARENA_CONFIG = deepFreeze({
   // Chống lạm dụng
   MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT: 2,
   ENFORCE_DAILY_OPPONENT_LIMIT: true, // Đã mở lại giới hạn 2 trận/ngày với cùng đối thủ
+  // Chống gian lận cặp đấu thật (xem server/utils/arena-anti-abuse.js)
+  ANTI_ABUSE: {
+    PAIR_COOLDOWN_MS: 10 * 60 * 1000, // 10 phút mới ghép ngẫu nhiên lại cùng 1 cặp
+    PAIR_MAX_REWARDED_PER_DAY: 2,     // tối đa 2 trận có thưởng/ngày/cặp (2 chiều)
+    PAIR_MAX_REWARDED_PER_WEEK: 6,    // tối đa 6 trận có thưởng/tuần/cặp
+    SECOND_MATCH_RATIO: 0.5,          // trận có thưởng thứ 2 trong ngày: 50% LP & Sữa
+    MIN_OPP_ANSWERED: 5,              // thắng chỉ có thưởng khi đối thủ trả lời ≥5 câu...
+    MIN_OPP_CORRECT: 3,               // ...hoặc đúng ≥3 câu
+    NEW_ACCOUNT_MIN_DAYS: 3,          // tài khoản < 3 ngày...
+    NEW_ACCOUNT_MIN_LESSONS: 3,       // ...hoặc < 3 bài học: thắng chỉ tính như thắng bot
+    NEW_ACCOUNT_RATIO: 0.5,
+    SUSPICIOUS_MIN_MATCHES_PER_WEEK: 10, // admin: cặp >10 trận/tuần...
+    SUSPICIOUS_WIN_SKEW: 0.8,            // ...và 1 bên thắng ≥80% → nghi vấn
+  },
   // Cỏ ba lá
   CLOVER: {
     MAX_DAILY_GIVE: 5,

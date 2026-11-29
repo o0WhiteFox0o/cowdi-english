@@ -53,35 +53,33 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
     }
   }, [authFetch]);
 
-  const createInvite = useCallback(async (msg) => {
+  // Mã mời cá nhân: dùng được cho nhiều người mới, không hết hạn (GEMINI-INVITE-STARTER-FIX §3.1)
+  const loadPersonalInvite = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       const deviceId = getDeviceId();
-      const res = await authFetch('/api/invites', {
-        method: 'POST',
+      const res = await authFetch('/api/invites/mine/personal', {
         headers: deviceId ? { 'X-Device-Id': deviceId } : {},
-        body: JSON.stringify({ pet_species: 'cowdi', message: msg || null, deviceId }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.error || `Lỗi ${res.status}`);
       }
       setInvite(data);
-      loadStats();
     } catch (err) {
-      setError(err.message || 'Không tạo được thiệp');
+      setError(err.message || 'Không lấy được mã mời');
     } finally {
       setLoading(false);
     }
-  }, [authFetch, loadStats]);
+  }, [authFetch]);
 
   useEffect(() => {
     if (open && token && !triedRef.current) {
       triedRef.current = true;
       if (prefilledMessage) setMessage(prefilledMessage);
       loadStats();
-      createInvite(prefilledMessage || '');
+      loadPersonalInvite();
     }
     if (!open) {
       triedRef.current = false;
@@ -92,7 +90,7 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
       setCopied(false);
       setQrFull(false);
     }
-  }, [open, token, createInvite, loadStats, prefilledMessage]);
+  }, [open, token, loadPersonalInvite, loadStats, prefilledMessage]);
 
   if (!open) return null;
 
@@ -178,7 +176,7 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
               <button className="btn btn-sm btn-light" onClick={onClose} aria-label="Đóng">✕</button>
             </div>
             <p className="text-muted small mb-2">
-              Gửi link/QR cho bạn mới — khi bạn học thật 3 bài (trong ít nhất 2 ngày), bạn nhận 💎 +3 Gem và bạn mới nhận 🥛 +500 Sữa!
+              Một mã/QR dùng được cho nhiều bạn mới — mỗi bạn được chọn 🐮 Nhận Cowdi hoặc 🎰 Quay pet khởi đầu. Khi bạn mới học thật 3 bài (trong ít nhất 2 ngày), bạn nhận 💎 +3 Gem và bạn mới nhận 🥛 +500 Sữa!
             </p>
             <div className="alert alert-light border small py-2 px-3 mb-3">
               💡 Mời bạn cùng lớp hoặc cùng mục tiêu học để gặp nhau trên lộ trình.
@@ -199,7 +197,7 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
                       <button
                         type="button"
                         className="btn btn-sm btn-warning"
-                        onClick={() => { triedRef.current = true; createInvite(''); }}
+                        onClick={() => { triedRef.current = true; loadPersonalInvite(); }}
                         disabled={loading}
                       >
                         <Icon name="refresh" size={14} /> Thử lại
@@ -241,8 +239,8 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
                     value={message}
                     maxLength={200}
                     onChange={(e) => setMessage(e.target.value)}
-                    disabled={!invite}
                   />
+                  <div className="form-text small">Lời nhắn được gửi kèm link và in lên ảnh thiệp.</div>
                 </div>
 
                 {/* Action buttons */}
@@ -329,7 +327,7 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
             )}
 
             <p className="text-muted small text-center mt-2 mb-0">
-              <Icon name="clock" size={14} /> Thiệp hết hạn sau 7 ngày · Chỉ dành cho tài khoản mới
+              ♾️ Mã mời không hết hạn · Quà pet chỉ dành cho tài khoản mới · Thưởng tối đa 10 bạn/tháng
             </p>
 
             <canvas ref={canvasRef} style={{ display: 'none' }} />

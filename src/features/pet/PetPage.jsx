@@ -43,7 +43,7 @@ const ROOM_BACKGROUND_STYLES = {
 
 export default function PetPage() {
   useSEO(SEO_CONFIGS['/pet']);
-  const { petData, getActivePetWithDecay, feedPet, renamePet, useFood, completeDailyQuest, addCoins, evolvePet } = usePet();
+  const { petData, getActivePetWithDecay, feedPet, renamePet, useFood, completeDailyQuest, addCoins, evolvePet, starterState, resolveStarter } = usePet();
   const { userData, refreshWallet } = useUser();
   const { user, authFetch } = useAuth();
   const [serverCosmetics, setServerCosmetics] = useState({ map: {}, overrides: null });
@@ -171,6 +171,10 @@ export default function PetPage() {
   }
 
   if (!activePet || !species) {
+    const emptyCollection = Object.keys(petData.collection || {}).length === 0;
+    if (user && emptyCollection) {
+      return <FirstPetScreen starterState={starterState} onRetry={() => resolveStarter()} />;
+    }
     return (
       <div className="text-center py-5 fade-in">
         <div style={{ fontSize: '5rem' }} className="emoji-big"><Icon name="egg" size={96} /></div>
@@ -647,6 +651,46 @@ export default function PetPage() {
         onClose={() => setShareOpen(false)}
         prefilledMessage={sharePrefill}
       />
+    </div>
+  );
+}
+
+
+// Bộ sưu tập rỗng (người mới): không treo "Đang tải pet..." mà cho chọn pet đầu tiên
+function FirstPetScreen({ starterState, onRetry }) {
+  const status = starterState?.status || 'idle';
+  const pendingInvite = starterState?.pendingInvite;
+  return (
+    <div className="text-center py-5 fade-in" style={{ maxWidth: 420, margin: '0 auto' }}>
+      <div style={{ fontSize: '5rem' }} className="emoji-big"><Icon name="egg" size={96} /></div>
+      <h2 className="fw-bold mt-3">Chọn pet đầu tiên</h2>
+      {status === 'pending' && pendingInvite ? (
+        <>
+          <p className="text-muted">Bạn có quà pet khởi đầu từ lời mời của bạn bè: nhận Cowdi hoặc quay 1 lượt miễn phí.</p>
+          <Link to={`/i/${pendingInvite}`} className="btn btn-cowdi-primary btn-lg w-100">
+            🎁 Chọn pet đầu tiên →
+          </Link>
+        </>
+      ) : status === 'error' ? (
+        <>
+          <p className="text-muted">{starterState?.error || 'Không tải được pet.'}</p>
+          <button type="button" className="btn btn-cowdi-primary btn-lg w-100" onClick={onRetry}>
+            <Icon name="refresh" size={18} /> Thử lại
+          </button>
+        </>
+      ) : status === 'checking' ? (
+        <>
+          <div className="spinner-border text-cowdi-primary my-3" role="status" />
+          <p className="text-muted">Đang chuẩn bị pet cho bạn...</p>
+        </>
+      ) : (
+        <>
+          <p className="text-muted">Bạn chưa có pet nào.</p>
+          <button type="button" className="btn btn-cowdi-primary btn-lg w-100" onClick={onRetry}>
+            🐮 Nhận Cowdi
+          </button>
+        </>
+      )}
     </div>
   );
 }

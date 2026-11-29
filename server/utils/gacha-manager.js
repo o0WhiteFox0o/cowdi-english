@@ -13,6 +13,7 @@ import {
   isPetImageComplete,
 } from '../../shared/game-config.js';
 import { getWallet } from './wallet.js';
+import { getUserClaim, parsePetData, stripAutoCowdi } from './invite-claims.js';
 
 function cryptoRng() {
   return crypto.randomInt(0, 1_000_000) / 1_000_000;
@@ -221,18 +222,12 @@ function buildNewPetInstance(speciesId, source = 'gacha') {
   };
 }
 
-function parsePetData(raw) {
-  if (!raw) return { activePetId: null, collection: {}, ownedItems: [] };
-  if (typeof raw === 'string') {
-    try { return JSON.parse(raw); } catch { return { activePetId: null, collection: {}, ownedItems: [] }; }
-  }
-  return { ...raw };
-}
-
 /**
- * Cấp pet khởi đầu cho người mới nhận thiệp mời (chọn Cowdi hoặc Quay pet).
+ * Cấp pet khởi đầu cho người mới nhận lời mời (chọn Cowdi hoặc Quay pet).
+ * - Chọn Quay: xoá Cowdi tự tạo chưa nuôi (nếu chỉ có nó), khoá starter_locked = 'pull'.
+ * - Ghi lựa chọn vào invite_claims (claimId) — bảng invites không còn giữ trạng thái nhận.
  */
-export async function claimInviteStarter({ userId, code, starterChoice = 'cowdi', db = pool }) {
+export async function claimInviteStarter({ userId, code, claimId = null, starterChoice = 'cowdi', db = pool }) {
   await ensureGachaSchema(db);
   const choice = starterChoice === 'pull' ? 'pull' : 'cowdi';
 
@@ -240,7 +235,7 @@ export async function claimInviteStarter({ userId, code, starterChoice = 'cowdi'
     'SELECT pet_data FROM user_progress WHERE user_id = ?',
     [userId]
   );
-  const petData = parsePetData(prog?.pet_data);
+  let petData = parsePetData(prog?.pet_data);
   if (!petData.collection || typeof petData.collection !== 'object') {
     petData.collection = {};
   }
@@ -248,8 +243,12 @@ export async function claimInviteStarter({ userId, code, starterChoice = 'cowdi'
   let speciesId = 'cowdi';
   let rarity = 'starter';
   let label = 'Cowdi';
+  let removedAutoCowdi = [];
 
   if (choice === 'pull') {
+    const stripped = stripAutoCowdi(petData);
+    petData = stripped.petData;
+    removedAutoCowdi = stripped.removed;
     const rolled = rollStarterPet();
     speciesId = rolled.speciesId;
     rarity = rolled.rarity;
@@ -283,10 +282,19 @@ export async function claimInviteStarter({ userId, code, starterChoice = 'cowdi'
     );
   }
 
-  await db.execute(
-    'UPDATE invites SET starter_choice = ?, starter_species = ? WHERE code = ?',
-    [choice, speciesId, code]
-  );
+  if (choice === 'pull') {
+    await db.execute(
+      "UPDATE user_progress SET starter_locked = 'pull' WHERE user_id = ?",
+      [userId]
+    );
+  }
+
+  if (claimId) {
+    await db.execute(
+      'UPDATE invite_claims SET starter_choice = ?, starter_species = ? WHERE id = ?',
+      [choice, speciesId, claimId]
+    );
+  }
 
   if (choice === 'pull') {
     await db.execute(
@@ -298,13 +306,133 @@ export async function claimInviteStarter({ userId, code, starterChoice = 'cowdi'
 
   return {
     choice,
+    code,
     speciesId,
     rarity,
     label,
     instanceId,
     pet,
+    petData,
+    removedAutoCowdi,
     accessoryGranted: choice === 'cowdi' ? GACHA_CONFIG.FIRST_FRIEND_SCARF_NAME : null,
   };
+}
+
+async function readPetData(userId, db) {
+  const [[prog]] = await db.execute('SELECT pet_data FROM user_progress WHERE user_id = ?', [userId]);
+  return parsePetData(prog?.pet_data);
+}
+
+async function alreadyChosenResult(claim, userId, db) {
+  const petData = await readPetData(userId, db);
+  const instanceId = Object.keys(petData.collection || {}).find(
+    (id) => petData.collection[id]?.speciesId === claim.starter_species
+  ) || petData.activePetId || null;
+  return {
+    ok: true,
+    already: true,
+    starter: {
+      choice: claim.starter_choice,
+      code: claim.code,
+      speciesId: claim.starter_species || null,
+      instanceId,
+      pet: instanceId ? petData.collection?.[instanceId] || null : null,
+      accessoryGranted: claim.starter_choice === 'cowdi' ? GACHA_CONFIG.FIRST_FRIEND_SCARF_NAME : null,
+    },
+    petData,
+  };
+}
+
+/**
+ * POST /api/starter/choose — chọn pet khởi đầu cho claim đang chờ.
+ * Idempotent: gọi lại (bấm 2 lần / F5) trả kết quả cũ, không quay lần 2.
+ */
+export async function chooseInviteStarter({ userId, choice, db = pool }) {
+  if (choice !== 'cowdi' && choice !== 'pull') {
+    return { ok: false, status: 400, error: 'Lựa chọn không hợp lệ.' };
+  }
+  let claim = await getUserClaim(userId, db);
+  if (!claim) {
+    return { ok: false, status: 404, error: 'Bạn chưa nhận lời mời nào.' };
+  }
+  if (claim.starter_choice === 'pending') {
+    return { ok: false, status: 409, error: 'Đang xử lý lựa chọn của bạn, thử lại sau giây lát.' };
+  }
+  if (claim.starter_choice) {
+    return alreadyChosenResult(claim, userId, db);
+  }
+
+  // Khoá nguyên tử để 2 request đồng thời không quay 2 lần
+  const [lock] = await db.execute(
+    "UPDATE invite_claims SET starter_choice = 'pending' WHERE id = ? AND starter_choice IS NULL",
+    [claim.id]
+  );
+  if (!lock || lock.affectedRows !== 1) {
+    claim = await getUserClaim(userId, db);
+    if (claim?.starter_choice && claim.starter_choice !== 'pending') {
+      return alreadyChosenResult(claim, userId, db);
+    }
+    return { ok: false, status: 409, error: 'Đang xử lý lựa chọn của bạn, thử lại sau giây lát.' };
+  }
+
+  try {
+    const starter = await claimInviteStarter({
+      userId,
+      code: claim.code,
+      claimId: claim.id,
+      starterChoice: choice,
+      db,
+    });
+    const { petData, ...starterPublic } = starter;
+    return { ok: true, already: false, starter: starterPublic, petData };
+  } catch (err) {
+    await db.execute(
+      "UPDATE invite_claims SET starter_choice = NULL WHERE id = ? AND starter_choice = 'pending'",
+      [claim.id]
+    ).catch(() => {});
+    throw err;
+  }
+}
+
+/**
+ * POST /api/starter/default — cấp Cowdi cho người tự đăng ký (D3).
+ * Chỉ cấp khi bộ sưu tập rỗng và không có claim đang chờ chọn. Idempotent.
+ */
+export async function grantDefaultStarter({ userId, db = pool }) {
+  const claim = await getUserClaim(userId, db);
+  if (claim && !claim.starter_choice) {
+    return {
+      ok: false,
+      status: 409,
+      error: 'Bạn đang có lượt chọn pet khởi đầu từ lời mời.',
+      pendingInvite: claim.code,
+    };
+  }
+  const [[prog]] = await db.execute(
+    'SELECT pet_data, starter_locked FROM user_progress WHERE user_id = ?',
+    [userId]
+  );
+  const petData = parsePetData(prog?.pet_data);
+  if (!petData.collection || typeof petData.collection !== 'object') petData.collection = {};
+  if (Object.keys(petData.collection).length > 0) {
+    return { ok: true, already: true, petData };
+  }
+  if (prog?.starter_locked === 'pull') {
+    return { ok: false, status: 409, error: 'Tài khoản đã chọn Quay pet khởi đầu nên không nhận Cowdi.' };
+  }
+
+  const { instanceId, pet } = buildNewPetInstance('cowdi', 'starter');
+  pet.customName = 'Cowdi';
+  petData.collection[instanceId] = pet;
+  petData.activePetId = instanceId;
+  if (!Array.isArray(petData.ownedItems)) petData.ownedItems = [];
+
+  if (prog) {
+    await db.execute('UPDATE user_progress SET pet_data = ? WHERE user_id = ?', [JSON.stringify(petData), userId]);
+  } else {
+    await db.execute('INSERT INTO user_progress (user_id, pet_data) VALUES (?, ?)', [userId, JSON.stringify(petData)]);
+  }
+  return { ok: true, already: false, petData, instanceId };
 }
 
 /**

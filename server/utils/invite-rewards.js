@@ -1,6 +1,6 @@
 // ============================================================
 // Cowdi English — Invite Activation Rewards & Anti-Fraud Service
-// Nguồn sự thật: docs/04-design/SRS-FRIENDS-v1.1.md (FR-RWD, BR-01..05)
+// Nguồn sự thật: docs/02-requirements/SRS-FRIENDS-v1.1.md (FR-RWD, BR-01..05)
 // ============================================================
 
 import crypto from 'node:crypto';
@@ -140,8 +140,8 @@ export async function processInviteActivationReward(
 
     // 2. Kiểm tra người học có thiệp đã nhận & chưa thưởng không
     const [[invite]] = await conn.execute(
-      `SELECT code, sender_id, claimed_at, rewarded_sender, flagged
-         FROM invites
+      `SELECT id, code, sender_id, claimed_at, rewarded_sender, flagged
+         FROM invite_claims
         WHERE claimed_by = ? AND rewarded_sender = 0
         LIMIT 1`,
       [receiverUserId]
@@ -170,15 +170,18 @@ export async function processInviteActivationReward(
 
     // 4. Đánh dấu đã thưởng nguyên tử để chống race condition
     const [markRes] = await conn.execute(
-      `UPDATE invites
+      `UPDATE invite_claims
           SET rewarded_sender = 1, rewarded_at = NOW()
-        WHERE code = ? AND rewarded_sender = 0`,
-      [invite.code]
+        WHERE id = ? AND rewarded_sender = 0`,
+      [invite.id]
     );
     if (!markRes || markRes.affectedRows !== 1) {
       if (useConn) await conn.commit();
       return { activated: false, reason: 'already_rewarded' };
     }
+
+    // Mã cá nhân dùng cho nhiều người ⇒ ref_id thưởng phải riêng từng người nhận
+    const rewardRef = `${invite.code}:${receiverUserId}`.slice(0, 64);
 
     // Lấy tên hiển thị người được mời cho thông báo
     const [[receiverRow]] = await conn.execute(
@@ -204,7 +207,7 @@ export async function processInviteActivationReward(
       const [gemIns] = await conn.execute(
         `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
          VALUES (?, 'gem', ?, 'invite_activated', ?)`,
-        [invite.sender_id, INVITE_REWARDS.SENDER_GEM, invite.code]
+        [invite.sender_id, INVITE_REWARDS.SENDER_GEM, rewardRef]
       );
       if (gemIns?.affectedRows === 1) {
         senderGemGranted = INVITE_REWARDS.SENDER_GEM;
@@ -213,7 +216,7 @@ export async function processInviteActivationReward(
            VALUES (?, 'invite_activated', ?, ?)`,
           [
             invite.sender_id,
-            invite.code,
+            rewardRef,
             JSON.stringify({ gem: INVITE_REWARDS.SENDER_GEM, fromNickname: receiverNick }),
           ]
         );
@@ -247,7 +250,7 @@ export async function processInviteActivationReward(
     // 7. Mốc người gửi trọn đời (BR-03): 3 / 5 / 10 / 20 bạn học thật
     const [[totalActRow]] = await conn.execute(
       `SELECT COUNT(*) AS n
-         FROM invites
+         FROM invite_claims
         WHERE sender_id = ? AND rewarded_sender = 1`,
       [invite.sender_id]
     );
@@ -334,15 +337,18 @@ export async function getInviteStats(userId, now = new Date(), db = pool) {
   // Tự giải ngân vé dời sang tháng mới nếu có
   const ticketRelease = await releaseDeferredTicketsForMonth(userId, now, db);
 
-  const [[countsRow]] = await db.execute(
-    `SELECT
-       COUNT(*) AS sent_count,
-       SUM(CASE WHEN claimed_by IS NOT NULL THEN 1 ELSE 0 END) AS claimed_count,
-       SUM(CASE WHEN rewarded_sender = 1 THEN 1 ELSE 0 END) AS activated_count
-       FROM invites
+  const [[sentRow]] = await db.execute(
+    'SELECT COUNT(*) AS sent_count FROM invites WHERE sender_id = ?',
+    [userId]
+  );
+  const [[claimRow]] = await db.execute(
+    `SELECT COUNT(*) AS claimed_count,
+            SUM(CASE WHEN rewarded_sender = 1 THEN 1 ELSE 0 END) AS activated_count
+       FROM invite_claims
       WHERE sender_id = ?`,
     [userId]
   );
+  const countsRow = { ...(sentRow || {}), ...(claimRow || {}) };
 
   const [[userRow]] = await db.execute(
     'SELECT nickname, display_name FROM users WHERE id = ?',

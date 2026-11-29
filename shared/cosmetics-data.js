@@ -1,5 +1,5 @@
 // ── Cấu hình hệ thống Đồ trang trí Kinh tế v2 (Cowdi English) ─────────────
-// Bám sát tài liệu thiết kế: docs/04-design/economy-v2/de-xuat-trang-tri-nen-hao-quang.md
+// Bám sát tài liệu thiết kế: docs/04-design/economy-v2/SDD-ECONOMY-COSMETICS-v2.0.md
 // Quyết định D14: Thường (800 Sữa), Hiếm (2 000 Sữa), Sử thi (40 Gem), Huyền thoại (90 Gem)
 
 export const COSMETIC_RARITIES = {

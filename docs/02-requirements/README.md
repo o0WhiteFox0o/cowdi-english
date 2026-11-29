@@ -6,8 +6,15 @@ Xem [RTM-COWDI.md](RTM-COWDI.md).
 
 <!-- file-index -->
 ## Tài liệu trong thư mục
-Trạng thái & phiên bản: xem [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md).
 
-- [SRS-COWDI-v1.0.docx](SRS-COWDI-v1.0.docx)
-- [SRS-LESSON-3-LEVELS-v1.0.md](SRS-LESSON-3-LEVELS-v1.0.md) — **Yêu cầu xây dựng bài học theo 3 cấp (Mới học · Trung bình · Luyện thi)**
-- [RTM-COWDI.md](RTM-COWDI.md)
+> Sinh tự động từ [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md) bằng `npm run docs:update` — **sửa ở REG-DOCUMENTS, không sửa ở đây**.
+> Chữ viết tắt: [GLO-ABBREVIATIONS](../00-general/GLO-ABBREVIATIONS.md).
+
+| Loại | Tài liệu | File | Chức năng | Ver | Trạng thái |
+|---|---|---|---|---|---|
+| SRS | Yêu cầu phần mềm toàn hệ thống (bản Word) | [SRS-COWDI-v1.0.docx](SRS-COWDI-v1.0.docx) | COWDI | 1.0 | Approved |
+| SRS | **Yêu cầu bài học 3 cấp (Starter / Intermediate / Exam)** | [SRS-LESSON-3-LEVELS-v1.0.md](SRS-LESSON-3-LEVELS-v1.0.md) | LESSON, PATH | 1.0 | Approved |
+| SRS | **Luật thi đấu Đấu trường PvP** | [SRS-ARENA-PVP-RULES-v1.0.md](SRS-ARENA-PVP-RULES-v1.0.md) | ARENA | 1.0 | Approved |
+| PROC | Quy trình nghiệp vụ triển khai Đấu trường PvP | [PROC-ARENA-PVP-WORKFLOW-v1.0.md](PROC-ARENA-PVP-WORKFLOW-v1.0.md) | ARENA | 1.0 | Approved |
+| SRS | **Yêu cầu Bạn bè & Thưởng mời bạn** (OG, QR, chống gian lận, thăm pet, lộ trình) | [SRS-FRIENDS-v1.1.md](SRS-FRIENDS-v1.1.md) | FRIENDS | 1.1.1 | Approved (đã triển khai) |
+| RTM | **Ma trận truy vết: yêu cầu → thiết kế → code → test** | [RTM-COWDI.md](RTM-COWDI.md) | COWDI | sống | Approved |

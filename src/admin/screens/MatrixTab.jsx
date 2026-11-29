@@ -105,7 +105,7 @@ export default function MatrixTab({ allLessons }) {
             onChange={(e) => { setPathFilter(e.target.value); setUnitFilter('all'); }}
           >
             <option value="all">Tất cả lộ trình ({allLessons.length} bài)</option>
-            {ALL_PATHS.filter((p) => p.id !== 'beginner').map((p) => (
+            {ALL_PATHS.map((p) => (
               <option key={p.id} value={p.id}>{p.title}</option>
             ))}
           </select>

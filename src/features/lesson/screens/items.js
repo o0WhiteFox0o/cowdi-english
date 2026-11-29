@@ -5,6 +5,7 @@
 
 import { generateQuizFromLesson } from '../../../utils/quiz-gen.js';
 import { getWordId } from '../../vocab/wordProgress.js';
+import { isPictureLesson } from './pictureAdapter.js';
 
 const TEMPLATE_PATTERNS = [
   /^this is (a |an |my |the )?[a-z]+[.!?]?$/i,
@@ -68,9 +69,26 @@ export function listenItems(lesson) {
   return out;
 }
 
-/** Nguồn câu cho T-06 Nói theo: vocabulary[].example + ví dụ ngữ pháp (ưu tiên exampleVi). */
+/** Nguồn câu cho T-06 / F-04 Nói theo: hỗ trợ bài `picture` (từ đơn + câu mẫu) và bài chuẩn. */
 export function speakItems(lesson) {
   if (!lesson) return [];
+  if (isPictureLesson(lesson)) {
+    if (Array.isArray(lesson.pictureSpeakItems) && lesson.pictureSpeakItems.length > 0) {
+      return lesson.pictureSpeakItems;
+    }
+    return (lesson.vocabulary || lesson.words || [])
+      .filter((v) => v?.word && v?.meaning)
+      .map((v) => ({
+        en: String(v.word).trim(),
+        vi: String(v.meaning).trim(),
+        label: String(v.word).trim(),
+        image: v.image || null,
+        emoji: v.emoji || v.illustration || null,
+        swatch: v.swatch || null,
+        audio: v.audio || null,
+        wordIds: [getWordId(v)],
+      }));
+  }
   const vocab = lesson.vocabulary || [];
   const raw = [
     ...vocab.map((v) => ({

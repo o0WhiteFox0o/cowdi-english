@@ -1,5 +1,5 @@
 /**
- * shared/lesson-stars.js — Công thức Sao ★ 1–3 & Thưởng Sữa theo sao (STD-SCREEN-SYSTEM Q13, PHASE3 §7b).
+ * shared/lesson-stars.js — Công thức Sao ★ 1–3 & Thưởng Sữa theo sao (SDD-SCREEN-SYSTEM Q13, PHASE3 §7b).
  * Thuần JS, dùng chung client & server.
  * Thay thế khoản "+30 trọn điểm" cũ → Sữa tối đa lần đầu (Boss 10 câu) vẫn là 190.
  */
@@ -35,7 +35,7 @@ export function computeLessonResult({
     if (!r) continue;
     const slot = r.slot;
     if (slot === 'intro') continue;
-    if (slot === 'speak' && group === 'intermediate') continue;
+    if (slot === 'speak' && (group === 'intermediate' || group === 'beginner')) continue;
     if (slot === 'boss') hasBossInResults = true;
 
     const total = Math.max(0, Number(r.total) || 0);

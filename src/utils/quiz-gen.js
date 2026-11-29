@@ -4,7 +4,13 @@
 // — H5: kiểm tra unit chỉ lấy câu từ các bài thuộc chính unit đó (bỏ QUIZ_BANK khớp chuỗi)
 // — Cấp 1 (picture): sinh tự động 3 dạng câu hỏi từ words[] & pattern
 // ════════════════════════════════════════════════════════════════
-import { validateQuestion } from '../../shared/question-rules.js';
+import {
+  validateQuestion,
+  areVisuallyAmbiguous,
+  isPatternFillWordEligible,
+  PATTERN_FILL_EXCLUDED_WORDS,
+  NUMBER_WORD_COUNTS,
+} from '../../shared/question-rules.js';
 
 const toWordId = (w) => String(w || '').trim().toLowerCase();
 
@@ -192,67 +198,138 @@ function balanceCorrectPositions(questions) {
   return questions;
 }
 
+function buildVisualStimulus(target, { forPattern = false, pattern = null } = {}) {
+  const wordKey = toWordId(target?.word);
+  const sceneImg = forPattern && pattern?.sceneImages?.[wordKey] ? pattern.sceneImages[wordKey] : null;
+  const numCount = target?.category === 'number' ? NUMBER_WORD_COUNTS[wordKey] || null : null;
+  if (numCount && numCount >= 1 && numCount <= 5) {
+    return {
+      image: sceneImg || target?.image || null,
+      swatch: null,
+      emoji: target?.emoji || null,
+      count: numCount,
+      countEmoji: '🐄',
+    };
+  }
+  if (numCount && numCount >= 6 && numCount <= 10) {
+    return {
+      image: sceneImg || target?.image || null,
+      swatch: null,
+      emoji: target?.emoji || null,
+      count: numCount,
+      countMode: 'number-emoji',
+    };
+  }
+  return {
+    image: sceneImg || target?.image || null,
+    swatch: target?.swatch || null,
+    emoji: target?.emoji || null,
+  };
+}
+
 /**
  * Sinh câu hỏi thử thách / kiểm tra cho bài cấp 1 (`format: 'picture'`).
  * 3 dạng: listen-pick-image, image-pick-word, pattern-fill.
- * Tuân thủ STD-QUESTION-QUALITY v1.0:
- * - Đáp án nhiễu lấy cùng `category` (không trộn khác nhóm).
- * - Nhóm `greeting` không sinh dạng `image-pick-word` (dùng `listen-pick-image`).
- * - Không chèn emoji vào lời dẫn `question` (tránh lặp emoji).
- * - Hỗ trợ `opts.allowListening` và `opts.validator` (thử tối đa 3 lần).
+ * Tuân thủ STD-QUESTION-QUALITY v1.0 & GEMINI-BEGINNER-SCREENS-DECISIONS:
+ * - Tối đa 3 lựa chọn cho Starter (`opts.optionCount`, mặc định 3).
+ * - Đáp án nhiễu lấy cùng `category`, loại cặp dễ nhầm `AMBIGUOUS_WORDS` (vd {cow, buffalo}, {friend, boy, girl}).
+ * - Nhóm `greeting` không sinh `image-pick-word` và không sinh `pattern-fill`; nhóm `adjective` không sinh `pattern-fill`.
+ * - `pattern-fill` dùng chính hình của từ đích làm dữ kiện (số 1–5 vẽ N bản emoji 🐄; từ `friend` loại trừ khi chưa có ảnh).
+ * - Không chèn emoji vào lời dẫn `question`.
+ * - Hỗ trợ `opts.allowListening`, `opts.onlyKind`, `opts.optionCount`, `opts.validator`.
  */
 export function generatePictureChallenge(words = [], pattern = null, count = 6, opts = {}) {
   if (!Array.isArray(words) || words.length < 2) return [];
-  const { allowListening = true, validator = validateQuestion } = opts;
+  const {
+    allowListening = true,
+    validator = validateQuestion,
+    optionCount = 3,
+    onlyKind = null,
+  } = opts;
 
-  const hasPattern = Boolean(pattern?.en?.includes('___'));
+  const getWordPattern = (w) => w?._pattern || pattern || null;
+
+  const hasAnyPatternEligible = words.some((w) => isPatternFillWordEligible(w, getWordPattern(w)));
   const baseTypes = [];
-  if (allowListening) baseTypes.push('listen-pick-image');
-  baseTypes.push('image-pick-word');
-  if (hasPattern) baseTypes.push('pattern-fill');
+  if (onlyKind) {
+    baseTypes.push(onlyKind);
+  } else {
+    if (allowListening) baseTypes.push('listen-pick-image');
+    baseTypes.push('image-pick-word');
+    if (hasAnyPatternEligible) baseTypes.push('pattern-fill');
+  }
 
   const hasAnyCategory = words.some((w) => Boolean(w.category));
-  const eligible = words.filter((target) => {
-    const samePool = hasAnyCategory && target.category
-      ? words.filter((w) => w.word !== target.word && w.category === target.category)
-      : words.filter((w) => w.word !== target.word);
-    // Cần tối thiểu 2 đáp án nhiễu cùng nhóm (tổng 3 lựa chọn); trừ trường hợp mảng gốc chỉ có 2 từ
-    const minDistractors = words.length >= 3 ? 2 : 1;
-    if (samePool.length < minDistractors) return false;
-    // Nếu không có TTS và từ thuộc nhóm không vẽ được (greeting) và không có mẫu câu → bỏ
-    if (!allowListening && !hasPattern && NON_DRAWABLE_CATEGORIES.has(target.category)) return false;
-    return true;
-  });
+  const minDistractors = words.length >= 3 ? 2 : 1;
 
+  const getDistractorPool = (target, kind) => {
+    const tKey = toWordId(target.word);
+    return words.filter((w) => {
+      const wKey = toWordId(w.word);
+      if (wKey === tKey) return false;
+      if (hasAnyCategory && target.category && w.category !== target.category) return false;
+      if (areVisuallyAmbiguous(target, w)) return false;
+      if (kind === 'pattern-fill' && !w.image && PATTERN_FILL_EXCLUDED_WORDS.has(wKey)) return false;
+      return true;
+    });
+  };
+
+  const canBuildKindForWord = (target, kind) => {
+    if (kind === 'listen-pick-image') {
+      if (!allowListening) return false;
+      return getDistractorPool(target, kind).length >= minDistractors;
+    }
+    if (kind === 'image-pick-word') {
+      if (NON_DRAWABLE_CATEGORIES.has(target.category)) return false;
+      const vis = buildVisualStimulus(target);
+      if (!vis.image && !vis.swatch && !vis.emoji && !vis.count) return false;
+      return getDistractorPool(target, kind).length >= minDistractors;
+    }
+    if (kind === 'pattern-fill') {
+      const pat = getWordPattern(target);
+      if (!isPatternFillWordEligible(target, pat)) return false;
+      return getDistractorPool(target, kind).length >= minDistractors;
+    }
+    return false;
+  };
+
+  const eligible = words.filter((target) => baseTypes.some((k) => canBuildKindForWord(target, k)));
   if (eligible.length === 0) return [];
 
   const pool = shuffleArray(eligible);
   const questions = [];
   let cursor = 0;
   let guard = 0;
-  const maxAttempts = Math.max(count * 6, 24);
+  const maxAttempts = Math.max(count * 8, 32);
 
   while (questions.length < count && guard < maxAttempts) {
     guard++;
     const target = pool[cursor % pool.length];
     cursor++;
 
-    let kind = baseTypes[questions.length % baseTypes.length];
-    if (kind === 'image-pick-word' && NON_DRAWABLE_CATEGORIES.has(target.category)) {
-      kind = allowListening ? 'listen-pick-image' : (hasPattern ? 'pattern-fill' : null);
-      if (!kind) continue;
-    }
+    // Chọn dạng câu quay vòng, nếu từ đích không hỗ trợ dạng hiện tại thì chọn dạng hợp lệ khác của từ đó
+    const preferredKind = baseTypes[questions.length % baseTypes.length];
+    let kind = canBuildKindForWord(target, preferredKind)
+      ? preferredKind
+      : baseTypes.find((k) => canBuildKindForWord(target, k)) || null;
+    if (!kind) continue;
 
-    const sameCategoryPool = hasAnyCategory && target.category
-      ? words.filter((w) => w.word !== target.word && w.category === target.category)
-      : words.filter((w) => w.word !== target.word);
-
-    const distractorCount = sameCategoryPool.length >= 3 ? 3 : sameCategoryPool.length;
+    const sameCategoryPool = getDistractorPool(target, kind);
+    const maxDistractors = Math.max(1, optionCount - 1);
+    const distractorCount = Math.min(maxDistractors, sameCategoryPool.length);
     if (words.length >= 3 && distractorCount < 2) continue;
+
+    const activePattern = getWordPattern(target);
 
     let built = null;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const distractors = shuffleArray(sameCategoryPool).slice(0, distractorCount);
+      const distractors = [];
+      for (const candidateW of shuffleArray(sameCategoryPool)) {
+        if (distractors.length >= distractorCount) break;
+        if (distractors.some((picked) => areVisuallyAmbiguous(picked, candidateW))) continue;
+        distractors.push(candidateW);
+      }
+      if (words.length >= 3 && distractors.length < 2) continue;
       const choiceWords = shuffleArray([target, ...distractors]);
       let candidate;
 
@@ -265,39 +342,48 @@ export function generatePictureChallenge(words = [], pattern = null, count = 6, 
           speak: target.word,
           audioText: target.word,
           audio: target.audio || null,
+          stimulus: {
+            audioText: target.word,
+            audioUrl: target.audio || null,
+          },
           promptWord: target,
           choiceWords,
           options: choiceWords.map((w) => (w.swatch ? w.meaning : `${w.emoji || '🖼️'} ${w.meaning}`)),
           correct: choiceWords.findIndex((w) => w.word === target.word),
-          explanation: `"${target.word}" nghĩa là ${target.meaning}.`,
+          explanation: `Đây là "${target.word}" — ${target.meaning}.`,
           targetWords: [toWordId(target.word)],
         };
       } else if (kind === 'image-pick-word') {
+        const stimulus = buildVisualStimulus(target);
         candidate = {
           kind,
           type: 'image-pick-word',
           answerCategory: target.category || undefined,
           question: promptForCategory(target.category),
+          stimulus,
           promptWord: target,
           choiceWords,
           options: choiceWords.map((w) => w.word),
           correct: choiceWords.findIndex((w) => w.word === target.word),
-          explanation: `Đáp án đúng là "${target.word}" (${target.meaning}).`,
+          explanation: `Đây là "${target.word}" — ${target.meaning}.`,
           targetWords: [toWordId(target.word)],
         };
       } else {
-        const sentence = pattern.en.replace('___', '______');
+        const sentence = activePattern.en.replace('___', '______');
+        const stimulus = buildVisualStimulus(target, { forPattern: true, pattern: activePattern });
         candidate = {
           kind: 'pattern-fill',
           type: 'fill-blank',
           answerCategory: target.category || undefined,
-          question: `Chọn từ điền vào câu (${target.meaning}): "${sentence}"`,
-          speak: pattern.en.replace('___', target.word),
+          question: sentence,
+          patternEn: activePattern.en,
+          patternVi: activePattern.vi,
+          stimulus,
           promptWord: target,
           choiceWords,
           options: choiceWords.map((w) => w.word),
           correct: choiceWords.findIndex((w) => w.word === target.word),
-          explanation: `${pattern.en.replace('___', target.word)} — ${pattern.vi.replace('___', target.meaning)}.`,
+          explanation: `${activePattern.en.replace('___', target.word)} — ${activePattern.vi.replace('___', target.meaning)}.`,
           targetWords: [toWordId(target.word)],
         };
       }
@@ -328,7 +414,7 @@ export function buildCheckpointQuestions(unit, count, allLessons = [], groupId =
 
   if (unitLessons.length === 0) return [];
 
-  // Nhóm Mới học (Starter): sinh câu hỏi hình/âm thanh từ toàn bộ words của unit (gắn category từng bài)
+  // Nhóm Mới học (Starter): sinh câu hỏi 3 dạng (listen-pick-image, image-pick-word, pattern-fill), 3 lựa chọn
   if (groupId === 'beginner' || unitLessons.every((l) => l.format === 'picture')) {
     const allWords = [];
     const seenW = new Set();
@@ -337,11 +423,11 @@ export function buildCheckpointQuestions(unit, count, allLessons = [], groupId =
         const key = String(w.word || '').toLowerCase();
         if (!seenW.has(key)) {
           seenW.add(key);
-          allWords.push({ ...w, category: w.category || l.category });
+          allWords.push({ ...w, category: w.category || l.category, _pattern: l.pattern || null });
         }
       }
     }
-    return generatePictureChallenge(allWords, null, count);
+    return generatePictureChallenge(allWords, null, count, { optionCount: 3 });
   }
 
   // Nhóm Trung bình & Luyện thi:

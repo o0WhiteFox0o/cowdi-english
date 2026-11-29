@@ -15,6 +15,7 @@ import { useSound } from '../../hooks/useSound';
 import { usePoll } from '../../hooks/usePoll';
 import { useSocketStatus, useRealtime, useRealtimeDegraded, emitWithAck } from '../../lib/realtime';
 import { safeJson, formatArenaError, fetchWithRetry, makeClientRequestId } from '../../utils/safeJson';
+import { speakWord, stopSpeaking } from '../../utils/speech';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
 import { ARENA_CONFIG, BATTLE, PET_SKILLS, ticketsEnforced } from '../../../shared/game-config.js';
@@ -101,26 +102,10 @@ const CATEGORY_KEYS = ['all', 'vocabulary', 'grammar', 'sentences', 'listening']
 const QUESTION_COUNT_OPTIONS = [10, 20, 30];
 const MESSAGE_MAX = 280;
 
-// ── Web Speech TTS helper (dùng cho câu nghe) ────────────────
-function speakText(text, rate = 0.9) {
-  if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    // Loại bỏ phần chú thích trong ngoặc (...) [...] {...} để TTS đọc mượt hơn
-    const clean = String(text)
-      .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-      .replace(/_+/g, ', ')
-      .replace(/\//g, ', ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!clean) return;
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'en-US';
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
-  } catch {
-    /* silent */
-  }
+// ── Web Speech TTS helper (dùng chuẩn utils/speech.js) ───────
+function speakText(text, rate = 0.9, callbacks = {}) {
+  if (!text) return Promise.resolve();
+  return speakWord(text, { rate, ...callbacks });
 }
 
 // ── Generate duel quiz from quiz bank + lesson quizzes ──────
@@ -132,7 +117,7 @@ export default function DuelPage() {
   const socketStatus = useSocketStatus();
   const realtimeDegraded = useRealtimeDegraded(15000);
   const { petData } = usePet();
-  const { addXP, syncWallet } = useUser();
+  const { addXP, syncWallet, refreshWallet } = useUser();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // FR-VIS-02: Thách đấu trực tiếp một người bạn (qua /duel?opponentId=...)
@@ -145,8 +130,9 @@ export default function DuelPage() {
     const oppId = Number(searchParams.get('opponentId'));
     const oppNick = searchParams.get('opponentNick') || 'Bạn bè';
     if (Number.isInteger(oppId) && oppId > 0) {
-      setFriendOpponent({ id: oppId, nickname: oppNick });
-      setMode('setup');
+      // "Thách đấu giao hữu" từ trang pet của bạn → gửi lời mời phòng 2 người 0 vé (hệ realtime mới),
+      // không dùng luồng /api/duel cũ (tự chơi một mình rồi chờ bạn vào sau).
+      setPendingFriendlyInvite({ id: oppId, nickname: oppNick });
       searchParams.delete('opponentId');
       searchParams.delete('opponentNick');
       setSearchParams(searchParams, { replace: true });
@@ -173,6 +159,9 @@ export default function DuelPage() {
     }
   }, [searchParams, setSearchParams]);
 
+  // Lời mời giao hữu đến từ /duel?opponentId=... (trang pet của bạn)
+  const [pendingFriendlyInvite, setPendingFriendlyInvite] = useState(null);
+
   // Setup state (pre-create)
   const [setupCount, setSetupCount] = useState(10);
   const [setupCategory, setSetupCategory] = useState('all');
@@ -188,6 +177,7 @@ export default function DuelPage() {
   const [matchWaitLeft, setMatchWaitLeft] = useState(0);
   const [waitingQueueCount, setWaitingQueueCount] = useState(0);
   const matchCancelRef = useRef(false);
+  const rewardRuleNotifiedRef = useRef(new Set());
   const matchForceBotRef = useRef(false);
   const matchQueueResolveRef = useRef(null);
   const [showFriendPicker, setShowFriendPicker] = useState(false);
@@ -236,6 +226,8 @@ export default function DuelPage() {
   const [elapsed, setElapsed] = useState(0);
   const [activeDuelId, setActiveDuelId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [audioSpeaking, setAudioSpeaking] = useState(false);
+  const [audioBlockedHint, setAudioBlockedHint] = useState(false);
   const timerRef = useRef(null);
 
   // Battle state
@@ -315,23 +307,42 @@ export default function DuelPage() {
     return () => clearInterval(timerRef.current);
   }, [mode, quizStartTime]);
 
+  const playQuestionAudio = useCallback((text, rate = 0.9, isAuto = false) => {
+    if (!text) return;
+    setAudioBlockedHint(false);
+    speakText(text, rate, {
+      onStart: () => setAudioSpeaking(true),
+      onEnd: () => setAudioSpeaking(false),
+    }).catch(() => {
+      setAudioSpeaking(false);
+      if (isAuto) setAudioBlockedHint(true);
+    });
+  }, []);
+
   // Auto-play TTS for listening questions khi sang câu mới
   useEffect(() => {
     if (mode !== 'creating' && mode !== 'playing' && mode !== 'arena') return;
+    setAudioBlockedHint(false);
+    setAudioSpeaking(false);
     const q = questions[currentQ];
-    if (q && q.category === 'listening' && q.speak) {
+    const qAudio = q?.speak || q?.audioText || '';
+    if (q && q.category === 'listening' && qAudio) {
       // Delay nhẹ cho UI mount xong
-      const t = setTimeout(() => speakText(q.speak, 0.9), 200);
-      return () => clearTimeout(t);
+      const t = setTimeout(() => playQuestionAudio(qAudio, 0.9, true), 220);
+      return () => {
+        clearTimeout(t);
+        stopSpeaking();
+      };
     }
-  }, [mode, currentQ, questions]);
+    return () => stopSpeaking();
+  }, [mode, currentQ, questions, playQuestionAudio]);
 
   // Dừng TTS khi rời battle mode
   useEffect(() => {
     if (mode !== 'creating' && mode !== 'playing' && mode !== 'arena') {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopSpeaking();
+      setAudioSpeaking(false);
+      setAudioBlockedHint(false);
     }
   }, [mode]);
 
@@ -437,6 +448,8 @@ export default function DuelPage() {
   }, [petData]);
 
   const myPetImage = useMemo(() => resolvePetImage(myPetInfo.speciesId, myPetInfo.evolution), [myPetInfo]);
+  // Pet đang dùng (để vẽ hào quang/đồ trang trí trên sân đấu)
+  const activePet = petData?.collection?.[petData?.activePetId] || null;
 
   // ── Cancel Matchmaking ─────────────────────────────────────
   async function cancelMatchmaking() {
@@ -672,9 +685,10 @@ export default function DuelPage() {
       total: questionsLenRef.current,
     });
     setMode('result');
-    if (rewardMilk > 0) addXP(rewardMilk);
+    // Sữa đấu trường do server ghi ledger → chỉ đọc lại ví, KHÔNG addXP (tránh cộng đôi)
+    if (rewardMilk > 0) refreshWallet();
     play(isWin ? 'duelWin' : isDraw ? 'celebration' : 'duelLose');
-  }, [user?.id, showToast, addXP, play]);
+  }, [user?.id, showToast, refreshWallet, play]);
 
   useRealtime('room:state', (room) => {
     if (!room || !activeFriendRoomId || room.roomId !== activeFriendRoomId) return;
@@ -845,7 +859,8 @@ export default function DuelPage() {
         total: questionsLenRef.current,
       });
       setMode('result');
-      if (rewardMilk > 0) addXP(rewardMilk);
+      // Sữa đấu trường do server ghi ledger → chỉ đọc lại ví, KHÔNG addXP (tránh cộng đôi)
+      if (rewardMilk > 0) refreshWallet();
       play(isWin ? 'duelWin' : isDraw ? 'celebration' : 'duelLose');
       return true;
     }
@@ -889,7 +904,7 @@ export default function DuelPage() {
       }
     }
     return true;
-  }, [activeFriendRoomId, authFetch, arenaMatch?.opponentId, dispatch, play, showToast, addXP]);
+  }, [activeFriendRoomId, authFetch, arenaMatch?.opponentId, dispatch, play, showToast, refreshWallet]);
 
   usePoll(syncLiveFriendRoom, {
     interval: 5000,
@@ -897,9 +912,33 @@ export default function DuelPage() {
     enabled: mode === 'arena' && Boolean(activeFriendRoomId) && !waitingFriendFinish && realtimeDegraded,
   });
 
+  // Gửi lời mời giao hữu (0 vé) khi sảnh đã tải xong
+  useEffect(() => {
+    if (!pendingFriendlyInvite || loading || mode !== 'lobby' || matchmaking) return;
+    const inv = pendingFriendlyInvite;
+    setPendingFriendlyInvite(null);
+    startArenaMatch(false, inv.id, inv.nickname);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingFriendlyInvite, loading, mode, matchmaking]);
+
+  // Báo luật chống gian lận (hạ giao hữu / 50% thưởng) — mỗi phòng 1 lần
+  function notifyRoomRewardRule(room) {
+    if (!room?.roomId) return;
+    const key = `${room.roomId}:${room.downgradeReason || ''}:${room.rewardRatio ?? ''}`;
+    if (rewardRuleNotifiedRef.current.has(key)) return;
+    if (room.downgradeMessage) {
+      rewardRuleNotifiedRef.current.add(key);
+      showToast(room.downgradeMessage, 'info');
+    } else if (room.hasTicket && Number(room.rewardRatio) > 0 && Number(room.rewardRatio) < 1) {
+      rewardRuleNotifiedRef.current.add(key);
+      showToast(`Trận có thưởng thứ 2 với người này hôm nay: nhận ${Math.round(Number(room.rewardRatio) * 100)}% LP & Sữa.`, 'info');
+    }
+  }
+
   // ── Enter Synchronized Friend Room Match ───────────────────
   function enterFriendRoomMatch(room) {
     roomVersionRef.current = Number(room.version) || 1;
+    notifyRoomRewardRule(room);
     const mySide = room.mySide || 'challenger';
     const oppObj = mySide === 'challenger' ? room.opponent : room.challenger;
     const oppSnap = oppObj?.petSnapshot || {};
@@ -1015,8 +1054,7 @@ export default function DuelPage() {
           body: JSON.stringify({
             friendId,
             hasTicket: useTicket,
-            quizData: quiz,
-            petSnapshot: petSnap,
+            petInstanceId: petData?.activePetId || null,
           }),
         });
         const createData = await createRes.json();
@@ -1027,6 +1065,7 @@ export default function DuelPage() {
         }
 
         const roomId = createData.room.roomId;
+        notifyRoomRewardRule(createData.room);
         setPendingFriendRoom({ roomId, friendName });
 
         // Chờ bạn đồng ý qua Socket.IO (tối đa 90s); chỉ fallback poll 5s nếu socket đang offline
@@ -1821,7 +1860,8 @@ export default function DuelPage() {
             total: questions.length,
           });
           setMode('result');
-          if (rewardMilk > 0) addXP(rewardMilk);
+          // Sữa đấu trường do server ghi ledger → chỉ đọc lại ví, KHÔNG addXP (tránh cộng đôi)
+          if (rewardMilk > 0) refreshWallet();
           play(isWin ? 'duelWin' : isDraw ? 'celebration' : 'duelLose');
           setSubmitting(false);
           return;
@@ -2220,12 +2260,12 @@ export default function DuelPage() {
             <div className="arena-timer-chip">
               <Icon name="timer" size={14} /> {elapsed}s
             </div>
-            {q?.speak && (
+            {(q?.speak || q?.audioText) && (
               <button
                 type="button"
                 className="arena-sound-btn"
                 title="Nghe phát âm"
-                onClick={() => speakText(q.speak, 0.9)}
+                onClick={() => playQuestionAudio(q.speak || q.audioText, 0.9, false)}
               >
                 <Icon name="sound" size={16} />
               </button>
@@ -2380,6 +2420,7 @@ export default function DuelPage() {
                     bond={bondOf(myPetInfo.skills)}
                     topSkill={topSkillOf(myPetInfo.skills)}
                     mode="battle"
+                    targetFacing="right"
                     canvasBubble={false}
                     fallbackSrc={myPetImage || undefined}
                     alt={myPetInfo.name}
@@ -2427,6 +2468,7 @@ export default function DuelPage() {
                   stage={(opponentPet.evolution || 0) + 1}
                   group={opponentPet.group}
                   mode="battle"
+                  targetFacing="left"
                   canvasBubble={false}
                   fallbackSrc={opponentPet.image || undefined}
                   alt={opponentPet.name}
@@ -2449,20 +2491,32 @@ export default function DuelPage() {
         ) : (
         <div className="arena-qa-desktop">
           <div className="arena-question-card">
-            <div className="d-flex justify-content-between align-items-center mb-2">
+            <div className="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">
               <span className="arena-q-category-tag">
                 {(CATEGORY_INFO[q?.category] || { label: q?.category || 'CÂU HỎI' }).label.toUpperCase()}
               </span>
-              {q?.speak && (
+              {(q?.speak || q?.audioText) && (
                 <button
                   type="button"
-                  className="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold"
-                  onClick={() => speakText(q.speak, 0.9)}
+                  className={`btn btn-sm rounded-pill px-3 fw-bold ${
+                    q?.category === 'listening' ? 'btn-primary' : 'btn-outline-primary'
+                  }`}
+                  onClick={() => playQuestionAudio(q.speak || q.audioText, 0.9, false)}
                 >
-                  <Icon name="sound" size={14} /> Nghe
+                  <Icon name="sound" size={14} />{' '}
+                  {audioSpeaking
+                    ? 'Đang đọc...'
+                    : q?.category === 'listening'
+                      ? 'Nghe câu hỏi'
+                      : 'Nghe'}
                 </button>
               )}
             </div>
+            {audioBlockedHint && (q?.speak || q?.audioText) && (
+              <div className="small text-primary fw-semibold mb-2">
+                🔊 Trình duyệt chặn tự phát — chạm nút <strong>Nghe câu hỏi</strong> để nghe nhé!
+              </div>
+            )}
             <div className="arena-q-word">
               {q?.word || q?.question}
             </div>
@@ -2474,12 +2528,13 @@ export default function DuelPage() {
           <div className="arena-options-grid">
             {(q?.options || []).map((opt, idx) => {
               let optClass = 'arena-option-btn';
+              const hasKnownCorrect = Number.isInteger(q?.correct);
               if (selectedOption !== null) {
-                if (mode === 'creating' || mode === 'arena') {
+                if (hasKnownCorrect) {
                   if (idx === q.correct) optClass += ' opt-correct';
                   else if (idx === selectedOption && idx !== q.correct) optClass += ' opt-wrong';
-                } else {
-                  if (idx === selectedOption) optClass += ' opt-correct';
+                } else if (idx === selectedOption) {
+                  optClass += ' opt-selected';
                 }
               }
               return (
@@ -3103,29 +3158,7 @@ export default function DuelPage() {
         </div>
       )}
 
-      {/* Incoming friend duels (FR-VIS-02) */}
-      {myDuels.filter((d) => d.status === 'pending' && d.isFriendDuel && Number(d.opponentId) === Number(user.id)).length > 0 && (
-        <>
-          <h6 className="fw-bold mb-2">🤝 Lời thách đấu từ bạn bè (không tính LP)</h6>
-          <div className="d-grid gap-2 mb-4">
-            {myDuels
-              .filter((d) => d.status === 'pending' && d.isFriendDuel && Number(d.opponentId) === Number(user.id))
-              .map((duel) => (
-                <div key={duel.id} className="card shadow-sm border-primary" style={{ cursor: 'pointer' }} onClick={() => joinDuel(duel.id)}>
-                  <div className="card-body d-flex align-items-center gap-2 py-2">
-                    <div className="flex-grow-1">
-                      <div className="fw-bold small">{duel.challengerNick} thách đấu bạn!</div>
-                      <div className="text-muted" style={{ fontSize: '0.7rem' }}>
-                        {duel.questionCount} câu · Giao hữu bạn bè · {timeAgo(duel.createdAt)}
-                      </div>
-                    </div>
-                    <button className="btn btn-sm btn-cowdi-primary fw-bold">Đấu ngay!</button>
-                  </div>
-                </div>
-              ))}
-          </div>
-        </>
-      )}
+      {/* Lời thách đấu kiểu cũ (/api/duel) đã bỏ: giao hữu với bạn dùng phòng 2 người realtime (Mời bạn → Giao hữu 0 vé). */}
 
       {/* My pending duels */}
       {pendingDuels.length > 0 && (

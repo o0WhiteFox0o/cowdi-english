@@ -1,5 +1,5 @@
 /* src/features/lesson/screens/friendly/friendly.css
- * Giao diện Màn Thân thiện (Screen System Đợt 3 · STD-SCREEN-SYSTEM v1.0).
+ * Giao diện Màn Thân thiện (Screen System Đợt 3 · SDD-SCREEN-SYSTEM v1.0).
  * Tông kem ấm #FFF8E7, thẻ trắng viền #F0E2C4, chữ #4A3420.
  * Zero-Scroll ở 360x640 nhờ @container screen-stage + popup xác nhận; tôn trọng prefers-reduced-motion.
  */
@@ -118,6 +118,20 @@
 
 .ff-tap-btn:active:not(:disabled) {
   transform: scale(0.97);
+}
+
+/* Nút đáp án sáng rõ — tránh lỗi Bootstrap .btn-outline-dark:hover + .bg-white (chữ trắng nền trắng) */
+.ff-choice-btn {
+  background-color: #FFFFFF !important;
+  color: #334155 !important;
+  border: 2px solid #CBD5E1 !important;
+  font-weight: 700;
+}
+.ff-choice-btn:hover:not(:disabled),
+.ff-choice-btn:focus-visible:not(:disabled) {
+  background-color: #EFF6FF !important;
+  color: #1E3A8A !important;
+  border-color: #3B82F6 !important;
 }
 
 .ff-guest-badge {
@@ -844,3 +858,34 @@
   padding: 14px 12px;
 }
 .ff-f11-card:active { cursor: grabbing; }
+
+/* Biến thể picture: F-03 3 bong bóng hình xếp ngang gọn trên 360×640 */
+.ff-f03-arena.ff-f03-arena--picture {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px;
+}
+
+.ff-f03-bubble.is-picture {
+  min-block-size: 98px;
+  padding: 8px 6px;
+  flex-direction: column;
+  animation: none;
+}
+
+/* Biến thể picture: F-08 tối đa 4 cặp (8 thẻ, lưới 2×4 gọn trên 360×640) */
+.ff-f08-grid.ff-f08-grid--picture {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ff-f08-grid.ff-f08-grid--picture .ff-f08-tile {
+  min-block-size: 72px;
+}
+
+.ff-f08-tile.is-en.is-flipped {
+  font-size: 1.05rem;
+}
+
+.cowdi-star-svg.is-pop {
+  animation: ffPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
+}

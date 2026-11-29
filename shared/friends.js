@@ -1,6 +1,6 @@
 // ============================================================
 // Cowdi English — Hàm thuần Phân hệ Bạn bè & Thưởng mời bạn
-// Nguồn sự thật: docs/04-design/SRS-FRIENDS-v1.1.md (BR-01..BR-08)
+// Nguồn sự thật: docs/02-requirements/SRS-FRIENDS-v1.1.md (BR-01..BR-08)
 // ESM thuần — dùng chung cho cả server/ và src/.
 // ============================================================
 

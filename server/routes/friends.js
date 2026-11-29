@@ -20,6 +20,7 @@ import {
   unblockUser,
   reportUser,
 } from '../utils/friends-manager.js';
+import { ensureInviteClaimsSchema, getOrCreatePersonalInvite } from '../utils/invite-claims.js';
 
 export function createFriendsRouter({
   db = pool,
@@ -86,6 +87,34 @@ export function createFriendsRouter({
       res.json(result);
     } catch (err) {
       console.error('GET /api/friends/lookup error:', err);
+      res.status(500).json({ error: 'SERVER_ERROR', messageVi: 'Lỗi server.' });
+    }
+  });
+
+  // ── GET /api/friends/:friendCode/personal-invite — mã mời cá nhân của chủ mã bạn bè
+  // Dùng cho link cũ /friends?add=CODE: người mới được chuyển sang /i/<mã> để chọn pet.
+  router.get('/:friendCode/personal-invite', authMiddleware, async (req, res) => {
+    try {
+      const friendCode = String(req.params.friendCode || '').trim().toUpperCase();
+      if (!/^[A-Z0-9]{8}$/.test(friendCode)) {
+        return res.status(400).json({ error: 'INVALID_CODE', messageVi: 'Mã bạn bè không hợp lệ.' });
+      }
+      const [[owner]] = await db.execute(
+        'SELECT id, nickname, display_name FROM users WHERE friend_code = ?',
+        [friendCode]
+      );
+      if (!owner) return res.status(404).json({ error: 'NOT_FOUND', messageVi: 'Không tìm thấy mã bạn bè.' });
+      if (owner.id === req.user.id) {
+        return res.status(400).json({ error: 'SELF', messageVi: 'Đây là mã của bạn.' });
+      }
+      try { await ensureInviteClaimsSchema(db); } catch { /* đã chạy lúc khởi động */ }
+      const info = await getOrCreatePersonalInvite(owner.id, {
+        senderName: owner.nickname || owner.display_name || '',
+        db,
+      });
+      res.json({ code: info.code, url: info.url });
+    } catch (err) {
+      console.error('GET /api/friends/:friendCode/personal-invite error:', err);
       res.status(500).json({ error: 'SERVER_ERROR', messageVi: 'Lỗi server.' });
     }
   });

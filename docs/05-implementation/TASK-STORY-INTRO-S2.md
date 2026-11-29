@@ -1,7 +1,7 @@
 # TASK-STORY-INTRO-S2 — Kế hoạch Triển khai Kịch bản Dẫn nhập Mùa 2 (`int-u1 → int-u3`)
 
 > **Ngày lập:** 2026-11-28 · **Nhánh triển khai:** `feat/story-intro-s2` (tách từ `main`)  
-> **Tài liệu gốc:** [KICH-BAN-DAN-NHAP-MUA2-U1-U3-v1.0.md](../04-design/KICH-BAN-DAN-NHAP-MUA2-U1-U3-v1.0.md) · [GEMINI-STORY-INTRO-S2.md](screen-system/GEMINI-STORY-INTRO-S2.md)  
+> **Tài liệu gốc:** [SDD-STORY-S2-INTRO-U1-U3-v1.0.md](../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md) · [PROMPT-STORY-S2-INTRO.md](screen-system/PROMPT-STORY-S2-INTRO.md)  
 > **Danh sách ảnh cho nhân sự:** [CHK-STORY-S2-IMAGES.md](art/CHK-STORY-S2-IMAGES.md)  
 > **Trạng thái:** ✅ **Hoàn tất Bước 0–5 (2026-11-28)** · `npm test` **275/275 PASS** (`S1–S7` + toàn hệ thống) · `npm run build` xanh. Chờ Sonny UAT máy thật & duyệt gộp/commit.
 

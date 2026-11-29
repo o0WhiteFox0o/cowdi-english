@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { connectRealtime, disconnectRealtime } from '../lib/realtime';
+import { getDeviceId } from '../lib/deviceId.js';
 
 const JWT_KEY = 'cowdi_jwt';
 const API     = import.meta.env.VITE_API_URL || 'http://localhost:3001';
@@ -83,9 +84,19 @@ export function AuthProvider({ children }) {
     window.location.href = '/';
   }, []);
 
-  /** Redirect tới Google OAuth (server sẽ xử lý flow) */
-  const loginWithGoogle = useCallback(() => {
-    window.location.href = `${API}/auth/google`;
+  /**
+   * Redirect tới Google OAuth (server sẽ xử lý flow).
+   * Mã mời (nếu có) đi theo OAuth `state` để không mất khi đổi trình duyệt.
+   * Lưu ý: nút gọi `onClick={loginWithGoogle}` sẽ truyền event ⇒ chỉ nhận chuỗi.
+   */
+  const loginWithGoogle = useCallback((inviteCode) => {
+    let code = typeof inviteCode === 'string' ? inviteCode : '';
+    if (!code) {
+      try { code = localStorage.getItem('cowdi_pending_invite') || ''; } catch { /* ignore */ }
+    }
+    code = String(code).trim().toUpperCase();
+    const qs = /^[A-Z0-9]{4,12}$/.test(code) ? `?invite=${code}` : '';
+    window.location.href = `${API}/auth/google${qs}`;
   }, []);
 
   /** Gọi API backend có kèm JWT & múi giờ IANA */
@@ -99,6 +110,7 @@ export function AuthProvider({ children }) {
         headers: {
           ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
           'X-Timezone': tz,
+          'X-Device-Id': getDeviceId(),
           ...(options.headers || {}),
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },

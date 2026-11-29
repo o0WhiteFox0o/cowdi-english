@@ -1,5 +1,5 @@
 /**
- * Luật hình ảnh Pet & NPC cho Kịch bản Dẫn nhập Mùa 2 (GEMINI-STORY-INTRO-S2 §2).
+ * Luật hình ảnh Pet & NPC cho Kịch bản Dẫn nhập Mùa 2 (PROMPT-STORY-S2-INTRO §2).
  *
  * - Pet đồng hành của người học: hiện đúng cấp hiện tại (companionC = pet.stage + 1).
  * - Pet KHÁC dẫn truyện: chỉ dùng cấp C4 (Super) hoặc C5 (Legendary), không bao giờ C1–C3.

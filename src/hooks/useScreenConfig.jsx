@@ -1,9 +1,27 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from './useAuth';
 import { SCREEN_CONFIG } from '../data/config/screens';
+import { resolveDevForceTester } from './devScreenTester';
 
 const CACHE_KEY = 'cowdi.screenConfig';
+const DEV_FORCE_TESTER_KEY = 'cowdi_dev_force_tester';
 const REFRESH_TTL_MS = 10 * 60 * 1000; // 10 phút theo PHASE2 §2.1
+
+function isDevForceTesterActive() {
+  const isDev = Boolean(typeof import.meta !== 'undefined' && import.meta.env?.DEV === true);
+  if (!isDev) return false;
+  let localFlag = null;
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localFlag = localStorage.getItem(DEV_FORCE_TESTER_KEY);
+    }
+  } catch { /* ignore */ }
+  return resolveDevForceTester({
+    isDev,
+    envFlag: import.meta.env?.VITE_DEV_FORCE_SCREEN_TESTER,
+    localFlag,
+  });
+}
 
 const FALLBACK_STATE = {
   version: null,
@@ -42,7 +60,7 @@ const ScreenConfigContext = createContext({
 });
 
 /**
- * ScreenConfigProvider (GEMINI-SCREEN-SYSTEM-PHASE2 §2.1):
+ * ScreenConfigProvider (PROMPT-SCREEN-SYSTEM-PHASE2 §2.1):
  * - Tải GET /api/screens/config sau khi đăng nhập (hỗ trợ ETag / 304).
  * - Cache trong bộ nhớ + localStorage (`cowdi.screenConfig`), tự làm mới khi foreground > 10 phút.
  * - Lỗi mạng / offline → dự phòng bằng SCREEN_CONFIG tĩnh, KHÔNG bao giờ chặn bài học.
@@ -115,9 +133,10 @@ export function ScreenConfigProvider({ children }) {
     return () => document.removeEventListener('visibilitychange', onVis);
   }, [user, fetchConfig]);
 
+  const devForcedTester = isDevForceTesterActive();
   const value = {
     config: { status: state.status || SCREEN_CONFIG.status, weights: state.weights || SCREEN_CONFIG.weights },
-    isTester: Boolean(state.isTester),
+    isTester: Boolean(state.isTester) || devForcedTester,
     version: state.version,
     source: state.source,
     refresh: () => fetchConfig({ force: true }),

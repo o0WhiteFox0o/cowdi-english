@@ -4,25 +4,48 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 
 <!-- file-index -->
 ## Tài liệu trong thư mục
-Trạng thái & phiên bản: xem [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md).
 
-- [STD-CODING-v1.0.md](STD-CODING-v1.0.md)
-- [art/README.md](art/README.md) — **Bộ Quy chuẩn Mỹ thuật & Art Kit v1.1** ([STD-ART-STYLE-v1.1.md](art/STD-ART-STYLE-v1.1.md), [GDE-ART-WORKFLOW-v1.1.md](art/GDE-ART-WORKFLOW-v1.1.md), `art-spec.json`, `prompts/AI_PROMPT_BLOCKS.md`, `palettes/`, `templates/`, `face_kit/`, `ground_shadow/`, `tools/qc_check.py`, `tools/palette_lock.py`)
-- [content/README.md](content/README.md) — **Bộ chuẩn nội dung bài học v1.0** (`STD-LESSON-CONTENT-v1.0`, `MAP-CURRENT-UI`, `PROMPT-GEMINI-CONTENT`, `CHK-LESSON-REVIEW`, `TPL-*`, `briefs/int-u1`)
-- [REG-IMAGE-CATALOG.md](REG-IMAGE-CATALOG.md)
-- [REG-UI-ICONS.md](REG-UI-ICONS.md) · [REG-UI-ICONS-PROMPTS.csv](REG-UI-ICONS-PROMPTS.csv)
-- [GDE-PET-IMAGES-v1.0.md](GDE-PET-IMAGES-v1.0.md)
-- [GDE-PWA-v1.0.md](GDE-PWA-v1.0.md)
-- [GDE-BUILD-v1.0.md](GDE-BUILD-v1.0.md)
-- [GDE-SETUP-v1.0.md](GDE-SETUP-v1.0.md)
-- [GDE-VOCABULARY-v1.0.md](GDE-VOCABULARY-v1.0.md)
-- [TASK-FRIENDS.md](TASK-FRIENDS.md) — **Hướng dẫn & checklist 8 bước triển khai Phân hệ Bạn bè & Thưởng mời bạn**
-- [RPT-FRIENDS-SURVEY.md](RPT-FRIENDS-SURVEY.md) — **Báo cáo khảo sát mã nguồn Bước 0 cho Phân hệ Bạn bè & Thưởng mời bạn**
-- [TASK-PET-DIRECTOR.md](TASK-PET-DIRECTOR.md) — **Kế hoạch & checklist triển khai Pet Director V2 (Gói A–E, GĐ 1–2)**
-- [RPT-PET-DIRECTOR-SURVEY.md](RPT-PET-DIRECTOR-SURVEY.md) — **Báo cáo khảo sát mã nguồn Bước 0 cho Pet Director V2**
-- [TASK-FLASHCARD-v1.4.md](TASK-FLASHCARD-v1.4.md) — **Kế hoạch & checklist nghiệm thu Flashcard Audio UX & Điểm nhớ v1.4 (PR A–C)**
-- [RPT-FLASHCARD-SURVEY.md](RPT-FLASHCARD-SURVEY.md) — **Báo cáo khảo sát mã nguồn Bước 0 cho Flashcard v1.4**
-- [screen-system/README.md](screen-system/README.md) — **Gói giao việc Hệ thống Màn học 4 Đợt** ([Phase 1](screen-system/GEMINI-SCREEN-SYSTEM-PHASE1.md) · [Phase 2](screen-system/GEMINI-SCREEN-SYSTEM-PHASE2.md) · [Phase 3](screen-system/GEMINI-SCREEN-SYSTEM-PHASE3.md) · [Phase 4](screen-system/GEMINI-SCREEN-SYSTEM-PHASE4.md))
-- [TASK-SCREEN-SYSTEM.md](TASK-SCREEN-SYSTEM.md) — **Kế hoạch & checklist triển khai Hệ thống Màn học 4 Đợt (`WS-11`)**
-- [RPT-SCREEN-SYSTEM-SURVEY.md](RPT-SCREEN-SYSTEM-SURVEY.md) — **Báo cáo khảo sát mã nguồn Bước 0 cho Hệ thống Màn học 4 Đợt**
-- [GDE-SYSTEM-AUDIT-BUGS-v1.0.md](GDE-SYSTEM-AUDIT-BUGS-v1.0.md) — **Hướng dẫn Rà soát & Phát hiện Lỗi Hệ thống trước khi deploy**
+> Sinh tự động từ [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md) bằng `npm run docs:update` — **sửa ở REG-DOCUMENTS, không sửa ở đây**.
+> Chữ viết tắt: [GLO-ABBREVIATIONS](../00-general/GLO-ABBREVIATIONS.md).
+
+| Loại | Tài liệu | File | Chức năng | Ver | Trạng thái |
+|---|---|---|---|---|---|
+| STD | Quy ước lập trình | [STD-CODING-v1.0.md](STD-CODING-v1.0.md) | PLATFORM | 1.0 | Approved |
+| GDE | Cài đặt Google OAuth + MySQL trên máy | [GDE-SETUP-v1.0.md](GDE-SETUP-v1.0.md) | OPS | 1.0 | Approved |
+| GDE | Build dự án | [GDE-BUILD-v1.0.md](GDE-BUILD-v1.0.md) | OPS | 1.0 | Approved |
+| GDE | Triển khai & dùng PWA | [GDE-PWA-v1.0.md](GDE-PWA-v1.0.md) | OPS | 1.0 | Approved |
+| GDE | **Rà soát & phát hiện lỗi hệ thống trước khi deploy** | [GDE-SYSTEM-AUDIT-BUGS-v1.0.md](GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | PLATFORM | 1.0 | Approved |
+| GDE | Hệ thống từ vựng | [GDE-VOCABULARY-v1.0.md](GDE-VOCABULARY-v1.0.md) | FLASHCARD | 1.0 | Approved |
+| GDE | **Cách dùng trang admin chỉnh động tác pet `/admin/pet-motion`** | [GDE-PET-MOTION-ADMIN.md](GDE-PET-MOTION-ADMIN.md) | PET | sống | Approved |
+| GDE | Cấu trúc ảnh pet WebP & danh mục 22 pet | [GDE-PET-IMAGES-v1.0.md](GDE-PET-IMAGES-v1.0.md) | PET, ART | 1.0 | Superseded một phần bởi STD-ART-STYLE-v1.1 |
+| REG | Danh mục tài nguyên hình ảnh | [REG-IMAGE-CATALOG.md](REG-IMAGE-CATALOG.md) | ART | sống | Approved |
+| REG | **Danh mục icon UI thay emoji** (+ CSV prompt) | [REG-UI-ICONS.md](REG-UI-ICONS.md) · [CSV](REG-UI-ICONS-PROMPTS.csv) | ART | sống | Ready to Assign |
+| REG | **Danh mục ảnh card Ôn tập, Mini game, chủ đề từ vựng** (+ CSV) | [REG-PRACTICE-CARD-ARTWORK.md](REG-PRACTICE-CARD-ARTWORK.md) · [CSV](REG-PRACTICE-CARD-ARTWORK.csv) | ART | sống | Approved |
+| RPT | Khảo sát code Bước 0 — Bạn bè | [RPT-FRIENDS-SURVEY.md](RPT-FRIENDS-SURVEY.md) | FRIENDS | — | Approved |
+| TASK | **Kế hoạch 8 bước Bạn bè & Thưởng mời bạn** | [TASK-FRIENDS.md](TASK-FRIENDS.md) | FRIENDS | 2.0 | Done (gộp `main`) |
+| PROMPT | **Sửa luồng mời bạn: người mới chọn Cowdi hoặc Quay pet** | [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | FRIENDS, GACHA, PET | 1.0 | Done (2026-11-29) |
+| RPT | Khảo sát code Bước 0 — Pet Director V2 | [RPT-PET-DIRECTOR-SURVEY.md](RPT-PET-DIRECTOR-SURVEY.md) | PET | — | Approved |
+| TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) |
+| RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved |
+| TASK | **Kế hoạch Flashcard v1.4 (PR A–C)** | [TASK-FLASHCARD-v1.4.md](TASK-FLASHCARD-v1.4.md) | FLASHCARD | 1.4 | Done (gộp `main`) |
+| RPT | Khảo sát code Bước 0 — Hệ thống Màn học | [RPT-SCREEN-SYSTEM-SURVEY.md](RPT-SCREEN-SYSTEM-SURVEY.md) | SCREEN | — | Approved |
+| TASK | **Kế hoạch Hệ thống Màn học 4 đợt (`WS-11`)** | [TASK-SCREEN-SYSTEM.md](TASK-SCREEN-SYSTEM.md) | SCREEN | 1.2 | In Progress (Đợt 1–4b xong; 4c chờ 2 tuần chạy thật) |
+| PROMPT | **Gói giao việc Màn học cho AI: README + Đợt 1–4 + Phụ lục Đợt 3** | [screen-system/README.md](screen-system/README.md) · [P1](screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) · [P2](screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) · [P3](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) · [P3-Phụ lục](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) · [P4](screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | SCREEN | 1.3 | Approved |
+| PROMPT | Gói giao việc cho AI: Kịch bản Mùa 2 | [screen-system/PROMPT-STORY-S2-INTRO.md](screen-system/PROMPT-STORY-S2-INTRO.md) | STORY | 1.0 | Approved |
+| PROMPT | Gói giao việc cho AI: Story dự phòng khi bài chưa có story | [screen-system/PROMPT-STORY-FALLBACK.md](screen-system/PROMPT-STORY-FALLBACK.md) | STORY | 1.0 | Approved |
+| TASK | **Kế hoạch Kịch bản dẫn nhập Mùa 2** | [TASK-STORY-INTRO-S2.md](TASK-STORY-INTRO-S2.md) | STORY | 1.0 | In Progress (code Bước 0–5 xong, chờ UAT & ảnh) |
+| STD | **Chuẩn mỹ thuật toàn dự án (Art Bible v1.1 + Art Kit)** | [art/STD-ART-STYLE-v1.1.md](art/STD-ART-STYLE-v1.1.md) · [art/README](art/README.md) · [art-spec.json](art/art-spec.json) | ART | 1.1 | Approved |
+| GDE | Cách dùng bộ chuẩn mỹ thuật & Art Kit | [art/GDE-ART-WORKFLOW-v1.1.md](art/GDE-ART-WORKFLOW-v1.1.md) | ART | 1.1 | Approved |
+| CHK | Checklist thay ảnh & kiểm tra khung UI | [art/CHK-ART-UI-AUDIT.md](art/CHK-ART-UI-AUDIT.md) | ART | sống | Approved |
+| CHK | **Danh sách ảnh cần vẽ cho Kịch bản Mùa 2** | [art/CHK-STORY-S2-IMAGES.md](art/CHK-STORY-S2-IMAGES.md) | ART, STORY | 1.0 | Ready to Assign |
+| PROMPT | **170 prompt vẽ ảnh AI hàng loạt đợt P1** (+ CSV) | [art/PROMPT-ART-BATCH-P1.md](art/PROMPT-ART-BATCH-P1.md) · [CSV](art/PROMPT-ART-BATCH-P1.csv) | ART | 1.0 | Ready to Assign |
+| PROMPT | Khối prompt mỹ thuật dùng lại | [art/prompts/PROMPT-ART-BLOCKS.md](art/prompts/PROMPT-ART-BLOCKS.md) | ART | 1.1 | Approved |
+| GDE | Hướng dẫn tạo ảnh AI cho Flashcard | [art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md](art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md) | ART, FLASHCARD | 1.0 | Approved |
+| STD | **Chuẩn nội dung bài học 3 cấp** | [content/STD-LESSON-CONTENT-v1.0.md](content/STD-LESSON-CONTENT-v1.0.md) | LESSON | 1.0 | Approved |
+| STD | **Chuẩn chất lượng câu hỏi trắc nghiệm** (5 luật cứng, 14 mã kiểm tra) | [content/STD-QUESTION-QUALITY-v1.0.md](content/STD-QUESTION-QUALITY-v1.0.md) | QUESTION | 1.0 | Approved |
+| STD | **Chuẩn văn phong lời dẫn & hội thoại Mở ải** (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved |
+| PROMPT | Giao AI rà soát câu hỏi | [content/PROMPT-QUESTION-QA.md](content/PROMPT-QUESTION-QA.md) | QUESTION | 1.0 | Approved |
+| PROMPT | Giao AI soạn / nâng cấp bài học | [content/PROMPT-LESSON-CONTENT.md](content/PROMPT-LESSON-CONTENT.md) | LESSON | sống | Approved |
+| GDE | Đối chiếu bài v2 với UI hiện tại & 10 việc sửa UI `U1–U10` | [content/GDE-LESSON-UI-MAPPING.md](content/GDE-LESSON-UI-MAPPING.md) | LESSON | sống | Approved |
+| CHK | Checklist duyệt bài học | [content/CHK-LESSON-REVIEW.md](content/CHK-LESSON-REVIEW.md) | LESSON | sống | Approved |
+| TPL | Mẫu brief bài học 3 cấp + brief theo unit | [content/README](content/README.md) · [STARTER](content/TPL-STARTER.md) · [INTERMEDIATE](content/TPL-INTERMEDIATE.md) · [EXAM](content/TPL-EXAM.md) · [briefs/](content/briefs/int-u1.md) | LESSON | 1.0 | Approved |

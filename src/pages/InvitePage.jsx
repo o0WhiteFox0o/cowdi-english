@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { usePet } from '../hooks/usePet';
@@ -7,25 +7,39 @@ import { GACHA_CONFIG, isPetImageComplete } from '../../shared/game-config';
 import { getDeviceId } from '../utils/device';
 import Icon from '../components/Icon';
 
+const IN_APP_BROWSER_RE = /Zalo|FBAN|FBAV|FB_IAB|Messenger/i;
+
+export function isInAppBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : '') {
+  return IN_APP_BROWSER_RE.test(String(ua || ''));
+}
+
 /**
- * /i/:code — Landing nhận thiệp mời (GĐ6 · D7)
- * - Người mới vào qua thiệp mời thường được chọn:
- *   1) Nhận Cowdi (+ phụ kiện "Khăn Bạn Đầu Tiên")
- *   2) Quay Pet Khởi Đầu (1 lượt miễn phí, bể gồm các pet đủ 5 ảnh trừ Cowdi)
+ * /i/:code — Landing nhận lời mời (GEMINI-INVITE-STARTER-FIX v1.0)
+ * Bước 1: tài khoản mới đủ điều kiện ⇒ tự ghi nhận lời mời + kết bạn (POST /claim)
+ * Bước 2: chọn 🐮 Nhận Cowdi hoặc 🎰 Quay pet khởi đầu (POST /api/starter/choose, idempotent)
+ * Người không đủ điều kiện ⇒ chỉ hiện nút kết bạn. Chính người mời ⇒ nút chia sẻ.
  */
 export default function InvitePage() {
-  const { code } = useParams();
+  const { code: rawCode } = useParams();
+  const code = String(rawCode || '').toUpperCase();
   const navigate = useNavigate();
   const { user, token, loginWithGoogle, authFetch } = useAuth();
-  const { setPetData } = usePet();
+  const { replacePetData } = usePet();
 
   const [invite, setInvite] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState(null); // /api/starter/status
+  const [statusError, setStatusError] = useState(null);
+  const [actionError, setActionError] = useState(null);
   const [claimingChoice, setClaimingChoice] = useState(null); // 'cowdi' | 'pull' | null
   const [cracking, setCracking] = useState(false);
   const [claimedResult, setClaimedResult] = useState(null);
   const [showRates, setShowRates] = useState(false);
+  const [befriend, setBefriend] = useState({ busy: false, done: false, message: null });
+  const [copied, setCopied] = useState(false);
+  const autoClaimRef = useRef(false);
+  const inApp = useMemo(() => isInAppBrowser(), []);
 
   // Chỉ hiển thị các pet đủ 5/5 hình trong bể quay khởi đầu (trừ Cowdi)
   const readyStarterPets = useMemo(() => {
@@ -35,8 +49,8 @@ export default function InvitePage() {
   }, []);
 
   useEffect(() => {
-    if (code) localStorage.setItem('cowdi_pending_invite', code);
-  }, [code]);
+    if (code && !user) localStorage.setItem('cowdi_pending_invite', code);
+  }, [code, user]);
 
   useEffect(() => {
     let cancelled = false;
@@ -57,50 +71,150 @@ export default function InvitePage() {
     return () => { cancelled = true; };
   }, [code]);
 
-  async function handleChooseStarter(starterChoice) {
-    if (!user || !token) {
-      loginWithGoogle();
-      return;
+  const isOwn = Boolean(user && invite && Number(invite.sender_id) === Number(user.id));
+
+  const loadStatus = useCallback(async () => {
+    if (!user || !token) return null;
+    setStatusError(null);
+    try {
+      const res = await authFetch('/api/starter/status');
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      setStatus(data);
+      return data;
+    } catch {
+      setStatusError('Không kiểm tra được trạng thái tài khoản. Thử lại nhé!');
+      return null;
     }
-    if (claimingChoice || cracking) return;
-    setClaimingChoice(starterChoice);
-    setError(null);
+  }, [user, token, authFetch]);
+
+  useEffect(() => {
+    if (invite && user && !isOwn) loadStatus();
+  }, [invite, user, isOwn, loadStatus]);
+
+  // Đã chọn trước đó (F5 / bấm lại link) ⇒ lấy lại kết quả cũ (idempotent)
+  const showPreviousResult = useCallback(async (choice) => {
+    try {
+      const res = await authFetch('/api/starter/choose', { method: 'POST', body: JSON.stringify({ choice }) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.starter) {
+        if (data.petData) replacePetData(data.petData);
+        setClaimedResult(data.starter);
+      }
+    } catch { /* hiện màn thường */ }
+  }, [authFetch, replacePetData]);
+
+  // Bước 1: ghi nhận lời mời (chỉ khi đủ điều kiện) — giữ trên server, không mất khi F5
+  const claimInvite = useCallback(async () => {
+    setActionError(null);
     try {
       const deviceId = getDeviceId();
       const res = await authFetch(`/api/invites/${code}/claim`, {
         method: 'POST',
         headers: deviceId ? { 'X-Device-Id': deviceId } : {},
-        body: JSON.stringify({ deviceId, starterChoice }),
+        body: JSON.stringify({ deviceId }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok && !data.already) {
-        localStorage.removeItem('cowdi_pending_invite');
-        setError(data.error || 'Không nhận được thiệp.');
+        setActionError(data.error || 'Không nhận được lời mời.');
+      }
+    } catch {
+      setActionError('Lỗi mạng khi nhận lời mời. Bấm "Thử lại" nhé!');
+    }
+    await loadStatus();
+  }, [authFetch, code, loadStatus]);
+
+  useEffect(() => {
+    if (!status || isOwn) return;
+    if (status.choiceMade && status.claimCode === code && !claimedResult) {
+      localStorage.removeItem('cowdi_pending_invite');
+      showPreviousResult(status.choiceMade);
+      return;
+    }
+    if (status.eligible && !autoClaimRef.current) {
+      autoClaimRef.current = true;
+      claimInvite();
+    }
+    if (!status.eligible && !status.pendingInvite) {
+      localStorage.removeItem('cowdi_pending_invite');
+    }
+  }, [status, isOwn, code, claimedResult, claimInvite, showPreviousResult]);
+
+  // Bước 2: chọn pet khởi đầu
+  async function handleChooseStarter(starterChoice) {
+    if (!user || !token) {
+      loginWithGoogle(code);
+      return;
+    }
+    if (claimingChoice || cracking) return;
+    setClaimingChoice(starterChoice);
+    setActionError(null);
+    try {
+      const res = await authFetch('/api/starter/choose', {
+        method: 'POST',
+        body: JSON.stringify({ choice: starterChoice }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.starter) {
+        setActionError(data.error || 'Không nhận được pet. Thử lại nhé!');
         setClaimingChoice(null);
         return;
       }
-
       localStorage.removeItem('cowdi_pending_invite');
-      if (data.starter?.pet && data.starter?.instanceId) {
-        setPetData((prev) => ({
-          ...prev,
-          activePetId: data.starter.instanceId,
-          collection: {
-            ...(prev?.collection || {}),
-            [data.starter.instanceId]: data.starter.pet,
-          },
-          ownedItems: data.starter.choice === 'cowdi'
-            ? Array.from(new Set([...(prev?.ownedItems || []), GACHA_CONFIG.FIRST_FRIEND_SCARF_ID]))
-            : (prev?.ownedItems || []),
-        }));
-      }
-
-      setClaimedResult(data.starter || { choice: starterChoice, speciesId: 'cowdi' });
+      if (data.petData) replacePetData(data.petData);
+      setClaimedResult(data.starter);
       setCracking(true);
     } catch {
-      setError('Không nhận được thiệp. Thử lại.');
+      setActionError('Lỗi mạng khi nhận pet. Bấm lại để thử (bạn chỉ được quay 1 lần, không lo mất lượt).');
       setClaimingChoice(null);
     }
+  }
+
+  async function handleBefriend() {
+    if (befriend.busy) return;
+    setBefriend({ busy: true, done: false, message: null });
+    try {
+      const res = await authFetch(`/api/invites/${code}/befriend`, { method: 'POST', body: '{}' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setBefriend({ busy: false, done: false, message: data.error || 'Không gửi được lời mời kết bạn.' });
+        return;
+      }
+      setBefriend({
+        busy: false,
+        done: true,
+        message: data.autoAccepted || data.status === 'accepted'
+          ? 'Hai bạn đã là bạn bè! 🎉'
+          : 'Đã gửi lời mời kết bạn! 💌',
+      });
+    } catch {
+      setBefriend({ busy: false, done: false, message: 'Lỗi mạng. Thử lại nhé!' });
+    }
+  }
+
+  async function handleCopyLink() {
+    const url = `${window.location.origin}/i/${code}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  }
+
+  async function handleShareOwn() {
+    const url = `${window.location.origin}/i/${code}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Cowdi 🎁', text: 'Học tiếng Anh cùng mình và nhận pet đầu tiên nha!', url });
+        return;
+      } catch { /* user cancelled */ }
+    }
+    handleCopyLink();
   }
 
   if (loading) {
@@ -116,7 +230,7 @@ export default function InvitePage() {
       <div className="text-center py-5">
         <div style={{ fontSize: 64 }} className="emoji-big"><Icon name="mail" size={64} /></div>
         <h4 className="mt-3">Thiệp không khả dụng</h4>
-        <p className="text-muted">{error || 'Có thể thiệp đã hết hạn hoặc đã được nhận.'}</p>
+        <p className="text-muted">{error || 'Có thể thiệp đã hết hạn.'}</p>
         <button className="btn btn-cowdi-primary mt-2" onClick={() => navigate('/')}>Về trang chủ</button>
       </div>
     );
@@ -127,7 +241,7 @@ export default function InvitePage() {
       <div className="text-center py-5">
         <div style={{ fontSize: 64 }} className="emoji-big"><Icon name="clock" size={64} /></div>
         <h4 className="mt-3">Thiệp đã hết hạn</h4>
-        <p className="text-muted">Nhờ bạn của bạn gửi lại một thiệp mới nha!</p>
+        <p className="text-muted">Nhờ bạn của bạn gửi lại mã mời cá nhân (không hết hạn) nha!</p>
         <button className="btn btn-cowdi-primary mt-2" onClick={() => navigate('/')}>Về trang chủ</button>
       </div>
     );
@@ -155,7 +269,9 @@ export default function InvitePage() {
           {senderName}
         </div>
         <p className="text-white mb-3" style={{ textShadow: '0 1px 4px rgba(0,0,0,0.2)' }}>
-          mời bạn nhận Pet đồng hành đầu tiên <Icon name="gift" size={18} />
+          {user && status && !status.eligible && !status.pendingInvite && !claimedResult
+            ? <>mời bạn học tiếng Anh cùng nhau <Icon name="gift" size={18} /></>
+            : <>mời bạn nhận Pet đồng hành đầu tiên <Icon name="gift" size={18} /></>}
         </p>
 
         {/* Reveal or Egg */}
@@ -209,19 +325,56 @@ export default function InvitePage() {
 
             {!user ? (
               <div className="mt-2">
+                {inApp && (
+                  <div className="bg-white text-dark rounded-4 p-3 mx-auto mb-3 text-start shadow-sm" style={{ maxWidth: 400 }}>
+                    <div className="fw-bold mb-1">⚠️ Mở bằng Chrome/Safari để đăng nhập Google</div>
+                    <div className="small text-muted mb-2">
+                      Trình duyệt trong Zalo/Facebook không cho đăng nhập Google. Bạn sao chép link rồi mở bằng Chrome hoặc Safari — quà pet vẫn được giữ.
+                    </div>
+                    <button type="button" className="btn btn-sm btn-cowdi-primary w-100" onClick={handleCopyLink}>
+                      {copied ? '✓ Đã sao chép link' : '📋 Sao chép link'}
+                    </button>
+                  </div>
+                )}
                 <button
                   className="btn btn-light btn-lg fw-bold px-4"
-                  onClick={loginWithGoogle}
+                  onClick={() => loginWithGoogle(code)}
                   style={{ boxShadow: '0 6px 16px rgba(0,0,0,0.15)' }}
                 >
                   Đăng nhập Google để chọn Pet
                 </button>
                 <p className="text-white small mt-2 mb-0" style={{ opacity: 0.9 }}>
-                  Sau khi đăng nhập, bạn có thể chọn nhận Cowdi hoặc Quay Pet ngẫu nhiên
+                  Sau khi đăng nhập, bạn có thể chọn nhận Cowdi hoặc Quay pet khởi đầu
                 </p>
               </div>
-            ) : (
+            ) : isOwn ? (
+              <div className="bg-white text-dark rounded-4 p-3 mx-auto shadow-sm" style={{ maxWidth: 400 }}>
+                <div className="fw-bold mb-1">Đây là mã mời của bạn</div>
+                <div className="small text-muted mb-3">
+                  Gửi link này cho bạn bè. Mỗi người mới đều được chọn nhận Cowdi hoặc Quay pet khởi đầu.
+                </div>
+                <button type="button" className="btn btn-cowdi-primary w-100" onClick={handleShareOwn}>
+                  {copied ? '✓ Đã sao chép link' : '📤 Chia sẻ mã mời'}
+                </button>
+              </div>
+            ) : !status ? (
+              <div className="mt-2">
+                {statusError ? (
+                  <div className="bg-white text-dark rounded-4 p-3 mx-auto shadow-sm" style={{ maxWidth: 400 }}>
+                    <div className="small mb-2">{statusError}</div>
+                    <button type="button" className="btn btn-sm btn-cowdi-primary" onClick={loadStatus}>
+                      <Icon name="refresh" size={14} /> Thử lại
+                    </button>
+                  </div>
+                ) : (
+                  <div className="spinner-border text-light" role="status" />
+                )}
+              </div>
+            ) : status.pendingInvite ? (
               <div className="mx-auto mt-2" style={{ maxWidth: 440 }}>
+                {actionError && (
+                  <div className="alert alert-warning small py-2 mb-2">{actionError}</div>
+                )}
                 <div className="row g-2">
                   <div className="col-12 col-sm-6">
                     <button
@@ -243,9 +396,9 @@ export default function InvitePage() {
                       disabled={!!claimingChoice}
                       onClick={() => handleChooseStarter('pull')}
                     >
-                      <div className="fw-bold fs-6 text-dark">🎰 Quay Pet Khởi Đầu</div>
+                      <div className="fw-bold fs-6 text-dark">🎰 Quay pet khởi đầu</div>
                       <div className="small text-dark mt-1" style={{ opacity: 0.85 }}>
-                        1 lượt miễn phí ({readyStarterPets.length} pet đủ hình · bỏ quyền nhận Cowdi)
+                        1 lượt miễn phí · không nhận Cowdi
                       </div>
                     </button>
                   </div>
@@ -276,13 +429,46 @@ export default function InvitePage() {
                   )}
                 </div>
               </div>
+            ) : status.eligible ? (
+              <div className="mt-2">
+                {actionError ? (
+                  <div className="bg-white text-dark rounded-4 p-3 mx-auto shadow-sm" style={{ maxWidth: 400 }}>
+                    <div className="small mb-2">{actionError}</div>
+                    <button type="button" className="btn btn-sm btn-cowdi-primary" onClick={claimInvite}>
+                      <Icon name="refresh" size={14} /> Thử lại
+                    </button>
+                  </div>
+                ) : (
+                  <div className="spinner-border text-light" role="status" />
+                )}
+              </div>
+            ) : (
+              <div className="bg-white text-dark rounded-4 p-3 mx-auto shadow-sm" style={{ maxWidth: 400 }}>
+                <div className="small text-muted mb-3">
+                  Quà pet khởi đầu chỉ dành cho tài khoản mới. Bạn vẫn có thể kết bạn và học cùng nhau!
+                </div>
+                {befriend.message && (
+                  <div className={`small mb-2 ${befriend.done ? 'text-success fw-semibold' : 'text-danger'}`}>{befriend.message}</div>
+                )}
+                {befriend.done ? (
+                  <button type="button" className="btn btn-outline-secondary w-100" onClick={() => navigate('/friends')}>
+                    Xem danh sách bạn bè →
+                  </button>
+                ) : (
+                  <button type="button" className="btn btn-cowdi-primary w-100" disabled={befriend.busy} onClick={handleBefriend}>
+                    {befriend.busy ? 'Đang gửi...' : `🤝 Kết bạn với ${senderName}`}
+                  </button>
+                )}
+              </div>
             )}
           </>
         )}
 
-        <p className="text-white small mt-4 mb-0" style={{ opacity: 0.85 }}>
-          <Icon name="clock" size={14} /> Thiệp hết hạn vào: {new Date(invite.expires_at).toLocaleDateString('vi-VN')}
-        </p>
+        {invite.expires_at && !invite.personal && (
+          <p className="text-white small mt-4 mb-0" style={{ opacity: 0.85 }}>
+            <Icon name="clock" size={14} /> Thiệp hết hạn vào: {new Date(invite.expires_at).toLocaleDateString('vi-VN')}
+          </p>
+        )}
       </div>
 
       <style>{`

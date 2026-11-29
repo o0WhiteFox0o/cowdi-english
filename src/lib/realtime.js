@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
+import { getDeviceId } from './deviceId.js';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 const HIDDEN_DISCONNECT_MS = 5 * 60 * 1000; // ngắt socket nếu tab ẩn quá 5 phút
@@ -112,7 +113,7 @@ export function connectRealtime(token) {
 
   const sock = io(API, {
     path: '/socket.io',
-    auth: { token },
+    auth: { token, deviceId: getDeviceId() },
     transports: ['websocket', 'polling'],
     reconnection: true,
     reconnectionDelay: 1000,

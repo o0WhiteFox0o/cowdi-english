@@ -34,6 +34,7 @@ import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { ARENA_CONFIG } from '../../shared/game-config.js';
 import { hasFriendRoomRuntime, handleRoomAnswer } from '../realtime/friend-room.js';
 import pool from '../config/database.js';
+import { sanitizeDeviceId } from '../utils/arena-anti-abuse.js';
 
 const router = express.Router();
 
@@ -164,8 +165,8 @@ router.post('/match/:id/answer', requireAuth, userRateLimit('match_answer', 2, 1
     });
     res.json(out);
   } catch (err) {
-    console.error('POST /api/arena/match/:id/answer error:', err);
-    res.status(err.status || 400).json({ error: err.message || 'Không thể chấm câu trả lời.' });
+    if (err?.code !== 'not_current_question') console.error('POST /api/arena/match/:id/answer error:', err);
+    res.status(err.status || 400).json({ error: err.message || 'Không thể chấm câu trả lời.', code: err.code || undefined });
   }
 });
 
@@ -249,13 +250,15 @@ router.get('/leaderboard', async (req, res) => {
 
 router.post('/friend-room', requireAuth, async (req, res) => {
   try {
-    const { friendId, hasTicket, quizData, petSnapshot } = req.body || {};
+    // Không nhận bộ câu hỏi từ client (client tự tạo thì biết sẵn đáp án) → server luôn tự sinh.
+    // Pet: chỉ nhận instanceId để chọn pet trong DB, không nhận chỉ số.
+    const { friendId, hasTicket, petSnapshot, petInstanceId } = req.body || {};
     const room = await createFriendRoom({
       userId: req.user.id,
       friendId,
       hasTicket: Boolean(hasTicket),
-      quizData,
-      petSnapshot,
+      petSnapshot: { instanceId: petInstanceId || petSnapshot?.instanceId || null },
+      deviceId: sanitizeDeviceId(req.get('x-device-id')),
     });
     res.json({ room });
   } catch (err) {
@@ -293,6 +296,7 @@ router.post('/friend-room/:roomId/respond', requireAuth, async (req, res) => {
     const room = await respondFriendRoom(req.params.roomId, req.user.id, {
       accept: Boolean(accept),
       petSnapshot,
+      deviceId: sanitizeDeviceId(req.get('x-device-id')),
     });
     res.json({ room });
   } catch (err) {

@@ -1,6 +1,6 @@
 # Templates — Kho 15 Biểu mẫu Chuẩn IEEE
 
-Sao chép mẫu tương ứng vào đúng thư mục vòng đời (`docs/00–09/`), đặt tên theo [DOCP-COWDI-v1.1 §1](../00-general/DOCP-COWDI-v1.1.md) và đăng ký vào [REG-DOCUMENTS.md](../00-general/REG-DOCUMENTS.md).
+Sao chép mẫu tương ứng vào đúng thư mục vòng đời (`docs/00–09/`), đặt tên theo [DOCP-COWDI-v2.0 §2](../00-general/DOCP-COWDI-v2.0.md) (điền bảng thông tin đầu file theo §3) và đăng ký vào [REG-DOCUMENTS.md](../00-general/REG-DOCUMENTS.md).
 
 ## 1. Quản trị Dự án & Kiểm soát Thay đổi (PM / PO / CCB)
 | Biểu mẫu | Mục đích sử dụng | Chuẩn IEEE |

@@ -5,8 +5,12 @@ Biểu mẫu: [Deployment Checklist](../templates/DEPLOYMENT-CHECKLIST-TEMPLATE.
 
 <!-- file-index -->
 ## Tài liệu trong thư mục
-Trạng thái & phiên bản: xem [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md).
 
-- [GDE-DEPLOY-PRODUCTION-v1.0.md](GDE-DEPLOY-PRODUCTION-v1.0.md) — **Sổ tay Deploy Production aaPanel + MySQL 5.6+, Rollback & Xử lý sự cố**
-- [RN-v2.1-2026-11-24.md](RN-v2.1-2026-11-24.md) — **Release Notes v2.1 (Kinh tế v2 GĐ1–3 + Pet Motion + Xem trước 5.8)**
-- [GDE-DEPLOY-PUSH-v1.0.md](GDE-DEPLOY-PUSH-v1.0.md) — Hướng dẫn triển khai Push Notification & Background Sync
+> Sinh tự động từ [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md) bằng `npm run docs:update` — **sửa ở REG-DOCUMENTS, không sửa ở đây**.
+> Chữ viết tắt: [GLO-ABBREVIATIONS](../00-general/GLO-ABBREVIATIONS.md).
+
+| Loại | Tài liệu | File | Chức năng | Ver | Trạng thái |
+|---|---|---|---|---|---|
+| GDE | **Sổ tay deploy production aaPanel + MySQL 5.6+** (rollback, sự cố) | [GDE-DEPLOY-PRODUCTION-v1.0.md](GDE-DEPLOY-PRODUCTION-v1.0.md) | OPS | 1.0 | Approved |
+| GDE | Deploy Push Notification & Background Sync | [GDE-DEPLOY-PUSH-v1.0.md](GDE-DEPLOY-PUSH-v1.0.md) | OPS | 1.0 | Approved |
+| RN | Ghi chú phát hành v2.1 (Kinh tế v2 GĐ1–3 + Pet Motion) | [RN-v2.1-2026-11-24.md](RN-v2.1-2026-11-24.md) | ECONOMY, PET | 2.1 | Approved |

@@ -15,6 +15,7 @@ import {
 } from '../../../shared/cosmetics-data.js';
 import Emoji from '../../components/Emoji';
 import Icon from '../../components/Icon';
+import { resolveCosmeticImage } from '../../utils/imageOverrides';
 import CosmeticBuySheet from './CosmeticBuySheet';
 import CosmeticFilterSheet from './CosmeticFilterSheet';
 import PetDressingModal from './PetDressingModal';
@@ -428,8 +429,11 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
             const isMilestoneUnlocked = isMilestone && (isOwned || checkCosmeticUnlocked(item, userStats || {}));
 
             const isRoom = item.category === 'room';
-            const roomPreviewBg = item.bgImage
-              ? `url('${item.bgImage}') center / cover no-repeat, ${item.bgStyle || '#E8F5E9'}`
+            // Ảnh do Admin tải lên (imageOverrides) được ưu tiên hơn ảnh mặc định
+            const customImg = resolveCosmeticImage(item.id, null);
+            const previewImg = customImg || item.bgImage;
+            const roomPreviewBg = previewImg
+              ? `url('${previewImg}') center / cover no-repeat, ${item.bgStyle || '#E8F5E9'}`
               : (item.bgStyle || 'linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%)');
 
             return (
@@ -480,9 +484,18 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
                         )}
                       </div>
 
-                      {/* Icon Hào quang to 48px, không khung trắng */}
+                      {/* Icon Hào quang 48px, không khung trắng; ưu tiên ảnh Admin tải lên */}
                       <div className="d-flex align-items-center justify-content-center mx-auto my-2" style={{ height: '56px' }}>
-                        <Emoji e={item.emoji} size={48} />
+                        {customImg ? (
+                          <img
+                            src={customImg}
+                            alt={item.name}
+                            loading="lazy"
+                            style={{ width: '48px', height: '48px', objectFit: 'contain' }}
+                          />
+                        ) : (
+                          <Emoji e={item.emoji} size={48} />
+                        )}
                       </div>
                     </>
                   )}

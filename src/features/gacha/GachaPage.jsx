@@ -39,6 +39,18 @@ export default function GachaPage() {
     fetchInfo();
   }, [user?.id]);
 
+  // Người mới có lời mời đang chờ chọn ⇒ lượt quay khởi đầu nằm ở trang mời, không phải ở đây
+  const [pendingStarterInvite, setPendingStarterInvite] = useState(null);
+  useEffect(() => {
+    if (!user) { setPendingStarterInvite(null); return undefined; }
+    let alive = true;
+    authFetch('/api/starter/status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((st) => { if (alive) setPendingStarterInvite(st?.pendingInvite || null); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [user?.id]);
+
   // Chỉ hiển thị các pet đủ 5/5 hình trong bể Gacha
   const readyEpicPets = useMemo(() => {
     const ids = info?.pools?.epic || [];
@@ -133,6 +145,17 @@ export default function GachaPage() {
           </div>
         </div>
       </div>
+
+      {pendingStarterInvite && (
+        <button
+          type="button"
+          className="alert alert-warning w-100 text-start fw-semibold d-flex justify-content-between align-items-center mb-3 border-0 shadow-sm"
+          onClick={() => navigate(`/i/${pendingStarterInvite}`)}
+        >
+          <span>🎁 Bạn có 1 lượt quay pet khởi đầu miễn phí</span>
+          <span>→</span>
+        </button>
+      )}
 
       {/* Wallet Strip */}
       <div className="card shadow-sm mb-3 border-0" style={{ background: 'linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%)', borderRadius: 16 }}>

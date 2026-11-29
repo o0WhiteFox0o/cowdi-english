@@ -118,7 +118,12 @@ describe('Q2 — generatePictureChallenge & Starter categories', () => {
       }
 
       const qsNoTts = generatePictureChallenge(words, lesson.pattern, 6, { allowListening: false });
-      assert.equal(qsNoTts.length, 6, `Bài ${lesson.id} (no TTS) phải sinh đủ 6 câu`);
+      if (lesson.category === 'greeting') {
+        // D2: Nhóm greeting không vẽ được bằng 1 emoji & không có tranh cảnh → không ép sinh câu sai L1 khi không có TTS
+        assert.equal(qsNoTts.length, 0, `Bài ${lesson.id} (greeting + no TTS) phải trả 0 câu thay vì ép câu sai L1`);
+      } else {
+        assert.equal(qsNoTts.length, 6, `Bài ${lesson.id} (no TTS) phải sinh đủ 6 câu`);
+      }
       for (const q of qsNoTts) {
         assert.notEqual(q.kind, 'listen-pick-image', `allowListening=false vẫn sinh listen-pick-image ở ${lesson.id}`);
       }

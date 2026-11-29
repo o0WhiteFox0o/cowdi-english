@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './useAuth';
 import { useUser } from './useUser';
 import {
@@ -104,13 +105,38 @@ function mergePetData(local, remote) {
   };
 }
 
-// ── Đảm bảo luôn có pet khởi tạo (Cowdi) trừ khi đang chờ nhận thiệp mời ──
-function ensureInitialPet(data) {
-  if (data?.collection && Object.keys(data.collection).length > 0) {
+// Cowdi tự tạo, chưa được nuôi (0 XP, chưa tiến hoá) — khớp server/utils/invite-claims.js
+function isUntouchedAutoCowdi(pet) {
+  if (!pet || pet.speciesId !== 'cowdi') return false;
+  if (pet.source && pet.source !== 'starter') return false;
+  if (Number(pet.evolution || 0) > 0 || Number(pet.totalXpEarned || 0) > 0) return false;
+  const s = pet.skills || {};
+  return (Number(s.listening) || 0) + (Number(s.speaking) || 0) + (Number(s.reading) || 0) + (Number(s.writing) || 0) === 0;
+}
+
+function hasPets(data) {
+  return Boolean(data?.collection && Object.keys(data.collection).length > 0);
+}
+
+// Các trang tự xử lý pet khởi đầu ⇒ không tự cấp Cowdi khi đang ở đây
+function isStarterDeferredPath(location) {
+  const path = location?.pathname || '';
+  if (path.startsWith('/i/') || path.startsWith('/auth-callback')) return true;
+  if (path.startsWith('/friends') && /[?&]add=/.test(location?.search || '')) return true;
+  return false;
+}
+
+// ── Chuẩn hoá pet data. Chỉ tạo Cowdi tạm cho KHÁCH chưa đăng nhập (allowCreate).
+// Người đã đăng nhập: pet khởi đầu do server quyết định (/api/starter/*).
+function ensureInitialPet(data, { allowCreate = false } = {}) {
+  if (hasPets(data)) {
     for (const [id, pet] of Object.entries(data.collection)) {
       if (pet && !pet.instanceId) pet.instanceId = id;
     }
     return data;
+  }
+  if (!allowCreate) {
+    return { ...DEFAULT_PET_DATA, ...(data || {}), collection: {}, activePetId: null };
   }
   if (typeof window !== 'undefined' && localStorage.getItem('cowdi_pending_invite')) {
     return data || { ...DEFAULT_PET_DATA };
@@ -141,7 +167,14 @@ const PetContext = createContext(null);
 export function PetProvider({ children }) {
   const { user, authFetch } = useAuth();
   const { userData, addXP, claimServerReward } = useUser();
-  const [petData, setPetData] = useState(() => ensureInitialPet(loadPetData(user?.id || null)));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [petData, setPetData] = useState(() => ensureInitialPet(loadPetData(user?.id || null), { allowCreate: !user }));
+  // Trạng thái pet khởi đầu cho user đã đăng nhập mà bộ sưu tập rỗng
+  // status: idle | checking | pending (có lời mời chờ chọn) | done | error
+  const [starterState, setStarterState] = useState({ status: 'idle', pendingInvite: null, error: null });
+  const [loadedUid, setLoadedUid] = useState(null);
+  const redirectedPendingRef = useRef(false);
   const [, setCatalogVersion] = useState(0);
 
   // Đồng bộ danh mục pet mới & avatar bổ sung từ Admin (/api/pet-motion/catalog)
@@ -168,6 +201,8 @@ export function PetProvider({ children }) {
 
   const pushPetData = useCallback((data, { keepalive = false } = {}) => {
     if (!user) return Promise.resolve();
+    // Không bao giờ đẩy bộ sưu tập rỗng lên server (tránh xoá pet do server cấp)
+    if (!hasPets(data)) return Promise.resolve();
     return authFetch('/api/pet-data', { method: 'PUT', body: JSON.stringify(data), keepalive })
       .then((r) => { if (r.ok) pendingSyncRef.current = false; })
       .catch(() => {});
@@ -179,9 +214,12 @@ export function PetProvider({ children }) {
     if (uid === currentUserIdRef.current) return;
     currentUserIdRef.current = uid;
     readyRef.current = false; // Block persist cho đến khi load xong
+    setLoadedUid(null);
+    setStarterState({ status: 'idle', pendingInvite: null, error: null });
+    redirectedPendingRef.current = false;
 
     if (!uid) {
-      setPetData(ensureInitialPet(loadPetData(null)));
+      setPetData(ensureInitialPet(loadPetData(null), { allowCreate: true }));
       readyRef.current = true;
       return;
     }
@@ -191,18 +229,97 @@ export function PetProvider({ children }) {
         const local = loadPetData(uid);
         let merged;
         if (remote && typeof remote === 'object') {
-          merged = mergePetData(local, { ...remote, collection: migratePetCollection(remote.collection) });
+          const remoteCol = migratePetCollection(remote.collection);
+          // Cowdi tạm chỉ có ở máy này (chưa từng lên server) mà server đã có pet khác
+          // ⇒ bỏ đi, tránh Cowdi "quay lại" sau khi đã chọn Quay pet khởi đầu.
+          if (Object.keys(remoteCol).length > 0 && local.collection) {
+            for (const [id, pet] of Object.entries(local.collection)) {
+              if (!remoteCol[id] && isUntouchedAutoCowdi(pet)) delete local.collection[id];
+            }
+          }
+          merged = mergePetData(local, { ...remote, collection: remoteCol });
         } else {
           merged = local;
         }
         setPetData(ensureInitialPet(merged));
         readyRef.current = true;
+        setLoadedUid(uid);
       })
       .catch(() => {
         setPetData(ensureInitialPet(loadPetData(uid)));
         readyRef.current = true;
+        setLoadedUid(uid);
       });
   }, [user?.id]);
+
+  // Thay toàn bộ pet data bằng bản server trả về (không merge với local)
+  const replacePetData = useCallback((serverData) => {
+    if (!serverData || typeof serverData !== 'object') return;
+    const next = ensureInitialPet({
+      ...DEFAULT_PET_DATA,
+      ...serverData,
+      collection: migratePetCollection(serverData.collection),
+    });
+    savePetData(next, user?.id || null);
+    setPetData(next);
+  }, [user?.id]);
+
+  // ── Pet khởi đầu do server quyết định (GEMINI-INVITE-STARTER-FIX §3.2) ──
+  const resolveStarter = useCallback(async ({ allowDefault = true } = {}) => {
+    if (!user) return null;
+    setStarterState({ status: 'checking', pendingInvite: null, error: null });
+    try {
+      const res = await authFetch('/api/starter/status');
+      if (!res.ok) throw new Error(`status ${res.status}`);
+      const status = await res.json();
+      if (status.hasPet) {
+        const r = await authFetch('/api/pet-data');
+        const remote = r.ok ? await r.json() : null;
+        if (remote) replacePetData(remote);
+        setStarterState({ status: 'done', pendingInvite: null, error: null });
+        return status;
+      }
+      if (status.pendingInvite) {
+        setStarterState({ status: 'pending', pendingInvite: status.pendingInvite, error: null });
+        return status;
+      }
+      if (!allowDefault) {
+        setStarterState({ status: 'idle', pendingInvite: null, error: null });
+        return status;
+      }
+      const d = await authFetch('/api/starter/default', { method: 'POST', body: '{}' });
+      const data = await d.json().catch(() => ({}));
+      if (d.ok && data.petData) {
+        replacePetData(data.petData);
+        setStarterState({ status: 'done', pendingInvite: null, error: null });
+      } else if (data.pendingInvite) {
+        setStarterState({ status: 'pending', pendingInvite: data.pendingInvite, error: null });
+      } else {
+        setStarterState({ status: 'error', pendingInvite: null, error: data.error || 'Không nhận được pet khởi đầu.' });
+      }
+      return status;
+    } catch {
+      setStarterState({ status: 'error', pendingInvite: null, error: 'Không kết nối được máy chủ.' });
+      return null;
+    }
+  }, [user, authFetch, replacePetData]);
+
+  // Đăng nhập + bộ sưu tập rỗng ⇒ hỏi server (trừ khi đang ở trang mời / callback)
+  useEffect(() => {
+    if (!user || loadedUid !== user.id) return;
+    if (hasPets(petData)) return;
+    if (starterState.status !== 'idle') return;
+    if (isStarterDeferredPath(location)) return;
+    resolveStarter();
+  }, [user, loadedUid, petData, starterState.status, location, resolveStarter]);
+
+  // Có lời mời đang chờ chọn ⇒ đưa về màn chọn pet (1 lần / phiên)
+  useEffect(() => {
+    if (starterState.status !== 'pending' || !starterState.pendingInvite) return;
+    if (redirectedPendingRef.current || isStarterDeferredPath(location)) return;
+    redirectedPendingRef.current = true;
+    navigate(`/i/${starterState.pendingInvite}`);
+  }, [starterState, location, navigate]);
 
   // ── Auto-save + sync ─────────────────────────────────────────────────────
   useEffect(() => {
@@ -594,6 +711,9 @@ export function PetProvider({ children }) {
     completeDailyQuest,
     evolvePet,
     setPetData,
+    replacePetData,
+    starterState,
+    resolveStarter,
   };
 
   return <PetContext.Provider value={value}>{children}</PetContext.Provider>;
