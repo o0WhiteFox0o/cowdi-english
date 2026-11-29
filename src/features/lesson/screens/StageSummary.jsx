@@ -1,10 +1,23 @@
 import { useState, useEffect, useMemo } from 'react';
 import Icon from '../../../components/Icon';
+import StarRating from '../../../components/StarRating';
 import { SLOT_META } from '../../../data/config/screens';
 import { getWordId, countSkillsHit, missingSkills, wordStatus } from '../../vocab/wordProgress';
 import { nextStarHint } from '../../../../shared/lesson-stars';
 import WordSkillDots from './friendly/WordSkillDots';
 import './friendly/friendly.css';
+
+/** Gắn tên mốc truyện phía trước `afterVi` mà không bao giờ lặp tiền tố. */
+export function formatLandmarkAfterText(landmark, afterVi) {
+  const cleanAfter = String(afterVi || '').trim();
+  if (!cleanAfter) return '';
+  const cleanLandmark = String(landmark || '').trim();
+  if (!cleanLandmark) return cleanAfter;
+  if (cleanAfter.toLowerCase().startsWith(cleanLandmark.toLowerCase())) {
+    return cleanAfter;
+  }
+  return `${cleanLandmark}: ${cleanAfter}`;
+}
 
 const SKILL_LABEL_VI = {
   listen: 'Nghe',
@@ -38,6 +51,8 @@ export default function StageSummary({
   summaryData,
   wordProgress = {},
   skillGains = {},
+  landmark = '',
+  afterVi = '',
   sandbox = false,
   hasGrammar = false,
   pathNext = null,
@@ -81,16 +96,12 @@ export default function StageSummary({
   }, [lesson?.vocabulary, wordProgress, rules]);
 
   const starHint = summaryData?.passed
-    ? nextStarHint({
-        group,
-        stars: earnedStars,
-        accuracy: summaryData.accuracy ?? 0,
-        bossPerfect: Boolean(summaryData.bossPerfect),
-      })
+    ? nextStarHint(earnedStars, group)
     : `Đạt ≥${Math.round((rules?.lessonPassRate || 0.7) * 100)}% ở màn Boss để nhận ★ đầu tiên!`;
 
   const objectives = Array.isArray(lesson?.objectives) ? lesson.objectives.slice(0, 3) : [];
   const totalSkillGains = Object.values(skillGains || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  const landmarkLine = formatLandmarkAfterText(landmark, afterVi);
 
   return (
     <div className="ff-shell fade-in" style={{ gap: 12 }}>
@@ -101,7 +112,7 @@ export default function StageSummary({
         </div>
         <h2 className="h4 fw-bold mb-1">
           {summaryData.passed
-            ? 'Hoàn thành ải học!'
+            ? 'Hoàn thành bài học!'
             : `Chưa giải được hết sương — cần ≥${Math.round((rules?.lessonPassRate || 0.7) * 100)}%`}
         </h2>
         <div className="small text-muted mb-2">
@@ -111,21 +122,23 @@ export default function StageSummary({
           )}
         </div>
 
-        {/* Sao hiện lần lượt */}
-        <div className="ff-star-row my-2" aria-label={`Đạt ${earnedStars} trên 3 sao`}>
-          {[1, 2, 3].map((idx) => {
-            const lit = idx <= shownStars;
-            return (
-              <span key={idx} className={`ff-star-item ${lit ? 'is-earned' : 'is-empty'}`}>
-                {lit ? '★' : '☆'}
-              </span>
-            );
-          })}
+        {/* Sao hiện lần lượt (component dùng chung với bản đồ lộ trình) */}
+        <div className="my-2">
+          <StarRating count={shownStars} size="lg" animate />
         </div>
 
         {starHint && (
           <div className="small fw-semibold mt-1" style={{ color: '#9A6324' }}>
             {starHint}
+          </div>
+        )}
+
+        {summaryData.passed && landmarkLine && (
+          <div
+            className="small fw-semibold mt-2 px-3 py-2 rounded-3"
+            style={{ background: '#FEF9E7', border: '1px solid #F5D08A', color: '#4A3420' }}
+          >
+            ✨ {landmarkLine}
           </div>
         )}
 
@@ -197,7 +210,7 @@ export default function StageSummary({
 
           {vocabStats.needFollowUp.length > 0 && (
             <div className="small text-muted mt-2">
-              Sẽ gặp lại ở ải sau:{' '}
+              Sẽ gặp lại ở bài sau:{' '}
               {vocabStats.needFollowUp.slice(0, 4).map((w) => (
                 <span key={w.wid} className="me-2">
                   <strong>{w.word}</strong> ({w.missing.map((m) => SKILL_LABEL_VI[m]).join(', ') || 'ôn lại'})

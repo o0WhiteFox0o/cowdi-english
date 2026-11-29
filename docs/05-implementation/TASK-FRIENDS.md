@@ -11,7 +11,7 @@ Bản 2 · 25/11/2026 · **Thay bản 1** (bản 1 dựng hệ mời và hộp g
 
 Bạn là lập trình viên làm việc trực tiếp trên repo Cowdi English (`https://github.com/o0WhiteFox0o/cowdi-english`): client React 18 + Vite trong `src/`, server Express trong `server/`, MySQL với migration `server/db/migrate-*.sql`, dữ liệu dùng chung trong `shared/`. Chữ giao diện tiếng Việt.
 
-**Đặc tả gốc:** `docs/04-design/SRS-FRIENDS-v1.1.md`. Mọi mã `FR-*`, `BR-*`, `AT-*` trỏ về SRS. Khi tài liệu đoán sai so với code thật, **theo code thật** và ghi trong mô tả PR.
+**Đặc tả gốc:** `docs/02-requirements/SRS-FRIENDS-v1.1.md`. Mọi mã `FR-*`, `BR-*`, `AT-*` trỏ về SRS. Khi tài liệu đoán sai so với code thật, **theo code thật** và ghi trong mô tả PR.
 
 Nhánh `feat/friends`, **mỗi bước một commit**, `npm test` xanh trước khi sang bước sau. Ghi tiến độ vào `TASK.md` thành mục mới "Bạn bè & Thưởng mời bạn".
 

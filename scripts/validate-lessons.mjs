@@ -16,7 +16,8 @@ const imp = (p) => import(pathToFileURL(path.join(root, p)).href);
 
 const { ALL_LESSONS, QUIZ_BANK } = await imp('src/data/lessons/index.js');
 const { validateLesson, toLegacyShape } = await imp('src/data/lessons/schema.js');
-const { validateQuestion, validateQuestionSet, validateStarterWords } = await imp('shared/question-rules.js');
+const { validateQuestion, validateQuestionSet, validateStarterWords, validatePicturePattern } = await imp('shared/question-rules.js');
+const { generatePictureChallenge } = await imp('src/utils/quiz-gen.js');
 let golden = [];
 if (fs.existsSync(path.join(root, 'src/data/lessons/_golden/index.js'))) {
   ({ GOLDEN_LESSONS: golden } = await imp('src/data/lessons/_golden/index.js'));
@@ -76,6 +77,13 @@ if (questionsMode) {
       const sRes = validateStarterWords(lesson.words);
       recordList(sRes.errors, 'error', `${lesson.id}:words`, group, v2, () => lesson.words.map((w) => w.word).join(', '));
       recordList(sRes.warnings, 'warning', `${lesson.id}:words`, group, v2, () => lesson.words.map((w) => w.word).join(', '));
+
+      // Kiểm tra pattern-fill (P0.2 & B3): chạy sinh thử 12 lượt trên mỗi bài picture
+      const wordsWithCat = lesson.words.map((w) => ({ ...w, category: w.category || lesson.category }));
+      const sampleQs = generatePictureChallenge(wordsWithCat, lesson.pattern, 12, { optionCount: 3 });
+      const pRes = validatePicturePattern(lesson, sampleQs);
+      recordList(pRes.errors, 'error', `${lesson.id}:pattern`, group, v2, (i) => sampleQs[i]?.question || lesson.pattern?.en || '');
+      recordList(pRes.warnings, 'warning', `${lesson.id}:pattern`, group, v2, () => lesson.pattern?.en || '');
     }
 
     if (Array.isArray(lesson.quiz) && lesson.quiz.length > 0) {

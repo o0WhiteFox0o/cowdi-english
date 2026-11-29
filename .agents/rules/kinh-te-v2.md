@@ -8,12 +8,12 @@ trigger: always_on
 
 ## Đọc trước khi làm (theo thứ tự)
 1. `TASK.md` (gốc repo) — tiến độ, "Quyết định đã chốt", "Cần chốt", "Vấn đề đang chặn".
-2. `docs/01-project-management/QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md` — thứ tự giai đoạn, phụ thuộc, tiêu chí xong.
+2. `docs/01-project-management/PROC-ECONOMY-V2-ROLLOUT.md` — thứ tự giai đoạn, phụ thuộc, tiêu chí xong.
 3. Tài liệu của giai đoạn đang làm:
-   - `docs/04-design/ECONOMY-BATTLE-V2-IMPLEMENTATION.md` (nguồn sự thật cho code)
+   - `docs/04-design/SDD-ECONOMY-BATTLE-v2.1.md` (nguồn sự thật cho code)
    - `docs/04-design/economy-v2/*.md`
-   - `docs/05-implementation/CODING-STANDARDS.md`
-4. Thứ tự ưu tiên khi tài liệu mâu thuẫn: `TASK.md` "Quyết định đã chốt" > `ECONOMY-BATTLE-V2-IMPLEMENTATION.md` > `docs/04-design/economy-v2/` > `docs/Dac-ta-chien-dau-pet-Cowdi-v2.docx`. Vẫn không rõ thì dừng lại và hỏi, không tự đoán.
+   - `docs/05-implementation/STD-CODING-v1.0.md`
+4. Thứ tự ưu tiên khi tài liệu mâu thuẫn: `TASK.md` "Quyết định đã chốt" > `SDD-ECONOMY-BATTLE-v2.1.md` > `docs/04-design/economy-v2/` > `docs/04-design/SDD-PET-BATTLE-SPEC-v2.0.docx`. Vẫn không rõ thì dừng lại và hỏi, không tự đoán.
 
 ## Chọn việc
 - Giai đoạn đầu tiên chưa xong trong "Trạng thái tổng" mà các giai đoạn nó phụ thuộc đều đã `[x]`.

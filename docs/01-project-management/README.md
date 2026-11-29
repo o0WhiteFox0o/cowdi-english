@@ -5,14 +5,19 @@ Biểu mẫu: [SPMP](../templates/SPMP-TEMPLATE.md) · [Sprint Report](../templa
 
 <!-- file-index -->
 ## Tài liệu trong thư mục
-Trạng thái & phiên bản: xem [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md).
 
-- [LOG-PROGRESS.md](LOG-PROGRESS.md) — **Bảng điều khiển tiến trình toàn dự án (Executive Dashboard)**
-- [SCMP-COWDI-v1.0.md](SCMP-COWDI-v1.0.md) — **Kế hoạch quản lý cấu hình, Git, SemVer, MySQL 5.6+, Backup (IEEE 828)**
-- [QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md](QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md) — Quy trình & thứ tự triển khai 9 giai đoạn Kinh tế v2
-- [PROMPT-CLAUDE-CODE-KINH-TE-V2.md](PROMPT-CLAUDE-CODE-KINH-TE-V2.md) — Hướng dẫn vận hành cùng trợ lý AI (Claude Code & Antigravity)
-- [SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md](SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md) — **Kế hoạch hợp nhất Nâng cấp Lộ trình 3 Nhóm & Chuẩn Nội dung v2**
-- [SPMP-ECONOMY-PET-v1.0.md](SPMP-ECONOMY-PET-v1.0.md) — Kế hoạch triển khai Kinh tế & Nuôi pet v1.0
-- [STRAT-GROWTH-v1.0.md](STRAT-GROWTH-v1.0.md) — Chiến lược tăng trưởng người dùng qua chia sẻ
-- [STRAT-SHARE-TACTICS-v1.0.md](STRAT-SHARE-TACTICS-v1.0.md) — Chiến thuật khuyến khích chia sẻ
-- [SCMP-COWDI-v0.1.md](SCMP-COWDI-v0.1.md) — *(Superseded bởi `SCMP-COWDI-v1.0.md`)*
+> Sinh tự động từ [REG-DOCUMENTS](../00-general/REG-DOCUMENTS.md) bằng `npm run docs:update` — **sửa ở REG-DOCUMENTS, không sửa ở đây**.
+> Chữ viết tắt: [GLO-ABBREVIATIONS](../00-general/GLO-ABBREVIATIONS.md).
+
+| Loại | Tài liệu | File | Chức năng | Ver | Trạng thái |
+|---|---|---|---|---|---|
+| LOG | **Bảng điều khiển tiến độ toàn dự án** (workstream, quyết định chờ, rủi ro, nhật ký mốc) | [LOG-PROGRESS.md](LOG-PROGRESS.md) | COWDI | sống | Approved |
+| CHG | **Nhật ký thay đổi theo ngày toàn dự án** + tài liệu sửa gần nhất (tự động) | [changelog/CHG-INDEX.md](changelog/CHG-INDEX.md) | DOCS | sống | Approved |
+| CHG | Nhật ký thay đổi từng chức năng (15 file `CHG-<MÃ>.md`) | [changelog/](changelog/CHG-INDEX.md) | từng FT | sống | Approved |
+| SCMP | **Quản lý cấu hình: nhánh Git, SemVer, luật MySQL 5.6+, sao lưu** | [SCMP-COWDI-v1.0.md](SCMP-COWDI-v1.0.md) | OPS | 1.0 | Approved |
+| PROC | Quy trình & thứ tự 9 giai đoạn triển khai Kinh tế v2 | [PROC-ECONOMY-V2-ROLLOUT.md](PROC-ECONOMY-V2-ROLLOUT.md) | ECONOMY | sống | Approved |
+| PROMPT | Cách giao việc Kinh tế v2 cho Claude Code & Antigravity | [PROMPT-ECONOMY-V2-CLAUDE-CODE.md](PROMPT-ECONOMY-V2-CLAUDE-CODE.md) | ECONOMY | sống | Approved |
+| SPMP | **Kế hoạch Lộ trình 3 nhóm & Chuẩn nội dung v2** | [SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md](SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md) | PATH, LESSON | 1.0 | Approved |
+| SPMP | Kế hoạch Kinh tế & Nuôi pet bản đầu | [SPMP-ECONOMY-PET-v1.0.md](SPMP-ECONOMY-PET-v1.0.md) | ECONOMY | 1.0 | Superseded một phần bởi SDD-ECONOMY-BATTLE-v2.1 |
+| STRAT | Chiến lược tăng người dùng qua chia sẻ | [STRAT-GROWTH-v1.0.md](STRAT-GROWTH-v1.0.md) | FRIENDS | 1.0 | Approved |
+| STRAT | Chiến thuật khuyến khích chia sẻ không làm phiền | [STRAT-SHARE-TACTICS-v1.0.md](STRAT-SHARE-TACTICS-v1.0.md) | FRIENDS | 1.0 | Approved |

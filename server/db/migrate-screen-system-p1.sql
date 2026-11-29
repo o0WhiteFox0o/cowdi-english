@@ -1,4 +1,4 @@
--- Migration: Hệ thống Màn học Đợt 1 (STD-SCREEN-SYSTEM v1.0 / PHASE1 §6)
+-- Migration: Hệ thống Màn học Đợt 1 (SDD-SCREEN-SYSTEM v1.0 / PHASE1 §6)
 -- Tương thích MySQL 5.5 / 5.6+ (dùng LONGTEXT, không dùng JSON, không dùng USE <db>;)
 -- Chạy an toàn idempotent qua: node scripts/run-screen-system-p1-migration.js
 

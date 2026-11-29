@@ -13,6 +13,12 @@ export function isSingleSpellableWord(w) {
   return /^[A-Za-z]{3,10}$/.test(s);
 }
 
+/** Biến thể `picture` (nhóm Mới học): chỉ lấy từ đơn 3–6 chữ cái A–Z (loại từ dài/nhiều chữ như thank you, teddy bear). */
+export function isPictureSpellableWord(w) {
+  const s = String(w?.word ?? w ?? '').trim();
+  return /^[A-Za-z]{3,6}$/.test(s);
+}
+
 /**
  * Tạo bàn phím phím chữ cái cho 1 từ:
  * - Luôn có đủ từng chữ cái của từ (đúng số lần lặp).

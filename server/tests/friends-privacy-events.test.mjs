@@ -56,7 +56,7 @@ describe('Bước 7 — Kiểm định bảo mật AT-11, sự kiện NFR-06 & q
             creator_device_hash: 'canary_device_hash_secret_64',
           }]];
         }
-        if (/FROM invites WHERE sender_id = \? ORDER BY/i.test(q)) {
+        if (/FROM invites i WHERE i.sender_id = \? ORDER BY/i.test(q)) {
           return [[{
             code: 'SAFE2345',
             pet_species: 'cowdi',
@@ -138,7 +138,7 @@ describe('Bước 7 — Kiểm định bảo mật AT-11, sự kiện NFR-06 & q
     app.use(express.json());
     const auth = (req, _res, next) => { req.user = { id: 1 }; next(); };
     app.use('/i', createInviteLandingRouter({ db: fakeDb, indexHtmlPath: path.join(repoRoot, 'index.html'), ogDirs: [] }));
-    app.use('/api/invites', createInvitesRouter({ db: fakeDb, authMiddleware: auth }));
+    app.use('/api/invites', createInvitesRouter({ db: fakeDb, authMiddleware: auth, ensureSchema: async () => {} }));
     app.use('/api/friends', createFriendsRouter({ db: fakeDb, authMiddleware: auth }));
 
     const server = await new Promise((resolve) => {

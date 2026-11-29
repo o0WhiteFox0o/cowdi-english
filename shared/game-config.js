@@ -95,9 +95,10 @@ export const INVITE_REWARDS = deepFreeze({
   RECEIVER_MILK: 500,
   TICKETS_MAX_PER_MONTH: 3,
   ANTI_FRAUD_HOURS: 24,
-  DAILY_INVITE_LIMIT: 5,
-  WEEKLY_INVITE_LIMIT: 20,
-  EXPIRY_DAYS: 7,
+  // D1 (29/11/2026): bỏ giới hạn số lượt mời; mã cá nhân không hết hạn,
+  // thiệp có lời nhắn hết hạn sau 30 ngày (CARD_EXPIRY_DAYS).
+  CARD_EXPIRY_DAYS: 30,
+  NEW_ACCOUNT_MAX_AGE_DAYS: 7,
   MILESTONES: [
     { count: 3,  tickets: 1, titleId: 'title_invite_guide',      titleVi: 'Người dẫn đường' },
     { count: 5,  tickets: 1, titleId: null,                      titleVi: null },

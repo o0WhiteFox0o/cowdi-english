@@ -1,7 +1,7 @@
 // ============================================================
 // Cowdi English — Script Mô phỏng & Cân bằng Hệ tương khắc v2
 // ------------------------------------------------------------
-// Nguồn căn cứ: docs/04-design/economy-v2/lenh-claude-code-2-can-bang-he-tuong-khac.md
+// Nguồn căn cứ: docs/04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md
 // Chạy trực tiếp engine và config của server:
 // node scripts/simulate-balance.js [--runs N] [--seed S] [--out DIR]
 // ============================================================
@@ -496,9 +496,9 @@ for (const pair of testPairsForRule) {
 }
 
 // ============================================================
-// 7. SINH BÁO CÁO BALANCE-REPORT-v2.md
+// 7. SINH BÁO CÁO RPT-ECONOMY-BALANCE-SIM-2026-11-23.md
 // ============================================================
-console.log('\n[REPORT] Đang sinh báo cáo BALANCE-REPORT-v2.md...');
+console.log('\n[REPORT] Đang sinh báo cáo RPT-ECONOMY-BALANCE-SIM-2026-11-23.md...');
 
 const reportContent = `# BÁO CÁO MÔ PHỎNG & CÂN BẰNG HỆ TƯƠNG KHẮC v2
 **Cowdi English — Verification & Validation**
@@ -603,7 +603,7 @@ Dựa trên kết quả mô phỏng 6 kịch bản trên:
 > **Kết luận chung:** Hệ thống hằng số cân bằng v2 của Cowdi English đang hoạt động rất tốt, đạt toàn bộ 5 mục tiêu thiết kế mà không cần phải điều chỉnh bất kỳ hằng số nào trong \`shared/game-config.js\`.
 `;
 
-fs.writeFileSync(path.join(OUT_DIR, 'BALANCE-REPORT-v2.md'), reportContent, 'utf8');
-console.log(' => Đã xuất BALANCE-REPORT-v2.md');
+fs.writeFileSync(path.join(OUT_DIR, 'RPT-ECONOMY-BALANCE-SIM-2026-11-23.md'), reportContent, 'utf8');
+console.log(' => Đã xuất RPT-ECONOMY-BALANCE-SIM-2026-11-23.md');
 
 console.log('\n[XONG] Toàn bộ kịch bản mô phỏng GĐ2 đã hoàn thành xuất sắc!');

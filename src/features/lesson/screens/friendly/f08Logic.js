@@ -6,7 +6,7 @@
  * người học ghép đúng ngay (không có lần lật sai liên quan cặp đó sau khi đã thấy cả hai).
  */
 
-export function createMemoryDeck(pairs, rng = Math.random) {
+export function createMemoryDeck(pairs, rng = Math.random, { pictureMode = false } = {}) {
   const cards = [];
   pairs.forEach((p, idx) => {
     const pairId = p.pairId || `pair-${idx}`;
@@ -16,15 +16,25 @@ export function createMemoryDeck(pairs, rng = Math.random) {
       side: 'en',
       text: p.word,
       meaning: p.meaning,
+      word: p.word,
+      image: p.image || null,
+      emoji: p.emoji || p.illustration || null,
+      swatch: p.swatch || null,
+      audio: p.audio || null,
       wordId: p.wordId,
       isGuest: Boolean(p.isGuest),
     });
     cards.push({
       id: `${pairId}:vi`,
       pairId,
-      side: 'vi',
+      side: pictureMode ? 'pic' : 'vi',
       text: p.meaning,
       meaning: p.meaning,
+      word: p.word,
+      image: p.image || null,
+      emoji: p.emoji || p.illustration || null,
+      swatch: p.swatch || null,
+      audio: p.audio || null,
       wordId: p.wordId,
       isGuest: Boolean(p.isGuest),
     });

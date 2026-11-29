@@ -1,66 +1,42 @@
 // ════════════════════════════════════════════════════════════════
 // PictureLesson — Bài học Cấp 1 (Mới học / Starter, format: 'picture')
-// Thiết kế: SDD-LEARNING-GROUPS-v2.0 §4.4 & SRS-LESSON-3-LEVELS-v1.0 §2.2
-// 6 bước: Xem và nghe → Nghe chọn hình → Ghép hình với chữ → Mẫu câu → Nhắc lại → Thử thách
-// Không hiện IPA, không ngữ pháp, chữ to ≥28px, nút chạm ≥56px, không chấm phát âm.
+// Thiết kế: SDD-LEARNING-GROUPS-v2.0 §4.4, GEMINI-BEGINNER-SCREENS-FIX P0.2 & P0.3
+// - Focus mode: Focus header 48px (✕ · tiến độ · ⏸), grid auto 1fr auto, không cuộn 360×640
+// - Bước 4 "Mẫu câu": câu pattern-fill 3 lựa chọn dùng hình từ đích (ẩn với s1-hello, s1-size)
+// - Bước 6 "Thử thách": dùng chung PictureQuestionCard + guard STD 5.3
 // ════════════════════════════════════════════════════════════════
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Icon from '../../components/Icon';
 import Emoji from '../../components/Emoji';
+import PictureVisual from '../../components/learn/PictureVisual';
+import PictureQuestionCard from '../../components/learn/PictureQuestionCard';
+import { filterAndReplaceInvalidQuestions } from '../../components/learn/pictureQuestionGuard';
+import { isPatternFillLessonEligible } from '../../../shared/question-rules';
 import { shuffleArray, generatePictureChallenge } from '../../utils/quiz-gen';
 import { usePetDirector } from '../../pet-director/DirectorContext';
 import { useUser } from '../../hooks/useUser';
+import { usePet } from '../../hooks/usePet';
+import { PET_REGISTRY, getEvolutionInfo } from '../../data/pets';
 import { getGroup } from '../../data/config/groups';
 
-const PIC_STEPS = [
-  { key: 'look',      label: 'Xem & nghe',    icon: 'eye' },
+const ALL_PIC_STEPS = [
+  { key: 'look',      label: 'Xem & nghe',     icon: 'eye' },
   { key: 'listen',    label: 'Nghe chọn hình', icon: 'ear' },
-  { key: 'match',     label: 'Ghép hình',     icon: 'blocks' },
-  { key: 'pattern',   label: 'Mẫu câu',       icon: 'chat' },
-  { key: 'repeat',    label: 'Nhắc lại',      icon: 'speak', optional: true },
-  { key: 'challenge', label: 'Thử thách',     icon: 'target' },
+  { key: 'match',     label: 'Ghép hình',      icon: 'blocks' },
+  { key: 'pattern',   label: 'Mẫu câu',        icon: 'chat' },
+  { key: 'repeat',    label: 'Nhắc lại',       icon: 'speak', optional: true },
+  { key: 'challenge', label: 'Thử thách',      icon: 'target' },
 ];
 
 const DEFAULT_INSTRUCTIONS = {
   look:      'Chạm vào hình để nghe nhé!',
   listen:    'Nghe và chọn đúng hình.',
   match:     'Chọn chữ rồi chạm đúng hình.',
-  pattern:   'Chọn hình để hoàn thành câu.',
+  pattern:   'Chọn từ đúng với hình nhé!',
   repeat:    'Nói theo Cowdi nào!',
   challenge: 'Thử thách: đúng 4 câu là qua!',
 };
-
-function PictureVisual({ wordObj, size = 64 }) {
-  const [imgFailed, setImgFailed] = useState(false);
-  if (wordObj?.image && !imgFailed) {
-    return (
-      <img
-        src={wordObj.image}
-        alt={wordObj.word}
-        onError={() => setImgFailed(true)}
-        style={{ width: size, height: size, objectFit: 'contain', borderRadius: 12 }}
-      />
-    );
-  }
-  if (wordObj?.swatch) {
-    return (
-      <span
-        aria-label={wordObj.meaning || wordObj.word}
-        style={{
-          display: 'inline-block',
-          width: size,
-          height: size,
-          borderRadius: Math.max(10, Math.round(size * 0.22)),
-          backgroundColor: wordObj.swatch,
-          border: '2px solid rgba(15, 23, 42, 0.16)',
-          boxShadow: '0 3px 10px rgba(15, 23, 42, 0.12)',
-        }}
-      />
-    );
-  }
-  return <span style={{ fontSize: `${Math.round(size * 0.85)}px`, lineHeight: 1 }}><Emoji e={wordObj?.emoji || '🖼️'} size={size} /></span>;
-}
 
 export default function PictureLesson({
   lesson,
@@ -75,29 +51,60 @@ export default function PictureLesson({
 }) {
   const navigate = useNavigate();
   const { dispatch } = usePetDirector();
+  const { recordQuestionResult } = useUser();
+  const { getActivePetWithDecay } = usePet();
+
+  const activePet = getActivePetWithDecay?.();
+  const petSpecies = activePet ? PET_REGISTRY[activePet.speciesId] : null;
+  const petEvo = activePet && petSpecies ? getEvolutionInfo(activePet.speciesId, activePet.evolution) : null;
+  const petImg = petEvo?.image || '/assets/images/logo/MiniLogoCowdi.svg';
+
   const reportAnswer = useCallback(
     (ok, meta = {}) => {
       if (onPetAnswer) onPetAnswer(ok, meta);
       else dispatch(ok ? 'answer_correct' : 'answer_wrong', { ...meta, lessonId: lesson?.id });
     },
-    [onPetAnswer, dispatch, lesson?.id]
+    [onPetAnswer, dispatch, lesson?.id],
   );
+
   const words = useMemo(
     () => (lesson.words || []).map((w) => ({ ...w, category: w.category || lesson.category })),
-    [lesson.words, lesson.category]
+    [lesson.words, lesson.category],
   );
-  const pattern = lesson.pattern || { en: 'I like ___.', vi: 'Em thích ___.' };
+  const pattern = lesson.pattern || null;
+  const hasPatternStep = useMemo(() => isPatternFillLessonEligible(lesson), [lesson]);
+  const activeSteps = useMemo(
+    () => ALL_PIC_STEPS.filter((s) => s.key !== 'pattern' || hasPatternStep),
+    [hasPatternStep],
+  );
+
   const instructions = { ...DEFAULT_INSTRUCTIONS, ...(lesson.instructionsVi || {}) };
   const ttsRate = rules?.ttsRate || 0.8;
   const passRate = rules?.lessonPassRate || 4 / 6;
 
-  const [stepIdx, setStepIdx] = useState(0);
-  const step = PIC_STEPS[stepIdx];
+  // Cho phép mở thẳng bước qua query ?step=pattern (hữu ích khi kiểm thử)
+  const initialStepIdx = useMemo(() => {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const req = sp.get('step');
+      if (req) {
+        const idx = activeSteps.findIndex((s) => s.key === req);
+        if (idx >= 0) return idx;
+      }
+    } catch { /* ignore */ }
+    return 0;
+  }, [activeSteps]);
 
-  // Kiểm tra trình duyệt có giọng đọc tiếng Việt không
+  const [stepIdx, setStepIdx] = useState(initialStepIdx);
+  const [paused, setPaused] = useState(false);
+  const [exitModal, setExitModal] = useState(false);
+  const [showOverview, setShowOverview] = useState(false);
+
+  const step = activeSteps[stepIdx] || activeSteps[0];
+
   const [hasViVoice, setHasViVoice] = useState(false);
   useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
     const check = () => {
       const voices = window.speechSynthesis.getVoices() || [];
       setHasViVoice(voices.some((v) => /vi/i.test(v.lang)));
@@ -120,37 +127,30 @@ export default function PictureLesson({
     speakWord(text, ttsRate, { lang: 'en-US' });
   }, [speakWord, ttsRate]);
 
+  const goNextStep = useCallback(() => {
+    setStepIdx((idx) => Math.min(idx + 1, activeSteps.length - 1));
+  }, [activeSteps.length]);
+
   // ── Bước 1: Xem & nghe ──
   const [heardWords, setHeardWords] = useState(() => new Set());
   const allHeard = words.length > 0 && heardWords.size >= words.length;
 
-  // ── Bước 2: Nghe chọn hình (6 lượt) ──
+  // ── Bước 2: Nghe chọn hình (6 lượt, tối đa 3 lựa chọn hình) ──
   const [listenTurns, setListenTurns] = useState([]);
   const [listenIdx, setListenIdx] = useState(0);
   const [listenPick, setListenPick] = useState(null);
 
   useEffect(() => {
     if (step.key !== 'listen') return;
-    const turns = [];
-    const pool = shuffleArray(words);
-    for (let i = 0; i < 6; i++) {
-      const target = pool[i % pool.length];
-      const others = shuffleArray(words.filter((w) => w.word !== target.word)).slice(0, 3);
-      turns.push({ target, choices: shuffleArray([target, ...others]) });
-    }
-    setListenTurns(turns);
+    const qs = generatePictureChallenge(words, null, 6, { onlyKind: 'listen-pick-image', optionCount: 3 });
+    const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    const checked = filterAndReplaceInvalidQuestions(qs, [], { ttsAvailable, context: `picture-listen:${lesson?.id}` });
+    setListenTurns(checked.questions);
     setListenIdx(0);
     setListenPick(null);
-  }, [step.key, words]);
+  }, [step.key, words, lesson?.id]);
 
-  useEffect(() => {
-    if (step.key === 'listen' && listenTurns[listenIdx]) {
-      const t = setTimeout(() => playAudioOrSpeak(listenTurns[listenIdx].target), 250);
-      return () => clearTimeout(t);
-    }
-  }, [step.key, listenIdx, listenTurns, playAudioOrSpeak]);
-
-  // ── Bước 3: Ghép hình với chữ (kéo thả + bấm 2 lần) ──
+  // ── Bước 3: Ghép hình với chữ (tối đa 4 từ/lượt để vừa 360×640 không cuộn) ──
   const [matchWords, setMatchWords] = useState([]);
   const [matchPics, setMatchPics] = useState([]);
   const [selectedWord, setSelectedWord] = useState(null);
@@ -159,8 +159,9 @@ export default function PictureLesson({
 
   useEffect(() => {
     if (step.key !== 'match') return;
-    setMatchWords(shuffleArray(words));
-    setMatchPics(shuffleArray(words));
+    const slice = shuffleArray(words).slice(0, 4);
+    setMatchWords(shuffleArray(slice));
+    setMatchPics(shuffleArray(slice));
     setSelectedWord(null);
     setMatchedSet(new Set());
     setWrongPair(null);
@@ -184,15 +185,46 @@ export default function PictureLesson({
     }
   };
 
-  // ── Bước 4: Mẫu câu ──
-  const [patternWord, setPatternWord] = useState(null);
-  const [patternTried, setPatternTried] = useState(() => new Set());
+  // ── Bước 4: Mẫu câu (pattern-fill 3 lựa chọn dùng hình từ đích — D2+D3) ──
+  const [patternQs, setPatternQs] = useState([]);
+  const [patIdx, setPatIdx] = useState(0);
+  const [patPicked, setPatPicked] = useState(null);
 
-  const pickPatternWord = (w) => {
-    setPatternWord(w);
-    setPatternTried((prev) => new Set([...prev, w.word]));
-    const fullSentence = pattern.en.replace('___', w.word);
-    speakWord(fullSentence, ttsRate, { lang: 'en-US' });
+  useEffect(() => {
+    if (step.key !== 'pattern') return;
+    const raw = generatePictureChallenge(words, pattern, 4, { onlyKind: 'pattern-fill', optionCount: 3 });
+    const checked = filterAndReplaceInvalidQuestions(raw, [], { context: `picture-pattern:${lesson?.id}` });
+    setPatternQs(checked.questions);
+    setPatIdx(0);
+    setPatPicked(null);
+  }, [step.key, words, pattern, lesson?.id]);
+
+  const advancePattern = useCallback(() => {
+    if (patIdx + 1 < patternQs.length) {
+      setPatIdx((i) => i + 1);
+      setPatPicked(null);
+    } else {
+      goNextStep();
+    }
+  }, [patIdx, patternQs.length, goNextStep]);
+
+  const handlePatternPick = (optIdx) => {
+    if (patPicked !== null) return;
+    const q = patternQs[patIdx];
+    const ok = optIdx === q.correct;
+    setPatPicked(optIdx);
+    const meta = q?.promptWord ? { word: q.promptWord.word, meaning: q.promptWord.meaning } : {};
+    if (ok) {
+      play('correct');
+      reportAnswer(true, meta);
+      if (q.patternEn && q.promptWord?.word) {
+        speakWord(q.patternEn.replace('___', q.promptWord.word), ttsRate, { lang: 'en-US' });
+      }
+      setTimeout(() => advancePattern(), 1000);
+    } else {
+      play('wrong');
+      reportAnswer(false, meta);
+    }
   };
 
   // ── Bước 5: Nhắc lại (tuỳ chọn, KHÔNG chấm điểm) ──
@@ -206,38 +238,47 @@ export default function PictureLesson({
     reportAnswer(true, cur ? { word: cur.word, meaning: cur.meaning } : {});
   };
 
-  // ── Bước 6: Thử thách (6 câu, ≥4/6 đạt) ──
+  // ── Bước 6: Thử thách (6 câu, 3 lựa chọn, ≥4/6 đạt) ──
   const [challengeQs, setChallengeQs] = useState([]);
   const [chIdx, setChIdx] = useState(0);
   const [chPicked, setChPicked] = useState(null);
   const [chScore, setChScore] = useState(0);
   const [chFinished, setChFinished] = useState(false);
   const [rewardInfo, setRewardInfo] = useState(null);
-  const { recordQuestionResult } = useUser();
   const chRunSetRef = useRef(new Set());
   const beginnerRules = useMemo(() => getGroup('beginner')?.rules, []);
 
   const startChallenge = useCallback(() => {
-    const qs = generatePictureChallenge(words, pattern, 6);
+    const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    const raw = generatePictureChallenge(words, pattern, 6, { optionCount: 3, allowListening: ttsAvailable });
+    const extra = generatePictureChallenge(words, pattern, 12, { optionCount: 3, allowListening: ttsAvailable });
+    const checked = filterAndReplaceInvalidQuestions(raw, extra, { ttsAvailable, context: `picture-challenge:${lesson?.id}` });
     chRunSetRef.current = new Set();
-    setChallengeQs(qs);
+    setChallengeQs(checked.questions);
     setChIdx(0);
     setChPicked(null);
     setChScore(0);
     setChFinished(false);
     setRewardInfo(null);
-  }, [words, pattern]);
+  }, [words, pattern, lesson?.id]);
 
   useEffect(() => {
     if (step.key === 'challenge') startChallenge();
   }, [step.key, startChallenge]);
 
-  useEffect(() => {
-    if (step.key === 'challenge' && !chFinished && challengeQs[chIdx]?.speak) {
-      const t = setTimeout(() => speakWord(challengeQs[chIdx].speak, ttsRate, { lang: 'en-US' }), 250);
-      return () => clearTimeout(t);
+  const advanceChallenge = useCallback((scoreNow) => {
+    if (chIdx + 1 < challengeQs.length) {
+      setChIdx((i) => i + 1);
+      setChPicked(null);
+    } else {
+      setChFinished(true);
+      const total = challengeQs.length;
+      const pct = total > 0 ? scoreNow / total : 0;
+      const passed = pct >= passRate;
+      const info = onComplete?.({ score: scoreNow, total, passed });
+      setRewardInfo(info || null);
     }
-  }, [step.key, chIdx, chFinished, challengeQs, speakWord, ttsRate]);
+  }, [chIdx, challengeQs.length, passRate, onComplete]);
 
   const handleChallengePick = (optIdx) => {
     if (chPicked !== null) return;
@@ -246,30 +287,16 @@ export default function PictureLesson({
     recordQuestionResult(q, ok, chRunSetRef.current, beginnerRules);
     setChPicked(optIdx);
     const nextScore = ok ? chScore + 1 : chScore;
-    const qWord = q?.target || words.find((w) => w.word === q?.speak || w.word === q?.word);
-    const meta = qWord ? { word: qWord.word, meaning: qWord.meaning } : {};
+    const meta = q?.promptWord ? { word: q.promptWord.word, meaning: q.promptWord.meaning } : {};
     if (ok) {
       setChScore(nextScore);
       play('correct');
       reportAnswer(true, meta);
+      setTimeout(() => advanceChallenge(nextScore), 900);
     } else {
       play('wrong');
       reportAnswer(false, meta);
     }
-
-    setTimeout(() => {
-      if (chIdx + 1 < challengeQs.length) {
-        setChIdx((i) => i + 1);
-        setChPicked(null);
-      } else {
-        setChFinished(true);
-        const total = challengeQs.length;
-        const pct = total > 0 ? nextScore / total : 0;
-        const passed = pct >= passRate;
-        const info = onComplete?.({ score: nextScore, total, passed });
-        setRewardInfo(info || null);
-      }
-    }, 900);
   };
 
   // ── Màn kết quả Thử thách ──
@@ -277,463 +304,455 @@ export default function PictureLesson({
     const total = challengeQs.length || 6;
     const passed = chScore / total >= passRate;
     return (
-      <div className="text-center py-4 fade-in" style={{ maxWidth: 640, margin: '0 auto' }}>
-        <div style={{ fontSize: '4.5rem' }} className="emoji-big">
-          <Icon name={passed ? 'trophy' : 'muscle'} size={88} />
+      <div className="focus-stage-shell fade-in text-center">
+        <header className="focus-header-bar">
+          <button type="button" className="focus-header-btn" aria-label="Về lộ trình" onClick={() => navigate(`/learning-path${pathQuerySuffix || ''}`)}>
+            ✕
+          </button>
+          <div className="focus-header-mid">
+            <div className="focus-header-meta">
+              <span>{lesson.title}</span>
+              <span>Hoàn thành</span>
+            </div>
+            <div className="focus-progress-track">
+              <div className="focus-progress-fill" style={{ width: '100%' }} />
+            </div>
+          </div>
+        </header>
+
+        <div className="focus-stage-body">
+          <div className="card shadow-sm p-3 mx-auto w-100" style={{ maxWidth: 560, borderRadius: 18 }}>
+            <div className="my-1"><Icon name={passed ? 'trophy' : 'muscle'} size={72} /></div>
+            <h3 className="fw-bold mt-1 mb-1">{passed ? 'Tuyệt vời! Con đã hoàn thành bài!' : 'Cố lên chút nữa nhé!'}</h3>
+            <div className="display-5 fw-bold text-cowdi-primary my-1">{chScore}/{total}</div>
+            <p className="text-muted small mb-2">
+              {passed
+                ? 'Con làm rất giỏi! Bài tiếp theo đã mở rồi đó!'
+                : 'Cần đúng ít nhất 4/6 câu để qua bài. Mình thử lại nhé!'}
+            </p>
+            {rewardInfo && (
+              <div className="d-flex justify-content-center gap-2 flex-wrap my-2">
+                <span className="badge bg-primary fs-6 px-3 py-2">🥛 +{rewardInfo.milk} Sữa</span>
+                {rewardInfo.gem > 0 && <span className="badge bg-info text-dark fs-6 px-3 py-2">💎 +{rewardInfo.gem} Gem</span>}
+                {rewardInfo.stone > 0 && <span className="badge bg-success fs-6 px-3 py-2">💠 +{rewardInfo.stone} Đá</span>}
+              </div>
+            )}
+            {lesson.parentTip && (
+              <div className="alert alert-light border text-start py-2 px-3 mt-2 mb-0 small">
+                <div className="fw-bold text-cowdi-primary">👨‍👩‍👧 Gợi ý phụ huynh</div>
+                <div>{lesson.parentTip}</div>
+              </div>
+            )}
+          </div>
         </div>
-        <h2 className="fw-bold mt-2">{passed ? 'Tuyệt vời! Con đã hoàn thành bài!' : 'Cố lên chút nữa nhé!'}</h2>
-        <div className="display-4 fw-bold text-cowdi-primary my-2">{chScore}/{total}</div>
-        <p className="text-muted">
-          {passed
-            ? 'Con làm rất giỏi! Bài tiếp theo đã mở rồi đó!'
-            : 'Cần đúng ít nhất 4/6 câu để qua bài. Mình thử lại nhé!'}
-        </p>
 
-        {rewardInfo && (
-          <div className="d-flex justify-content-center gap-2 flex-wrap my-3">
-            <span className="badge bg-primary fs-6 px-3 py-2">🥛 +{rewardInfo.milk} Sữa</span>
-            {rewardInfo.gem > 0 && <span className="badge bg-info text-dark fs-6 px-3 py-2">💎 +{rewardInfo.gem} Gem</span>}
-            {rewardInfo.stone > 0 && <span className="badge bg-success fs-6 px-3 py-2">💠 +{rewardInfo.stone} Đá</span>}
-          </div>
-        )}
-
-        {lesson.parentTip && (
-          <div className="alert alert-light border text-start mt-3">
-            <div className="fw-bold small text-cowdi-primary mb-1">👨‍👩‍👧 Gợi ý cho phụ huynh</div>
-            <div className="small">{lesson.parentTip}</div>
-          </div>
-        )}
-
-        <div className="d-flex gap-2 justify-content-center flex-wrap mt-4">
+        <footer className="focus-stage-footer flex-wrap">
           {passed && pathNext?.type === 'lesson' && pathNext.lessonId !== lesson.id && (
-            <button
-              type="button"
-              className="btn btn-cowdi-primary btn-lg"
-              style={{ minHeight: 56 }}
-              onClick={() => navigate(`/lessons/${pathNext.lessonId}`)}
-            >
-              <Icon name="play" size={18} /> Bài tiếp theo
+            <button type="button" className="btn btn-cowdi-primary" style={{ minHeight: 48 }} onClick={() => navigate(`/lessons/${pathNext.lessonId}`)}>
+              <Icon name="play" size={16} /> Bài tiếp theo
             </button>
           )}
-          <button
-            type="button"
-            className={`btn btn-lg ${passed ? 'btn-outline-secondary' : 'btn-cowdi-primary'}`}
-            style={{ minHeight: 56 }}
-            onClick={startChallenge}
-          >
-            <Icon name="refresh" size={16} /> Chơi lại thử thách
+          <button type="button" className={`btn ${passed ? 'btn-outline-secondary' : 'btn-cowdi-primary'}`} style={{ minHeight: 48 }} onClick={startChallenge}>
+            <Icon name="refresh" size={15} /> Chơi lại
           </button>
-          <button
-            type="button"
-            className="btn btn-outline-secondary btn-lg"
-            style={{ minHeight: 56 }}
-            onClick={() => navigate(`/learning-path${pathQuerySuffix || ''}`)}
-          >
-            <Icon name="road" size={16} /> Lộ trình
+          <button type="button" className="btn btn-outline-secondary" style={{ minHeight: 48 }} onClick={() => navigate(`/learning-path${pathQuerySuffix || ''}`)}>
+            <Icon name="road" size={15} /> Lộ trình
           </button>
-        </div>
+        </footer>
       </div>
     );
   }
 
-  return (
-    <div className="fade-in" style={{ maxWidth: 760, margin: '0 auto' }}>
-      {/* Header đơn giản cho Cấp 1 */}
-      <div className="card shadow-sm mb-3">
-        <div className="card-body py-3">
-          <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-            <button
-              type="button"
-              className="btn btn-outline-secondary btn-sm"
-              onClick={() => navigate(`/learning-path${pathQuerySuffix || ''}`)}
-            >
-              <i className="fas fa-arrow-left me-1"></i>Lộ trình
-            </button>
-            <span className="badge bg-success-subtle text-success fs-6">🌱 Mới học · Bước {stepIdx + 1}/{PIC_STEPS.length}</span>
+  // ── Màn Tổng quan (P0.2: thanh bước + thẻ tiêu đề chỉ hiện ở tổng quan) ──
+  if (showOverview) {
+    return (
+      <div className="focus-stage-shell fade-in">
+        <header className="focus-header-bar">
+          <button type="button" className="focus-header-btn" aria-label="Đóng tổng quan" onClick={() => setShowOverview(false)}>
+            ✕
+          </button>
+          <div className="focus-header-mid">
+            <div className="focus-header-meta">
+              <span>Tổng quan bài học</span>
+              <span>{stepIdx + 1}/{activeSteps.length}</span>
+            </div>
           </div>
-          <div className="d-flex align-items-center gap-3">
-            <span style={{ fontSize: '2.5rem' }}><Emoji e={lesson.icon} size={44} /></span>
-            <div>
-              <h3 className="fw-bold mb-0">{lesson.title}</h3>
-              <small className="text-muted">{lesson.description}</small>
+        </header>
+        <div className="focus-stage-body">
+          <div className="card shadow-sm p-3 mx-auto w-100" style={{ maxWidth: 560, borderRadius: 18 }}>
+            <div className="d-flex align-items-center gap-3 mb-3">
+              <Emoji e={lesson.icon} size={42} />
+              <div>
+                <h4 className="fw-bold mb-0">{lesson.title}</h4>
+                <small className="text-muted">{lesson.description}</small>
+              </div>
+            </div>
+            <div className="d-flex flex-wrap gap-2">
+              {activeSteps.map((s, i) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  disabled={i > stepIdx}
+                  onClick={() => { setStepIdx(i); setShowOverview(false); }}
+                  className={`btn btn-sm ${i === stepIdx ? 'btn-cowdi-primary' : i < stepIdx ? 'btn-success' : 'btn-outline-secondary'}`}
+                  style={{ borderRadius: 999 }}
+                >
+                  {i + 1}. {s.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Thanh tiến độ 6 bước */}
-      <div className="d-flex gap-1 mb-3 flex-wrap justify-content-center">
-        {PIC_STEPS.map((s, i) => (
-          <button
-            key={s.key}
-            type="button"
-            disabled={i > stepIdx}
-            onClick={() => i <= stepIdx && setStepIdx(i)}
-            className={`btn btn-sm ${i === stepIdx ? 'btn-cowdi-primary' : i < stepIdx ? 'btn-success' : 'btn-outline-secondary'}`}
-            style={{ borderRadius: 999 }}
-          >
-            {i + 1}. {s.label}{s.optional ? ' (tuỳ chọn)' : ''}
+        <footer className="focus-stage-footer">
+          <button type="button" className="btn btn-cowdi-primary px-4" style={{ minHeight: 48 }} onClick={() => setShowOverview(false)}>
+            Tiếp tục bước {stepIdx + 1} →
           </button>
-        ))}
+        </footer>
       </div>
+    );
+  }
 
-      {/* Lời hướng dẫn ngắn tiếng Việt + nút loa giọng Việt */}
-      <div className="alert alert-light border d-flex align-items-center justify-content-between gap-2 mb-3">
-        <div className="fw-bold fs-5 mb-0">{instructions[step.key]}</div>
+  const progressPct = Math.round(((stepIdx + 1) / activeSteps.length) * 100);
+
+  return (
+    <div className="focus-stage-shell fade-in">
+      {/* Focus Header 48px (P0.2 & P0.3) */}
+      <header className="focus-header-bar">
+        <button
+          type="button"
+          className="focus-header-btn"
+          aria-label="Thoát bài học"
+          title="Thoát"
+          onClick={() => setExitModal(true)}
+        >
+          ✕
+        </button>
+        <div className="focus-header-mid">
+          <div className="focus-header-meta">
+            <span>{step.label}</span>
+            <span>Bước {stepIdx + 1}/{activeSteps.length}</span>
+          </div>
+          <div className="focus-progress-track">
+            <div className="focus-progress-fill" style={{ width: `${progressPct}%` }} />
+          </div>
+        </div>
         {hasViVoice && (
           <button
             type="button"
-            className="btn btn-outline-primary"
-            style={{ minWidth: 56, minHeight: 48 }}
-            onClick={() => speakWord(instructions[step.key], 0.9, { lang: 'vi-VN' })}
+            className="focus-header-btn"
+            aria-label="Nghe hướng dẫn"
             title="Nghe hướng dẫn"
+            onClick={() => speakWord(instructions[step.key], 0.9, { lang: 'vi-VN' })}
           >
-            <Icon name="sound" size={18} />
+            <Icon name="sound" size={16} />
           </button>
+        )}
+        <button
+          type="button"
+          className="focus-header-btn"
+          aria-label={paused ? 'Tiếp tục' : 'Tạm dừng'}
+          title={paused ? 'Tiếp tục' : 'Tạm dừng'}
+          onClick={() => setPaused((p) => !p)}
+        >
+          {paused ? '▶' : '⏸'}
+        </button>
+      </header>
+
+      {/* Stage Body (1fr) */}
+      <div className="focus-stage-body">
+        {paused ? (
+          <div className="card shadow-sm p-4 text-center mx-auto w-100" style={{ maxWidth: 420, borderRadius: 18 }}>
+            <h4 className="fw-bold mb-2">⏸ Đang tạm dừng</h4>
+            <p className="text-muted small mb-3">{lesson.title} · Bước {stepIdx + 1}/{activeSteps.length}: {step.label}</p>
+            <div className="d-flex flex-column gap-2">
+              <button type="button" className="btn btn-cowdi-primary" style={{ minHeight: 46 }} onClick={() => setPaused(false)}>
+                ▶ Tiếp tục học
+              </button>
+              <button type="button" className="btn btn-outline-primary" style={{ minHeight: 46 }} onClick={() => { setPaused(false); setShowOverview(true); }}>
+                📋 Xem tổng quan bài
+              </button>
+              <button type="button" className="btn btn-outline-secondary" style={{ minHeight: 46 }} onClick={() => { setPaused(false); setExitModal(true); }}>
+                Thoát ra lộ trình
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* ── BƯỚC 1: XEM VÀ NGHE ── */}
+            {step.key === 'look' && (
+              <div className="row g-2 w-100 mx-0">
+                {words.map((w) => {
+                  const heard = heardWords.has(w.word);
+                  return (
+                    <div className="col-6 col-md-4" key={w.word}>
+                      <button
+                        type="button"
+                        className={`card w-100 h-100 text-center p-2 shadow-sm d-flex flex-column align-items-center justify-content-center ${heard ? 'border-success bg-success-subtle' : ''}`}
+                        style={{ minHeight: 132, cursor: 'pointer', borderRadius: 14 }}
+                        onClick={() => {
+                          playAudioOrSpeak(w);
+                          setHeardWords((prev) => new Set([...prev, w.word]));
+                        }}
+                      >
+                        <PictureVisual wordObj={w} size={52} />
+                        <div className="fw-bold text-cowdi-primary mt-1" style={{ fontSize: 22, lineHeight: 1.15 }}>{w.word}</div>
+                        <div className="text-muted" style={{ fontSize: 13 }}>{w.meaning}</div>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* ── BƯỚC 2: NGHE CHỌN HÌNH (dùng chung PictureQuestionCard) ── */}
+            {step.key === 'listen' && listenTurns[listenIdx] && (
+              <PictureQuestionCard
+                question={listenTurns[listenIdx]}
+                picked={listenPick}
+                onPick={(optIdx) => {
+                  if (listenPick !== null) return;
+                  const q = listenTurns[listenIdx];
+                  const ok = optIdx === q.correct;
+                  setListenPick(optIdx);
+                  const meta = q?.promptWord ? { word: q.promptWord.word, meaning: q.promptWord.meaning } : {};
+                  if (ok) {
+                    play('correct');
+                    reportAnswer(true, meta);
+                    setTimeout(() => {
+                      if (listenIdx + 1 < listenTurns.length) {
+                        setListenIdx((i) => i + 1);
+                        setListenPick(null);
+                      } else {
+                        goNextStep();
+                      }
+                    }, 800);
+                  } else {
+                    play('wrong');
+                    reportAnswer(false, meta);
+                  }
+                }}
+                onNext={() => {
+                  if (listenIdx + 1 < listenTurns.length) {
+                    setListenIdx((i) => i + 1);
+                    setListenPick(null);
+                  } else {
+                    goNextStep();
+                  }
+                }}
+                visualSize={120}
+                ttsRate={ttsRate}
+                petAvatarSrc={petImg}
+              />
+            )}
+
+            {/* ── BƯỚC 3: GHÉP HÌNH VỚI CHỮ (4 cặp/lượt, vừa 360×640 không cuộn) ── */}
+            {step.key === 'match' && (
+              <div className="row g-2 w-100 mx-0">
+                <div className="col-6">
+                  <div className="small text-muted fw-bold mb-1 text-center">Chữ tiếng Anh</div>
+                  <div className="d-flex flex-column gap-2">
+                    {matchWords.map((w) => {
+                      const done = matchedSet.has(w.word);
+                      const active = selectedWord === w.word;
+                      return (
+                        <button
+                          key={w.word}
+                          type="button"
+                          draggable={!done}
+                          onDragStart={(e) => {
+                            e.dataTransfer.setData('text/plain', w.word);
+                            setSelectedWord(w.word);
+                          }}
+                          disabled={done}
+                          onClick={() => {
+                            setSelectedWord(w.word);
+                            playAudioOrSpeak(w);
+                          }}
+                          className={`btn fw-bold ${done ? 'btn-success opacity-50' : active ? 'btn-cowdi-primary' : 'btn-outline-primary'}`}
+                          style={{ minHeight: 56, fontSize: 20, borderRadius: 14 }}
+                        >
+                          {w.word}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="col-6">
+                  <div className="small text-muted fw-bold mb-1 text-center">Hình minh hoạ</div>
+                  <div className="d-flex flex-column gap-2">
+                    {matchPics.map((w) => {
+                      const done = matchedSet.has(w.word);
+                      const wrong = wrongPair === w.word;
+                      return (
+                        <button
+                          key={w.word}
+                          type="button"
+                          disabled={done}
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            const dragged = e.dataTransfer.getData('text/plain') || selectedWord;
+                            tryMatchPair(dragged, w.word);
+                          }}
+                          onClick={() => tryMatchPair(selectedWord, w.word)}
+                          className={`btn d-flex align-items-center justify-content-center gap-2 ${
+                            done ? 'btn-success opacity-50' : wrong ? 'btn-danger' : 'btn-outline-secondary'
+                          }`}
+                          style={{ minHeight: 56, borderRadius: 14 }}
+                        >
+                          <PictureVisual wordObj={w} size={40} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ── BƯỚC 4: MẪU CÂU (pattern-fill 3 lựa chọn — D2+D3, dùng chung PictureQuestionCard) ── */}
+            {step.key === 'pattern' && patternQs[patIdx] && (
+              <PictureQuestionCard
+                question={patternQs[patIdx]}
+                picked={patPicked}
+                onPick={handlePatternPick}
+                onNext={advancePattern}
+                nextLabel={patIdx + 1 < patternQs.length ? 'Tiếp →' : 'Sang bước sau →'}
+                visualSize={120}
+                ttsRate={ttsRate}
+                petAvatarSrc={petImg}
+              />
+            )}
+
+            {/* ── BƯỚC 5: NHẮC LẠI (tuỳ chọn, KHÔNG chấm điểm) ── */}
+            {step.key === 'repeat' && words[repeatIdx] && (
+              <div className="card shadow-sm p-3 text-center mx-auto w-100" style={{ maxWidth: 460, borderRadius: 18 }}>
+                <div className="text-muted small mb-2">Từ {repeatIdx + 1}/{words.length} · Bước tuỳ chọn (không chấm điểm)</div>
+                <div className="d-flex justify-content-center my-2">
+                  <PictureVisual wordObj={words[repeatIdx]} size={108} />
+                </div>
+                <div className="fw-bold text-cowdi-primary" style={{ fontSize: 32 }}>{words[repeatIdx].word}</div>
+                <div className="text-muted mb-3" style={{ fontSize: 17 }}>{words[repeatIdx].meaning}</div>
+
+                <div className="d-flex gap-2 justify-content-center flex-wrap">
+                  <button
+                    type="button"
+                    className="btn btn-outline-primary"
+                    style={{ minHeight: 52 }}
+                    onClick={() => playAudioOrSpeak(words[repeatIdx])}
+                  >
+                    <Icon name="sound" size={18} /> Nghe mẫu
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-success"
+                    style={{ minHeight: 52 }}
+                    onClick={handleRepeatDone}
+                  >
+                    <Icon name="mic" size={18} /> Con đã nói!
+                  </button>
+                </div>
+                {repeatCheered && (
+                  <div className="alert alert-success py-2 mt-2 mb-0 fw-bold small">
+                    🌟 Giỏi lắm! Cowdi vỗ tay khen con đó!
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ── BƯỚC 6: THỬ THÁCH (6 câu, 3 lựa chọn, dùng chung PictureQuestionCard) ── */}
+            {step.key === 'challenge' && challengeQs[chIdx] && (
+              <PictureQuestionCard
+                question={challengeQs[chIdx]}
+                picked={chPicked}
+                onPick={handleChallengePick}
+                onNext={() => advanceChallenge(chScore)}
+                nextLabel={chIdx + 1 < challengeQs.length ? 'Tiếp →' : 'Xem kết quả →'}
+                visualSize={120}
+                ttsRate={ttsRate}
+                petAvatarSrc={petImg}
+              />
+            )}
+          </>
         )}
       </div>
 
-      {/* ── BƯỚC 1: XEM VÀ NGHE ── */}
-      {step.key === 'look' && (
-        <div>
-          <div className="row g-3">
-            {words.map((w) => {
-              const heard = heardWords.has(w.word);
-              return (
-                <div className="col-6 col-md-4" key={w.word}>
-                  <button
-                    type="button"
-                    className={`card w-100 h-100 text-center p-3 shadow-sm ${heard ? 'border-success bg-success-subtle' : ''}`}
-                    style={{ minHeight: 160, cursor: 'pointer' }}
-                    onClick={() => {
-                      playAudioOrSpeak(w);
-                      setHeardWords((prev) => new Set([...prev, w.word]));
-                    }}
-                  >
-                    <div className="my-2"><PictureVisual wordObj={w} size={68} /></div>
-                    <div className="fw-bold text-cowdi-primary" style={{ fontSize: 28, lineHeight: 1.15 }}>{w.word}</div>
-                    <div className="text-muted mt-1" style={{ fontSize: 16 }}>{w.meaning}</div>
-                    {heard && <span className="badge bg-success mt-2 align-self-center">✓ Đã nghe</span>}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          <div className="quiz-sticky-action-bar mt-3 justify-content-center">
-            <button
-              type="button"
-              className="btn btn-cowdi-primary px-4"
-              disabled={!allHeard}
-              onClick={() => setStepIdx(1)}
-            >
-              {allHeard ? 'Tiếp tục →' : `Chạm nghe hết ${words.length} hình (${heardWords.size}/${words.length})`}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ── BƯỚC 2: NGHE CHỌN HÌNH ── */}
-      {step.key === 'listen' && listenTurns[listenIdx] && (
-        <div className="text-center">
-          <div className="text-muted fw-bold mb-2">Lượt {listenIdx + 1} / {listenTurns.length}</div>
+      {/* Footer Action Bar (grid row auto — KHÔNG đè Stage) */}
+      <footer className="focus-stage-footer">
+        {!paused && step.key === 'look' && (
           <button
             type="button"
-            className="btn btn-cowdi-primary btn-lg rounded-pill px-4 mb-4"
-            style={{ minHeight: 60 }}
-            onClick={() => playAudioOrSpeak(listenTurns[listenIdx].target)}
+            className="btn btn-cowdi-primary px-4 w-100"
+            style={{ minHeight: 48, maxWidth: 420 }}
+            disabled={!allHeard}
+            onClick={goNextStep}
           >
-            <Icon name="sound" size={24} /> Nghe lại từ
+            {allHeard ? 'Tiếp tục →' : `Chạm nghe hết ${words.length} hình (${heardWords.size}/${words.length})`}
           </button>
-          <div className="row g-3">
-            {listenTurns[listenIdx].choices.map((w) => {
-              const isTarget = w.word === listenTurns[listenIdx].target.word;
-              const picked = listenPick === w.word;
-              let cls = 'card w-100 p-3 shadow-sm text-center';
-              if (listenPick) {
-                if (isTarget) cls += ' border-success bg-success-subtle';
-                else if (picked) cls += ' border-danger bg-danger-subtle';
-              }
-              return (
-                <div className="col-6" key={w.word}>
-                  <button
-                    type="button"
-                    disabled={!!listenPick}
-                    className={cls}
-                    style={{ minHeight: 140, cursor: 'pointer' }}
-                    onClick={() => {
-                      setListenPick(w.word);
-                      const targetObj = listenTurns[listenIdx]?.target;
-                      const meta = targetObj ? { word: targetObj.word, meaning: targetObj.meaning } : {};
-                      if (isTarget) {
-                        play('correct');
-                        reportAnswer(true, meta);
-                      } else {
-                        play('wrong');
-                        reportAnswer(false, meta);
-                      }
-                      setTimeout(() => {
-                        if (listenIdx + 1 < listenTurns.length) {
-                          setListenIdx((i) => i + 1);
-                          setListenPick(null);
-                        } else {
-                          setStepIdx(2);
-                        }
-                      }, 750);
-                    }}
-                  >
-                    <div className="my-2"><PictureVisual wordObj={w} size={64} /></div>
-                    <div className="text-muted" style={{ fontSize: 16 }}>{w.meaning}</div>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ── BƯỚC 3: GHÉP HÌNH VỚI CHỮ (kéo thả + bấm 2 lần) ── */}
-      {step.key === 'match' && (
-        <div>
-          <div className="row g-3">
-            <div className="col-6">
-              <div className="small text-muted fw-bold mb-2">Chữ tiếng Anh</div>
-              <div className="d-flex flex-column gap-2">
-                {matchWords.map((w) => {
-                  const done = matchedSet.has(w.word);
-                  const active = selectedWord === w.word;
-                  return (
-                    <button
-                      key={w.word}
-                      type="button"
-                      draggable={!done}
-                      onDragStart={(e) => {
-                        e.dataTransfer.setData('text/plain', w.word);
-                        setSelectedWord(w.word);
-                      }}
-                      disabled={done}
-                      onClick={() => {
-                        setSelectedWord(w.word);
-                        playAudioOrSpeak(w);
-                      }}
-                      className={`btn fw-bold ${done ? 'btn-success opacity-50' : active ? 'btn-cowdi-primary' : 'btn-outline-primary'}`}
-                      style={{ minHeight: 58, fontSize: 24 }}
-                    >
-                      {w.word}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="col-6">
-              <div className="small text-muted fw-bold mb-2">Hình minh hoạ</div>
-              <div className="d-flex flex-column gap-2">
-                {matchPics.map((w) => {
-                  const done = matchedSet.has(w.word);
-                  const wrong = wrongPair === w.word;
-                  return (
-                    <button
-                      key={w.word}
-                      type="button"
-                      disabled={done}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => {
-                        e.preventDefault();
-                        const dragged = e.dataTransfer.getData('text/plain') || selectedWord;
-                        tryMatchPair(dragged, w.word);
-                      }}
-                      onClick={() => tryMatchPair(selectedWord, w.word)}
-                      className={`btn d-flex align-items-center justify-content-center gap-2 ${
-                        done ? 'btn-success opacity-50' : wrong ? 'btn-danger' : 'btn-outline-secondary'
-                      }`}
-                      style={{ minHeight: 58 }}
-                    >
-                      <PictureVisual wordObj={w} size={40} />
-                      <span className="small">{w.meaning}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-          <div className="quiz-sticky-action-bar mt-3 justify-content-center">
-            <button
-              type="button"
-              className="btn btn-cowdi-primary px-4"
-              disabled={matchedSet.size < words.length}
-              onClick={() => setStepIdx(3)}
-            >
-              {matchedSet.size >= words.length ? 'Tiếp tục →' : `Đã ghép ${matchedSet.size}/${words.length}`}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ── BƯỚC 4: MẪU CÂU ── */}
-      {step.key === 'pattern' && (
-        <div className="text-center">
-          <div className="card shadow-sm mb-3 p-4">
-            {pattern.image && (
-              <img src={pattern.image} alt="" className="img-fluid rounded mb-3" style={{ maxHeight: 220, objectFit: 'contain' }} />
-            )}
-            <div className="fw-bold text-cowdi-primary" style={{ fontSize: 30 }}>
-              {pattern.en.replace('___', patternWord ? patternWord.word : '___')}
-            </div>
-            <div className="text-muted mt-1" style={{ fontSize: 18 }}>
-              {pattern.vi.replace('___', patternWord ? patternWord.meaning : '___')}
-            </div>
-            {patternWord && (
-              <button
-                type="button"
-                className="btn btn-outline-primary mt-3 align-self-center"
-                style={{ minHeight: 48 }}
-                onClick={() => speakWord(pattern.en.replace('___', patternWord.word), ttsRate, { lang: 'en-US' })}
-              >
-                <Icon name="sound" size={18} /> Nghe lại cả câu
-              </button>
-            )}
-          </div>
-          <div className="row g-2">
-            {words.map((w) => (
-              <div className="col-4 col-md-2" key={w.word}>
-                <button
-                  type="button"
-                  className={`card w-100 p-2 text-center ${patternWord?.word === w.word ? 'border-primary bg-primary-subtle' : ''}`}
-                  style={{ minHeight: 96, cursor: 'pointer' }}
-                  onClick={() => pickPatternWord(w)}
-                >
-                  <div><PictureVisual wordObj={w} size={44} /></div>
-                  <div className="fw-bold small mt-1">{w.word}</div>
-                </button>
-              </div>
-            ))}
-          </div>
-          <div className="quiz-sticky-action-bar mt-3 justify-content-center">
-            <button
-              type="button"
-              className="btn btn-cowdi-primary px-4"
-              disabled={patternTried.size === 0}
-              onClick={() => { setRepeatIdx(0); setRepeatCheered(false); setStepIdx(4); }}
-            >
-              Tiếp tục →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ── BƯỚC 5: NHẮC LẠI (tuỳ chọn, KHÔNG chấm điểm) ── */}
-      {step.key === 'repeat' && words[repeatIdx] && (
-        <div className="text-center">
-          <div className="card shadow-sm p-4 mb-3">
-            <div className="text-muted small mb-2">Từ {repeatIdx + 1}/{words.length} · Bước tuỳ chọn (không chấm điểm)</div>
-            <div className="my-2"><PictureVisual wordObj={words[repeatIdx]} size={88} /></div>
-            <div className="fw-bold text-cowdi-primary" style={{ fontSize: 34 }}>{words[repeatIdx].word}</div>
-            <div className="text-muted mb-3" style={{ fontSize: 18 }}>{words[repeatIdx].meaning}</div>
-
-            <div className="d-flex gap-2 justify-content-center flex-wrap">
-              <button
-                type="button"
-                className="btn btn-outline-primary btn-lg"
-                style={{ minHeight: 56 }}
-                onClick={() => playAudioOrSpeak(words[repeatIdx])}
-              >
-                <Icon name="sound" size={20} /> Nghe mẫu
-              </button>
-              <button
-                type="button"
-                className="btn btn-success btn-lg"
-                style={{ minHeight: 56 }}
-                onClick={handleRepeatDone}
-              >
-                <Icon name="mic" size={20} /> Con đã nói!
-              </button>
-            </div>
-            {repeatCheered && (
-              <div className="alert alert-success mt-3 mb-0 fw-bold">
-                🌟 Giỏi lắm! Cowdi vỗ tay khen con đó!
-              </div>
-            )}
-          </div>
-          <div className="d-flex gap-2 justify-content-center flex-wrap">
+        )}
+        {!paused && step.key === 'match' && (
+          <button
+            type="button"
+            className="btn btn-cowdi-primary px-4 w-100"
+            style={{ minHeight: 48, maxWidth: 420 }}
+            disabled={matchedSet.size < matchWords.length}
+            onClick={goNextStep}
+          >
+            {matchedSet.size >= matchWords.length ? 'Tiếp tục →' : `Đã ghép ${matchedSet.size}/${matchWords.length}`}
+          </button>
+        )}
+        {!paused && step.key === 'repeat' && (
+          <div className="d-flex gap-2 w-100 justify-content-center" style={{ maxWidth: 460 }}>
             {repeatIdx + 1 < words.length && (
               <button
                 type="button"
-                className="btn btn-outline-secondary btn-lg"
-                style={{ minHeight: 56 }}
+                className="btn btn-outline-secondary"
+                style={{ minHeight: 48 }}
                 onClick={() => { setRepeatIdx((i) => i + 1); setRepeatCheered(false); }}
               >
-                Từ tiếp theo →
+                Từ tiếp →
               </button>
             )}
-            <button
-              type="button"
-              className="btn btn-cowdi-primary btn-lg px-4"
-              style={{ minHeight: 56 }}
-              onClick={() => setStepIdx(5)}
-            >
+            <button type="button" className="btn btn-cowdi-primary px-4" style={{ minHeight: 48 }} onClick={goNextStep}>
               Sang Thử thách →
             </button>
           </div>
-        </div>
-      )}
+        )}
+        {!paused && (step.key === 'listen' || step.key === 'pattern' || step.key === 'challenge') && (
+          <span className="small text-muted fw-semibold">
+            {step.key === 'listen' && `Lượt ${Math.min(listenIdx + 1, listenTurns.length)}/${listenTurns.length}`}
+            {step.key === 'pattern' && `Câu mẫu ${Math.min(patIdx + 1, patternQs.length)}/${patternQs.length}`}
+            {step.key === 'challenge' && `Câu ${Math.min(chIdx + 1, challengeQs.length)}/${challengeQs.length} · ⭐ ${chScore}`}
+          </span>
+        )}
+      </footer>
 
-      {/* ── BƯỚC 6: THỬ THÁCH (6 câu, ≥4/6 qua bài) ── */}
-      {step.key === 'challenge' && challengeQs[chIdx] && (() => {
-        const q = challengeQs[chIdx];
-        return (
-          <div className="text-center">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="text-muted fw-bold">Câu {chIdx + 1}/{challengeQs.length}</span>
-              <span className="badge bg-warning text-dark fs-6">⭐ {chScore}</span>
-            </div>
-            <div className="card shadow-sm p-4 mb-3">
-              {q.kind !== 'listen-pick-image' && q.promptWord && (
-                <div className="mb-2"><PictureVisual wordObj={q.promptWord} size={76} /></div>
-              )}
-              <div className="fw-bold fs-4 mb-2">{q.question}</div>
-              {q.speak && (
-                <button
-                  type="button"
-                  className="btn btn-cowdi-primary rounded-pill px-4 align-self-center"
-                  style={{ minHeight: 52 }}
-                  onClick={() => speakWord(q.speak, ttsRate, { lang: 'en-US' })}
-                >
-                  <Icon name="sound" size={18} /> Nghe lại
-                </button>
-              )}
-            </div>
-            <div className="row g-2">
-              {q.options.map((opt, idx) => {
-                const isCorrect = idx === q.correct;
-                const picked = chPicked === idx;
-                let cls = 'btn w-100 fw-bold';
-                if (chPicked !== null) {
-                  cls += isCorrect ? ' btn-success' : picked ? ' btn-danger' : ' btn-outline-secondary';
-                } else {
-                  cls += ' btn-outline-primary';
-                }
-                return (
-                  <div className="col-6" key={idx}>
-                    <button
-                      type="button"
-                      disabled={chPicked !== null}
-                      className={cls}
-                      style={{ minHeight: 68, fontSize: q.kind === 'listen-pick-image' ? 20 : 26 }}
-                      onClick={() => handleChallengePick(idx)}
-                    >
-                      {q.kind === 'listen-pick-image' && q.choiceWords?.[idx] ? (
-                        <div className="d-flex flex-column align-items-center gap-1 py-1">
-                          <PictureVisual wordObj={q.choiceWords[idx]} size={44} />
-                          <span className="small">{q.choiceWords[idx].meaning}</span>
-                        </div>
-                      ) : opt}
-                    </button>
-                  </div>
-                );
-              })}
+      {/* Modal xác nhận thoát (dùng chung chuẩn không window.confirm) */}
+      {exitModal && (
+        <div
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+          style={{ background: 'rgba(0,0,0,0.45)', zIndex: 1080 }}
+        >
+          <div className="card shadow p-4" style={{ maxWidth: 380, width: '90%', borderRadius: 16 }}>
+            <h5 className="fw-bold mb-2">Thoát bài học?</h5>
+            <p className="text-muted small mb-3">Con có muốn quay lại lộ trình không?</p>
+            <div className="d-flex gap-2 justify-content-end">
+              <button type="button" className="btn btn-outline-secondary" onClick={() => setExitModal(false)}>
+                Tiếp tục học
+              </button>
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={() => {
+                  setExitModal(false);
+                  navigate(`/learning-path${pathQuerySuffix || ''}`);
+                }}
+              >
+                Thoát
+              </button>
             </div>
           </div>
-        );
-      })()}
+        </div>
+      )}
     </div>
   );
 }

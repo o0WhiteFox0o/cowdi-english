@@ -1,5 +1,5 @@
 /**
- * Quản lý cấu hình Hệ thống Màn học trên Server (Đợt 2 — GEMINI-SCREEN-SYSTEM-PHASE2).
+ * Quản lý cấu hình Hệ thống Màn học trên Server (Đợt 2 — PROMPT-SCREEN-SYSTEM-PHASE2).
  * Tương thích MySQL 5.5 / 5.6+ (RK-005): chỉ dùng DATETIME NULL + cập nhật bằng NOW().
  */
 

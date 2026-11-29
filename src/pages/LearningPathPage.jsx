@@ -22,14 +22,21 @@ import { PET_REGISTRY, getEvolutionInfo } from '../data/pets';
 import { useUser } from '../hooks/useUser';
 import { usePet } from '../hooks/usePet';
 import { useToast } from '../components/layout/Toast';
+import { useFocusMode } from '../components/layout/BookShell';
+import PictureQuestionCard from '../components/learn/PictureQuestionCard';
+import { filterAndReplaceInvalidQuestions } from '../components/learn/pictureQuestionGuard';
 import GroupPicker from '../features/onboarding/GroupPicker';
 import PlacementTest from '../features/placement/PlacementTest';
 import { useFriendPositions } from '../features/friends/useFriendPositions';
 import { FRIEND_LIMITS } from '../../shared/game-config';
+import { SEASON2_UNITS } from '../../shared/story-season2';
+import UnitStoryEpilogue from '../features/lesson/story/UnitStoryEpilogue';
+import { isStorySeen } from '../features/lesson/story/petImage';
 import { usePetDirector } from '../pet-director/DirectorContext';
 import { PathPet, PathPetCard } from '../pet-director/PathPet';
 import Icon from '../components/Icon';
 import Emoji from '../components/Emoji';
+import StarRating from '../components/StarRating';
 
 const PATH_IDS = ALL_PATHS.map((p) => p.id);
 const WIGGLE = [0, 44, 72, 44, 0, -44, -72, -44];
@@ -43,6 +50,7 @@ export default function LearningPathPage() {
   const { getActivePetWithDecay } = usePet();
   const { register, dispatch } = usePetDirector();
   const showToast = useToast();
+  const { setFocusMode } = useFocusMode();
   const pathPetRef = useRef(null);
 
   const [showGroupPicker, setShowGroupPicker] = useState(false);
@@ -58,6 +66,7 @@ export default function LearningPathPage() {
   const [testFinished, setTestFinished] = useState(false);
   const [testIsTestOut, setTestIsTestOut] = useState(false);
   const [testExitModal, setTestExitModal] = useState(false);
+  const [epilogueDismissed, setEpilogueDismissed] = useState(false);
   const [timeLeft, setTimeLeft] = useState(null);
 
   // Path tab: ?tab=<pathId> (hỗ trợ cả ?tab=general cũ → activePath)
@@ -238,9 +247,25 @@ export default function LearningPathPage() {
   const cpRules = pathGroup.rules.checkpoint;
   const secPerQ = cpRules.secondsPerQuestion;
 
-  // Start checkpoint test (dùng buildCheckpointQuestions mới — H5)
+  // Focus mode (P0.3 / B5): ẩn header tiền tệ, bottom nav, nút 🎁 khi đang làm Kiểm tra Unit
+  useEffect(() => {
+    setFocusMode(Boolean(testUnit));
+    return () => setFocusMode(false);
+  }, [testUnit, setFocusMode]);
+
+  // Start checkpoint test (dùng buildCheckpointQuestions mới — H5 + guard STD 5.3)
   function startCheckpoint(unit, isTestOut = false) {
-    const qs = buildCheckpointQuestions(unit, cpRules.questionCount, ALL_LESSONS, pathGroup.id);
+    const rawQs = buildCheckpointQuestions(unit, cpRules.questionCount, ALL_LESSONS, pathGroup.id);
+    const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    let qs = rawQs;
+    if (pathGroup.id === 'beginner') {
+      const extraPool = buildCheckpointQuestions(unit, cpRules.questionCount * 2, ALL_LESSONS, pathGroup.id);
+      const checked = filterAndReplaceInvalidQuestions(rawQs, extraPool, {
+        ttsAvailable,
+        context: `checkpoint:${unit?.id}`,
+      });
+      qs = checked.questions;
+    }
     if (qs.length === 0) {
       showToast('Unit này chưa đủ câu hỏi để tạo bài kiểm tra.', 'warning');
       return;
@@ -354,75 +379,113 @@ export default function LearningPathPage() {
   /* ── Checkpoint test in progress ── */
   if (testUnit && !testFinished) {
     const q = testQuestions[testIdx];
+    const isPictureCheckpoint =
+      pathGroup.id === 'beginner' ||
+      q?.kind === 'image-pick-word' ||
+      q?.kind === 'listen-pick-image' ||
+      q?.kind === 'pattern-fill';
+
     return (
-      <div className="fade-in position-relative quiz-viewport-stage">
-        <div className="quiz-top-bar">
-          <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => setTestExitModal(true)}>
-            ✕ Thoát
+      <div className="fade-in position-relative focus-stage-shell">
+        {/* Focus header 48px (P0.3) */}
+        <header className="focus-header-bar">
+          <button
+            type="button"
+            className="focus-header-btn"
+            aria-label="Thoát bài kiểm tra"
+            title="Thoát"
+            onClick={() => setTestExitModal(true)}
+          >
+            ✕
           </button>
-          <span className="fw-bold small" style={{ color: testUnit.color }}>
-            <Emoji e={testUnit.icon} size={16} /> {testUnit.checkpoint.title}
-          </span>
-          <div className="d-flex align-items-center gap-2">
+          <div className="focus-header-mid">
+            <div className="focus-header-meta">
+              <span style={{ color: testUnit.color }}>
+                <Emoji e={testUnit.icon} size={15} /> {testUnit.checkpoint.title}
+              </span>
+              <span>Câu {testIdx + 1}/{testQuestions.length}</span>
+            </div>
+            <div className="focus-progress-track">
+              <div
+                className="focus-progress-fill"
+                style={{ width: `${((testIdx + 1) / testQuestions.length) * 100}%`, backgroundColor: testUnit.color }}
+              />
+            </div>
+          </div>
+          <div className="d-flex align-items-center gap-1 flex-shrink-0">
             {secPerQ && timeLeft !== null && (
               <span className={`badge ${timeLeft <= 10 ? 'bg-danger' : 'bg-info text-dark'}`}>
                 ⏱ {timeLeft}s
               </span>
             )}
             <span className="badge bg-warning text-dark">
-              <Icon name="star" size={14} /> {testScore}/{testQuestions.length}
+              <Icon name="star" size={13} /> {testScore}/{testQuestions.length}
             </span>
           </div>
-        </div>
-        <div className="progress" style={{ height: '6px' }}>
-          <div className="progress-bar" style={{ width: `${((testIdx + 1) / testQuestions.length) * 100}%`, backgroundColor: testUnit.color }}></div>
-        </div>
+        </header>
 
-        <div className="card shadow-sm quiz-question-card">
-          <div className="card-body">
-            <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
-              <span className="text-muted small">Câu {testIdx + 1}/{testQuestions.length}</span>
-              {(q.speak || q.audioText) && (
-                <button type="button" className="btn btn-sm btn-cowdi-primary" onClick={() => speakWord(q.audioText || q.speak)}>
-                  <Icon name="sound" size={15} /> Nghe phát âm
-                </button>
+        <div className="focus-stage-body">
+          {isPictureCheckpoint ? (
+            <PictureQuestionCard
+              question={q}
+              picked={testAnswered}
+              onPick={handleTestAnswer}
+              onNext={() => advanceCheckpoint(testScore)}
+              nextLabel={testIdx + 1 < testQuestions.length ? 'Tiếp →' : 'Xem kết quả →'}
+              visualSize={120}
+              ttsRate={pathGroup?.rules?.ttsRate || 0.8}
+              petAvatarSrc={petImg}
+            />
+          ) : (
+            <div className="quiz-viewport-stage">
+              <div className="card shadow-sm quiz-question-card mb-2">
+                <div className="card-body">
+                  <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+                    <span className="text-muted small">Câu {testIdx + 1}/{testQuestions.length}</span>
+                    {(q.speak || q.audioText) && (
+                      <button type="button" className="btn btn-sm btn-cowdi-primary" onClick={() => speakWord(q.audioText || q.speak)}>
+                        <Icon name="sound" size={15} /> Nghe phát âm
+                      </button>
+                    )}
+                  </div>
+                  <p className="fs-5 fw-bold mb-0">{q.question}</p>
+                </div>
+              </div>
+
+              <div className="row g-2">
+                {q.options.map((opt, i) => {
+                  let cls = 'btn w-100 quiz-option-btn';
+                  if (testAnswered !== null) {
+                    cls += i === q.correct ? ' btn-success' : i === testAnswered ? ' btn-danger' : ' btn-outline-secondary';
+                  } else {
+                    cls += ' btn-outline-primary';
+                  }
+                  return (
+                    <div className="col-12 col-md-6" key={i}>
+                      <button type="button" className={cls} onClick={() => handleTestAnswer(i)} disabled={testAnswered !== null}>
+                        {opt}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {testAnswered !== null && testAnswered !== q.correct && (
+                <div className="quiz-sticky-action-bar is-wrong fade-in mt-2">
+                  <div className="quiz-sticky-feedback text-danger">
+                    <strong>{testAnswered === -1 ? 'Hết giờ!' : 'Chưa đúng.'}</strong> Đáp án đúng: <b>{q.options[q.correct]}</b>
+                    {q.explanation && <div className="small text-dark mt-1">{q.explanation}</div>}
+                  </div>
+                  <div className="quiz-sticky-actions">
+                    <button type="button" className="btn btn-cowdi-primary px-4" onClick={() => advanceCheckpoint(testScore)}>
+                      {testIdx + 1 < testQuestions.length ? 'Tiếp →' : 'Xem kết quả →'}
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
-            <p className="fs-5 fw-bold mb-0">{q.question}</p>
-          </div>
+          )}
         </div>
-
-        <div className="row g-2">
-          {q.options.map((opt, i) => {
-            let cls = 'btn w-100 quiz-option-btn';
-            if (testAnswered !== null) {
-              cls += i === q.correct ? ' btn-success' : i === testAnswered ? ' btn-danger' : ' btn-outline-secondary';
-            } else {
-              cls += ' btn-outline-primary';
-            }
-            return (
-              <div className="col-12 col-md-6" key={i}>
-                <button type="button" className={cls} onClick={() => handleTestAnswer(i)} disabled={testAnswered !== null}>
-                  {opt}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {testAnswered !== null && testAnswered !== q.correct && (
-          <div className="quiz-sticky-action-bar is-wrong fade-in">
-            <div className="quiz-sticky-feedback text-danger">
-              <strong>{testAnswered === -1 ? 'Hết giờ!' : 'Chưa đúng.'}</strong> Đáp án đúng: <b>{q.options[q.correct]}</b>
-              {q.explanation && <div className="small text-dark mt-1">{q.explanation}</div>}
-            </div>
-            <div className="quiz-sticky-actions">
-              <button type="button" className="btn btn-cowdi-primary px-4" onClick={() => advanceCheckpoint(testScore)}>
-                {testIdx + 1 < testQuestions.length ? 'Tiếp →' : 'Xem kết quả →'}
-              </button>
-            </div>
-          </div>
-        )}
 
         {/* Modal xác nhận thoát trong app (không dùng window.confirm — SDD §5.4) */}
         {testExitModal && (
@@ -457,6 +520,18 @@ export default function LearningPathPage() {
     const playableUnits = activePath.units.filter((u) => !u.comingSoon && u.lessons?.length > 0);
     const isLastUnit = playableUnits[playableUnits.length - 1]?.id === testUnit.id;
     const allUnitLessonsDone = testUnit.lessons.every((lid) => userData.completedLessons?.includes(lid));
+
+    if (passed && SEASON2_UNITS[testUnit.id] && !epilogueDismissed && !isStorySeen(`epilogue:${testUnit.id}`)) {
+      const activePet = getActivePetWithDecay();
+      return (
+        <UnitStoryEpilogue
+          unitId={testUnit.id}
+          companionId={activePet?.speciesId || 'cowdi'}
+          companionC={(activePet?.evolution ?? activePet?.stage ?? 0) + 1}
+          onClose={() => setEpilogueDismissed(true)}
+        />
+      );
+    }
 
     return (
       <div className="text-center py-5 fade-in" style={{ maxWidth: 620, margin: '0 auto' }}>
@@ -750,22 +825,15 @@ export default function LearningPathPage() {
                   <div className="d-flex align-items-center gap-2 flex-wrap">
                     <small>Unit {uIdx + 1} · {unitDone}/{unitNodes.length}</small>
                     {isPerfect100 ? (
-                      <span className="badge bg-warning text-dark"><Icon name="star" size={12} /> ⭐ 100% · đã nhận <Icon name="res_gem" size={14} /> 3</span>
+                      <span className="badge bg-warning text-dark"><Icon name="star" size={12} /> 100% · <Icon name="res_gem" size={14} /> 3</span>
                     ) : allLessonsDone && cpRealPassed ? (
-                      <span className="badge bg-light text-success">✓ Đã nhận <Icon name="res_gem" size={14} /> 1</span>
+                      <span className="badge bg-light text-success">✓ <Icon name="res_gem" size={14} /> 1</span>
                     ) : cpPlaced ? (
-                      <span className="badge bg-light text-success">✓ Đã hoàn thành (Đầu vào)</span>
-                    ) : (
-                      <small className="path-unit-gem-hint"><Icon name="res_gem" size={14} /> +1 khi xong bài và qua kiểm tra</small>
-                    )}
+                      <span className="badge bg-light text-success">✓ Đã hoàn thành</span>
+                    ) : null}
                   </div>
                   <b>{unit.title}</b>
                   <span>{unit.subtitle}</span>
-                  {cpPlaced && (
-                    <div className="path-unit-placed-note">
-                      Bạn đã vượt unit này qua kiểm tra đầu vào / tiến độ cũ. Làm bài kiểm tra unit để nhận 💎.
-                    </div>
-                  )}
                 </div>
 
                 <div className="path-unit-actions">
@@ -815,13 +883,12 @@ export default function LearningPathPage() {
                   const label = node.type === 'lesson'
                     ? (lesson?.title || node.lessonId)
                     : (node.isTestOut ? `Kiểm tra vượt unit` : unit.checkpoint.title);
-                  const cls = `path-node ${node.type} ${node.status}`;
-                  const score = node.type === 'checkpoint' ? userData.checkpointScores?.[unit.id] : null;
-
                   const isDone = node.type === 'lesson' && userData.completedLessons?.includes(node.lessonId);
                   const nodeStars = node.type === 'lesson' && node.status === 'done'
                     ? Math.max(1, Math.min(3, Number(userData.lessonStars?.[node.lessonId] || 1)))
                     : 0;
+                  const cls = `path-node ${node.type} ${node.status}${nodeStars > 0 ? ` stars-${nodeStars}` : ''}`;
+                  const score = node.type === 'checkpoint' ? userData.checkpointScores?.[unit.id] : null;
                   const newLessonCount = (userData.completedLessons?.length || 0) + 1;
                   const willGiveGem = !isDone && (newLessonCount % 2 === 0);
                   const willGiveStone = !isDone && (newLessonCount % 10 === 0);
@@ -843,28 +910,8 @@ export default function LearningPathPage() {
                       )}
                       <span className="path-node-btn"><span>{nodeFace(node, lesson)}</span></span>
                       {nodeStars > 0 && (
-                        <span
-                          className="path-node-stars"
-                          aria-label={`${nodeStars} trên 3 sao`}
-                          style={{
-                            display: 'inline-flex',
-                            gap: 2,
-                            marginTop: 2,
-                            fontSize: '0.88rem',
-                            lineHeight: 1,
-                          }}
-                        >
-                          {[1, 2, 3].map((i) => (
-                            <span
-                              key={i}
-                              style={{
-                                color: i <= nodeStars ? '#F59E0B' : '#CBD5E1',
-                                textShadow: i <= nodeStars ? '0 1px 2px rgba(245,158,11,0.35)' : 'none',
-                              }}
-                            >
-                              {i <= nodeStars ? '★' : '☆'}
-                            </span>
-                          ))}
+                        <span className="path-node-stars">
+                          <StarRating count={nodeStars} size="sm" />
                         </span>
                       )}
                       <span className="path-node-label">
@@ -901,18 +948,14 @@ export default function LearningPathPage() {
 
                       {/* FR-MAP-04: Avatar bạn bè cạnh node (tối đa 3 + "+N", 👑 nếu xong lộ trình) */}
                       {nodeFriends.length > 0 && (
-                        <div
-                          className="d-flex align-items-center gap-1 mt-1 flex-wrap justify-content-center"
-                          style={{ maxWidth: 210 }}
-                        >
+                        <div className="path-friend-list">
                           {visibleFriends.map((fr) => {
                             const frEvo = getEvolutionInfo(fr.petId || 'cowdi', fr.petEvolution || 0);
                             return (
                               <Link
                                 key={fr.userId}
                                 to={`/friends/${fr.userId}`}
-                                className="d-inline-flex align-items-center gap-1 bg-white border rounded-pill px-2 py-0 text-decoration-none text-dark shadow-sm"
-                                style={{ fontSize: '0.72rem', lineHeight: '1.5' }}
+                                className="path-friend-chip"
                                 title={`${fr.nickname}${fr.finished ? ' (Đã xong lộ trình 👑)' : ''}`}
                               >
                                 <img
@@ -920,18 +963,17 @@ export default function LearningPathPage() {
                                   alt={fr.nickname}
                                   width="20"
                                   height="20"
-                                  className="rounded-circle"
-                                  style={{ objectFit: 'contain' }}
+                                  className="path-friend-avatar"
                                 />
-                                <span className="fw-semibold">{fr.nickname}</span>
-                                {fr.finished && <span aria-label="Hoàn thành lộ trình">👑</span>}
+                                <span className="path-friend-name">{fr.nickname}</span>
+                                {fr.finished && <span className="path-friend-crown" aria-label="Hoàn thành lộ trình">👑</span>}
                               </Link>
                             );
                           })}
                           {extraFriendCount > 0 && (
                             <button
                               type="button"
-                              className="badge rounded-pill bg-secondary border-0"
+                              className="badge rounded-pill bg-secondary border-0 path-friend-more"
                               onClick={() => setNodeFriendsModal({ label, friends: nodeFriends })}
                             >
                               +{extraFriendCount}
@@ -987,7 +1029,10 @@ export default function LearningPathPage() {
               <Icon name="play" size={20} />
               <span>Học tiếp: {lessonMap[currentNode.lessonId]?.title}</span>
               <span className="badge bg-warning text-dark ms-1">
-                🥛 ~+{estimateLessonMilk(lessonMap[currentNode.lessonId], { isRepeat: false })}
+                🥛 ~+{estimateLessonMilk(lessonMap[currentNode.lessonId], {
+                  isRepeat: Boolean(userData.completedLessons?.includes(currentNode.lessonId)),
+                  prevStarsPaid: Number(userData.lessonStarPaid?.[currentNode.lessonId] || 0),
+                })}
               </span>
             </Link>
           ) : (

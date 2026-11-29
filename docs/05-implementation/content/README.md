@@ -2,7 +2,7 @@
 
 > **Phiên bản:** 1.1 · **Ngày cập nhật:** 2026-11-26 · **Thuộc mục:** `05-implementation/content/` · **Đăng ký:** [REG-DOCUMENTS](../../00-general/REG-DOCUMENTS.md)
 
-**Điểm bắt đầu khi soạn hoặc nâng cấp nội dung:** [PROMPT-GEMINI-CONTENT.md](PROMPT-GEMINI-CONTENT.md) · **Khi rà soát câu hỏi:** [GEMINI-QUESTION-QA.md](GEMINI-QUESTION-QA.md)
+**Điểm bắt đầu khi soạn hoặc nâng cấp nội dung:** [PROMPT-LESSON-CONTENT.md](PROMPT-LESSON-CONTENT.md) · **Khi rà soát câu hỏi:** [PROMPT-QUESTION-QA.md](PROMPT-QUESTION-QA.md)
 
 ## Danh mục tài liệu & công cụ trong bộ chuẩn
 
@@ -13,9 +13,9 @@
 | [SDD-LEARNING-GROUPS-v2.0.md](../../04-design/SDD-LEARNING-GROUPS-v2.0.md) | Thiết kế kỹ thuật tách 3 nhóm lộ trình & migration (`GEMINI-LEARNING-GROUPS` v2) |
 | [STD-LESSON-CONTENT-v1.0.md](STD-LESSON-CONTENT-v1.0.md) | Chuẩn nội dung bắt buộc cho 3 cấp (Starter / Intermediate / Exam) |
 | [STD-QUESTION-QUALITY-v1.0.md](STD-QUESTION-QUALITY-v1.0.md) | **Chuẩn chất lượng & rà soát câu hỏi trắc nghiệm** (5 luật cứng, 11 dạng câu, 14 mã validator) |
-| [GEMINI-QUESTION-QA.md](GEMINI-QUESTION-QA.md) | Quy trình AI rà soát & sửa câu hỏi (`Q0–Q6`, đã hoàn tất Đợt 1 & Đợt 2) |
-| [MAP-CURRENT-UI.md](MAP-CURRENT-UI.md) | Đối chiếu bài v2 với luồng học hiện tại (`LessonDetailPage`) + 10 việc sửa UI (`U1–U10`) + 2 lỗi dữ liệu có sẵn |
-| [PROMPT-GEMINI-CONTENT.md](PROMPT-GEMINI-CONTENT.md) | Lời nhắc & quy trình bắt đầu cho Gemini khi soạn/nâng cấp từng unit |
+| [PROMPT-QUESTION-QA.md](PROMPT-QUESTION-QA.md) | Quy trình AI rà soát & sửa câu hỏi (`Q0–Q6`, đã hoàn tất Đợt 1 & Đợt 2) |
+| [GDE-LESSON-UI-MAPPING.md](GDE-LESSON-UI-MAPPING.md) | Đối chiếu bài v2 với luồng học hiện tại (`LessonDetailPage`) + 10 việc sửa UI (`U1–U10`) + 2 lỗi dữ liệu có sẵn |
+| [PROMPT-LESSON-CONTENT.md](PROMPT-LESSON-CONTENT.md) | Lời nhắc & quy trình bắt đầu cho Gemini khi soạn/nâng cấp từng unit |
 | [CHK-LESSON-REVIEW.md](CHK-LESSON-REVIEW.md) | Danh sách kiểm tra chất lượng khi duyệt PR bài học |
 | [TPL-STARTER.md](TPL-STARTER.md) | Mẫu brief & khung dữ liệu cấp 1 (`format: 'picture'`) |
 | [TPL-INTERMEDIATE.md](TPL-INTERMEDIATE.md) | Mẫu brief & khung dữ liệu cấp 2 (`general` / `advanced`) |

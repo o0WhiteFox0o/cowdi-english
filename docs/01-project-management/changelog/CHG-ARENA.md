@@ -1,0 +1,42 @@
+# CHG-ARENA — Nhật ký thay đổi: Đấu trường & Duel
+
+| Mục | Giá trị |
+|---|---|
+| Mã chức năng | `FT-10` · `ARENA` |
+| Loại tài liệu | CHG — Nhật ký thay đổi theo chức năng (tài liệu sống) |
+| Hồ sơ chức năng | [REG-FEATURES §FT-10](../../00-general/REG-FEATURES.md#ft-10) |
+
+## 1. Quá trình phát triển (người viết tóm tắt)
+
+> Viết theo mốc: ngày · ai · thay đổi gì · vì sao. Mới nhất ở trên.
+
+| Ngày | Người | Mốc / thay đổi chính | Tài liệu / commit |
+|---|---|---|---|
+| 2026-11-28 | Sonny | Sửa âm thanh/nhãn câu hỏi trận đấu, xác nhận hướng pet | `e0b6b5e` |
+| 2026-11-27 | Trần Trọng Phúc | PvP: ghép cặp 12s + Ghost Bot, phòng đấu real-time, thưởng Máy 1 : Người 2; tối ưu mobile 1 màn hình | `6160ec6`, `371bcdc`, [SRS-ARENA-PVP-RULES](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) |
+| 2026-11-26 | Trần Trọng Phúc | **GĐ5 Đấu trường v2**: kỹ năng tự kích hoạt (5 trigger), vé đấu (D4), LP 6 bậc, AI 50% LP (D15–D17), rương tuần | `bc47729` |
+| 2026-04-20 | Sonny | Duel kiểu Pokémon bản đầu | `ef34e7a`, [SDD-DUEL-BATTLE-v1.0](../../04-design/SDD-DUEL-BATTLE-v1.0.md) |
+| Kế tiếp | — | Mùa 0 thử nghiệm 2 tuần, thưởng cuối mùa, bảo vệ người mới | [TASK.md §GĐ5](../../../TASK.md) |
+
+## 2. Toàn bộ commit (tự động)
+
+<!-- AUTO:START -->
+> Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
+> Số commit: **13** · Từ **2026-04-20** đến **2026-11-28** · Người đóng góp: Sonny (7), Trần Trọng Phúc (6)
+
+| Ngày | Người | Loại | Nội dung (theo commit) | Commit |
+|---|---|---|---|---|
+| 2026-11-28 | Sonny | revert | restore F06FogBoss & arena.css from main and rebuild deploy.zip | `0187025` |
+| 2026-11-28 | Sonny | Tính năng | fix duel quiz audio/labels, add pet facing confirmation & upgrade admin portal | `e0b6b5e` |
+| 2026-11-27 | Trần Trọng Phúc | Tính năng | optimize mobile 1-screen combat & result UI, show pet skill HUD above HP | `371bcdc` |
+| 2026-11-27 | Trần Trọng Phúc | Tính năng | implement PvP matchmaking, live friend room, 1:2 rewards, docs and TASK | `6160ec6` |
+| 2026-11-26 | Trần Trọng Phúc | Sửa lỗi | auto-create arena tables if missing and calculate 50% LP for AI practice | `adc1d43` |
+| 2026-11-26 | Trần Trọng Phúc | Sửa lỗi | align opponent HP HUD beside opponent pet on top-right | `9673c47` |
+| 2026-11-26 | Trần Trọng Phúc | Tính năng | implement GĐ5 v2 arena, v0.2 skill triggers, tickets, LP tiers and desktop UI | `bc47729` |
+| 2026-11-24 | Trần Trọng Phúc | Sửa lỗi | fix arena battle hud alignment and implement endless KO match mode | `e18c051` |
+| 2026-04-24 | Sonny | — | update duel | `1bd12d8` |
+| 2026-04-21 | Sonny | — | update Duel Page | `b445db0` |
+| 2026-04-20 | Sonny | — | fix DuelPage | `b71624e` |
+| 2026-04-20 | Sonny | — | fix DuelPage | `3b87936` |
+| 2026-04-20 | Sonny | — | update DUEL BATTLE | `ef34e7a` |
+<!-- AUTO:END -->

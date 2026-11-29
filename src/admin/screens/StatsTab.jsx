@@ -15,7 +15,7 @@ function fmtSec(val) {
 }
 
 /**
- * Tab 8: Thống kê màn học ẩn danh (GEMINI-SCREEN-SYSTEM-PHASE4 §1.3).
+ * Tab 8: Thống kê màn học ẩn danh (PROMPT-SCREEN-SYSTEM-PHASE4 §1.3).
  * - Lọc 7 / 30 ngày & nhóm học.
  * - Cờ cảnh báo khi >= 30 lượt: hoàn thành < 80%, đúng lần đầu < 50% hoặc > 97%, thời gian TB > 120s.
  * - Dưới 30 lượt: hiện "chưa đủ dữ liệu", không tô cảnh báo.

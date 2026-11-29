@@ -67,7 +67,7 @@ export default function T04Reading({ lesson, rules, onEvent, onDone, sandbox, pl
           tertiaryLabel="Ở lại xem"
           onTertiary={() => setConfirmOpen(false)}
         >
-          Chuyển sang màn kỹ năng tiếp theo trong ải học này nhé!
+          Chuyển sang màn kỹ năng tiếp theo trong bài học này nhé!
         </ScreenActionModal>
       </div>
     );

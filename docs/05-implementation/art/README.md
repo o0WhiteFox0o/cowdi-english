@@ -16,7 +16,7 @@ Bộ file mẫu và công cụ dùng chung đi kèm **Cowdi English — Art Bibl
 | [GDE-ART-WORKFLOW-v1.1.md](GDE-ART-WORKFLOW-v1.1.md) | **Hướng dẫn sử dụng thực hành từng bước** cho 5 tình huống (AI tạo ảnh, Họa sĩ 13 layer, QC tự động, Nén WebP/Rig, Dev CSS token & mở rộng Pet mới) | PO, Họa sĩ, Người vận hành AI, Dev |
 | [CHK-ART-UI-AUDIT.md](CHK-ART-UI-AUDIT.md) | **Danh sách đầu việc thay thế hình ảnh (`ART-01..ART-08`) & kết quả rà soát khung UI/UX** | PO, Họa sĩ, Dev Frontend |
 | [art-spec.json](art-spec.json) | Toàn bộ thông số máy đọc được (Single Source of Truth cho canvas, nét, màu, face kit, cấp C1–C5, 10 hệ, layer, QC) | Dev, AI, script |
-| [prompts/AI_PROMPT_BLOCKS.md](prompts/AI_PROMPT_BLOCKS.md) | `STYLE BLOCK`, `NEGATIVE BLOCK`, Character DNA 6 nhân vật, 6 mẫu prompt (`A–F`), bảng 12 biểu cảm (`E00–E11`) | Người vận hành AI |
+| [prompts/PROMPT-ART-BLOCKS.md](prompts/PROMPT-ART-BLOCKS.md) | `STYLE BLOCK`, `NEGATIVE BLOCK`, Character DNA 6 nhân vật, 6 mẫu prompt (`A–F`), bảng 12 biểu cảm (`E00–E11`) | Người vận hành AI |
 | `templates/canvas_2160_template.svg`, `templates/canvas_1080_template.svg` | Khung vẽ có sẵn trục `x`, baseline `y=800`, vùng an toàn, vạch chiều cao `C1–C5`, bóng đất `C3` và đủ 13 layer theo `PetRig` | Họa sĩ |
 | `face_kit/face_kit_c{1-5}_{round,narrow}.svg` | Bộ mặt chuẩn (mắt mở `eye_0_open`, mắt nhắm `eye_1_closed`, má hồng) theo hệ số từng cấp (`round` = khoảng mắt `133 px` @1080, `narrow` = `95 px`) | Họa sĩ, hậu kỳ AI |
 | `face_kit/expression_parts.svg` | Bộ phận miệng, mày, mắt cung cho biểu cảm `E01–E11` | Họa sĩ |

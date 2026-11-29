@@ -131,6 +131,10 @@ test('estimateLessonMilk tính đúng Q13 (quiz 5 câu lần đầu 3★ = 140, 
   assert.equal(estimateLessonMilk({ quiz: [1, 2, 3, 4, 5] }, { isRepeat: true }), 17);
   assert.equal(estimateLessonMilk({ format: 'picture' }, { isRepeat: false }), 150);
   assert.equal(estimateLessonMilk({ quiz: Array(10).fill(1) }, { isRepeat: false }), 190);
+  // Học lại bài mới đạt 1★ (prevStarsPaid=1) có tính thêm chênh lệch sao (+30 lên 3★)
+  assert.equal(estimateLessonMilk({ quiz: Array(9).fill(1) }, { isRepeat: true, prevStarsPaid: 1 }), 60);
+  assert.equal(estimateLessonMilk({ quiz: Array(9).fill(1) }, { isRepeat: true, prevStarsPaid: 2 }), 45);
+  assert.equal(estimateLessonMilk({ quiz: Array(9).fill(1) }, { isRepeat: true, prevStarsPaid: 3 }), 30);
 });
 
 test('migrateLegacyProgress + suggestLegacyGroup + isAdvancedUnlocked hoạt động đúng', () => {

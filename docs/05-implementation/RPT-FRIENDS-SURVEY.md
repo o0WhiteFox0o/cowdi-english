@@ -1,6 +1,6 @@
 # RPT-FRIENDS-SURVEY — Báo cáo Khảo sát Mã nguồn (Bước 0: Bạn bè & Thưởng mời bạn)
 
-> **Ngày khảo sát:** 2026-11-25 · **Commit cơ sở:** `eb40fb3` (`main`) · **Tài liệu đối chiếu:** [SRS-FRIENDS-v1.1.md](../04-design/SRS-FRIENDS-v1.1.md) · [TASK-FRIENDS.md](TASK-FRIENDS.md)
+> **Ngày khảo sát:** 2026-11-25 · **Commit cơ sở:** `eb40fb3` (`main`) · **Tài liệu đối chiếu:** [SRS-FRIENDS-v1.1.md](../02-requirements/SRS-FRIENDS-v1.1.md) · [TASK-FRIENDS.md](TASK-FRIENDS.md)
 
 ---
 

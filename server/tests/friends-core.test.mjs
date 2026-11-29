@@ -14,7 +14,8 @@ function createFriendsFakeDb({ users = [], progress = [], invites = [], friendsh
   const state = {
     users: users.map((u) => ({ friend_code: null, nickname: null, ...u })),
     progress: progress.map((p) => ({ ...p })),
-    invites: invites.map((i) => ({ claimed_by: null, claimed_at: null, flagged: 0, rewarded_sender: 0, ...i })),
+    invites: invites.map((i) => ({ is_personal: 0, creator_seen_at: null, ...i })),
+    claims: [],
     friendships: friendships.map((f) => ({ blocked_by: null, accepted_at: null, created_at: '2026-11-25', ...f })),
     reports: [],
     events: [],
@@ -25,28 +26,29 @@ function createFriendsFakeDb({ users = [], progress = [], invites = [], friendsh
     async execute(sql, params = []) {
       const q = sql.replace(/\s+/g, ' ').trim();
 
-      // invites claim
-      if (/^SELECT sender_id, claimed_by, expires_at, created_at, creator_ip, creator_device_hash FROM invites WHERE code = \?/i.test(q)) {
+      // invites claim (GEMINI-INVITE-STARTER-FIX: invite_claims)
+      if (/^SELECT sender_id, expires_at, created_at, is_personal, creator_seen_at, creator_ip, creator_device_hash FROM invites WHERE code = \?/i.test(q)) {
         const row = state.invites.find((i) => i.code === params[0]);
         return [row ? [row] : []];
       }
-      if (/^SELECT code FROM invites WHERE claimed_by = \? LIMIT 1/i.test(q)) {
-        const row = state.invites.find((i) => i.claimed_by === params[0]);
+      if (/^SELECT id, code, sender_id, starter_choice, starter_species FROM invite_claims WHERE claimed_by = \? LIMIT 1/i.test(q)) {
+        const row = state.claims.find((c) => c.claimed_by === params[0]);
         return [row ? [row] : []];
       }
       if (/^SELECT lessons_completed, completed_lessons FROM user_progress WHERE user_id = \?/i.test(q)) {
         const row = state.progress.find((p) => p.user_id === params[0]);
         return [row ? [row] : []];
       }
-      if (/^UPDATE invites SET claimed_by = \?, claimed_at = NOW\(\), claim_ip = \?, claim_device_hash = \?, flagged = \? WHERE code = \? AND claimed_by IS NULL/i.test(q)) {
-        const [uid, ip, dev, flagged, code] = params;
-        const row = state.invites.find((i) => i.code === code && i.claimed_by == null);
-        if (!row) return [{ affectedRows: 0 }];
-        row.claimed_by = uid;
-        row.claimed_at = new Date().toISOString();
-        row.claim_ip = ip;
-        row.claim_device_hash = dev;
-        row.flagged = flagged;
+      if (/^SELECT created_at FROM users WHERE id = \?/i.test(q)) {
+        const u = state.users.find((x) => x.id === params[0]);
+        return [u ? [{ created_at: u.created_at || new Date().toISOString() }] : []];
+      }
+      if (/^INSERT INTO invite_claims \(code, sender_id, claimed_by, claim_ip, claim_device_hash, flagged\)/i.test(q)) {
+        const [code, sender_id, claimed_by, claim_ip, claim_device_hash, flagged] = params;
+        if (state.claims.some((c) => c.claimed_by === claimed_by)) {
+          const err = new Error('Duplicate entry'); err.code = 'ER_DUP_ENTRY'; throw err;
+        }
+        state.claims.push({ id: state.claims.length + 1, code, sender_id, claimed_by, claim_ip, claim_device_hash, flagged, starter_choice: null, starter_species: null });
         return [{ affectedRows: 1 }];
       }
 
@@ -215,7 +217,7 @@ function fakeAuth(req, _res, next) {
 async function withApp(db, rateLimiter, fn) {
   const app = express();
   app.use(express.json());
-  app.use('/api/invites', createInvitesRouter({ db, authMiddleware: fakeAuth }));
+  app.use('/api/invites', createInvitesRouter({ db, authMiddleware: fakeAuth, ensureSchema: async () => {} }));
   app.use('/api/friends', createFriendsRouter({ db, authMiddleware: fakeAuth, rateLimiter }));
   const server = await new Promise((resolve) => {
     const s = app.listen(0, '127.0.0.1', () => resolve(s));

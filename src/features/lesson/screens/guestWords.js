@@ -1,5 +1,5 @@
 /**
- * Khách quen (STD-SCREEN-SYSTEM Q8, PHASE3 §5).
+ * Khách quen (SDD-SCREEN-SYSTEM Q8, PHASE3 §5).
  * - Lấy từ các bài ĐÃ HOÀN THÀNH (trừ bài hiện tại) có trạng thái F3 là `learning` hoặc `review` (không lấy `known`, `new`).
  * - Ưu tiên `review`, sau đó `lastSeenAt` cũ nhất.
  * - Giới hạn 2–3 từ, không quá 30% tổng số item của màn. Bài đầu tiên → trả mảng rỗng.

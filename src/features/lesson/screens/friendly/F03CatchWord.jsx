@@ -1,5 +1,8 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Icon from '../../../../components/Icon';
+import PictureVisual from '../../../../components/learn/PictureVisual';
+import { isPictureLesson } from '../pictureAdapter';
+import { areVisuallyAmbiguous } from '../../../../../shared/question-rules';
 import { speakWord, stopSpeaking as cancelSpeech } from '../../../../utils/speech';
 import { getWordId } from '../../../vocab/wordProgress';
 import { getScreenTitle } from '../../../../../shared/screen-scenarios';
@@ -10,9 +13,13 @@ import ScreenActionModal from '../ScreenActionModal';
 
 const TARGET_TURNS = 8;
 
-function pickDistractors(target, pool, rng) {
+function pickDistractors(target, pool, rng, { isPicture = false } = {}) {
   const targetId = getWordId(target);
-  const candidates = pool.filter((w) => getWordId(w) !== targetId && w.word);
+  const candidates = pool.filter((w) => {
+    if (getWordId(w) === targetId || !w.word) return false;
+    if (isPicture && areVisuallyAmbiguous(target, w)) return false;
+    return true;
+  });
   const samePos = target.pos ? candidates.filter((w) => w.pos === target.pos) : [];
   const rest = candidates.filter((w) => !samePos.includes(w));
 
@@ -30,6 +37,10 @@ function pickDistractors(target, pool, rng) {
     wordId: getWordId(w),
     word: w.word,
     meaning: w.meaning,
+    image: w.image || null,
+    emoji: w.emoji || w.illustration || null,
+    swatch: w.swatch || null,
+    audio: w.audio || null,
     isTarget: getWordId(w) === targetId,
   }));
   return options;
@@ -43,6 +54,7 @@ function pickDistractors(target, pool, rng) {
  */
 export default function F03CatchWord({
   lesson,
+  variant = null,
   rules,
   seed = 1,
   muted = false,
@@ -52,6 +64,7 @@ export default function F03CatchWord({
   extra = {},
   customWords = null,
 }) {
+  const isPicture = variant === 'picture' || isPictureLesson(lesson);
   const startTimeRef = useRef(Date.now());
   const defaultRate = rules?.ttsRate || 0.85;
   const holdTimerRef = useRef(null);
@@ -61,7 +74,11 @@ export default function F03CatchWord({
   const [pickedWordId, setPickedWordId] = useState(null);
   const [phaseResult, setPhaseResult] = useState(null); // null | 'correct' | 'wrong'
   const [combo, setCombo] = useState(0);
-  const [petText, setPetText] = useState('Nghe phát âm rồi chọn đúng từ tiếng Anh tương ứng nhé!');
+  const [petText, setPetText] = useState(
+    isPicture
+      ? 'Nghe từ rồi chạm đúng hình tương ứng nhé!'
+      : 'Nghe phát âm rồi chọn đúng từ tiếng Anh tương ứng nhé!'
+  );
 
   useEffect(() => {
     if (muted) setAudioOff(true);
@@ -78,12 +95,13 @@ export default function F03CatchWord({
         meaning: w.meaning,
         pos: w.pos,
         isGuest: false,
-        options: pickDistractors(w, vocab.length >= 3 ? vocab : customWords, rng),
+        options: pickDistractors(w, vocab.length >= 3 ? vocab : customWords, rng, { isPicture }),
       }));
     }
 
-    const guests = (extra.guestWords || []).slice(0, 2);
-    const lessonNeed = Math.min(vocab.length, Math.max(1, TARGET_TURNS - guests.length));
+    const guests = isPicture ? [] : (extra.guestWords || []).slice(0, 2);
+    const maxTurns = isPicture ? Math.min(6, vocab.length) : TARGET_TURNS;
+    const lessonNeed = Math.min(vocab.length, Math.max(1, maxTurns - guests.length));
     const shuffledVocab = [...vocab];
     for (let i = shuffledVocab.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1));
@@ -107,9 +125,9 @@ export default function F03CatchWord({
       meaning: w.meaning,
       pos: w.pos,
       isGuest: Boolean(w.isGuest),
-      options: pickDistractors(w, poolForDistractors, rng),
+      options: pickDistractors(w, poolForDistractors, rng, { isPicture }),
     }));
-  }, [lesson?.vocabulary, extra.guestWords, customWords, seed]);
+  }, [lesson?.vocabulary, extra.guestWords, customWords, seed, isPicture]);
 
   const { current, cursor, totalSteps, done, submit, summary } = useItemQueue(turns, seed + 31);
   const finishedRef = useRef(false);
@@ -273,11 +291,11 @@ export default function F03CatchWord({
         )}
       </div>
 
-      {/* 3 lựa chọn (1 cột full-width trên 360px để không bao giờ tràn chữ) */}
-      <div className="ff-f03-arena" role="group" aria-label="Chọn từ đúng">
+      {/* 3 lựa chọn (biến thể picture: bong bóng chứa hình kèm chữ nhỏ) */}
+      <div className={`ff-f03-arena${isPicture ? ' ff-f03-arena--picture' : ''}`} role="group" aria-label={isPicture ? 'Chọn hình đúng' : 'Chọn từ đúng'}>
         {item.options.map((opt) => {
           const isPicked = pickedWordId === opt.wordId;
-          let cls = 'ff-f03-bubble ff-tap-btn';
+          let cls = `ff-f03-bubble ff-tap-btn${isPicture ? ' is-picture' : ''}`;
           if (phaseResult === 'correct' && opt.isTarget) cls += ' is-caught';
           else if (phaseResult === 'wrong' && isPicked) cls += ' is-popped';
           else if (phaseResult === 'wrong' && opt.isTarget) cls += ' is-highlight';
@@ -290,7 +308,14 @@ export default function F03CatchWord({
               disabled={phaseResult !== null}
               onClick={() => handlePickBubble(opt)}
             >
-              <span>{opt.word}</span>
+              {isPicture ? (
+                <div className="d-flex flex-column align-items-center justify-content-center gap-1">
+                  <PictureVisual wordObj={opt} size={56} />
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4A3420', lineHeight: 1.1 }}>{opt.word}</span>
+                </div>
+              ) : (
+                <span>{opt.word}</span>
+              )}
               {phaseResult === 'correct' && opt.isTarget && (
                 <span className="badge text-bg-success rounded-pill" style={{ fontSize: '0.72rem' }}>+1</span>
               )}

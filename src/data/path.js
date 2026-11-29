@@ -281,15 +281,20 @@ export function getPathProgress(path, userData) {
  * Ước tính Sữa tối đa nhận được từ bài học (Screen System Đợt 3 §7b — Q13).
  * Lần đầu 3 sao (10 câu): 10*10 + 30 + 60 = 190. Làm lại (đã nhận đủ 3 sao): max(5, round(100/3)).
  */
-export function estimateLessonMilk(lesson, { isRepeat = false, prevStarsPaid = 0 } = {}) {
+export function estimateLessonMilk(lesson, { isRepeat = false, prevStarsPaid } = {}) {
   const qCount = lesson?.format === 'picture'
     ? 6
     : Math.max(1, (lesson?.quiz || []).length || 10);
+  // Nếu bài học lại truyền rõ prevStarsPaid (0..3) thì tính đúng chênh lệch thưởng sao còn lại;
+  // nếu không truyền (mặc định bài đã nhận đủ 3★) thì giữ mốc ôn tập cơ bản 1/3.
+  const effectivePaid = isRepeat
+    ? (typeof prevStarsPaid === 'number' ? Math.max(0, Math.min(3, prevStarsPaid)) : 3)
+    : 0;
   return lessonMilk({
     bossCorrect: qCount,
     stars: 3,
     isFirstPass: !isRepeat,
-    prevStarsPaid: isRepeat ? Math.max(prevStarsPaid, 3) : 0,
+    prevStarsPaid: effectivePaid,
   });
 }
 

@@ -35,8 +35,10 @@ export default function AuthCallbackPage() {
   // Bước 2: Chờ user state cập nhật rồi mới navigate (ưu tiên quay lại thiệp mời hoặc mã kết bạn QR đang chờ)
   useEffect(() => {
     if (saved && user) {
-      const pendingInvite = localStorage.getItem('cowdi_pending_invite');
+      // Ưu tiên mã mời server trả về qua OAuth state, sau đó mới tới localStorage
+      const pendingInvite = params.get('invite') || localStorage.getItem('cowdi_pending_invite');
       if (pendingInvite && /^[A-Z0-9]{4,12}$/i.test(pendingInvite)) {
+        localStorage.setItem('cowdi_pending_invite', pendingInvite.toUpperCase());
         navigate(`/i/${pendingInvite.toUpperCase()}`, { replace: true });
         return;
       }
@@ -48,7 +50,7 @@ export default function AuthCallbackPage() {
       }
       navigate('/account', { replace: true });
     }
-  }, [saved, user, navigate]);
+  }, [saved, user, navigate, params]);
 
   return (
     <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '60vh' }}>

@@ -1,6 +1,6 @@
 # RPT-PET-DIRECTOR-SURVEY — Báo cáo Khảo sát Mã nguồn (Pet Director V2 & Tích hợp Pet-motion)
 
-> **Ngày khảo sát:** 2026-11-25 · **Commit cơ sở:** `20bea2d` (`main`) · **Tài liệu đối chiếu:** Gói bàn giao `cowdi-pet-director.zip` (`PET-DIRECTOR-INTEGRATION.md` v1.1, `PET-MOTION-INTEGRATION.md`) · [PET-MOTION.md](../PET-MOTION.md) · [SDD-PET-MANAGEMENT-v1.0.md](../04-design/SDD-PET-MANAGEMENT-v1.0.md)
+> **Ngày khảo sát:** 2026-11-25 · **Commit cơ sở:** `20bea2d` (`main`) · **Tài liệu đối chiếu:** Gói bàn giao `cowdi-pet-director.zip` (`PET-DIRECTOR-INTEGRATION.md` v1.1, `PET-MOTION-INTEGRATION.md`) · [SDD-PET-MOTION.md](../04-design/SDD-PET-MOTION.md) · [SDD-PET-MANAGEMENT-v1.0.md](../04-design/SDD-PET-MANAGEMENT-v1.0.md)
 
 ---
 
@@ -20,7 +20,7 @@ Hệ thống **Pet-motion** hiện tại trong repo đã tiến xa hơn mô tả
 | Công cụ kiểm thử | Chưa có | Đã có tab **Xem trước khi học 5.8** (`src/admin/pet-motion/StudyPreviewTab.jsx`) dùng chung `PetRig` thật |
 
 **Hệ quả triển khai:**
-- Giữ `docs/PET-MOTION.md` làm nguồn sự thật cho phần chuyển động; **không** thay thế bằng `PET-MOTION-INTEGRATION.md` cũ trong zip.
+- Giữ `docs/04-design/SDD-PET-MOTION.md` làm nguồn sự thật cho phần chuyển động; **không** thay thế bằng `PET-MOTION-INTEGRATION.md` cũ trong zip.
 - Pet Director giao tiếp 100% qua `<PetAvatar ref={...}>` (`emit`, `setMicLevel`, `setVoiceLevel`, `hasApprovedRig`, `getCurrentClip`, `onClip`), không chạm `shared/pet-motion.js` hay API duyệt clip.
 
 ---

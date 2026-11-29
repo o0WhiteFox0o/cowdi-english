@@ -4,7 +4,7 @@
 > **Nguồn sự thật kết hợp:**
 > 1. [SRS-LESSON-3-LEVELS-v1.0.md](../02-requirements/SRS-LESSON-3-LEVELS-v1.0.md) — Yêu cầu nội dung 3 cấp
 > 2. [SDD-LEARNING-GROUPS-v2.0.md](../04-design/SDD-LEARNING-GROUPS-v2.0.md) — Thiết kế kỹ thuật tách 3 nhóm + migration
-> 3. [STD-LESSON-CONTENT-v1.0.md](../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) & [MAP-CURRENT-UI.md](../05-implementation/content/MAP-CURRENT-UI.md) — Bộ chuẩn nội dung v1.0 & 10 hạng mục UI (`U1–U10`)
+> 3. [STD-LESSON-CONTENT-v1.0.md](../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) & [GDE-LESSON-UI-MAPPING.md](../05-implementation/content/GDE-LESSON-UI-MAPPING.md) — Bộ chuẩn nội dung v1.0 & 10 hạng mục UI (`U1–U10`)
 
 ## Lịch sử sửa đổi
 
@@ -24,7 +24,7 @@
 
 ## 2. Kết quả so khớp mã nguồn hiện tại & các vấn đề cần xử lý
 
-Ngoài 8 vấn đề lộ trình (`H1–H8` trong `SDD-LEARNING-GROUPS v2.0`) và 10 hạng mục UI (`U1–U10` trong `MAP-CURRENT-UI.md`), kiểm toán mã nguồn hiện tại phát hiện thêm các lỗi/xung đột kỹ thuật sau phải vá trong quá trình triển khai:
+Ngoài 8 vấn đề lộ trình (`H1–H8` trong `SDD-LEARNING-GROUPS v2.0`) và 10 hạng mục UI (`U1–U10` trong `GDE-LESSON-UI-MAPPING.md`), kiểm toán mã nguồn hiện tại phát hiện thêm các lỗi/xung đột kỹ thuật sau phải vá trong quá trình triển khai:
 
 | Mã | Mức | Vấn đề thực tế trong code hiện tại | File / Dòng | Giai đoạn xử lý |
 |---|---|---|---|---|

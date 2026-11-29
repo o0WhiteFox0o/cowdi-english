@@ -28,7 +28,8 @@ const repoRoot = path.resolve(__dirname, '../..');
 function createRewardsFakeDb({ users = [], invites = [] } = {}) {
   const state = {
     users: users.map((u) => ({ ...u })),
-    invites: invites.map((i) => ({ rewarded_sender: 0, rewarded_at: null, flagged: 0, ...i })),
+    // invites ở đây mô phỏng các dòng invite_claims (mỗi người nhận 1 dòng)
+    invites: invites.map((i, idx) => ({ id: idx + 1, rewarded_sender: 0, rewarded_at: null, flagged: 0, ...i })),
     firstCompletions: [], // { user_id, lesson_id, completed_date }
     ledger: [],           // { id, user_id, currency, amount, reason, ref_id, created_at }
     ticketQueue: [],      // { id, user_id, milestone, ticket_index, granted_month, granted_at }
@@ -57,7 +58,7 @@ function createRewardsFakeDb({ users = [], invites = [] } = {}) {
         return [{ affectedRows: 0 }];
       }
 
-      if (/^SELECT code, sender_id, claimed_at, rewarded_sender, flagged FROM invites WHERE claimed_by = \? AND rewarded_sender = 0/i.test(q)) {
+      if (/^SELECT id, code, sender_id, claimed_at, rewarded_sender, flagged FROM invite_claims WHERE claimed_by = \? AND rewarded_sender = 0/i.test(q)) {
         const [uid] = params;
         const row = state.invites.find((i) => i.claimed_by === uid && Number(i.rewarded_sender) === 0);
         return [row ? [row] : []];
@@ -68,9 +69,9 @@ function createRewardsFakeDb({ users = [], invites = [] } = {}) {
         return [state.firstCompletions.filter((r) => r.user_id === uid)];
       }
 
-      if (/^UPDATE invites SET rewarded_sender = 1, rewarded_at = NOW\(\) WHERE code = \? AND rewarded_sender = 0/i.test(q)) {
-        const [code] = params;
-        const row = state.invites.find((i) => i.code === code && Number(i.rewarded_sender) === 0);
+      if (/^UPDATE invite_claims SET rewarded_sender = 1, rewarded_at = NOW\(\) WHERE id = \? AND rewarded_sender = 0/i.test(q)) {
+        const [id] = params;
+        const row = state.invites.find((i) => i.id === id && Number(i.rewarded_sender) === 0);
         if (!row) return [{ affectedRows: 0 }];
         row.rewarded_sender = 1;
         row.rewarded_at = new Date().toISOString();
@@ -136,7 +137,7 @@ function createRewardsFakeDb({ users = [], invites = [] } = {}) {
         return [{ affectedRows: 1 }];
       }
 
-      if (/^SELECT COUNT\(\*\) AS n FROM invites WHERE sender_id = \? AND rewarded_sender = 1/i.test(q)) {
+      if (/^SELECT COUNT\(\*\) AS n FROM invite_claims WHERE sender_id = \? AND rewarded_sender = 1/i.test(q)) {
         const [uid] = params;
         const n = state.invites.filter((i) => i.sender_id === uid && Number(i.rewarded_sender) === 1).length;
         return [[{ n }]];
@@ -202,11 +203,15 @@ function createRewardsFakeDb({ users = [], invites = [] } = {}) {
         return [{ affectedRows: 1 }];
       }
 
-      if (/^SELECT COUNT\(\*\) AS sent_count/i.test(q)) {
+      if (/^SELECT COUNT\(\*\) AS sent_count FROM invites WHERE sender_id = \?/i.test(q)) {
+        const [uid] = params;
+        const codes = new Set(state.invites.filter((i) => i.sender_id === uid).map((i) => i.code));
+        return [[{ sent_count: codes.size }]];
+      }
+      if (/^SELECT COUNT\(\*\) AS claimed_count/i.test(q)) {
         const [uid] = params;
         const mine = state.invites.filter((i) => i.sender_id === uid);
         return [[{
-          sent_count: mine.length,
           claimed_count: mine.filter((i) => i.claimed_by != null).length,
           activated_count: mine.filter((i) => Number(i.rewarded_sender) === 1).length,
         }]];
@@ -273,6 +278,28 @@ describe('Bước 3 — Thưởng mời bạn, chống gian lận & mốc vé ga
     });
     assert.equal(r3.activated, false);
     assert.equal(db.state.ledger.length, 2);
+  });
+
+  it('T8 (INVITE-STARTER-FIX): 1 mã cá nhân, 12 người học thật trong tháng -> +3 Gem chỉ cho 10 người đầu (ref_id riêng từng người)', async () => {
+    const receivers = Array.from({ length: 12 }, (_, i) => 100 + i);
+    const db = createRewardsFakeDb({
+      users: [{ id: 1, nickname: 'Sonny' }, ...receivers.map((id) => ({ id, nickname: `Ban ${id}` }))],
+      invites: receivers.map((id) => ({
+        code: 'PERS0001', sender_id: 1, claimed_by: id, claimed_at: '2026-11-01T08:00:00+07:00', flagged: 0,
+      })),
+    });
+    for (const uid of receivers) {
+      await processInviteActivationReward(uid, { newlyCompletedIds: ['a', 'b'], now: '2026-11-03T09:00:00+07:00', db });
+      const r = await processInviteActivationReward(uid, { newlyCompletedIds: ['c'], now: '2026-11-04T09:00:00+07:00', db });
+      assert.equal(r.activated, true, `người ${uid} phải được tính là học thật`);
+    }
+    const gemRows = db.state.ledger.filter((l) => l.user_id === 1 && l.currency === 'gem' && l.reason === 'invite_activated');
+    assert.equal(gemRows.length, 10, 'trần 10 lần +3 Gem / tháng giữ nguyên (D4)');
+    assert.equal(new Set(gemRows.map((r) => r.ref_id)).size, 10, 'mỗi người nhận 1 ref_id riêng');
+    const milkRows = db.state.ledger.filter((l) => l.currency === 'milk' && l.reason === 'invite_welcome');
+    assert.equal(milkRows.length, 12, 'người được mời đều nhận +500 Sữa');
+    const ticketRows = db.state.ledger.filter((l) => l.user_id === 1 && l.currency === 'gacha_ticket');
+    assert.ok(ticketRows.length <= 3, 'vé gacha tối đa 3/tháng');
   });
 
   it('AT-03: Nhận thiệp trùng IP hoặc thiết bị trong 24h -> flagged = 1, không thưởng ai', async () => {

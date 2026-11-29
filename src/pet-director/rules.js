@@ -1,4 +1,4 @@
-// Pet Director — bảng luật (giai đoạn 1–2). Nguồn: docs/PET-DIRECTOR-INTEGRATION.md mục 4.3.
+// Pet Director — bảng luật (giai đoạn 1–2). Nguồn: docs/04-design/SDD-PET-DIRECTOR-v1.1.md mục 4.3.
 // File khởi đầu: AI tích hợp được phép thêm trường, KHÔNG đổi giá trị nếu chưa hỏi chủ dự án.
 
 export const PRIORITY = {

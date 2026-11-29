@@ -5,6 +5,7 @@ import { findPathForLesson } from '../../../data/path';
 import { getUnitRegion, REGIONS } from '../../../../shared/regions';
 import { HUMAN_CAST } from '../../../../shared/human-cast';
 import { getScreenTitle } from '../../../../shared/screen-scenarios';
+import { resolveLessonStory } from '../story/resolveStory';
 import { useAuth } from '../../../hooks/useAuth';
 import { useUser } from '../../../hooks/useUser';
 import { usePet } from '../../../hooks/usePet';
@@ -12,15 +13,19 @@ import { useSound } from '../../../hooks/useSound';
 import { useToast } from '../../../components/layout/Toast';
 import { usePetDirector } from '../../../pet-director/DirectorContext';
 import PetStage from '../../../pet-director/PetStage';
+import { ScreenPetGuideContext } from './friendly/FriendlyFrame';
 import { speakWord } from '../../../utils/speech';
 import { SCREEN_CONFIG } from '../../../data/config/screens';
 import { hashString } from './seededRandom';
-import { mixLesson } from './mixer';
+import { mixLesson, computeMiddleOrder } from './mixer';
+import { pictureToScreenLesson, isPictureLesson } from './pictureAdapter';
 import { getScreen } from './registry';
 import { listenItems, speakItems, writeItems, bossItems } from './items';
 import { useScreenEvents } from './screenEvents';
 import { pickGuestWords } from './guestWords';
 import { selectScreenIntro } from './introSelector';
+import { getSlotIntro } from './intro';
+import { loadLessonSession, saveLessonSession, clearLessonSession } from './lessonSession';
 import RouteHeader from './RouteHeader';
 import StageIntro from './StageIntro';
 import ScreenIntro from './ScreenIntro';
@@ -49,34 +54,6 @@ async function fetchScreenIntrosForRegion(region) {
   }
 }
 
-function sessionKey(userId, lessonId) {
-  return `cowdi_ss_session:${userId || 'anon'}:${lessonId}`;
-}
-
-function loadSession(userId, lessonId) {
-  try {
-    const raw = sessionStorage.getItem(sessionKey(userId, lessonId));
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && Array.isArray(parsed.mix?.screens) && parsed.mix.screens.length > 0) {
-      return parsed;
-    }
-  } catch { /* bỏ qua */ }
-  return null;
-}
-
-function saveSession(userId, lessonId, state) {
-  try {
-    sessionStorage.setItem(sessionKey(userId, lessonId), JSON.stringify(state));
-  } catch { /* bỏ qua */ }
-}
-
-function clearSession(userId, lessonId) {
-  try {
-    sessionStorage.removeItem(sessionKey(userId, lessonId));
-  } catch { /* bỏ qua */ }
-}
-
 function buildItemsForSlot(slot, lesson) {
   switch (slot) {
     case 'listen': return listenItems(lesson);
@@ -93,7 +70,7 @@ function buildItemsForSlot(slot, lesson) {
  * không lặp 10 ải, khách quen, 4 chấm kỹ năng và Tổng kết mới.
  */
 export default function ScreenHost({
-  lesson,
+  lesson: rawLesson,
   group = 'intermediate',
   rules,
   config = SCREEN_CONFIG,
@@ -106,8 +83,13 @@ export default function ScreenHost({
   onSandboxEvent,
   onExitOverride,
 }) {
+  const lesson = useMemo(
+    () => (rawLesson?.format === 'picture' && rawLesson?.variant !== 'picture' ? pictureToScreenLesson(rawLesson) : rawLesson),
+    [rawLesson],
+  );
+  const screenVariant = isPictureLesson(lesson) ? 'picture' : 'standard';
   const navigate = useNavigate();
-  const { authFetch, isLoggedIn } = useAuth();
+  const { authFetch, isLoggedIn, user } = useAuth();
   const {
     userData,
     addXP,
@@ -128,15 +110,19 @@ export default function ScreenHost({
   const exitDialogRef = useRef(null);
   const defaultTtsRate = rules?.ttsRate || 0.85;
 
-  const userId = userData?.userId || userData?.id || 'local';
+  const userId = user?.id || userData?.userId || userData?.id || 'local';
   const attemptCount = (userData?.lessonMixLog || []).filter((x) => x.lessonId === lesson?.id).length;
 
   // Xác định vùng đất & lộ trình chứa bài hiện tại
   const lessonPathInfo = useMemo(() => (lesson?.id ? findPathForLesson(lesson.id) : null), [lesson?.id]);
+  const unitId = lessonPathInfo?.unit?.id || null;
+  const unitLessons = lessonPathInfo?.unit?.lessons || [];
+  const stageIdx = lesson?.id ? unitLessons.indexOf(lesson.id) : -1;
+  const stageNumber = stageIdx >= 0 ? stageIdx + 1 : 1;
+  const stageTotal = unitLessons.length > 0 ? unitLessons.length : 1;
   const region = useMemo(() => {
-    const uid = lessonPathInfo?.unit?.id;
-    return (uid && getUnitRegion(uid)) || 'BD';
-  }, [lessonPathInfo]);
+    return (unitId && getUnitRegion(unitId)) || 'BD';
+  }, [unitId]);
 
   const pathLessons = useMemo(() => {
     if (!lessonPathInfo?.path) return ALL_LESSONS;
@@ -156,14 +142,29 @@ export default function ScreenHost({
     return () => { active = false; };
   }, [region]);
 
-  const initSession = () => {
+  const initSession = (targetUserId = userId) => {
     if (!sandbox) {
-      const existing = loadSession(userId, lesson?.id);
-      if (existing) return existing;
+      const existing =
+        loadLessonSession(targetUserId, lesson?.id) ||
+        (targetUserId !== 'local' ? loadLessonSession('local', lesson?.id) : null);
+      if (existing) {
+        if (targetUserId !== 'local') saveLessonSession(targetUserId, lesson?.id, existing);
+        return existing;
+      }
     }
+    // Xáo ổn định theo id của ải (không đổi mỗi lần mở lại) và đảm bảo khác thứ tự ải liền trước trong cùng unit
     const seed = seedOverride != null
       ? seedOverride
-      : hashString(`${userId}:${lesson?.id}:${attemptCount + 1}`);
+      : hashString(`stage:${lesson?.id || 'default'}`);
+    let avoidOrder = null;
+    if (stageIdx > 0 && unitLessons.length > 0) {
+      // Tính chuỗi avoidOrder dọc theo các ải trước trong unit để 2 ải kề nhau luôn có thứ tự khác
+      let prevOrder = null;
+      for (let i = 0; i < stageIdx; i++) {
+        prevOrder = computeMiddleOrder(hashString(`stage:${unitLessons[i]}`), prevOrder);
+      }
+      avoidOrder = prevOrder;
+    }
     const mix = mixLesson({
       lesson,
       group,
@@ -171,18 +172,21 @@ export default function ScreenHost({
       config,
       isTester,
       seed,
+      avoidOrder,
     });
     const created = { seed, mix, currentIndex: 0, results: [] };
-    if (!sandbox) saveSession(userId, lesson?.id, created);
     return created;
   };
 
-  const [session, setSession] = useState(initSession);
+  const [session, setSession] = useState(() => initSession(userId));
   const [phase, setPhase] = useState(() => (session.currentIndex > 0 ? 'intro' : 'stage_intro'));
   const [paused, setPaused] = useState(false);
+  const [screenRetryNonce, setScreenRetryNonce] = useState(0);
   const [grammarOpen, setGrammarOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
+  const [friendlyGuide, setFriendlyGuide] = useState(null);
   const [introPetLine, setIntroPetLine] = useState('');
+  const [introEnLine, setIntroEnLine] = useState('');
   const [summaryData, setSummaryData] = useState(null);
   const [streakCount, setStreakCount] = useState(0);
   const [skillGains, setSkillGains] = useState({ listen: 0, read: 0, write: 0, speak: 0 });
@@ -217,10 +221,11 @@ export default function ScreenHost({
   }, [phase, session.currentIndex, session.seed]);
 
   useEffect(() => {
-    const fresh = initSession();
+    const fresh = initSession(userId);
     setSession(fresh);
     setPhase(fresh.currentIndex > 0 ? 'intro' : 'stage_intro');
     setPaused(false);
+    setScreenRetryNonce(0);
     setSummaryData(null);
     setStreakCount(0);
     setSkillGains({ listen: 0, read: 0, write: 0, speak: 0 });
@@ -228,9 +233,23 @@ export default function ScreenHost({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson?.id, seedOverride, sandbox]);
 
+  // Nếu user.id đăng nhập mới nạp xong sau mount mà phiên đang ở Màn 1, tự khôi phục tiến độ đã lưu của user đó
   useEffect(() => {
-    if (!sandbox && phase !== 'summary') {
-      saveSession(userId, lesson?.id, session);
+    if (sandbox || !lesson?.id || userId === 'local') return;
+    if (session.currentIndex > 0 || phase === 'summary') return;
+    const saved = loadLessonSession(userId, lesson.id);
+    if (saved && saved.currentIndex > 0) {
+      setSession(saved);
+      setPhase('intro');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, lesson?.id, sandbox]);
+
+  useEffect(() => {
+    // Chỉ lưu khi người học đã vượt ít nhất Màn 1 (currentIndex > 0) để không bao giờ
+    // ghi đè tiến độ đã lưu khi userId mới nạp xong sau khi mount.
+    if (!sandbox && phase !== 'summary' && session.currentIndex > 0) {
+      saveLessonSession(userId, lesson?.id, session);
     }
   }, [sandbox, phase, userId, lesson?.id, session]);
 
@@ -287,22 +306,22 @@ export default function ScreenHost({
     });
   }, [regionIntros, region, userData?.recentIntros, introVars, session.seed]);
 
-  // Chọn câu dẫn cho từng màn hiện tại (ưu tiên kho approved không lặp 10 ải → fallback Director)
+  // Chọn câu dẫn cho từng màn hiện tại: ưu tiên kịch bản bài theo slot → kho approved 10 ải → fallback Director
   useEffect(() => {
     if (phase !== 'intro' || !currentEntry) return;
-    const picked = selectScreenIntro({
+    const resolved = getSlotIntro(lesson, currentEntry.slot, region, {
+      code: currentEntry.code,
       intros: regionIntros,
-      screenCode: currentEntry.code,
-      region,
       recentIntros: userData?.recentIntros || [],
-      vars: introVars,
+      vars: { ...introVars, pet: activePet?.customName || 'Cowdi' },
       seed: session.seed + session.currentIndex * 31,
     });
 
-    if (picked?.text) {
-      setIntroPetLine(picked.text);
-      if (picked.id && !usedIntroIdsRef.current.includes(picked.id)) {
-        usedIntroIdsRef.current.push(picked.id);
+    if (resolved.source === 'story' || resolved.source === 'screen_intro') {
+      setIntroPetLine(resolved.vi);
+      setIntroEnLine(resolved.en || '');
+      if (resolved.id && !usedIntroIdsRef.current.includes(resolved.id)) {
+        usedIntroIdsRef.current.push(resolved.id);
       }
       return;
     }
@@ -314,8 +333,9 @@ export default function ScreenHost({
       lessonId: lesson?.id,
       lessonTitle: lesson?.title,
     });
-    setIntroPetLine(dec?.speech?.vi || '');
-  }, [phase, currentEntry, regionIntros, region, userData?.recentIntros, introVars, session.seed, session.currentIndex, dispatch, lesson?.id, lesson?.title]);
+    setIntroPetLine(dec?.speech?.vi || resolved.vi || '');
+    setIntroEnLine('');
+  }, [phase, currentEntry, lesson, regionIntros, region, userData?.recentIntros, introVars, activePet?.customName, session.seed, session.currentIndex, dispatch]);
 
   // Khách quen (Q8, §5) — chốt cho ải hiện tại
   const guestWords = useMemo(() => {
@@ -456,7 +476,8 @@ export default function ScreenHost({
       if (typeof recordRecentIntros === 'function' && usedIntroIdsRef.current.length > 0) {
         recordRecentIntros(usedIntroIdsRef.current, attemptAt);
       }
-      clearSession(userId, lesson?.id);
+      clearLessonSession(userId, lesson?.id);
+      if (userId !== 'local') clearLessonSession('local', lesson?.id);
     }
 
     setSummaryData({
@@ -493,7 +514,10 @@ export default function ScreenHost({
     setStreakCount(0);
     setSkillGains({ listen: 0, read: 0, write: 0, speak: 0 });
     usedIntroIdsRef.current = [];
-    if (!sandbox) clearSession(userId, lesson?.id);
+    if (!sandbox) {
+      clearLessonSession(userId, lesson?.id);
+      if (userId !== 'local') clearLessonSession('local', lesson?.id);
+    }
     const nextSeed = hashString(`${userId}:${lesson?.id}:${attemptCount + 2}:${Date.now()}`);
     const mix = mixLesson({
       lesson,
@@ -504,7 +528,7 @@ export default function ScreenHost({
       seed: nextSeed,
     });
     const fresh = { seed: nextSeed, mix, currentIndex: 0, results: [] };
-    if (!sandbox) saveSession(userId, lesson?.id, fresh);
+    if (!sandbox) saveLessonSession(userId, lesson?.id, fresh);
     setSession(fresh);
     setSummaryData(null);
     setPhase('stage_intro');
@@ -529,8 +553,32 @@ export default function ScreenHost({
     }
   };
 
+  const companionId = activePet?.speciesId || 'cowdi';
+  const companionC = (activePet?.evolution ?? activePet?.stage ?? 0) + 1;
+  const companionName = activePet?.customName || '';
+
+  const resolvedStory = useMemo(
+    () =>
+      resolveLessonStory({
+        lesson,
+        unitId,
+        region,
+        companionId,
+        companionC,
+        companionName,
+      }),
+    [lesson, unitId, region, companionId, companionC, companionName],
+  );
+  const landmarkName = resolvedStory.landmarkName || '';
+  const afterVi = resolvedStory.afterVi || '';
+  const bossTitle = resolvedStory.boss ? `Boss: Legendary ${resolvedStory.boss.name}` : '';
+
   const ActiveComponent = currentMeta?.Component || null;
-  const currentTitle = currentEntry ? getScreenTitle(currentEntry.code, region, currentMeta?.name || '') : '';
+  const currentTitle = currentEntry
+    ? (currentEntry.code === 'F-06' && bossTitle
+      ? bossTitle
+      : getScreenTitle(currentEntry.code, region, currentMeta?.name || ''))
+    : '';
   const hasGrammar = (lesson?.grammar || []).length > 0;
   const showGrammarBtn = phase === 'play' && currentEntry?.slot === 'write' && hasGrammar;
   const isFriendlyScreen = Boolean(currentEntry?.code?.startsWith('F-'));
@@ -557,6 +605,15 @@ export default function ScreenHost({
                 ? 'Xếp hoặc gõ câu đúng nhé!'
                 : '';
 
+  const activeSubtitle =
+    phase === 'play' && isFriendlyScreen && friendlyGuide?.text
+      ? friendlyGuide.text
+      : stageHint;
+  const activeSubtitleTone =
+    phase === 'play' && isFriendlyScreen && friendlyGuide?.tone
+      ? friendlyGuide.tone
+      : 'neutral';
+
   const petDock = activePet ? (
     <PetStage
       pet={activePet}
@@ -564,7 +621,8 @@ export default function ScreenHost({
       mode={phase === 'summary' ? 'home' : (phase === 'play' && currentEntry?.code === 'F-06' ? 'battle' : 'lesson')}
       compact={phase === 'play' && (currentEntry?.code === 'T-07' || isFriendlyScreen)}
       streak={streakCount}
-      subtitle={stageHint}
+      subtitle={activeSubtitle}
+      subtitleTone={activeSubtitleTone}
       onSpeak={(en) => speakWord(en, { rate: defaultTtsRate, lang: 'en-US' }).catch(() => {})}
     />
   ) : null;
@@ -578,6 +636,7 @@ export default function ScreenHost({
           currentIndex={session.currentIndex}
           currentScreenMeta={currentMeta}
           currentTitle={currentTitle}
+          landmark={landmarkName}
           paused={paused}
           onRequestExit={() => setExitOpen(true)}
           onTogglePause={() => setPaused((p) => !p)}
@@ -587,7 +646,7 @@ export default function ScreenHost({
       )}
 
       <div
-        className={`pd-lesson-layout${isCenteredLayout ? ' pd-lesson-layout--centered' : ''}${isFlashcardLayout ? ' pd-lesson-layout--flashcard' : ''}`}
+        className={`pd-lesson-layout${petDock ? ' has-left-pet-stage' : ''}${isCenteredLayout ? ' pd-lesson-layout--centered' : ''}${isFlashcardLayout ? ' pd-lesson-layout--flashcard' : ''}`}
       >
         {petDock && (
           <aside className={`pd-lesson-stage-col${(phase === 'stage_intro' || phase === 'intro' || isFriendlyScreen) ? ' ss-hide-stage-narrow' : ''}`}>
@@ -599,10 +658,17 @@ export default function ScreenHost({
           {phase === 'stage_intro' && (
             <StageIntro
               lesson={lesson}
+              unitId={unitId}
               region={region}
+              stageNumber={stageNumber}
+              stageTotal={stageTotal}
               screens={screens}
               passRate={rules?.lessonPassRate ?? 0.7}
               openIntroText={openIntro?.text || ''}
+              companionId={companionId}
+              companionC={companionC}
+              companionName={companionName}
+              sandbox={sandbox}
               onStart={handleStartFromStageIntro}
             />
           )}
@@ -616,33 +682,43 @@ export default function ScreenHost({
               total={screens.length}
               group={group}
               petLine={introPetLine}
+              intro={{ vi: introPetLine, en: introEnLine }}
+              muted={muted}
+              ttsRate={defaultTtsRate}
               onFinish={() => setPhase('play')}
             />
           )}
 
           {phase === 'play' && ActiveComponent && !paused && (
-            <ActiveComponent
-              key={`${currentEntry.code}-${session.currentIndex}-${session.seed}`}
-              lesson={lesson}
-              group={group}
-              items={currentItems}
-              rules={rules}
-              seed={session.seed}
-              muted={muted}
-              play={play}
-              sandbox={sandbox}
-              onEvent={handleEvent}
-              onDone={handleScreenDone}
-              onOpenGrammar={() => setGrammarOpen(true)}
-              extra={{
-                wordProgress: userData?.wordProgress || {},
-                guestWords,
-                region,
-                addXP,
-                showToast,
-                petRef,
-              }}
-            />
+            <ScreenPetGuideContext.Provider value={setFriendlyGuide}>
+              <ActiveComponent
+                key={`${currentEntry.code}-${session.currentIndex}-${session.seed}-${screenRetryNonce}`}
+                lesson={lesson}
+                group={group}
+                variant={screenVariant}
+                items={currentItems}
+                rules={rules}
+                seed={session.seed}
+                muted={muted}
+                play={play}
+                sandbox={sandbox}
+                onEvent={handleEvent}
+                onDone={handleScreenDone}
+                onOpenGrammar={() => setGrammarOpen(true)}
+                extra={{
+                  wordProgress: userData?.wordProgress || {},
+                  completedLessons: userData?.completedLessons || [],
+                  checkpointPassed: Boolean(unitId && userData?.checkpointScores?.[unitId]?.passed),
+                  unitId,
+                  companionName,
+                  guestWords,
+                  region,
+                  addXP,
+                  showToast,
+                  petRef,
+                }}
+              />
+            </ScreenPetGuideContext.Provider>
           )}
 
           {phase === 'play' && paused && (
@@ -656,8 +732,18 @@ export default function ScreenHost({
                   <button type="button" className="btn btn-cowdi-primary ss-tap-btn" onClick={() => setPaused(false)}>
                     ▶ Tiếp tục học
                   </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline-primary ss-tap-btn"
+                    onClick={() => {
+                      setScreenRetryNonce((n) => n + 1);
+                      setPaused(false);
+                    }}
+                  >
+                    ↺ Làm lại màn {session.currentIndex + 1}
+                  </button>
                   <button type="button" className="btn btn-outline-secondary ss-tap-btn" onClick={() => setExitOpen(true)}>
-                    Thoát ra lộ trình
+                    Thoát (giữ tiến độ)
                   </button>
                 </div>
               </div>
@@ -673,6 +759,8 @@ export default function ScreenHost({
               summaryData={summaryData}
               wordProgress={userData?.wordProgress || {}}
               skillGains={skillGains}
+              landmark={landmarkName}
+              afterVi={afterVi}
               sandbox={sandbox}
               hasGrammar={hasGrammar}
               pathNext={pathNext}
@@ -698,7 +786,7 @@ export default function ScreenHost({
       >
         <h1 id="ss-exit-title" className="h5 fw-bold mb-2">Thoát bài học?</h1>
         <p className="text-muted small mb-3">
-          Tiến độ màn hiện tại được lưu tạm — bạn quay lại sẽ tiếp tục đúng màn này nhé.
+          Tiến độ đến màn {session.currentIndex + 1}/{screens.length} đã được lưu trên máy — quay lại sẽ học tiếp đúng màn này, không phải làm lại từ đầu nhé.
         </p>
         <div className="d-flex gap-2 justify-content-end">
           <button

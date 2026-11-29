@@ -1,5 +1,5 @@
 /**
- * Kiểm tra 7 luật trộn & mô phỏng 1.000 lần cho Tab Trộn thử (GEMINI-SCREEN-SYSTEM-PHASE2 §3.3).
+ * Kiểm tra 7 luật trộn & mô phỏng 1.000 lần cho Tab Trộn thử (PROMPT-SCREEN-SYSTEM-PHASE2 §3.3).
  */
 
 import { mixLesson } from '../../features/lesson/screens/mixer.js';

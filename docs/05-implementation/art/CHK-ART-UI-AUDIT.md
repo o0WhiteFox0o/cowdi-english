@@ -35,7 +35,7 @@
 ### Ưu tiên P2 — Minh họa bài học Starter (`G10`) & Chuẩn hóa cuốn chiếu Pet cũ
 
 - [ ] **ART-07 · 79 ảnh minh họa bài học Starter S1–S3 (`image: null`) + 7 ảnh mẫu `_golden/s1-pets.js`**:
-  - 12 bài Starter (`s1-hello`, `s1-me`, `s1-pets`, `s1-farm`, `s1-wild`, `s1-water`, `s1-color-1`, `s1-color-2`, `s1-num-1`, `s1-num-2`, `s1-shape`, `s1-size`): mỗi bài 5–6 ảnh từ đơn (`public/image/words/<slug>.webp`, `512×512`, ≤ 40 KB, không chữ) + 1 tranh tình huống `sceneBrief` (`public/image/scenes/<lessonId>.webp`, vẽ theo Mẫu E của `AI_PROMPT_BLOCKS.md`).
+  - 12 bài Starter (`s1-hello`, `s1-me`, `s1-pets`, `s1-farm`, `s1-wild`, `s1-water`, `s1-color-1`, `s1-color-2`, `s1-num-1`, `s1-num-2`, `s1-shape`, `s1-size`): mỗi bài 5–6 ảnh từ đơn (`public/image/words/<slug>.webp`, `512×512`, ≤ 40 KB, không chữ) + 1 tranh tình huống `sceneBrief` (`public/image/scenes/<lessonId>.webp`, vẽ theo Mẫu E của `PROMPT-ART-BLOCKS.md`).
 - [ ] **ART-08 · Kiểm định & chuẩn hóa cuốn chiếu 19 bộ ảnh Pet hiện có + Củ Cải Trắng**:
   - Chạy `qc_check.py` và rà soát độ nhất quán nét `#000000`, Face Kit, bóng `#A297AB`, và tách 13 layer chuẩn `PetRig` cho các pet chưa lên rig trên `/admin/pet-motion`.
   - Xác nhận tên file `public/assets/images/pets/` hoàn toàn khớp chữ hoa/thường trên Linux *(đã rà soát ngày 24/11/2026: 0 lỗi lệch chữ hoa/thường hiện tại)*.

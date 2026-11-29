@@ -186,4 +186,166 @@ router.patch('/friend-reports/:id/handle', async (req, res) => {
   }
 });
 
+// ── GET /api/admin/users?q=&limit=30 – tìm kiếm tài khoản & ví Kinh tế v2 ───
+router.get('/users', async (req, res) => {
+  try {
+    const q = String(req.query.q || '').trim();
+    const limit = Math.min(Math.max(parseInt(req.query.limit || '30', 10) || 30, 1), 100);
+    const like = `%${q}%`;
+
+    const [users] = await pool.execute(
+      `SELECT u.id, u.email, u.display_name, u.nickname, u.is_admin, u.created_at, u.last_seen_at,
+              up.total_xp, up.streak, up.lessons_completed
+         FROM users u
+    LEFT JOIN user_progress up ON up.user_id = u.id
+        ${q ? 'WHERE u.email LIKE ? OR u.display_name LIKE ? OR u.nickname LIKE ?' : ''}
+        ORDER BY u.last_seen_at DESC, u.created_at DESC
+        LIMIT ${limit}`,
+      q ? [like, like, like] : []
+    );
+
+    const ids = users.map((u) => u.id);
+    const ledgerByUser = new Map();
+    const arenaMap = new Map();
+
+    if (ids.length > 0) {
+      const ph = ids.map(() => '?').join(',');
+      try {
+        const [ledgers] = await pool.execute(
+          `SELECT user_id, currency, COALESCE(SUM(amount), 0) AS total
+             FROM wallet_ledger
+            WHERE user_id IN (${ph})
+            GROUP BY user_id, currency`,
+          ids
+        );
+        for (const row of ledgers) {
+          if (!ledgerByUser.has(row.user_id)) ledgerByUser.set(row.user_id, {});
+          ledgerByUser.get(row.user_id)[row.currency] = Number(row.total || 0);
+        }
+      } catch {
+        // Bảng wallet_ledger có thể chưa bật trên DB cũ
+      }
+
+      try {
+        const [arenas] = await pool.execute(
+          `SELECT user_id, tickets, lp, tier, wins_this_week
+             FROM arena_profiles
+            WHERE user_id IN (${ph})`,
+          ids
+        );
+        for (const a of arenas) arenaMap.set(a.user_id, a);
+      } catch {
+        // Bảng arena_profiles có thể chưa bật trên DB cũ
+      }
+    }
+
+    res.json({
+      ok: true,
+      users: users.map((u) => {
+        const l = ledgerByUser.get(u.id) || {};
+        const a = arenaMap.get(u.id);
+        const totalXp = Number(u.total_xp || 0);
+        const milk = Math.max(0, totalXp + Number(l.milk || 0));
+        return {
+          id: u.id,
+          email: u.email,
+          displayName: u.display_name || u.nickname || '(Chưa đặt tên)',
+          isAdmin: Boolean(u.is_admin),
+          createdAt: u.created_at,
+          lastSeenAt: u.last_seen_at,
+          totalXp,
+          streak: Number(u.streak || 0),
+          lessonsCompleted: Number(u.lessons_completed || 0),
+          wallet: {
+            milk,
+            gem: Math.max(0, Number(l.gem || 0)),
+            stone: Math.max(0, Number(l.stone || 0)),
+            stoneShard: Math.max(0, Number(l.stone_shard || 0)),
+            arenaTickets: a ? Number(a.tickets || 0) : 0,
+          },
+          arena: a
+            ? {
+                lp: Number(a.lp || 0),
+                winsThisWeek: Number(a.wins_this_week || 0),
+                tier: a.tier || 'bronze',
+              }
+            : null,
+        };
+      }),
+    });
+  } catch (err) {
+    console.error('GET /api/admin/users error:', err);
+    res.status(500).json({ error: 'Lỗi tải danh sách người dùng.' });
+  }
+});
+
+// ── GET /api/admin/economy – tổng quan Kinh tế v2 (ví, ledger 7 ngày, đấu trường) ─
+router.get('/economy', async (_req, res) => {
+  const result = {
+    ok: true,
+    circulation: { milk: 0, gem: 0, stone: 0, stoneShard: 0, arenaTickets: 0, walletCount: 0 },
+    ledger7d: [],
+    arenaMatches7d: 0,
+    gachaPulls7d: 0,
+  };
+
+  try {
+    const [[xpRow]] = await pool.execute(
+      `SELECT COUNT(*) AS walletCount, COALESCE(SUM(total_xp), 0) AS sumXp FROM user_progress`
+    );
+    const [curRows] = await pool.execute(
+      `SELECT currency, COALESCE(SUM(amount), 0) AS total FROM wallet_ledger GROUP BY currency`
+    );
+    const curMap = Object.fromEntries(curRows.map((r) => [r.currency, Number(r.total || 0)]));
+    let ticketSum = 0;
+    try {
+      const [[tRow]] = await pool.execute(`SELECT COALESCE(SUM(tickets), 0) AS total FROM arena_profiles`);
+      ticketSum = Number(tRow?.total || 0);
+    } catch { /* fallback 0 */ }
+
+    result.circulation = {
+      walletCount: Number(xpRow?.walletCount || 0),
+      milk: Math.max(0, Number(xpRow?.sumXp || 0) + Number(curMap.milk || 0)),
+      gem: Math.max(0, Number(curMap.gem || 0)),
+      stone: Math.max(0, Number(curMap.stone || 0)),
+      stoneShard: Math.max(0, Number(curMap.stone_shard || 0)),
+      arenaTickets: ticketSum,
+    };
+  } catch { /* fallback 0 */ }
+
+  try {
+    const [rows] = await pool.execute(
+      `SELECT currency, reason, COUNT(*) AS txCount, COALESCE(SUM(amount), 0) AS netDelta
+         FROM wallet_ledger
+        WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
+        GROUP BY currency, reason
+        ORDER BY txCount DESC
+        LIMIT 20`
+    );
+    result.ledger7d = rows.map((r) => ({
+      currency: r.currency,
+      reason: r.reason,
+      txCount: Number(r.txCount || 0),
+      netDelta: Number(r.netDelta || 0),
+    }));
+  } catch { /* fallback [] */ }
+
+  try {
+    const [[am]] = await pool.execute(
+      `SELECT COUNT(*) AS c FROM arena_matches WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)`
+    );
+    result.arenaMatches7d = Number(am?.c || 0);
+  } catch { /* fallback 0 */ }
+
+  try {
+    const [[gp]] = await pool.execute(
+      `SELECT COUNT(*) AS c FROM wallet_ledger
+        WHERE reason LIKE 'gacha%' AND created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)`
+    );
+    result.gachaPulls7d = Number(gp?.c || 0);
+  } catch { /* fallback 0 */ }
+
+  res.json(result);
+});
+
 export default router;

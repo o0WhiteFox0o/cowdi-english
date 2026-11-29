@@ -1,8 +1,8 @@
 # TASK-SCREEN-SYSTEM — Kế hoạch & Checklist Triển khai Hệ thống Màn học (4 Đợt · WS-11)
 
-> **Ngày lập:** 2026-11-27 · **Chuẩn gốc:** [STD-SCREEN-SYSTEM-v1.0.md](../04-design/STD-SCREEN-SYSTEM-v1.0.md)  
+> **Ngày lập:** 2026-11-27 · **Chuẩn gốc:** [SDD-SCREEN-SYSTEM-v1.0.md](../04-design/SDD-SCREEN-SYSTEM-v1.0.md)  
 > **Khảo sát Bước 0:** [RPT-SCREEN-SYSTEM-SURVEY.md](RPT-SCREEN-SYSTEM-SURVEY.md) · **Gói giao việc:** [screen-system/README.md](screen-system/README.md)  
-> **Trạng thái hiện tại:** 🟡 **Đợt 1 (`aed7af9`), Đợt 2 (`1e0fffc`), Đợt 3 (`eaaa812`) & Đợt 4a+4b đã gộp `main` và đóng gói `deploy.zip`** (đủ 11/11 màn Thân thiện `F-01..F-11` trạng thái `'test'`, 228 câu dẫn `draft`, thống kê ẩn danh `screen_stat_daily` + Tab 8 Admin, `shared/screen-scenarios.js`, dữ liệu mẫu 12 bài `int-u1..u3`) — chờ Sonny kiểm tra trên server thật; **Đợt 4c** (gỡ tab cũ `LessonDetailPage`) giữ lại tới khi chạy ổn định ≥ 2 tuần.
+> **Trạng thái hiện tại:** 🚀 **Đã mở công khai `screenSystemV1 = true` cho toàn bộ người dùng (28/11/2026)** · Đợt 1–4b + Story Mùa 2 + Story Fallback đã gộp `main` và đóng gói `deploy.zip` (kèm `scripts/run-screen-system-go-live.js` bật `F-01..F-11` → `'on'`) · Bắt đầu mốc theo dõi 2 tuần trước **Đợt 4c** (gỡ tab cũ `LessonDetailPage`).
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 1. Kế hoạch Chi tiết Đợt 1 (`feat/screen-system-p1`) — Sẵn sàng thực hiện sau khi PO duyệt
 
-> Đặc tả chi tiết: [GEMINI-SCREEN-SYSTEM-PHASE1.md](screen-system/GEMINI-SCREEN-SYSTEM-PHASE1.md)
+> Đặc tả chi tiết: [PROMPT-SCREEN-SYSTEM-PHASE1.md](screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md)
 
 ### 1.1 Việc làm theo thứ tự
 - [x] **1.0 — Tiền điều kiện A1–A3 & Báo cáo phủ dữ liệu** — 2026-11-27
@@ -52,12 +52,12 @@
 
 ## 2. Tóm tắt File & Migration các Đợt 2–4
 
-### Đợt 2 (`feat/screen-system-p2`) — [Chi tiết](screen-system/GEMINI-SCREEN-SYSTEM-PHASE2.md)
+### Đợt 2 (`feat/screen-system-p2`) — [Chi tiết](screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md)
 - **Migration DB (`RK-005`)**: `server/db/migrate-screen-system-p2.sql` + `scripts/run-screen-system-p2-migration.js` tạo 4 bảng `screen_config`, `screen_weights`, `screen_testers`, `screen_config_log` + seed 19 mã (8 T + 11 F `todo`) & 3 nhóm trọng số.
 - **Backend**: `server/routes/screens.js` (`GET /api/screens/config` ETag/304) + `server/routes/screensAdmin.js` (`requireAuth + requireAdmin`, 7 endpoint ghi giao dịch + log).
 - **Frontend**: `ScreenConfigProvider` (cache `localStorage`, fallback `SCREEN_CONFIG` tĩnh), route `<RequireAdmin>` `/admin/screens` với 6 tab + test A1–A8.
 
-### Đợt 3 (`feat/screen-system-p3` → `main` `eaaa812`) — [Chi tiết](screen-system/GEMINI-SCREEN-SYSTEM-PHASE3.md) · [Bổ sung & Đính chính](screen-system/GEMINI-PHASE3-ADDENDUM.md)
+### Đợt 3 (`feat/screen-system-p3` → `main` `eaaa812`) — [Chi tiết](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) · [Bổ sung & Đính chính](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md)
 - **Đã hoàn tất & gộp `main` (`eaaa812`, 2026-11-28)**:
   - **Story Bible & Assets**: nhập nguyên vẹn `shared/regions.js` (kèm `REGION_COLOR`, `BOSS_TINT`, `REGION_BRIEF`), `shared/human-cast.js` (`HUMAN_CAST`, `isValidNpc`), `public/image/boss/fog.svg` + `shared/regions.test.js` (kiểm khớp `units.json` & luật `BD`).
   - **Sao ★ 1–3 & Sữa theo sao (Q13)**: `shared/lesson-stars.js` + `lesson-stars.test.js` (S1–S5), cập nhật `LessonDetailPage.jsx`, `src/data/path.js`, `useUser.jsx`, `server/routes/api.js` (gộp MAX `lessonStars`/`lessonStarPaid`), hiển thị 1–3 sao dưới node đã xong ở `LearningPathPage.jsx`.
@@ -66,7 +66,7 @@
   - **Mở ải, Tổng kết mới & Kho dẫn nhập**: `StageIntro.jsx`, `StageSummary.jsx`, `introSelector.js`, `ScreenHost.jsx`, `server/db/{migrate-screen-system-p3.sql,seed-screen-intros-p3.js,seed-screen-intros-p3.sql}` (156 câu `draft`, ≤ 25 chữ), `scripts/run-screen-system-p3-migration.js`, API `GET /api/screen-intros` (ETag/304) + 4 API admin, tab admin **Kho dẫn nhập** (`IntrosTab.jsx`), thêm `story: { npc, introVi }` cho 12 bài `int-u1..u3` + `schema.js`.
   - **Kiểm chứng**: `server/tests/screen-system-p3.test.mjs` (P1–P10), `npm test` **259/259 PASS**, `npm run build` xanh.
 
-### Đợt 4 (`p4a`, `p4b`, `p4c`) — [Chi tiết](screen-system/GEMINI-SCREEN-SYSTEM-PHASE4.md)
+### Đợt 4 (`p4a`, `p4b`, `p4c`) — [Chi tiết](screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md)
 - **4a (`feat/screen-system-p4a` → `main` `1cbc9fb`, 2026-11-28)**:
   - **Kịch bản tên màn theo vùng**: `shared/screen-scenarios.js` (`getScreenTitle(code, region, fallback)`), áp dụng đồng bộ trên `ScreenHost`, `RouteHeader`, `StageIntro`, `ScreenIntro`, `catalog.js`, `PreviewTab`, và toàn bộ 8 màn F (`F-01..F-06, F-08, F-09`).
   - **Thống kê ẩn danh (`screen_stat_daily`)**: `server/db/migrate-screen-system-p4a.sql` + `scripts/run-screen-system-p4a-migration.js` (RK-005, **không có `user_id`**), `POST /api/screen-stats` (bỏ qua khi `sandbox = true`), `GET /api/admin/screen-stats?days=7|30&group=`, Tab 8 **"Thống kê"** (`src/admin/screens/StatsTab.jsx`, ngưỡng cảnh báo ≥ 30 lượt, so sánh Thân thiện vs Tập trung theo slot).
@@ -92,4 +92,5 @@
 1. **UAT thiết bị thật sau deploy**: kiểm tra `F-04` & `F-10` (auto-open mic sau `3-2-1` + nút mic dự phòng khi bị chặn) trên **iPhone Safari** & **Android Chrome** thật, ghi kết quả vào mục Checklist §2 trước khi chuyển trạng thái từ `'test'` sang `'on'`.
 2. **Duyệt 228 câu dẫn `draft`** trong `/admin/screens` → Tab **Kho dẫn nhập** (`156` Đợt 3 + `72` Đợt 4) và theo dõi Tab **Thống kê** (ngưỡng ≥ 30 lượt).
 3. **Bổ sung ảnh minh hoạ theo `sceneBrief`** cho các thẻ `trueFalse[]` của `int-u1..u3` chưa có ảnh vẽ riêng (hiện dùng ảnh `/image/art/` sẵn có hoặc emoji).
-4. **Hạng mục dài hạn**: quyết định chuyển nhóm Mới học (`PictureLesson`) sang hệ thống màn, và mở Đợt 4c dọn code tab cũ sau ≥ 2 tuần vận hành ổn định.
+4. **Hạng mục nhóm Mới học (`PictureLesson` → màn F) & ổn định màn chơi:** **Đã hoàn tất (2026-11-28, `5bb8756` → `2569604`)** — đưa 12/12 bài Starter (`S1–S3`) vào 6 màn F (`F-01, F-02, F-03, F-04, F-06, F-08`), vá Boss `F-06` hiện đúng Pet Legendary & hệ nguyên tố, vá treo cuối màn `F-08`, chạy E2E Chrome thật **12/12 PASS** (chi tiết: [RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28](../06-verification-validation/RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md)). Đợt **4c** (dọn code tab cũ) vẫn giữ lại chờ bật rộng rãi ổn định `≥ 2 tuần`.
+5. **Kịch bản Dẫn nhập Mùa 2 (`int-u1 → int-u3`)**: đã tiếp nhận gói `Cowdi-Story-Mua2-U1-U3.zip`, xem kế hoạch triển khai riêng tại [TASK-STORY-INTRO-S2.md](TASK-STORY-INTRO-S2.md) và danh sách ảnh cần làm tại [CHK-STORY-S2-IMAGES.md](art/CHK-STORY-S2-IMAGES.md).

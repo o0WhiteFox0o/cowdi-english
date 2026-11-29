@@ -9,11 +9,14 @@ import shopRouter from './routes/shop.js';
 import adminRouter from './routes/admin.js';
 import { createPetMotionAdminRouter } from './routes/petMotionAdmin.js';
 import { createPetMotionPublicRouter } from './routes/petMotionPublic.js';
+import { createMediaAdminRouter, createMediaPublicRouter } from './routes/media.js';
 import { createMotionCache } from './utils/petMotion.js';
 import invitesRouter from './routes/invites.js';
 import friendsRouter from './routes/friends.js';
 import arenaRouter from './routes/arena.js';
 import gachaRouter from './routes/gacha.js';
+import starterRouter from './routes/starter.js';
+import { ensureInviteClaimsSchema } from './utils/invite-claims.js';
 import { createScreensRouter } from './routes/screens.js';
 import createInviteLandingRouter from './routes/inviteLanding.js';
 import pool from './config/database.js';
@@ -64,10 +67,13 @@ app.use('/api/friends', friendsRouter);
 app.use('/api/shop', shopRouter);
 app.use('/api/admin/pet-motion', petMotionAdminRouter);
 app.use('/api/pet-motion', petMotionPublicRouter);
+app.use('/api/admin/media', createMediaAdminRouter());
+app.use('/api/media', createMediaPublicRouter());
 app.use('/api', createScreensRouter());
 app.use('/api/admin', adminRouter);
 app.use('/api/arena', arenaRouter);
 app.use('/api/gacha', gachaRouter);
+app.use('/api/starter', starterRouter);
 app.use('/api',  apiRouter);
 
 // ── Health check ─────────────────────────────────────────────────────────────
@@ -78,6 +84,12 @@ async function start() {
   try {
     await pool.query('SELECT 1'); // kiểm tra kết nối DB
     console.log('✅ Database kết nối thành công');
+    try {
+      await ensureInviteClaimsSchema(pool);
+      console.log('✅ invite_claims schema sẵn sàng');
+    } catch (err) {
+      console.warn('⚠️  ensureInviteClaimsSchema:', err.message);
+    }
     app.listen(PORT, () => {
       console.log(`🚀 Backend chạy tại http://localhost:${PORT}`);
       console.log(`   Google OAuth: http://localhost:${PORT}/auth/google`);

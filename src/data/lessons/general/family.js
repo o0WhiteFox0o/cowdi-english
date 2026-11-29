@@ -20,8 +20,12 @@ export const FAMILY_LESSON = {
     'Dùng đúng "have / has" để nói về anh chị em và thành viên gia đình',
   ],
   story: {
-    npc: 'minh',
-    introVi: 'Mình mang tấm ảnh gia đình qua Bến Đò Ông Tư. Cùng mình giới thiệu người thân bằng tiếng Anh nhé!',
+    scene_id: 'bd_ghe_khach',
+    intro_vi: 'Trên đò, Lan cho Minh xem ảnh gia đình. Sương làm mờ tấm ảnh rồi, con giúp hai bạn giới thiệu nha!',
+    dialogue: {
+      speaker_id: 'lan',
+      text_en: 'This is my mother.',
+    },
   },
 
   vocabulary: [

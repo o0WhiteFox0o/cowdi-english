@@ -1,8 +1,8 @@
     # TASK — Triển khai Kinh tế v2 (Cowdi English)
 
-> File theo dõi tiến độ cho `docs/01-project-management/QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md`.
+> File theo dõi tiến độ cho `docs/01-project-management/PROC-ECONOMY-V2-ROLLOUT.md`.
 > **Claude Code đọc file này đầu mỗi phiên và cập nhật ngay khi xong mỗi việc.**
-> Cách dùng: xem `docs/01-project-management/PROMPT-CLAUDE-CODE-KINH-TE-V2.md` (Claude Code và Antigravity).
+> Cách dùng: xem `docs/01-project-management/PROMPT-ECONOMY-V2-CLAUDE-CODE.md` (Claude Code và Antigravity).
 > Antigravity: gõ `/tiep-tuc` để làm tiếp, `/kiem-tra-tien-do` để xem tiến độ.
 
 ## Ký hiệu
@@ -28,8 +28,8 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | 3 | Cửa hàng Giữ nhịp | `[x]` | `feat/shop-streak` | 2026-11-23 |
 | 4 | Đồ trang trí | `[x]` | `feat/cosmetics-v2` | 2026-11-24 |
 | 5 | Đấu trường | `[~]` | `feat/arena` | |
-| 5b | Sửa Đấu trường theo đánh giá tổng thể | `[ ]` | `feat/arena-p0` | |
-| 6 | Lõi gacha + thiệp mời + quay khởi đầu | `[ ]` | `feat/gacha-core-invite` | |
+| 5b | Sửa Đấu trường theo đánh giá tổng thể | `[~]` | `feat/arena-p0` | |
+| 6 | Lõi gacha + thiệp mời + quay khởi đầu | `[~]` | `feat/arena-p0` | |
 | 7 | Gacha đầy đủ | `[ ]` | `feat/gacha-full` | |
 | 8 | Thanh toán | `[ ]` | `feat/payments` | |
 | 9 | Theo dõi & điều chỉnh | `[ ]` | — | Liên tục |
@@ -82,10 +82,10 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 ## GĐ0 — Chuẩn bị tài liệu & chốt
 - [x] Chép đề xuất vào `docs/04-design/economy-v2/` — 2026-11-23 · afc4f52
-- [x] Tạo `QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md`, `PROMPT-CLAUDE-CODE-KINH-TE-V2.md`, `TASK.md` — 2026-11-23 · afc4f52
+- [x] Tạo `PROC-ECONOMY-V2-ROLLOUT.md`, `PROMPT-ECONOMY-V2-CLAUDE-CODE.md`, `TASK.md` — 2026-11-23 · afc4f52
 - [x] Cấu hình Antigravity: `.agents/rules/kinh-te-v2.md` + 5 skill trong `.agents/skills/` — 2026-11-23 · afc4f52
-- [x] Cập nhật `docs/04-design/ECONOMY-BATTLE-V2-IMPLEMENTATION.md` theo D2, D3 (hằng số `GEM_PER_UNIT`, `GEM_PER_UNIT_PERFECT`, `GEM_PER_STONE`, `STONE_EXCHANGE_PER_WEEK`, tài nguyên `stone_shard`) và sửa mục 7 "Shop tạm gác" — 2026-11-23 · afc4f52
-- [x] Cập nhật `docs/00-general/DOCUMENT-REGISTER.md` (REG-DOCUMENTS.md) — 2026-11-23 · afc4f52
+- [x] Cập nhật `docs/04-design/SDD-ECONOMY-BATTLE-v2.1.md` theo D2, D3 (hằng số `GEM_PER_UNIT`, `GEM_PER_UNIT_PERFECT`, `GEM_PER_STONE`, `STONE_EXCHANGE_PER_WEEK`, tài nguyên `stone_shard`) và sửa mục 7 "Shop tạm gác" — 2026-11-23 · afc4f52
+- [x] Cập nhật `docs/00-general/REG-DOCUMENTS.md` (REG-DOCUMENTS.md) — 2026-11-23 · afc4f52
 - [x] Chốt 3 điểm chặn GĐ1 (xem "Cần chốt") — 2026-11-23 · e15401f
 
 ## GĐ1 — Nền tảng v2
@@ -112,7 +112,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 ## GĐ2 — Mô phỏng cân bằng
 - [x] `scripts/simulate-balance.js` gọi engine thật — 2026-11-23 · 55841d7
 - [x] Chạy 6 nhóm kịch bản trong lệnh 2 (kể cả pet Huyền thoại/Sự kiện C1) — 2026-11-23 · 55841d7
-- [x] Xuất CSV + `BALANCE-REPORT-v2.md` — 2026-11-23 · 55841d7
+- [x] Xuất CSV + `RPT-ECONOMY-BALANCE-SIM-2026-11-23.md` — 2026-11-23 · 55841d7
 - [x] Đề xuất chỉnh hằng số được duyệt và áp dụng — 2026-11-23 · 55841d7
 - [x] Test hồi quy cho kịch bản biên — 2026-11-23 · 55841d7
 - [x] (Thủ công) Cập nhật bảng cân bằng trên claude.ai — 2026-11-23 · 55841d7
@@ -178,7 +178,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 ## GĐ6 — Lõi gacha + thiệp mời + quay khởi đầu
 - [x] Sửa `ensureInitialPet()` (`src/hooks/usePet.jsx`): chỉ tạo Cowdi khi tự đăng ký hoặc chọn Cowdi; ghi `source` (`starter`/`starter_pull`/`gift_card`/`event:<id>`) để sau này lấy lại Cowdi qua sự kiện không bị trùng; rà `activePetId = 'cowdi_1'` — 2026-11-27
 - [x] Lõi gacha server: RNG an toàn, tỉ lệ theo config, lịch sử 100 lượt, công khai tỉ lệ — 2026-11-27
-- [x] Thiệp mời chỉ cho người mới; màn chọn Cowdi (+ phụ kiện "Khăn Bạn Đầu Tiên") / quay pet khởi đầu (D7 + `REFERRAL-GACHA-TICKET.md` v0.3) — 2026-11-27
+- [x] Thiệp mời chỉ cho người mới; màn chọn Cowdi (+ phụ kiện "Khăn Bạn Đầu Tiên") / quay pet khởi đầu (D7 + `SDD-GACHA-REFERRAL-TICKET-v0.3.md` v0.3) — 2026-11-27
 - [x] Bảng `invites`: `starter_choice`, `starter_species`, `gift_card_id` — 2026-11-27
 
 **Tiêu chí xong**
@@ -189,7 +189,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 - [ ] Bể gacha thường (D5), không bảo hiểm; quà trùng đổi sang Gem/Sữa (`gacha_duplicate`: Thường/Hiếm đủ hết → 600 Sữa, Sử thi → +10 Gem)
 - [ ] Banner 3 tuần + pet giới hạn đầu tiên + nhiệm vụ sự kiện 15 bài (+ nhiệm vụ sự kiện lấy lại Cowdi)
 - [ ] Thẻ tặng pet qua `InviteSheet` (D6); bảng `pet_gift_cards`; hết hạn 60 ngày đổi +10 Gem (`gift_card_expired`)
-- [-] Bụi sao và cửa hàng Bụi sao — Bỏ theo quyết định Q3 trong `REFERRAL-GACHA-TICKET.md` v0.3 (đổi quà trùng thẳng sang Gem/Sữa)
+- [-] Bụi sao và cửa hàng Bụi sao — Bỏ theo quyết định Q3 trong `SDD-GACHA-REFERRAL-TICKET-v0.3.md` v0.3 (đổi quà trùng thẳng sang Gem/Sữa)
 
 **Tiêu chí xong**
 - [ ] Mô phỏng 100 000 lượt ra đúng tỉ lệ; thẻ tặng chỉ người mới nhận được
@@ -234,7 +234,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 ## Bạn bè & Thưởng mời bạn (`feat/friends`)
 
-> Tài liệu nguồn: [SRS-FRIENDS-v1.1.md](docs/04-design/SRS-FRIENDS-v1.1.md) · [TASK-FRIENDS.md](docs/05-implementation/TASK-FRIENDS.md) · [RPT-FRIENDS-SURVEY.md](docs/05-implementation/RPT-FRIENDS-SURVEY.md) · [REFERRAL-GACHA-TICKET.md](docs/04-design/economy-v2/REFERRAL-GACHA-TICKET.md)
+> Tài liệu nguồn: [SRS-FRIENDS-v1.1.md](docs/02-requirements/SRS-FRIENDS-v1.1.md) · [TASK-FRIENDS.md](docs/05-implementation/TASK-FRIENDS.md) · [RPT-FRIENDS-SURVEY.md](docs/05-implementation/RPT-FRIENDS-SURVEY.md) · [SDD-GACHA-REFERRAL-TICKET-v0.3.md](docs/04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md)
 
 - [x] Bước 0 — Bổ sung tài liệu phân hệ Bạn bè & Thưởng mời bạn, khảo sát mã nguồn và viết `RPT-FRIENDS-SURVEY.md` — 2026-11-25
 - [x] Bước 1 — Migration `migrate-friends.sql` (+ runner MySQL 5.5/5.6+), cấu hình `shared/game-config.js`, hàm thuần `shared/friends.js` + test — 2026-11-25
@@ -249,7 +249,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 ## Pet Director V2 — Điều phối biểu đạt Pet (`feat/pet-director`)
 
-> Tài liệu nguồn: [SDD-PET-DIRECTOR-v1.1.md](docs/04-design/SDD-PET-DIRECTOR-v1.1.md) · [RPT-PET-DIRECTOR-SURVEY.md](docs/05-implementation/RPT-PET-DIRECTOR-SURVEY.md) · [TASK-PET-DIRECTOR.md](docs/05-implementation/TASK-PET-DIRECTOR.md) · [PET-MOTION.md](docs/PET-MOTION.md)
+> Tài liệu nguồn: [SDD-PET-DIRECTOR-v1.1.md](docs/04-design/SDD-PET-DIRECTOR-v1.1.md) · [RPT-PET-DIRECTOR-SURVEY.md](docs/05-implementation/RPT-PET-DIRECTOR-SURVEY.md) · [TASK-PET-DIRECTOR.md](docs/05-implementation/TASK-PET-DIRECTOR.md) · [SDD-PET-MOTION.md](docs/04-design/SDD-PET-MOTION.md)
 
 - [x] Bước 0 — Tiếp nhận gói `cowdi-pet-director.zip`, khảo sát mã nguồn (`Pet-motion`, `PictureLesson`, `Zero-Scroll Quiz`, CSS 3 file, Lộ trình + Bạn bè), viết SDD v1.1 + Báo cáo khảo sát + Plan 5 gói A–E — 2026-11-25 · edccdaf
 - [x] GĐ1 · Gói A — Lõi `PetDirector` thuần JS (`rules.js`, `storage.js`, `lineSelector.js`, `PetDirector.js`, `common.js`, `index.js`) + `lines.test.mjs` & `pet-director.test.mjs` + thêm vào `npm test` — 2026-11-25 · 6774126
@@ -277,16 +277,16 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | 2026-11-27 | GĐ5 — Đấu trường PvP | Hoàn thiện nghiệp vụ & triển khai Đấu trường PvP trên `feat/arena`: viết [SRS-ARENA-PVP-RULES-v1.0.md](docs/02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) & [PROC-ARENA-PVP-WORKFLOW-v1.0.md](docs/02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md); ghép cặp 12s + Ghost Bot mang tên người chơi + thưởng Máy 1 : Người 2 (4/2/1 vs 8/5/2 Sữa); Phòng đấu đồng bộ 2 người real-time từng câu (cho cả Ghép cặp & Mời bạn), `FriendDuelInviteBanner` toàn app, xử thua khi rời trận (`forfeit`), giữ đúng cấp Trứng (`0`), đứng im khi Hoà, phát hoạt ảnh đối thủ phản công, bỏ Tạo phòng tự do, căn giữa sân đấu & HUD; thêm test `GĐ5-11..15` | `feat/arena` | 203/203 test pass, build + prebuild pass |
 | 2026-11-26 | GĐ5 — Đấu trường v2 | Triển khai Đấu trường v2 trên `feat/arena`: hệ thống trigger kỹ năng v0.2 (5 trigger + thứ tự ưu tiên + hàng đợi animation + nhãn thông báo 1s), migration `migrate-v2-arena.sql`, `arena-manager.js` & `routes/arena.js` (vé đấu D4, 6 bậc LP, AI luyện tập 50% LP, thưởng 8/5/2 Sữa qua ledger, rương tuần 5/15/30 thắng, cỏ ba lá, chống lạm dụng 2 trận/ngày), giao diện Đấu trường Desktop mới (`arena.css` + `DuelPage.jsx`), bộ 10 test `arena-v2.test.mjs` | `feat/arena` | 198/198 test pass, build + prebuild pass |
 | 2026-11-26 | Question QA (Đợt 2 & Merge) | Dọn file trùng `src/data/quiz-bank-extra.js`, cân chỉnh toàn bộ **70 cảnh báo `Q-LEN` và 89 cảnh báo `Q-POS`** trên trọn bộ 44 file bài v2 (`int-u1..u10` + 3 bài IELTS Reading v2 + golden) → **54/54 bài v2 đạt 0 lỗi · 0 cảnh báo**, cập nhật `RPT-QUESTION-AUDIT-2026-11-26.md` và gộp `feat/question-qa` vào `main` | `c10fd5d`, `main` | 188/188 test pass, build + prebuild pass |
-| 2026-11-26 | Question QA (Q0–Q6) | Gộp `feat/pet-director` vào `main` (`b04cb1c`), mở `feat/question-qa` hoàn tất Q0–Q6: đưa `STD-QUESTION-QUALITY v1.0` & `GEMINI-QUESTION-QA` vào repo, sửa `PlacementTest` hỗ trợ `audioText`/tự phát/nút nghe chậm/lọc câu nghe hỏng + chặn Pet Director khi onboarding, nâng cấp `quiz-gen.js` lọc nhiễu cùng `category` + gắn `category` & ô màu `swatch` cho 12 bài Starter + test 500 lượt (`shared/quiz-gen.test.js`), tạo `shared/question-rules.js` (14 mã) + `src/data/lexicon/*` + 14 test, thêm `--questions --fail-on-hard` vào `validate-lessons.mjs` & `prebuild`, xuất `RPT-QUESTION-AUDIT-2026-11-26.md`, sửa dứt điểm toàn bộ 29 lỗi cứng trên bài học & `QUIZ_BANK` (**0 lỗi cứng / 2.829 câu**) | `f66a981` → `51bca1f` (`feat/question-qa`) | 188/188 test pass, build + prebuild pass |
+| 2026-11-26 | Question QA (Q0–Q6) | Gộp `feat/pet-director` vào `main` (`b04cb1c`), mở `feat/question-qa` hoàn tất Q0–Q6: đưa `STD-QUESTION-QUALITY v1.0` & `PROMPT-QUESTION-QA` vào repo, sửa `PlacementTest` hỗ trợ `audioText`/tự phát/nút nghe chậm/lọc câu nghe hỏng + chặn Pet Director khi onboarding, nâng cấp `quiz-gen.js` lọc nhiễu cùng `category` + gắn `category` & ô màu `swatch` cho 12 bài Starter + test 500 lượt (`shared/quiz-gen.test.js`), tạo `shared/question-rules.js` (14 mã) + `src/data/lexicon/*` + 14 test, thêm `--questions --fail-on-hard` vào `validate-lessons.mjs` & `prebuild`, xuất `RPT-QUESTION-AUDIT-2026-11-26.md`, sửa dứt điểm toàn bộ 29 lỗi cứng trên bài học & `QUIZ_BANK` (**0 lỗi cứng / 2.829 câu**) | `f66a981` → `51bca1f` (`feat/question-qa`) | 188/188 test pass, build + prebuild pass |
 | 2026-11-26 | Pet Director UI | Hoàn thiện bố cục đồng hành V2 (`<PetStage>` `sticky` bên trái trên Desktop, cân giữa cụm Flashcard/Nghe/Nói/Quiz/Practice, `.lesson-step-footer` full-width, bỏ banner thừa `"Nói theo Cowdi!"`) và đồng bộ toàn bộ tài liệu SDD v1.1.1 / TASK / LOG / REG / RTM | `ae761cb`, `5278843` | 170/170 test pass, build pass, UAT local OK |
 | 2026-11-25 | 4 / Wallet & Sync | Khắc phục triệt để lỗi lệch số dư ví (Nav hiện 961 Sữa, server báo 131 Sữa): chạy an toàn migration bổ sung 4 cột thiếu (`learner_group`, `active_path`, `lesson_scores`, `placement`) trong bảng `user_progress` giải quyết dứt điểm lỗi 500 của API `/api/progress`, gỡ `Math.max` trong `CosmeticsTab`, đồng bộ ví server tức thì khi mua bị từ chối và khi tải Cửa hàng | 5e0057f | 120/120 test pass, build pass |
 | 2026-11-25 | 4 / Wallet & Pet | Sửa lỗi thanh toán không trừ Sữa (bỏ Math.max đè ví server, syncWallet chuẩn), sửa lỗi trang bị không lưu (chuẩn hóa instanceId cowdi_1 và đồng bộ DB equip-cosmetic, xóa background-image gradient đè nền pet) | e3ec995 | 120/120 test pass, build pass |
 | 2026-11-25 | Fix | Sửa lỗi trắng trang tại /pet (ReferenceError activePetId) và /account (vi phạm thứ tự React Hook), thêm ErrorBoundary bảo vệ giao diện | 2299cf3 | 120/120 test pass, build pass |
 | 2026-11-25 | Pet Director A–E | Hoàn thành trọn bộ Pet Director V2 (GĐ1–2, Gói A/B/C/E/D) trên nhánh `feat/pet-director`: lõi thuần JS + 16 test (`rules`, `storage`, `lineSelector`, `PetDirector`), mở rộng `PetRig`/`PetAvatar` (`canvasBubble` + chuẩn hoá `tap` cả ảnh tĩnh), `<PetStage>` (có `compact` giữ Zero-Scroll Quiz), `<PathPet>` + thẻ hành động, 240+ câu thoại `cowdi.js` + `common.js` trung tính, chuyển 7 màn hình sang Director, thêm công tắc preview Director trong `StudyPreviewTab`, gỡ hoàn toàn `CowdiChat.jsx`, `.cowdi-chat-*` (3 file CSS), `chatMessages` & `getPetMessage` | `feat/pet-director` | 170/170 test pass, build pass |
-| 2026-11-25 | Pet Director B0 | Khảo sát gói `cowdi-pet-director.zip` đối chiếu mã nguồn & hệ `Pet-motion`, soạn `SDD-PET-DIRECTOR-v1.1.md`, `RPT-PET-DIRECTOR-SURVEY.md`, `TASK-PET-DIRECTOR.md` (Plan 5 gói A–E), lưu mockups và đồng bộ `PET-MOTION.md`, `REG-DOCUMENTS.md`, `LOG-PROGRESS.md`, `RTM-COWDI.md` | — | Chờ PO duyệt Plan trước khi code |
+| 2026-11-25 | Pet Director B0 | Khảo sát gói `cowdi-pet-director.zip` đối chiếu mã nguồn & hệ `Pet-motion`, soạn `SDD-PET-DIRECTOR-v1.1.md`, `RPT-PET-DIRECTOR-SURVEY.md`, `TASK-PET-DIRECTOR.md` (Plan 5 gói A–E), lưu mockups và đồng bộ `SDD-PET-MOTION.md`, `REG-DOCUMENTS.md`, `LOG-PROGRESS.md`, `RTM-COWDI.md` | — | Chờ PO duyệt Plan trước khi code |
 | 2026-11-25 | Bạn bè UX | Bỏ form đặt biệt danh riêng (dùng thẳng tên hiển thị tài khoản), thêm tìm & kết bạn bằng email khớp chính xác (`GET /api/friends/lookup`), thêm máy quét QR trong App (`QrScannerModal` camera + chọn ảnh qua `jsqr`), giữ `?add=CODE` qua OAuth cho người chưa cài App, định dạng ngày VN `dd/mm/yyyy` | `main` | 152/152 test pass, build & deploy.zip pass |
 | 2026-11-25 | Bạn bè B1–B7 | Hoàn thiện toàn bộ Phân hệ Bạn bè & Thưởng mời bạn trên nhánh `feat/friends`: migration MySQL 5.5/5.6+, OG `/i/:code` + QR client, biệt danh + chống gian lận + thưởng +3 Gem/+500 Sữa/mốc vé gacha (trần 3/tháng), bạn bè + chặn/báo cáo, thăm pet + thách đấu giao hữu không LP, bạn bè trên bản đồ lộ trình + toast vượt qua, ghi 5 sự kiện `app_events` và kiểm định AT-02..AT-11 | `feat/friends` | 152/152 test pass, build pass |
-| 2026-11-25 | Bạn bè B0 | Bổ sung tài liệu Bạn bè & Thưởng mời bạn (`SRS-FRIENDS-v1.1`, `REFERRAL-GACHA-TICKET`, `TASK-FRIENDS`), đăng ký `REG-DOCUMENTS` và viết báo cáo khảo sát `RPT-FRIENDS-SURVEY.md` | `feat/friends` | Khảo sát 7 điểm, không sửa code |
+| 2026-11-25 | Bạn bè B0 | Bổ sung tài liệu Bạn bè & Thưởng mời bạn (`SRS-FRIENDS-v1.1`, `SDD-GACHA-REFERRAL-TICKET-v0.3`, `TASK-FRIENDS`), đăng ký `REG-DOCUMENTS` và viết báo cáo khảo sát `RPT-FRIENDS-SURVEY.md` | `feat/friends` | Khảo sát 7 điểm, không sửa code |
 | 2026-11-24 | 4 / Fix | Sửa lỗi không nhận đủ số dư Sữa trong cửa hàng: chạy migration owned_cosmetics, đồng bộ effectiveWallet useUser và chống lệch total_xp | 414d3fe | 120/120 test pass, build pass |
 | 2026-11-24 | 4 / UI | Đồng bộ chiều cao nút Mốc học (36px), hiện rõ điều kiện mở và thêm Modal chi tiết mốc học & tiến độ người dùng | 151261f | 120/120 test pass, build pass |
 | 2026-11-24 | 4 / UI | Tăng cỡ chữ bộ lọc & phòng thử đồ, hiện đầy đủ nhãn phẩm chất góc trái card (Thường, Hiếm, Sử thi, Mốc học...), nâng phân trang lên 12 card/trang | f8ba703 | 120/120 test pass, build pass |
@@ -314,11 +314,11 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | 2026-11-23 | 3 | Làm lại UI Cửa hàng theo chuẩn: 3 tab (Giữ nhịp, Trang trí, Kho đồ), danh sách phẳng, 3 bottom sheet (Cách kiếm, Chi tiết, Khế ước), HUD link | 7340b95 | 62 test pass, build pass, screenshots |
 | 2026-11-23 | 3 | Hoàn thành GĐ3: Cửa hàng Giữ nhịp (Khăn giữ lửa, Vé quay lại, Khế ước 7 ngày, Đồng hồ Cowdi, streak server-side theo múi giờ, chốt D13) | 6adecd0 | 61 test pass, build pass |
 | 2026-11-23 | 3 | Bỏ hẳn Coins, thay bằng Sữa (x3) & Gem, migration DB, HUD 2 chip (Sữa/Gem), cập nhật Lộ trình, Cửa hàng & Bài học | ac3b700 | 53 test pass, build pass |
-| 2026-11-23 | 2 | Hoàn thành GĐ2: Mô phỏng 6 kịch bản cân bằng, xuất 6 CSV & BALANCE-REPORT-v2.md, cập nhật tài liệu tương khắc & 3 test hồi quy | 55841d7 | 48 test pass, build pass |
+| 2026-11-23 | 2 | Hoàn thành GĐ2: Mô phỏng 6 kịch bản cân bằng, xuất 6 CSV & RPT-ECONOMY-BALANCE-SIM-2026-11-23.md, cập nhật tài liệu tương khắc & 3 test hồi quy | 55841d7 | 48 test pass, build pass |
 | 2026-11-23 | 1 | Hoàn thành GĐ1: Ledger server, ví v2, tiến hoá API, battle engine seed & duel v2, UI PetPage/AccountPage/CollectionPage | 327d136 | 45 test pass, build pass |
 | 2026-11-23 | 1 | Cập nhật game-config.js: thêm stone_shard, hằng số D2/D3, lý do ledger mới | e15401f | 45 test pass |
 | 2026-11-23 | 0 | Chốt D9 (đánh đủ 10 câu), D10 (đá dùng chung), D11 (unit 100%); hoàn thành GĐ0 | e15401f | Nhánh feat/economy-battle-v2 |
 | 2026-11-23 | 0 | Cập nhật REG-DOCUMENTS.md: đăng ký quy trình, prompt, TASK.md và các đề xuất economy-v2 | afc4f52 | Đã cập nhật sổ đăng ký |
-| 2026-11-23 | 0 | Cập nhật ECONOMY-BATTLE-V2-IMPLEMENTATION.md và SDD-ECONOMY-BATTLE-v2.1.md theo D2, D3, stone_shard, shop roadmap | afc4f52 | Đồng bộ tài liệu thiết kế v2 |
+| 2026-11-23 | 0 | Cập nhật SDD-ECONOMY-BATTLE-v2.1.md và SDD-ECONOMY-BATTLE-v2.1.md theo D2, D3, stone_shard, shop roadmap | afc4f52 | Đồng bộ tài liệu thiết kế v2 |
 | 2026-11-23 | 0 | Thêm cấu hình Antigravity (rule + 5 skill) | afc4f52 | Đã commit git |
 | 2026-11-23 | 0 | Tạo TASK.md, quy trình, prompt; chép đề xuất vào `docs/04-design/economy-v2/` | afc4f52 | Đã commit git |
