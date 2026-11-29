@@ -21,7 +21,7 @@
 | `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 17 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
 | `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 22 | 2026-11-29 |
-| `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 25 | 2026-11-28 |
+| `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 26 | 2026-11-29 |
 <!-- COUNTS:END -->
 
 ## 2. Tài liệu được sửa gần nhất
@@ -30,7 +30,10 @@
 
 | Tài liệu | Sửa nội dung gần nhất | Người | Commit | Số lần sửa |
 |---|---|---|---|---|
-| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 27 |
+| [00-general/GDE-DOCS-MANAGEMENT-v1.0.md](../../00-general/GDE-DOCS-MANAGEMENT-v1.0.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 1 |
+| [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
+| [00-general/README.md](../../00-general/README.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
+| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 28 |
 | [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 3 |
 | [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 35 |
 | [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 5 |
@@ -38,11 +41,10 @@
 | [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 10 |
 | [06-verification-validation/README.md](../../06-verification-validation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 7 |
 | [06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md](../../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) | 2026-11-29 | Sonny | `0866c70` docs(friends): fix related feature codes (FT-11 GACHA, FT-08 PET) in invite star | 2 |
+| [README.md](../../README.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 16 |
 | [00-general/DOCP-COWDI-v2.0.md](../../00-general/DOCP-COWDI-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
-| [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GLO-ABBREVIATIONS.md](../../00-general/GLO-ABBREVIATIONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GLO-GENERAL.md](../../00-general/GLO-GENERAL.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
-| [00-general/README.md](../../00-general/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [01-project-management/PROC-ECONOMY-V2-ROLLOUT.md](../PROC-ECONOMY-V2-ROLLOUT.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [01-project-management/PROMPT-ECONOMY-V2-CLAUDE-CODE.md](../PROMPT-ECONOMY-V2-CLAUDE-CODE.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [01-project-management/README.md](../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 5 |
@@ -108,7 +110,6 @@
 | [08-reports/README.md](../../08-reports/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [08-reports/RPT-ECONOMY-SHOP-PET-WALLET-WORK-2026-11-26.md](../../08-reports/RPT-ECONOMY-SHOP-PET-WALLET-WORK-2026-11-26.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [09-references/README.md](../../09-references/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
-| [README.md](../../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 15 |
 | [templates/README.md](../../templates/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [README.md](../../../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 20 |
 | [TASK.md](../../../TASK.md) | 2026-11-28 | Sonny | `9280e97` upload document | 69 |
@@ -179,10 +180,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **284** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (202), Trần Trọng Phúc (60), Larry Ng (22)
+> Số commit: **285** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (203), Trần Trọng Phúc (60), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-11-29 | Sonny | [DOCS](CHG-DOCS.md) | Tài liệu | add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | `c1b2be3` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tài liệu | fix related feature codes (FT-11 GACHA, FT-08 PET) in invite starter docs | `0866c70` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tài liệu | sync feature changelogs for invite starter fix | `c77fd12` |
 | 2026-11-29 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |

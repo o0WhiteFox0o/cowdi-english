@@ -23,10 +23,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **25** · Từ **2026-05-16** đến **2026-11-28** · Người đóng góp: Sonny (16), Trần Trọng Phúc (9)
+> Số commit: **26** · Từ **2026-05-16** đến **2026-11-29** · Người đóng góp: Sonny (17), Trần Trọng Phúc (9)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-29 | Sonny | Tài liệu | add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | `c1b2be3` |
 | 2026-11-28 | Sonny | — | upload document | `9280e97` |
 | 2026-11-28 | Sonny | — | bổ sung documents | `534e0b0` |
 | 2026-11-27 | Trần Trọng Phúc | Tài liệu | add logic & infinite sync loop debugging section to GDE-SYSTEM-AUDIT-BUGS-v1.0 | `067cc7e` |
