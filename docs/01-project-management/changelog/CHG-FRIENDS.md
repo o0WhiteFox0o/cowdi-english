@@ -21,10 +21,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **15** · Từ **2026-05-14** đến **2026-11-29** · Người đóng góp: Sonny (15)
+> Số commit: **16** · Từ **2026-05-14** đến **2026-11-29** · Người đóng góp: Sonny (16)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-29 | Sonny | Tài liệu | sync feature changelogs for invite starter fix | `c77fd12` |
 | 2026-11-29 | Sonny | Tính năng | reusable personal invite codes and server-side starter pet choice | `c7db254` |
 | 2026-11-26 | Sonny | — | fix loi friends | `d13a176` |
 | 2026-11-25 | Sonny | — | Hoàn thiện chức năng kết bạn. và cập nhật tài liệu | `20bea2d` |

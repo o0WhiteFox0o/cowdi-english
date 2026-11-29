@@ -18,7 +18,7 @@
 | `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 36 | 2026-11-28 |
 | `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 13 | 2026-11-28 |
 | `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 2 | 2026-11-27 |
-| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 15 | 2026-11-29 |
+| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 16 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
 | `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 22 | 2026-11-29 |
 | `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 25 | 2026-11-28 |
@@ -179,10 +179,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **282** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (200), Trần Trọng Phúc (60), Larry Ng (22)
+> Số commit: **283** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (201), Trần Trọng Phúc (60), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tài liệu | sync feature changelogs for invite starter fix | `c77fd12` |
 | 2026-11-29 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tính năng | reusable personal invite codes and server-side starter pet choice | `c7db254` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Tài liệu | add beginner screens & E2E report and sync docs registries & changelogs | `543ac5f` |

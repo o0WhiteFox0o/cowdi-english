@@ -3,7 +3,7 @@
 | Mục | Giá trị |
 |---|---|
 | Loại tài liệu | PROMPT — Gói giao việc cho AI (kèm thiết kế sửa lỗi) |
-| Chức năng | `FT-12 FRIENDS` (liên quan `FT-08 GACHA`, `FT-02 PET`) |
+| Chức năng | `FT-12 FRIENDS` (liên quan `FT-11 GACHA`, `FT-08 PET`) |
 | Phiên bản · Trạng thái | 1.0 · ✅ Đã thực hiện 2026-11-29 |
 | Chủ sở hữu | Sonny (PO) |
 | Cập nhật gần nhất | 2026-11-29 · Sonny + Claude Code — Lưu vào repo (tên gốc `GEMINI-INVITE-STARTER-FIX.md`) và đánh dấu đã làm |

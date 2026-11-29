@@ -3,7 +3,7 @@
 | Mục | Giá trị |
 |---|---|
 | Loại tài liệu | RPT — Báo cáo thực hiện & kiểm chứng · ISO/IEC/IEEE 29119 |
-| Chức năng | `FT-12 FRIENDS` (liên quan `FT-08 GACHA`, `FT-02 PET`) |
+| Chức năng | `FT-12 FRIENDS` (liên quan `FT-11 GACHA`, `FT-08 PET`) |
 | Phiên bản · Trạng thái | Báo cáo chụp ngày 2026-11-29 · Code xong, chờ deploy & UAT máy thật |
 | Chủ sở hữu | Sonny (PO) + Claude Code |
 | Người duyệt | Sonny (PO) |
