@@ -12,6 +12,7 @@ Chuẩn áp dụng: **ISO/IEC/IEEE 15289:2019** (nội dung tài liệu) · **IS
 | Loại | Tài liệu | File | Chức năng | Ver | Trạng thái |
 |---|---|---|---|---|---|
 | DOCP | **Quy tắc viết, đặt tên và cập nhật tài liệu** | [DOCP-COWDI-v2.0.md](DOCP-COWDI-v2.0.md) | DOCS | 2.0 | Approved |
+| GDE | **Hướng dẫn quản lý tài liệu cho PM mới: nhịp ngày/tuần, 10 tình huống, mẫu lệnh giao AI** | [GDE-DOCS-MANAGEMENT-v1.0.md](GDE-DOCS-MANAGEMENT-v1.0.md) | DOCS | 1.0 | Review |
 | GDE | **Hướng dẫn thành viên mới: đọc gì, tìm ở đâu** | [GDE-ONBOARDING-NEW-MEMBER.md](GDE-ONBOARDING-NEW-MEMBER.md) | DOCS | sống | Approved |
 | REG | Sổ đăng ký tài liệu (file này) | [REG-DOCUMENTS.md](REG-DOCUMENTS.md) | DOCS | sống | Approved |
 | REG | **Danh mục 15 chức năng & hồ sơ tài liệu từng chức năng** | [REG-FEATURES.md](REG-FEATURES.md) | DOCS | sống | Approved |

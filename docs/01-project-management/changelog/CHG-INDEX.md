@@ -18,7 +18,7 @@
 | `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 36 | 2026-11-28 |
 | `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 13 | 2026-11-28 |
 | `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 2 | 2026-11-27 |
-| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 16 | 2026-11-29 |
+| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 17 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
 | `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 22 | 2026-11-29 |
 | `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 25 | 2026-11-28 |
@@ -34,10 +34,10 @@
 | [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 3 |
 | [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 35 |
 | [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 5 |
-| [05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](../../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 1 |
+| [05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](../../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | 2026-11-29 | Sonny | `0866c70` docs(friends): fix related feature codes (FT-11 GACHA, FT-08 PET) in invite star | 2 |
 | [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 10 |
 | [06-verification-validation/README.md](../../06-verification-validation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 7 |
-| [06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md](../../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 1 |
+| [06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md](../../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) | 2026-11-29 | Sonny | `0866c70` docs(friends): fix related feature codes (FT-11 GACHA, FT-08 PET) in invite star | 2 |
 | [00-general/DOCP-COWDI-v2.0.md](../../00-general/DOCP-COWDI-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GLO-ABBREVIATIONS.md](../../00-general/GLO-ABBREVIATIONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
@@ -179,10 +179,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **283** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (201), Trần Trọng Phúc (60), Larry Ng (22)
+> Số commit: **284** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (202), Trần Trọng Phúc (60), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tài liệu | fix related feature codes (FT-11 GACHA, FT-08 PET) in invite starter docs | `0866c70` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tài liệu | sync feature changelogs for invite starter fix | `c77fd12` |
 | 2026-11-29 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tính năng | reusable personal invite codes and server-side starter pet choice | `c7db254` |

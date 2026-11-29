@@ -28,7 +28,7 @@
 | **Nội dung bài học** | [STD-LESSON-CONTENT-v1.0](../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) · [STD-QUESTION-QUALITY-v1.0](../05-implementation/content/STD-QUESTION-QUALITY-v1.0.md) · [STD-STORY-WRITING-STYLE-v1.0](../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) · [CHK-LESSON-REVIEW](../05-implementation/content/CHK-LESSON-REVIEW.md) |
 | **Mỹ thuật** | [STD-ART-STYLE-v1.1](../05-implementation/art/STD-ART-STYLE-v1.1.md) · [GDE-ART-WORKFLOW-v1.1](../05-implementation/art/GDE-ART-WORKFLOW-v1.1.md) · việc đang chờ: [PROMPT-ART-BATCH-P1](../05-implementation/art/PROMPT-ART-BATCH-P1.md), [CHK-STORY-S2-IMAGES](../05-implementation/art/CHK-STORY-S2-IMAGES.md) |
 | **Vận hành / deploy** | [GDE-DEPLOY-PRODUCTION-v1.0](../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) · [templates/DEPLOYMENT-CHECKLIST-TEMPLATE](../templates/DEPLOYMENT-CHECKLIST-TEMPLATE.md) |
-| **PM / PO** | [LOG-PROGRESS](../01-project-management/LOG-PROGRESS.md) · [TASK.md](../../TASK.md) (quyết định `D1–D17`) · [CHG-INDEX](../01-project-management/changelog/CHG-INDEX.md) |
+| **PM / PO** | **Bắt đầu từ [GDE-DOCS-MANAGEMENT-v1.0](GDE-DOCS-MANAGEMENT-v1.0.md)** (nhịp làm việc & tình huống) · [LOG-PROGRESS](../01-project-management/LOG-PROGRESS.md) · [TASK.md](../../TASK.md) (quyết định `D1–D17`) · [CHG-INDEX](../01-project-management/changelog/CHG-INDEX.md) |
 
 ## 3. Câu hỏi thường gặp: "Tôi muốn biết… thì mở file nào?"
 

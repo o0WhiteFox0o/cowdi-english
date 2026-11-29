@@ -13,6 +13,7 @@
 | Tiến độ toàn dự án, quyết định đang chờ, rủi ro | [LOG-PROGRESS](01-project-management/LOG-PROGRESS.md) |
 | Danh sách mọi file tài liệu + phiên bản + trạng thái | [REG-DOCUMENTS](00-general/REG-DOCUMENTS.md) |
 | **Quy tắc viết & cập nhật tài liệu** | [DOCP-COWDI-v2.0](00-general/DOCP-COWDI-v2.0.md) |
+| **Mới làm quản lý dự án: mỗi ngày/tuần làm gì với tài liệu, gặp tình huống X thì sửa file nào** | [GDE-DOCS-MANAGEMENT-v1.0](00-general/GDE-DOCS-MANAGEMENT-v1.0.md) |
 | Checklist Kinh tế v2 & quyết định đã chốt `D1–D17` | [../TASK.md](../TASK.md) |
 | Deploy lên production | [GDE-DEPLOY-PRODUCTION-v1.0](07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) |
 

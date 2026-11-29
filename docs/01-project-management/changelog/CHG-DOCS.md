@@ -12,6 +12,7 @@
 
 | Ngày | Người | Mốc / thay đổi chính | Tài liệu / commit |
 |---|---|---|---|
+| 2026-11-29 | Sonny + Claude Code | **Hướng dẫn quản lý tài liệu cho PM mới**: nhịp làm việc ngày/tuần/tháng, 10 tình huống, checklist nghiệm thu việc AI/dev giao lại, mẫu lệnh giao AI | [GDE-DOCS-MANAGEMENT-v1.0](../../00-general/GDE-DOCS-MANAGEMENT-v1.0.md) |
 | 2026-11-28 | Sonny + Claude Code | **Tái cấu trúc tài liệu v2.0**: DOCP v2.0, mã chức năng trong tên file, GLO-ABBREVIATIONS, REG-FEATURES, nhật ký CHG sinh từ Git, đổi tên 34 file lệch chuẩn | [DOCP-COWDI-v2.0](../../00-general/DOCP-COWDI-v2.0.md) |
 | 2026-11-24 | Sonny | README gốc, SCMP/RTM/STP v1.0, sổ tay deploy, 5 biểu mẫu PM/QA | `5187bf8` |
 | 2026-11-23 | Sonny + Claude Code | Đổi tên 43 file theo DOCP v1.1, lập REG-DOCUMENTS | `afc4f52` |
