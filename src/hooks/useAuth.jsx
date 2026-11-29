@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { connectRealtime, disconnectRealtime } from '../lib/realtime';
+import { getDeviceId } from '../lib/deviceId.js';
 
 const JWT_KEY = 'cowdi_jwt';
 const API     = import.meta.env.VITE_API_URL || 'http://localhost:3001';
@@ -60,12 +62,22 @@ export function AuthProvider({ children }) {
     return () => { active = false; };
   }, [token]);
 
+  // Kết nối Socket.IO khi đã đăng nhập; ngắt khi logout hoặc token đổi
+  useEffect(() => {
+    if (token) {
+      connectRealtime(token);
+    } else {
+      disconnectRealtime();
+    }
+  }, [token]);
+
   const saveToken = useCallback((newToken) => {
     localStorage.setItem(JWT_KEY, newToken);
     setToken(newToken);
   }, []);
 
   const logout = useCallback(() => {
+    disconnectRealtime();
     localStorage.removeItem(JWT_KEY);
     setToken(null);
     // Redirect về trang chủ sau khi đăng xuất
@@ -92,11 +104,13 @@ export function AuthProvider({ children }) {
     (url, options = {}) => {
       let tz = 'Asia/Ho_Chi_Minh';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch {}
+      const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
       return fetch(`${API}${url}`, {
         ...options,
         headers: {
-          'Content-Type': 'application/json',
+          ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
           'X-Timezone': tz,
+          'X-Device-Id': getDeviceId(),
           ...(options.headers || {}),
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },

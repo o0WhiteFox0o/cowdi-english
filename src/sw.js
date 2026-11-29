@@ -9,6 +9,7 @@
 //  • Push Notification: hiển thị nhắc nhở từ pet
 //  • Notification click: mở app + focus
 
+import { clientsClaim } from 'workbox-core';
 import { precacheAndRoute, cleanupOutdatedCaches, matchPrecache } from 'workbox-precaching';
 import { registerRoute, NavigationRoute } from 'workbox-routing';
 import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategies';
@@ -16,6 +17,10 @@ import { ExpirationPlugin } from 'workbox-expiration';
 import { BackgroundSyncPlugin } from 'workbox-background-sync';
 
 const sw = /** @type {ServiceWorkerGlobalScope} */ (self);
+
+// Tự kích hoạt SW mới ngay sau khi deploy (tránh kẹt HTML cũ trỏ về file JS hash đã đổi)
+sw.skipWaiting();
+clientsClaim();
 
 // ── 1. Precache (injected by vite-plugin-pwa) ────────────────────────────────
 // IMPORTANT: must reference `self.__WB_MANIFEST` literally for Workbox to inject

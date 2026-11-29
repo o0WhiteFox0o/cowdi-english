@@ -379,6 +379,7 @@ export const TRIGGER_PRIORITY_ORDER = deepFreeze([
 export const ARENA_CONFIG = deepFreeze({
   // Vé đấu (D4)
   TICKETS: {
+    ENFORCE_TICKETS: false, // Tạm tắt phần vé; đổi thành true để mở lại
     DAILY_FREE: 3,
     PER_NEW_LESSON: 2,
     PER_UNIT_100: 3,
@@ -400,19 +401,21 @@ export const ARENA_CONFIG = deepFreeze({
     LOSS: -12,
     BOT_RATIO: 0.5, // Đối thủ luyện tập AI tính 50% LP (+10 / +2 / -6)
   },
-  // Thưởng Sữa mỗi trận có vé (qua ledger) — Tỉ lệ Máy 1 : Người 2
+  // Thưởng Sữa mỗi trận có vé (qua ledger): +2 Sữa / câu đúng, thắng cộng thêm bonus (thua không cộng thêm)
   REWARD_MILK: {
+    PER_CORRECT: 2,
     WIN: 8,
-    DRAW: 5,
-    LOSS: 2,
+    DRAW: 0,
+    LOSS: 0,
   },
   REWARD_MILK_BOT: {
+    PER_CORRECT: 2,
     WIN: 4,
-    DRAW: 2,
-    LOSS: 1,
+    DRAW: 0,
+    LOSS: 0,
   },
   // Thời gian chờ tìm người chơi thực trước khi ghép Ghost Bot (ms)
-  MATCHMAKING_WAIT_MS: 12000,
+  MATCHMAKING_WAIT_MS: 15000,
   // Rương tuần theo số trận thắng có vé
   WEEKLY_CHESTS: {
     bronze: { id: 'bronze', winsRequired: 5,  labelVi: 'Rương Đồng',  rewardMilk: 30,  rewardGem: 0, rewardStoneShards: 0 },
@@ -421,6 +424,21 @@ export const ARENA_CONFIG = deepFreeze({
   },
   // Chống lạm dụng
   MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT: 2,
+  ENFORCE_DAILY_OPPONENT_LIMIT: true, // Đã mở lại giới hạn 2 trận/ngày với cùng đối thủ
+  // Chống gian lận cặp đấu thật (xem server/utils/arena-anti-abuse.js)
+  ANTI_ABUSE: {
+    PAIR_COOLDOWN_MS: 10 * 60 * 1000, // 10 phút mới ghép ngẫu nhiên lại cùng 1 cặp
+    PAIR_MAX_REWARDED_PER_DAY: 2,     // tối đa 2 trận có thưởng/ngày/cặp (2 chiều)
+    PAIR_MAX_REWARDED_PER_WEEK: 6,    // tối đa 6 trận có thưởng/tuần/cặp
+    SECOND_MATCH_RATIO: 0.5,          // trận có thưởng thứ 2 trong ngày: 50% LP & Sữa
+    MIN_OPP_ANSWERED: 5,              // thắng chỉ có thưởng khi đối thủ trả lời ≥5 câu...
+    MIN_OPP_CORRECT: 3,               // ...hoặc đúng ≥3 câu
+    NEW_ACCOUNT_MIN_DAYS: 3,          // tài khoản < 3 ngày...
+    NEW_ACCOUNT_MIN_LESSONS: 3,       // ...hoặc < 3 bài học: thắng chỉ tính như thắng bot
+    NEW_ACCOUNT_RATIO: 0.5,
+    SUSPICIOUS_MIN_MATCHES_PER_WEEK: 10, // admin: cặp >10 trận/tuần...
+    SUSPICIOUS_WIN_SKEW: 0.8,            // ...và 1 bên thắng ≥80% → nghi vấn
+  },
   // Cỏ ba lá
   CLOVER: {
     MAX_DAILY_GIVE: 5,
@@ -429,11 +447,30 @@ export const ARENA_CONFIG = deepFreeze({
   },
   // Mùa giải
   SEASON_DURATION_WEEKS: 4,
+  // Ngưỡng kích hoạt kỹ năng pet trigger 'fast_answer' (<= 5s); khác với BATTLE.FAST_ANSWER_MS (< 3s) cho đòn Crit
   FAST_ANSWER_TRIGGER_MS: 5000, // <= 5s
   COMBO_STREAK_TRIGGER: 3,      // 3 câu đúng liên tiếp
   LOW_HP_TRIGGER_RATIO: 0.30,   // <= 30% HP
   ENERGY_FULL_TRIGGER: 5,       // 5 câu đúng
+  // Trần thưởng Sữa chế độ Luyện tập / Mini Games (D21)
+  PRACTICE_DAILY_MILK_CAP: 120,
+  // Tỉ lệ câu đúng của Bot theo bậc (D19, AR-02)
+  BOT_ACCURACY_BY_TIER: {
+    bronze:   0.60,
+    silver:   0.65,
+    gold:     0.70,
+    platinum: 0.75,
+    diamond:  0.80,
+    master:   0.85,
+  },
 });
+
+/**
+ * Kiểm tra có đang bật luật trừ/yêu cầu vé Đấu trường hay không.
+ */
+export function ticketsEnforced() {
+  return ARENA_CONFIG.TICKETS?.ENFORCE_TICKETS === true;
+}
 
 // Kỹ năng kích hoạt tự động theo 5 loại trigger (v0.2) cho 23 pet
 export const PET_SKILLS = deepFreeze({

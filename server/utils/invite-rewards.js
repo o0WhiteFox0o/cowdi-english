@@ -233,6 +233,10 @@ export async function processInviteActivationReward(
     if (milkIns?.affectedRows === 1) {
       receiverMilkGranted = INVITE_REWARDS.RECEIVER_MILK;
       await conn.execute(
+        'UPDATE user_progress SET total_xp = COALESCE(total_xp, 0) + ? WHERE user_id = ?',
+        [INVITE_REWARDS.RECEIVER_MILK, receiverUserId]
+      );
+      await conn.execute(
         `INSERT IGNORE INTO invite_notifications (user_id, kind, ref_id, payload)
          VALUES (?, 'invite_welcome', ?, ?)`,
         [

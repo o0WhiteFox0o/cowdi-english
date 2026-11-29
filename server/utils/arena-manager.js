@@ -4,9 +4,17 @@
 // ============================================================
 
 import pool from '../config/database.js';
-import { ARENA_CONFIG, PET_BATTLE_DATA, PET_SKILLS } from '../../shared/game-config.js';
+import { ARENA_CONFIG, PET_BATTLE_DATA, PET_SKILLS, ticketsEnforced } from '../../shared/game-config.js';
 import { simulateBattle, resolveSnapshot, computeStats } from '../../shared/battle-engine.js';
-import { getIsoWeekString } from './wallet.js';
+import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
+import { getIsoWeekString, grantMilkLedger } from './wallet.js';
+import {
+  getPairStats,
+  evaluatePair,
+  sameDevice,
+  computeFriendRoomRewards,
+  DOWNGRADE_MESSAGES,
+} from './arena-anti-abuse.js';
 
 /** Lấy bậc xếp hạng từ điểm LP */
 export function getTierFromLp(lp) {
@@ -199,12 +207,16 @@ export async function grantArenaTickets(userId, amount, db = pool) {
 /**
  * Tạo đối thủ AI luyện tập với pet cùng cấp tiến hoá và kỹ năng cân bằng.
  */
-export function generateAiBotOpponent(userSnapshot, userLp = 0) {
+export function generateAiBotOpponent(userSnapshot, lpOrOpts = 0) {
+  const userLp = typeof lpOrOpts === 'object' && lpOrOpts !== null
+    ? Math.max(0, Number(lpOrOpts.lp) || 0)
+    : Math.max(0, Number(lpOrOpts) || 0);
   const speciesList = ['mushroom', 'foxie', 'pingu', 'leafy', 'bamboo', 'sprout', 'radish', 'leo'];
   const userSpecies = userSnapshot?.speciesId || 'cowdi';
   const available = speciesList.filter(s => s !== userSpecies);
   const botSpecies = available[Math.floor(Math.random() * available.length)] || 'mushroom';
-  const botEvo = Math.max(1, Math.min(4, Number(userSnapshot?.evolution) || 1));
+  // AR-03: evolution tính từ 0 (C1 = 0) → bot cùng cấp, không ép lên C2
+  const botEvo = Math.max(0, Math.min(4, Number(userSnapshot?.evolution) || 0));
 
   // Tên bot thân thiện, gợi cảm giác đấu tập
   const botNames = {
@@ -246,9 +258,13 @@ export function generateAiBotOpponent(userSnapshot, userLp = 0) {
 }
 
 /**
- * Sinh đáp án cho bot AI: ~70-80% trả lời đúng, thời gian từ 2.5s đến 5.5s.
+ * Sinh đáp án cho bot AI theo bậc xếp hạng của người chơi (AR-02: Đồng 60% -> Cao thủ 85%),
+ * thời gian trả lời từ 2.5s đến 5.5s do server sinh.
  */
-export function generateBotAnswers(count = 10, correctRate = 0.75) {
+export function generateBotAnswers(count = 10, tierOrRate = 0.75) {
+  const correctRate = typeof tierOrRate === 'string'
+    ? (ARENA_CONFIG.BOT_ACCURACY_BY_TIER?.[tierOrRate] ?? 0.72)
+    : (Number.isFinite(Number(tierOrRate)) ? Number(tierOrRate) : 0.72);
   const answers = [];
   for (let i = 0; i < count; i++) {
     const isCorrect = Math.random() < correctRate;
@@ -383,7 +399,7 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
     const oppPet = petData?.activePet || (petData?.collection ? Object.values(petData.collection)[0] : null) || {};
     const snap = resolveSnapshot({
       speciesId: oppPet.speciesId || 'cowdi',
-      evolution: Math.max(1, Number(oppPet.evolution) || 1),
+      evolution: Math.max(0, Math.min(4, Number(oppPet.evolution) || 0)),
       skills: oppPet.skills || {},
       element: oppPet.element,
       group: oppPet.group,
@@ -420,90 +436,107 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
     return { status: 'matched', match: matched };
   }
 
-  // Lấy thông tin hiển thị của người tìm trận
+  // Lấy thông tin hiển thị của người tìm trận và số trận đã đấu trong ngày (1 query thay vì N+1 trong vòng lặp)
   const [[userRow]] = await db.execute('SELECT display_name FROM users WHERE id = ?', [userId]);
   const selfDisplayName = userRow?.display_name || 'Người chơi Cowdi';
+  const [dailyOppRows] = await db.execute(
+    `SELECT opponent_id, COUNT(*) AS total
+     FROM arena_matches
+     WHERE challenger_id = ? AND DATE(created_at) = ?
+     GROUP BY opponent_id`,
+    [userId, today]
+  );
+  const dailyOppCountMap = new Map(dailyOppRows.map((r) => [Number(r.opponent_id), Number(r.total || 0)]));
 
   // Quét hàng đợi xem có người chơi thực nào đang chờ phù hợp không
   for (const [otherId, cand] of arenaMatchQueue.entries()) {
-    if (otherId === userId || cand.matchedWith) continue;
+    if (otherId === userId || cand.matchedWith || cand.matching) continue;
     const oppEvo = Math.max(0, Number(cand.petSnapshot?.evolution) || 0);
     if (Math.abs(userEvo - oppEvo) > 1) continue;
     if (Math.abs(profile.lp - (cand.lp || 0)) > 150) continue;
 
-    const [[cntRow]] = await db.execute(
-      `SELECT COUNT(*) AS total
-       FROM arena_matches
-       WHERE challenger_id = ? AND opponent_id = ? AND DATE(created_at) = ?`,
-      [userId, otherId, today]
-    );
-    if (Number(cntRow?.total || 0) >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT) continue;
-
-    // Khớp cặp thành công! Tạo luôn phòng đồng bộ 2 người (100% thưởng, ai rời trận xử thua)
-    const selfSnap = resolveSnapshot(userSnapshot);
-    const sharedQuiz = Array.isArray(cand.quizData) && cand.quizData.length >= 5
-      ? cand.quizData
-      : (Array.isArray(options.quizData) ? options.quizData : []);
-
-    let matchedRoomId = null;
-    if (sharedQuiz.length >= 5) {
-      cleanupFriendRooms();
-      matchedRoomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-      const now = Date.now();
-      const candFull = await loadPlayerArenaSnap(otherId, cand.petSnapshot, db);
-      const selfFull = await loadPlayerArenaSnap(userId, selfSnap, db);
-      arenaFriendRooms.set(matchedRoomId, {
-        roomId: matchedRoomId,
-        hasTicket: true,
-        status: 'accepted',
-        quizData: sharedQuiz,
-        challenger: { ...candFull, answers: [], times: [], answeredCount: 0, submitted: false },
-        opponent: { ...selfFull, answers: [], times: [], answeredCount: 0, submitted: false },
-        liveBattle: {
-          settledCount: 0,
-          challengerHpPct: 100,
-          opponentHpPct: 100,
-          challengerAnswered: 0,
-          opponentAnswered: 0,
-        },
-        result: null,
-        createdAt: now,
-        updatedAt: now,
-      });
+    if (ARENA_CONFIG.ENFORCE_DAILY_OPPONENT_LIMIT === true &&
+        (dailyOppCountMap.get(Number(otherId)) || 0) >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT) {
+      continue;
     }
 
-    cand.matchedRoomId = matchedRoomId;
-    cand.matchedWith = {
-      isBot: false,
-      opponentId: userId,
-      displayName: selfDisplayName,
-      lp: profile.lp,
-      tier: profile.tier,
-      petSnapshot: selfSnap,
-    };
-    arenaMatchQueue.delete(userId);
+    // Khóa ứng viên đồng bộ trước khi await để tránh 2 người cùng ghép trúng 1 người khi đông người chơi
+    cand.matching = true;
+    try {
+      // Khớp cặp thành công! Tạo luôn phòng đồng bộ 2 người (100% thưởng, ai rời trận xử thua)
+      const selfSnap = resolveSnapshot(userSnapshot);
+      // Server tự generate quiz khi ghép 2 người thật (không phụ thuộc client gửi lên)
+      const sharedQuiz = (Array.isArray(cand.quizData) && cand.quizData.length >= 5)
+        ? cand.quizData
+        : (Array.isArray(options.quizData) && options.quizData.length >= 5)
+          ? options.quizData
+          : generateDuelQuiz(10, 'all');
 
-    const matchPayload = {
-      isBot: false,
-      opponentId: otherId,
-      displayName: cand.displayName,
-      lp: cand.lp,
-      tier: cand.tier,
-      petSnapshot: cand.petSnapshot,
-    };
+      let matchedRoomId = null;
+      if (sharedQuiz.length >= 5) {
+        cleanupFriendRooms();
+        matchedRoomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        const now = Date.now();
+        const candFull = await loadPlayerArenaSnap(otherId, cand.petSnapshot, db);
+        const selfFull = await loadPlayerArenaSnap(userId, selfSnap, db);
+        arenaFriendRooms.set(matchedRoomId, {
+          roomId: matchedRoomId,
+          hasTicket: true,
+          status: 'accepted',
+          quizData: sharedQuiz,
+          challenger: { ...candFull, answers: [], times: [], answeredCount: 0, submitted: false },
+          opponent: { ...selfFull, answers: [], times: [], answeredCount: 0, submitted: false },
+          liveBattle: {
+            settledCount: 0,
+            challengerHpPct: 100,
+            opponentHpPct: 100,
+            challengerAnswered: 0,
+            opponentAnswered: 0,
+          },
+          result: null,
+          version: 1,
+          createdAt: now,
+          updatedAt: now,
+        });
+      }
 
-    if (matchedRoomId && arenaFriendRooms.has(matchedRoomId)) {
+      cand.matchedRoomId = matchedRoomId;
+      cand.matchedWith = {
+        isBot: false,
+        opponentId: userId,
+        displayName: selfDisplayName,
+        lp: profile.lp,
+        tier: profile.tier,
+        petSnapshot: selfSnap,
+      };
+      cand.matching = false;
+      arenaMatchQueue.delete(userId);
+
+      const matchPayload = {
+        isBot: false,
+        opponentId: otherId,
+        displayName: cand.displayName,
+        lp: cand.lp,
+        tier: cand.tier,
+        petSnapshot: cand.petSnapshot,
+      };
+
+      if (matchedRoomId && arenaFriendRooms.has(matchedRoomId)) {
+        return {
+          status: 'matched',
+          match: matchPayload,
+          room: getFriendRoomState(matchedRoomId, userId),
+        };
+      }
+
       return {
         status: 'matched',
         match: matchPayload,
-        room: getFriendRoomState(matchedRoomId, userId),
       };
+    } catch (pairErr) {
+      cand.matching = false;
+      throw pairErr;
     }
-
-    return {
-      status: 'matched',
-      match: matchPayload,
-    };
   }
 
   // Chưa có ai phù hợp trong hàng đợi
@@ -576,8 +609,8 @@ export async function submitArenaMatch(params, db = pool) {
     answersA.push({ correct: isCor, timeMs: t, category: cat });
   }
 
-  // Đáp án đối thủ (nếu là bot thì sinh ngẫu nhiên thực tế)
-  const answersB = isBot ? generateBotAnswers(count, 0.72) : generateBotAnswers(count, 0.70);
+  // Đáp án đối thủ (nếu là bot thì sinh theo bậc của người chơi trên server)
+  const answersB = isBot ? generateBotAnswers(count, profile.tier || 'bronze') : generateBotAnswers(count, 0.70);
 
   // Chạy engine mô phỏng chiến đấu với trigger kỹ năng v0.2
   const seed = `arena:${userId}:${opponentId || 'bot'}:${Date.now()}`;
@@ -595,11 +628,10 @@ export async function submitArenaMatch(params, db = pool) {
     const isWin = winner === 'challenger';
     const isDraw = winner === 'draw';
 
-    // Thưởng Sữa theo tỉ lệ Máy (1) : Người (2)
-    // - Người thật: 8 / 5 / 2 Sữa
-    // - Máy (Ghost Bot): 4 / 2 / 1 Sữa
+    // Thưởng Sữa: +2 Sữa / câu đúng, thắng cộng thêm bonus (thua không cộng thêm)
     const milkTable = isBot ? ARENA_CONFIG.REWARD_MILK_BOT : ARENA_CONFIG.REWARD_MILK;
-    rewardMilk = isWin ? milkTable.WIN : (isDraw ? milkTable.DRAW : milkTable.LOSS);
+    const perCorrect = milkTable.PER_CORRECT ?? ARENA_CONFIG.REWARD_MILK.PER_CORRECT ?? 2;
+    rewardMilk = chScore * perCorrect + (isWin ? milkTable.WIN : 0);
 
     // Tính LP (Máy tính 50% theo D15)
     const ratio = isBot ? ARENA_CONFIG.LP.BOT_RATIO : 1.0;
@@ -620,33 +652,42 @@ export async function submitArenaMatch(params, db = pool) {
     }
   }
 
-  // Thực hiện ghi nhận DB trong Transaction
+  // Thực hiện ghi nhận DB trong Transaction (AR-01: đọc & khoá dòng trong transaction + cập nhật tương đối)
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
 
-    let newLp = Math.max(0, profile.lp + chLpDelta);
-    let newTier = getTierFromLp(newLp);
-    let newTickets = useTicket ? Math.max(0, profile.tickets - 1) : profile.tickets;
-    let newWinsThisWeek = (winner === 'challenger' && useTicket) ? profile.winsThisWeek + 1 : profile.winsThisWeek;
+    const lockRes = await conn.execute(
+      'SELECT tickets, lp, tier, wins_this_week, claimed_weekly_chests, season_id FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+      [userId]
+    );
+    const lockedRow = Array.isArray(lockRes?.[0]) ? lockRes[0][0] : null;
+    const curTickets = Number(lockedRow?.tickets ?? profile.tickets ?? 0);
+    const curLp = Number(lockedRow?.lp ?? profile.lp ?? 0);
+    const curWins = Number(lockedRow?.wins_this_week ?? profile.winsThisWeek ?? 0);
 
-    // 1. Cập nhật arena_profiles
+    const ticketCost = (useTicket && ticketsEnforced()) ? 1 : 0;
+    const winInc = (winner === 'challenger' && useTicket) ? 1 : 0;
+    const newLp = Math.max(0, curLp + chLpDelta);
+    const newTier = getTierFromLp(newLp);
+    const newTickets = Math.max(0, curTickets - ticketCost);
+    const newWinsThisWeek = curWins + winInc;
+
+    // 1. Cập nhật arena_profiles bằng phép toán tương đối
     await conn.execute(
       `UPDATE arena_profiles
-       SET tickets = ?, lp = ?, tier = ?, wins_this_week = ?
+       SET tickets = GREATEST(0, tickets - ?),
+           lp = GREATEST(0, lp + ?),
+           tier = ?,
+           wins_this_week = wins_this_week + ?
        WHERE user_id = ?`,
-      [newTickets, newLp, newTier, newWinsThisWeek, userId]
+      [ticketCost, chLpDelta, newTier, winInc, userId]
     );
 
     // 2. Ghi nhận Sữa vào wallet_ledger (nếu có thưởng)
     if (rewardMilk > 0) {
-      await conn.execute(
-        `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-         VALUES (?, 'milk', ?, 'arena_match', ?)`,
-        [userId, rewardMilk, seed]
-      );
-      // Sữa đấu trường chỉ ghi vào wallet_ledger. KHÔNG cộng total_xp nữa:
-      // getWallet = total_xp + ledger → cộng cả hai là nhân đôi phần thưởng.
+      // Sữa ghi qua grantMilkLedger: ledger (chống trùng) + total_xp, khớp getWallet (P0)
+      await grantMilkLedger(userId, rewardMilk, 'arena_match', seed, conn);
     }
 
     // 3. Ghi nhận lịch sử trận đấu vào arena_matches
@@ -731,13 +772,8 @@ export async function claimWeeklyChest(userId, chestId, db = pool) {
 
     // 1. Thưởng Sữa qua ledger
     if (chestConfig.rewardMilk > 0) {
-      await conn.execute(
-        `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-         VALUES (?, 'milk', ?, 'arena_weekly_chest', ?)`,
-        [userId, chestConfig.rewardMilk, refId]
-      );
-      // Sữa đấu trường chỉ ghi vào wallet_ledger. KHÔNG cộng total_xp nữa:
-      // getWallet = total_xp + ledger → cộng cả hai là nhân đôi phần thưởng.
+      // Sữa ghi qua grantMilkLedger: ledger (chống trùng) + total_xp, khớp getWallet (P0)
+      await grantMilkLedger(userId, chestConfig.rewardMilk, 'arena_weekly_chest', refId, conn);
     }
 
     // 2. Thưởng Gem qua ledger
@@ -779,6 +815,10 @@ export async function claimWeeklyChest(userId, chestId, db = pool) {
     };
   } catch (err) {
     await conn.rollback();
+    // AR-08: bấm nhận 2 lần cùng lúc → khoá uq_grant chặn lần 2; trả lỗi dễ hiểu thay vì 500
+    if (err?.code === 'ER_DUP_ENTRY' || err?.errno === 1062) {
+      throw new Error('Bạn đã nhận rương này trong tuần rồi.');
+    }
     throw err;
   } finally {
     conn.release();
@@ -834,13 +874,8 @@ export async function sendArenaClover(senderId, receiverId, db = pool) {
 
     if (canGrantMilk) {
       const cloverRef = `clover:${senderId}:${receiverId}:${today}`;
-      await conn.execute(
-        `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-         VALUES (?, 'milk', ?, 'arena_clover', ?)`,
-        [receiverId, ARENA_CONFIG.CLOVER.MILK_PER_CLOVER, cloverRef]
-      );
-      // Sữa đấu trường chỉ ghi vào wallet_ledger. KHÔNG cộng total_xp nữa:
-      // getWallet = total_xp + ledger → cộng cả hai là nhân đôi phần thưởng.
+      // Sữa ghi qua grantMilkLedger: ledger (chống trùng) + total_xp, khớp getWallet (P0)
+      await grantMilkLedger(receiverId, ARENA_CONFIG.CLOVER.MILK_PER_CLOVER, 'arena_clover', cloverRef, conn);
     }
 
     await conn.commit();
@@ -895,10 +930,38 @@ export async function getArenaLeaderboard(limit = 50, db = pool) {
 const arenaFriendRooms = new Map(); // roomId -> room state
 const FRIEND_ROOM_TTL_MS = 10 * 60 * 1000; // 10 phút
 
+const _realtimeHooks = {
+  onInviteCreated: null,
+  onInviteClosed: null,
+};
+
+/**
+ * Đăng ký callback realtime (tránh circular import giữa arena-manager và server/realtime).
+ */
+export function registerArenaRealtimeHooks(hooks = {}) {
+  if (typeof hooks.onInviteCreated === 'function') _realtimeHooks.onInviteCreated = hooks.onInviteCreated;
+  if (typeof hooks.onInviteClosed === 'function') _realtimeHooks.onInviteClosed = hooks.onInviteClosed;
+}
+
+function bumpRoom(room, nowMs = Date.now()) {
+  room.updatedAt = nowMs;
+  room.version = (room.version || 1) + 1;
+}
+
 function cleanupFriendRooms(now = Date.now()) {
   for (const [id, r] of arenaFriendRooms.entries()) {
     if (now - r.updatedAt > FRIEND_ROOM_TTL_MS) {
       arenaFriendRooms.delete(id);
+      if (r.status === 'pending' && _realtimeHooks.onInviteClosed) {
+        try {
+          _realtimeHooks.onInviteClosed({
+            roomId: id,
+            opponentId: r.opponent?.userId,
+            challengerId: r.challenger?.userId,
+            reason: 'expired',
+          });
+        } catch { /* ignore */ }
+      }
     }
   }
 }
@@ -906,7 +969,7 @@ function cleanupFriendRooms(now = Date.now()) {
 async function loadPlayerArenaSnap(userId, fallbackSnap = null, db = pool) {
   const profile = await ensureArenaProfile(userId, db);
   const [[row]] = await db.execute(
-    `SELECT u.display_name, up.pet_data
+    `SELECT u.display_name, u.created_at AS account_created_at, up.pet_data, up.lessons_completed
      FROM users u
      LEFT JOIN user_progress up ON up.user_id = u.id
      WHERE u.id = ?`,
@@ -914,25 +977,30 @@ async function loadPlayerArenaSnap(userId, fallbackSnap = null, db = pool) {
   );
   if (!row) throw new Error('Không tìm thấy người chơi.');
 
-  let snap = fallbackSnap;
-  if (!snap) {
-    let petData = null;
-    try {
-      petData = typeof row.pet_data === 'string' ? JSON.parse(row.pet_data) : row.pet_data;
-    } catch {
-      petData = null;
-    }
-    const active = petData?.activePet || (petData?.collection ? Object.values(petData.collection)[0] : null) || {};
-    const evo = active.evolution !== undefined && active.evolution !== null ? Math.max(0, Number(active.evolution) || 0) : 0;
-    snap = {
-      speciesId: active.speciesId || 'cowdi',
-      evolution: evo,
-      skills: active.skills || {},
-      element: active.element,
-      group: active.group,
-      rarity: active.rarity,
-    };
+  // AM-06: KHÔNG tin chỉ số pet do client gửi. Luôn đọc pet thật trong DB;
+  // client chỉ được chọn pet nào (instanceId) trong bộ sưu tập của chính mình.
+  let petData = null;
+  try {
+    petData = typeof row.pet_data === 'string' ? JSON.parse(row.pet_data) : row.pet_data;
+  } catch {
+    petData = null;
   }
+  const collection = petData?.collection || {};
+  const wantedId = fallbackSnap?.instanceId || fallbackSnap?.petInstanceId || null;
+  const pickedId = (wantedId && collection[wantedId])
+    ? wantedId
+    : (petData?.activePetId && collection[petData.activePetId] ? petData.activePetId : Object.keys(collection)[0]);
+  const active = (pickedId ? collection[pickedId] : null) || petData?.activePet || {};
+  const speciesId = active.speciesId || 'cowdi';
+  const reg = PET_BATTLE_DATA[speciesId] || PET_BATTLE_DATA.cowdi || {};
+  const snap = {
+    speciesId,
+    evolution: Math.max(0, Math.min(4, Number(active.evolution) || 0)),
+    skills: active.skills || {},
+    element: reg.element || active.element,
+    group: reg.group || active.group,
+    rarity: reg.rarity || active.rarity,
+  };
 
   return {
     userId,
@@ -943,52 +1011,108 @@ async function loadPlayerArenaSnap(userId, fallbackSnap = null, db = pool) {
     winsThisWeek: profile.winsThisWeek,
     claimedWeeklyChests: profile.claimedWeeklyChests,
     seasonId: profile.seasonId,
+    accountCreatedAt: row.account_created_at || null,
+    lessonsCompleted: row.lessons_completed === undefined || row.lessons_completed === null
+      ? null
+      : Number(row.lessons_completed),
     petSnapshot: resolveSnapshot(snap),
   };
 }
 
 /**
- * Tạo phòng mời bạn đấu trực tiếp (2 người cùng vào phòng khi người kia đồng ý).
+ * Áp luật chống gian lận cặp đấu vào phòng: hạ thành giao hữu khi vượt mốc / cùng thiết bị,
+ * hoặc đặt hệ số thưởng 50% cho trận có thưởng thứ 2 trong ngày.
  */
-export async function createFriendRoom({ userId, friendId, hasTicket, quizData, petSnapshot }, db = pool) {
+async function applyPairRulesToRoom(room, db) {
+  if (!room.hasTicket) return room;
+  const dev = sameDevice(room.challenger.deviceId, room.opponent.deviceId);
+  let evaluation;
+  try {
+    const stats = await getPairStats(room.challenger.userId, room.opponent.userId, db);
+    evaluation = evaluatePair(stats, { sameDevice: dev });
+  } catch (err) {
+    console.warn('[arena] pair rules check failed:', err.message);
+    evaluation = evaluatePair(null, { sameDevice: dev });
+  }
+  if (!evaluation.rewarded) {
+    room.hasTicket = false;
+    room.rewardRatio = 0;
+    room.downgradeReason = evaluation.reason;
+  } else {
+    room.rewardRatio = evaluation.ratio;
+  }
+  return room;
+}
+
+/**
+ * Trừ 1 vé ngay khi phòng đấu 2 người bắt đầu (cả hai bên, idempotent qua wallet_ledger).
+ * Ghi ledger 'arena_ticket' -1 với ref_id = `${roomId}:${userId}` (INSERT IGNORE, không trừ 2 lần).
+ */
+export async function chargeFriendRoomTickets(room, db = pool, { forceEnforce = false } = {}) {
+  if (!room?.hasTicket || (!forceEnforce && !ticketsEnforced())) return;
+  if (typeof db?.getConnection !== 'function') return;
+
+  const conn = await db.getConnection();
+  try {
+    await conn.beginTransaction();
+    const userIds = [room.challenger?.userId, room.opponent?.userId]
+      .map(Number)
+      .filter((id) => Number.isInteger(id) && id > 0);
+
+    for (const uid of userIds) {
+      await ensureArenaProfile(uid, conn);
+      await conn.execute(
+        'SELECT tickets FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+        [uid]
+      );
+      const refId = `${room.roomId}:${uid}`;
+      const [ins] = await conn.execute(
+        `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+         VALUES (?, 'arena_ticket', -1, 'arena_friend_room_start', ?)`,
+        [uid, refId]
+      );
+      if (ins?.affectedRows > 0) {
+        await conn.execute(
+          'UPDATE arena_profiles SET tickets = GREATEST(0, tickets - 1) WHERE user_id = ?',
+          [uid]
+        );
+      }
+    }
+    await conn.commit();
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+}
+
+/**
+ * Tạo phòng đấu đồng bộ 2 người ngay khi ghép cặp hàng đợi thành công.
+ */
+export async function createMatchedFriendRoom(challengerEntry, opponentEntry, db = pool) {
   cleanupFriendRooms();
-  const oppId = Number(friendId);
-  if (!oppId || oppId === userId) {
-    throw new Error('Người bạn được mời không hợp lệ.');
-  }
-  if (!Array.isArray(quizData) || quizData.length < 5) {
-    throw new Error('Bộ câu hỏi trận đấu không hợp lệ.');
-  }
-
-  const challenger = await loadPlayerArenaSnap(userId, petSnapshot, db);
-  const opponent = await loadPlayerArenaSnap(oppId, null, db);
-
-  const useTicket = Boolean(hasTicket);
-  if (useTicket) {
-    if (challenger.tickets <= 0) {
-      throw new Error('Bạn không đủ vé đấu để tạo trận có thưởng.');
-    }
-    const today = getTodayDateString();
-    const [[dailyRow]] = await db.execute(
-      `SELECT COUNT(*) AS total
-       FROM arena_matches
-       WHERE challenger_id = ? AND opponent_id = ? AND has_ticket = 1 AND DATE(created_at) = ?`,
-      [userId, oppId, today]
-    );
-    if (Number(dailyRow?.total || 0) >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT) {
-      throw new Error('Bạn đã đấu đủ 2 trận có thưởng với người bạn này hôm nay.');
-    }
-  }
-
-  const roomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const sharedQuiz = generateDuelQuiz(10, 'all');
+  const matchedRoomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const now = Date.now();
+  const candFull = await loadPlayerArenaSnap(challengerEntry.userId, challengerEntry.petSnapshot, db);
+  const selfFull = await loadPlayerArenaSnap(opponentEntry.userId, opponentEntry.petSnapshot, db);
+
   const room = {
-    roomId,
-    hasTicket: useTicket,
-    status: 'pending', // 'pending' | 'accepted' | 'declined' | 'cancelled' | 'completed'
-    quizData,
-    challenger: { ...challenger, answers: [], times: [], answeredCount: 0, submitted: false },
-    opponent: { ...opponent, answers: [], times: [], answeredCount: 0, submitted: false },
+    roomId: matchedRoomId,
+    hasTicket: true,
+    rewardRatio: 1,
+    downgradeReason: null,
+    status: 'accepted',
+    quizData: sharedQuiz,
+    challenger: {
+      ...candFull, deviceId: challengerEntry.deviceId || null,
+      answers: [], choices: [], times: [], servedAt: [now], answeredCount: 0, submitted: false,
+    },
+    opponent: {
+      ...selfFull, deviceId: opponentEntry.deviceId || null,
+      answers: [], choices: [], times: [], servedAt: [now], answeredCount: 0, submitted: false,
+    },
     liveBattle: {
       settledCount: 0,
       challengerHpPct: 100,
@@ -997,10 +1121,88 @@ export async function createFriendRoom({ userId, friendId, hasTicket, quizData, 
       opponentAnswered: 0,
     },
     result: null,
+    version: 1,
+    createdAt: now,
+    updatedAt: now,
+  };
+  await applyPairRulesToRoom(room, db);
+  arenaFriendRooms.set(matchedRoomId, room);
+  await chargeFriendRoomTickets(room, db);
+
+  return {
+    roomId: matchedRoomId,
+    challengerRoom: getFriendRoomState(matchedRoomId, challengerEntry.userId),
+    opponentRoom: getFriendRoomState(matchedRoomId, opponentEntry.userId),
+  };
+}
+
+/**
+ * Tạo phòng mời bạn đấu trực tiếp (2 người cùng vào phòng khi người kia đồng ý).
+ */
+export async function createFriendRoom({ userId, friendId, hasTicket, quizData, petSnapshot, deviceId = null }, db = pool) {
+  cleanupFriendRooms();
+  const oppId = Number(friendId);
+  if (!oppId || oppId === userId) {
+    throw new Error('Người bạn được mời không hợp lệ.');
+  }
+
+  const challenger = await loadPlayerArenaSnap(userId, petSnapshot, db);
+  const opponent = await loadPlayerArenaSnap(oppId, null, db);
+
+  let useTicket = Boolean(hasTicket);
+  let rewardRatio = useTicket ? 1 : 0;
+  let downgradeReason = null;
+  if (useTicket) {
+    // Luật cặp đấu 2 chiều (ngày/tuần theo giờ VN). Vượt mốc → tự hạ thành giao hữu, không báo lỗi.
+    // Cùng thiết bị chỉ biết được khi bạn kia bấm nhận (respondFriendRoom).
+    const stats = await getPairStats(userId, oppId, db);
+    const evaluation = evaluatePair(stats);
+    if (!evaluation.rewarded) {
+      useTicket = false;
+      rewardRatio = 0;
+      downgradeReason = evaluation.reason;
+    } else {
+      rewardRatio = evaluation.ratio;
+    }
+  }
+  if (useTicket && ticketsEnforced() && challenger.tickets <= 0) {
+    throw new Error('Bạn không đủ vé đấu để tạo trận có thưởng.');
+  }
+
+  const serverQuiz = (Array.isArray(quizData) && quizData.length >= 5 && Number.isInteger(quizData[0]?.correct))
+    ? quizData
+    : generateDuelQuiz(10, 'all');
+
+  const roomId = `fr_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const now = Date.now();
+  const room = {
+    roomId,
+    hasTicket: useTicket,
+    rewardRatio,
+    downgradeReason,
+    status: 'pending', // 'pending' | 'accepted' | 'declined' | 'cancelled' | 'completed'
+    quizData: serverQuiz,
+    challenger: {
+      ...challenger, deviceId: deviceId || null,
+      answers: [], choices: [], times: [], servedAt: [], answeredCount: 0, submitted: false,
+    },
+    opponent: { ...opponent, answers: [], choices: [], times: [], servedAt: [], answeredCount: 0, submitted: false },
+    liveBattle: {
+      settledCount: 0,
+      challengerHpPct: 100,
+      opponentHpPct: 100,
+      challengerAnswered: 0,
+      opponentAnswered: 0,
+    },
+    result: null,
+    version: 1,
     createdAt: now,
     updatedAt: now,
   };
   arenaFriendRooms.set(roomId, room);
+  if (_realtimeHooks.onInviteCreated) {
+    try { _realtimeHooks.onInviteCreated(room); } catch { /* ignore */ }
+  }
   return getFriendRoomState(roomId, userId);
 }
 
@@ -1047,10 +1249,22 @@ export function getFriendRoomState(roomId, userId) {
 
   return {
     roomId: room.roomId,
+    version: room.version || 1,
     status: room.status,
     hasTicket: room.hasTicket,
+    rewardRatio: room.hasTicket ? (room.rewardRatio ?? 1) : 0,
+    downgradeReason: room.downgradeReason || null,
+    downgradeMessage: room.downgradeReason ? (DOWNGRADE_MESSAGES[room.downgradeReason] || null) : null,
     mySide: isChallenger ? 'challenger' : 'opponent',
-    quizData: room.quizData,
+    // P0-4: Không gửi đáp án (correct/explanation) xuống client
+    quizData: (room.quizData || []).map((q, i) => ({
+      questionIndex: i,
+      question: q.question,
+      options: q.options,
+      category: q.category || 'vocabulary',
+      word: q.word || null,
+      audioText: q.audioText || null,
+    })),
     challenger: {
       userId: room.challenger.userId,
       displayName: room.challenger.displayName,
@@ -1077,7 +1291,7 @@ export function getFriendRoomState(roomId, userId) {
 /**
  * Lưu đáp án từng câu và tính ngay % HP real-time khi cả 2 bên đã qua cùng câu đó.
  */
-export function submitFriendRoomStep(roomId, userId, { questionIndex, correct, timeMs }) {
+export function submitFriendRoomStep(roomId, userId, { questionIndex, choice, socketMode = false }) {
   const room = arenaFriendRooms.get(roomId);
   if (!room) throw new Error('Phòng đấu không tồn tại hoặc đã hết hạn.');
   if (room.status !== 'accepted' && room.status !== 'completed') {
@@ -1095,11 +1309,29 @@ export function submitFriendRoomStep(roomId, userId, { questionIndex, correct, t
   const idx = Math.max(0, Math.min(room.quizData.length - 1, Number(questionIndex) || 0));
   if (!Array.isArray(target.answers)) target.answers = [];
   if (!Array.isArray(target.times)) target.times = [];
+  if (!Array.isArray(target.servedAt)) target.servedAt = [];
 
-  target.answers[idx] = Boolean(correct);
-  target.times[idx] = Number(timeMs) || 3500;
+  // P0-4 (FR-01): Server chấm đáp án từ room.quizData[idx].correct và đo thời gian từ servedAt
+  const q = room.quizData[idx];
+  const parsedChoice = Number.isInteger(choice) ? choice : -1;
+  const isCorrect = Number.isInteger(q?.correct) && parsedChoice === q.correct;
+
+  const nowMs = Date.now();
+  const servedMs = Number(target.servedAt[idx] || nowMs);
+  const rawElapsed = Math.max(0, nowMs - servedMs);
+  const grace = Math.min(300, Math.max(0, rawElapsed - 200));
+  const computedTimeMs = target.servedAt[idx] ? Math.max(200, rawElapsed - grace) : 3500;
+  // Chỉ đặt sẵn servedAt câu sau cho luồng REST fallback; phòng Socket.IO do startRound ghi đè
+  if (!socketMode && idx + 1 < room.quizData.length && !target.servedAt[idx + 1]) {
+    target.servedAt[idx + 1] = nowMs;
+  }
+
+  if (!Array.isArray(target.choices)) target.choices = [];
+  target.answers[idx] = isCorrect;
+  target.choices[idx] = parsedChoice; // -1 = hết giờ/không chọn (không tính là "đã trả lời")
+  target.times[idx] = computedTimeMs;
   target.answeredCount = Math.max(target.answeredCount || 0, idx + 1);
-  room.updatedAt = Date.now();
+  bumpRoom(room, nowMs);
 
   // Tính số câu mà CẢ HAI bên đều đã trả lời xong
   let settledCount = 0;
@@ -1159,7 +1391,7 @@ export function submitFriendRoomStep(roomId, userId, { questionIndex, correct, t
 /**
  * Bên được mời phản hồi Chấp nhận / Từ chối vào phòng.
  */
-export async function respondFriendRoom(roomId, userId, { accept, petSnapshot }, db = pool) {
+export async function respondFriendRoom(roomId, userId, { accept, petSnapshot, deviceId = null }, db = pool) {
   const room = arenaFriendRooms.get(roomId);
   if (!room) throw new Error('Phòng đấu không tồn tại hoặc đã hết hạn.');
   if (Number(room.opponent.userId) !== Number(userId)) {
@@ -1171,17 +1403,47 @@ export async function respondFriendRoom(roomId, userId, { accept, petSnapshot },
 
   if (!accept) {
     room.status = 'declined';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
+    if (_realtimeHooks.onInviteClosed) {
+      try {
+        _realtimeHooks.onInviteClosed({
+          roomId,
+          opponentId: room.opponent?.userId,
+          challengerId: room.challenger?.userId,
+          reason: 'declined',
+        });
+      } catch { /* ignore */ }
+    }
     return getFriendRoomState(roomId, userId);
   }
 
   const oppSnap = await loadPlayerArenaSnap(userId, petSnapshot, db);
-  if (room.hasTicket && oppSnap.tickets <= 0) {
+  // Kiểm tra lại luật cặp lúc nhận (chống gửi dồn nhiều lời mời rồi nhận hết) + cùng thiết bị
+  room.opponent = { ...room.opponent, deviceId: deviceId || null };
+  await applyPairRulesToRoom(room, db);
+  if (room.hasTicket && ticketsEnforced() && oppSnap.tickets <= 0) {
     throw new Error('Bạn không đủ vé để tham gia trận đấu 1 vé.');
   }
-  room.opponent = { ...oppSnap, answers: [], times: [], answeredCount: 0, submitted: false };
+  const nowMs = Date.now();
+  room.challenger.servedAt = [nowMs];
+  room.opponent = {
+    ...oppSnap, deviceId: deviceId || null,
+    answers: [], choices: [], times: [], servedAt: [nowMs], answeredCount: 0, submitted: false,
+  };
   room.status = 'accepted';
-  room.updatedAt = Date.now();
+  bumpRoom(room, nowMs);
+  await chargeFriendRoomTickets(room, db);
+  if (_realtimeHooks.onInviteClosed) {
+    try {
+      _realtimeHooks.onInviteClosed({
+        roomId,
+        opponentId: room.opponent?.userId,
+        challengerId: room.challenger?.userId,
+        reason: 'accepted',
+        roomForChallenger: getFriendRoomState(roomId, room.challenger.userId),
+      });
+    } catch { /* ignore */ }
+  }
   return getFriendRoomState(roomId, userId);
 }
 
@@ -1196,7 +1458,17 @@ export function cancelFriendRoom(roomId, userId) {
   }
   if (room.status === 'pending') {
     room.status = 'cancelled';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
+    if (_realtimeHooks.onInviteClosed) {
+      try {
+        _realtimeHooks.onInviteClosed({
+          roomId,
+          opponentId: room.opponent?.userId,
+          challengerId: room.challenger?.userId,
+          reason: 'cancelled',
+        });
+      } catch { /* ignore */ }
+    }
   }
   return { ok: true };
 }
@@ -1222,55 +1494,41 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
   }
 
   const winner = isChallenger ? 'opponent' : 'challenger';
-  const chScore = (room.challenger.answers || []).filter(Boolean).length;
-  const oppScore = (room.opponent.answers || []).filter(Boolean).length;
-
-  let chLpDelta = 0;
-  let oppLpDelta = 0;
-  let chMilk = 0;
-  let oppMilk = 0;
-
-  if (room.hasTicket) {
-    if (winner === 'challenger') {
-      chMilk = ARENA_CONFIG.REWARD_MILK.WIN;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
-      chLpDelta = ARENA_CONFIG.LP.WIN;
-      oppLpDelta = ARENA_CONFIG.LP.LOSS;
-    } else {
-      chMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.WIN;
-      chLpDelta = ARENA_CONFIG.LP.LOSS;
-      oppLpDelta = ARENA_CONFIG.LP.WIN;
-    }
-    if (room.challenger.tier === 'bronze' && chLpDelta < 0) chLpDelta = 0;
-    if (room.opponent.tier === 'bronze' && oppLpDelta < 0) oppLpDelta = 0;
-  }
+  // Thưởng tính qua luật chống gian lận: người bỏ trận sớm (<5 câu trả lời, <3 đúng)
+  // thì người thắng không nhận thưởng thắng; người bỏ vẫn bị trừ LP.
+  const rw = computeFriendRoomRewards(room, winner);
+  const { chScore, oppScore, chLpDelta, oppLpDelta, chMilk, oppMilk } = rw;
 
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
 
-    const applyForfeitUpdate = async (player, lpDelta, milk, isWinner) => {
+    const applyForfeitUpdate = async (player, lpDelta, milk, winCounts) => {
       const p = await ensureArenaProfile(player.userId, conn);
+      await conn.execute(
+        'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+        [player.userId]
+      );
+      // Vé đã trừ ngay khi phòng bắt đầu; lúc forfeit không trừ lại và không hoàn vé
+      const ticketCost = 0;
+      const winInc = (winCounts && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
-      const newTickets = room.hasTicket ? Math.max(0, p.tickets - 1) : p.tickets;
-      const newWins = (isWinner && room.hasTicket) ? p.winsThisWeek + 1 : p.winsThisWeek;
+      const newTickets = Math.max(0, p.tickets - ticketCost);
+      const newWins = p.winsThisWeek + winInc;
 
       await conn.execute(
         `UPDATE arena_profiles
-         SET tickets = ?, lp = ?, tier = ?, wins_this_week = ?
+         SET tickets = GREATEST(0, tickets - ?),
+             lp = GREATEST(0, lp + ?),
+             tier = ?,
+             wins_this_week = wins_this_week + ?
          WHERE user_id = ?`,
-        [newTickets, newLp, newTier, newWins, player.userId]
+        [ticketCost, lpDelta, newTier, winInc, player.userId]
       );
       if (milk > 0) {
-        await conn.execute(
-          `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-           VALUES (?, 'milk', ?, 'arena_match', ?)`,
-          [player.userId, milk, `${room.roomId}:${player.userId}`]
-        );
-        // Sữa đấu trường chỉ ghi vào wallet_ledger. KHÔNG cộng total_xp nữa:
-        // getWallet = total_xp + ledger → cộng cả hai là nhân đôi phần thưởng.
+        // Sữa ghi qua grantMilkLedger: ledger (chống trùng) + total_xp, khớp getWallet (P0)
+        await grantMilkLedger(player.userId, milk, 'arena_match', `${room.roomId}:${player.userId}`, conn);
       }
       return {
         userId: player.userId,
@@ -1284,14 +1542,14 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
       };
     };
 
-    const chProfile = await applyForfeitUpdate(room.challenger, chLpDelta, chMilk, winner === 'challenger');
-    const oppProfile = await applyForfeitUpdate(room.opponent, oppLpDelta, oppMilk, winner === 'opponent');
+    const chProfile = await applyForfeitUpdate(room.challenger, chLpDelta, chMilk, rw.chWinCounts);
+    const oppProfile = await applyForfeitUpdate(room.opponent, oppLpDelta, oppMilk, rw.oppWinCounts);
 
     const [matchInsert] = await conn.execute(
       `INSERT INTO arena_matches
          (challenger_id, opponent_id, is_bot, has_ticket, winner, challenger_score, opponent_score,
-          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, battle_log)
-       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, friend_room_id, battle_log)
+       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         room.challenger.userId,
         room.opponent.userId,
@@ -1303,6 +1561,7 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
         oppLpDelta,
         chMilk,
         chProfile.seasonId || 'season_1',
+        room.roomId,
         JSON.stringify([{ type: 'forfeit', forfeitedBy: uid }]),
       ]
     );
@@ -1310,7 +1569,7 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
     await conn.commit();
 
     room.status = 'completed';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
     room.result = {
       matchId: matchInsert.insertId,
       winner,
@@ -1322,6 +1581,8 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
       challengerRewardMilk: chMilk,
       opponentRewardMilk: oppMilk,
       hasTicket: room.hasTicket,
+      rewardRatio: room.hasTicket ? (room.rewardRatio ?? 1) : 0,
+      rewardNotes: rw.notes,
       battleResult: { challenger: { hpPct: isChallenger ? 0 : 1 }, opponent: { hpPct: isOpponent ? 0 : 1 }, log: [] },
       challengerProfile: chProfile,
       opponentProfile: oppProfile,
@@ -1359,7 +1620,7 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
   target.answers = Array.isArray(answers) ? answers : [];
   target.times = Array.isArray(times) ? times : [];
   target.submitted = true;
-  room.updatedAt = Date.now();
+  bumpRoom(room);
 
   if (!room.challenger.submitted || !room.opponent.submitted) {
     return {
@@ -1395,59 +1656,41 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
   const winner = battleResult.winner; // 'challenger' | 'opponent' | 'draw'
   const chScore = answersA.filter((a) => a.correct).length;
   const oppScore = answersB.filter((a) => a.correct).length;
-
-  let chLpDelta = 0;
-  let oppLpDelta = 0;
-  let chMilk = 0;
-  let oppMilk = 0;
-
-  if (room.hasTicket) {
-    if (winner === 'challenger') {
-      chMilk = ARENA_CONFIG.REWARD_MILK.WIN;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
-      chLpDelta = ARENA_CONFIG.LP.WIN;
-      oppLpDelta = ARENA_CONFIG.LP.LOSS;
-    } else if (winner === 'opponent') {
-      chMilk = ARENA_CONFIG.REWARD_MILK.LOSS;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.WIN;
-      chLpDelta = ARENA_CONFIG.LP.LOSS;
-      oppLpDelta = ARENA_CONFIG.LP.WIN;
-    } else {
-      chMilk = ARENA_CONFIG.REWARD_MILK.DRAW;
-      oppMilk = ARENA_CONFIG.REWARD_MILK.DRAW;
-      chLpDelta = ARENA_CONFIG.LP.DRAW;
-      oppLpDelta = ARENA_CONFIG.LP.DRAW;
-    }
-    if (room.challenger.tier === 'bronze' && chLpDelta < 0) chLpDelta = 0;
-    if (room.opponent.tier === 'bronze' && oppLpDelta < 0) oppLpDelta = 0;
-  }
+  // Luật chống gian lận: hệ số trận thứ 2 của cặp, đối thủ không chơi, tài khoản mới
+  const rw = computeFriendRoomRewards(room, winner);
+  const { chLpDelta, oppLpDelta, chMilk, oppMilk } = rw;
 
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
 
-    const applyPlayerUpdate = async (player, lpDelta, milk, isWinner) => {
+    const applyPlayerUpdate = async (player, lpDelta, milk, winCounts) => {
       const p = await ensureArenaProfile(player.userId, conn);
+      await conn.execute(
+        'SELECT tickets, lp, wins_this_week FROM arena_profiles WHERE user_id = ? FOR UPDATE',
+        [player.userId]
+      );
+      // Vé đã trừ ngay khi phòng bắt đầu; lúc forfeit không trừ lại và không hoàn vé
+      const ticketCost = 0;
+      const winInc = (winCounts && room.hasTicket) ? 1 : 0;
       const newLp = Math.max(0, p.lp + lpDelta);
       const newTier = getTierFromLp(newLp);
-      const newTickets = room.hasTicket ? Math.max(0, p.tickets - 1) : p.tickets;
-      const newWins = (isWinner && room.hasTicket) ? p.winsThisWeek + 1 : p.winsThisWeek;
+      const newTickets = Math.max(0, p.tickets - ticketCost);
+      const newWins = p.winsThisWeek + winInc;
 
       await conn.execute(
         `UPDATE arena_profiles
-         SET tickets = ?, lp = ?, tier = ?, wins_this_week = ?
+         SET tickets = GREATEST(0, tickets - ?),
+             lp = GREATEST(0, lp + ?),
+             tier = ?,
+             wins_this_week = wins_this_week + ?
          WHERE user_id = ?`,
-        [newTickets, newLp, newTier, newWins, player.userId]
+        [ticketCost, lpDelta, newTier, winInc, player.userId]
       );
 
       if (milk > 0) {
-        await conn.execute(
-          `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-           VALUES (?, 'milk', ?, 'arena_match', ?)`,
-          [player.userId, milk, `${room.roomId}:${player.userId}`]
-        );
-        // Sữa đấu trường chỉ ghi vào wallet_ledger. KHÔNG cộng total_xp nữa:
-        // getWallet = total_xp + ledger → cộng cả hai là nhân đôi phần thưởng.
+        // Sữa ghi qua grantMilkLedger: ledger (chống trùng) + total_xp, khớp getWallet (P0)
+        await grantMilkLedger(player.userId, milk, 'arena_match', `${room.roomId}:${player.userId}`, conn);
       }
 
       return {
@@ -1462,14 +1705,14 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
       };
     };
 
-    const chProfile = await applyPlayerUpdate(room.challenger, chLpDelta, chMilk, winner === 'challenger');
-    const oppProfile = await applyPlayerUpdate(room.opponent, oppLpDelta, oppMilk, winner === 'opponent');
+    const chProfile = await applyPlayerUpdate(room.challenger, chLpDelta, chMilk, rw.chWinCounts);
+    const oppProfile = await applyPlayerUpdate(room.opponent, oppLpDelta, oppMilk, rw.oppWinCounts);
 
     const [matchInsert] = await conn.execute(
       `INSERT INTO arena_matches
          (challenger_id, opponent_id, is_bot, has_ticket, winner, challenger_score, opponent_score,
-          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, battle_log)
-       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          challenger_lp_delta, opponent_lp_delta, reward_milk, season_id, friend_room_id, battle_log)
+       VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         room.challenger.userId,
         room.opponent.userId,
@@ -1481,6 +1724,7 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
         oppLpDelta,
         chMilk,
         chProfile.seasonId || 'season_1',
+        room.roomId,
         JSON.stringify(battleResult.log),
       ]
     );
@@ -1488,7 +1732,7 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
     await conn.commit();
 
     room.status = 'completed';
-    room.updatedAt = Date.now();
+    bumpRoom(room);
     room.result = {
       matchId: matchInsert.insertId,
       winner,
@@ -1499,6 +1743,8 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
       challengerRewardMilk: chMilk,
       opponentRewardMilk: oppMilk,
       hasTicket: room.hasTicket,
+      rewardRatio: room.hasTicket ? (room.rewardRatio ?? 1) : 0,
+      rewardNotes: rw.notes,
       battleResult,
       challengerProfile: chProfile,
       opponentProfile: oppProfile,
@@ -1513,5 +1759,108 @@ export async function submitFriendRoomAnswers(roomId, userId, { answers, times }
     throw err;
   } finally {
     conn.release();
+  }
+}
+
+/**
+ * Truy cập raw room trong RAM (chỉ dùng cho server/realtime/friend-room.js).
+ */
+export function getFriendRoomRaw(roomId) {
+  return arenaFriendRooms.get(roomId) || null;
+}
+
+/**
+ * Kiểm tra userId đã trả lời câu `questionIndex` trong phòng chưa (chống chấm 2 lần).
+ */
+export function hasAnsweredFriendRoomQuestion(roomId, userId, questionIndex) {
+  const room = arenaFriendRooms.get(roomId);
+  if (!room) return false;
+  const uid = Number(userId);
+  const sideObj = Number(room.challenger.userId) === uid
+    ? room.challenger
+    : Number(room.opponent.userId) === uid
+      ? room.opponent
+      : null;
+  if (!sideObj) return false;
+  const idx = Number(questionIndex);
+  return Array.isArray(sideObj.answers) && sideObj.answers[idx] !== undefined;
+}
+
+/**
+ * Chốt trận đấu 2 người bằng toàn bộ đáp án thật đã chấm trên server (chỉ thưởng 1 lần).
+ */
+export async function finalizeFriendRoomMatch(roomId, db = pool) {
+  const room = arenaFriendRooms.get(roomId);
+  if (!room) throw new Error('Phòng đấu không tồn tại hoặc đã hết hạn.');
+  if (room.status === 'completed' && room.result) {
+    return room.result;
+  }
+  const chId = Number(room.challenger.userId);
+  const oppId = Number(room.opponent.userId);
+  const chAnswers = Array.isArray(room.challenger.answers) ? room.challenger.answers : [];
+  const chTimes = Array.isArray(room.challenger.times) ? room.challenger.times : [];
+  const oppAnswers = Array.isArray(room.opponent.answers) ? room.opponent.answers : [];
+  const oppTimes = Array.isArray(room.opponent.times) ? room.opponent.times : [];
+
+  await submitFriendRoomAnswers(roomId, chId, { answers: chAnswers, times: chTimes }, db);
+  const finalState = await submitFriendRoomAnswers(roomId, oppId, { answers: oppAnswers, times: oppTimes }, db);
+  return finalState.result;
+}
+
+/**
+ * Job lúc khởi động server:
+ * Hoàn vé cho các dòng ledger 'arena_friend_room_start' trong 30 phút gần nhất
+ * nhưng chưa có bản ghi arena_matches tương ứng (do server restart giữa trận).
+ */
+export async function refundOrphanedFriendRoomTickets(db = pool) {
+  let refunded = 0;
+  try {
+    const [rows] = await db.execute(
+      `SELECT user_id, ref_id
+       FROM wallet_ledger
+       WHERE currency = 'arena_ticket'
+         AND amount = -1
+         AND reason = 'arena_friend_room_start'
+         AND created_at >= DATE_SUB(NOW(), INTERVAL 30 MINUTE)`
+    );
+    if (!Array.isArray(rows) || rows.length === 0) {
+      console.log('[arena-startup] Hoàn vé phòng treo: 0 vé');
+      return 0;
+    }
+
+    for (const row of rows) {
+      const refId = String(row.ref_id || '');
+      const sepIdx = refId.lastIndexOf(':');
+      if (sepIdx <= 0) continue;
+      const roomId = refId.slice(0, sepIdx);
+      const userId = Number(row.user_id);
+      if (!roomId || !Number.isInteger(userId) || userId <= 0) continue;
+      if (arenaFriendRooms.has(roomId)) continue;
+
+      const [[matchRow]] = await db.execute(
+        'SELECT id FROM arena_matches WHERE friend_room_id = ? LIMIT 1',
+        [roomId]
+      );
+      if (matchRow) continue;
+
+      const refundRef = `refund:${roomId}:${userId}`;
+      const [ins] = await db.execute(
+        `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+         VALUES (?, 'arena_ticket', 1, 'arena_room_refund', ?)`,
+        [userId, refundRef]
+      );
+      if (ins?.affectedRows > 0) {
+        await db.execute(
+          'UPDATE arena_profiles SET tickets = tickets + 1 WHERE user_id = ?',
+          [userId]
+        );
+        refunded += 1;
+      }
+    }
+    console.log(`[arena-startup] Hoàn vé phòng treo: ${refunded} vé`);
+    return refunded;
+  } catch (err) {
+    console.warn('[arena-startup] refundOrphanedFriendRoomTickets warning:', err?.message || err);
+    return refunded;
   }
 }

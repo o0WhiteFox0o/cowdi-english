@@ -901,3 +901,18 @@ export async function getFriendsPathProgress(userId, db = pool) {
     };
   });
 }
+
+/**
+ * Lấy danh sách ID bạn bè đã kết bạn ('accepted') của userId (dùng cho presence realtime).
+ */
+export async function getAcceptedFriendIds(userId, db = pool) {
+  const uid = Number(userId);
+  if (!Number.isInteger(uid) || uid <= 0) return [];
+  const [rows] = await db.execute(
+    `SELECT CASE WHEN user_low = ? THEN user_high ELSE user_low END AS friend_id
+       FROM friendships
+      WHERE status = 'accepted' AND (user_low = ? OR user_high = ?)`,
+    [uid, uid, uid]
+  );
+  return rows.map((r) => Number(r.friend_id)).filter((id) => Number.isInteger(id) && id > 0);
+}

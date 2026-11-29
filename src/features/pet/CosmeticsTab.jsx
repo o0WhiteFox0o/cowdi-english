@@ -26,7 +26,12 @@ const COSMETIC_CATEGORIES = [
   { id: 'effect', label: 'Hào quang', icon: 'rarity_epic', count: EFFECT_ITEMS.length },
 ];
 
-const PAGE_SIZE = 12; // 12 món mỗi trang (3 hàng x 4 cột desktop)
+function getGridColumns() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 4;
+  if (window.matchMedia('(min-width: 992px)').matches) return 4;
+  if (window.matchMedia('(min-width: 576px)').matches) return 3;
+  return 2;
+}
 
 export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: propWallet }) {
   const { authFetch } = useAuth();
@@ -39,14 +44,20 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
   const [rarityFilter, setRarityFilter] = useState('all');
   const [elementFilter, setElementFilter] = useState('all');
   const [previewItem, setPreviewItem] = useState(null);
+  const [columns, setColumns] = useState(getGridColumns);
   const [page, setPage] = useState(1);
+
+  const pageSize = columns * 2; // Luôn hiển thị 2 hàng mỗi trang (8 / 6 / 4)
 
   // Modal / Sheet states
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [dressingModalOpen, setDressingModalOpen] = useState(false);
   const [milestoneModalItem, setMilestoneModalItem] = useState(null);
 
-  // Dữ liệu từ server
+  // Dữ liệu từ server (danh mục DB + cache 60s + ví + sở hữu)
+  const [serverBackgrounds, setServerBackgrounds] = useState(null);
+  const [serverEffects, setServerEffects] = useState(null);
+  const [serverAuraOverrides, setServerAuraOverrides] = useState(null);
   const [serverOwnedIds, setServerOwnedIds] = useState(null);
   const [serverWallet, setServerWallet] = useState(null);
   const [userStats, setUserStats] = useState(null);
@@ -82,10 +93,28 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
     return () => window.removeEventListener('wallet-updated', handleWalletUpdated);
   }, []);
 
-  // Reset trang về 1 khi đổi danh mục hoặc bộ lọc
+  // Theo dõi breakpoint qua matchMedia để giữ đúng 2 hàng mỗi trang
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mqLg = window.matchMedia('(min-width: 992px)');
+    const mqSm = window.matchMedia('(min-width: 576px)');
+    const updateCols = () => {
+      const next = mqLg.matches ? 4 : mqSm.matches ? 3 : 2;
+      setColumns((prev) => (prev === next ? prev : next));
+    };
+    updateCols();
+    mqLg.addEventListener('change', updateCols);
+    mqSm.addEventListener('change', updateCols);
+    return () => {
+      mqLg.removeEventListener('change', updateCols);
+      mqSm.removeEventListener('change', updateCols);
+    };
+  }, []);
+
+  // Reset trang về 1 khi đổi danh mục, bộ lọc hoặc số cột
   useEffect(() => {
     setPage(1);
-  }, [subCategory, rarityFilter, elementFilter]);
+  }, [subCategory, rarityFilter, elementFilter, columns]);
 
   // Tải danh mục và trạng thái từ server
   useEffect(() => {
@@ -96,6 +125,9 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
         if (res.ok && !cancelled) {
           const data = await res.json();
           if (data.ok) {
+            if (Array.isArray(data.backgrounds)) setServerBackgrounds(data.backgrounds);
+            if (Array.isArray(data.effects)) setServerEffects(data.effects);
+            if (data.auraOverrides) setServerAuraOverrides(data.auraOverrides);
             setServerOwnedIds(data.ownedIds || []);
             setServerWallet(data.wallet || null);
             setUserStats(data.userStats || null);
@@ -129,8 +161,18 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
     return s;
   }, [serverOwnedIds, petData.ownedItems]);
 
-  // Danh sách thô theo danh mục
-  const rawList = subCategory === 'room' ? BACKGROUND_ITEMS : EFFECT_ITEMS;
+  // Danh sách thô theo danh mục (ưu tiên danh mục từ server DB, fallback static)
+  const activeBackgrounds = serverBackgrounds || BACKGROUND_ITEMS;
+  const activeEffects = serverEffects || EFFECT_ITEMS;
+  const activeCatalogMap = useMemo(() => {
+    const map = { ...COSMETIC_MAP };
+    for (const it of [...activeBackgrounds, ...activeEffects]) {
+      map[it.id] = it;
+    }
+    return map;
+  }, [activeBackgrounds, activeEffects]);
+
+  const rawList = subCategory === 'room' ? activeBackgrounds : activeEffects;
 
   // Lọc theo phẩm chất & hệ + sắp xếp: Đã có -> Mốc học đã mở -> Chưa sở hữu
   const filteredList = useMemo(() => {
@@ -151,18 +193,19 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
 
   const activeFilterCount = (rarityFilter !== 'all' ? 1 : 0) + (subCategory === 'room' && elementFilter !== 'all' ? 1 : 0);
 
-  // Phân trang
-  const totalPages = Math.ceil(filteredList.length / PAGE_SIZE) || 1;
+  // Phân trang (luôn 2 hàng/trang)
+  const totalPages = Math.max(1, Math.ceil(filteredList.length / pageSize));
+  const safePage = Math.min(page, totalPages);
   const paginatedList = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return filteredList.slice(start, start + PAGE_SIZE);
-  }, [filteredList, page]);
+    const start = (safePage - 1) * pageSize;
+    return filteredList.slice(start, start + pageSize);
+  }, [filteredList, safePage, pageSize]);
 
   // Kiểm tra xem món đồ có đủ điều kiện hưởng combo không (sở hữu món khác cùng theme)
   const checkHasCombo = (item) => {
     if (!item.theme) return false;
     return Array.from(ownedSet).some((id) => {
-      const other = COSMETIC_MAP[id];
+      const other = activeCatalogMap[id];
       return other && other.id !== item.id && other.theme === item.theme;
     });
   };
@@ -385,67 +428,85 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
             const isMilestone = item.rarity === 'achievement';
             const isMilestoneUnlocked = isMilestone && (isOwned || checkCosmeticUnlocked(item, userStats || {}));
 
+            const isRoom = item.category === 'room';
+            // Ảnh do Admin tải lên (imageOverrides) được ưu tiên hơn ảnh mặc định
+            const customImg = resolveCosmeticImage(item.id, null);
+            const previewImg = customImg || item.bgImage;
+            const roomPreviewBg = previewImg
+              ? `url('${previewImg}') center / cover no-repeat, ${item.bgStyle || '#E8F5E9'}`
+              : (item.bgStyle || 'linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%)');
+
             return (
-              <div key={item.id} className="col-4 col-md-3">
+              <div key={item.id} className="col-6 col-sm-4 col-lg-3">
                 <div
-                  className={`card h-100 p-2 text-center shadow-xs border shop-compact-card ${
-                    isSelected ? 'border-success border-2' : ''
-                  }`}
+                  className={`card h-100 text-center shadow-xs border shop-compact-card ${
+                    isRoom ? 'shop-compact-card--room p-0 overflow-hidden' : 'p-2'
+                  } ${isSelected ? 'border-success border-2' : ''}`}
                   onClick={() => handleItemPreview(item)}
                   title="Bấm để thử lên thú cưng"
                   style={{ cursor: 'pointer', borderRadius: '12px' }}
                 >
-                  {/* Badge phẩm chất trên góc trái (RÕ RÀNG, CHỮ TO ĐẦY ĐỦ) */}
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <span
-                      className="badge rounded-pill px-2 py-1"
-                      style={{ backgroundColor: rStyle.bg, color: rStyle.color, fontSize: '12px', fontWeight: 700 }}
+                  {isRoom ? (
+                    /* Ảnh xem trước nền 4:3 phủ kín phần trên thẻ, nhãn độ hiếm đè góc trên trái */
+                    <div
+                      className="shop-room-preview position-relative w-100"
+                      style={{ background: roomPreviewBg }}
                     >
-                      {rStyle.label}
-                    </span>
-                    {hasCombo && !isOwned && !isMilestone && (
-                      <span className="badge bg-danger rounded-pill px-2 py-1" style={{ fontSize: '11px', fontWeight: 700 }}>
-                        -20%
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Icon vật phẩm: ưu tiên ảnh server/nền thật, chưa có ảnh mới hiện Emoji */}
-                  {(() => {
-                    const customImg = resolveCosmeticImage(item.id, null);
-                    return (
-                      <div
-                        className="rounded-3 d-flex align-items-center justify-content-center mx-auto my-1 overflow-hidden"
-                        style={{
-                          width: '54px',
-                          height: '54px',
-                          background: item.bgStyle || '#F8F9FA',
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
-                          border: '1px solid #ECEFF1',
-                        }}
+                      <span
+                        className="badge rounded-pill px-2 py-1 position-absolute top-0 start-0 m-2 shadow-xs"
+                        style={{ backgroundColor: rStyle.bg, color: rStyle.color, fontSize: '12px', fontWeight: 700 }}
                       >
+                        {rStyle.label}
+                      </span>
+                      {hasCombo && !isOwned && !isMilestone && (
+                        <span
+                          className="badge bg-danger rounded-pill px-2 py-1 position-absolute top-0 end-0 m-2 shadow-xs"
+                          style={{ fontSize: '11px', fontWeight: 700 }}
+                        >
+                          -20%
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <>
+                      {/* Badge phẩm chất góc trái cho Hào quang */}
+                      <div className="d-flex justify-content-between align-items-center mb-1">
+                        <span
+                          className="badge rounded-pill px-2 py-1"
+                          style={{ backgroundColor: rStyle.bg, color: rStyle.color, fontSize: '12px', fontWeight: 700 }}
+                        >
+                          {rStyle.label}
+                        </span>
+                        {hasCombo && !isOwned && !isMilestone && (
+                          <span className="badge bg-danger rounded-pill px-2 py-1" style={{ fontSize: '11px', fontWeight: 700 }}>
+                            -20%
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Icon Hào quang 48px, không khung trắng; ưu tiên ảnh Admin tải lên */}
+                      <div className="d-flex align-items-center justify-content-center mx-auto my-2" style={{ height: '56px' }}>
                         {customImg ? (
                           <img
                             src={customImg}
                             alt={item.name}
                             loading="lazy"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            style={{ width: '48px', height: '48px', objectFit: 'contain' }}
                           />
                         ) : (
-                          <Emoji e={item.emoji} size={34} />
+                          <Emoji e={item.emoji} size={48} />
                         )}
                       </div>
-                    );
-                  })()}
+                    </>
+                  )}
 
-                  {/* Tên vật phẩm (CỠ CHỮ TO ĐẸP RÕ RÀNG) */}
-                  <div className="shop-compact-title text-truncate" title={item.name}>
-                    {item.name}
-                  </div>
+                  <div className={isRoom ? 'p-2 d-flex flex-column flex-grow-1' : 'd-flex flex-column flex-grow-1'}>
+                    <div className="shop-compact-title text-truncate" title={item.name}>
+                      {item.name}
+                    </div>
 
-                  {/* Nút hành động / Giá tiền (SỐ TO, DỄ ĐỌC, ĐỒNG BỘ 100% CHIỀU CAO 36px) */}
-                  <div className="mt-auto pt-1">
+                    {/* Nút hành động / Giá tiền */}
+                    <div className="mt-auto pt-1">
                     {isOwned ? (
                       <span
                         className="badge bg-success-subtle text-success border border-success-subtle rounded-pill w-100 py-1 shop-compact-btn d-flex align-items-center justify-content-center"
@@ -499,6 +560,7 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
                         </span>
                       </button>
                     )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -507,15 +569,15 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
         )}
       </div>
 
-      {/* 5. Phân trang Cửa hàng đẹp mắt chuẩn Sổ tay Cowdi */}
-      {totalPages > 1 && (
+      {/* 5. Phân trang Cửa hàng (luôn hiển thị dưới lưới cho cả Nền và Hào quang) */}
+      {filteredList.length > 0 && (
         <div className="shop-pagination-wrap">
           <div className="shop-pagination">
             <button
               type="button"
               className="shop-page-btn"
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
+              onClick={() => setPage((p) => Math.max(1, Math.min(totalPages, p) - 1))}
+              disabled={safePage === 1}
               aria-label="Trang trước"
               title="Trang trước"
             >
@@ -525,7 +587,7 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
               <button
                 key={pNum}
                 type="button"
-                className={`shop-page-btn ${page === pNum ? 'active' : ''}`}
+                className={`shop-page-btn ${safePage === pNum ? 'active' : ''}`}
                 onClick={() => setPage(pNum)}
               >
                 {pNum}
@@ -535,7 +597,7 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
               type="button"
               className="shop-page-btn"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
+              disabled={safePage === totalPages}
               aria-label="Trang sau"
               title="Trang sau"
             >
@@ -543,7 +605,7 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
             </button>
           </div>
           <span className="shop-page-hint">
-            Trang {page} / {totalPages} · {filteredList.length} vật phẩm
+            Trang {safePage} / {totalPages} · {filteredList.length} vật phẩm
           </span>
         </div>
       )}

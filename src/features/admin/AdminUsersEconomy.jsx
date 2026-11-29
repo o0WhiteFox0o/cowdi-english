@@ -11,6 +11,7 @@ export default function AdminUsersEconomy() {
   const [query, setQuery] = useState('');
   const [users, setUsers] = useState([]);
   const [economy, setEconomy] = useState(null);
+  const [pairs, setPairs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -19,15 +20,18 @@ export default function AdminUsersEconomy() {
       setLoading(true);
       setError('');
       try {
-        const [uRes, eRes] = await Promise.all([
+        const [uRes, eRes, pRes] = await Promise.all([
           authFetch(`/api/admin/users?q=${encodeURIComponent(q)}&limit=40`),
           authFetch('/api/admin/economy'),
+          authFetch('/api/admin/arena/suspicious-pairs').catch(() => null),
         ]);
         if (!uRes.ok) throw new Error('Không tải được danh sách người dùng.');
         const uJson = await uRes.json();
         const eJson = eRes.ok ? await eRes.json() : null;
         setUsers(Array.isArray(uJson?.users) ? uJson.users : []);
         if (eJson) setEconomy(eJson);
+        const pJson = pRes?.ok ? await pRes.json() : null;
+        setPairs(Array.isArray(pJson?.pairs) ? pJson.pairs : []);
       } catch (err) {
         setError(err.message || 'Lỗi tải dữ liệu.');
       } finally {
@@ -175,6 +179,49 @@ export default function AdminUsersEconomy() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* Chống gian lận Đấu trường: cặp đấu thật nhiều trận trong tuần */}
+      <div className="cowdi-card p-3 mb-3">
+        <h6 className="fw-bold mb-1">🕵️ Cặp đấu cần chú ý (tuần này)</h6>
+        <p className="small text-muted mb-2">
+          Đánh dấu <span className="badge bg-danger">Nghi vấn</span> khi một cặp đấu hơn 10 trận/tuần và một bên thắng ≥ 80%.
+          Hệ thống đã tự giới hạn 2 trận có thưởng/ngày, 6 trận/tuần cho mỗi cặp.
+        </p>
+        {pairs.length === 0 ? (
+          <div className="small text-muted">Chưa có cặp nào đáng chú ý.</div>
+        ) : (
+          <div className="table-responsive">
+            <table className="table table-sm mb-0" style={{ fontSize: '0.82rem' }}>
+              <thead>
+                <tr>
+                  <th>Cặp đấu</th>
+                  <th className="text-end">Tổng trận</th>
+                  <th className="text-end">Có thưởng</th>
+                  <th className="text-end">Thắng (A – B)</th>
+                  <th className="text-end">Bỏ trận</th>
+                  <th className="text-end">Gần nhất</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pairs.map((p) => (
+                  <tr key={`${p.userA.id}-${p.userB.id}`} className={p.suspicious ? 'table-danger' : ''}>
+                    <td>
+                      {p.userA.name} <span className="text-muted">#{p.userA.id}</span> ↔ {p.userB.name}{' '}
+                      <span className="text-muted">#{p.userB.id}</span>
+                      {p.suspicious && <span className="badge bg-danger ms-2">Nghi vấn</span>}
+                    </td>
+                    <td className="text-end">{p.total}</td>
+                    <td className="text-end">{p.rewarded}</td>
+                    <td className="text-end">{p.winsA} – {p.winsB}</td>
+                    <td className="text-end">{p.forfeits}</td>
+                    <td className="text-end">{fmtDate(p.lastMatchAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* Dòng tiền ledger 7 ngày */}

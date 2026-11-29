@@ -510,9 +510,13 @@ export async function pullStandardGacha(userId, db = pool) {
     let grantedPet = null;
     if (outcome.rewardType === 'milk') {
       await conn.execute(
-        `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+        `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
          VALUES (?, 'milk', ?, 'gacha_pull', ?)`,
         [userId, outcome.amount, refId]
+      );
+      await conn.execute(
+        'UPDATE user_progress SET total_xp = COALESCE(total_xp, 0) + ? WHERE user_id = ?',
+        [outcome.amount, userId]
       );
     } else if (outcome.rewardType === 'stone_shard') {
       await conn.execute(

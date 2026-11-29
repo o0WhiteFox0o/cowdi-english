@@ -3,7 +3,7 @@ import { useEffect, Suspense, lazy } from 'react';
 import BookShell from './components/layout/BookShell';
 import ErrorBoundary from './components/layout/ErrorBoundary';
 import { PetDirectorProvider } from './pet-director/DirectorContext';
-import { ToastProvider } from './components/layout/Toast';
+import { ToastProvider, useToast } from './components/layout/Toast';
 import PWAInstallPrompt from './components/PWAInstallPrompt';
 import InviteRewardNotice from './features/invite/InviteRewardNotice';
 import FriendDuelInviteBanner from './features/duel/FriendDuelInviteBanner';
@@ -48,6 +48,18 @@ function PageFallback() {
       </div>
     </div>
   );
+}
+
+function RealtimeAuthWatcher() {
+  const { showToast } = useToast();
+  useEffect(() => {
+    const onUnauthorized = () => {
+      showToast('Phiên đăng nhập hết hạn, vui lòng đăng nhập lại', 'warning');
+    };
+    window.addEventListener('cowdi:realtime-unauthorized', onUnauthorized);
+    return () => window.removeEventListener('cowdi:realtime-unauthorized', onUnauthorized);
+  }, [showToast]);
+  return null;
 }
 
 export default function App() {
@@ -114,6 +126,7 @@ export default function App() {
         </ErrorBoundary>
         </main>
       </BookShell>
+      <RealtimeAuthWatcher />
       <InviteRewardNotice />
       <FriendDuelInviteBanner />
       <PWAInstallPrompt />

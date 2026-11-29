@@ -1,28 +1,28 @@
+import { createPortal } from 'react-dom';
 import Icon from '../../components/Icon';
 
 export default function HowToEarnSheet({ open, onClose }) {
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
-      className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-end justify-content-center"
-      style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1050 }}
+      className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
+      style={{ backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1060 }}
       onClick={onClose}
     >
       <div
-        className="bg-white w-100 p-3 p-md-4 shadow"
+        className="bg-white w-100 shadow d-flex flex-column"
         style={{
           maxWidth: '560px',
-          maxHeight: '85vh',
-          borderTopLeftRadius: '20px',
-          borderTopRightRadius: '20px',
-          overflowY: 'auto',
+          maxHeight: 'min(85dvh, 720px)',
+          borderRadius: '20px',
+          overflow: 'hidden',
           animation: 'cowdiSlideUp 0.22s ease-out',
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+        {/* Header cố định */}
+        <div className="d-flex justify-content-between align-items-center px-3 px-md-4 pt-3 pb-2 border-bottom flex-shrink-0">
           <div className="d-flex align-items-center gap-2">
             <span className="fs-4">💡</span>
             <h3 className="shop-sheet-title mb-0">Cách kiếm tài nguyên</h3>
@@ -37,6 +37,9 @@ export default function HowToEarnSheet({ open, onClose }) {
             ✕
           </button>
         </div>
+
+        {/* Nội dung cuộn bên trong khung */}
+        <div className="px-3 px-md-4 py-3 flex-grow-1" style={{ overflowY: 'auto' }}>
 
         {/* 1. Sữa */}
         <div className="mb-4">
@@ -116,21 +119,27 @@ export default function HowToEarnSheet({ open, onClose }) {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="btn btn-cowdi-primary w-100 py-2 mt-2"
-          onClick={onClose}
-        >
-          Đã hiểu
-        </button>
+        </div>
+
+        {/* Footer cố định */}
+        <div className="px-3 px-md-4 py-3 border-top bg-white flex-shrink-0">
+          <button
+            type="button"
+            className="btn btn-cowdi-primary w-100 py-2"
+            onClick={onClose}
+          >
+            Đã hiểu
+          </button>
+        </div>
       </div>
 
       <style>{`
         @keyframes cowdiSlideUp {
-          from { transform: translateY(100%); }
-          to { transform: translateY(0); }
+          from { transform: translateY(24px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
         }
       `}</style>
-    </div>
+    </div>,
+    document.body
   );
 }

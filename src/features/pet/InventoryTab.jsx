@@ -28,6 +28,7 @@ export default function InventoryTab({ selectedPetId, onSelectPetId }) {
   const [page, setPage] = useState(1);
   const [dressingModalOpen, setDressingModalOpen] = useState(false);
   const [serverOwnedIds, setServerOwnedIds] = useState([]);
+  const [serverCatalog, setServerCatalog] = useState([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -36,8 +37,13 @@ export default function InventoryTab({ selectedPetId, onSelectPetId }) {
         const res = await authFetch('/api/shop/cosmetics');
         if (res.ok && !cancelled) {
           const data = await res.json();
-          if (data.ok && Array.isArray(data.ownedIds)) {
-            setServerOwnedIds(data.ownedIds);
+          if (data.ok) {
+            if (Array.isArray(data.ownedIds)) setServerOwnedIds(data.ownedIds);
+            const mergedServer = [
+              ...(Array.isArray(data.backgrounds) ? data.backgrounds : []),
+              ...(Array.isArray(data.effects) ? data.effects : []),
+            ];
+            if (mergedServer.length > 0) setServerCatalog(mergedServer);
           }
         }
       } catch {
@@ -65,16 +71,30 @@ export default function InventoryTab({ selectedPetId, onSelectPetId }) {
   const species = currentPet ? PET_REGISTRY[currentPet.speciesId] : null;
   const currentEvo = currentPet ? getEvolutionInfo(currentPet.speciesId, currentPet.evolution) : null;
 
-  // Hợp nhất danh mục từ shared/cosmetics-data và SHOP_ITEMS
+  // Hợp nhất danh mục từ DB (/api/shop/cosmetics), shared/cosmetics-data và SHOP_ITEMS
   const combinedCatalog = useMemo(() => {
-    const list = [...ALL_COSMETIC_ITEMS];
+    const seen = new Set();
+    const list = [];
+    for (const itm of serverCatalog) {
+      if (itm?.id && !seen.has(itm.id)) {
+        seen.add(itm.id);
+        list.push(itm);
+      }
+    }
+    for (const itm of ALL_COSMETIC_ITEMS) {
+      if (itm?.id && !seen.has(itm.id)) {
+        seen.add(itm.id);
+        list.push(itm);
+      }
+    }
     for (const itm of SHOP_ITEMS) {
-      if (!COSMETIC_MAP[itm.id]) {
+      if (itm?.id && !seen.has(itm.id)) {
+        seen.add(itm.id);
         list.push(itm);
       }
     }
     return list;
-  }, []);
+  }, [serverCatalog]);
 
   // Lấy danh sách đồ đã sở hữu (hợp nhất server owned_cosmetics + petData.ownedItems + đang mặc)
   const ownedItems = useMemo(() => {
@@ -234,19 +254,23 @@ export default function InventoryTab({ selectedPetId, onSelectPetId }) {
                     )}
                   </div>
 
-                  {/* Icon to rõ */}
+                  {/* Icon / Ảnh nền to rõ */}
                   <div
                     className="rounded-3 d-flex align-items-center justify-content-center mx-auto my-1"
                     style={{
                       width: '54px',
                       height: '54px',
-                      background: item.bgStyle || '#F8F9FA',
+                      background: (item.bgImage || item.imageUrl)
+                        ? `url('${item.bgImage || item.imageUrl}') center / cover no-repeat${item.bgStyle ? `, ${item.bgStyle}` : ''}`
+                        : (item.bgStyle || '#F8F9FA'),
                       backgroundSize: 'cover',
                       backgroundPosition: 'center',
                       border: '1px solid #ECEFF1',
                     }}
                   >
-                    <Emoji e={item.emoji} size={34} />
+                    {!(item.category === 'room' && (item.bgImage || item.imageUrl)) && (
+                      <Emoji e={item.emoji} size={34} />
+                    )}
                   </div>
 
                   {/* Tên chữ to rõ ràng */}

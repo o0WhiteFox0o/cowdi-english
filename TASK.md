@@ -61,6 +61,10 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | D19 | Bot Đấu trường mạnh dần theo bậc: Đồng 60% · Bạc 65% · Vàng 70% · Bạch kim 75% · Kim cương 80% · Cao thủ 85% câu đúng; trận với máy vẫn 50% LP | 28/11/2026 |
 | D20 | Bậc Cao thủ tạm giữ minLp 2000 (xem lại ở P2) | 28/11/2026 |
 | D21 | Mini Games sẽ gộp vào Đấu trường thành chế độ Luyện tập (làm ở P1); trần thưởng Luyện tập giữ 120 Sữa/ngày, tính trên server | 28/11/2026 |
+| D22 | Thưởng Sữa Đấu trường (có vé): +2 Sữa/câu trả lời đúng (sai không cộng); kết thúc trận chỉ người thắng được cộng thêm bonus (+8 Người / +4 Máy), thua/hoà không cộng thêm | 28/11/2026 |
+| D23 | Hotfix Đấu trường (Bước 2.4): Thêm cột `client_request_id VARCHAR(64)` + `UNIQUE (challenger_id, client_request_id)` vào `arena_matches` (`migrate-v2-arena-p0b.sql`) để `/api/arena/match/start` idempotent khi retry | 28/11/2026 |
+| D24 | Cửa hàng v3 (Phần D): Danh mục cửa hàng lưu trong DB (`shop_cosmetics`, `aura_species_overrides`); file `shared/cosmetics-data.js` chỉ còn là dữ liệu seed và fallback | 28/11/2026 |
+| D25 | Đấu trường realtime dùng Socket.IO, 1 tiến trình, REST giữ làm dự phòng; Redis adapter khi cần nhiều tiến trình | 29/11/2026 |
 
 > Khi chốt thêm, thêm dòng D9, D10… và đánh dấu mục tương ứng ở "Cần chốt" là `[x]`.
 
@@ -164,13 +168,13 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 - [ ] Sữa Đấu trường ≈ 10–20% Sữa từ học trên dữ liệu thử (cần chạy Mùa 0 thử nghiệm)
 
 ## GĐ5b — Sửa Đấu trường theo đánh giá tổng thể
-- [ ] P0-1 · Sữa và bài học do server ghi nhận (`EC-01`, `EC-02`)
-- [ ] P0-2 · Vòng đời trận do server quản lý (`AM-08`…`12`)
-- [ ] P0-3 · Client Đấu trường chỉ diễn theo server (`DP-01`…`04`)
-- [ ] P0-4 · Đấu với bạn dùng chung trọng tài (`FR-01`)
-- [ ] P0-5 · Mini Games không tự cấp thưởng (`MG-01`, `MG-03`)
-- [ ] P0-6 · Cập nhật hồ sơ Đấu trường an toàn (`AR-01`)
-- [ ] P0-7 · Bot theo bậc (`AR-02`)
+- [x] P0-1 · Sữa và bài học do server ghi nhận (`EC-01`, `EC-02`) — 2026-11-28 · `6c0f49e`
+- [x] P0-2 · Vòng đời trận do server quản lý (`AM-08`…`12`) — 2026-11-28 · `6731870`
+- [x] P0-3 · Client Đấu trường chỉ diễn theo server (`DP-01`…`04`) — 2026-11-28 · `279251c`
+- [x] P0-4 · Đấu với bạn dùng chung trọng tài (`FR-01`) — 2026-11-28 · `1e3ae60`
+- [x] P0-5 · Mini Games không tự cấp thưởng (`MG-01`, `MG-03`) — 2026-11-28 · `f64565a`
+- [x] P0-6 · Cập nhật hồ sơ Đấu trường an toàn (`AR-01`) — 2026-11-28 · `9aaf78c`
+- [x] P0-7 · Bot theo bậc (`AR-02`) — 2026-11-28 · `09a5ba2`
 - [ ] P1 · Gộp Mini Games vào Đấu trường, chuẩn hoá chấm chính tả, async PvP, sửa bot C1, múi giờ chung, rương 0.5 với máy (chờ làm sau)
 - [ ] P2 · Săn Boss & hệ thống mùa đấu, giảm poll, kết nối lại 20s, Cao thủ Top 100 (chờ làm sau)
 - [ ] P3 · Hạ tầng: Redis, SSE/WebSocket, rate limit đầy đủ, dọn lỗi nhỏ giao diện (chờ làm sau)
@@ -261,6 +265,45 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 ---
 
+## Hotfix Đấu trường (`feat/arena-p0` — Lỗi kết nối Đấu trường 28/11)
+
+> Nguồn: [PROMPT-ANTIGRAVITY-SUA-LOI-KET-NOI-DAU-TRUONG.md](docs/01-project-management/PROMPT-ANTIGRAVITY-SUA-LOI-KET-NOI-DAU-TRUONG.md)
+
+- [x] Bước 5 — Giảm polling (`usePoll` setTimeout nối tiếp + backoff + pause khi tab ẩn, `incoming` 5s chỉ ở lobby, sync phòng bạn bè 1,2s qua ref + `?since=<version>` trả `204`, tách vòng chờ/sync/nộp bài) — 2026-11-28
+- [x] Bước 1 — Client không che giấu lỗi (`safeJson`, tách try/catch mạng vs dựng trận, retry 3 lần `/answer` & `/finish`, `clientRequestId` cho `/match/start`, chặn bấm Ghép cặp 2 lần) — 2026-11-28
+- [x] Bước 6 — Chống deploy thiếu file (`scripts/verify-deploy.mjs` + nhắc trong `deploy.ps1`) — 2026-11-28
+- [x] Bước 2 — Server luôn trả JSON & không chết im lặng (404 JSON `/api/*`, error middleware JSON, `unhandledRejection`/`uncaughtException`, bỏ lặp `startArenaCleanupJob()`, migration `migrate-v2-arena-p0b.sql` idempotency `client_request_id`, bulk `INSERT` câu hỏi, `database.js` `connectTimeout`/`enableKeepAlive`) — 2026-11-28
+- [x] Bước 3 — Sửa lệch múi giờ job dọn trận (`NOW()` → `UTC_TIMESTAMP()` ở `cleanupExpiredArenaMatches` + test `deadline_at = now + 5 phút`) — 2026-11-28
+- [x] Bước 4 — Health check sâu (`GET /health` kiểm DB `SELECT 1` timeout 2s, `uptimeSec`, `rssMB`) + log 1 dòng request `/api/arena/*` lỗi — 2026-11-28
+- [ ] P1 (ghi nhận từ Bước 5) — Chuyển sang SSE `/api/arena/stream` thay cho polling
+
+---
+
+## Realtime Đấu trường (`feat/arena-p0` — Socket.IO)
+
+> Nguồn: [PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md](docs/01-project-management/PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md)
+
+- [x] Bước 1 — Hạ tầng Socket.IO (`socket.io@^4`, `socket.io-client@^4`, `server/realtime/*`, `src/lib/realtime.js`, `/health`, `nginx-spa.conf`, `GDE-DEPLOY-PRODUCTION-v1.0.md`) — 2026-11-29 · feat/arena-p0
+- [x] Bước 2 — Lời mời và hiện diện (bỏ poll `incoming` 2s, `invite:new/closed/list`, `presence:online/offline` debounce 10s) — 2026-11-29 · feat/arena-p0
+- [x] Bước 3 — Hàng đợi ghép Xếp hạng (bỏ poll `/matchmake`, `matchmaking:join/leave/matched/timeout/stats`) — 2026-11-29 · feat/arena-p0
+- [x] Bước 4 — Phòng đấu 2 người (bỏ poll 800ms, `room:join/state/question/answer/progress/round/result`, giữ chỗ 20s) — 2026-11-29 · feat/arena-p0
+- [x] Bước 5 — Dọn polling cũ và chạy dự phòng (xoá polling, fallback `GET /friend-room/:id` khi offline > 15s) — 2026-11-29 · feat/arena-p0
+- [x] Bước 6 — Kiểm thử tải và kiểm thử nghiệp vụ (`scripts/load-test-realtime.mjs` 300 socket, `server/tests/realtime.test.mjs`) — 2026-11-29 · feat/arena-p0
+- [x] Bước 7 — Ghi tài liệu (quyết định mới, cập nhật `PROC-ARENA-MATCHMAKING-v1.1.md`, `TASK.md`, lệnh deploy) — 2026-11-29 · feat/arena-p0
+
+---
+
+## Cửa hàng v3 (`feat/arena-p0` — Lưới 2 hàng, ảnh nền thật, hào quang sau pet, Admin)
+
+> Nguồn: [PROMPT-ANTIGRAVITY-CUA-HANG-V3-ADMIN-HAO-QUANG.md](docs/01-project-management/PROMPT-ANTIGRAVITY-CUA-HANG-V3-ADMIN-HAO-QUANG.md)
+
+- [x] Phần A — Lưới 2 hàng + phân trang (`matchMedia` 4/3/2 cột, `PAGE_SIZE = columns * 2`, phân trang dưới lưới cho cả Nền & Hào quang, chiều cao thẻ cố định) — 2026-11-28
+- [x] Phần B — Thẻ Nền hiển thị ảnh nền thật (4:3, bỏ icon nhỏ, dùng `bgImage` / `bgStyle`), tab Hào quang icon 48px không khung trắng — 2026-11-28
+- [x] Phần C — Hào quang nằm sau con pet (`PetAura`, cấu hình 15 hào quang, ghi đè theo loài/cấp, dùng mọi nơi, tôn trọng `prefers-reduced-motion`) — 2026-11-28
+- [x] Phần D — Admin quản lý vật phẩm cửa hàng (migration `migrate-v3-shop-catalog.sql`, API shop/admin từ DB + cache 60s, tab Cửa hàng Admin + trình căn hào quang) — 2026-11-28
+
+---
+
 ## Vấn đề đang chặn
 | Ngày | GĐ | Vấn đề | Cần ai quyết | Trạng thái |
 |---|---|---|---|---|
@@ -271,6 +314,18 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 
 | Ngày | GĐ | Việc đã làm | Commit | Ghi chú |
 |---|---|---|---|---|
+| 2026-11-29 | Realtime Đấu trường (Bước 7) | Hoàn tất Bước 7 (chốt trọn bộ Bước 1→7 Socket.IO Đấu trường): ghi quyết định `D25` vào `TASK.md`, cập nhật `PROC-ARENA-MATCHMAKING-v1.1.md` (AM-03/05/07), tổng hợp lệnh deploy (`npm install --omit=dev`, Nginx `/socket.io/`, WAF whitelist, `verify-deploy`, restart) | `feat/arena-p0` | Toàn bộ 7 bước Realtime Đấu trường đã hoàn tất; `build` + test server pass |
+| 2026-11-29 | Realtime Đấu trường (Bước 6) | Tạo `server/tests/realtime.test.mjs` (token sai, rate limit, matchmaking timeout, thưởng 1 lần) & `scripts/load-test-realtime.mjs` (mặc định `http://localhost:3001`, chặn `cowdi.net` nếu thiếu `--i-know-production`); chạy tải 300 socket / 100 lobby / 50 cặp 10 câu | `feat/arena-p0` | Load test đạt chuẩn (RSS +72MB, p95=35.26ms, 0 lỗi, 0 lệch); 100% test realtime + Đấu trường & `build` pass |
+| 2026-11-29 | Realtime Đấu trường (Bước 5) | Dọn polling cũ & thêm REST dự phòng: `invites.js` + `arena-manager.js` phát `invite:status` cho bên mời; `DuelPage.jsx` bỏ vòng poll chờ bạn đồng ý khi socket online, dùng `useRealtimeDegraded(15000)` hiện cảnh báo `"Mất kết nối thời gian thực, đang thử lại…"` & bật fallback `usePoll(syncLiveFriendRoom)` 5s có backoff, tự `room:join` lại khi socket kết nối lại; ghi chú REST dự phòng trong `server/routes/arena.js` | `feat/arena-p0` | `npm run build` pass; 33/33 test Đấu trường + phòng realtime pass |
+| 2026-11-29 | Realtime Đấu trường (Bước 4) | Chuyển phòng đấu 2 người sang Socket.IO: thêm helper `ticketsEnforced()` (`shared/game-config.js`) thay mọi chỗ check `ENFORCE_TICKETS`; trừ vé ngay lúc bắt đầu phòng (`chargeFriendRoomTickets` `INSERT IGNORE` `ref_id=roomId:userId`, bỏ trừ khi nộp/forfeit); `server/realtime/friend-room.js` (đồng hồ 15s trên server, chống chấm 2 lần, `room:round` < 1KB, `room:fx` volatile, giữ chỗ 20s `room:opponent_reconnecting` -> `forfeitFriendRoom`); `matchmaking:stats` chỉ gửi room `lobby:arena`; `DuelPage.jsx` nghe `room:*` & `lobby:join/leave`; thêm `server/tests/realtime-room.test.mjs` | `feat/arena-p0` | `npm run build` pass; 33/33 test Đấu trường + phòng realtime pass |
+| 2026-11-29 | Realtime Đấu trường (Bước 3) | Chuyển hàng đợi ghép Xếp hạng sang Socket.IO: `shared/game-config.js` (`MATCHMAKING_WAIT_MS: 15000`); `arena-manager.js` (`createMatchedFriendRoom`); `server/realtime/matchmaking.js` (1 mục/user chống đa tab `already_queued`, vòng quét chung 1s + quét ngay khi vào, ưu tiên ghép trước timeout chống race 15s, xoá ngay khi `leave`/`disconnect`, `matchmaking:stats` mỗi 5s); `DuelPage.jsx` bỏ poll `/matchmake`, hiện số người đang tìm trận | `feat/arena-p0` | `npm run build` pass; 31/31 test Đấu trường pass |
+| 2026-11-29 | Realtime Đấu trường (Bước 2) | Chuyển lời mời thách đấu & hiện diện sang Socket.IO: `invites.js` (`invite:list/new/closed/sync`) nối hook từ `arena-manager.js`; `presence.js` (`presence:online/offline/snapshot/list`, debounce 10s, chỉ gửi cho bạn bè qua `getAcceptedFriendIds`); bỏ `usePoll` `incoming` trong `FriendDuelInviteBanner.jsx` & `DuelPage.jsx`, thêm chấm xanh bạn bè online | `feat/arena-p0` | `npm run build` pass; 31/31 test Đấu trường pass |
+| 2026-11-29 | Realtime Đấu trường (Bước 1) | Dựng hạ tầng Socket.IO: cài `socket.io@^4` & `socket.io-client@^4`; tạo `server/realtime/index.js` (handshake JWT, room `user:{id}`, max 5 socket/user, rate limit 10 ev/s, stats `/health`, khung 4 module); tạo `src/lib/realtime.js` (`getSocket`, `useRealtime`, `useSocketStatus`, ngắt khi tab ẩn > 5 phút); nối `useAuth.jsx` + chấm trạng thái ở `DuelPage.jsx`; cập nhật `nginx-spa.conf` & `GDE-DEPLOY-PRODUCTION-v1.0.md` | `feat/arena-p0` | `npm run build` pass; 108/111 test server pass (31/31 test Đấu trường pass; 3 fail sẵn ở `friends-rewards.test.mjs`) |
+| 2026-11-28 | Cửa hàng v3 (Phần A–D) | Hoàn thành trọn 4 phần Cửa hàng v3: lưới 2 hàng (`matchMedia` 4/3/2 cột, phân trang cố định); thẻ Nền ảnh thật 4:3 bỏ icon nhỏ, Hào quang 48px không khung trắng; `PetAura` lớp `behind`/`front` quanh tâm pet + cấu hình 15 hào quang & override theo loài/cấp; migration `migrate-v3-shop-catalog.sql` + seed, API shop/admin đọc từ DB (cache 60s, giá từ DB, ẩn không xoá cứng), tab Cửa hàng Admin (`AdminShopManager`) + trình căn hào quang kéo thả & xem 6 pet; thêm quyết định D24 & `shop-v3.test.mjs` | `feat/arena-p0` | `shop-v3` + `cosmetics-v2` + `arena-hotfix` + `build` pass |
+|---|---|---|---|---|
+| 2026-11-28 | Hotfix Đấu trường (5→1→6→2→3→4) | Sửa lỗi kết nối Đấu trường trên `feat/arena-p0`: `usePoll` (backoff, pause khi ẩn tab, `incoming` 5s, `friend-room` 1.2s + `?since=` `204`); `safeJson` + tách try/catch mạng vs UI + retry 3 lần `/answer`/`/finish` + `clientRequestId` `/match/start`; `scripts/verify-deploy.mjs` + nhắc trong `deploy.ps1`; 404/error JSON `/api/*`, `unhandledRejection`/`uncaughtException`, bỏ lặp `startArenaCleanupJob()`, migration `migrate-v2-arena-p0b.sql` (`D23`), bulk `INSERT` câu hỏi, `database.js` keep-alive; `UTC_TIMESTAMP()` cho `cleanupExpiredArenaMatches`; `GET /health` sâu + log lỗi `/api/arena/*` | `feat/arena-p0` | 31/31 test Đấu trường + `verify-deploy` + `build` pass |
+|---|---|---|---|---|
+| 2026-11-28 | GĐ5b — Đấu trường P0 | Hoàn thành trọn Đợt P0 ("server là trọng tài", P0-1…P0-7) trên `feat/arena-p0`: bỏ `totalXP` khỏi `PUT /progress`, thêm `POST /lessons/:id/complete`, `POST /units/:id/checkpoint`, `POST /rewards/claim`, migration `migration_p0` bảo toàn số dư; vòng đời trận `start/answer/finish` (`410 Gone` cho `/submit`), rate limit, job dọn trận quá hạn; `DuelPage` & `MiniGamePage` diễn theo server (trần 120 Sữa/ngày); chấm phòng bạn trên server (`FR-01`); khoá `FOR UPDATE` (`AR-01`); bot theo bậc (`AR-02`); thêm 10 test `arena-p0.test.mjs` | `feat/arena-p0` | 10/10 test P0 + 15/15 arena-v2 + build pass |
 | 2026-11-27 | GĐ6 — Lõi Gacha & Quay khởi đầu | Triển khai GĐ6 trên `feat/gacha-core-invite`: thêm `GACHA_CONFIG` & `isPetImageComplete` (`shared/game-config.js`, tự động loại `mushroom` và `bun` thiếu 5/5 ảnh khỏi mọi bể quay); tạo `migrate-v2-gacha.sql`, `gacha-manager.js`, `routes/gacha.js` (`/api/gacha/info`, `/buy-ticket` 50 Gem, `/pull` 67/22/8/3, lịch sử 100 lượt), cập nhật `invites.js` (`starterChoice`: Cowdi + Khăn Bạn Đầu Tiên hoặc Quay khởi đầu 50/30/13/5/2); cập nhật `usePet.jsx`, `InvitePage.jsx`, tạo `GachaPage.jsx` (`/gacha`) + nút từ `ShopPage.jsx`; thêm 4 test `gacha-v2.test.mjs` | `feat/gacha-core-invite` | 207/207 test pass, build + prebuild pass |
 | 2026-11-27 | GĐ5 — Đấu trường Mobile & Skill UI | Nâng cấp khung combat Đấu trường (`arena.css`, `DuelPage.jsx`): hiển thị chip Skill & tiến trình trigger trên HUD 2 bên, đồng bộ hiệu ứng/bong bóng skill nổi trên thanh HP (`z-index: 45`, không bị che), tách khoảng cách 2 pet & HUD trên di động, đưa màn hình chọn đáp án (lưới 2×2) và màn hình Tổng hợp kết quả gọn trong 1 màn hình | `371bcdc` | 203/203 test pass, build + prebuild pass |
 | 2026-11-27 | GĐ5 & UX Lộ trình / Art | Vá lỗi SQL `LIMIT ?` (`friends-manager.js`) & tạo bảng `pet_rigs`/`pet_motion_*`; lập danh mục [REG-PRACTICE-CARD-ARTWORK.md](docs/05-implementation/REG-PRACTICE-CARD-ARTWORK.md) (+ CSV) & thay 34 ảnh card (`PracticePage`, `MiniGamePage`, `topics`) + 10 icon Unit (`Icon.jsx`); cải tiến Lộ trình học (`path.js`, `LearningPathPage.jsx`, `path.css`: mở khoá & đánh dấu hoàn thành các Unit trước Unit đang học, đặt con bò đúng bài tiếp theo, hiệu ứng thu gọn/mở rộng mượt bằng CSS Grid) | `feat/arena` | 203/203 test pass, build + prebuild pass |

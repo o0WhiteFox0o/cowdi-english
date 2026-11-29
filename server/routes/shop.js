@@ -129,15 +129,18 @@ router.post('/set-clock', requireAuth, async (req, res) => {
 // ── GET /api/shop/cosmetics – Lấy danh mục đồ trang trí & trạng thái sở hữu ──
 router.get('/cosmetics', requireAuth, async (req, res) => {
   try {
-    const userCosmetics = await getUserCosmetics(req.user.id);
-    const wallet = await getWallet(req.user.id);
+    const [catalog, wallet] = await Promise.all([
+      getCosmeticsCatalog(req.user.id),
+      getWallet(req.user.id),
+    ]);
     res.json({
       ok: true,
-      backgrounds: BACKGROUND_ITEMS,
-      effects: EFFECT_ITEMS,
-      rarities: COSMETIC_RARITIES,
-      ownedIds: userCosmetics.ownedIds,
-      userStats: userCosmetics.userStats,
+      backgrounds: catalog.backgrounds,
+      effects: catalog.effects,
+      auraOverrides: catalog.auraOverrides,
+      rarities: catalog.rarities,
+      ownedIds: catalog.ownedIds,
+      userStats: catalog.userStats,
       wallet,
     });
   } catch (err) {

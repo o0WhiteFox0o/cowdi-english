@@ -166,7 +166,7 @@ const PetContext = createContext(null);
 
 export function PetProvider({ children }) {
   const { user, authFetch } = useAuth();
-  const { userData, addXP } = useUser();
+  const { userData, addXP, claimServerReward } = useUser();
   const location = useLocation();
   const navigate = useNavigate();
   const [petData, setPetData] = useState(() => ensureInitialPet(loadPetData(user?.id || null), { allowCreate: !user }));
@@ -641,35 +641,47 @@ export function PetProvider({ children }) {
       const completed = [...prev.dailyQuests.completed, questId];
       const bonus = completed.length === DAILY_QUESTS.length ? 75 : 0; // hoàn thành cả 3 nhiệm vụ ngày = 75 Sữa (D12)
       const milkReward = (quest.reward || 30) + bonus;
-      if (typeof addXP === 'function') addXP(milkReward);
+      if (user && typeof claimServerReward === 'function') {
+        claimServerReward('daily_quest', questId, { questId, reward: milkReward });
+      } else if (typeof addXP === 'function') {
+        addXP(milkReward);
+      }
       return {
         ...prev,
         dailyQuests: { ...prev.dailyQuests, completed },
       };
     });
-  }, [userData, addXP]);
+  }, [user, userData, addXP, claimServerReward]);
 
   // ── Check pet achievements ───────────────────────────────────────────────
   const checkPetAchievements = useCallback(() => {
     setPetData((prev) => {
       const newAch = [...prev.petAchievements];
+      const newlyUnlocked = [];
       let changed = false;
       let milkToAdd = 0;
       for (const ach of PET_ACHIEVEMENTS) {
         if (!newAch.includes(ach.id) && ach.check(userData, prev)) {
           newAch.push(ach.id);
+          newlyUnlocked.push(ach.id);
           milkToAdd += 90; // 90 Sữa per achievement (D12)
           changed = true;
         }
       }
       if (!changed) return prev;
-      if (milkToAdd > 0 && typeof addXP === 'function') addXP(milkToAdd);
+      if (user && typeof claimServerReward === 'function') {
+        for (const achId of newlyUnlocked) {
+          claimServerReward('achievement', achId, { achId });
+        }
+      } else if (milkToAdd > 0 && typeof addXP === 'function') {
+        addXP(milkToAdd);
+      }
       return {
         ...prev,
         petAchievements: newAch,
       };
     });
-  }, [userData, addXP]);
+  }, [user, userData, addXP, claimServerReward]);
 
   // Check achievements on data changes
   useEffect(() => {

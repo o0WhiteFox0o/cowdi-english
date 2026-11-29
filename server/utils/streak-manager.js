@@ -286,12 +286,16 @@ export async function recordActivity(userId, {
           clockBonusMilk = Math.max(1, Math.round(baseMilkEarned * KEEP_RHYTHM_ITEMS.clock.bonusMilkPercent));
           todayClockBonusLessons += 1;
 
-          // Ghi nhận thưởng Sữa vào ledger
+          // Ghi nhận thưởng Sữa vào ledger & đồng bộ total_xp
           const bonusRef = `${todayStr}_lesson_${todayClockBonusLessons}`;
           await conn.execute(
-            `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+            `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
              VALUES (?, 'milk', ?, 'clock_bonus', ?)`,
             [userId, clockBonusMilk, bonusRef]
+          );
+          await conn.execute(
+            'UPDATE user_progress SET total_xp = COALESCE(total_xp, 0) + ? WHERE user_id = ?',
+            [clockBonusMilk, userId]
           );
 
           await conn.execute(
@@ -351,11 +355,15 @@ export async function recordActivity(userId, {
           newStatus = 'completed';
           payoutAmount = Math.round(activeContract.deposit_amount * (KEEP_RHYTHM_ITEMS.contract.rewardMultiplier || 1.5));
 
-          // Ghi nhận trả thưởng qua wallet_ledger
+          // Ghi nhận trả thưởng qua wallet_ledger & đồng bộ total_xp
           await conn.execute(
-            `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+            `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
              VALUES (?, 'milk', ?, 'contract_payout', ?)`,
             [userId, payoutAmount, String(activeContract.id)]
+          );
+          await conn.execute(
+            'UPDATE user_progress SET total_xp = COALESCE(total_xp, 0) + ? WHERE user_id = ?',
+            [payoutAmount, userId]
           );
         }
 

@@ -230,6 +230,14 @@ function createRewardsFakeDb({ users = [], invites = [] } = {}) {
         return [state.cosmetics.filter((c) => c.user_id === uid && c.category === 'title')];
       }
 
+      // P0 (grantMilkLedger): Sữa thưởng ghi ledger và đồng bộ total_xp
+      if (/^UPDATE user_progress SET total_xp = COALESCE\(total_xp, 0\) \+ \? WHERE user_id = \?/i.test(q)) {
+        const [amount, uid] = params;
+        state.totalXp = state.totalXp || {};
+        state.totalXp[uid] = (state.totalXp[uid] || 0) + Number(amount || 0);
+        return [{ affectedRows: 1 }];
+      }
+
       throw new Error(`Unhandled SQL in rewards fake DB: ${q}`);
     },
   };

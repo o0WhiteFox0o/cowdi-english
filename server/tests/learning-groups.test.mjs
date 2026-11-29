@@ -37,12 +37,13 @@ function createWalletFakeDb({ usersProgress = [] } = {}) {
         return [[{ total_xp: u?.total_xp || 0 }]];
       }
 
-      if (/^SELECT currency, SUM\(amount\) AS total FROM wallet_ledger/i.test(q)) {
+      if (/^SELECT currency, SUM\(.*\) AS total FROM wallet_ledger/i.test(q)) {
         const uid = params[0];
         const sums = {};
         for (const r of ledger) {
           if (r.user_id !== uid) continue;
-          sums[r.currency] = (sums[r.currency] || 0) + r.amount;
+          const val = (r.currency === 'milk' && r.amount >= 0) ? 0 : r.amount;
+          sums[r.currency] = (sums[r.currency] || 0) + val;
         }
         return [Object.entries(sums).map(([currency, total]) => ({ currency, total }))];
       }

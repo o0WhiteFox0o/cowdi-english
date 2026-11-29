@@ -1,22 +1,25 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useCallback, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { usePet } from '../../hooks/usePet';
+import { useRealtime } from '../../lib/realtime';
 import { PET_REGISTRY } from '../../data/pets';
 
 /**
  * Banner thông báo lời mời thách đấu bạn bè (toàn app).
- * Poll nhẹ mỗi 4 giây khi người dùng đã đăng nhập.
+ * Nhận sự kiện realtime qua Socket.IO (chỉ gọi REST 1 lần khi mount / resync để đồng bộ).
  */
 export default function FriendDuelInviteBanner() {
   const { user, token, authFetch } = useAuth();
   const { petData } = usePet();
   const navigate = useNavigate();
+  const location = useLocation();
   const [invites, setInvites] = useState([]);
   const [busyId, setBusyId] = useState(null);
+  const onDuelPage = location.pathname.startsWith('/duel');
 
   const loadIncoming = useCallback(async () => {
-    if (!token || !user) return;
+    if (!token || !user || onDuelPage) return;
     try {
       const res = await authFetch('/api/arena/friend-room/incoming');
       if (!res.ok) return;
@@ -25,19 +28,41 @@ export default function FriendDuelInviteBanner() {
         setInvites(data.rooms);
       }
     } catch { /* ignore */ }
-  }, [token, user, authFetch]);
+  }, [token, user, onDuelPage, authFetch]);
 
   useEffect(() => {
-    if (!token || !user) {
+    if (!token || !user || onDuelPage) {
       setInvites([]);
       return undefined;
     }
     loadIncoming();
-    const timer = setInterval(loadIncoming, 2000);
-    return () => clearInterval(timer);
-  }, [token, user, loadIncoming]);
+    const onResync = () => loadIncoming();
+    window.addEventListener('cowdi:realtime-resync', onResync);
+    return () => window.removeEventListener('cowdi:realtime-resync', onResync);
+  }, [token, user, onDuelPage, loadIncoming]);
 
-  if (!token || !user || invites.length === 0) return null;
+  useRealtime('invite:list', (payload) => {
+    if (!token || !user || onDuelPage) return;
+    if (Array.isArray(payload?.rooms)) {
+      setInvites(payload.rooms);
+    }
+  });
+
+  useRealtime('invite:new', (inv) => {
+    if (!token || !user || onDuelPage || !inv?.roomId) return;
+    setInvites((prev) => {
+      if (prev.some((x) => x.roomId === inv.roomId)) return prev;
+      return [inv, ...prev];
+    });
+  });
+
+  useRealtime('invite:closed', (payload) => {
+    const rid = payload?.roomId;
+    if (!rid) return;
+    setInvites((prev) => prev.filter((x) => x.roomId !== rid));
+  });
+
+  if (!token || !user || onDuelPage || invites.length === 0) return null;
 
   const inv = invites[0];
   const pet = petData?.collection?.[petData?.activePetId];

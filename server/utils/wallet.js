@@ -96,7 +96,8 @@ export async function getWallet(userId, db = pool) {
   const totalXp = progressRow ? Number(progressRow.total_xp || 0) : 0;
 
   const [ledgerRows] = await db.execute(
-    `SELECT currency, SUM(amount) AS total
+    `SELECT currency,
+            SUM(CASE WHEN currency = 'milk' AND amount >= 0 THEN 0 ELSE amount END) AS total
      FROM wallet_ledger
      WHERE user_id = ?
      GROUP BY currency`,
@@ -125,6 +126,31 @@ export async function getWallet(userId, db = pool) {
   balances.milk = Math.max(0, totalXp + milkDelta);
 
   return balances;
+}
+
+/**
+ * Cộng Sữa dương qua wallet_ledger (chống trùng theo uq_grant) và đồng bộ user_progress.total_xp
+ * trong cùng transaction/connection.
+ */
+export async function grantMilkLedger(userId, amount, reason, refId, db = pool) {
+  const amt = Math.round(Number(amount) || 0);
+  if (amt <= 0) return { inserted: false, amount: 0 };
+
+  const [ins] = await db.execute(
+    `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+     VALUES (?, 'milk', ?, ?, ?)`,
+    [userId, amt, reason, refId]
+  );
+  const inserted = ins?.affectedRows === 1;
+  if (inserted) {
+    await db.execute(
+      `INSERT INTO user_progress (user_id, total_xp, available_xp)
+       VALUES (?, ?, 0)
+       ON DUPLICATE KEY UPDATE total_xp = COALESCE(total_xp, 0) + VALUES(total_xp)`,
+      [userId, amt]
+    );
+  }
+  return { inserted, amount: inserted ? amt : 0 };
 }
 
 /**

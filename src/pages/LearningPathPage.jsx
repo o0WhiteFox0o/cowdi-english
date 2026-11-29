@@ -45,8 +45,9 @@ const UNIT_ICONS = ['blocks', 'chat', 'sprout', 'leaf', 'tree', 'clover', 'star'
 export default function LearningPathPage() {
   useSEO(SEO_CONFIGS['/learning-path']);
   const navigate = useNavigate();
-  const { userData, addXP, incrementQuizzes, saveCheckpointScore, setLearningGroup, recordQuestionResult, refreshWallet } = useUser();
+  const { userData, addXP, incrementQuizzes, saveCheckpointScore, setLearningGroup, recordQuestionResult, refreshWallet, completeCheckpointServer } = useUser();
   const cpRunSetRef = useRef(new Set());
+  const cpAnswersRef = useRef([]);
   const { getActivePetWithDecay } = usePet();
   const { register, dispatch } = usePetDirector();
   const showToast = useToast();
@@ -271,6 +272,7 @@ export default function LearningPathPage() {
       return;
     }
     cpRunSetRef.current = new Set();
+    cpAnswersRef.current = [];
     setTestUnit(unit);
     setTestQuestions(qs);
     setTestIdx(0);
@@ -301,11 +303,21 @@ export default function LearningPathPage() {
 
       const base = currentScore * 10 + (passed && !alreadyPassedReal ? 80 : 0) + (ratio >= 1 ? 20 : 0);
       const xp = alreadyPassedReal ? Math.max(5, Math.round(base / 3)) : base;
-      addXP(xp);
       incrementQuizzes(ratio >= 1);
       setTestFinished(true);
-      if (typeof refreshWallet === 'function') {
-        refreshWallet();
+      if (typeof completeCheckpointServer === 'function') {
+        completeCheckpointServer(testUnit.id, {
+          answers: cpAnswersRef.current,
+          groupId: pathGroup.id,
+        }).then((res) => {
+          if (!res) {
+            addXP(xp);
+            if (typeof refreshWallet === 'function') refreshWallet();
+          }
+        });
+      } else {
+        addXP(xp);
+        if (typeof refreshWallet === 'function') refreshWallet();
       }
       const passPct = Math.round(cpRules.passRate * 100);
       showToast(
@@ -334,6 +346,12 @@ export default function LearningPathPage() {
     if (testAnswered !== null) return;
     setTestAnswered(idx);
     const q = testQuestions[testIdx];
+    cpAnswersRef.current[testIdx] = {
+      question: q.question,
+      word: q.targetWords?.[0] || null,
+      choice: idx,
+      choiceText: q.options?.[idx],
+    };
     const ok = idx === q.correct;
     recordQuestionResult(q, ok, cpRunSetRef.current, pathGroup.rules);
     const nextScore = ok ? testScore + 1 : testScore;

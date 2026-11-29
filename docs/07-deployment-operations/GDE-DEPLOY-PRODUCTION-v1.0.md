@@ -97,8 +97,14 @@ node ../scripts/run-friends-migration.js
   ```
   Log phải hiển thị `✅ Database kết nối thành công` và không có lỗi khởi động.
 
-### Bước 4 — Kiểm tra cấu hình Nginx
-Đảm bảo file cấu hình site trong aaPanel giữ nguyên các khối `location ^~ /api/`, `location ^~ /i/` (OG thẻ mời cho Zalo/FB) và `location /auth/` từ [nginx-spa.conf](../../nginx-spa.conf) để URL ảnh động và đường dẫn thiệp mời `/i/:code` được chuyển đúng về Node backend thay vì rơi vào rule file tĩnh / SPA fallback.
+### Bước 4 — Kiểm tra cấu hình Nginx & Socket.IO
+Đảm bảo file cấu hình site trong aaPanel giữ nguyên các khối `location ^~ /socket.io/` (đặt **trước** `location ^~ /api/`), `location ^~ /api/`, `location ^~ /i/` (OG thẻ mời cho Zalo/FB) và `location /auth/` từ [nginx-spa.conf](../../nginx-spa.conf) để WebSocket `/socket.io/` và URL ảnh động / thiệp mời được chuyển đúng về Node backend.
+- Nếu aaPanel bật **Nginx WAF** (chống CC): thêm `/socket.io/` vào **danh sách trắng (URL Whitelist)** của Nginx WAF để tránh bị chặn/trả mã 444 khi mở kết nối WebSocket.
+- Kiểm tra nhanh từ terminal:
+  ```bash
+  curl -i "https://cowdi.net/socket.io/?EIO=4&transport=polling"
+  # Kết quả đúng: HTTP 200 kèm payload bắt đầu bằng 0{"sid":...
+  ```
 
 ---
 
