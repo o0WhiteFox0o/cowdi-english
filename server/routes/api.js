@@ -20,6 +20,7 @@ import { getUserStreakState, recordActivity } from '../utils/streak-manager.js';
 import { processInviteActivationReward, releaseDeferredTicketsForMonth } from '../utils/invite-rewards.js';
 import { ensureFriendCode, getFriendshipStatus, computeDuelLeaguePointDelta } from '../utils/friends-manager.js';
 import { validateNickname } from '../../shared/friends.js';
+import { filterLockedStarterCowdi, protectServerGrantedPets } from '../utils/invite-claims.js';
 
 const router = express.Router();
 
@@ -658,6 +659,19 @@ router.put('/pet-data', requireAuth, async (req, res) => {
     if (oldRow?.pet_data) {
       oldData = typeof oldRow.pet_data === 'string' ? JSON.parse(oldRow.pet_data) : oldRow.pet_data;
     }
+
+    // GEMINI-INVITE-STARTER-FIX §3.3: đã chọn Quay ⇒ không nhận lại Cowdi cũ từ localStorage
+    let starterLocked = null;
+    try {
+      const [[lockRow]] = await pool.execute(
+        'SELECT starter_locked FROM user_progress WHERE user_id = ?',
+        [req.user.id]
+      );
+      starterLocked = lockRow?.starter_locked || null;
+    } catch { /* cột chưa có (chưa chạy ensure schema) */ }
+    filterLockedStarterCowdi(clean, oldData, starterLocked);
+    // Không cho client xoá trắng bộ sưu tập / làm mất pet quay khởi đầu do server cấp
+    protectServerGrantedPets(clean, oldData);
 
     if (clean.collection && typeof clean.collection === 'object') {
       for (const [id, pet] of Object.entries(clean.collection)) {

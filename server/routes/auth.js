@@ -2,19 +2,22 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import passport from '../config/passport.js';
 import pool from '../config/database.js';
+import { sanitizeInviteCode, encodeOAuthState, decodeOAuthState } from '../utils/oauth-invite-state.js';
 
 const router = express.Router();
 const FRONTEND = process.env.FRONTEND_URL || 'http://localhost:5173';
 
 // ── Bước 1: Redirect người dùng tới Google ──────────────────────────────────
 // Frontend gọi: window.location.href = 'http://localhost:3001/auth/google'
-router.get(
-  '/google',
+// Mã mời (nếu có) đi theo tham số `state` của Google OAuth để không mất khi
+// người dùng đổi trình duyệt / localStorage bị xoá (GEMINI-INVITE-STARTER-FIX N4).
+router.get('/google', (req, res, next) => {
   passport.authenticate('google', {
     scope: ['profile', 'email'],
     prompt: 'select_account', // luôn hiện màn hình chọn tài khoản
-  })
-);
+    state: encodeOAuthState(req.query.invite),
+  })(req, res, next);
+});
 
 // ── Bước 2: Google redirect về đây sau khi user đồng ý ──────────────────────
 router.get(
@@ -34,8 +37,10 @@ router.get(
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 
-    // Redirect về frontend với token
-    res.redirect(`${FRONTEND}/auth-callback?token=${token}`);
+    // Redirect về frontend với token (+ mã mời nếu có trong state)
+    const invite = decodeOAuthState(req.query.state);
+    const inviteParam = invite ? `&invite=${invite}` : '';
+    res.redirect(`${FRONTEND}/auth-callback?token=${token}${inviteParam}`);
   }
 );
 
@@ -90,7 +95,8 @@ if (process.env.NODE_ENV !== 'production' && process.env.ENABLE_DEV_LOGIN === 't
         { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
       );
 
-      res.redirect(`${FRONTEND}/auth-callback?token=${token}`);
+      const invite = sanitizeInviteCode(req.query.invite);
+      res.redirect(`${FRONTEND}/auth-callback?token=${token}${invite ? `&invite=${invite}` : ''}`);
     } catch (err) {
       console.error('GET /auth/dev-login error:', err);
       res.status(500).json({ error: 'Lỗi đăng nhập dev.' });

@@ -13,6 +13,8 @@
 
 Khi tài liệu này đoán sai so với code thật, **theo code thật** và ghi lại trong mô tả PR.
 
+> **Cập nhật 2026-11-29 · Sonny + Claude Code:** sửa luồng mời bạn — mã mời cá nhân dùng nhiều lần, bảng `invite_claims`, mọi QR/link của người mời đều cho người mới chọn Cowdi hoặc Quay pet khởi đầu (đổi BR-05). Xem [RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29](../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md).
+
 ---
 
 ## 1. Giới thiệu
@@ -162,7 +164,7 @@ Khách (chưa đăng nhập), Người dùng, Hệ thống (server), Quản tr�
 | BR-02 | Thưởng khi học thật: người gửi **+3 Gem** (`reason='invite_activated'`, `ref_id=<code>`), tối đa 10 lần/tháng dương lịch; người nhận **+500 Sữa** (`reason='invite_welcome'`, `ref_id=<code>`). |
 | BR-03 | Mốc người gửi (số thiệp học thật, trọn đời): 3 → 1 vé gacha + "Người dẫn đường" · 5 → 1 vé · 10 → 2 vé + "Người gieo mầm" · 20 → 2 vé + "Đại sứ Cowdi". `reason='invite_milestone'`, `ref_id='<mốc>'`. |
 | BR-04 | Vé gacha từ mời bạn tối đa **3 vé/tháng dương lịch**; phần vượt dời sang tháng sau (cấp khi người dùng mở app tháng sau). |
-| BR-05 | Giữ giới hạn thiệp: 5/ngày, 20/tuần. Thiệp chỉ dành cho người mới (theo `SDD-GACHA-v2.1.md`). |
+| BR-05 | ~~Giữ giới hạn thiệp: 5/ngày, 20/tuần.~~ **Sửa 2026-11-29 (D1):** không giới hạn số lượt mời; mã mời cá nhân dùng cho nhiều người, không hết hạn (thiệp có lời nhắn 30 ngày). Quà pet khởi đầu chỉ dành cho tài khoản mới = chưa được mời lần nào, 0 bài, tạo ≤ 7 ngày. Giới hạn **thưởng** người mời (BR-02, BR-04) giữ nguyên. Chi tiết: [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0](../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md). |
 | BR-06 | Trận Duel giữa hai bạn không tính league points. |
 | BR-07 | 100 bạn/người; 20 lời mời kết bạn đang chờ; 20 lời mời kết bạn/giờ. |
 | BR-08 | Thông tin bạn bè thấy được: tên hiển thị tài khoản, pet chính, cấp, trang phục, nhóm học, lộ trình, bài/unit đã xong, ngày học gần nhất. Không có email, ảnh Google, ví, điểm bài. |

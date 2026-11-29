@@ -32,7 +32,7 @@
 | `FT-09` | `ECONOMY` | Ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | Trần Trọng Phúc, Sonny | WS-1 (GĐ0–4) | 🚀 GĐ0–4 xong | [CHG-ECONOMY](../01-project-management/changelog/CHG-ECONOMY.md) |
 | `FT-10` | `ARENA` | Đấu trường PvP & Duel | Trần Trọng Phúc, Sonny | WS-1 (GĐ5) | 🟡 Code xong · chờ Mùa 0 thử nghiệm | [CHG-ARENA](../01-project-management/changelog/CHG-ARENA.md) |
 | `FT-11` | `GACHA` | Gacha & quay pet | Trần Trọng Phúc | WS-1 (GĐ6–7) | 🟡 GĐ6 lõi xong · GĐ7 chờ `DEC-03..05` | [CHG-GACHA](../01-project-management/changelog/CHG-GACHA.md) |
-| `FT-12` | `FRIENDS` | Bạn bè, mời bạn, chia sẻ | Sonny | WS-7 | ✅ Xong Bước 0–7 · chờ test Zalo thật (AT-01) | [CHG-FRIENDS](../01-project-management/changelog/CHG-FRIENDS.md) |
+| `FT-12` | `FRIENDS` | Bạn bè, mời bạn, chia sẻ | Sonny | WS-7 | ✅ Xong Bước 0–7 + sửa luồng mời 2026-11-29 · chờ deploy & UAT máy thật | [CHG-FRIENDS](../01-project-management/changelog/CHG-FRIENDS.md) |
 | `FT-13` | `ART` | Mỹ thuật, icon, ảnh minh hoạ | Sonny, Larry Ng | WS-6 | 🟡 Chuẩn xong · đang thay ảnh (170 ảnh P1) | [CHG-ART](../01-project-management/changelog/CHG-ART.md) |
 | `FT-14` | `OPS` | Build, cơ sở dữ liệu, deploy, PWA | Sonny, Trần Trọng Phúc | WS-3 | 🚀 Ổn định · cần cron backup (RK-006) | [CHG-OPS](../01-project-management/changelog/CHG-OPS.md) |
 | `FT-15` | `DOCS` | Tài liệu & quản trị dự án | Sonny, Trần Trọng Phúc | WS-4 | ✅ Tái cấu trúc v2.0 ngày 2026-11-28 | [CHG-DOCS](../01-project-management/changelog/CHG-DOCS.md) |
@@ -112,8 +112,8 @@
 <a id="ft-12"></a>
 ### FT-12 · FRIENDS — Bạn bè, mời bạn & chia sẻ
 - **Là gì:** link mời có ảnh OG riêng `/i/:code`, QR, chống gian lận, thưởng mời bạn, kết bạn, tìm theo email, quét QR, thăm pet, bạn trên lộ trình.
-- **Code chính:** `shared/friends.js`, `server/utils/friends-manager.js`, `server/utils/invite-rewards.js`, `src/pages/FriendsPage.jsx`.
-- **Tài liệu:** Yêu cầu [SRS-FRIENDS-v1.1](../02-requirements/SRS-FRIENDS-v1.1.md) · Khảo sát [RPT-FRIENDS-SURVEY](../05-implementation/RPT-FRIENDS-SURVEY.md) · Kế hoạch [TASK-FRIENDS](../05-implementation/TASK-FRIENDS.md) · Thiết kế cũ [SDD-INVITE-v1.0](../04-design/SDD-INVITE-v1.0.md), [SDD-SHARE-v1.0](../04-design/SDD-SHARE-v1.0.md) · Chiến lược [STRAT-GROWTH-v1.0](../01-project-management/STRAT-GROWTH-v1.0.md), [STRAT-SHARE-TACTICS-v1.0](../01-project-management/STRAT-SHARE-TACTICS-v1.0.md) · Tham khảo [REF-FRIENDS-REFERRAL-PLAN-v0.1](../04-design/economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md)
+- **Code chính:** `shared/friends.js`, `server/utils/friends-manager.js`, `server/utils/invite-rewards.js`, `server/utils/invite-claims.js` (mã mời cá nhân, `invite_claims`, tài khoản mới), `server/routes/starter.js` (pet khởi đầu), `src/pages/InvitePage.jsx`, `src/pages/FriendsPage.jsx`.
+- **Tài liệu:** Yêu cầu [SRS-FRIENDS-v1.1](../02-requirements/SRS-FRIENDS-v1.1.md) · Khảo sát [RPT-FRIENDS-SURVEY](../05-implementation/RPT-FRIENDS-SURVEY.md) · Kế hoạch [TASK-FRIENDS](../05-implementation/TASK-FRIENDS.md) · Thiết kế cũ [SDD-INVITE-v1.0](../04-design/SDD-INVITE-v1.0.md), [SDD-SHARE-v1.0](../04-design/SDD-SHARE-v1.0.md) · Chiến lược [STRAT-GROWTH-v1.0](../01-project-management/STRAT-GROWTH-v1.0.md), [STRAT-SHARE-TACTICS-v1.0](../01-project-management/STRAT-SHARE-TACTICS-v1.0.md) · Tham khảo [REF-FRIENDS-REFERRAL-PLAN-v0.1](../04-design/economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md) · Sửa luồng mời 2026-11-29 [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0](../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md), [RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29](../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md)
 
 <a id="ft-13"></a>
 ### FT-13 · ART — Mỹ thuật, icon & ảnh minh hoạ

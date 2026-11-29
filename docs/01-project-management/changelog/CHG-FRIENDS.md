@@ -12,9 +12,10 @@
 
 | Ngày | Người | Mốc / thay đổi chính | Tài liệu / commit |
 |---|---|---|---|
+| 2026-11-29 | Sonny + Claude Code | **Sửa luồng mời bạn**: mã mời cá nhân dùng nhiều lần (không hết hạn, bỏ giới hạn số lượt), bảng `invite_claims`, mọi QR/link của người mời đều cho người mới chọn 🐮 Cowdi hoặc 🎰 Quay pet, server giữ trạng thái pet khởi đầu (`/api/starter/*`, OAuth `state`), chặn Cowdi quay lại sau khi chọn Quay, giữ trần thưởng người mời | [PROMPT](../../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md), [RPT](../../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) |
 | 2026-11-25 | Sonny | **Phân hệ Bạn bè Bước 0–7**: OG riêng `/i/:code`, QR, chống gian lận, thưởng mời bạn, kết bạn, thăm pet, bạn trên lộ trình, tìm email, quét QR | `2c8174e` → `78ab01b`, [SRS-FRIENDS-v1.1](../../02-requirements/SRS-FRIENDS-v1.1.md) |
 | 2026-05-14 | Sonny | Chức năng chia sẻ (share) & chiến lược tăng trưởng | `1667a23`, [STRAT-GROWTH](../STRAT-GROWTH-v1.0.md) |
-| Kế tiếp | — | Test chia sẻ Zalo thật (AT-01) sau deploy | — |
+| Kế tiếp | — | Deploy bản 2026-11-29 + UAT máy thật T2/T3/T4/T9; test chia sẻ Zalo thật (AT-01) | — |
 
 ## 2. Toàn bộ commit (tự động)
 

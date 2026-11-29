@@ -23,6 +23,7 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | REG | **Danh mục ảnh card Ôn tập, Mini game, chủ đề từ vựng** (+ CSV) | [REG-PRACTICE-CARD-ARTWORK.md](REG-PRACTICE-CARD-ARTWORK.md) · [CSV](REG-PRACTICE-CARD-ARTWORK.csv) | ART | sống | Approved |
 | RPT | Khảo sát code Bước 0 — Bạn bè | [RPT-FRIENDS-SURVEY.md](RPT-FRIENDS-SURVEY.md) | FRIENDS | — | Approved |
 | TASK | **Kế hoạch 8 bước Bạn bè & Thưởng mời bạn** | [TASK-FRIENDS.md](TASK-FRIENDS.md) | FRIENDS | 2.0 | Done (gộp `main`) |
+| PROMPT | **Sửa luồng mời bạn: người mới chọn Cowdi hoặc Quay pet** | [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | FRIENDS, GACHA, PET | 1.0 | Done (2026-11-29) |
 | RPT | Khảo sát code Bước 0 — Pet Director V2 | [RPT-PET-DIRECTOR-SURVEY.md](RPT-PET-DIRECTOR-SURVEY.md) | PET | — | Approved |
 | TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) |
 | RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved |

@@ -115,6 +115,7 @@
 | REG | **Danh mục ảnh card Ôn tập, Mini game, chủ đề từ vựng** (+ CSV) | [REG-PRACTICE-CARD-ARTWORK.md](../05-implementation/REG-PRACTICE-CARD-ARTWORK.md) · [CSV](../05-implementation/REG-PRACTICE-CARD-ARTWORK.csv) | ART | sống | Approved | — |
 | RPT | Khảo sát code Bước 0 — Bạn bè | [RPT-FRIENDS-SURVEY.md](../05-implementation/RPT-FRIENDS-SURVEY.md) | FRIENDS | — | Approved | — |
 | TASK | **Kế hoạch 8 bước Bạn bè & Thưởng mời bạn** | [TASK-FRIENDS.md](../05-implementation/TASK-FRIENDS.md) | FRIENDS | 2.0 | Done (gộp `main`) | — |
+| PROMPT | **Sửa luồng mời bạn: người mới chọn Cowdi hoặc Quay pet** | [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | FRIENDS, GACHA, PET | 1.0 | Done (2026-11-29) | GEMINI-INVITE-STARTER-FIX.md |
 | RPT | Khảo sát code Bước 0 — Pet Director V2 | [RPT-PET-DIRECTOR-SURVEY.md](../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) | PET | — | Approved | — |
 | TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](../05-implementation/TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) | — |
 | RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](../05-implementation/RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved | — |
@@ -149,6 +150,7 @@
 | RPT | Kiểm tra nội dung 206 bài học (+3 bài golden) | [RPT-LESSON-CONTENT-2026-11-24.md](../06-verification-validation/RPT-LESSON-CONTENT-2026-11-24.md) | LESSON | — | Approved | — |
 | RPT | Rà soát ngân hàng câu hỏi (2.829 câu, 0 lỗi cứng) | [RPT-QUESTION-AUDIT-2026-11-26.md](../06-verification-validation/RPT-QUESTION-AUDIT-2026-11-26.md) | QUESTION | — | Approved | — |
 | RPT | Độ phủ dữ liệu Hệ thống Màn học (209 bài) | [RPT-SCREEN-COVERAGE-2026-11-27.md](../06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md) | SCREEN | — | Approved | — |
+| RPT | **Sửa luồng mời bạn & pet khởi đầu (335/335 test PASS)** | [RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md](../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) | FRIENDS, GACHA, PET | — | Approved · chờ UAT máy thật | — |
 | RPT | **Sửa màn Mới học (Starter), vá Boss Legendary & F-08 + E2E 11 màn F (12/12 PASS)** | [RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md](../06-verification-validation/RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md) | SCREEN, QUESTION, STORY | — | Approved | — |
 | RPT | **Mô phỏng cân bằng Chiến đấu v2** (+6 CSV, bảng Excel) | [balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md](../06-verification-validation/balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md) · [Excel](../06-verification-validation/balance-v2/ECONOMY-ELEMENT-BALANCE-SHEET-v2.xlsx) | ECONOMY | — | Approved | BALANCE-REPORT-v2.md; Excel cũ "Cowdi — v2 Cân bằng hệ tương khắc.xlsx" |
 | RPT | Đánh giá dự án (24/04/2026) | [RPT-EVALUATION-2026-04-24.md](../06-verification-validation/RPT-EVALUATION-2026-04-24.md) | COWDI | — | Approved | EVALUATION-2026-04.md |
