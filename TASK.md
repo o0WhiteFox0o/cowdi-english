@@ -29,7 +29,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | 4 | Đồ trang trí | `[x]` | `feat/cosmetics-v2` | 2026-11-24 |
 | 5 | Đấu trường | `[~]` | `feat/arena` | |
 | 5b | Sửa Đấu trường theo đánh giá tổng thể | `[~]` | `feat/arena-p0` | |
-| 6 | Lõi gacha + thiệp mời + quay khởi đầu | `[~]` | `feat/arena-p0` | |
+| 6 | Lõi gacha + thiệp mời + quay khởi đầu | `[x]` | `feat/gacha-core-invite` | 2026-11-27 |
 | 7 | Gacha đầy đủ | `[ ]` | `feat/gacha-full` | |
 | 8 | Thanh toán | `[ ]` | `feat/payments` | |
 | 9 | Theo dõi & điều chỉnh | `[ ]` | — | Liên tục |
@@ -65,6 +65,8 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | D23 | Hotfix Đấu trường (Bước 2.4): Thêm cột `client_request_id VARCHAR(64)` + `UNIQUE (challenger_id, client_request_id)` vào `arena_matches` (`migrate-v2-arena-p0b.sql`) để `/api/arena/match/start` idempotent khi retry | 28/11/2026 |
 | D24 | Cửa hàng v3 (Phần D): Danh mục cửa hàng lưu trong DB (`shop_cosmetics`, `aura_species_overrides`); file `shared/cosmetics-data.js` chỉ còn là dữ liệu seed và fallback | 28/11/2026 |
 | D25 | Đấu trường realtime dùng Socket.IO, 1 tiến trình, REST giữ làm dự phòng; Redis adapter khi cần nhiều tiến trình | 29/11/2026 |
+| D26 | Tỉ lệ pet giới hạn: Giữ 3% (nằm trong nhóm Huyền thoại chung, không tách riêng) | 29/11/2026 |
+| D27 | Lấy lại pet giới hạn mùa cũ: Qua nhiệm vụ sự kiện đặc biệt (làm đủ 15 bài trong banner) → xác suất bình thường (không phân biệt người cũ/mới trong banner) | 29/11/2026 |
 
 > Khi chốt thêm, thêm dòng D9, D10… và đánh dấu mục tương ứng ở "Cần chốt" là `[x]`.
 
@@ -76,9 +78,9 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 - [x] Coins và đồ cũ (mũ, áo, phòng, hiệu ứng, đồ ăn, `gift_egg`) xử lý thế nào? (GĐ3 — chốt D12)
 - [x] Đồ trang trí Thường/Hiếm giá Sữa hay chuyển sang Gem? (GĐ4 — chốt D14: Thường 800 Sữa, Hiếm 2 000 Sữa, Sử thi 40 Gem, Huyền thoại 90 Gem)
 - [x] Câu đúng trong Đấu trường có cộng điểm kỹ năng? Đối thủ AI có tính LP? Ngưỡng LP? (GĐ5 — chốt D15, D16, D17)
-- [ ] Tỉ lệ pet giới hạn 3% hay 5%? (GĐ7)
+- [x] Tỉ lệ pet giới hạn 3% hay 5%? (GĐ7 — chốt D26: giữ 3%, nằm trong nhóm Huyền thoại)
 - [ ] Pet giới hạn đầu tiên: tên, hệ, nhóm, 8 mức điểm kỹ năng, 5 ảnh (GĐ7)
-- [ ] Người chơi cũ lấy lại pet giới hạn mùa cũ bằng cách nào? (GĐ7)
+- [x] Người chơi cũ lấy lại pet giới hạn mùa cũ bằng cách nào? (GĐ7 — chốt D27: nhiệm vụ sự kiện 15 bài trong banner → xác suất bình thường)
 - [ ] Thiết kế chi tiết Thẻ mùa và Thẻ tháng; giá gói Gem; giới hạn chi tiêu cho tài khoản nhỏ tuổi (GĐ8)
 - [ ] Thời gian học trung bình mỗi bài (để chỉnh giá vé gacha) (GĐ9)
 
@@ -186,7 +188,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 - [x] Bảng `invites`: `starter_choice`, `starter_species`, `gift_card_id` — 2026-11-27
 
 **Tiêu chí xong**
-- [ ] Người mới qua thiệp nhận đúng pet theo lựa chọn; không tạo nhầm Cowdi; tài khoản cũ không nhận được thiệp
+- [x] Người mới qua thiệp nhận đúng pet theo lựa chọn; không tạo nhầm Cowdi; tài khoản cũ không nhận được thiệp — 2026-11-29 (xác minh 28/28 test `gacha-v2` + `invite-starter-fix`)
 
 ## GĐ7 — Gacha đầy đủ
 - [ ] Vé gacha 50 Gem mua lẻ; nguồn vé miễn phí (dùng chung `wallet_ledger.currency = 'gacha_ticket'` đã có từ phân hệ Bạn bè)
