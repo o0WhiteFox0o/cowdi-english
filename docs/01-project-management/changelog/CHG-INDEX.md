@@ -11,16 +11,16 @@
 | `FT-02` | [PATH](CHG-PATH.md) | Lộ trình học, 3 nhóm người học & kiểm tra đầu vào | 11 | 2026-11-28 |
 | `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 32 | 2026-11-26 |
 | `FT-04` | [QUESTION](CHG-QUESTION.md) | Chất lượng ngân hàng câu hỏi | 5 | 2026-11-26 |
-| `FT-05` | [SCREEN](CHG-SCREEN.md) | Hệ thống Màn học (màn T/F, trộn 6 màn) | 21 | 2026-11-28 |
+| `FT-05` | [SCREEN](CHG-SCREEN.md) | Hệ thống Màn học (màn T/F, trộn 6 màn) | 22 | 2026-11-28 |
 | `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 6 | 2026-11-28 |
 | `FT-07` | [FLASHCARD](CHG-FLASHCARD.md) | Flashcard & từ vựng | 2 | 2026-11-26 |
 | `FT-08` | [PET](CHG-PET.md) | Pet: bộ sưu tập, hình ảnh, chuyển động, Pet Director | 47 | 2026-11-26 |
 | `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 36 | 2026-11-28 |
 | `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 13 | 2026-11-28 |
 | `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 2 | 2026-11-27 |
-| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 14 | 2026-11-26 |
+| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 15 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
-| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 21 | 2026-11-28 |
+| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 22 | 2026-11-29 |
 | `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 25 | 2026-11-28 |
 <!-- COUNTS:END -->
 
@@ -30,14 +30,19 @@
 
 | Tài liệu | Sửa nội dung gần nhất | Người | Commit | Số lần sửa |
 |---|---|---|---|---|
+| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 27 |
+| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 3 |
+| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 35 |
+| [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 5 |
+| [05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](../../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 1 |
+| [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 10 |
+| [06-verification-validation/README.md](../../06-verification-validation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 7 |
+| [06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md](../../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 1 |
 | [00-general/DOCP-COWDI-v2.0.md](../../00-general/DOCP-COWDI-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GLO-ABBREVIATIONS.md](../../00-general/GLO-ABBREVIATIONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GLO-GENERAL.md](../../00-general/GLO-GENERAL.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [00-general/README.md](../../00-general/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
-| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 25 |
-| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
-| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 33 |
 | [01-project-management/PROC-ECONOMY-V2-ROLLOUT.md](../PROC-ECONOMY-V2-ROLLOUT.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [01-project-management/PROMPT-ECONOMY-V2-CLAUDE-CODE.md](../PROMPT-ECONOMY-V2-CLAUDE-CODE.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [01-project-management/README.md](../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 5 |
@@ -45,7 +50,6 @@
 | [02-requirements/README.md](../../02-requirements/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
 | [02-requirements/RTM-COWDI.md](../../02-requirements/RTM-COWDI.md) | 2026-11-28 | Sonny | `9280e97` upload document | 17 |
 | [02-requirements/SRS-ARENA-PVP-RULES-v1.0.md](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
-| [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
 | [03-architecture/README.md](../../03-architecture/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md](../../04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [04-design/economy-v2/README.md](../../04-design/economy-v2/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
@@ -80,7 +84,6 @@
 | [05-implementation/content/STD-LESSON-CONTENT-v1.0.md](../../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
 | [05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md](../../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [05-implementation/GDE-PET-MOTION-ADMIN.md](../../05-implementation/GDE-PET-MOTION-ADMIN.md) | 2026-11-28 | Sonny | `9280e97` upload document | 7 |
-| [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 9 |
 | [05-implementation/REG-UI-ICONS.md](../../05-implementation/REG-UI-ICONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [05-implementation/RPT-FRIENDS-SURVEY.md](../../05-implementation/RPT-FRIENDS-SURVEY.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [05-implementation/RPT-PET-DIRECTOR-SURVEY.md](../../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
@@ -95,10 +98,10 @@
 | [05-implementation/screen-system/README.md](../../05-implementation/screen-system/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [05-implementation/TASK-FRIENDS.md](../../05-implementation/TASK-FRIENDS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [05-implementation/TASK-PET-DIRECTOR.md](../../05-implementation/TASK-PET-DIRECTOR.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
-| [05-implementation/TASK-SCREEN-SYSTEM.md](../../05-implementation/TASK-SCREEN-SYSTEM.md) | 2026-11-28 | Sonny | `9280e97` upload document | 12 |
+| [05-implementation/TASK-SCREEN-SYSTEM.md](../../05-implementation/TASK-SCREEN-SYSTEM.md) | 2026-11-28 | Sonny | `543ac5f` docs(screen): add beginner screens & E2E report and sync docs registries & chang | 13 |
 | [05-implementation/TASK-STORY-INTRO-S2.md](../../05-implementation/TASK-STORY-INTRO-S2.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [06-verification-validation/balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md](../../06-verification-validation/balance-v2/RPT-ECONOMY-BALANCE-SIM-2026-11-23.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
-| [06-verification-validation/README.md](../../06-verification-validation/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 5 |
+| [06-verification-validation/RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md](../../06-verification-validation/RPT-SCREEN-BEGINNER-FIX-E2E-2026-11-28.md) | 2026-11-28 | Sonny | `543ac5f` docs(screen): add beginner screens & E2E report and sync docs registries & chang | 1 |
 | [06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md](../../06-verification-validation/RPT-SCREEN-COVERAGE-2026-11-27.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [07-deployment-operations/README.md](../../07-deployment-operations/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
 | [07-deployment-operations/RN-v2.1-2026-11-24.md](../../07-deployment-operations/RN-v2.1-2026-11-24.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
@@ -176,10 +179,13 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **279** · Từ **2026-03-13** đến **2026-11-28** · Người đóng góp: Sonny (197), Trần Trọng Phúc (60), Larry Ng (22)
+> Số commit: **282** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (200), Trần Trọng Phúc (60), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-11-29 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |
+| 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tính năng | reusable personal invite codes and server-side starter pet choice | `c7db254` |
+| 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Tài liệu | add beginner screens & E2E report and sync docs registries & changelogs | `543ac5f` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Sửa lỗi | fix end-of-screen freeze, clarify pass goal with completion modal, and rebuild deploy.zip | `2569604` |
 | 2026-11-28 | Sonny | [STORY](CHG-STORY.md) | Sửa lỗi | render real Legendary pet from storyBoss.pet_id with true element & non-blocking mist | `96c2646` |
 | 2026-11-28 | Sonny | [ARENA](CHG-ARENA.md) | revert | restore F06FogBoss & arena.css from main and rebuild deploy.zip | `0187025` |

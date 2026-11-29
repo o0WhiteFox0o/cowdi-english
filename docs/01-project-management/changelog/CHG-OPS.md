@@ -23,10 +23,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **21** · Từ **2026-03-15** đến **2026-11-28** · Người đóng góp: Sonny (18), Trần Trọng Phúc (3)
+> Số commit: **22** · Từ **2026-03-15** đến **2026-11-29** · Người đóng góp: Sonny (19), Trần Trọng Phúc (3)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-29 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for beginner screens fix | `71ec345` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with session resume, map/summary UI fixes & art prompt docs | `e9f6e7c` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with mobile speech/reading fix | `b30cac7` |

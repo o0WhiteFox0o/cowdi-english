@@ -25,10 +25,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **21** · Từ **2026-11-27** đến **2026-11-28** · Người đóng góp: Sonny (21)
+> Số commit: **22** · Từ **2026-11-27** đến **2026-11-28** · Người đóng góp: Sonny (22)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-28 | Sonny | Tài liệu | add beginner screens & E2E report and sync docs registries & changelogs | `543ac5f` |
 | 2026-11-28 | Sonny | Sửa lỗi | fix end-of-screen freeze, clarify pass goal with completion modal, and rebuild deploy.zip | `2569604` |
 | 2026-11-28 | Sonny | Sửa lỗi | fix checkpoint, pattern-fill, focus mode and bring picture lessons into friendly screens | `5bb8756` |
 | 2026-11-28 | Sonny | Sửa lỗi | persist 6-screen progress in localStorage to resume at current screen + retry current screen | `6d26243` |

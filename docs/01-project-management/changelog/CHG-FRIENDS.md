@@ -21,10 +21,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **14** · Từ **2026-05-14** đến **2026-11-26** · Người đóng góp: Sonny (14)
+> Số commit: **15** · Từ **2026-05-14** đến **2026-11-29** · Người đóng góp: Sonny (15)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-29 | Sonny | Tính năng | reusable personal invite codes and server-side starter pet choice | `c7db254` |
 | 2026-11-26 | Sonny | — | fix loi friends | `d13a176` |
 | 2026-11-25 | Sonny | — | Hoàn thiện chức năng kết bạn. và cập nhật tài liệu | `20bea2d` |
 | 2026-11-25 | Sonny | Tài liệu | update SRS v1.1.1, TASK-FRIENDS, LOG-PROGRESS, REG-DOCUMENTS and RTM | `810d5c0` |
