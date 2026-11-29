@@ -55,6 +55,7 @@ export async function runArenaP0Migration(db = pool) {
     ['bot_answers_json', 'MEDIUMTEXT DEFAULT NULL'],
     ['finished_at', 'DATETIME DEFAULT NULL'],
     ['friend_room_id', 'VARCHAR(64) DEFAULT NULL'],
+    ['client_request_id', 'VARCHAR(64) DEFAULT NULL'],
   ];
 
   const [existingCols] = await db.query(`

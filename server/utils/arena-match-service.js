@@ -20,6 +20,46 @@ const MATCH_DURATION_MS = 5 * 60 * 1000; // 5 phút cho 10 câu
 const NETWORK_GRACE_MS = 300;
 const PRACTICE_DAILY_CAP = ARENA_CONFIG.PRACTICE_DAILY_MILK_CAP || 120;
 
+let arenaMatchSchemaEnsured = false;
+
+/**
+ * Đảm bảo bảng arena_matches có đủ cột/index idempotency (migrate-v2-arena-p0b.sql).
+ * Idempotent, an toàn chạy lại nhiều lần trên MySQL 5.6+.
+ */
+export async function ensureArenaMatchSchema(db = pool) {
+  if (arenaMatchSchemaEnsured && db === pool) return;
+  try {
+    const [cols] = await db.execute(
+      `SELECT COLUMN_NAME FROM information_schema.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND TABLE_NAME = 'arena_matches'
+         AND COLUMN_NAME = 'client_request_id'`
+    );
+    if (Array.isArray(cols) && cols.length === 0) {
+      await db.execute(
+        'ALTER TABLE arena_matches ADD COLUMN client_request_id VARCHAR(64) DEFAULT NULL'
+      );
+    }
+    const [idxs] = await db.execute(
+      `SELECT INDEX_NAME FROM information_schema.STATISTICS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND TABLE_NAME = 'arena_matches'
+         AND INDEX_NAME = 'uq_arena_match_client_req'`
+    );
+    if (Array.isArray(idxs) && idxs.length === 0) {
+      await db.execute(
+        'ALTER TABLE arena_matches ADD UNIQUE KEY uq_arena_match_client_req (challenger_id, client_request_id)'
+      );
+    }
+    if (db === pool) arenaMatchSchemaEnsured = true;
+  } catch (err) {
+    // Bỏ qua trên mock DB trong test; log cảnh báo nếu chạy trên pool thật
+    if (db === pool) {
+      console.warn('[arena] ensureArenaMatchSchema warning:', err.message);
+    }
+  }
+}
+
 function parseJSON(val, fallback) {
   if (val == null) return fallback;
   if (typeof val === 'object') return val;
@@ -130,6 +170,9 @@ async function buildExistingMatchResponse(matchRow, db) {
  * POST /api/arena/match/start
  */
 export async function startArenaMatch(userId, params = {}, db = pool) {
+  if (!arenaMatchSchemaEnsured && db === pool) {
+    await ensureArenaMatchSchema(db);
+  }
   const mode = ['ranked', 'friend', 'practice'].includes(params.mode) ? params.mode : 'ranked';
   const enforceTickets = params.enforceTickets !== undefined
     ? Boolean(params.enforceTickets)

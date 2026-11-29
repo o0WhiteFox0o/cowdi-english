@@ -27,6 +27,7 @@ import { startReminderJob } from './jobs/reminder.js';
 import { startScheduleJob } from './jobs/schedule-reminder.js';
 import { startArenaCleanupJob } from './jobs/arena-cleanup.js';
 import { refundOrphanedFriendRoomTickets } from './utils/arena-manager.js';
+import { ensureArenaMatchSchema } from './utils/arena-match-service.js';
 import { isPushReady } from './config/push.js';
 import { attachRealtime, getRealtimeStats } from './realtime/index.js';
 
@@ -151,6 +152,12 @@ async function start() {
       console.log('✅ invite_claims schema sẵn sàng');
     } catch (err) {
       console.warn('⚠️  ensureInviteClaimsSchema:', err.message);
+    }
+    try {
+      await ensureArenaMatchSchema(pool);
+      console.log('✅ arena_matches schema sẵn sàng');
+    } catch (err) {
+      console.warn('⚠️  ensureArenaMatchSchema:', err.message);
     }
     await refundOrphanedFriendRoomTickets();
     const httpServer = http.createServer(app);
