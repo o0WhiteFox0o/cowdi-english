@@ -19,15 +19,135 @@ import { getWallet } from './wallet.js';
 // Export alias cho kiểm thử
 export const checkMilestoneUnlock = checkCosmeticUnlocked;
 
+const CATALOG_CACHE_TTL_MS = 60 * 1000;
+let catalogCache = { expiresAt: 0, data: null };
+
+export function invalidateShopCatalogCache() {
+  catalogCache = { expiresAt: 0, data: null };
+}
+
+function parseJsonSafe(raw, fallback = null) {
+  if (!raw) return fallback;
+  if (typeof raw === 'object') return raw;
+  try { return JSON.parse(raw); } catch { return fallback; }
+}
+
+function mapDbRowToCosmetic(row) {
+  const currency = row.currency || 'milk';
+  const price = Math.max(0, Number(row.price) || 0);
+  const aura = parseJsonSafe(row.aura_json, null);
+  const fallbackStatic = COSMETIC_MAP[row.id] || null;
+  const imageUrl = row.image_url || fallbackStatic?.bgImage || null;
+
+  return {
+    id: row.id,
+    category: row.category,
+    name: row.name,
+    rarity: row.rarity || 'common',
+    currency,
+    price,
+    priceMilk: currency === 'milk' ? price : 0,
+    priceGem: currency === 'gem' ? price : 0,
+    theme: row.theme || fallbackStatic?.theme || null,
+    description: row.description ?? fallbackStatic?.description ?? '',
+    note: row.note ?? fallbackStatic?.note ?? '',
+    unlockCondition: parseJsonSafe(row.unlock_rule, fallbackStatic?.unlockCondition || null),
+    bgStyle: row.bg_style ?? fallbackStatic?.bgStyle ?? null,
+    bgImage: row.category === 'room' ? imageUrl : null,
+    imageUrl,
+    emoji: row.emoji ?? fallbackStatic?.emoji ?? '✨',
+    aura: aura || fallbackStatic?.aura || null,
+    sortOrder: Number(row.sort_order) || 0,
+    isActive: row.is_active === undefined ? true : Boolean(row.is_active),
+  };
+}
+
+/**
+ * Đọc danh mục Cửa hàng v3 từ DB (cache 60s, fallback về shared/cosmetics-data.js nếu DB lỗi hoặc chưa migrate).
+ */
+export async function getShopCatalog({ includeInactive = false } = {}, db = pool) {
+  const now = Date.now();
+  const useDefaultCache = db === pool && catalogCache.data && catalogCache.expiresAt > now;
+
+  let allItems = null;
+  let auraOverrides = {};
+
+  if (useDefaultCache) {
+    allItems = catalogCache.data.allItems;
+    auraOverrides = catalogCache.data.auraOverrides;
+  } else {
+    try {
+      const [rows] = await db.execute(
+        'SELECT * FROM shop_cosmetics ORDER BY sort_order ASC, id ASC'
+      );
+      if (Array.isArray(rows) && rows.length > 0) {
+        allItems = rows.map(mapDbRowToCosmetic);
+      }
+      const [ovRows] = await db.execute(
+        'SELECT cosmetic_id, species_id, stage, offset_x, offset_y, scale FROM aura_species_overrides'
+      );
+      if (Array.isArray(ovRows)) {
+        for (const r of ovRows) {
+          const key = `${r.cosmetic_id || '*'}:${r.species_id}:${Number(r.stage) || 0}`;
+          auraOverrides[key] = {
+            offsetX: Number(r.offset_x) || 0,
+            offsetY: Number(r.offset_y) || 0,
+            scale: Number(r.scale) || 1,
+          };
+        }
+      }
+    } catch {
+      // Fallback sang dữ liệu tĩnh nếu bảng chưa tồn tại hoặc DB mock không có
+      allItems = null;
+    }
+
+    if (!allItems || allItems.length === 0) {
+      allItems = ALL_COSMETIC_ITEMS.map((item, idx) => ({
+        ...item,
+        currency: item.rarity === 'achievement' ? 'free' : item.rarity === 'season' ? 'season' : (item.priceGem > 0 ? 'gem' : 'milk'),
+        price: item.priceGem > 0 ? item.priceGem : (item.priceMilk || 0),
+        sortOrder: idx + 1,
+        isActive: true,
+      }));
+    }
+
+    if (db === pool) {
+      catalogCache = {
+        expiresAt: now + CATALOG_CACHE_TTL_MS,
+        data: { allItems, auraOverrides },
+      };
+    }
+  }
+
+  const visibleItems = includeInactive ? allItems : allItems.filter((it) => it.isActive !== false);
+  const backgrounds = visibleItems.filter((it) => it.category === 'room');
+  const effects = visibleItems.filter((it) => it.category === 'effect');
+  const itemMap = Object.fromEntries(allItems.map((it) => [it.id, it]));
+
+  return {
+    allItems: visibleItems,
+    allItemsWithInactive: allItems,
+    backgrounds,
+    effects,
+    itemMap,
+    auraOverrides,
+    rarities: COSMETIC_RARITIES,
+  };
+}
+
 /**
  * Lấy danh mục Cửa hàng Đồ trang trí kèm trạng thái sở hữu của user
  */
 export async function getCosmeticsCatalog(userId, db = pool) {
-  const userCosmetics = await getUserCosmetics(userId, db);
+  const [catalog, userCosmetics] = await Promise.all([
+    getShopCatalog({ includeInactive: false }, db),
+    getUserCosmetics(userId, db),
+  ]);
   return {
-    rarities: COSMETIC_RARITIES,
-    backgrounds: BACKGROUND_ITEMS,
-    effects: EFFECT_ITEMS,
+    rarities: catalog.rarities,
+    backgrounds: catalog.backgrounds,
+    effects: catalog.effects,
+    auraOverrides: catalog.auraOverrides,
     ownedIds: userCosmetics.ownedIds,
     userStats: userCosmetics.userStats,
   };
@@ -108,16 +228,20 @@ export async function getUserCosmetics(userId, db = pool) {
  * @param {object} options { petId, applyComboDiscount }
  */
 export async function buyCosmetic(userId, cosmeticId, options = {}, db = pool) {
-  const item = COSMETIC_MAP[cosmeticId];
+  const catalog = await getShopCatalog({ includeInactive: true }, db);
+  const item = catalog.itemMap[cosmeticId] || COSMETIC_MAP[cosmeticId];
   if (!item) {
     return { ok: false, error: 'Món đồ không tồn tại trong danh mục cửa hàng.' };
   }
+  if (item.isActive === false) {
+    return { ok: false, error: 'Món đồ này hiện đã ngừng bán.' };
+  }
 
-  if (item.rarity === 'achievement') {
+  if (item.rarity === 'achievement' || item.currency === 'free') {
     return { ok: false, error: 'Đồ Mốc học không thể mua bằng tiền, chỉ có thể mở khi đạt thành tích học tập!' };
   }
 
-  if (item.rarity === 'season') {
+  if (item.rarity === 'season' || item.currency === 'season') {
     return { ok: false, error: 'Đồ Mùa chỉ có thể nhận qua Thẻ Mùa (Season Pass).' };
   }
 
@@ -130,17 +254,16 @@ export async function buyCosmetic(userId, cosmeticId, options = {}, db = pool) {
     return { ok: false, error: 'Bạn đã sở hữu món đồ này rồi!' };
   }
 
-  // 2. Tính giá (hỗ trợ combo 20% nếu đã sở hữu hoặc cùng chủ đề)
+  // 2. Tính giá từ DB/catalog (không tin giá từ client; hỗ trợ combo 20% nếu cùng chủ đề)
   let isCombo = Boolean(options.applyComboDiscount);
   if (!isCombo && item.theme) {
-    // Kiểm tra xem user đã có món đồ nào khác cùng theme chưa
     const [themeRows] = await db.execute(
       `SELECT oc.cosmetic_id FROM owned_cosmetics oc
        WHERE oc.user_id = ?`,
       [userId]
     );
     for (const r of themeRows) {
-      const other = COSMETIC_MAP[r.cosmetic_id];
+      const other = catalog.itemMap[r.cosmetic_id] || COSMETIC_MAP[r.cosmetic_id];
       if (other && other.id !== item.id && other.theme === item.theme) {
         isCombo = true;
         break;
@@ -149,8 +272,8 @@ export async function buyCosmetic(userId, cosmeticId, options = {}, db = pool) {
   }
 
   const price = getCosmeticPrice(item, isCombo);
-  const currency = item.priceGem > 0 ? 'gem' : 'milk';
-  const amountToPay = item.priceGem > 0 ? price.gem : price.milk;
+  const currency = item.currency === 'gem' || item.priceGem > 0 ? 'gem' : 'milk';
+  const amountToPay = currency === 'gem' ? price.gem : price.milk;
 
   // 3. Kiểm tra số dư ví
   const wallet = await getWallet(userId, db);
@@ -273,8 +396,9 @@ export async function equipCosmetic(userId, petInstanceId, slot, cosmeticId, db 
   }
 
   if (cosmeticId) {
-    const item = COSMETIC_MAP[cosmeticId];
-    // Cho phép đồ cũ trong SHOP_ITEMS nếu có
+    const catalog = await getShopCatalog({ includeInactive: true }, db);
+    const item = catalog.itemMap?.[cosmeticId] || COSMETIC_MAP[cosmeticId];
+    // Cho phép đồ cũ trong SHOP_ITEMS hoặc đồ đã ẩn (is_active=0) nếu người chơi đã sở hữu
     const isOwned = ownedIds.includes(cosmeticId);
 
     if (item && item.rarity === 'achievement') {

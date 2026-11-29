@@ -13,6 +13,7 @@ import {
 } from '../../data/pets';
 import { CURRENCIES } from '../../../shared/game-config.js';
 import { COSMETIC_MAP } from '../../../shared/cosmetics-data.js';
+import PetAura from '../../components/pet/PetAura';
 import { computeStats, computePowerScore, canEvolve } from '../../../shared/battle-engine.js';
 import { PetAvatar, bondOf, topSkillOf } from '../../pet-rig/PetAvatar';
 import { usePetDirector } from '../../pet-director/DirectorContext';
@@ -44,7 +45,26 @@ export default function PetPage() {
   useSEO(SEO_CONFIGS['/pet']);
   const { petData, getActivePetWithDecay, feedPet, renamePet, useFood, completeDailyQuest, addCoins, evolvePet } = usePet();
   const { userData, refreshWallet } = useUser();
-  const { user } = useAuth();
+  const { user, authFetch } = useAuth();
+  const [serverCosmetics, setServerCosmetics] = useState({ map: {}, overrides: null });
+
+  useEffect(() => {
+    if (!user) return undefined;
+    let cancelled = false;
+    authFetch('/api/shop/cosmetics')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.ok) {
+          const items = [...(data.backgrounds || []), ...(data.effects || [])];
+          setServerCosmetics({
+            map: Object.fromEntries(items.map((it) => [it.id, it])),
+            overrides: data.auraOverrides || null,
+          });
+        }
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [user, authFetch]);
   const showToast = useToast();
   const [renaming, setRenaming] = useState(false);
   const [nameInput, setNameInput] = useState('');
@@ -181,9 +201,15 @@ export default function PetPage() {
         {(() => {
           const roomId = activePet?.cosmetics?.room;
           const roomCosmetic = roomId
-            ? (COSMETIC_MAP[roomId] || SHOP_ITEMS.find((i) => i.id === roomId))
+            ? (serverCosmetics.map[roomId] || COSMETIC_MAP[roomId] || SHOP_ITEMS.find((i) => i.id === roomId))
             : null;
+          const effectId = activePet?.cosmetics?.effect;
+          const effectCosmetic = effectId
+            ? (serverCosmetics.map[effectId] || COSMETIC_MAP[effectId] || SHOP_ITEMS.find((i) => i.id === effectId))
+            : null;
+          const roomImg = roomCosmetic?.bgImage || roomCosmetic?.imageUrl;
           const customBg = (roomId && ROOM_BACKGROUND_STYLES[roomId])
+            || (roomImg ? `url('${roomImg}') center / cover no-repeat${roomCosmetic?.bgStyle ? `, ${roomCosmetic.bgStyle}` : ''}` : null)
             || roomCosmetic?.bgStyle
             || (roomId === 'room_beach' ? ROOM_BACKGROUND_STYLES.room_beach : undefined);
           return (
@@ -194,36 +220,51 @@ export default function PetPage() {
                 transition: 'background 0.3s ease',
               }}
             >
-              {/* Floating decorations */}
-              <div className="pet-floating-decor">
-                {activePet.cosmetics?.effect && (
-                  <span className="pet-effect-icon">
-                    <Emoji e={COSMETIC_MAP[activePet.cosmetics.effect]?.emoji || SHOP_ITEMS.find(i => i.id === activePet.cosmetics.effect)?.emoji || ''} size={30} />
-                  </span>
-                )}
-              </div>
-
               {/* Hat */}
               {activePet.cosmetics?.hat && (
                 <div className="pet-hat-img"><Emoji e={SHOP_ITEMS.find(i => i.id === activePet.cosmetics.hat)?.emoji || ''} size={42} /></div>
               )}
 
-              {/* Pet Avatar (live rig nếu đã duyệt, ảnh tĩnh nếu chưa duyệt) */}
-              <div className="pet-image-wrapper">
-                <PetAvatar
-                  ref={petAvatarRef}
-                  petId={activePet.speciesId}
-                  stage={(activePet.evolution || 0) + 1}
-                  group={species.group}
-                  bond={bondOf(activePet.skills)}
-                  topSkill={topSkillOf(activePet.skills)}
-                  mode="home"
-                  canvasBubble={false}
-                  fallbackSrc={evolution?.image}
-                  alt={evolution?.name || activePet.customName}
-                  className="pet-character-img"
-                  onClip={(evt) => evt === 'tap' && dispatch('pet_tap')}
-                />
+              {/* Pet Avatar + Hào quang bám quanh tâm pet */}
+              <div className="pet-image-wrapper position-relative d-inline-flex align-items-center justify-content-center">
+                {effectId && (
+                  <PetAura
+                    effectId={effectId}
+                    auraItem={effectCosmetic}
+                    speciesId={activePet.speciesId}
+                    stage={activePet.evolution || 0}
+                    layer="behind"
+                    petSize={150}
+                    overrides={serverCosmetics.overrides}
+                  />
+                )}
+                <div style={{ position: 'relative', zIndex: 2 }}>
+                  <PetAvatar
+                    ref={petAvatarRef}
+                    petId={activePet.speciesId}
+                    stage={(activePet.evolution || 0) + 1}
+                    group={species.group}
+                    bond={bondOf(activePet.skills)}
+                    topSkill={topSkillOf(activePet.skills)}
+                    mode="home"
+                    canvasBubble={false}
+                    fallbackSrc={evolution?.image}
+                    alt={evolution?.name || activePet.customName}
+                    className="pet-character-img"
+                    onClip={(evt) => evt === 'tap' && dispatch('pet_tap')}
+                  />
+                </div>
+                {effectId && (
+                  <PetAura
+                    effectId={effectId}
+                    auraItem={effectCosmetic}
+                    speciesId={activePet.speciesId}
+                    stage={activePet.evolution || 0}
+                    layer="front"
+                    petSize={150}
+                    overrides={serverCosmetics.overrides}
+                  />
+                )}
               </div>
 
               {/* Outfit */}

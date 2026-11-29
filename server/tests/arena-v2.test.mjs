@@ -34,9 +34,10 @@ test('GĐ5-1: Cấu hình Đấu trường v2 (D4, D15, D16) đầy đủ & chí
   assert.equal(ARENA_CONFIG.TICKETS.PER_UNIT_100, 3);
   assert.equal(ARENA_CONFIG.TICKETS.MAX_CAP, 15);
 
+  assert.equal(ARENA_CONFIG.REWARD_MILK.PER_CORRECT, 2);
   assert.equal(ARENA_CONFIG.REWARD_MILK.WIN, 8);
-  assert.equal(ARENA_CONFIG.REWARD_MILK.DRAW, 5);
-  assert.equal(ARENA_CONFIG.REWARD_MILK.LOSS, 2);
+  assert.equal(ARENA_CONFIG.REWARD_MILK.DRAW, 0);
+  assert.equal(ARENA_CONFIG.REWARD_MILK.LOSS, 0);
 
   assert.equal(ARENA_CONFIG.LP.WIN, 20);
   assert.equal(ARENA_CONFIG.LP.DRAW, 5);

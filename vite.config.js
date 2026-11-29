@@ -12,5 +12,8 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     open: true,
+    proxy: {
+      '/storage': 'http://localhost:3001',
+    },
   },
 });

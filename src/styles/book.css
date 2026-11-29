@@ -5352,6 +5352,19 @@ canvas.dash-hero-mascot-img {
 .shop-compact-card {
   transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
   background: #ffffff;
+  min-height: 184px;
+}
+
+.shop-compact-card--room {
+  min-height: 218px;
+}
+
+.shop-room-preview {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+  overflow: hidden;
 }
 
 .shop-compact-card:hover {

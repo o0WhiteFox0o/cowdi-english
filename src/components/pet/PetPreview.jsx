@@ -2,11 +2,14 @@ import { PetAvatar, bondOf, topSkillOf } from '../../pet-rig/PetAvatar';
 import { getEvolutionInfo, SHOP_ITEMS, PET_REGISTRY } from '../../data/pets';
 import { COSMETIC_MAP } from '../../../shared/cosmetics-data.js';
 import Emoji from '../Emoji';
+import PetAura from './PetAura';
 
 export default function PetPreview({
   pet,
   previewItem = null,
   previewType = 'room',
+  auraOverrides = null,
+  auraConfigOverride = null,
   className = '',
   style = {},
   height = 180,
@@ -17,17 +20,26 @@ export default function PetPreview({
   const evo = getEvolutionInfo(pet.speciesId, pet.evolution);
 
   // 1. Nền (Backgrounds / Rooms)
-  const isBgPreview = previewItem && (previewType === 'room' || previewItem.bgStyle);
+  const resolveRoomBg = (room) => {
+    if (!room) return null;
+    const img = room.bgImage || room.imageUrl;
+    if (img) {
+      return `url('${img}') center / cover no-repeat${room.bgStyle ? `, ${room.bgStyle}` : ''}`;
+    }
+    return room.bgStyle || null;
+  };
+  const isBgPreview = previewItem && (previewType === 'room' || previewItem.category === 'room' || previewItem.bgStyle || previewItem.bgImage || previewItem.imageUrl);
   let activeBg = '#f8f9fa';
   let activeRoom = null;
 
   if (isBgPreview) {
-    activeBg = previewItem.bgStyle || '#e8f5e9';
+    activeBg = resolveRoomBg(previewItem) || '#e8f5e9';
     activeRoom = previewItem;
   } else if (pet.cosmetics?.room) {
     activeRoom = COSMETIC_MAP[pet.cosmetics.room] || SHOP_ITEMS.find((i) => i.id === pet.cosmetics.room);
-    if (activeRoom?.bgStyle) {
-      activeBg = activeRoom.bgStyle;
+    const resolved = resolveRoomBg(activeRoom);
+    if (resolved) {
+      activeBg = resolved;
     }
   }
 
@@ -70,78 +82,6 @@ export default function PetPreview({
         </div>
       )}
 
-      {/* 1. Hào quang (z-index 4) */}
-      {activeAura && (
-        <div
-          className="position-absolute w-100 h-100 pointer-events-none"
-          style={{ zIndex: 4, pointerEvents: 'none' }}
-          aria-hidden="true"
-        >
-          {/* Điểm hào quang góc trên phải */}
-          <span
-            className="position-absolute"
-            style={{
-              top: '12px',
-              right: '24px',
-              filter: 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.75))',
-              animation: activeAura.id === 'effect_galaxy_spin'
-                ? 'petGalaxySpin 8s linear infinite'
-                : 'petAuraSparkle 2s ease-in-out infinite',
-            }}
-          >
-            <Emoji e={activeAura.emoji} size={30} />
-          </span>
-
-          {/* Điểm hào quang góc dưới trái */}
-          <span
-            className="position-absolute opacity-75"
-            style={{
-              bottom: '16px',
-              left: '24px',
-              filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.55))',
-              animation: activeAura.id === 'effect_galaxy_spin'
-                ? 'petGalaxySpin 8s linear infinite reverse'
-                : 'petAuraSparkle 2.4s ease-in-out infinite reverse',
-            }}
-          >
-            <Emoji e={activeAura.emoji} size={24} />
-          </span>
-
-          {/* Hào quang đặc biệt: Rồng vàng bay lượn trên đầu */}
-          {activeAura.id === 'effect_golden_dragon' && (
-            <span
-              className="position-absolute"
-              style={{
-                top: '6px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                filter: 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.85))',
-                animation: 'petAuraSparkle 2.8s ease-in-out infinite',
-              }}
-            >
-              <Emoji e="🐉" size={28} />
-            </span>
-          )}
-
-          {/* Hào quang Toàn năng: Vòng ánh sáng cầu vồng bao quanh */}
-          {activeAura.id === 'effect_almighty' && (
-            <div
-              className="position-absolute"
-              style={{
-                top: '50%',
-                left: '50%',
-                width: '120px',
-                height: '120px',
-                transform: 'translate(-50%, -50%)',
-                borderRadius: '50%',
-                boxShadow: '0 0 25px rgba(255, 105, 180, 0.4), inset 0 0 20px rgba(0, 191, 255, 0.3)',
-                animation: 'petRainbowPulse 3s ease-in-out infinite',
-              }}
-            />
-          )}
-        </div>
-      )}
-
       {/* 2. Mũ đang mặc (z-index 5) */}
       {activeHat && (
         <div
@@ -158,23 +98,47 @@ export default function PetPreview({
         </div>
       )}
 
-      {/* 3. Pet Avatar (live rig hoặc fallback ảnh tĩnh đúng cấp tiến hoá, z-index 2) */}
+      {/* 3. Pet Avatar + Hào quang bám quanh tâm pet (behind z-index 1, pet z-index 2, front z-index 3) */}
       <div
         className="pet-image-wrapper position-relative d-flex align-items-center justify-content-center"
         style={{ zIndex: 2, height: '140px', width: '100%' }}
       >
-        <PetAvatar
-          petId={pet.speciesId}
-          stage={(pet.evolution || 0) + 1}
-          group={species.group}
-          bond={bondOf(pet.skills)}
-          topSkill={topSkillOf(pet.skills)}
-          mode="home"
-          fallbackSrc={evo?.image}
-          alt={evo?.name || pet.customName || species.name}
-          className="pet-character-img"
-          style={{ maxHeight: '135px', maxWidth: '140px', objectFit: 'contain' }}
-        />
+        {(activeAura || auraConfigOverride) && (
+          <PetAura
+            auraItem={activeAura}
+            speciesId={pet.speciesId}
+            stage={pet.evolution || 0}
+            layer="behind"
+            petSize={130}
+            overrides={auraOverrides}
+            configOverride={auraConfigOverride}
+          />
+        )}
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <PetAvatar
+            petId={pet.speciesId}
+            stage={(pet.evolution || 0) + 1}
+            group={species.group}
+            bond={bondOf(pet.skills)}
+            topSkill={topSkillOf(pet.skills)}
+            mode="home"
+            fallbackSrc={evo?.image}
+            alt={evo?.name || pet.customName || species.name}
+            className="pet-character-img"
+            style={{ maxHeight: '135px', maxWidth: '140px', objectFit: 'contain' }}
+          />
+        </div>
+        {(activeAura || auraConfigOverride) && (
+          <PetAura
+            auraItem={activeAura}
+            speciesId={pet.speciesId}
+            stage={pet.evolution || 0}
+            layer="front"
+            petSize={130}
+            overrides={auraOverrides}
+            configOverride={auraConfigOverride}
+          />
+        )}
       </div>
 
       {/* 4. Trang phục đang mặc (z-index 5) */}

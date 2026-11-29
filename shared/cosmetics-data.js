@@ -431,6 +431,7 @@ export const EFFECT_ITEMS = [
     priceGem: 0,
     description: 'Từng chiếc lá phong bay nhẹ nhàng êm dịu quanh thú cưng.',
     note: 'Tĩnh · 800 🥛',
+    aura: { type: 'fall', emoji: '🍃', count: 5, radius: 0.62, offsetX: 0, offsetY: 0, scale: 1, opacity: 0.85, speed: 0.85, layer: 'behind', glowColor: 'rgba(129, 199, 132, 0.38)' },
   },
   {
     id: 'effect_bubbles',
@@ -443,6 +444,7 @@ export const EFFECT_ITEMS = [
     priceGem: 0,
     description: 'Bong bóng nước lấp lánh bồng bềnh vui tươi.',
     note: 'Tĩnh · 800 🥛',
+    aura: { type: 'rise', emoji: '🫧', count: 6, radius: 0.60, offsetX: 0, offsetY: 0.04, scale: 1, opacity: 0.85, speed: 0.9, layer: 'both', glowColor: 'rgba(79, 195, 247, 0.40)' },
   },
   {
     id: 'effect_snow',
@@ -455,6 +457,7 @@ export const EFFECT_ITEMS = [
     priceGem: 0,
     description: 'Từng bông tuyết trắng xóa bay lượn tạo cảm giác mát lạnh.',
     note: 'Hiệu ứng · 2 000 🥛',
+    aura: { type: 'fall', emoji: '❄️', count: 6, radius: 0.65, offsetX: 0, offsetY: 0, scale: 1, opacity: 0.88, speed: 0.9, layer: 'both', glowColor: 'rgba(179, 229, 252, 0.48)' },
   },
   {
     id: 'effect_stars',
@@ -467,6 +470,7 @@ export const EFFECT_ITEMS = [
     priceGem: 0,
     description: 'Ánh sao lung linh tỏa sáng tôn vinh tiến bộ mỗi ngày.',
     note: 'Hiệu ứng · 2 000 🥛',
+    aura: { type: 'orbit', emoji: '✨', count: 6, radius: 0.62, offsetX: 0, offsetY: 0, scale: 1, opacity: 0.9, speed: 1, layer: 'behind', glowColor: 'rgba(255, 224, 130, 0.48)' },
   },
   {
     id: 'effect_fire',
@@ -479,6 +483,7 @@ export const EFFECT_ITEMS = [
     priceGem: 0,
     description: 'Ngọn lửa rực cháy nhiệt huyết đam mê chinh phục mục tiêu.',
     note: 'Hiệu ứng · 2 000 🥛',
+    aura: { type: 'rise', emoji: '🔥', count: 6, radius: 0.58, offsetX: 0, offsetY: 0.08, scale: 1, opacity: 0.9, speed: 1.15, layer: 'behind', glowColor: 'rgba(255, 112, 67, 0.48)' },
   },
 
   // Hào quang mốc học (không bán, tự mở khi đạt điều kiện)
@@ -494,6 +499,7 @@ export const EFFECT_ITEMS = [
     description: 'Ngọn lửa bền bỉ tôn vinh chuỗi ngày học liên tục không ngừng nghỉ.',
     unlockCondition: { type: 'streak', value: 7 },
     note: 'Streak ≥ 7 ngày',
+    aura: { type: 'ring', emoji: '🔥', count: 6, radius: 0.62, offsetX: 0, offsetY: 0.05, scale: 1, opacity: 0.9, speed: 1.1, layer: 'behind', glowColor: 'rgba(255, 87, 34, 0.52)' },
   },
   {
     id: 'effect_soundwave',
@@ -507,6 +513,7 @@ export const EFFECT_ITEMS = [
     description: 'Vòng sóng âm nhịp nhàng thể hiện đôi tai thính nhạy của thú cưng.',
     unlockCondition: { type: 'skill_listening', value: 600 },
     note: 'Kỹ năng Nghe ≥ 600',
+    aura: { type: 'ring', emoji: '🎧', count: 4, radius: 0.64, offsetX: 0, offsetY: 0, scale: 1, opacity: 0.85, speed: 0.9, layer: 'behind', glowColor: 'rgba(41, 182, 246, 0.48)' },
   },
   {
     id: 'effect_music_notes',
@@ -520,6 +527,7 @@ export const EFFECT_ITEMS = [
     description: 'Những nốt nhạc du dương bay bổng mỗi khi cất lời phát âm.',
     unlockCondition: { type: 'skill_speaking', value: 600 },
     note: 'Kỹ năng Nói ≥ 600',
+    aura: { type: 'rise', emoji: '🎵', count: 5, radius: 0.62, offsetX: 0, offsetY: 0.02, scale: 1, opacity: 0.88, speed: 1, layer: 'behind', glowColor: 'rgba(171, 71, 188, 0.45)' },
   },
   {
     id: 'effect_flying_words',
@@ -533,6 +541,7 @@ export const EFFECT_ITEMS = [
     description: 'Dòng chữ tri thức bay lượn tượng trưng cho vốn đọc hiểu sâu rộng.',
     unlockCondition: { type: 'skill_reading', value: 600 },
     note: 'Kỹ năng Đọc ≥ 600',
+    aura: { type: 'orbit', emoji: '🔤', count: 5, radius: 0.64, offsetX: 0, offsetY: 0, scale: 1, opacity: 0.85, speed: 0.85, layer: 'behind', glowColor: 'rgba(102, 187, 106, 0.45)' },
   },
   {
     id: 'effect_ink_brush',
@@ -546,6 +555,7 @@ export const EFFECT_ITEMS = [
     description: 'Nét mực tinh tế của ngòi bút sáng tạo không giới hạn.',
     unlockCondition: { type: 'skill_writing', value: 600 },
     note: 'Kỹ năng Viết ≥ 600',
+    aura: { type: 'orbit', emoji: '🖋️', count: 4, radius: 0.62, offsetX: 0, offsetY: 0, scale: 1, opacity: 0.85, speed: 0.9, layer: 'behind', glowColor: 'rgba(92, 107, 192, 0.45)' },
   },
   {
     id: 'effect_almighty',
@@ -559,6 +569,7 @@ export const EFFECT_ITEMS = [
     description: 'Hào quang cầu vồng vĩ đại — hiếm nhất game, dành cho học giả toàn diện.',
     unlockCondition: { type: 'all_skills', value: 1800 },
     note: 'Cả 4 kỹ năng ≥ 1 800',
+    aura: { type: 'ring', emoji: '🌈', count: 6, radius: 0.66, offsetX: 0, offsetY: 0, scale: 1.05, opacity: 0.92, speed: 1.1, layer: 'behind', glowColor: 'rgba(255, 105, 180, 0.52)' },
   },
 
   // Hào quang Gem cao cấp
@@ -573,6 +584,7 @@ export const EFFECT_ITEMS = [
     priceGem: 40,
     description: 'Cánh hoa rơi tao nhã, mua cùng nền Vườn anh đào được giảm 20%!',
     note: 'Sử thi · 40 💎',
+    aura: { type: 'fall', emoji: '🌸', count: 7, radius: 0.66, offsetX: 0, offsetY: 0, scale: 1, opacity: 0.9, speed: 0.95, layer: 'both', glowColor: 'rgba(244, 143, 177, 0.48)' },
   },
   {
     id: 'effect_fireflies',
@@ -585,6 +597,7 @@ export const EFFECT_ITEMS = [
     priceGem: 40,
     description: 'Đốm sáng đom đóm lập lòe ấm áp bay lượn quanh thú cưng.',
     note: 'Sử thi · 40 💎',
+    aura: { type: 'orbit', emoji: '✨', count: 7, radius: 0.64, offsetX: 0, offsetY: 0.04, scale: 1, opacity: 0.9, speed: 0.85, layer: 'both', glowColor: 'rgba(212, 225, 87, 0.52)' },
   },
   {
     id: 'effect_golden_dragon',
@@ -597,6 +610,7 @@ export const EFFECT_ITEMS = [
     priceGem: 90,
     description: 'Rồng thần uy dũng uốn lượn bảo vệ thú cưng, gầm vang khi vào Đấu trường.',
     note: 'Huyền thoại · 90 💎',
+    aura: { type: 'orbit', emoji: '🐉', count: 4, radius: 0.68, offsetX: 0, offsetY: -0.04, scale: 1.05, opacity: 0.95, speed: 1.1, layer: 'both', glowColor: 'rgba(255, 215, 0, 0.58)' },
   },
   {
     id: 'effect_galaxy_spin',
@@ -609,6 +623,7 @@ export const EFFECT_ITEMS = [
     priceGem: 90,
     description: 'Vòng xoáy ngân hà huyền ảo xoay chuyển và đổi màu theo hệ của thú cưng.',
     note: 'Huyền thoại · 90 💎',
+    aura: { type: 'ring', emoji: '🌀', count: 6, radius: 0.66, offsetX: 0, offsetY: 0, scale: 1.05, opacity: 0.92, speed: 1.25, layer: 'behind', glowColor: 'rgba(126, 87, 194, 0.58)' },
   },
 ];
 
@@ -618,6 +633,50 @@ export const ALL_COSMETIC_ITEMS = [...BACKGROUND_ITEMS, ...EFFECT_ITEMS];
 export const COSMETIC_MAP = Object.fromEntries(
   ALL_COSMETIC_ITEMS.map((item) => [item.id, item])
 );
+
+// Ghi đè tâm & tỉ lệ hào quang mặc định theo loài pet (pet cao / thấp / bay)
+export const DEFAULT_AURA_SPECIES_OVERRIDES = {
+  cowdi: { 0: { offsetX: 0, offsetY: 0.04, scale: 0.92 } },
+  owlbert: { 0: { offsetX: 0, offsetY: 0.04, scale: 0.92 }, 2: { offsetX: 0, offsetY: -0.04, scale: 1.05 } },
+  draco: { 2: { offsetX: 0, offsetY: -0.05, scale: 1.08 }, 4: { offsetX: 0, offsetY: -0.06, scale: 1.12 } },
+  pingu: { 0: { offsetX: 0, offsetY: 0.05, scale: 0.9 } },
+};
+
+/**
+ * Hợp nhất cấu hình hiển thị hào quang theo thứ tự:
+ * 1. Cấu hình mặc định của hào quang (item.aura)
+ * 2. Ghi đè theo loài + cấp tiến hoá (speciesId, stage)
+ * 3. Ghi đè riêng cho (cosmeticId + speciesId + stage)
+ */
+export function resolveAuraConfig(item, speciesId = 'cowdi', stage = 0, overrides = null) {
+  const base = {
+    type: 'orbit',
+    emoji: item?.emoji || '✨',
+    image: item?.aura?.image || null,
+    count: 6,
+    radius: 0.62,
+    offsetX: 0,
+    offsetY: 0,
+    scale: 1,
+    opacity: 0.85,
+    speed: 1,
+    layer: 'behind',
+    glowColor: 'rgba(255, 215, 0, 0.45)',
+    ...(item?.aura || {}),
+  };
+
+  const stg = Number(stage) || 0;
+  const spDefault = DEFAULT_AURA_SPECIES_OVERRIDES[speciesId]?.[stg] || null;
+  const spDb = overrides?.[`*:${speciesId}:${stg}`] || null;
+  const itemSpDb = item?.id ? (overrides?.[`${item.id}:${speciesId}:${stg}`] || null) : null;
+
+  return {
+    ...base,
+    ...(spDefault || {}),
+    ...(spDb || {}),
+    ...(itemSpDb || {}),
+  };
+}
 
 // Tính giá mua kèm combo cùng chủ đề (giảm 20%)
 export function getCosmeticPrice(item, hasSameThemeInCart = false) {

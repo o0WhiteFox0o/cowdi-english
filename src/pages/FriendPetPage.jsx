@@ -5,6 +5,7 @@ import { PET_REGISTRY, getEvolutionInfo, ELEMENT_COLORS } from '../data/pets';
 import { COSMETIC_MAP } from '../../shared/cosmetics-data';
 import { getPathById } from '../data/path';
 import { PetAvatar } from '../pet-rig/PetAvatar';
+import PetAura from '../components/pet/PetAura';
 
 const GROUP_LABELS = {
   beginner: 'Mới học (Starter)',
@@ -105,7 +106,11 @@ export default function FriendPetPage() {
 
       <div
         className="card border-0 shadow-sm rounded-4 overflow-hidden mb-3"
-        style={{ background: roomItem?.bgStyle || 'linear-gradient(135deg, #FFF8EC 0%, #E8F5E9 100%)' }}
+        style={{
+          background: (roomItem?.bgImage || roomItem?.imageUrl)
+            ? `url('${roomItem.bgImage || roomItem.imageUrl}') center / cover no-repeat`
+            : (roomItem?.bgStyle || 'linear-gradient(135deg, #FFF8EC 0%, #E8F5E9 100%)'),
+        }}
       >
         <div className="card-body text-center p-4">
           <div className="badge bg-white text-dark border mb-2 px-3 py-2 rounded-pill">
@@ -113,13 +118,35 @@ export default function FriendPetPage() {
           </div>
 
           <div className="d-flex justify-content-center my-3" style={{ minHeight: 200 }}>
-            <PetAvatar
-              petId={profile.petId || 'cowdi'}
-              stage={(profile.petEvolution || 0) + 1}
-              fallbackSrc={evo?.image || '/assets/images/pets/Cowdi/Cowdi_egg.webp'}
-              size={200}
-              alt={species?.name || 'Pet'}
-            />
+            <div className="pet-image-wrapper position-relative d-inline-flex align-items-center justify-content-center">
+              {effectItem && (
+                <PetAura
+                  auraItem={effectItem}
+                  speciesId={profile.petId || 'cowdi'}
+                  stage={profile.petEvolution || 0}
+                  layer="behind"
+                  petSize={170}
+                />
+              )}
+              <div style={{ position: 'relative', zIndex: 2 }}>
+                <PetAvatar
+                  petId={profile.petId || 'cowdi'}
+                  stage={(profile.petEvolution || 0) + 1}
+                  fallbackSrc={evo?.image || '/assets/images/pets/Cowdi/Cowdi_egg.webp'}
+                  size={200}
+                  alt={species?.name || 'Pet'}
+                />
+              </div>
+              {effectItem && (
+                <PetAura
+                  auraItem={effectItem}
+                  speciesId={profile.petId || 'cowdi'}
+                  stage={profile.petEvolution || 0}
+                  layer="front"
+                  petSize={170}
+                />
+              )}
+            </div>
           </div>
 
           <h4 className="fw-bold mb-1">

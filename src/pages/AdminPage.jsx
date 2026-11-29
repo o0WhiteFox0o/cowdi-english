@@ -6,6 +6,7 @@ import { useAuth } from '../hooks/useAuth';
 import Icon from '../components/Icon';
 import Emoji, { EmojiText } from '../components/Emoji';
 import AdminImageManager from '../features/admin/AdminImageManager';
+import AdminShopManager from '../features/admin/AdminShopManager';
 
 // ── Sparkline SVG (không cần thư viện) ─────────────────────────────
 function Sparkline({ data, color = '#E91E63', height = 60, label = '' }) {
@@ -103,6 +104,14 @@ export default function AdminPage() {
             </button>
           </li>
           <li className="nav-item">
+            <button
+              className={`nav-link fw-bold px-3 py-2 ${activeTab === 'shop' ? 'active text-primary' : 'text-dark'}`}
+              onClick={() => setSearchParams({ tab: 'shop' })}
+            >
+              <i className="fas fa-store me-2"></i>Cửa hàng
+            </button>
+          </li>
+          <li className="nav-item">
             <Link className="nav-link fw-bold px-3 py-2 text-dark" to="/admin/pet-motion">
               <i className="fas fa-film me-2"></i>Chỉnh động tác pet
             </Link>
@@ -120,6 +129,8 @@ export default function AdminPage() {
 
       {activeTab === 'images' ? (
         <AdminImageManager />
+      ) : activeTab === 'shop' ? (
+        <AdminShopManager />
       ) : (
         <>
           {!user ? (
