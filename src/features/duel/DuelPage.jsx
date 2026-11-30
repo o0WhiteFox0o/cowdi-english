@@ -21,6 +21,9 @@ import Emoji, { EmojiText } from '../../components/Emoji';
 import { ARENA_CONFIG, BATTLE, PET_SKILLS, ticketsEnforced } from '../../../shared/game-config.js';
 import '../../styles/arena.css';
 
+// Phòng đấu 2 người đang dở (để tải lại trang / quay lại /duel thì vào lại)
+const ACTIVE_ROOM_KEY = 'cowdi_active_friend_room';
+
 // ── League definitions (D15: 6 bậc LP) ──────────────────────────────────────
 const LEAGUES = {
   bronze:   { name: 'Đồng',      icon: '🥉', color: '#CD7F32', bg: '#FFF3E0', min: 0 },
@@ -194,6 +197,12 @@ export default function DuelPage() {
   const [serverMatchId, setServerMatchId] = useState(null);
   const [pvpCountdown, setPvpCountdown] = useState(null);
   const [activeFriendRoomId, setActiveFriendRoomId] = useState(null);
+  // Đối thủ tạm vắng (mất mạng / rời trang): mốc hết giờ giữ chỗ (ms) để hiện đếm ngược
+  const [oppAwayUntil, setOppAwayUntil] = useState(null);
+  const [oppAwayLeft, setOppAwayLeft] = useState(0);
+  const activeFriendRoomIdRef = useRef(null);
+  const modeRef = useRef('lobby');
+  const rejoinCheckedRef = useRef(false);
   const [oppAnsweredCount, setOppAnsweredCount] = useState(0);
   const [waitingFriendFinish, setWaitingFriendFinish] = useState(false);
   const [waitingStepSync, setWaitingStepSync] = useState(false);
@@ -496,6 +505,60 @@ export default function DuelPage() {
   questionsLenRef.current = questions.length;
   mySideRef.current = arenaMatch?.mySide || 'challenger';
   quizStartTimeRef.current = quizStartTime;
+  activeFriendRoomIdRef.current = activeFriendRoomId;
+  modeRef.current = mode;
+
+  // Ghi nhớ phòng đang đấu (sessionStorage) để tải lại trang / quay lại /duel thì vào lại được
+  useEffect(() => {
+    try {
+      if (activeFriendRoomId) sessionStorage.setItem(ACTIVE_ROOM_KEY, activeFriendRoomId);
+      else sessionStorage.removeItem(ACTIVE_ROOM_KEY);
+    } catch { /* ignore */ }
+    if (!activeFriendRoomId) setOppAwayUntil(null);
+  }, [activeFriendRoomId]);
+
+  // Vào lại trận đang dở (sau khi tải lại trang, rớt mạng, hoặc quay lại từ trang khác)
+  useEffect(() => {
+    if (!user || loading || rejoinCheckedRef.current) return;
+    rejoinCheckedRef.current = true;
+    let savedId = null;
+    try { savedId = sessionStorage.getItem(ACTIVE_ROOM_KEY); } catch { /* ignore */ }
+    if (!savedId) return;
+    (async () => {
+      try {
+        const res = await authFetch(`/api/arena/friend-room/${encodeURIComponent(savedId)}`);
+        if (!res.ok) throw new Error('gone');
+        const data = await res.json();
+        const room = data?.room;
+        if (room?.status === 'accepted') {
+          enterFriendRoomMatch(room);
+          showToast('Đã vào lại trận đấu đang dở.', 'info');
+        } else {
+          sessionStorage.removeItem(ACTIVE_ROOM_KEY);
+        }
+      } catch {
+        try { sessionStorage.removeItem(ACTIVE_ROOM_KEY); } catch { /* ignore */ }
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, loading]);
+
+  // Rời màn Đấu trường giữa trận (chuyển trang trong app) → báo server "tạm vắng", giữ chỗ 20 giây
+  useEffect(() => () => {
+    const rId = activeFriendRoomIdRef.current;
+    if (rId && modeRef.current === 'arena') {
+      emitWithAck('room:away', { roomId: rId }, 1000).catch(() => {});
+    }
+  }, []);
+
+  // Đếm ngược thời gian giữ chỗ của đối thủ
+  useEffect(() => {
+    if (!oppAwayUntil) return undefined;
+    const tick = () => setOppAwayLeft(Math.max(0, Math.ceil((oppAwayUntil - Date.now()) / 1000)));
+    tick();
+    const t = setInterval(tick, 500);
+    return () => clearInterval(t);
+  }, [oppAwayUntil]);
 
   // Join room 'lobby:arena' khi ở /duel để nhận matchmaking:stats; rời khi unmount
   // Khi socket kết nối lại trong lúc đang đấu phòng 2 người -> tự join lại để đồng bộ state
@@ -658,12 +721,20 @@ export default function DuelPage() {
     setOpponentHp(theirHpPct);
     if (myProfile) setArenaProfile(myProfile);
     setActiveFriendRoomId(null);
+    setOppAwayUntil(null);
     setWaitingStepSync(false);
     setWaitingFriendFinish(false);
     if (finalResult.forfeitedBy) {
       const iForfeited = Number(finalResult.forfeitedBy) === Number(user?.id);
       if (!iForfeited) {
-        showToast('Đối thủ đã rời trận — Bạn chiến thắng!', 'success');
+        showToast(
+          finalResult.forfeitReason === 'disconnect_timeout'
+            ? 'Đối thủ mất kết nối quá lâu — Bạn chiến thắng!'
+            : 'Đối thủ đã rời trận — Bạn chiến thắng!',
+          'success'
+        );
+      } else if (finalResult.forfeitReason === 'disconnect_timeout') {
+        showToast('Bạn mất kết nối quá 20 giây nên bị xử thua.', 'warning');
       }
     }
     setResult({
@@ -700,6 +771,7 @@ export default function DuelPage() {
       setMyHp(isCh ? room.liveBattle.challengerHpPct : room.liveBattle.opponentHpPct);
       setOpponentHp(isCh ? room.liveBattle.opponentHpPct : room.liveBattle.challengerHpPct);
     }
+    if (room.question) setPvpCountdown(null); // vào lại giữa trận: bỏ màn đếm ngược
     if (room.question && Number.isInteger(room.currentIndex)) {
       setQuestions((prev) => {
         const next = Array.isArray(prev) ? [...prev] : [];
@@ -776,14 +848,16 @@ export default function DuelPage() {
   useRealtime('room:opponent_reconnecting', (payload) => {
     if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
     if (payload?.side && payload.side !== mySideRef.current) {
-      showToast('Đối thủ đang mất kết nối, giữ chỗ 20 giây…', 'warning');
+      const graceMs = Number(payload?.graceMs) || 20000;
+      setOppAwayUntil(Number(payload?.deadlineAt) || Date.now() + graceMs);
     }
   });
 
   useRealtime('room:opponent_reconnected', (payload) => {
     if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
     if (payload?.side && payload.side !== mySideRef.current) {
-      showToast('Đối thủ đã kết nối lại!', 'info');
+      setOppAwayUntil(null);
+      showToast('Đối thủ đã quay lại trận!', 'info');
     }
   });
 
@@ -1981,32 +2055,25 @@ export default function DuelPage() {
     }
   }
 
-  // Tự động xử thua nếu người chơi đóng tab / rời trang khi đang đấu Phòng Bạn bè
-  useEffect(() => {
-    if (mode !== 'arena' || !activeFriendRoomId) return undefined;
-    const rId = activeFriendRoomId;
-    const handleBeforeUnload = () => {
-      try {
-        authFetch(`/api/arena/friend-room/${encodeURIComponent(rId)}/forfeit`, {
-          method: 'POST',
-          keepalive: true,
-        });
-      } catch { /* ignore */ }
-    };
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-    };
-  }, [mode, activeFriendRoomId, authFetch]);
+  // Đóng tab / tải lại trang KHÔNG xử thua ngay: socket ngắt → server giữ chỗ 20 giây,
+  // tải lại kịp thì tự vào lại (sessionStorage), quá 20 giây mới xử thua.
 
   // ── Return to lobby ─────────────────────────────────────────
   function backToLobby() {
     if (mode === 'arena' && activeFriendRoomId) {
+      // eslint-disable-next-line no-alert
+      const ok = window.confirm('Rời trận bây giờ sẽ bị xử thua. Bạn chắc chắn muốn rời?');
+      if (!ok) return;
       const rId = activeFriendRoomId;
-      authFetch(`/api/arena/friend-room/${encodeURIComponent(rId)}/forfeit`, {
+      const viaRest = () => authFetch(`/api/arena/friend-room/${encodeURIComponent(rId)}/forfeit`, {
         method: 'POST',
         keepalive: true,
       }).catch(() => {});
+      if (socketStatus === 'connected') {
+        emitWithAck('room:leave', { roomId: rId }).then((r) => { if (!r?.ok) viaRest(); }).catch(viaRest);
+      } else {
+        viaRest();
+      }
       showToast('Bạn đã rời trận đấu nên bị xử thua!', 'warning');
     }
     setActiveFriendRoomId(null);
@@ -2216,6 +2283,15 @@ export default function DuelPage() {
             >
               Huỷ chỉ định
             </button>
+          </div>
+        )}
+
+        {mode === 'arena' && oppAwayUntil && (
+          <div className="alert alert-warning py-2 px-3 small mb-2 d-flex align-items-center gap-2" role="status">
+            <span className="spinner-border spinner-border-sm" aria-hidden="true" />
+            <span>
+              Đối thủ đang mất kết nối. Giữ chỗ thêm <strong>{oppAwayLeft}s</strong> — không quay lại thì bạn thắng.
+            </span>
           </div>
         )}
 

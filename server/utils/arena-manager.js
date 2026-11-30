@@ -1476,7 +1476,11 @@ export function cancelFriendRoom(roomId, userId) {
 /**
  * Xử thua ngay lập tức khi một người rời khỏi trận đấu bạn bè giữa chừng.
  */
-export async function forfeitFriendRoom(roomId, userId, db = pool) {
+/**
+ * Xử thua người rời phòng.
+ * reason: 'left' (bấm rời / đóng trận chủ động) | 'disconnect_timeout' (mất kết nối quá thời gian giữ chỗ).
+ */
+export async function forfeitFriendRoom(roomId, userId, db = pool, { reason = 'left' } = {}) {
   const room = arenaFriendRooms.get(roomId);
   if (!room) return { ok: true };
   if (room.status === 'completed' && room.result) {
@@ -1562,7 +1566,7 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
         chMilk,
         chProfile.seasonId || 'season_1',
         room.roomId,
-        JSON.stringify([{ type: 'forfeit', forfeitedBy: uid }]),
+        JSON.stringify([{ type: 'forfeit', forfeitedBy: uid, reason }]),
       ]
     );
 
@@ -1574,6 +1578,7 @@ export async function forfeitFriendRoom(roomId, userId, db = pool) {
       matchId: matchInsert.insertId,
       winner,
       forfeitedBy: uid,
+      forfeitReason: reason,
       challengerScore: chScore,
       opponentScore: oppScore,
       challengerLpDelta: chLpDelta,

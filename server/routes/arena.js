@@ -32,7 +32,7 @@ import {
 } from '../utils/arena-match-service.js';
 import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { ARENA_CONFIG } from '../../shared/game-config.js';
-import { hasFriendRoomRuntime, handleRoomAnswer } from '../realtime/friend-room.js';
+import { hasFriendRoomRuntime, handleRoomAnswer, publishFriendRoomResult } from '../realtime/friend-room.js';
 import pool from '../config/database.js';
 import { sanitizeDeviceId } from '../utils/arena-anti-abuse.js';
 
@@ -316,7 +316,9 @@ router.post('/friend-room/:roomId/cancel', requireAuth, (req, res) => {
 
 router.post('/friend-room/:roomId/forfeit', requireAuth, async (req, res) => {
   try {
-    const room = await forfeitFriendRoom(req.params.roomId, req.user.id);
+    const room = await forfeitFriendRoom(req.params.roomId, req.user.id, undefined, { reason: 'left' });
+    // Báo ngay cho đối thủ đang ở phòng Socket.IO (trước đây REST forfeit không báo → đối thủ chờ mãi)
+    if (room?.result) publishFriendRoomResult(req.params.roomId, room.result);
     res.json({ room });
   } catch (err) {
     console.error('POST /api/arena/friend-room/forfeit error:', err);

@@ -110,6 +110,32 @@ function cleanupRuntime(roomId) {
   _runtimes.delete(roomId);
 }
 
+/**
+ * Phát kết quả trận cho cả phòng và dọn runtime (dùng cho mọi đường kết thúc sớm:
+ * rời trận qua socket, rời trận qua REST, hết thời gian giữ chỗ).
+ */
+export function publishFriendRoomResult(roomId, result, io = _ioRef) {
+  const rid = String(roomId || '').trim();
+  if (io && result) {
+    io.to(`room:${rid}`).emit('room:result', { roomId: rid, result });
+  }
+  cleanupRuntime(rid);
+}
+
+/**
+ * Người chơi tạm vắng (mất mạng / rời trang / đóng tab): giữ chỗ RECONNECT_GRACE_MS rồi mới xử thua.
+ */
+function markSideAway(io, roomId, side, socketId, db = pool) {
+  const rt = _runtimes.get(roomId);
+  if (!rt) return;
+  if (socketId && rt.sockets[side] && rt.sockets[side] !== socketId) return; // tab khác vẫn đang giữ phòng
+  rt.sockets[side] = null;
+  const room = getFriendRoomRaw(roomId);
+  if (!room || room.status !== 'accepted') return;
+  if (rt.reconnectTimers[side]) return; // đã đang đếm giữ chỗ
+  scheduleReconnectForfeit(io, roomId, side, db);
+}
+
 function scheduleReconnectForfeit(io, roomId, side, db = pool) {
   const room = getFriendRoomRaw(roomId);
   const rt = _runtimes.get(roomId);
@@ -123,6 +149,7 @@ function scheduleReconnectForfeit(io, roomId, side, db = pool) {
     roomId,
     side,
     graceMs: RECONNECT_GRACE_MS,
+    deadlineAt: Date.now() + RECONNECT_GRACE_MS,
   });
 
   if (rt.reconnectTimers[side]) clearTimeout(rt.reconnectTimers[side]);
@@ -133,14 +160,10 @@ function scheduleReconnectForfeit(io, roomId, side, db = pool) {
     if (latestRt.sockets[side]) return;
 
     try {
-      const forfeitedState = await forfeitFriendRoom(roomId, missingUid, db);
-      io.to(`room:${roomId}`).emit('room:result', {
-        roomId,
-        result: forfeitedState.result,
-      });
+      const forfeitedState = await forfeitFriendRoom(roomId, missingUid, db, { reason: 'disconnect_timeout' });
+      publishFriendRoomResult(roomId, forfeitedState.result, io);
     } catch (err) {
       console.error('[friend-room] reconnect timeout forfeit error:', err?.message || err);
-    } finally {
       cleanupRuntime(roomId);
     }
   }, RECONNECT_GRACE_MS);
@@ -449,6 +472,47 @@ export function register(io, socket) {
     });
   });
 
+  // Rời trận CHỦ ĐỘNG (bấm nút Rời trận): xử thua ngay, báo đối thủ lý do 'left'
+  socket.on('room:leave', async (payload = {}, ack) => {
+    const reply = (res) => { if (typeof ack === 'function') ack(res); };
+    const roomId = String(payload?.roomId || '').trim();
+    const room = getFriendRoomRaw(roomId);
+    if (!room) {
+      reply({ ok: true, data: { alreadyClosed: true } });
+      return;
+    }
+    const isChallenger = Number(room.challenger.userId) === userId;
+    const isOpponent = Number(room.opponent.userId) === userId;
+    if (!isChallenger && !isOpponent) {
+      reply({ ok: false, error: 'forbidden' });
+      return;
+    }
+    socket.leave(`room:${roomId}`);
+    try {
+      const state = await forfeitFriendRoom(roomId, userId, pool, { reason: 'left' });
+      if (state?.result) publishFriendRoomResult(roomId, state.result, io);
+      reply({ ok: true, data: { result: state?.result || null } });
+    } catch (err) {
+      reply({ ok: false, error: err?.message || 'leave_failed' });
+    }
+  });
+
+  // Tạm rời màn đấu (chuyển trang trong app): xử như mất kết nối, giữ chỗ để quay lại
+  socket.on('room:away', (payload = {}) => {
+    const roomId = String(payload?.roomId || '').trim();
+    const room = getFriendRoomRaw(roomId);
+    const rt = _runtimes.get(roomId);
+    if (!room || !rt) return;
+    const side = Number(room.challenger.userId) === userId
+      ? 'challenger'
+      : Number(room.opponent.userId) === userId
+        ? 'opponent'
+        : null;
+    if (!side) return;
+    socket.leave(`room:${roomId}`);
+    markSideAway(io, roomId, side, socket.id, pool);
+  });
+
   socket.on('disconnect', () => {
     for (const [roomId, rt] of _runtimes.entries()) {
       const side = rt.sockets.challenger === socket.id
@@ -457,12 +521,7 @@ export function register(io, socket) {
           ? 'opponent'
           : null;
       if (!side) continue;
-
-      rt.sockets[side] = null;
-      const room = getFriendRoomRaw(roomId);
-      if (!room || room.status !== 'accepted') continue;
-
-      scheduleReconnectForfeit(io, roomId, side, pool);
+      markSideAway(io, roomId, side, socket.id, pool);
     }
   });
 }
