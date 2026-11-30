@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
+  getUnitBossDef,
   SEASON2_UNITS,
   SEASON2_LESSONS,
   BOSS_STAGE,
@@ -11,13 +12,15 @@ import {
 } from './story-season2.js';
 import { getStoryPetImage, getUnitBossInfo } from '../src/features/lesson/story/petImage.js';
 import { getSlotIntro } from '../src/features/lesson/screens/intro.js';
+import { fillCast } from './human-cast.js';
 
 const SLOTS = ['intro', 'listen', 'read', 'write', 'speak', 'boss'];
-const wordCount = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+// Đếm sau khi thay token nhân vật (độ dài người học thật sự đọc).
+const wordCount = (s) => String(fillCast(s) || '').trim().split(/\s+/).filter(Boolean).length;
 
-test('S1: 12 bài × 6 slot đều có vi (≤25 chữ), en (≤8 từ), và không trùng câu dẫn', () => {
+test('S1: 39 bài × 6 slot đều có vi (≤25 chữ), en (≤8 từ), và không trùng câu dẫn', () => {
   const lessons = Object.entries(SEASON2_LESSONS);
-  assert.equal(lessons.length, 12);
+  assert.equal(lessons.length, 39);
 
   const seenVi = new Set();
   for (const [id, l] of lessons) {
@@ -35,7 +38,7 @@ test('S1: 12 bài × 6 slot đều có vi (≤25 chữ), en (≤8 từ), và kh�
       seenVi.add(entry.vi);
     }
   }
-  assert.equal(seenVi.size, 72);
+  assert.equal(seenVi.size, 234);
 });
 
 test('S2: narratorStage — pet khác luôn C4, pet đồng hành giữ đúng cấp', () => {
@@ -108,11 +111,12 @@ test('S6: getSlotIntro ưu tiên kịch bản bài theo kỹ năng; bài không 
     seed: 1,
   });
   assert.equal(fromStory.source, 'story');
-  assert.equal(fromStory.vi, SEASON2_LESSONS.greetings.slots.listen.vi);
-  assert.equal(fromStory.en, SEASON2_LESSONS.greetings.slots.listen.en);
+  assert.equal(fromStory.vi, fillCast(SEASON2_LESSONS.greetings.slots.listen.vi));
+  assert.equal(fromStory.en, fillCast(SEASON2_LESSONS.greetings.slots.listen.en));
+  assert.ok(!fromStory.vi.includes('{'), 'Câu dẫn còn sót token chưa thay');
 
   // Bài không có kịch bản Mùa 2 → rơi về kho screen_intro
-  const fromBank = getSlotIntro({ id: 'pronouns' }, 'listen', 'BD', {
+  const fromBank = getSlotIntro({ id: 'adv-c1-collocations' }, 'listen', 'BD', {
     code: 'F-03',
     intros: mockIntros,
     seed: 1,
@@ -122,11 +126,54 @@ test('S6: getSlotIntro ưu tiên kịch bản bài theo kỹ năng; bài không 
   assert.equal(fromBank.id, 901);
 
   // Không có cả 2 → rơi về fallback
-  const fromFallback = getSlotIntro({ id: 'pronouns' }, 'listen', 'BD', {
+  const fromFallback = getSlotIntro({ id: 'adv-c1-collocations' }, 'listen', 'BD', {
     code: 'F-03',
     intros: [],
     seed: 1,
   });
   assert.equal(fromFallback.source, 'fallback');
   assert.ok(fromFallback.vi.length > 0);
+});
+
+test('S7: Tập kết mùa int-u10 dùng Boss riêng (Paddy), đổi sang Mimi khi trùng pet đồng hành', () => {
+  assert.equal(unitBoss('int-u10', 'cowdi').pet, 'paddy');
+  assert.equal(unitBoss('int-u10', 'paddy').pet, 'mimi');
+  assert.equal(unitBoss('int-u10', 'cowdi').stage, 5);
+  // Tập thường cùng vùng Chợ Nổi (int-u5) vẫn theo Boss vùng
+  assert.equal(unitBoss('int-u5', 'cowdi').pet, 'foxie');
+  const info = getUnitBossInfo('int-u10', 'cowdi');
+  assert.match(info.image, /legendary/i);
+});
+
+test('S8: Chỉ tập có finale: true mới được khai báo bossOverride', () => {
+  for (const [unitId, unit] of Object.entries(SEASON2_UNITS)) {
+    if (unit.bossOverride) assert.equal(unit.finale, true, `${unitId} có bossOverride mà không phải tập kết mùa`);
+    assert.ok(getUnitBossDef(unitId)?.pet_id, `${unitId} thiếu Boss`);
+  }
+  assert.equal(Object.values(SEASON2_UNITS).filter((u) => u.finale).length, 1);
+});
+
+test('S9: File bài học Mùa 2 không tự khai báo story (story-season2.js là nguồn duy nhất)', async () => {
+  for (const id of Object.keys(SEASON2_LESSONS)) {
+    const path = `src/data/lessons/general/${id}.js`;
+    if (!fs.existsSync(path)) continue;
+    const src = fs.readFileSync(path, 'utf8');
+    assert.equal(/\n\s{2}story:\s*\{/.test(src), false, `${path} còn khối story riêng, sẽ ghi đè story-season2`);
+  }
+});
+
+test('S10: Giọng văn v1.1 — mỗi câu dẫn màn có ngữ cảnh + yêu cầu; "sương" ≤ 3 lần mỗi bài; không từ dịch máy', () => {
+  const BANNED = ['dỏng tai', 'le lói', 'giùm', 'bị sương làm nhoè', 'Mình cùng làm quen với các'];
+  for (const [id, l] of Object.entries(SEASON2_LESSONS)) {
+    const texts = [l.intro_vi, ...SLOTS.map((s) => l.slots[s].vi), l.afterVi].map((t) => fillCast(t));
+    for (const slot of SLOTS) {
+      const t = fillCast(l.slots[slot].vi);
+      const sentences = t.split(/(?<=[.!?…]["”]?)\s+(?=[A-ZĐÀ-Ỹ"“])/u).filter(Boolean);
+      assert.ok(sentences.length >= 2, `${id}.${slot}: thiếu ngữ cảnh hoặc yêu cầu → "${t}"`);
+      assert.match(sentences.at(-1), /^(Bạn|Mình)\s/u, `${id}.${slot}: câu cuối phải là lời yêu cầu → "${t}"`);
+    }
+    const fog = texts.join(' ').match(/sương/giu)?.length || 0;
+    assert.ok(fog <= 3, `${id}: "sương" xuất hiện ${fog} lần`);
+    for (const b of BANNED) assert.ok(!texts.some((t) => t.includes(b)), `${id}: còn cụm "${b}"`);
+  }
 });

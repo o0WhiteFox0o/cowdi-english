@@ -19,14 +19,7 @@ export const BODY_LESSON = {
     'Chuyển đúng danh từ số ít sang số nhiều, gồm cả dạng bất quy tắc (foot → feet, tooth → teeth)',
     'Hiểu và nói các câu hướng dẫn vận động, giữ vệ sinh và báo đau nhức đơn giản',
   ],
-  story: {
-    scene_id: 'tg_san_tap',
-    intro_vi: 'Gió lộng ở Tháp Gió mát quá, mình khởi động cơ thể nào! Con gọi đúng tên từng bộ phận cùng Lan nhé!',
-    dialogue: {
-      speaker_id: 'lan',
-      text_en: 'Raise your arm, please.',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Head', '/hed/', 'noun', 'Cái đầu', 'Put a hat on your head.', 'Đội mũ lên đầu của bạn đi.', '🗣️', { countable: true, plural: 'heads' }),
@@ -75,32 +68,32 @@ export const BODY_LESSON = {
   ],
 
   reading: {
-    title: 'Giờ thể dục cùng thầy Tom',
+    title: 'Giờ thể dục cùng thầy Sơn',
     passage: [
-      'Mr. Tom: Good morning, class! Before we run, let us warm up our body.',
-      'Lan: What should we move first, Mr. Tom?',
-      'Mr. Tom: Turn your head slowly, then raise each arm and stretch your legs.',
+      'Mr. Son: Good morning, class! Before we run, let us warm up our body.',
+      'Lan: What should we move first, Mr. Son?',
+      'Mr. Son: Turn your head slowly, then raise each arm and stretch your legs.',
       'Minh: My heart is already beating fast! My right foot hurts a little.',
-      'Mr. Tom: Rest for a minute, Minh. Close your eyes and take a deep breath through your nose and mouth.',
+      'Mr. Son: Rest for a minute, Minh. Close your eyes and take a deep breath through your nose and mouth.',
       'Lan: After class, my stomach is always hungry.',
-      'Mr. Tom: Wash your hands well before eating, and remember to brush every tooth tonight!',
+      'Mr. Son: Wash your hands well before eating, and remember to brush every tooth tonight!',
     ].join('\n'),
     translation: [
-      'Thầy Tom: Chào buổi sáng cả lớp! Trước khi chạy, chúng ta cùng khởi động cơ thể nhé.',
-      'Lan: Thưa thầy Tom, chúng em nên cử động phần nào trước ạ?',
-      'Thầy Tom: Xoay đầu chậm rãi, rồi giơ từng cánh tay và giãn cơ chân.',
+      'Thầy Sơn: Chào buổi sáng cả lớp! Trước khi chạy, chúng ta cùng khởi động cơ thể nhé.',
+      'Lan: Thưa thầy Sơn, chúng em nên cử động phần nào trước ạ?',
+      'Thầy Sơn: Xoay đầu chậm rãi, rồi giơ từng cánh tay và giãn cơ chân.',
       'Minh: Tim em đã đập nhanh rồi! Bàn chân phải của em hơi đau một chút.',
-      'Thầy Tom: Nghỉ một phút nhé Minh. Hít thở sâu bằng mũi và miệng nào.',
+      'Thầy Sơn: Nghỉ một phút nhé Minh. Hít thở sâu bằng mũi và miệng nào.',
       'Lan: Sau giờ học, bụng em lúc nào cũng thấy đói.',
-      'Thầy Tom: Nhớ rửa tay thật sạch trước khi ăn, và tối nay nhớ đánh sạch từng chiếc răng nhé!',
+      'Thầy Sơn: Nhớ rửa tay thật sạch trước khi ăn, và tối nay nhớ đánh sạch từng chiếc răng nhé!',
     ].join('\n'),
     highlights: ['Head', 'Arm', 'Leg', 'Heart', 'Foot', 'Eye', 'Nose', 'Mouth', 'Stomach', 'Hand', 'Tooth'],
     questions: [
       {
-        question: 'Thầy Tom bảo cả lớp làm gì trước khi chạy?',
+        question: 'Thầy Sơn bảo cả lớp làm gì trước khi chạy?',
         options: ['Đọc sách trong thư viện', 'Ngồi yên tại chỗ', 'Đi ăn trưa ngay', 'Khởi động cơ thể'],
         correct: 3,
-        explanation: 'Thầy Tom nói: "Before we run, let us warm up our body."',
+        explanation: 'Thầy Sơn nói: "Before we run, let us warm up our body."',
       },
       {
         question: 'Bộ phận nào của Minh hơi bị đau?',
@@ -109,13 +102,13 @@ export const BODY_LESSON = {
         explanation: 'Minh nói: "My right foot hurts a little."',
       },
       {
-        question: 'Thầy Tom khuyên Minh làm gì khi bị đau chân?',
+        question: 'Thầy Sơn khuyên Minh làm gì khi bị đau chân?',
         options: ['Chạy nhanh hơn nữa', 'Nghỉ ngắn và hít thở sâu', 'Quay về nhà ngay lập tức', 'Uống ngay một cốc nước lạnh'],
         correct: 1,
-        explanation: 'Thầy Tom bảo Minh: "Rest for a minute, Minh… take a deep breath through your nose and mouth."',
+        explanation: 'Thầy Sơn bảo Minh: "Rest for a minute, Minh… take a deep breath through your nose and mouth."',
       },
       {
-        question: 'Thầy Tom nhắc học sinh làm gì trước khi ăn?',
+        question: 'Thầy Sơn nhắc học sinh làm gì trước khi ăn?',
         options: ['Đội mũ lên đầu', 'Chạy thêm một vòng', 'Rửa tay thật sạch', 'Đóng cửa sổ'],
         correct: 2,
         explanation: 'Thầy dặn: "Wash your hands well before eating".',

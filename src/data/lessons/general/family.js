@@ -19,14 +19,7 @@ export const FAMILY_LESSON = {
     'Giới thiệu người thân với mẫu câu "This is my…", "He/She is…"',
     'Dùng đúng "have / has" để nói về anh chị em và thành viên gia đình',
   ],
-  story: {
-    scene_id: 'bd_ghe_khach',
-    intro_vi: 'Trên đò, Lan cho Minh xem ảnh gia đình. Sương làm mờ tấm ảnh rồi, con giúp hai bạn giới thiệu nha!',
-    dialogue: {
-      speaker_id: 'lan',
-      text_en: 'This is my mother.',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Family', '/ˈfæməli/', 'noun', 'Gia đình', 'I love my warm family.', 'Mình rất yêu gia đình ấm áp của mình.', '👨‍👩‍👧‍👦', { countable: true, plural: 'families' }),
@@ -110,13 +103,13 @@ export const FAMILY_LESSON = {
       },
       {
         question: 'Ông bà của Lan sống ở gần ai?',
-        options: ['Thầy Tom', 'Nhà Minh', 'Trường học của Lan', 'Chú và cô của Lan'],
+        options: ['Thầy Sơn', 'Nhà Minh', 'Trường học của Lan', 'Chú và cô của Lan'],
         correct: 3,
         explanation: 'Câu "They live near our uncle and aunt." cho biết ông bà sống gần chú và cô.',
       },
       {
         question: 'Mai là ai trong đoạn hội thoại?',
-        options: ['Em gái của Minh', 'Chị gái của Lan', 'Cô của Lan', 'Bạn cùng lớp của thầy Tom'],
+        options: ['Em gái của Minh', 'Chị gái của Lan', 'Cô của Lan', 'Bạn cùng lớp của thầy Sơn'],
         correct: 0,
         explanation: 'Minh nói "I have a little sister, Mai." — Mai là em gái của Minh.',
       },
@@ -154,7 +147,7 @@ export const FAMILY_LESSON = {
     },
     {
       skill: 'usage',
-      question: 'Lan muốn giới thiệu anh trai mình với thầy Tom. Lan nói:',
+      question: 'Lan muốn giới thiệu anh trai mình với thầy Sơn. Lan nói:',
       options: ['He have my brother.', 'This is my brother.', 'My brother are here.', 'I am my brother.'],
       correct: 1,
       explanation: 'Mẫu câu chuẩn để giới thiệu người thân là "This is my + người thân".',

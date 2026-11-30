@@ -75,7 +75,7 @@ export const REGION_BOSS = Object.fromEntries(
 export const GENERIC_BOSS_LINES = {
   hit: [
     { vi: 'Đúng rồi! Sương quanh {boss} mỏng đi một chút.' },
-    { vi: '{boss} ngẩng lên nghe con nói kìa!' },
+    { vi: '{boss} ngẩng lên nghe bạn nói kìa!' },
     { vi: 'Một mảng sương vừa tan!' },
   ],
   wrong: [
@@ -97,9 +97,9 @@ export const UNIT_NARRATOR = {
   },
   'exam-intro': {
     by: 'ong_tu',
-    intro_vi: 'Ông Tư chở anh Khoa tới Cổng Biển Lớn. Con đi cùng anh nha!',
+    intro_vi: '{ong_tu} chở {khoa} tới Cổng Biển Lớn. Bạn đi cùng {khoa.title} nha!',
     dialogue: { speaker_id: 'ong_tu', text_en: "Let's go to the gate!" },
-    introVi: 'Ông Tư chở anh Khoa tới Cổng Biển Lớn. Con đi cùng anh nha!',
+    introVi: '{ong_tu} chở {khoa} tới Cổng Biển Lớn. Bạn đi cùng {khoa.title} nha!',
     introEn: "Let's go to the gate!",
   },
 };
@@ -115,9 +115,10 @@ export function defaultNarrator(region, regions, companionId) {
 }
 
 // Boss vùng (C5), đổi sang alt_pet_id nếu trùng pet đồng hành.
-export function regionBoss(region, companionId, bossName = null) {
-  const regBoss = REGIONS[region]?.boss;
-  const story = REGION_BOSS_STORY[region];
+// bossDef (tuỳ chọn): Boss riêng của tập kết mùa; khi có thì không dùng thoại vùng.
+export function regionBoss(region, companionId, bossName = null, bossDef = null) {
+  const regBoss = bossDef || REGIONS[region]?.boss;
+  const story = bossDef ? null : REGION_BOSS_STORY[region];
   if (!regBoss) return null;
   const petId = regBoss.pet_id === companionId ? regBoss.alt_pet_id : regBoss.pet_id;
   const name = bossName || petId;
@@ -134,7 +135,7 @@ export function regionBoss(region, companionId, bossName = null) {
       wrong: GENERIC_BOSS_LINES.wrong.map(fill),
       retreat: fill(GENERIC_BOSS_LINES.retreat),
       fail: fill(GENERIC_BOSS_LINES.fail),
-      freed: usingAlt ? { vi: `${name} bước ra khỏi sương, mỉm cười với con.` } : (story?.freed || { vi: `${name} mỉm cười với con.` }),
+      freed: usingAlt ? { vi: `${name} bước ra khỏi sương, mỉm cười với bạn.` } : (story?.freed || { vi: `${name} mỉm cười với bạn.` }),
     },
   };
 }
@@ -151,7 +152,7 @@ export function defaultOpenIntro({ unitId, regionName, companionName, speakerId 
       en: u.dialogue.text_en,
     };
   }
-  const intro_vi = `Sương Câm đang phủ ${regionName}. Con cùng ${companionName} gọi chữ về lại nha!`;
+  const intro_vi = `Sương Câm đang phủ ${regionName}. Bạn cùng ${companionName} gọi chữ về lại nha!`;
   const text_en = "Let's learn together!";
   return {
     intro_vi,

@@ -95,7 +95,7 @@ export const FOOD_LESSON = {
     questions: [
       {
         question: 'Lan đã nấu bữa trưa dựa theo công thức của ai?',
-        options: ['Của thầy Tom', 'Của một nhà hàng', 'Của mẹ Minh', 'Của bà Lan'],
+        options: ['Của thầy Sơn', 'Của một nhà hàng', 'Của mẹ Minh', 'Của bà Lan'],
         correct: 3,
         explanation: 'Lan kể: "Today I cooked using my grandmother\'s recipe."',
       },

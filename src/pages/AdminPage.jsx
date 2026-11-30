@@ -130,6 +130,11 @@ export default function AdminPage() {
               🧪 Màn học v2
             </Link>
           </li>
+          <li className="nav-item">
+            <Link className="nav-link fw-bold px-3 py-2 text-dark" to="/admin/npc">
+              🧑‍🏫 Nhân vật NPC
+            </Link>
+          </li>
         </ul>
         <span className="badge bg-secondary-subtle text-secondary px-2 py-1 rounded-pill small">
           Admin Portal v2

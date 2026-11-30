@@ -19,14 +19,7 @@ export const WEATHER_LESSON = {
     'Gọi tên bốn mùa và nói hoạt động phù hợp với từng mùa',
     'Chọn đúng tính từ và động từ khi nói về nắng, mưa, gió, tuyết',
   ],
-  story: {
-    scene_id: 'tg_chong_chong',
-    intro_vi: 'Trên đỉnh Tháp Gió trời đổi gió liên tục. Con cùng Owlbert quan sát rồi nói đúng thời tiết hôm nay nha!',
-    dialogue: {
-      speaker_id: 'owlbert',
-      text_en: "What's the weather like today?",
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Sunny', '/ˈsʌni/', 'adjective', 'Có nắng', 'It is bright and sunny today.', 'Hôm nay trời sáng và có nắng.', '☀️'),

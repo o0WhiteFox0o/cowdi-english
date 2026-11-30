@@ -19,14 +19,7 @@ export const NUMBERS_LESSON = {
     'Hỏi và trả lời về số lượng đồ vật bằng "How many…?" và "There is / There are"',
     'Hỏi và trả lời tuổi tự nhiên bằng "How old are you? – I am … years old"',
   ],
-  story: {
-    scene_id: 'bd_coc_dem',
-    intro_vi: 'Khách lên đò đông quá, ông đếm chưa kịp. Con phụ ông đếm số thật chuẩn trước khi qua sông nha!',
-    dialogue: {
-      speaker_id: 'ong_tu',
-      text_en: 'How many people are there?',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Zero', '/ˈzɪroʊ/', 'number', 'Số 0 (không)', 'The game score is zero.', 'Tỉ số trận đấu là không.', '0️⃣'),
@@ -40,7 +33,7 @@ export const NUMBERS_LESSON = {
     v('Twelve', '/twelv/', 'number', 'Số 12 (mười hai)', 'One year has twelve months.', 'Một năm có mười hai tháng.', '🕛'),
     v('Fifteen', '/ˌfɪfˈtiːn/', 'number', 'Số 15 (mười lăm)', 'Minh counts fifteen color cards.', 'Minh đếm được mười lăm thẻ màu.', '🔢'),
     v('Twenty', '/ˈtwenti/', 'number', 'Số 20 (hai mươi)', 'My brother is twenty years old.', 'Anh trai mình hai mươi tuổi.', '2️⃣'),
-    v('Fifty', '/ˈfɪfti/', 'number', 'Số 50 (năm mươi)', 'Mr. Tom has fifty storybooks.', 'Thầy Tom có năm mươi quyển truyện.', '5️⃣'),
+    v('Fifty', '/ˈfɪfti/', 'number', 'Số 50 (năm mươi)', 'Mr. Son has fifty storybooks.', 'Thầy Sơn có năm mươi quyển truyện.', '5️⃣'),
     v('Hundred', '/ˈhʌndrəd/', 'number', '100 (một trăm)', 'She gets one hundred points today.', 'Hôm nay bạn ấy đạt một trăm điểm.', '💯'),
   ],
 
@@ -81,7 +74,7 @@ export const NUMBERS_LESSON = {
       'Lan: Your school bag looks heavy, Minh! How many books are there in your bag?',
       'Minh: Let me count. There is one notebook, two dictionaries, and three English books.',
       'Lan: Wow! And how many pencils do you have?',
-      'Minh: I have five pencils and four pens. Mr. Tom gave us ten flashcards today, too.',
+      'Minh: I have five pencils and four pens. Mr. Son gave us ten flashcards today, too.',
       'Lan: That is a lot! Are these twelve stickers for you?',
       'Minh: No, they are for my sister, Mai. She is eight years old and she loves stickers.',
       'Lan: How cute! I am ten years old, and I still like stickers, too.',
@@ -90,7 +83,7 @@ export const NUMBERS_LESSON = {
       'Lan: Cặp sách của bạn trông nặng thế, Minh! Trong cặp bạn có bao nhiêu quyển sách vậy?',
       'Minh: Để mình đếm xem. Có một quyển vở, hai quyển từ điển và ba quyển sách tiếng Anh.',
       'Lan: Ồ! Thế bạn có bao nhiêu cây bút chì?',
-      'Minh: Mình có năm cây bút chì và bốn cây bút mực. Hôm nay thầy Tom còn phát cho tụi mình mười thẻ từ nữa.',
+      'Minh: Mình có năm cây bút chì và bốn cây bút mực. Hôm nay thầy Sơn còn phát cho tụi mình mười thẻ từ nữa.',
       'Lan: Nhiều thật đấy! Mười hai miếng dán này là của bạn à?',
       'Minh: Không, của em gái mình là Mai. Em ấy tám tuổi và rất thích miếng dán.',
       'Lan: Dễ thương quá! Mình mười tuổi rồi mà vẫn thích miếng dán lắm.',
@@ -104,10 +97,10 @@ export const NUMBERS_LESSON = {
         explanation: 'Minh đếm "one notebook, two dictionaries, and three English books."',
       },
       {
-        question: 'Thầy Tom đã phát cho lớp bao nhiêu thẻ từ (flashcards)?',
+        question: 'Thầy Sơn đã phát cho lớp bao nhiêu thẻ từ (flashcards)?',
         options: ['5 thẻ', '8 thẻ', '10 thẻ', '12 thẻ'],
         correct: 2,
-        explanation: 'Minh nói "Mr. Tom gave us ten flashcards today."',
+        explanation: 'Minh nói "Mr. Son gave us ten flashcards today."',
       },
       {
         question: 'Em gái của Minh (Mai) bao nhiêu tuổi?',
@@ -117,7 +110,7 @@ export const NUMBERS_LESSON = {
       },
       {
         question: '12 miếng dán (stickers) được Minh mang về cho ai?',
-        options: ['Cho em gái Mai', 'Cho thầy Tom', 'Cho Lan', 'Cho anh trai Lan'],
+        options: ['Cho em gái Mai', 'Cho thầy Sơn', 'Cho Lan', 'Cho anh trai Lan'],
         correct: 0,
         explanation: 'Minh nói "they are for my sister, Mai."',
       },

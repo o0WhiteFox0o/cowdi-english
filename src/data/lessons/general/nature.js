@@ -93,7 +93,7 @@ export const NATURE_LESSON = {
     questions: [
       {
         question: 'Cuốn sổ ảnh thiên nhiên mà Lan cho Minh xem là của ai?',
-        options: ['Của thầy Tom', 'Của anh trai Minh', 'Của chú Lan', 'Của thư viện trường'],
+        options: ['Của thầy Sơn', 'Của anh trai Minh', 'Của chú Lan', 'Của thư viện trường'],
         correct: 2,
         explanation: 'Lan nói: "Look at my uncle\'s nature album, Minh!"',
       },

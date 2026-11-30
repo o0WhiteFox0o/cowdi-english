@@ -19,14 +19,7 @@ export const SCHOOL_LESSON = {
     'Dùng đúng giới từ nơi chốn at, in, on khi nói vị trí đồ vật và người',
     'Nói về lịch học và môn học yêu thích của bản thân',
   ],
-  story: {
-    scene_id: 'tg_hom_thu',
-    intro_vi: 'Gió Tháp Gió thổi bay mất ghi chú lớp học rồi. Con giúp thầy Tom sắp lại từ vựng trường học nhé!',
-    dialogue: {
-      speaker_id: 'tom',
-      text_en: 'Open your notebooks, please!',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('School', '/skuːl/', 'noun', 'Trường học', 'I go to school every morning.', 'Mình đi học mỗi sáng.', '🏫', { countable: true, plural: 'schools' }),
@@ -84,7 +77,7 @@ export const SCHOOL_LESSON = {
       'Lan: Oh no, where is my pencil? It is not in my bag.',
       'Minh: Look! Your pencil is on the desk next to your notebook and book.',
       'Lan: Thank you, Minh! You are a helpful student.',
-      'Minh: Let us go into the classroom now. Our teacher, Mr. Tom, is already at school.',
+      'Minh: Let us go into the classroom now. Our teacher, Mr. Son, is already at school.',
     ].join('\n'),
     translation: [
       'Minh: Chào Lan! Hôm nay bạn đã sẵn sàng cho bài kiểm tra tiếng Anh chưa?',
@@ -93,7 +86,7 @@ export const SCHOOL_LESSON = {
       'Lan: Ôi không, bút chì của mình đâu rồi? Nó không có trong cặp.',
       'Minh: Nhìn kìa! Bút chì của bạn ở trên bàn học ngay cạnh quyển vở và sách đó.',
       'Lan: Cảm ơn Minh nhé! Bạn đúng là một học sinh hay giúp đỡ.',
-      'Minh: Mình vào phòng học thôi. Thầy giáo của chúng mình, thầy Tom, đã có mặt ở trường rồi.',
+      'Minh: Mình vào phòng học thôi. Thầy giáo của chúng mình, thầy Sơn, đã có mặt ở trường rồi.',
     ].join('\n'),
     highlights: ['School', 'Teacher', 'Student', 'Classroom', 'Book', 'Pencil', 'Notebook', 'Homework', 'Subject', 'Exam', 'Library', 'Desk'],
     questions: [
@@ -111,15 +104,15 @@ export const SCHOOL_LESSON = {
       },
       {
         question: 'Cây bút chì của Lan nằm ở đâu?',
-        options: ['Trong cặp sách của Lan', 'Trên bàn làm việc thầy Tom', 'Ở trong thư viện trường', 'Trên bàn học cạnh sách vở'],
+        options: ['Trong cặp sách của Lan', 'Trên bàn làm việc thầy Sơn', 'Ở trong thư viện trường', 'Trên bàn học cạnh sách vở'],
         correct: 3,
         explanation: 'Minh chỉ cho Lan: "Your pencil is on the desk next to your notebook and book."',
       },
       {
         question: 'Ai đã có mặt ở trường rồi?',
-        options: ['Thầy Tom', 'Em gái Mai', 'Cô Hoa', 'Mẹ của Lan'],
+        options: ['Thầy Sơn', 'Em gái Mai', 'Cô Hoa', 'Mẹ của Lan'],
         correct: 0,
-        explanation: 'Minh nói: "Our teacher, Mr. Tom, is already at school."',
+        explanation: 'Minh nói: "Our teacher, Mr. Son, is already at school."',
       },
     ],
   },

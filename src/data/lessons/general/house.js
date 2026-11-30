@@ -19,14 +19,7 @@ export const HOUSE_LESSON = {
     'Dùng đúng cấu trúc There is / There are ở thể khẳng định, phủ định và câu hỏi',
     'Mô tả vị trí đồ đạc trong phòng bằng các giới từ in, on, under, next to',
   ],
-  story: {
-    scene_id: 'vs_nha_mai_do',
-    intro_vi: 'Ngôi nhà nhỏ gần Vườn Sữa có nhiều phòng ấm cúng lắm. Con cùng Minh gọi tên từng phòng và đồ đạc nha!',
-    dialogue: {
-      speaker_id: 'minh',
-      text_en: 'Welcome to our new house!',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Kitchen', '/ˈkɪtʃɪn/', 'noun', 'Nhà bếp', 'Mom is cooking soup in the kitchen.', 'Mẹ đang nấu canh trong nhà bếp.', '🍳', { countable: true, plural: 'kitchens' }),

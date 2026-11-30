@@ -143,6 +143,45 @@ export const SCENES = {
   vs_loi_vao_truc:{ id: 'vs_loi_vao_truc',region: 'VS',  name_vi: 'Lối vào rừng trúc',     image: '/image/regions/VS-sang-suong.webp' },
   vs_san_hoi:     { id: 'vs_san_hoi',     region: 'VS',  name_vi: 'Sân hội cuối tuần',     image: '/image/regions/VS-sang-suong.webp' },
 
+  // int-u4 · Chín Nhánh Sông
+  cns_kho_do: { id: 'cns_kho_do', region: 'CNS', name_vi: 'Kho đồ thất lạc trên ghe', image: '/image/regions/CNS-sang-suong.webp' },
+  cns_dai_ngam_trang: { id: 'cns_dai_ngam_trang', region: 'CNS', name_vi: 'Đài ngắm trăng', image: '/image/regions/CNS-sang-suong.webp' },
+  cns_tiem_sach: { id: 'cns_tiem_sach', region: 'CNS', name_vi: 'Tiệm sách ven sông', image: '/image/regions/CNS-sang-suong.webp' },
+  cns_mai_dinh: { id: 'cns_mai_dinh', region: 'CNS', name_vi: 'Mái đình cổ', image: '/image/regions/CNS-sang-suong.webp' },
+  cns_bai_dua_ghe: { id: 'cns_bai_dua_ghe', region: 'CNS', name_vi: 'Bãi đua ghe', image: '/image/regions/CNS-sang-suong.webp' },
+
+  // int-u5 · Chợ Nổi
+  cn_quan_tra: { id: 'cn_quan_tra', region: 'CN', name_vi: 'Quán trà trên ghe', image: '/image/regions/CN-sang-suong.webp' },
+  cn_dong_ho_ben: { id: 'cn_dong_ho_ben', region: 'CN', name_vi: 'Đồng hồ đầu bến', image: '/image/regions/CN-sang-suong.webp' },
+  cn_buu_dien: { id: 'cn_buu_dien', region: 'CN', name_vi: 'Bưu điện bên chợ', image: '/image/regions/CN-sang-suong.webp' },
+  cn_cay_beo: { id: 'cn_cay_beo', region: 'CN', name_vi: 'Cây bẹo sạp quà', image: '/image/regions/CN-sang-suong.webp' },
+
+  // int-u6 · Bến Sóng (chưa có ảnh vùng → nền màu REGION_COLOR)
+  bs_quan_dau_song: { id: 'bs_quan_dau_song', region: 'BS', name_vi: 'Quán đầu sóng', image: null },
+  bs_nha_cho: { id: 'bs_nha_cho', region: 'BS', name_vi: 'Nhà chờ đón khách', image: null },
+  bs_hai_dang: { id: 'bs_hai_dang', region: 'BS', name_vi: 'Ngọn hải đăng', image: null },
+  bs_bep_nha_chai: { id: 'bs_bep_nha_chai', region: 'BS', name_vi: 'Bếp lửa nhà chài', image: null },
+  bs_bai_cat: { id: 'bs_bai_cat', region: 'BS', name_vi: 'Bãi cát viết chữ', image: null },
+
+  // int-u7 · Rẫy Mầm
+  rm_vuon_hoa: { id: 'rm_vuon_hoa', region: 'RM', name_vi: 'Vườn hoa đầu rẫy', image: '/image/regions/RM-sang-suong.webp' },
+  rm_choi_hoc: { id: 'rm_choi_hoc', region: 'RM', name_vi: 'Chòi học tập trên rẫy', image: '/image/regions/RM-sang-suong.webp' },
+  rm_cho_phien: { id: 'rm_cho_phien', region: 'RM', name_vi: 'Chợ phiên đầu làng', image: '/image/regions/RM-sang-suong.webp' },
+  rm_tram_xa: { id: 'rm_tram_xa', region: 'RM', name_vi: 'Trạm xá làng', image: '/image/regions/RM-sang-suong.webp' },
+
+  // int-u8 · Rừng Tràm (chưa có ảnh vùng → nền màu REGION_COLOR)
+  rt_leu_trai: { id: 'rt_leu_trai', region: 'RT', name_vi: 'Lều trại của lớp', image: null },
+  rt_thap_canh: { id: 'rt_thap_canh', region: 'RT', name_vi: 'Tháp canh lửa', image: null },
+  rt_buc_da: { id: 'rt_buc_da', region: 'RT', name_vi: 'Bục đá giữa rừng', image: null },
+  // int-u9 · Đồi Đèn Lồng (chưa có ảnh vùng → nền màu REGION_COLOR)
+  ddl_bai_co: { id: 'ddl_bai_co', region: 'DDL', name_vi: 'Bãi cỏ chân đồi', image: null },
+  ddl_bang_tin: { id: 'ddl_bang_tin', region: 'DDL', name_vi: 'Bảng tin đầu đồi', image: null },
+  ddl_duong_den_long: { id: 'ddl_duong_den_long', region: 'DDL', name_vi: 'Con đường đèn lồng', image: null },
+  // int-u10 · Chợ Nổi (tập kết mùa)
+  cn_van_phong_hoi: { id: 'cn_van_phong_hoi', region: 'CN', name_vi: 'Văn phòng hội chợ', image: '/image/regions/CN-sang-suong.webp' },
+  cn_gian_khoa_hoc: { id: 'cn_gian_khoa_hoc', region: 'CN', name_vi: 'Gian hàng khoa học', image: '/image/regions/CN-sang-suong.webp' },
+  cn_ben_don_khach: { id: 'cn_ben_don_khach', region: 'CN', name_vi: 'Bến đón khách cuối chợ', image: '/image/regions/CN-sang-suong.webp' },
+
   // Cảnh mặc định theo từng vùng (dùng cho các bài chưa tách cảnh chi tiết)
   region_BD:      { id: 'region_BD',      region: 'BD',  name_vi: 'Bến Đò Ông Tư',         image: '/image/regions/BD-sang-suong.webp' },
   region_VS:      { id: 'region_VS',      region: 'VS',  name_vi: 'Vườn Sữa',              image: '/image/regions/VS-sang-suong.webp' },

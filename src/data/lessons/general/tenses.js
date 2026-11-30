@@ -97,7 +97,7 @@ export const TENSES_LESSON = {
       },
       {
         question: 'Trong khi Minh đi in biểu đồ, Lan đã làm gì?',
-        options: ['In tài liệu phát tay', 'Nghỉ ngơi ở thư viện', 'Chỉnh sửa kịch bản thuyết trình', 'Gọi điện cho thầy Tom'],
+        options: ['In tài liệu phát tay', 'Nghỉ ngơi ở thư viện', 'Chỉnh sửa kịch bản thuyết trình', 'Gọi điện cho thầy Sơn'],
         correct: 2,
         explanation: 'Lan nói: "While you were printing, I edited our script."',
       },

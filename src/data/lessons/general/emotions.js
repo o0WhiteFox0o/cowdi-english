@@ -19,14 +19,7 @@ export const EMOTIONS_LESSON = {
     'Phân biệt rõ tính từ đuôi -ed (cảm xúc của người) và -ing (tính chất của sự vật)',
     'Dùng đúng giới từ đi kèm tính từ cảm xúc (proud of, excited about, grateful for, scared of)',
   ],
-  story: {
-    scene_id: 'vs_loi_vao_truc',
-    intro_vi: 'Bên rừng trúc Vườn Sữa, mỗi bạn nhỏ hôm nay có một tâm trạng khác nhau. Con gọi tên cảm xúc cùng Bamboo nhé!',
-    dialogue: {
-      speaker_id: 'bamboo',
-      text_en: 'How do you feel today?',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Happy', '/ˈhæpi/', 'adjective', 'Vui vẻ', 'I feel happy when I see my friends.', 'Mình thấy vui khi gặp bạn bè.', '😊'),

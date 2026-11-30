@@ -24,9 +24,9 @@ test('U7: Mọi mã màn trong registry/catalog đều có SHORT_NAME không r�
   }
 });
 
-test('U4: Bài at-restaurant (Bến Sóng, BS): người dẫn Leafy C4, Boss vùng BS = Legendary Pingu', () => {
+test('U4: Bài chưa có kịch bản ở Bến Sóng (BS): người dẫn Leafy C4, Boss vùng BS = Legendary Pingu', () => {
   const story = resolveLessonStory({
-    lesson: { id: 'at-restaurant', title: 'Ở nhà hàng' },
+    lesson: { id: 'adv-c1-collocations', title: 'Collocations' },
     unitId: 'int-u6',
     region: 'BS',
     companionId: 'cowdi',

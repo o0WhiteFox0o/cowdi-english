@@ -106,7 +106,7 @@ export const BUSINESS_LESSON = {
       },
       {
         question: 'Ai đã giúp chị Linh tập dượt cho buổi phỏng vấn?',
-        options: ['Thầy Tom', 'Giám đốc công ty mới', 'Một người đồng nghiệp cũ', 'Em gái Lan'],
+        options: ['Thầy Sơn', 'Giám đốc công ty mới', 'Một người đồng nghiệp cũ', 'Em gái Lan'],
         correct: 2,
         explanation: 'Chị Linh kể: "My former colleague helped me practice!"',
       },

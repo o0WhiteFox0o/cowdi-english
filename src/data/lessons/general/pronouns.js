@@ -75,7 +75,7 @@ export const PRONOUNS_LESSON = {
       'Lan: Minh, wait for me! I found a red notebook on your desk. Is it yours?',
       'Minh: No, mine is blue. Look inside! Maybe it belongs to Mai because she sat here.',
       'Lan: Let me check. Yes, her name is on the cover! I will give it to her later.',
-      'Minh: What about this water bottle? He left it here—that must be Mr. Tom, because his bag is green.',
+      'Minh: What about this water bottle? He left it here—that must be Mr. Son, because his bag is green.',
       'Lan: Good catch! Look at that kitten outside—its fur is snow white.',
       'Minh: We should ask our classmates if they know its owner.',
     ].join('\n'),
@@ -83,7 +83,7 @@ export const PRONOUNS_LESSON = {
       'Lan: Minh ơi, đợi mình với! Mình thấy một quyển vở đỏ trên bàn bạn. Có phải của bạn không?',
       'Minh: Không, quyển của mình màu xanh dương cơ. Xem bên trong thử! Có thể là của Mai vì bạn ấy ngồi ở đây.',
       'Lan: Để mình kiểm tra. Đúng rồi, tên bạn ấy ở ngay bìa! Lát mình sẽ đưa lại cho bạn ấy.',
-      'Minh: Còn bình nước này thì sao? Thầy ấy để quên ở đây—chắc chắn là của thầy Tom, vì cặp của thầy màu xanh lá.',
+      'Minh: Còn bình nước này thì sao? Thầy ấy để quên ở đây—chắc chắn là của thầy Sơn, vì cặp của thầy màu xanh lá.',
       'Lan: Tinh mắt thật! Nhìn chú mèo con bên ngoài kìa—bộ lông của nó trắng như tuyết.',
       'Minh: Chúng mình nên hỏi các bạn cùng lớp xem họ có biết chủ của nó không.',
     ].join('\n'),
@@ -91,7 +91,7 @@ export const PRONOUNS_LESSON = {
     questions: [
       {
         question: 'Quyển vở màu đỏ Lan nhặt được thực ra là của ai?',
-        options: ['Của Minh', 'Của Mai', 'Của thầy Tom', 'Của Lan'],
+        options: ['Của Minh', 'Của Mai', 'Của thầy Sơn', 'Của Lan'],
         correct: 1,
         explanation: 'Lan kiểm tra bìa và nói: "Maybe it belongs to Mai… Yes, her name is on the cover!"',
       },
@@ -103,13 +103,13 @@ export const PRONOUNS_LESSON = {
       },
       {
         question: 'Minh đoán bình nước là của ai?',
-        options: ['Của Mai', 'Của Lan', 'Của cô Hoa', 'Của thầy Tom'],
+        options: ['Của Mai', 'Của Lan', 'Của cô Hoa', 'Của thầy Sơn'],
         correct: 3,
-        explanation: 'Minh nói: "that must be Mr. Tom, because his bag is green."',
+        explanation: 'Minh nói: "that must be Mr. Son, because his bag is green."',
       },
       {
         question: 'Hai bạn dự định làm gì với chú mèo con bên ngoài?',
-        options: ['Hỏi các bạn cùng lớp tìm chủ nhân', 'Mang quyển vở về nhà dùng ngay', 'Đem tặng quyển vở cho thầy Tom', 'Cất quyển vở vào tủ phòng học'],
+        options: ['Hỏi các bạn cùng lớp tìm chủ nhân', 'Mang quyển vở về nhà dùng ngay', 'Đem tặng quyển vở cho thầy Sơn', 'Cất quyển vở vào tủ phòng học'],
         correct: 0,
         explanation: 'Minh đề nghị: "We should ask our classmates if they know its owner."',
       },
