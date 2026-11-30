@@ -16,6 +16,7 @@ import {
   SEASON2_UNITS,
   evolutionIndex,
   unitBoss,
+  getUnitBossDef,
 } from '../../../../shared/story-season2.js';
 import {
   UNIT_NARRATOR,
@@ -23,10 +24,11 @@ import {
   defaultOpenIntro,
   regionBoss,
 } from '../../../../shared/story-defaults.js';
+import { fillCastDeep } from '../../../../shared/human-cast.js';
 
 /** Tra Boss của vùng từ REGIONS[region].boss + PET_REGISTRY (không gán cứng tên/ảnh). */
-function resolveRegionBossObject(regionCode, safeCompanionId, unitStoryOverride = null) {
-  const regBossDef = REGIONS[regionCode]?.boss;
+function resolveRegionBossObject(regionCode, safeCompanionId, unitStoryOverride = null, bossDefOverride = null) {
+  const regBossDef = bossDefOverride || REGIONS[regionCode]?.boss;
   if (!regBossDef?.pet_id) return null;
 
   const pickedPetId =
@@ -36,7 +38,7 @@ function resolveRegionBossObject(regionCode, safeCompanionId, unitStoryOverride 
   const bossImage = bossPet?.evolutions?.[evolutionIndex(BOSS_STAGE)]?.image || null;
 
   // Nếu có thoại tập riêng (unitStoryOverride) và không phải alt thì dùng thoại tập, ngược lại dùng thoại vùng
-  const builtRegion = regionBoss(regionCode, safeCompanionId, bossName);
+  const builtRegion = regionBoss(regionCode, safeCompanionId, bossName, bossDefOverride);
   const usingAlt = pickedPetId !== regBossDef.pet_id;
   const lines =
     !usingAlt && unitStoryOverride?.lines
@@ -66,7 +68,12 @@ function resolveRegionBossObject(regionCode, safeCompanionId, unitStoryOverride 
  *   companionName?: string|null,
  * }} params
  */
-export function resolveLessonStory({
+export function resolveLessonStory(params = {}) {
+  // Mọi chuỗi trả ra đã thay token nhân vật ({tom}, {ong_tu.title}…) theo dàn NPC hiện hành.
+  return fillCastDeep(resolveLessonStoryRaw(params));
+}
+
+function resolveLessonStoryRaw({
   lesson = null,
   unitId = null,
   region = null,
@@ -98,9 +105,15 @@ export function resolveLessonStory({
   if (lessonStory) {
     const unitStory = SEASON2_UNITS[lessonStory.unit] || null;
     const rawUnitBoss = unitBoss(lessonStory.unit, safeCompanionId);
-    const boss = resolveRegionBossObject(resolvedRegion, safeCompanionId, rawUnitBoss);
+    const boss = resolveRegionBossObject(
+      resolvedRegion,
+      safeCompanionId,
+      rawUnitBoss,
+      unitStory?.finale ? getUnitBossDef(lessonStory.unit) : null, // chỉ tập kết mùa mới có Boss riêng
+    );
 
-    // Ưu tiên dữ liệu viết tay trong lesson.story của từng bài học, sau đó mới fallback về story-season2
+    // Ưu tiên dữ liệu viết tay trong lesson.story của từng bài học, sau đó mới fallback về story-season2.
+    // Bài Mùa 2 KHÔNG khai báo lesson.story trong file bài (đã gỡ 29/11) để story-season2.js là nguồn duy nhất.
     const scene = getSceneInfo(authoredSceneId || lessonStory.scene_id, resolvedRegion);
     const introVi = authoredIntroVi || lessonStory.intro_vi;
     const dialogue = {

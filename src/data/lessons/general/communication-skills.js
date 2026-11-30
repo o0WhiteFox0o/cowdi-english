@@ -59,7 +59,7 @@ export const COMMUNICATION_SKILLS_LESSON = {
         { en: 'Could you tell me where the interview room is?', vi: 'Bạn có thể cho mình biết phòng phỏng vấn ở đâu không?' },
         { en: 'Do you know when the presentation starts?', vi: 'Bạn có biết khi nào buổi thuyết trình bắt đầu không?' },
         { en: 'I was wondering if you could confirm the schedule.', vi: 'Mình tự hỏi liệu bạn có thể xác nhận lịch trình được không.' },
-        { en: 'Could you tell me whether Mr. Tom received my email?', vi: 'Bạn có biết liệu thầy Tom đã nhận được email của mình chưa?' },
+        { en: 'Could you tell me whether Mr. Son received my email?', vi: 'Bạn có biết liệu thầy Sơn đã nhận được email của mình chưa?' },
       ],
       mistakes: [
         { wrong: 'Do you know when does the meeting start?', right: 'Do you know when the meeting starts?', note: 'Trong câu hỏi gián tiếp, bỏ "does" và chia động từ theo chủ ngữ: "when the meeting starts".' },
@@ -89,7 +89,7 @@ export const COMMUNICATION_SKILLS_LESSON = {
     questions: [
       {
         question: 'Ai đã dành lời khen cho bản nháp bài thuyết trình của Lan?',
-        options: ['Cô Hoa', 'Thầy Tom', 'Em gái Mai', 'Hiệu trưởng'],
+        options: ['Cô Hoa', 'Thầy Sơn', 'Em gái Mai', 'Hiệu trưởng'],
         correct: 0,
         explanation: 'Minh nói: "Great compliment from Ms. Hoa on your presentation draft!"',
       },

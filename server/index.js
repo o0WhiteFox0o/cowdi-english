@@ -21,6 +21,7 @@ import gachaRouter from './routes/gacha.js';
 import starterRouter from './routes/starter.js';
 import { ensureInviteClaimsSchema } from './utils/invite-claims.js';
 import { createScreensRouter } from './routes/screens.js';
+import { createNpcCastRouter } from './routes/npcCast.js';
 import createInviteLandingRouter from './routes/inviteLanding.js';
 import pool from './config/database.js';
 import { startReminderJob } from './jobs/reminder.js';
@@ -79,6 +80,7 @@ app.use('/api/pet-motion', petMotionPublicRouter);
 app.use('/api/admin/media', createMediaAdminRouter());
 app.use('/api/media', createMediaPublicRouter());
 app.use('/api', createScreensRouter());
+app.use('/api', createNpcCastRouter());
 app.use('/api/admin', adminRouter);
 app.use('/api/arena', (req, res, next) => {
   const startMs = Date.now();

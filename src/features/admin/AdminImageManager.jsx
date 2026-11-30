@@ -365,8 +365,8 @@ export default function AdminImageManager() {
     for (const [id, npc] of Object.entries(HUMAN_CAST || {})) {
       items.push({
         key: `story:npc_${id}`,
-        title: npc.name || id,
-        subtitle: `NPC · ${npc.role || ''} (${id}.webp)`,
+        title: npc.nameVi || id,
+        subtitle: `NPC · ${npc.roleVi || ''} (${id}.webp)`,
         defaultUrl: `/image/npc/${id}.webp`,
         group: 'npc',
       });

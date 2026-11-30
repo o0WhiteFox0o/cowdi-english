@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Icon from '../../../components/Icon';
 import { PET_REGISTRY } from '../../../data/pets';
-import { HUMAN_CAST } from '../../../../shared/human-cast';
+import { HUMAN_CAST, fillCastDeep } from '../../../../shared/human-cast';
 import { REGIONS, REGION_COLOR } from '../../../../shared/regions';
 import { SEASON2_UNITS } from '../../../../shared/story-season2';
 import { speakWord } from '../../../utils/speech';
@@ -54,7 +54,7 @@ export default function UnitStoryEpilogue({
   companionC = 1,
   onClose,
 }) {
-  const unitStory = SEASON2_UNITS[unitId];
+  const unitStory = SEASON2_UNITS[unitId] ? fillCastDeep(SEASON2_UNITS[unitId]) : null;
   const boss = getUnitBossInfo(unitId, companionId);
   if (!unitStory || !boss) return null;
 

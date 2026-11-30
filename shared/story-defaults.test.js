@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { PET_REGISTRY } from '../src/data/pets.js';
 import { REGION_BOSS } from './story-defaults.js';
 import { SEASON2_LESSONS } from './story-season2.js';
+import { fillCast } from './human-cast.js';
 import { resolveLessonStory } from '../src/features/lesson/story/resolveStory.js';
 import { getStoryPetImage } from '../src/features/lesson/story/petImage.js';
 
@@ -53,9 +54,9 @@ test('D3: Pet đồng hành owlbert: Boss TG đổi sang mimi C5, thoại enter 
 
 test('D4: Bài bất kỳ không có kịch bản: chuỗi Mở ải không chứa "Cowdi" khi pet đồng hành khác Cowdi', () => {
   const story = resolveLessonStory({
-    lesson: { id: 'pronouns', title: 'Đại từ' },
-    unitId: 'int-u4',
-    region: 'CNS',
+    lesson: { id: 'adv-c1-collocations', title: 'Collocations' },
+    unitId: 'adv-unit-c1-foundations',
+    region: 'RM',
     companionId: 'flippy',
     companionC: 2,
     companionName: 'Flippy',
@@ -77,7 +78,7 @@ test('D5: Mọi REGION_BOSS[*].pet và alt có trong PET_REGISTRY và có evolut
   }
 });
 
-test('D6: 12 bài int-u1..u3 vẫn ra đúng câu kịch bản (SEASON2_LESSONS)', () => {
+test('D6: 39 bài int-u1..u10 (trọn Mùa 2) vẫn ra đúng câu kịch bản (SEASON2_LESSONS)', () => {
   for (const [lessonId, expected] of Object.entries(SEASON2_LESSONS)) {
     const story = resolveLessonStory({
       lesson: { id: lessonId },
@@ -88,8 +89,8 @@ test('D6: 12 bài int-u1..u3 vẫn ra đúng câu kịch bản (SEASON2_LESSONS)
     });
     assert.equal(story.isSeason2, true);
     assert.equal(story.dialogue.speaker_id, expected.dialogue.speaker_id);
-    assert.equal(story.intro_vi, expected.intro_vi);
-    assert.equal(story.dialogue.text_en, expected.dialogue.text_en);
+    assert.equal(story.intro_vi, fillCast(expected.intro_vi));
+    assert.equal(story.dialogue.text_en, fillCast(expected.dialogue.text_en));
     assert.equal(story.scene_id, expected.scene_id);
     assert.ok(story.regionBoss && story.regionBoss.stage === 5);
   }

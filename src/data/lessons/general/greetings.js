@@ -19,19 +19,12 @@ export const GREETINGS_LESSON = {
     'Giới thiệu tên và hỏi tên người khác',
     'Hỏi thăm sức khoẻ và đáp lại lời cảm ơn, lời xin lỗi',
   ],
-  story: {
-    scene_id: 'bd_ben_go',
-    intro_vi: 'Sương dày quá, đò chưa sang sông được. Con giúp ông chào khách trên bến gỗ nha!',
-    dialogue: {
-      speaker_id: 'ong_tu',
-      text_en: 'Good morning! Nice to meet you.',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Hello', '/həˈloʊ/', 'interjection', 'Xin chào', 'Hello! My name is Lan.', 'Xin chào! Mình tên là Lan.', '🙋'),
     v('Hi', '/haɪ/', 'interjection', 'Chào (thân mật)', 'Hi, Minh! How are you?', 'Chào Minh! Bạn khoẻ không?', '👋'),
-    v('Good morning', '/ɡʊd ˈmɔːrnɪŋ/', 'phrase', 'Chào buổi sáng', 'Good morning, Mr. Tom.', 'Chào buổi sáng thầy Tom.', '🌅'),
+    v('Good morning', '/ɡʊd ˈmɔːrnɪŋ/', 'phrase', 'Chào buổi sáng', 'Good morning, Mr. Son.', 'Chào buổi sáng thầy Sơn.', '🌅'),
     v('Goodbye', '/ɡʊdˈbaɪ/', 'interjection', 'Tạm biệt', 'Goodbye, see you tomorrow!', 'Tạm biệt, hẹn gặp lại ngày mai!', '🙌'),
     v('See you later', '/siː juː ˈleɪtər/', 'phrase', 'Hẹn gặp lại sau', 'I have to go now. See you later!', 'Mình phải đi bây giờ. Hẹn gặp lại sau nhé!', '⏰'),
     v('Thank you', '/ˈθæŋk juː/', 'phrase', 'Cảm ơn', 'Thank you for your help.', 'Cảm ơn bạn đã giúp đỡ.', '🙏'),
@@ -42,7 +35,7 @@ export const GREETINGS_LESSON = {
     v('Yes', '/jes/', 'adverb', 'Vâng / Có', 'Yes, this is my class.', 'Vâng, đây là lớp của mình.', '✅'),
     v('No', '/noʊ/', 'adverb', 'Không', 'No, thank you.', 'Không, cảm ơn bạn.', '❌'),
     v('Name', '/neɪm/', 'noun', 'Tên', 'What is your name?', 'Bạn tên là gì?', '🏷️'),
-    v('Nice', '/naɪs/', 'adjective', 'Tốt đẹp, dễ mến', 'Mr. Tom is a nice teacher.', 'Thầy Tom là một giáo viên dễ mến.', '😊'),
+    v('Nice', '/naɪs/', 'adjective', 'Tốt đẹp, dễ mến', 'Mr. Son is a nice teacher.', 'Thầy Sơn là một giáo viên dễ mến.', '😊'),
     v('Friend', '/frend/', 'noun', 'Bạn bè', 'Minh is my new friend.', 'Minh là bạn mới của mình.', '🤝'),
     v('Nice to meet you', '/naɪs tə miːt juː/', 'phrase', 'Rất vui được gặp bạn', 'Hi, Lan. Nice to meet you!', 'Chào Lan. Rất vui được gặp bạn!', '🤗'),
   ],
@@ -94,7 +87,7 @@ export const GREETINGS_LESSON = {
   reading: {
     title: 'Ngày đầu ở lớp mới',
     passage: [
-      "Lan: Good morning! Sorry, I'm late. Is this Mr. Tom's class?",
+      "Lan: Good morning! Sorry, I'm late. Is this Mr. Son's class?",
       'Minh: Hi! Yes, it is. Please sit here.',
       'Lan: Thank you. Hello, my name is Lan.',
       "Minh: I'm Minh. Nice to meet you, Lan!",
@@ -107,7 +100,7 @@ export const GREETINGS_LESSON = {
       'Lan: Goodbye, Minh!',
     ].join('\n'),
     translation: [
-      'Lan: Chào buổi sáng! Xin lỗi, mình đến trễ. Đây có phải lớp của thầy Tom không?',
+      'Lan: Chào buổi sáng! Xin lỗi, mình đến trễ. Đây có phải lớp của thầy Sơn không?',
       'Minh: Chào bạn! Đúng rồi. Bạn ngồi đây nhé.',
       'Lan: Cảm ơn bạn. Xin chào, mình tên là Lan.',
       'Minh: Mình là Minh. Rất vui được gặp bạn, Lan!',

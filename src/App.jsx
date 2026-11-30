@@ -1,5 +1,5 @@
 import { Routes, Route, useNavigate } from 'react-router-dom';
-import { useEffect, Suspense, lazy } from 'react';
+import { useEffect, useState, Suspense, lazy } from 'react';
 import BookShell from './components/layout/BookShell';
 import ErrorBoundary from './components/layout/ErrorBoundary';
 import { PetDirectorProvider } from './pet-director/DirectorContext';
@@ -11,6 +11,7 @@ import RequireAdmin from './components/RequireAdmin';
 import { SoundProvider } from './hooks/useSound';
 import { ScreenConfigProvider } from './hooks/useScreenConfig';
 import LearningPathPage from './pages/LearningPathPage';
+import { refreshCast } from './utils/npcCast';
 
 // Lazy-load route pages so initial bundle stays small (LearningPathPage is eager).
 const HomePage            = lazy(() => import('./pages/HomePage'));
@@ -33,6 +34,7 @@ const AdminPage           = lazy(() => import('./pages/AdminPage'));
 const AdminImageManagerPage = lazy(() => import('./pages/AdminImageManagerPage'));
 const PetMotionPage       = lazy(() => import('./admin/pet-motion/PetMotionPage'));
 const AdminScreensPage    = lazy(() => import('./admin/screens/AdminScreensPage'));
+const NpcCastPage         = lazy(() => import('./admin/npc/NpcCastPage'));
 const InvitePage          = lazy(() => import('./pages/InvitePage'));
 const GachaPage           = lazy(() => import('./features/gacha/GachaPage'));
 const FriendsPage         = lazy(() => import('./pages/FriendsPage'));
@@ -81,6 +83,14 @@ export default function App() {
     return () => navigator.serviceWorker.removeEventListener('message', handler);
   }, [navigate]);
 
+  // Dàn nhân vật NPC động: đổi tên ở /admin/npc thì lời truyện đổi theo (re-render 1 lần khi có thay đổi).
+  const [, setCastVersion] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    refreshCast().then((changed) => { if (alive && changed) setCastVersion((v) => v + 1); });
+    return () => { alive = false; };
+  }, []);
+
   return (
     <SoundProvider>
     <ToastProvider>
@@ -113,6 +123,7 @@ export default function App() {
             <Route path="/admin/images" element={<AdminImageManagerPage />} />
             <Route path="/admin/pet-motion" element={<RequireAdmin><PetMotionPage /></RequireAdmin>} />
             <Route path="/admin/screens" element={<RequireAdmin><AdminScreensPage /></RequireAdmin>} />
+            <Route path="/admin/npc" element={<RequireAdmin><NpcCastPage /></RequireAdmin>} />
             <Route path="/mini-games" element={<MiniGamePage />} />
             <Route path="/typing" element={<TypingPage />} />
             <Route path="/account" element={<AccountPage />} />

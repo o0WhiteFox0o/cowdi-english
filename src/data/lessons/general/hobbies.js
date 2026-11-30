@@ -19,14 +19,7 @@ export const HOBBIES_LESSON = {
     'Dùng đúng cấu trúc like / enjoy / love + V-ing và be good at + V-ing',
     'Hỏi và trả lời về tần suất thực hiện sở thích hằng tuần',
   ],
-  story: {
-    scene_id: 'vs_san_hoi',
-    intro_vi: 'Đàn gà ở Vườn Sữa đang tò mò cuối tuần con thích làm gì đấy! Chia sẻ sở thích bằng tiếng Anh với Cowdi nha!',
-    dialogue: {
-      speaker_id: 'cowdi',
-      text_en: 'What do you like doing?',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Reading', '/ˈriːdɪŋ/', 'noun', 'Đọc sách', 'Reading before bed helps me relax.', 'Đọc sách trước khi ngủ giúp mình thư giãn.', '📖'),

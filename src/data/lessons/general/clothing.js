@@ -19,14 +19,7 @@ export const CLOTHING_LESSON = {
     'Phân biệt đúng động từ wear (đang mặc) và put on / take off (mặc vào / cởi ra)',
     'Dùng đúng động từ số nhiều với các danh từ trang phục đi theo đôi hoặc cặp',
   ],
-  story: {
-    scene_id: 'vs_day_phoi',
-    intro_vi: 'Hôm nay Mai ra Vườn Sữa thăm Cowdi mà chưa biết chọn đồ gì. Con giúp Mai gọi tên quần áo nhé!',
-    dialogue: {
-      speaker_id: 'mai',
-      text_en: 'What should I wear today?',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Shirt', '/ʃɜːrt/', 'noun', 'Áo sơ mi', 'Minh wears a clean white shirt.', 'Minh mặc một chiếc áo sơ mi trắng sạch sẽ.', '👔', { countable: true, plural: 'shirts' }),

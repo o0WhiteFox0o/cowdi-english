@@ -9,6 +9,7 @@ import { lessonSlotIntro } from '../../../../shared/story-season2.js';
 import { getScreenTitle } from '../../../../shared/screen-scenarios.js';
 import { SCREEN_PLAY_RULES } from '../../../data/config/screens.js';
 import { selectScreenIntro } from './introSelector.js';
+import { fillCast } from '../../../../shared/human-cast.js';
 
 function applyPetName(text, petName) {
   if (!text) return '';
@@ -24,6 +25,11 @@ function applyPetName(text, petName) {
  * @returns {{ source: 'story'|'screen_intro'|'fallback', vi: string, en: string, id: string|number|null, audioUrl?: string|null }}
  */
 export function getSlotIntro(lesson, slot, region = null, opts = {}) {
+  const r = getSlotIntroRaw(lesson, slot, region, opts);
+  return { ...r, vi: fillCast(r.vi), en: fillCast(r.en) };
+}
+
+function getSlotIntroRaw(lesson, slot, region = null, opts = {}) {
   const { code = '', intros = [], recentIntros = [], vars = {}, seed = 1 } = opts;
 
   // 1. Kịch bản riêng của bài theo kỹ năng (slot)

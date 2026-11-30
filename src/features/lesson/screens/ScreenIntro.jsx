@@ -61,7 +61,8 @@ export default function ScreenIntro({
       </div>
       <div className="ss-intro-step">Màn {index + 1} / {total} · {slotMeta.label}</div>
       <h2 className="ss-intro-title">{displayTitle}</h2>
-      {!viText && <p className="ss-intro-rule">{playRule}</p>}
+      {/* Luật chơi luôn hiện (STD-SCREEN-SYSTEM 4.1): câu dẫn chỉ kể chuyện, không nhắc thao tác. */}
+      <p className="ss-intro-rule">{playRule}</p>
       {viText && (
         <div className="ss-intro-pet-bubble">
           <div className="d-flex align-items-start gap-2 text-start">

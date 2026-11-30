@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (PO) |
-| Cập nhật gần nhất | 2026-11-28 · Sonny + Claude Code — viết lại theo DOCP v2.0: thêm cột Chức năng, mô tả tiếng Việt, tên cũ; đăng ký 9 tài liệu chưa có |
+| Cập nhật gần nhất | 2026-11-30 · Sonny + Antigravity — bổ sung bộ tài liệu Giọng văn Mùa 2 v1.1 + Kịch bản Mùa 2 v2.0 + ERD v2.2 (`npc_cast`) + Prompt áp gói |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) |
 
 > - Mỗi file tài liệu = 1 dòng. Tạo / đổi tên / đổi phiên bản / đổi trạng thái → **sửa dòng tương ứng trong cùng commit**.
@@ -72,7 +72,8 @@
 | Loại | Tài liệu | File | Chức năng | Ver | Trạng thái | Tên cũ |
 |---|---|---|---|---|---|---|
 | SDD | Thiết kế toàn hệ thống (bản Word) | [SDD-COWDI-v1.0.docx](../04-design/SDD-COWDI-v1.0.docx) | COWDI | 1.0 | Approved | Cowdi_SDD_v1.0.docx |
-| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](../04-design/ERD-COWDI-v1.0.md) · [Excel](../04-design/Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Approved | — |
+| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](../04-design/ERD-COWDI-v1.0.md) · [Excel](../04-design/Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Superseded bởi ERD v2.2 | — |
+| ERD | **Sơ đồ cơ sở dữ liệu v2.2 (12 trang, thêm bảng `npc_cast` ở trang 3 & 9)** | [ERD-COWDI-v2.2.drawio](../04-design/ERD-COWDI-v2.2.drawio) | OPS, STORY | 2.2 | Approved | (mới 2026-11-29) |
 | WRD | Sơ đồ trang web & phân hệ | [WRD-COWDI-v1.0.md](../04-design/WRD-COWDI-v1.0.md) | PLATFORM | 1.0 | Approved | WEB-RELATIONSHIP-DIAGRAM-v1.0.md |
 | SDD | **Kinh tế & Chiến đấu v2.1 — nguồn sự thật hiện hành** | [SDD-ECONOMY-BATTLE-v2.1.md](../04-design/SDD-ECONOMY-BATTLE-v2.1.md) | ECONOMY, ARENA | 2.1 | Approved | ECONOMY-BATTLE-V2-IMPLEMENTATION.md |
 | SDD | Đặc tả chiến đấu pet v2 (bản Word gốc) | [SDD-PET-BATTLE-SPEC-v2.0.docx](../04-design/SDD-PET-BATTLE-SPEC-v2.0.docx) | ARENA | 2.0 | Superseded bởi v2.1 khi mâu thuẫn | Dac-ta-chien-dau-pet-Cowdi-v2.docx |
@@ -87,7 +88,8 @@
 | REF | Phương án Bạn bè & mời qua Zalo/FB (chỉ tham khảo) | [economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md](../04-design/economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md) | FRIENDS | 0.1 | Reference (kỹ thuật thay bởi SRS-FRIENDS v1.1) | FRIENDS-REFERRAL-PLAN-tham-khao.md |
 | SDD | **Lộ trình học 3 nhóm (Mới học · Trung bình · Luyện thi) & migration** | [SDD-LEARNING-GROUPS-v2.0.md](../04-design/SDD-LEARNING-GROUPS-v2.0.md) | PATH | 2.0 | Approved | GEMINI-LEARNING-GROUPS.md |
 | SDD | **Hệ thống Màn học: màn T/F, trộn 6 màn, sao ★ & Sữa, dẫn nhập, admin** | [SDD-SCREEN-SYSTEM-v1.0.md](../04-design/SDD-SCREEN-SYSTEM-v1.0.md) | SCREEN | 1.0 | Approved (Đợt 1–4b gộp `main`) | STD-SCREEN-SYSTEM-v1.0.md |
-| SDD | **Kịch bản dẫn nhập Mùa 2 (`int-u1 → int-u3`)**: 3 tập, 12 bài × 6 màn, Boss C5 | [SDD-STORY-S2-INTRO-U1-U3-v1.0.md](../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md) | STORY | 1.0 | Review (chờ Sonny duyệt) | KICH-BAN-DAN-NHAP-MUA2-U1-U3-v1.0.md |
+| SDD | Kịch bản dẫn nhập Mùa 2 (`int-u1 → int-u3`): 3 tập, 12 bài × 6 màn, Boss C5 | [SDD-STORY-S2-INTRO-U1-U3-v1.0.md](../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md) | STORY | 1.0 | Superseded bởi SDD-STORY-S2-INTRO-v2.0 | KICH-BAN-DAN-NHAP-MUA2-U1-U3-v1.0.md |
+| SDD | **Kịch bản dẫn nhập Mùa 2 "Trò chuyện" (trọn 10 tập, 39 bài, 234 câu dẫn theo STD-STORY-VOICE v1.1)** | [SDD-STORY-S2-INTRO-v2.0.md](../04-design/SDD-STORY-S2-INTRO-v2.0.md) | STORY | 2.0 | Approved | KICH-BAN-DAN-NHAP-MUA2-v2.0.md |
 | SDD | **Flashcard v1.4: tự đọc, loa trên thẻ, điểm nhớ** | [SDD-FLASHCARD-AUDIO-UX-v1.4.md](../04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md) · [Demo](../04-design/flashcard-mockups/flashcard-demo.html) | FLASHCARD | 1.4 | Approved (gộp `main` `74535c1`) | — |
 | SDD | **Khung chuyển động pet & PetRig** (Pet Motion) | [SDD-PET-MOTION.md](../04-design/SDD-PET-MOTION.md) | PET | sống | Approved | docs/PET-MOTION.md |
 | SDD | **Quản lý Pet (thêm/sửa/upload) & UI không cuộn** | [SDD-PET-MANAGEMENT-v1.0.md](../04-design/SDD-PET-MANAGEMENT-v1.0.md) | PET, PLATFORM | 1.0 | Approved | — |
@@ -126,6 +128,7 @@
 | PROMPT | **Gói giao việc Màn học cho AI: README + Đợt 1–4 + Phụ lục Đợt 3** | [screen-system/README.md](../05-implementation/screen-system/README.md) · [P1](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) · [P2](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) · [P3](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) · [P3-Phụ lục](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) · [P4](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | SCREEN | 1.3 | Approved | GEMINI-SCREEN-SYSTEM-PHASE1..4.md, GEMINI-PHASE3-ADDENDUM.md |
 | PROMPT | Gói giao việc cho AI: Kịch bản Mùa 2 | [screen-system/PROMPT-STORY-S2-INTRO.md](../05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md) | STORY | 1.0 | Approved | GEMINI-STORY-INTRO-S2.md |
 | PROMPT | Gói giao việc cho AI: Story dự phòng khi bài chưa có story | [screen-system/PROMPT-STORY-FALLBACK.md](../05-implementation/screen-system/PROMPT-STORY-FALLBACK.md) | STORY | 1.0 | Approved | GEMINI-STORY-FALLBACK.md |
+| PROMPT | **Gói giao việc cho AI: Áp bản vá Giọng văn Mùa 2 v1.1 + Dàn NPC động (`npc_cast`)** | [screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md](../05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md) | STORY | 1.0 | Approved | GEMINI-APPLY-STORY-NPC.md |
 | TASK | **Kế hoạch Kịch bản dẫn nhập Mùa 2** | [TASK-STORY-INTRO-S2.md](../05-implementation/TASK-STORY-INTRO-S2.md) | STORY | 1.0 | In Progress (code Bước 0–5 xong, chờ UAT & ảnh) | — |
 | STD | **Chuẩn mỹ thuật toàn dự án (Art Bible v1.1 + Art Kit)** | [art/STD-ART-STYLE-v1.1.md](../05-implementation/art/STD-ART-STYLE-v1.1.md) · [art/README](../05-implementation/art/README.md) · [art-spec.json](../05-implementation/art/art-spec.json) | ART | 1.1 | Approved | — |
 | GDE | Cách dùng bộ chuẩn mỹ thuật & Art Kit | [art/GDE-ART-WORKFLOW-v1.1.md](../05-implementation/art/GDE-ART-WORKFLOW-v1.1.md) | ART | 1.1 | Approved | — |
@@ -136,7 +139,8 @@
 | GDE | Hướng dẫn tạo ảnh AI cho Flashcard | [art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md](../05-implementation/art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md) | ART, FLASHCARD | 1.0 | Approved | 04-design/HUONG-DAN-TAO-ANH-FLASHCARD-AI.md (đăng ký bổ sung 2026-11-28) |
 | STD | **Chuẩn nội dung bài học 3 cấp** | [content/STD-LESSON-CONTENT-v1.0.md](../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) | LESSON | 1.0 | Approved | — |
 | STD | **Chuẩn chất lượng câu hỏi trắc nghiệm** (5 luật cứng, 14 mã kiểm tra) | [content/STD-QUESTION-QUALITY-v1.0.md](../05-implementation/content/STD-QUESTION-QUALITY-v1.0.md) | QUESTION | 1.0 | Approved | — |
-| STD | **Chuẩn văn phong lời dẫn & hội thoại Mở ải** (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved | 04-design/HUONG-DAN-VAN-PHONG-LOI-DAN.md (đăng ký bổ sung 2026-11-28) |
+| STD | Chuẩn văn phong lời dẫn & hội thoại Mở ải (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved (bổ sung bởi STD-STORY-VOICE v1.1) | 04-design/HUONG-DAN-VAN-PHONG-LOI-DAN.md (đăng ký bổ sung 2026-11-28) |
+| STD | **Chuẩn giọng văn câu dẫn truyện Mùa 2 (V1–V9) & mô hình dàn NPC quản lý động (`npc_cast`)** | [content/STD-STORY-VOICE-v1.1.md](../05-implementation/content/STD-STORY-VOICE-v1.1.md) | STORY | 1.1 | Approved | (mới 2026-11-29) |
 | PROMPT | Giao AI rà soát câu hỏi | [content/PROMPT-QUESTION-QA.md](../05-implementation/content/PROMPT-QUESTION-QA.md) | QUESTION | 1.0 | Approved | GEMINI-QUESTION-QA.md |
 | PROMPT | Giao AI soạn / nâng cấp bài học | [content/PROMPT-LESSON-CONTENT.md](../05-implementation/content/PROMPT-LESSON-CONTENT.md) | LESSON | sống | Approved | PROMPT-GEMINI-CONTENT.md |
 | GDE | Đối chiếu bài v2 với UI hiện tại & 10 việc sửa UI `U1–U10` | [content/GDE-LESSON-UI-MAPPING.md](../05-implementation/content/GDE-LESSON-UI-MAPPING.md) | LESSON | sống | Approved | MAP-CURRENT-UI.md |

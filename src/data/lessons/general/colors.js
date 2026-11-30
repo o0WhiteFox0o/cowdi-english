@@ -19,14 +19,7 @@ export const COLORS_LESSON = {
     'Mô tả màu của đồ vật với "It is + màu" và "a + màu + danh từ"',
     'Hỏi và trả lời về màu yêu thích bằng "What color do you like?"',
   ],
-  story: {
-    scene_id: 'bd_co_hieu',
-    intro_vi: 'Sương sớm che mất màu cờ trên bến đò rồi. Con giúp Lan gọi đúng tên các màu sắc nhé!',
-    dialogue: {
-      speaker_id: 'lan',
-      text_en: 'What color do you like?',
-    },
-  },
+  // Kịch bản dẫn nhập: shared/story-season2.js (nguồn duy nhất cho bài Mùa 2).
 
   vocabulary: [
     v('Red', '/red/', 'adjective', 'Màu đỏ', 'This apple is bright red.', 'Quả táo này có màu đỏ tươi.', '🔴'),
