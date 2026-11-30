@@ -1,12 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GACHA_CONFIG, isPetImageComplete } from '../../shared/game-config.js';
-import { rollStandardGachaOutcome } from '../utils/gacha-manager.js';
+import {
+  rollStandardGachaOutcome,
+  buyGachaTicket,
+  pullStandardGacha,
+  getBannerProgress,
+} from '../utils/gacha-manager.js';
 import {
   createGiftCard,
   expireGiftCards,
   reserveGiftCardForInvite,
   claimGiftCardForNewUser,
+  getVnMonthUtcRange,
 } from '../utils/gift-cards.js';
 import {
   grantWeeklyNewLessonsGachaTicket,
@@ -239,4 +245,252 @@ test('GĐ7-4: Nguồn vé Gacha miễn phí — nhiệm vụ tuần 5 bài mới
 
   const r5b = await grantWeeklyNewLessonsGachaTicket(1, db, now);
   assert.equal(r5b.granted, false);
+});
+
+/**
+ * Fake DB có hàng đợi khoá dòng thật cho `SELECT ... FROM user_progress WHERE user_id = ? FOR UPDATE`.
+ * Nếu code đọc ví TRƯỚC khi khoá, 2 promise song song sẽ cùng đọc 50 Gem và cả 2 đều trừ -> Gem âm!
+ * Nếu code khoá TRƯỚC khi đọc ví, transaction 2 phải chờ transaction 1 commit xong mới đọc ví.
+ */
+function createLockingTransactionDb({ initialGem = 0, initialTicket = 0 } = {}) {
+  const state = {
+    ledger: [],
+    history: [],
+    progress: new Map([[1, { pet_data: JSON.stringify({ collection: {} }) }]]),
+    streak: new Map([[1, { freeze_count: 0 }]]),
+  };
+  if (initialGem > 0) {
+    state.ledger.push({ user_id: 1, currency: 'gem', amount: initialGem, reason: 'seed', ref_id: 'seed_gem' });
+  }
+  if (initialTicket > 0) {
+    state.ledger.push({ user_id: 1, currency: 'gacha_ticket', amount: initialTicket, reason: 'seed', ref_id: 'seed_tkt' });
+  }
+
+  let lockChain = Promise.resolve();
+
+  function execQuery(sql, params = [], txLedger = null) {
+    const q = sql.trim().replace(/\s+/g, ' ');
+    const ledgerView = txLedger ? [...state.ledger, ...txLedger] : state.ledger;
+
+    if (q.startsWith('CREATE TABLE IF NOT EXISTS') || q.startsWith('SELECT COLUMN_NAME FROM INFORMATION_SCHEMA')) {
+      return [[{ COLUMN_NAME: 'starter_choice' }, { COLUMN_NAME: 'starter_species' }, { COLUMN_NAME: 'gift_card_id' }]];
+    }
+    if (q.startsWith('INSERT IGNORE INTO user_progress')) {
+      return [{ affectedRows: 0 }];
+    }
+    if (q.includes('FROM user_progress WHERE user_id = ?')) {
+      const [userId] = params;
+      return [[state.progress.get(userId) || { pet_data: JSON.stringify({ collection: {} }) }]];
+    }
+    if (q.includes('FROM wallet_ledger') && q.includes('GROUP BY currency')) {
+      const [userId] = params;
+      const sums = new Map();
+      for (const row of ledgerView) {
+        if (row.user_id !== userId) continue;
+        sums.set(row.currency, (sums.get(row.currency) || 0) + Number(row.amount));
+      }
+      return [[...sums.entries()].map(([currency, total]) => ({ currency, total }))];
+    }
+    if (q.startsWith('INSERT INTO wallet_ledger') || q.startsWith('INSERT IGNORE INTO wallet_ledger')) {
+      let currency = 'milk';
+      let userId;
+      let amount;
+      let reason = 'gacha_pull';
+      let refId;
+      if (q.includes("'gem', ?, 'gacha_ticket_purchase'")) {
+        currency = 'gem';
+        reason = 'gacha_ticket_purchase';
+        [userId, amount, refId] = params;
+      } else if (q.includes("'gacha_ticket', 1, 'gacha_ticket_purchase'")) {
+        currency = 'gacha_ticket';
+        reason = 'gacha_ticket_purchase';
+        amount = 1;
+        [userId, refId] = params;
+      } else if (q.includes("'gacha_ticket', -1, 'gacha_pull'")) {
+        currency = 'gacha_ticket';
+        reason = 'gacha_pull';
+        amount = -1;
+        [userId, refId] = params;
+      } else if (q.includes("'milk', ?, 'gacha_pull'")) {
+        currency = 'milk';
+        [userId, amount, refId] = params;
+      } else if (q.includes("'stone_shard', ?, 'gacha_pull'")) {
+        currency = 'stone_shard';
+        [userId, amount, refId] = params;
+      } else if (q.includes("'gem', ?, 'gacha_duplicate'")) {
+        currency = 'gem';
+        reason = 'gacha_duplicate';
+        [userId, amount, refId] = params;
+      }
+      const row = { user_id: userId, currency, amount: Number(amount), reason, ref_id: refId };
+      if (txLedger) txLedger.push(row);
+      else state.ledger.push(row);
+      return [{ affectedRows: 1 }];
+    }
+    if (q.startsWith('SELECT freeze_count FROM user_streak_state')) {
+      const [userId] = params;
+      return [[state.streak.get(userId) || { freeze_count: 0 }]];
+    }
+    if (q.startsWith('SELECT cosmetic_id FROM owned_cosmetics')) {
+      return [[]];
+    }
+    if (q.startsWith('INSERT INTO gacha_history')) {
+      state.history.push(params);
+      return [{ affectedRows: 1 }];
+    }
+    return [{ affectedRows: 1 }];
+  }
+
+  return {
+    state,
+    async execute(sql, params) {
+      return execQuery(sql, params, null);
+    },
+    async getConnection() {
+      let releaseLock = null;
+      let txLedger = [];
+      return {
+        async beginTransaction() {
+          txLedger = [];
+        },
+        async execute(sql, params = []) {
+          const q = sql.trim().replace(/\s+/g, ' ');
+          if (q.includes('FOR UPDATE')) {
+            let myResolve;
+            const prev = lockChain;
+            lockChain = new Promise((r) => { myResolve = r; });
+            await prev;
+            releaseLock = myResolve;
+          }
+          // Giả lập độ trễ I/O nhỏ để 2 request song song dễ đụng nhau nếu không khoá trước
+          await new Promise((r) => setTimeout(r, 5));
+          return execQuery(sql, params, txLedger);
+        },
+        async commit() {
+          state.ledger.push(...txLedger);
+          txLedger = [];
+          if (releaseLock) { releaseLock(); releaseLock = null; }
+        },
+        async rollback() {
+          txLedger = [];
+          if (releaseLock) { releaseLock(); releaseLock = null; }
+        },
+        release() {
+          if (releaseLock) { releaseLock(); releaseLock = null; }
+        },
+      };
+    },
+  };
+}
+
+test('GĐ7-5: Chống race condition — buyGachaTicket song song 2 lần với đúng 50 Gem chỉ 1 lần thành công, Gem không âm', async () => {
+  const db = createLockingTransactionDb({ initialGem: 50, initialTicket: 0 });
+  const [r1, r2] = await Promise.all([
+    buyGachaTicket(1, db),
+    buyGachaTicket(1, db),
+  ]);
+  const okCount = [r1, r2].filter((r) => r.ok).length;
+  assert.equal(okCount, 1);
+
+  const gemSum = db.state.ledger.filter((l) => l.currency === 'gem').reduce((s, l) => s + l.amount, 0);
+  const ticketSum = db.state.ledger.filter((l) => l.currency === 'gacha_ticket').reduce((s, l) => s + l.amount, 0);
+  assert.equal(gemSum, 0);
+  assert.equal(ticketSum, 1);
+});
+
+test('GĐ7-6: Chống race condition — pullStandardGacha song song 2 lần với đúng 1 vé chỉ 1 lần thành công, vé không âm', async () => {
+  const db = createLockingTransactionDb({ initialGem: 0, initialTicket: 1 });
+  const [r1, r2] = await Promise.all([
+    pullStandardGacha(1, db),
+    pullStandardGacha(1, db),
+  ]);
+  const okCount = [r1, r2].filter((r) => r.ok).length;
+  assert.equal(okCount, 1);
+
+  const ticketSum = db.state.ledger.filter((l) => l.currency === 'gacha_ticket').reduce((s, l) => s + l.amount, 0);
+  assert.equal(ticketSum, 0);
+  assert.equal(db.state.history.length, 1);
+});
+
+test('GĐ7-7: Mốc thời gian Banner & giới hạn 3 thẻ/tháng theo giờ VN (ranh giới 23:30 / 00:30 UTC+7)', async () => {
+  // 1) Banner 3 tuần: 2026-11-29 00:00:00+07:00 .. 2026-12-20 23:59:59+07:00
+  const banner = {
+    id: 'test_vn_banner',
+    title: 'Test VN',
+    limitedSpeciesId: null,
+    startsAt: '2026-11-29T00:00:00+07:00',
+    endsAt: '2026-12-20T23:59:59+07:00',
+  };
+  const lessonTimestamps = [
+    new Date('2026-11-28T23:30:00+07:00'), // trước banner 30p -> KHÔNG tính
+    new Date('2026-11-29T00:30:00+07:00'), // sau mở banner 30p -> TÍNH
+    new Date('2026-12-20T23:30:00+07:00'), // trước đóng banner 29p -> TÍNH
+    new Date('2026-12-21T00:30:00+07:00'), // sau đóng banner 30p -> KHÔNG tính
+  ];
+  const bannerDb = {
+    async execute(sql, params = []) {
+      const q = sql.trim().replace(/\s+/g, ' ');
+      if (q.startsWith('CREATE TABLE') || q.startsWith('SELECT COLUMN_NAME')) return [[{ COLUMN_NAME: 'gift_card_id' }]];
+      if (q.includes('UNIX_TIMESTAMP(created_at) >= ? AND UNIX_TIMESTAMP(created_at) <= ?')) {
+        const [, startSec, endSec] = params;
+        const rows = lessonTimestamps
+          .filter((d) => {
+            const sec = Math.floor(d.getTime() / 1000);
+            return sec >= startSec && sec <= endSec;
+          })
+          .map((d) => ({ created_at: d }));
+        return [rows];
+      }
+      if (q.startsWith('SELECT pet_data FROM user_progress')) return [[{ pet_data: JSON.stringify({ collection: {} }) }]];
+      if (q.startsWith('SELECT claimed_banner')) return [[null]];
+      return [[]];
+    },
+  };
+  const prog = await getBannerProgress(1, bannerDb, banner);
+  assert.equal(prog.newLessonsInBanner, 2);
+
+  // 2) Ranh giới tháng dương lịch giờ VN: 23:30 ngày 30/11 vs 00:30 ngày 01/12
+  const beforeMidnightVn = new Date('2026-11-30T23:30:00+07:00'); // 16:30 UTC
+  const afterMidnightVn = new Date('2026-12-01T00:30:00+07:00');  // 17:30 UTC
+  const rNov = getVnMonthUtcRange(beforeMidnightVn);
+  const rDec = getVnMonthUtcRange(afterMidnightVn);
+  assert.equal(rNov.vnMonth, '2026-11');
+  assert.equal(rDec.vnMonth, '2026-12');
+  assert.equal(rNov.endUtc, '2026-11-30 17:00:00');
+  assert.equal(rDec.startUtc, '2026-11-30 17:00:00');
+
+  // Kiểm tra reserveGiftCardForInvite: 3 thẻ gửi lúc 23:30 ngày 30/11 bị chặn ở 23:30, nhưng mở lại ở 00:30 ngày 01/12
+  const sentAtUtcNov = '2026-11-30 16:30:00'; // = 23:30 VN ngày 30/11
+  const giftDb = createInMemoryGiftDb();
+  const c1 = await createGiftCard({ ownerId: 1, speciesId: 'draco', db: giftDb });
+  const c2 = await createGiftCard({ ownerId: 1, speciesId: 'draco', db: giftDb });
+  const c3 = await createGiftCard({ ownerId: 1, speciesId: 'draco', db: giftDb });
+  const c4 = await createGiftCard({ ownerId: 1, speciesId: 'draco', db: giftDb });
+  // Ghi đè matcher COUNT(*) để kiểm tra đúng range [startUtc, endUtc)
+  const origExec = giftDb.execute.bind(giftDb);
+  giftDb.execute = async (sql, params = []) => {
+    const q = sql.trim().replace(/\s+/g, ' ');
+    if (q.startsWith('SELECT COUNT(*) AS cnt FROM pet_gift_cards') && q.includes('sent_at >= ? AND sent_at < ?')) {
+      const [ownerId, startUtc, endUtc] = params;
+      const cnt = giftDb.state.cards.filter((c) => {
+        if (c.owner_id !== ownerId || !['sent', 'claimed'].includes(c.status) || !c.sent_at) return false;
+        const s = typeof c.sent_at === 'string' ? c.sent_at : c.sent_at.toISOString().slice(0, 19).replace('T', ' ');
+        return s >= startUtc && s < endUtc;
+      }).length;
+      return [[{ cnt }]];
+    }
+    return origExec(sql, params);
+  };
+
+  for (const [card, code] of [[c1, 'N1'], [c2, 'N2'], [c3, 'N3']]) {
+    const r = await reserveGiftCardForInvite({ ownerId: 1, cardId: card.id, inviteCode: code, db: giftDb, now: beforeMidnightVn });
+    assert.equal(r.ok, true);
+    giftDb.state.cards.find((x) => x.id === card.id).sent_at = sentAtUtcNov;
+  }
+  const blockedNov = await reserveGiftCardForInvite({ ownerId: 1, cardId: c4.id, inviteCode: 'N4', db: giftDb, now: beforeMidnightVn });
+  assert.equal(blockedNov.ok, false);
+  assert.equal(blockedNov.status, 429);
+
+  const allowedDec = await reserveGiftCardForInvite({ ownerId: 1, cardId: c4.id, inviteCode: 'D1', db: giftDb, now: afterMidnightVn });
+  assert.equal(allowedDec.ok, true);
 });

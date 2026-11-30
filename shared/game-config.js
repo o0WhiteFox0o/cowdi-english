@@ -877,8 +877,8 @@ export const GACHA_CONFIG = deepFreeze({
     title: 'Mùa Khởi Hành',
     limitedSpeciesId: null,         // Chờ chốt Pet giới hạn đầu tiên (tên, hệ, nhóm, 8 mức, 5 ảnh)
     featuredEpicSpeciesIds: ['leo', 'shadow'],
-    startsAt: '2026-11-29T00:00:00Z',
-    endsAt: '2026-12-20T23:59:59Z',
+    startsAt: '2026-11-29T00:00:00+07:00',
+    endsAt: '2026-12-20T23:59:59+07:00',
   },
 });
 

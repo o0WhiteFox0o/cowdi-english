@@ -477,9 +477,19 @@ export async function grantDefaultStarter({ userId, db = pool }) {
  */
 export async function buyGachaTicket(userId, db = pool) {
   await ensureGachaSchema(db);
+  // Đảm bảo dòng user_progress tồn tại TRƯỚC transaction (tránh S-lock -> X-lock deadlock trong InnoDB)
+  await db.execute(
+    'INSERT IGNORE INTO user_progress (user_id) VALUES (?)',
+    [userId]
+  );
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
+    // Khoá hàng user_progress trước khi đọc ví để tránh race condition (tiêu lố Gem)
+    await conn.execute(
+      'SELECT user_id FROM user_progress WHERE user_id = ? FOR UPDATE',
+      [userId]
+    );
     const wallet = await getWallet(userId, conn);
     if (wallet.gem < GACHA_CONFIG.TICKET_PRICE_GEM) {
       await conn.rollback();
@@ -513,24 +523,39 @@ export async function buyGachaTicket(userId, db = pool) {
 export async function pullStandardGacha(userId, db = pool) {
   await ensureGachaSchema(db);
   await ensureGiftCardsSchema(db);
+  // Đảm bảo dòng user_progress tồn tại TRƯỚC transaction (tránh S-lock -> X-lock deadlock trong InnoDB)
+  await db.execute(
+    'INSERT IGNORE INTO user_progress (user_id) VALUES (?)',
+    [userId]
+  );
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
+    // Khoá hàng user_progress trước khi đọc ví để tránh race condition (quay 2 lần với 1 vé)
+    const [[prog]] = await conn.execute(
+      'SELECT pet_data FROM user_progress WHERE user_id = ? FOR UPDATE',
+      [userId]
+    );
     const wallet = await getWallet(userId, conn);
     if (wallet.gacha_ticket < 1) {
       await conn.rollback();
       return { ok: false, error: 'Bạn đã hết vé Gacha! Hãy mua thêm bằng 50 Gem hoặc làm nhiệm vụ.', wallet };
     }
 
-    const [[prog]] = await conn.execute(
-      'SELECT pet_data, streak_shields FROM user_progress WHERE user_id = ? FOR UPDATE',
-      [userId]
-    );
     const petData = parsePetData(prog?.pet_data);
     const ownedSpecies = new Set(
       Object.values(petData.collection || {}).map((p) => p?.speciesId).filter(Boolean)
     );
-    const streakShields = Number(prog?.streak_shields || 0);
+    let streakShields = 0;
+    try {
+      const [[stRow]] = await conn.execute(
+        'SELECT freeze_count FROM user_streak_state WHERE user_id = ?',
+        [userId]
+      );
+      streakShields = Number(stRow?.freeze_count || 0);
+    } catch {
+      /* ignore if user_streak_state missing on mock DB */
+    }
 
     // Lấy danh sách đồ trang trí Thường/Hiếm chưa sở hữu
     let ownedCosmeticIds = new Set();
@@ -594,7 +619,8 @@ export async function pullStandardGacha(userId, db = pool) {
       );
     } else if (outcome.rewardType === 'streak_shield') {
       await conn.execute(
-        'UPDATE user_progress SET streak_shields = LEAST(2, COALESCE(streak_shields, 0) + 1) WHERE user_id = ?',
+        `INSERT INTO user_streak_state (user_id, freeze_count) VALUES (?, 1)
+         ON DUPLICATE KEY UPDATE freeze_count = LEAST(2, COALESCE(freeze_count, 0) + 1)`,
         [userId]
       );
     } else if (outcome.rewardType === 'cosmetic') {
@@ -648,17 +674,19 @@ export async function pullStandardGacha(userId, db = pool) {
 /**
  * Tiến độ Banner 3 tuần + nhiệm vụ sự kiện 15 bài (+ lấy lại Cowdi nếu chưa có Cowdi).
  */
-export async function getBannerProgress(userId, db = pool) {
+export async function getBannerProgress(userId, db = pool, bannerOverride = null) {
   await ensureGiftCardsSchema(db);
-  const banner = GACHA_CONFIG.ACTIVE_BANNER;
-  const startsAt = banner?.startsAt ? new Date(banner.startsAt) : new Date(0);
-  const endsAt = banner?.endsAt ? new Date(banner.endsAt) : new Date(Date.now() + 21 * 86400000);
+  const banner = bannerOverride || GACHA_CONFIG.ACTIVE_BANNER;
+  const startsAtMs = banner?.startsAt ? Date.parse(banner.startsAt) : 0;
+  const endsAtMs = banner?.endsAt ? Date.parse(banner.endsAt) : (Date.now() + 21 * 86400000);
+  const startSec = Math.floor(startsAtMs / 1000);
+  const endSec = Math.floor(endsAtMs / 1000);
 
   const [lessonRows] = await db.execute(
     `SELECT created_at FROM wallet_ledger
      WHERE user_id = ? AND currency = 'milk' AND reason = 'lesson_first'
-       AND created_at >= ? AND created_at <= ?`,
-    [userId, startsAt.toISOString().slice(0, 19).replace('T', ' '), endsAt.toISOString().slice(0, 19).replace('T', ' ')]
+       AND UNIX_TIMESTAMP(created_at) >= ? AND UNIX_TIMESTAMP(created_at) <= ?`,
+    [userId, startSec, endSec]
   );
   const newLessonsInBanner = (lessonRows || []).length;
 
@@ -777,13 +805,14 @@ export async function getGachaInfo(userId, db = pool) {
   const giftCards = await getGiftCardSummary(userId, db);
   const wallet = await getWallet(userId, db);
   const banner = await getBannerProgress(userId, db);
+  const historyLimit = Math.max(1, Math.min(500, Math.floor(Number(GACHA_CONFIG.HISTORY_LIMIT) || 100)));
   const [history] = await db.execute(
     `SELECT id, pool_type, tier, reward_type, reward_id, reward_amount, is_duplicate, created_at
        FROM gacha_history
       WHERE user_id = ?
       ORDER BY id DESC
-      LIMIT ?`,
-    [userId, GACHA_CONFIG.HISTORY_LIMIT]
+      LIMIT ${historyLimit}`,
+    [userId]
   );
 
   return {

@@ -130,20 +130,40 @@ export async function expireGiftCards({ ownerId = null, db = pool } = {}) {
   return { expiredCount: expiredIds.length, expiredIds, gemPerCard: gemAmount };
 }
 
-export async function getMonthlySentGiftCardCount(userId, db = pool) {
+/**
+ * Tính mốc đầu/cuối tháng dương lịch theo giờ Việt Nam (UTC+7), trả về chuỗi UTC DATETIME & epoch giây.
+ */
+export function getVnMonthUtcRange(now = new Date()) {
+  const VN_OFFSET_MS = 7 * 3600 * 1000;
+  const vnNow = new Date(now.getTime() + VN_OFFSET_MS);
+  const y = vnNow.getUTCFullYear();
+  const m = vnNow.getUTCMonth(); // 0..11
+  const startUtcMs = Date.UTC(y, m, 1, 0, 0, 0) - VN_OFFSET_MS;
+  const endUtcMs = Date.UTC(y, m + 1, 1, 0, 0, 0) - VN_OFFSET_MS;
+  const fmt = (ms) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ');
+  return {
+    startUtc: fmt(startUtcMs),
+    endUtc: fmt(endUtcMs),
+    startSec: Math.floor(startUtcMs / 1000),
+    endSec: Math.floor(endUtcMs / 1000),
+    vnMonth: `${y}-${String(m + 1).padStart(2, '0')}`,
+  };
+}
+
+export async function getMonthlySentGiftCardCount(userId, db = pool, now = new Date()) {
+  const { startUtc, endUtc } = getVnMonthUtcRange(now);
   const [[row]] = await db.execute(
     `SELECT COUNT(*) AS cnt FROM pet_gift_cards
      WHERE owner_id = ?
        AND status IN ('sent', 'claimed')
        AND sent_at IS NOT NULL
-       AND DATE_FORMAT(CONVERT_TZ(sent_at, '+00:00', '+07:00'), '%Y-%m')
-         = DATE_FORMAT(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+07:00'), '%Y-%m')`,
-    [userId]
+       AND sent_at >= ? AND sent_at < ?`,
+    [userId, startUtc, endUtc]
   );
   return Number(row?.cnt || 0);
 }
 
-export async function getGiftCardSummary(userId, db = pool) {
+export async function getGiftCardSummary(userId, db = pool, now = new Date()) {
   await ensureGiftCardsSchema(db);
   await expireGiftCards({ ownerId: userId, db });
 
@@ -155,7 +175,7 @@ export async function getGiftCardSummary(userId, db = pool) {
      LIMIT 50`,
     [userId]
   );
-  const monthlySentCount = await getMonthlySentGiftCardCount(userId, db);
+  const monthlySentCount = await getMonthlySentGiftCardCount(userId, db, now);
   const monthlyLimit = Number(GACHA_CONFIG.GIFT_CARD_MONTHLY_SEND_LIMIT || 3);
 
   return {
@@ -169,13 +189,13 @@ export async function getGiftCardSummary(userId, db = pool) {
 }
 
 /**
- * Khoá 1 thẻ tặng 'held' để gắn vào thiệp mời (giới hạn 3 thẻ/tháng dương lịch).
+ * Khoá 1 thẻ tặng 'held' để gắn vào thiệp mời (giới hạn 3 thẻ/tháng dương lịch theo giờ VN).
  */
-export async function reserveGiftCardForInvite({ ownerId, cardId, inviteCode, db = pool }) {
+export async function reserveGiftCardForInvite({ ownerId, cardId, inviteCode, db = pool, now = new Date() }) {
   await ensureGiftCardsSchema(db);
   await expireGiftCards({ ownerId, db });
 
-  const monthlySentCount = await getMonthlySentGiftCardCount(ownerId, db);
+  const monthlySentCount = await getMonthlySentGiftCardCount(ownerId, db, now);
   const monthlyLimit = Number(GACHA_CONFIG.GIFT_CARD_MONTHLY_SEND_LIMIT || 3);
   if (monthlySentCount >= monthlyLimit) {
     return {

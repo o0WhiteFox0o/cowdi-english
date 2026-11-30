@@ -10,56 +10,37 @@ import Icon from '../../components/Icon';
 export default function GachaPage() {
   const navigate = useNavigate();
   const { user, authFetch } = useAuth();
-  const { refreshWallet, showToast } = useUser();
+  const { userData, refreshWallet, showToast } = useUser();
   const { setPetData } = usePet();
 
   const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [buying, setBuying] = useState(false);
   const [pulling, setPulling] = useState(false);
   const [claimingBanner, setClaimingBanner] = useState(false);
   const [lastOutcome, setLastOutcome] = useState(null);
   const [tab, setTab] = useState('machine'); // 'machine' | 'rates' | 'history'
 
-  async function fetchInfo() {
-    async function handleClaimBanner(target) {
-    if (claimingBanner) return;
-    setClaimingBanner(true);
-    try {
-      const res = await authFetch('/api/gacha/banner/claim', {
-        method: 'POST',
-        body: JSON.stringify({ target }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        showToast?.(data.error || 'Chưa đủ điều kiện nhận thưởng.', 'warning');
-      } else {
-        showToast?.(target === 'cowdi' ? '🐮 Đã nhận lại Cowdi!' : '🎉 Đã nhận thưởng sự kiện Banner!', 'success');
-        if (data.grantedPet) {
-          setPetData((prev) => ({
-            ...prev,
-            collection: { ...(prev?.collection || {}), [data.grantedPet.instanceId]: data.grantedPet },
-            activePetId: prev?.activePetId || data.grantedPet.instanceId,
-          }));
-        }
-        fetchInfo();
-      }
-    } catch {
-      showToast?.('Lỗi kết nối khi nhận thưởng sự kiện.', 'danger');
-    } finally {
-      setClaimingBanner(false);
+  async function fetchInfo({ silent = false } = {}) {
+    if (!user) {
+      setLoading(false);
+      setLoadError(null);
+      return;
     }
-  }
-
-  if (!user) { setLoading(false); return; }
+    if (!silent) setLoading(true);
+    setLoadError(null);
     try {
       const res = await authFetch('/api/gacha/info');
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        const data = await res.json();
         setInfo(data);
+        setLoadError(null);
+      } else {
+        setLoadError(data.error || `Không tải được Gacha (mã ${res.status}).`);
       }
     } catch {
-      /* ignore */
+      setLoadError('Không thể kết nối máy chủ Gacha.');
     } finally {
       setLoading(false);
     }
@@ -72,36 +53,7 @@ export default function GachaPage() {
   // Người mới có lời mời đang chờ chọn ⇒ lượt quay khởi đầu nằm ở trang mời, không phải ở đây
   const [pendingStarterInvite, setPendingStarterInvite] = useState(null);
   useEffect(() => {
-    async function handleClaimBanner(target) {
-    if (claimingBanner) return;
-    setClaimingBanner(true);
-    try {
-      const res = await authFetch('/api/gacha/banner/claim', {
-        method: 'POST',
-        body: JSON.stringify({ target }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        showToast?.(data.error || 'Chưa đủ điều kiện nhận thưởng.', 'warning');
-      } else {
-        showToast?.(target === 'cowdi' ? '🐮 Đã nhận lại Cowdi!' : '🎉 Đã nhận thưởng sự kiện Banner!', 'success');
-        if (data.grantedPet) {
-          setPetData((prev) => ({
-            ...prev,
-            collection: { ...(prev?.collection || {}), [data.grantedPet.instanceId]: data.grantedPet },
-            activePetId: prev?.activePetId || data.grantedPet.instanceId,
-          }));
-        }
-        fetchInfo();
-      }
-    } catch {
-      showToast?.('Lỗi kết nối khi nhận thưởng sự kiện.', 'danger');
-    } finally {
-      setClaimingBanner(false);
-    }
-  }
-
-  if (!user) { setPendingStarterInvite(null); return undefined; }
+    if (!user) { setPendingStarterInvite(null); return undefined; }
     let alive = true;
     authFetch('/api/starter/status')
       .then((r) => (r.ok ? r.json() : null))
@@ -152,6 +104,9 @@ export default function GachaPage() {
         showToast?.(data.error || 'Không quay được Gacha.', 'warning');
       } else {
         setLastOutcome(data.outcome);
+        if (data.wallet) {
+          setInfo((prev) => (prev ? { ...prev, wallet: data.wallet } : prev));
+        }
         if (data.grantedPet?.instanceId) {
           setPetData((prev) => ({
             ...prev,
@@ -162,7 +117,7 @@ export default function GachaPage() {
           }));
         }
         refreshWallet?.();
-        await fetchInfo();
+        await fetchInfo({ silent: true });
       }
     } catch {
       showToast?.('Lỗi kết nối khi quay Gacha.', 'danger');
@@ -210,9 +165,12 @@ export default function GachaPage() {
     );
   }
 
-  const tickets = info?.wallet?.gacha_ticket ?? 0;
-  const gems = info?.wallet?.gem ?? 0;
+  const sharedWallet = userData?.wallet;
+  const tickets = info?.wallet?.gacha_ticket ?? sharedWallet?.gacha_ticket ?? 0;
+  const gems = info?.wallet?.gem ?? sharedWallet?.gem ?? 0;
   const ticketPrice = info?.ticketPriceGem ?? GACHA_CONFIG.TICKET_PRICE_GEM;
+  const infoUnavailable = !info && Boolean(loadError);
+  const actionsDisabled = loading || infoUnavailable;
 
   const wonPet = lastOutcome?.rewardType === 'pet' ? PET_REGISTRY[lastOutcome.rewardId] : null;
   const wonRarity = wonPet
@@ -245,6 +203,31 @@ export default function GachaPage() {
         </button>
       )}
 
+      {/* Trạng thái đang tải lần đầu */}
+      {loading && !info ? (
+        <div className="card shadow-sm border-0 text-center py-5 mb-3" style={{ borderRadius: 20 }}>
+          <div className="card-body">
+            <div className="spinner-border text-primary mb-2" role="status" />
+            <div className="text-muted small">Đang tải dữ liệu Gacha...</div>
+          </div>
+        </div>
+      ) : infoUnavailable ? (
+        <div className="card shadow-sm border-0 text-center py-4 px-3 mb-3" style={{ borderRadius: 20 }}>
+          <div className="card-body">
+            <div className="fs-2 mb-2">⚠️</div>
+            <h5 className="fw-bold mb-1">Không tải được Gacha</h5>
+            <p className="text-muted small mb-3">{loadError}</p>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm fw-bold rounded-pill px-4"
+              onClick={() => fetchInfo()}
+            >
+              Thử lại
+            </button>
+          </div>
+        </div>
+      ) : (
+      <>
       {/* Wallet Strip */}
       <div className="card shadow-sm mb-3 border-0" style={{ background: 'linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%)', borderRadius: 16 }}>
         <div className="card-body py-2.5 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
@@ -259,7 +242,7 @@ export default function GachaPage() {
           <button
             type="button"
             className="btn btn-primary btn-sm fw-bold rounded-pill px-3"
-            disabled={buying || gems < ticketPrice}
+            disabled={actionsDisabled || buying || gems < ticketPrice}
             onClick={handleBuyTicket}
           >
             {buying ? 'Đang mua...' : `Mua 1 vé (${ticketPrice} 💎)`}
@@ -364,7 +347,7 @@ export default function GachaPage() {
                   </>
                 ) : (
                   <>
-                    <div className="fs-1 mb-1">🎁</div>
+                    <div className="mb-1"><Icon name="gift" size={48} /></div>
                     <h5 className="fw-bold mb-1">{lastOutcome.label}</h5>
                     <div className="text-muted small">
                       Bậc: <strong>{GACHA_CONFIG.STANDARD_RATES.find((r) => r.tier === lastOutcome.tier)?.label || lastOutcome.tier}</strong>
@@ -374,7 +357,31 @@ export default function GachaPage() {
               </div>
             ) : (
               <div className="py-3 mb-2">
-                <div style={{ fontSize: 64 }}>🥚</div>
+                <div className="d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                  <svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="gachaEggGrad" x1="22" y1="12" x2="62" y2="74" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#FFF7ED" />
+                        <stop offset="55%" stopColor="#FDE68A" />
+                        <stop offset="100%" stopColor="#FBCFE8" />
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="42" cy="76" rx="22" ry="4.5" fill="#CBD5E1" opacity="0.45" />
+                    <path
+                      d="M42 10C56 10 67 31 67 50C67 64 56 74 42 74C28 74 17 64 17 50C17 31 28 10 42 10Z"
+                      fill="url(#gachaEggGrad)"
+                      stroke="#3A3040"
+                      strokeWidth="3.2"
+                      strokeLinejoin="round"
+                    />
+                    <path d="M21 44C28 49 35 41 42 46C49 51 56 42 64 46" stroke="#A78BFA" strokeWidth="3.2" strokeLinecap="round" fill="none" />
+                    <circle cx="31" cy="27" r="4.5" fill="#FFFFFF" opacity="0.85" />
+                    <circle cx="53" cy="34" r="3" fill="#F472B6" opacity="0.65" />
+                    <circle cx="33" cy="58" r="3.5" fill="#60A5FA" opacity="0.55" />
+                    <path d="M70 16L72 21L77 23L72 25L70 30L68 25L63 23L68 21L70 16Z" fill="#FBBF24" />
+                    <path d="M13 24L14.5 27.5L18 29L14.5 30.5L13 34L11.5 30.5L8 29L11.5 27.5L13 24Z" fill="#A78BFA" />
+                  </svg>
+                </div>
                 <h5 className="fw-bold mt-2">Sẵn sàng quay Gacha!</h5>
                 <p className="text-muted small mb-0">
                   Mỗi lượt tốn <strong>1 Vé Gacha</strong>. Pet trúng bắt đầu ở C1 và cần học cùng để tiến hoá.
@@ -385,7 +392,7 @@ export default function GachaPage() {
             <button
               type="button"
               className="btn btn-cowdi-primary btn-lg w-100 py-3 fw-bold rounded-4"
-              disabled={pulling || tickets < 1}
+              disabled={actionsDisabled || pulling || tickets < 1}
               onClick={handlePull}
             >
               {pulling ? 'Đang quay...' : tickets >= 1 ? '🎰 Quay 1 lần (1 🎫)' : 'Hết vé — Hãy mua vé bằng Gem'}
@@ -455,6 +462,8 @@ export default function GachaPage() {
             )}
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );
