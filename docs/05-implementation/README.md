@@ -24,6 +24,7 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | RPT | Khảo sát code Bước 0 — Bạn bè | [RPT-FRIENDS-SURVEY.md](RPT-FRIENDS-SURVEY.md) | FRIENDS | — | Approved |
 | TASK | **Kế hoạch 8 bước Bạn bè & Thưởng mời bạn** | [TASK-FRIENDS.md](TASK-FRIENDS.md) | FRIENDS | 2.0 | Done (gộp `main`) |
 | PROMPT | **Sửa luồng mời bạn: người mới chọn Cowdi hoặc Quay pet** | [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | FRIENDS, GACHA, PET | 1.0 | Done (2026-11-29) |
+| PROMPT | **Cập nhật bộ tài liệu & quy tắc làm việc từ ERD v2.2 lên ERD v3.1** | [PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | OPS, DOCS | 1.0 | Review |
 | RPT | Khảo sát code Bước 0 — Pet Director V2 | [RPT-PET-DIRECTOR-SURVEY.md](RPT-PET-DIRECTOR-SURVEY.md) | PET | — | Approved |
 | TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) |
 | RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved |
@@ -33,6 +34,7 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | PROMPT | **Gói giao việc Màn học cho AI: README + Đợt 1–4 + Phụ lục Đợt 3** | [screen-system/README.md](screen-system/README.md) · [P1](screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) · [P2](screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) · [P3](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) · [P3-Phụ lục](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) · [P4](screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | SCREEN | 1.3 | Approved |
 | PROMPT | Gói giao việc cho AI: Kịch bản Mùa 2 | [screen-system/PROMPT-STORY-S2-INTRO.md](screen-system/PROMPT-STORY-S2-INTRO.md) | STORY | 1.0 | Approved |
 | PROMPT | Gói giao việc cho AI: Story dự phòng khi bài chưa có story | [screen-system/PROMPT-STORY-FALLBACK.md](screen-system/PROMPT-STORY-FALLBACK.md) | STORY | 1.0 | Approved |
+| PROMPT | **Gói giao việc cho AI: Áp bản vá Giọng văn Mùa 2 v1.1 + Dàn NPC động (`npc_cast`)** | [screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md](screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md) | STORY | 1.0 | Approved |
 | TASK | **Kế hoạch Kịch bản dẫn nhập Mùa 2** | [TASK-STORY-INTRO-S2.md](TASK-STORY-INTRO-S2.md) | STORY | 1.0 | In Progress (code Bước 0–5 xong, chờ UAT & ảnh) |
 | STD | **Chuẩn mỹ thuật toàn dự án (Art Bible v1.1 + Art Kit)** | [art/STD-ART-STYLE-v1.1.md](art/STD-ART-STYLE-v1.1.md) · [art/README](art/README.md) · [art-spec.json](art/art-spec.json) | ART | 1.1 | Approved |
 | GDE | Cách dùng bộ chuẩn mỹ thuật & Art Kit | [art/GDE-ART-WORKFLOW-v1.1.md](art/GDE-ART-WORKFLOW-v1.1.md) | ART | 1.1 | Approved |
@@ -43,7 +45,8 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | GDE | Hướng dẫn tạo ảnh AI cho Flashcard | [art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md](art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md) | ART, FLASHCARD | 1.0 | Approved |
 | STD | **Chuẩn nội dung bài học 3 cấp** | [content/STD-LESSON-CONTENT-v1.0.md](content/STD-LESSON-CONTENT-v1.0.md) | LESSON | 1.0 | Approved |
 | STD | **Chuẩn chất lượng câu hỏi trắc nghiệm** (5 luật cứng, 14 mã kiểm tra) | [content/STD-QUESTION-QUALITY-v1.0.md](content/STD-QUESTION-QUALITY-v1.0.md) | QUESTION | 1.0 | Approved |
-| STD | **Chuẩn văn phong lời dẫn & hội thoại Mở ải** (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved |
+| STD | Chuẩn văn phong lời dẫn & hội thoại Mở ải (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved (bổ sung bởi STD-STORY-VOICE v1.1) |
+| STD | **Chuẩn giọng văn câu dẫn truyện Mùa 2 (V1–V9) & mô hình dàn NPC quản lý động (`npc_cast`)** | [content/STD-STORY-VOICE-v1.1.md](content/STD-STORY-VOICE-v1.1.md) | STORY | 1.1 | Approved |
 | PROMPT | Giao AI rà soát câu hỏi | [content/PROMPT-QUESTION-QA.md](content/PROMPT-QUESTION-QA.md) | QUESTION | 1.0 | Approved |
 | PROMPT | Giao AI soạn / nâng cấp bài học | [content/PROMPT-LESSON-CONTENT.md](content/PROMPT-LESSON-CONTENT.md) | LESSON | sống | Approved |
 | GDE | Đối chiếu bài v2 với UI hiện tại & 10 việc sửa UI `U1–U10` | [content/GDE-LESSON-UI-MAPPING.md](content/GDE-LESSON-UI-MAPPING.md) | LESSON | sống | Approved |

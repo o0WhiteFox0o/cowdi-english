@@ -22,12 +22,13 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **36** · Từ **2026-11-23** đến **2026-11-28** · Người đóng góp: Trần Trọng Phúc (32), Sonny (4)
+> Số commit: **37** · Từ **2026-11-23** đến **2026-11-28** · Người đóng góp: Trần Trọng Phúc (33), Sonny (4)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
 | 2026-11-28 | Sonny | Sửa lỗi | map connectors/chips/tooltip/spiral-dot, shared StarRating, landmark prefix, bottom-nav padding & milk estimate | `a0a1f71` |
 | 2026-11-28 | Sonny | Sửa lỗi | apply fix-milk-f5-inflation patch, align admin ledger queries & rebuild deploy.zip | `f99356a` |
+| 2026-11-28 | Trần Trọng Phúc | Tính năng | move milk, lesson, and checkpoint grading/rewards to server (P0-1) | `6c0f49e` |
 | 2026-11-27 | Trần Trọng Phúc | Sửa lỗi | update prevMilk/Gem/Stone ref before early return so resource delta popup shows actual increment | `6b0394e` |
 | 2026-11-26 | Trần Trọng Phúc | Sửa lỗi | sort owned and unlocked milestone items to the top in CosmeticsTab | `7e02df3` |
 | 2026-11-26 | Trần Trọng Phúc | Sửa lỗi | center purchase confirmation modals on screen | `388db3f` |

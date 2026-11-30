@@ -11,7 +11,9 @@ Chuẩn: IEEE 1016-2009. Mẫu: [SDD](../templates/SDD-TEMPLATE.md), [Feature de
 | Loại | Tài liệu | File | Chức năng | Ver | Trạng thái |
 |---|---|---|---|---|---|
 | SDD | Thiết kế toàn hệ thống (bản Word) | [SDD-COWDI-v1.0.docx](SDD-COWDI-v1.0.docx) | COWDI | 1.0 | Approved |
-| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](ERD-COWDI-v1.0.md) · [Excel](Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Approved |
+| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](ERD-COWDI-v1.0.md) · [Excel](Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Superseded bởi ERD v3.1 |
+| ERD | **Thiết kế cơ sở dữ liệu toàn hệ thống v3.1 (bản chữ: 12 chức năng × 4 bản, 34 bảng, lỗ hổng H1–H7, lộ trình M0–M4)** | [ERD-COWDI-v3.1.md](ERD-COWDI-v3.1.md) | OPS | 3.1 | Review |
+| ERD | **Sơ đồ cơ sở dữ liệu toàn hệ thống v3.1 (bản vẽ draw.io 51 trang: 12 chức năng × 4 bản)** | [ERD-COWDI-v3.1.drawio](ERD-COWDI-v3.1.drawio) | OPS | 3.1 | Review |
 | WRD | Sơ đồ trang web & phân hệ | [WRD-COWDI-v1.0.md](WRD-COWDI-v1.0.md) | PLATFORM | 1.0 | Approved |
 | SDD | **Kinh tế & Chiến đấu v2.1 — nguồn sự thật hiện hành** | [SDD-ECONOMY-BATTLE-v2.1.md](SDD-ECONOMY-BATTLE-v2.1.md) | ECONOMY, ARENA | 2.1 | Approved |
 | SDD | Đặc tả chiến đấu pet v2 (bản Word gốc) | [SDD-PET-BATTLE-SPEC-v2.0.docx](SDD-PET-BATTLE-SPEC-v2.0.docx) | ARENA | 2.0 | Superseded bởi v2.1 khi mâu thuẫn |
@@ -26,7 +28,8 @@ Chuẩn: IEEE 1016-2009. Mẫu: [SDD](../templates/SDD-TEMPLATE.md), [Feature de
 | REF | Phương án Bạn bè & mời qua Zalo/FB (chỉ tham khảo) | [economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md](economy-v2/REF-FRIENDS-REFERRAL-PLAN-v0.1.md) | FRIENDS | 0.1 | Reference (kỹ thuật thay bởi SRS-FRIENDS v1.1) |
 | SDD | **Lộ trình học 3 nhóm (Mới học · Trung bình · Luyện thi) & migration** | [SDD-LEARNING-GROUPS-v2.0.md](SDD-LEARNING-GROUPS-v2.0.md) | PATH | 2.0 | Approved |
 | SDD | **Hệ thống Màn học: màn T/F, trộn 6 màn, sao ★ & Sữa, dẫn nhập, admin** | [SDD-SCREEN-SYSTEM-v1.0.md](SDD-SCREEN-SYSTEM-v1.0.md) | SCREEN | 1.0 | Approved (Đợt 1–4b gộp `main`) |
-| SDD | **Kịch bản dẫn nhập Mùa 2 (`int-u1 → int-u3`)**: 3 tập, 12 bài × 6 màn, Boss C5 | [SDD-STORY-S2-INTRO-U1-U3-v1.0.md](SDD-STORY-S2-INTRO-U1-U3-v1.0.md) | STORY | 1.0 | Review (chờ Sonny duyệt) |
+| SDD | Kịch bản dẫn nhập Mùa 2 (`int-u1 → int-u3`): 3 tập, 12 bài × 6 màn, Boss C5 | [SDD-STORY-S2-INTRO-U1-U3-v1.0.md](SDD-STORY-S2-INTRO-U1-U3-v1.0.md) | STORY | 1.0 | Superseded bởi SDD-STORY-S2-INTRO-v2.0 |
+| SDD | **Kịch bản dẫn nhập Mùa 2 "Trò chuyện" (trọn 10 tập, 39 bài, 234 câu dẫn theo STD-STORY-VOICE v1.1)** | [SDD-STORY-S2-INTRO-v2.0.md](SDD-STORY-S2-INTRO-v2.0.md) | STORY | 2.0 | Approved |
 | SDD | **Flashcard v1.4: tự đọc, loa trên thẻ, điểm nhớ** | [SDD-FLASHCARD-AUDIO-UX-v1.4.md](SDD-FLASHCARD-AUDIO-UX-v1.4.md) · [Demo](flashcard-mockups/flashcard-demo.html) | FLASHCARD | 1.4 | Approved (gộp `main` `74535c1`) |
 | SDD | **Khung chuyển động pet & PetRig** (Pet Motion) | [SDD-PET-MOTION.md](SDD-PET-MOTION.md) | PET | sống | Approved |
 | SDD | **Quản lý Pet (thêm/sửa/upload) & UI không cuộn** | [SDD-PET-MANAGEMENT-v1.0.md](SDD-PET-MANAGEMENT-v1.0.md) | PET, PLATFORM | 1.0 | Approved |

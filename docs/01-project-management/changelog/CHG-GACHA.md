@@ -20,10 +20,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **2** · Từ **2026-11-25** đến **2026-11-27** · Người đóng góp: Trần Trọng Phúc (1), Sonny (1)
+> Số commit: **3** · Từ **2026-11-25** đến **2026-11-30** · Người đóng góp: Trần Trọng Phúc (2), Sonny (1)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-30 | Trần Trọng Phúc | Tính năng | GD7 gacha full — gift cards, banner 3 weeks, free tickets, cosmetic rare pool | `019ae88` |
 | 2026-11-27 | Trần Trọng Phúc | Tính năng | add gacha core, starter pull on invite, and filter incomplete-image pets | `979db2c` |
 | 2026-11-25 | Sonny | Tài liệu | sync de-xuat-gacha-v2.md and TASK.md with REFERRAL-GACHA-TICKET v0.3 | `8828455` |
 <!-- AUTO:END -->

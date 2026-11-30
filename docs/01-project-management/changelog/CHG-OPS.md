@@ -24,11 +24,14 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **22** · Từ **2026-03-15** đến **2026-11-29** · Người đóng góp: Sonny (19), Trần Trọng Phúc (3)
+> Số commit: **25** · Từ **2026-03-15** đến **2026-11-30** · Người đóng góp: Sonny (21), Trần Trọng Phúc (4)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-30 | Sonny | Tài liệu | ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | `55d2606` |
+| 2026-11-30 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for story voice v1.1 + npc_cast | `5664dfc` |
 | 2026-11-29 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |
+| 2026-11-29 | Trần Trọng Phúc | Sửa lỗi | handle disconnect/unauthorized toast, add useRealtimeDegraded & socket.io deploy check | `dc61daa` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for beginner screens fix | `71ec345` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with session resume, map/summary UI fixes & art prompt docs | `e9f6e7c` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with mobile speech/reading fix | `b30cac7` |

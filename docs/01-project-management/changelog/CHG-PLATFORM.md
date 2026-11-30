@@ -24,10 +24,17 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **35** · Từ **2026-03-13** đến **2026-11-28** · Người đóng góp: Sonny (25), Trần Trọng Phúc (5), Larry Ng (5)
+> Số commit: **42** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (26), Trần Trọng Phúc (11), Larry Ng (5)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-29 | Trần Trọng Phúc | Kiểm thử | step 6 Socket.IO functional tests and 300-socket load test | `a6ba3a1` |
+| 2026-11-29 | Sonny | — | kich ban mo phong. | `619648a` |
+| 2026-11-29 | Trần Trọng Phúc | Sửa lỗi | enforce handleRoomAnswer on REST fallback & block /submit (409) for socket rooms | `cbf187d` |
+| 2026-11-29 | Trần Trọng Phúc | Tính năng | step 5 remove legacy polling and add degraded REST fallback | `ea2e5dc` |
+| 2026-11-29 | Trần Trọng Phúc | Sửa lỗi | enforce startRound servedAt, strict currentIndex/deadline, 3s countdown & startup ticket refund | `d4069b2` |
+| 2026-11-29 | Trần Trọng Phúc | Tính năng | step 3 Socket.IO matchmaking queue, anti-race timeout & stats | `048cc54` |
+| 2026-11-29 | Trần Trọng Phúc | Tính năng | step 1 Socket.IO infrastructure, client hooks, health stats & nginx config | `5d60001` |
 | 2026-11-28 | Sonny | Giao diện | use project outlined star icon on transparent bg & shade done nodes darker for fewer stars | `be34755` |
 | 2026-11-28 | Sonny | Sửa lỗi | preserve FE0F in Twemoji ZWJ sequences & rebuild deploy.zip | `16632f6` |
 | 2026-11-27 | Trần Trọng Phúc | Sửa lỗi | break infinite 3s PUT /api/progress loop in useUser and guard isLesson on server | `7fe282e` |

@@ -193,7 +193,7 @@ function docLastUpdates() {
 }
 
 // ── 5. Chạy ──────────────────────────────────────────────────────────────────
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const commits = readCommits();
   fs.mkdirSync(OUT_DIR, { recursive: true });

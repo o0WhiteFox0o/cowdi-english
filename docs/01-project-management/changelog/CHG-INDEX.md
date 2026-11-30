@@ -7,21 +7,21 @@
 <!-- COUNTS:START -->
 | Mã | Chức năng | Tên | Số commit | Cập nhật gần nhất |
 |---|---|---|---|---|
-| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 35 | 2026-11-28 |
+| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 42 | 2026-11-29 |
 | `FT-02` | [PATH](CHG-PATH.md) | Lộ trình học, 3 nhóm người học & kiểm tra đầu vào | 11 | 2026-11-28 |
 | `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 32 | 2026-11-26 |
 | `FT-04` | [QUESTION](CHG-QUESTION.md) | Chất lượng ngân hàng câu hỏi | 5 | 2026-11-26 |
 | `FT-05` | [SCREEN](CHG-SCREEN.md) | Hệ thống Màn học (màn T/F, trộn 6 màn) | 22 | 2026-11-28 |
-| `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 6 | 2026-11-28 |
+| `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 8 | 2026-11-30 |
 | `FT-07` | [FLASHCARD](CHG-FLASHCARD.md) | Flashcard & từ vựng | 2 | 2026-11-26 |
 | `FT-08` | [PET](CHG-PET.md) | Pet: bộ sưu tập, hình ảnh, chuyển động, Pet Director | 47 | 2026-11-26 |
-| `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 36 | 2026-11-28 |
-| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 13 | 2026-11-28 |
-| `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 2 | 2026-11-27 |
-| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 17 | 2026-11-29 |
+| `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 37 | 2026-11-28 |
+| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 25 | 2026-11-29 |
+| `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 3 | 2026-11-30 |
+| `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 19 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
-| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 22 | 2026-11-29 |
-| `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 26 | 2026-11-29 |
+| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 25 | 2026-11-30 |
+| `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 31 | 2026-11-30 |
 <!-- COUNTS:END -->
 
 ## 2. Tài liệu được sửa gần nhất
@@ -30,17 +30,35 @@
 
 | Tài liệu | Sửa nội dung gần nhất | Người | Commit | Số lần sửa |
 |---|---|---|---|---|
+| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 30 |
+| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 5 |
+| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 36 |
+| [04-design/ERD-COWDI-v3.1.md](../../04-design/ERD-COWDI-v3.1.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
+| [04-design/README.md](../../04-design/README.md) | 2026-11-30 | Sonny | `9719515` docs(docs): sync folder indexes and changelogs after ERD v3.1 | 11 |
+| [04-design/SDD-STORY-S2-INTRO-v2.0.md](../../04-design/SDD-STORY-S2-INTRO-v2.0.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
+| [04-design/WRD-COWDI-v1.0.md](../../04-design/WRD-COWDI-v1.0.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 3 |
+| [05-implementation/content/STD-STORY-VOICE-v1.1.md](../../05-implementation/content/STD-STORY-VOICE-v1.1.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
+| [05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](../../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
+| [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-30 | Sonny | `9719515` docs(docs): sync folder indexes and changelogs after ERD v3.1 | 11 |
+| [05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md](../../05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
+| [TASK.md](../../../TASK.md) | 2026-11-30 | Trần Trọng Phúc | `019ae88` feat(gacha): GD7 gacha full — gift cards, banner 3 weeks, free tickets, cosmetic | 81 |
 | [00-general/GDE-DOCS-MANAGEMENT-v1.0.md](../../00-general/GDE-DOCS-MANAGEMENT-v1.0.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 1 |
 | [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
 | [00-general/README.md](../../00-general/README.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
-| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 28 |
-| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 3 |
-| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 35 |
+| [01-project-management/PROMPT-ANTIGRAVITY-CUA-HANG-V3-ADMIN-HAO-QUANG.md](../PROMPT-ANTIGRAVITY-CUA-HANG-V3-ADMIN-HAO-QUANG.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
+| [01-project-management/PROMPT-ANTIGRAVITY-DAU-TRUONG-P0.md](../PROMPT-ANTIGRAVITY-DAU-TRUONG-P0.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
+| [01-project-management/PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md](../PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
+| [01-project-management/PROMPT-ANTIGRAVITY-SUA-LOI-KET-NOI-DAU-TRUONG.md](../PROMPT-ANTIGRAVITY-SUA-LOI-KET-NOI-DAU-TRUONG.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
+| [02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md](../../02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md) | 2026-11-29 | Trần Trọng Phúc | `59359fc` docs(realtime): step 7 record D25, update PROC-ARENA-MATCHMAKING & complete TASK | 1 |
 | [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 5 |
+| [04-design/economy-v2/DANH-GIA-DAU-TRUONG-TONG-THE-v1.md](../../04-design/economy-v2/DANH-GIA-DAU-TRUONG-TONG-THE-v1.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
+| [04-design/economy-v2/de-xuat-ghep-tran-va-san-boss-v1.md](../../04-design/economy-v2/de-xuat-ghep-tran-va-san-boss-v1.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
+| [04-design/economy-v2/DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md](../../04-design/economy-v2/DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
 | [05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](../../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | 2026-11-29 | Sonny | `0866c70` docs(friends): fix related feature codes (FT-11 GACHA, FT-08 PET) in invite star | 2 |
-| [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 10 |
 | [06-verification-validation/README.md](../../06-verification-validation/README.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 7 |
+| [06-verification-validation/RPT-COWDI-UX-SIM-WAVE1-2026-11-28.md](../../06-verification-validation/RPT-COWDI-UX-SIM-WAVE1-2026-11-28.md) | 2026-11-29 | Sonny | `619648a` kich ban mo phong. | 1 |
 | [06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md](../../06-verification-validation/RPT-FRIENDS-INVITE-STARTER-FIX-2026-11-29.md) | 2026-11-29 | Sonny | `0866c70` docs(friends): fix related feature codes (FT-11 GACHA, FT-08 PET) in invite star | 2 |
+| [07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md](../../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) | 2026-11-29 | Trần Trọng Phúc | `5d60001` feat(realtime): step 1 Socket.IO infrastructure, client hooks, health stats & ng | 5 |
 | [README.md](../../README.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 16 |
 | [00-general/DOCP-COWDI-v2.0.md](../../00-general/DOCP-COWDI-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GLO-ABBREVIATIONS.md](../../00-general/GLO-ABBREVIATIONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
@@ -63,7 +81,6 @@
 | [04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md](../../04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [04-design/economy-v2/SDD-GACHA-v2.1.md](../../04-design/economy-v2/SDD-GACHA-v2.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
-| [04-design/README.md](../../04-design/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 10 |
 | [04-design/SDD-ECONOMY-BATTLE-v2.1.md](../../04-design/SDD-ECONOMY-BATTLE-v2.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md](../../04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [04-design/SDD-PET-DIRECTOR-v1.1.md](../../04-design/SDD-PET-DIRECTOR-v1.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
@@ -112,7 +129,6 @@
 | [09-references/README.md](../../09-references/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [templates/README.md](../../templates/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [README.md](../../../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 20 |
-| [TASK.md](../../../TASK.md) | 2026-11-28 | Sonny | `9280e97` upload document | 69 |
 | [02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md](../../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md) | 2026-11-27 | Trần Trọng Phúc | `6160ec6` feat(arena): implement PvP matchmaking, live friend room, 1:2 rewards, docs and  | 1 |
 | [05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md](../../05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | 2026-11-27 | Trần Trọng Phúc | `067cc7e` docs(audit): add logic & infinite sync loop debugging section to GDE-SYSTEM-AUDI | 2 |
 | [05-implementation/REG-PRACTICE-CARD-ARTWORK.md](../../05-implementation/REG-PRACTICE-CARD-ARTWORK.md) | 2026-11-27 | Trần Trọng Phúc | `b1cc934` chore(docs,ux): update IEEE doc register, TASK journal, card artworks, unit icon | 1 |
@@ -121,7 +137,6 @@
 | [05-implementation/RPT-FLASHCARD-SURVEY.md](../../05-implementation/RPT-FLASHCARD-SURVEY.md) | 2026-11-26 | Sonny | `74535c1` feat(flashcard): implement Flashcard v1.4 audio UX, memory points, DB sync & tar | 1 |
 | [05-implementation/TASK-FLASHCARD-v1.4.md](../../05-implementation/TASK-FLASHCARD-v1.4.md) | 2026-11-26 | Sonny | `74535c1` feat(flashcard): implement Flashcard v1.4 audio UX, memory points, DB sync & tar | 1 |
 | [06-verification-validation/RPT-QUESTION-AUDIT-2026-11-26.md](../../06-verification-validation/RPT-QUESTION-AUDIT-2026-11-26.md) | 2026-11-26 | Sonny | `4a95c4c` docs: sync README, RTM, LOG-PROGRESS, REG-DOCUMENTS and content QA guides with m | 4 |
-| [07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md](../../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) | 2026-11-25 | Sonny | `8828455` docs(gacha): sync de-xuat-gacha-v2.md and TASK.md with REFERRAL-GACHA-TICKET v0. | 4 |
 | [01-project-management/SCMP-COWDI-v1.0.md](../SCMP-COWDI-v1.0.md) | 2026-11-24 | Sonny | `5187bf8` docs(ieee): establish root README, sync progress logs, complete SCMP/RTM/STP v1. | 1 |
 | [02-requirements/SRS-LESSON-3-LEVELS-v1.0.md](../../02-requirements/SRS-LESSON-3-LEVELS-v1.0.md) | 2026-11-24 | Sonny | `fa41934` feat(content): add lesson content kit v1.0, 3-level specs, fix reading.js & enab | 1 |
 | [04-design/SDD-LEARNING-GROUPS-v2.0.md](../../04-design/SDD-LEARNING-GROUPS-v2.0.md) | 2026-11-24 | Sonny | `1744823` feat(onboarding): show PlacementTest first for new users, fallback to GroupPicke | 2 |
@@ -152,7 +167,6 @@
 | [04-design/SDD-PET-INTERACTION-v1.0.md](../../04-design/SDD-PET-INTERACTION-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [04-design/SDD-SHARE-v1.0.md](../../04-design/SDD-SHARE-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [04-design/SDD-XP-REDESIGN-v1.0.md](../../04-design/SDD-XP-REDESIGN-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
-| [04-design/WRD-COWDI-v1.0.md](../../04-design/WRD-COWDI-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 2 |
 | [05-implementation/GDE-BUILD-v1.0.md](../../05-implementation/GDE-BUILD-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 7 |
 | [05-implementation/GDE-PWA-v1.0.md](../../05-implementation/GDE-PWA-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
 | [05-implementation/GDE-SETUP-v1.0.md](../../05-implementation/GDE-SETUP-v1.0.md) | 2026-11-23 | Sonny | `86eaf46` upload document | 6 |
@@ -180,15 +194,36 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **285** · Từ **2026-03-13** đến **2026-11-29** · Người đóng góp: Sonny (203), Trần Trọng Phúc (60), Larry Ng (22)
+> Số commit: **318** · Từ **2026-03-13** đến **2026-11-30** · Người đóng góp: Sonny (210), Trần Trọng Phúc (86), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-11-30 | Sonny | [DOCS](CHG-DOCS.md) | Tài liệu | sync folder indexes and changelogs after ERD v3.1 | `9719515` |
+| 2026-11-30 | Sonny | [OPS](CHG-OPS.md) | Tài liệu | ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | `55d2606` |
+| 2026-11-30 | Trần Trọng Phúc | [GACHA](CHG-GACHA.md) | Tính năng | GD7 gacha full — gift cards, banner 3 weeks, free tickets, cosmetic rare pool | `019ae88` |
+| 2026-11-30 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for story voice v1.1 + npc_cast | `5664dfc` |
+| 2026-11-30 | Sonny | [STORY](CHG-STORY.md) | Tài liệu | cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ đăng ký | `d52e72e` |
+| 2026-11-30 | Sonny | [STORY](CHG-STORY.md) | Tính năng | giọng văn Mùa 2 v1.1 + dàn NPC quản lý động (npc_cast) | `1e7a407` |
+| 2026-11-29 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Sửa lỗi | auto-ensure arena_matches.client_request_id schema on startup and match start | `4609e2d` |
+| 2026-11-29 | Trần Trọng Phúc | [DOCS](CHG-DOCS.md) | Tài liệu | record D26, D27 and mark GD6 done in TASK.md | `d1e1e16` |
+| 2026-11-29 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Tính năng | socket.io buoc 1-5 + hotfix ket noi | `68cb2ef` |
+| 2026-11-29 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Tài liệu | step 7 record D25, update PROC-ARENA-MATCHMAKING & complete TASK.md | `59359fc` |
+| 2026-11-29 | Trần Trọng Phúc | [PLATFORM](CHG-PLATFORM.md) | Kiểm thử | step 6 Socket.IO functional tests and 300-socket load test | `a6ba3a1` |
+| 2026-11-29 | Sonny | [PLATFORM](CHG-PLATFORM.md) | — | kich ban mo phong. | `619648a` |
+| 2026-11-29 | Sonny | [DOCS](CHG-DOCS.md) | Tài liệu | sync changelogs | `f279c97` |
 | 2026-11-29 | Sonny | [DOCS](CHG-DOCS.md) | Tài liệu | add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | `c1b2be3` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tài liệu | fix related feature codes (FT-11 GACHA, FT-08 PET) in invite starter docs | `0866c70` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tài liệu | sync feature changelogs for invite starter fix | `c77fd12` |
 | 2026-11-29 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |
 | 2026-11-29 | Sonny | [FRIENDS](CHG-FRIENDS.md) | Tính năng | reusable personal invite codes and server-side starter pet choice | `c7db254` |
+| 2026-11-29 | Trần Trọng Phúc | [PLATFORM](CHG-PLATFORM.md) | Sửa lỗi | enforce handleRoomAnswer on REST fallback & block /submit (409) for socket rooms | `cbf187d` |
+| 2026-11-29 | Trần Trọng Phúc | [PLATFORM](CHG-PLATFORM.md) | Tính năng | step 5 remove legacy polling and add degraded REST fallback | `ea2e5dc` |
+| 2026-11-29 | Trần Trọng Phúc | [PLATFORM](CHG-PLATFORM.md) | Sửa lỗi | enforce startRound servedAt, strict currentIndex/deadline, 3s countdown & startup ticket refund | `d4069b2` |
+| 2026-11-29 | Trần Trọng Phúc | [FRIENDS](CHG-FRIENDS.md) | Tính năng | step 4 2-player friend-room via Socket.IO, ticketsEnforced() & upfront ticket charge | `dcaf5eb` |
+| 2026-11-29 | Trần Trọng Phúc | [PLATFORM](CHG-PLATFORM.md) | Tính năng | step 3 Socket.IO matchmaking queue, anti-race timeout & stats | `048cc54` |
+| 2026-11-29 | Trần Trọng Phúc | [OPS](CHG-OPS.md) | Sửa lỗi | handle disconnect/unauthorized toast, add useRealtimeDegraded & socket.io deploy check | `dc61daa` |
+| 2026-11-29 | Trần Trọng Phúc | [FRIENDS](CHG-FRIENDS.md) | Tính năng | step 2 friend invites and debounced presence via Socket.IO | `1de8797` |
+| 2026-11-29 | Trần Trọng Phúc | [PLATFORM](CHG-PLATFORM.md) | Tính năng | step 1 Socket.IO infrastructure, client hooks, health stats & nginx config | `5d60001` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Tài liệu | add beginner screens & E2E report and sync docs registries & changelogs | `543ac5f` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Sửa lỗi | fix end-of-screen freeze, clarify pass goal with completion modal, and rebuild deploy.zip | `2569604` |
 | 2026-11-28 | Sonny | [STORY](CHG-STORY.md) | Sửa lỗi | render real Legendary pet from storyBoss.pet_id with true element & non-blocking mist | `96c2646` |
@@ -218,8 +253,20 @@
 | 2026-11-28 | Sonny | [STORY](CHG-STORY.md) | Tính năng | redesign StageIntro hero, 2-line route grid, boss bar & yellow CTA (U1-U8) | `f7c7841` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Tính năng | enable screenSystemV1 by default for public rollout and add go-live script | `21fd56b` |
 | 2026-11-28 | Sonny | [STORY](CHG-STORY.md) | Sửa lỗi | show Boss: Legendary <name> on RouteHeader and F06FogBoss | `6cbbe61` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Tính năng | finalize P0 config, +2 milk/correct + win bonus, and daily limit | `9c4e7a0` |
 | 2026-11-28 | Sonny | [DOCS](CHG-DOCS.md) | — | bổ sung documents | `534e0b0` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Sửa lỗi | allow repeated local matchmaking between 2 test accounts via ENFORCE_DAILY_OPPONENT_LIMIT flag | `ace2a86` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Sửa lỗi | use strict ENFORCE_TICKETS === true check when ticket limit is disabled | `8fbaf5c` |
+| 2026-11-28 | Trần Trọng Phúc | [DOCS](CHG-DOCS.md) | Kiểm thử | add 10 P0 security tests, migration runner, and update TASK.md | `83c47eb` |
 | 2026-11-28 | Sonny | [STORY](CHG-STORY.md) | — | update Story | `01200af` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Tính năng | scale bot accuracy by player tier on server (P0-7) | `09a5ba2` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Sửa lỗi | lock arena_profiles row in transaction and use relative updates (P0-6) | `9aaf78c` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Tính năng | route rewards through server practice match with 120 milk/day cap (P0-5) | `f64565a` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Sửa lỗi | grade friend-room answers on server (P0-4) | `1e3ae60` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Sửa lỗi | drive arena UI strictly from server responses and unify 3s crit config (P0-3) | `279251c` |
+| 2026-11-28 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Tính năng | add server-managed match lifecycle (start/answer/finish) and timeout job (P0-2) | `6731870` |
+| 2026-11-28 | Trần Trọng Phúc | [ECONOMY](CHG-ECONOMY.md) | Tính năng | move milk, lesson, and checkpoint grading/rewards to server (P0-1) | `6c0f49e` |
+| 2026-11-28 | Trần Trọng Phúc | [DOCS](CHG-DOCS.md) | Tài liệu | record P0 arena decisions D18-D21 and GĐ5b tasks | `b8ca28d` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | — | Update quan ly sceen | `d7c5302` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Tài liệu | sync WS-11 progress, decisions and Phase 3-4b milestones on main | `572e2da` |
 | 2026-11-28 | Sonny | [SCREEN](CHG-SCREEN.md) | Tính năng | implement phase 4b (F-07, F-10, F-11, schema v1.1 & int-u1..u3 data) | `0afddee` |
