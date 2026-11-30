@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 (record) + IEEE 828 (configuration item) |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (Product Owner) |
-| Cập nhật gần nhất | 2026-11-28 · Sonny + Claude Code — tạo mới |
+| Cập nhật gần nhất | 2026-11-30 · Sonny + Antigravity — cập nhật hồ sơ `FT-06 STORY` và `FT-14 OPS` với bộ tài liệu Giọng văn Mùa 2 v1.1 + Kịch bản v2.0 + ERD v2.2 |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) §3 (mã chức năng) và §7 (nhật ký) |
 
 > **Dùng file này khi:** muốn biết một chức năng gồm những tài liệu nào, ai phụ trách, đang ở trạng thái gì, và đã phát triển ra sao.
@@ -75,9 +75,9 @@
 
 <a id="ft-06"></a>
 ### FT-06 · STORY — Kịch bản dẫn nhập & cốt truyện
-- **Là gì:** lời dẫn & hội thoại Mở ải (`lesson.story`), Boss vùng, NPC, Mùa 2 (`int-u1 → int-u3`), cơ chế dự phòng khi bài chưa có story.
-- **Code chính:** `src/features/lesson/story/`, `shared/story-defaults.js`, `shared/regions.js`, `shared/human-cast.js`, `scripts/validate-levels.mjs`.
-- **Tài liệu:** Thiết kế [SDD-STORY-S2-INTRO-U1-U3-v1.0](../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md) · Văn phong [STD-STORY-WRITING-STYLE-v1.0](../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) · Giao AI [PROMPT-STORY-S2-INTRO](../05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md), [PROMPT-STORY-FALLBACK](../05-implementation/screen-system/PROMPT-STORY-FALLBACK.md) · Kế hoạch [TASK-STORY-INTRO-S2](../05-implementation/TASK-STORY-INTRO-S2.md) · Ảnh cần vẽ [CHK-STORY-S2-IMAGES](../05-implementation/art/CHK-STORY-S2-IMAGES.md)
+- **Là gì:** lời dẫn & hội thoại Mở ải (`lesson.story`), Boss vùng, dàn NPC quản lý động (`npc_cast`, `/admin/npc`), Mùa 2 trọn 10 tập (`int-u1 → int-u10`, 39 bài), cơ chế dự phòng khi bài chưa có story.
+- **Code chính:** `src/features/lesson/story/`, `shared/story-season2.js`, `shared/story-defaults.js`, `shared/regions.js`, `shared/human-cast.js`, `server/routes/npcCast.js`, `src/admin/npc/NpcCastPage.jsx`, `scripts/validate-levels.mjs`.
+- **Tài liệu:** Thiết kế [SDD-STORY-S2-INTRO-v2.0](../04-design/SDD-STORY-S2-INTRO-v2.0.md) (thay [U1-U3 v1.0](../04-design/SDD-STORY-S2-INTRO-U1-U3-v1.0.md)) · Giọng văn & NPC [STD-STORY-VOICE-v1.1](../05-implementation/content/STD-STORY-VOICE-v1.1.md), [STD-STORY-WRITING-STYLE-v1.0](../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) · Giao AI [PROMPT-STORY-VOICE-NPC-v1.0](../05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md), [PROMPT-STORY-S2-INTRO](../05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md), [PROMPT-STORY-FALLBACK](../05-implementation/screen-system/PROMPT-STORY-FALLBACK.md) · Kế hoạch [TASK-STORY-INTRO-S2](../05-implementation/TASK-STORY-INTRO-S2.md) · Ảnh cần vẽ [CHK-STORY-S2-IMAGES](../05-implementation/art/CHK-STORY-S2-IMAGES.md)
 
 <a id="ft-07"></a>
 ### FT-07 · FLASHCARD — Flashcard & từ vựng
@@ -124,7 +124,7 @@
 ### FT-14 · OPS — Build, cơ sở dữ liệu, deploy & PWA
 - **Là gì:** build Vite, PWA, MySQL 5.6+ (luật RK-005), đóng gói `deploy.zip`, deploy aaPanel, push notification.
 - **Code chính:** `vite.config*.js`, `deploy.ps1`, `nginx-spa.conf`, `server/db/`, `scripts/run-*-migration.js`.
-- **Tài liệu:** Cấu hình & phát hành [SCMP-COWDI-v1.0](../01-project-management/SCMP-COWDI-v1.0.md) · Cài đặt [GDE-SETUP-v1.0](../05-implementation/GDE-SETUP-v1.0.md) · Build [GDE-BUILD-v1.0](../05-implementation/GDE-BUILD-v1.0.md) · PWA [GDE-PWA-v1.0](../05-implementation/GDE-PWA-v1.0.md) · Deploy [GDE-DEPLOY-PRODUCTION-v1.0](../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md), [GDE-DEPLOY-PUSH-v1.0](../07-deployment-operations/GDE-DEPLOY-PUSH-v1.0.md) · Dữ liệu [ERD-COWDI-v1.0](../04-design/ERD-COWDI-v1.0.md) · Kiểm thử [STP-COWDI-v1.0](../06-verification-validation/STP-COWDI-v1.0.md) · Bảo mật [RPT-SECURITY-2026-09](../03-architecture/RPT-SECURITY-2026-09.md)
+- **Tài liệu:** Cấu hình & phát hành [SCMP-COWDI-v1.0](../01-project-management/SCMP-COWDI-v1.0.md) · Cài đặt [GDE-SETUP-v1.0](../05-implementation/GDE-SETUP-v1.0.md) · Build [GDE-BUILD-v1.0](../05-implementation/GDE-BUILD-v1.0.md) · PWA [GDE-PWA-v1.0](../05-implementation/GDE-PWA-v1.0.md) · Deploy [GDE-DEPLOY-PRODUCTION-v1.0](../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md), [GDE-DEPLOY-PUSH-v1.0](../07-deployment-operations/GDE-DEPLOY-PUSH-v1.0.md) · Dữ liệu [ERD-COWDI-v2.2.drawio](../04-design/ERD-COWDI-v2.2.drawio) (thay [v1.0](../04-design/ERD-COWDI-v1.0.md)) · Kiểm thử [STP-COWDI-v1.0](../06-verification-validation/STP-COWDI-v1.0.md) · Bảo mật [RPT-SECURITY-2026-09](../03-architecture/RPT-SECURITY-2026-09.md)
 
 <a id="ft-15"></a>
 ### FT-15 · DOCS — Tài liệu & quản trị dự án
