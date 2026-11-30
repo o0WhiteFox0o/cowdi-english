@@ -117,12 +117,17 @@ export default function InvitePage() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok && !data.already) {
         setActionError(data.error || 'Không nhận được lời mời.');
+      } else if (data.giftCardClaimed && data.starter) {
+        localStorage.removeItem('cowdi_pending_invite');
+        if (data.petData) replacePetData(data.petData);
+        setClaimedResult(data.starter);
+        setCracking(true);
       }
     } catch {
       setActionError('Lỗi mạng khi nhận lời mời. Bấm "Thử lại" nhé!');
     }
     await loadStatus();
-  }, [authFetch, code, loadStatus]);
+  }, [authFetch, code, loadStatus, replacePetData]);
 
   useEffect(() => {
     if (!status || isOwn) return;
@@ -278,7 +283,11 @@ export default function InvitePage() {
         {claimedResult && wonSpecies ? (
           <div className="bg-white rounded-4 p-4 mx-auto shadow-lg" style={{ maxWidth: 360 }}>
             <div className="small fw-bold text-uppercase mb-1" style={{ color: wonRarity?.color || '#0d6efd' }}>
-              {claimedResult.choice === 'pull' ? `🎲 Quay trúng (${wonRarity?.label || wonSpecies.rarity})` : '🐮 Pet đồng hành'}
+              {claimedResult.choice === 'gift_card'
+                ? '🎁 Thẻ tặng pet đặc biệt'
+                : claimedResult.choice === 'pull'
+                  ? `🎲 Quay trúng (${wonRarity?.label || wonSpecies.rarity})`
+                  : '🐮 Pet đồng hành'}
             </div>
             <img
               src={wonSpecies.evolutions?.[1]?.image || wonSpecies.evolutions?.[0]?.image || COWDI_IMAGES.egg}

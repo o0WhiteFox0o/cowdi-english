@@ -12,8 +12,14 @@ import {
   PET_BATTLE_DATA,
   isPetImageComplete,
 } from '../../shared/game-config.js';
+import { ALL_COSMETIC_ITEMS } from '../../shared/cosmetics-data.js';
 import { getWallet } from './wallet.js';
 import { getUserClaim, parsePetData, stripAutoCowdi } from './invite-claims.js';
+import {
+  createGiftCard,
+  ensureGiftCardsSchema,
+  getGiftCardSummary,
+} from './gift-cards.js';
 
 function cryptoRng() {
   return crypto.randomInt(0, 1_000_000) / 1_000_000;
@@ -91,7 +97,12 @@ export function rollStarterPet(rng = cryptoRng) {
  * Quay 1 lượt Gacha thường theo tỉ lệ 67 / 22 / 8 / 3 (hàm thuần).
  */
 export function rollStandardGachaOutcome(
-  { ownedPetSpecies = new Set(), streakShields = 0 } = {},
+  {
+    ownedPetSpecies = new Set(),
+    streakShields = 0,
+    unownedRareCosmetics = [],
+    activeBanner = GACHA_CONFIG.ACTIVE_BANNER,
+  } = {},
   rng = cryptoRng
 ) {
   const tierObj = pickWeighted(GACHA_CONFIG.STANDARD_RATES, rng) || GACHA_CONFIG.STANDARD_RATES[0];
@@ -113,15 +124,38 @@ export function rollStandardGachaOutcome(
   if (tier === 'rare') {
     const options = [
       { rewardType: 'stone_shard', rewardId: 'stone_shard', amount: 3, label: '3 Mảnh đá nguyên tố 💠' },
-      { rewardType: 'milk', rewardId: 'milk', amount: 600, label: '600 Sữa 🥛' },
+      { rewardType: 'milk', rewardId: 'milk', amount: GACHA_CONFIG.DUPLICATE_COMMON_MILK || 600, label: '600 Sữa 🥛' },
     ];
+    if (Array.isArray(unownedRareCosmetics) && unownedRareCosmetics.length > 0) {
+      const cos = unownedRareCosmetics[Math.min(unownedRareCosmetics.length - 1, Math.floor(rng() * unownedRareCosmetics.length))];
+      options.push({
+        rewardType: 'cosmetic',
+        rewardId: cos.id,
+        amount: 1,
+        label: `Đồ trang trí: ${cos.name || cos.id}`,
+      });
+    } else {
+      // Đã đủ hết đồ trang trí Thường/Hiếm -> fallback 600 Sữa (Q3)
+      options.push({
+        rewardType: 'milk',
+        rewardId: 'milk',
+        amount: GACHA_CONFIG.DUPLICATE_COMMON_MILK || 600,
+        label: `${GACHA_CONFIG.DUPLICATE_COMMON_MILK || 600} Sữa 🥛 (đủ đồ trang trí)`,
+      });
+    }
     const pick = options[Math.min(options.length - 1, Math.floor(rng() * options.length))];
     return { tier, isDuplicate: false, ...pick };
   }
 
   if (tier === 'epic') {
-    const candidates = pools.epic.length > 0 ? pools.epic : pools.limited;
-    const speciesId = candidates[Math.min(candidates.length - 1, Math.floor(rng() * candidates.length))];
+    const baseCandidates = pools.epic.length > 0 ? pools.epic : pools.limited;
+    const featured = new Set(activeBanner?.featuredEpicSpeciesIds || []);
+    const weighted = [];
+    for (const id of baseCandidates) {
+      weighted.push(id);
+      if (featured.has(id)) weighted.push(id); // Tăng tỉ lệ ×2 trong bậc Sử thi
+    }
+    const speciesId = weighted[Math.min(weighted.length - 1, Math.floor(rng() * weighted.length))];
     if (ownedPetSpecies.has(speciesId)) {
       return {
         tier,
@@ -142,17 +176,20 @@ export function rollStandardGachaOutcome(
     };
   }
 
-  // limited (3%)
-  const limCandidates = pools.limited.length > 0 ? pools.limited : pools.epic;
+  // limited (3%, D26)
+  const bannerLimited = activeBanner?.limitedSpeciesId && isPetImageComplete(activeBanner.limitedSpeciesId)
+    ? [activeBanner.limitedSpeciesId]
+    : null;
+  const limCandidates = bannerLimited || (pools.limited.length > 0 ? pools.limited : pools.epic);
   const speciesId = limCandidates[Math.min(limCandidates.length - 1, Math.floor(rng() * limCandidates.length))];
   if (ownedPetSpecies.has(speciesId)) {
     return {
       tier,
-      rewardType: 'gem',
+      rewardType: 'gift_card',
       rewardId: speciesId,
-      amount: GACHA_CONFIG.DUPLICATE_EPIC_GEM,
+      amount: 1,
       isDuplicate: true,
-      label: `Trùng pet Đặc biệt → +${GACHA_CONFIG.DUPLICATE_EPIC_GEM} Gem 💎`,
+      label: `Trùng pet Đặc biệt → Thẻ tặng pet 🎁 (${speciesId})`,
     };
   }
   return {
@@ -475,6 +512,7 @@ export async function buyGachaTicket(userId, db = pool) {
  */
 export async function pullStandardGacha(userId, db = pool) {
   await ensureGachaSchema(db);
+  await ensureGiftCardsSchema(db);
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
@@ -494,9 +532,26 @@ export async function pullStandardGacha(userId, db = pool) {
     );
     const streakShields = Number(prog?.streak_shields || 0);
 
+    // Lấy danh sách đồ trang trí Thường/Hiếm chưa sở hữu
+    let ownedCosmeticIds = new Set();
+    try {
+      const [cosRows] = await conn.execute(
+        'SELECT cosmetic_id FROM owned_cosmetics WHERE user_id = ?',
+        [userId]
+      );
+      ownedCosmeticIds = new Set((cosRows || []).map((r) => r.cosmetic_id));
+    } catch {
+      /* ignore if owned_cosmetics missing */
+    }
+    const unownedRareCosmetics = (ALL_COSMETIC_ITEMS || []).filter(
+      (c) => (c.rarity === 'common' || c.rarity === 'rare') && !ownedCosmeticIds.has(c.id)
+    );
+
     const outcome = rollStandardGachaOutcome({
       ownedPetSpecies: ownedSpecies,
       streakShields,
+      unownedRareCosmetics,
+      activeBanner: GACHA_CONFIG.ACTIVE_BANNER,
     });
 
     const refId = makeRefId('pull');
@@ -508,6 +563,7 @@ export async function pullStandardGacha(userId, db = pool) {
     );
 
     let grantedPet = null;
+    let grantedGiftCard = null;
     if (outcome.rewardType === 'milk') {
       await conn.execute(
         `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
@@ -541,6 +597,19 @@ export async function pullStandardGacha(userId, db = pool) {
         'UPDATE user_progress SET streak_shields = LEAST(2, COALESCE(streak_shields, 0) + 1) WHERE user_id = ?',
         [userId]
       );
+    } else if (outcome.rewardType === 'cosmetic') {
+      await conn.execute(
+        `INSERT IGNORE INTO owned_cosmetics (user_id, cosmetic_id, unlocked_via)
+         VALUES (?, ?, 'gacha')`,
+        [userId, outcome.rewardId]
+      );
+    } else if (outcome.rewardType === 'gift_card') {
+      grantedGiftCard = await createGiftCard({
+        ownerId: userId,
+        speciesId: outcome.rewardId,
+        sourceRefId: refId,
+        db: conn,
+      });
     } else if (outcome.rewardType === 'pet') {
       const { instanceId, pet } = buildNewPetInstance(outcome.rewardId, 'gacha');
       if (!petData.collection) petData.collection = {};
@@ -565,6 +634,7 @@ export async function pullStandardGacha(userId, db = pool) {
       ok: true,
       outcome,
       grantedPet,
+      grantedGiftCard,
       wallet: updatedWallet,
     };
   } catch (err) {
@@ -576,11 +646,137 @@ export async function pullStandardGacha(userId, db = pool) {
 }
 
 /**
- * Lấy thông tin Gacha: ví, bảng tỉ lệ công khai, danh sách pet đủ 5 ảnh và lịch sử 100 lượt.
+ * Tiến độ Banner 3 tuần + nhiệm vụ sự kiện 15 bài (+ lấy lại Cowdi nếu chưa có Cowdi).
+ */
+export async function getBannerProgress(userId, db = pool) {
+  await ensureGiftCardsSchema(db);
+  const banner = GACHA_CONFIG.ACTIVE_BANNER;
+  const startsAt = banner?.startsAt ? new Date(banner.startsAt) : new Date(0);
+  const endsAt = banner?.endsAt ? new Date(banner.endsAt) : new Date(Date.now() + 21 * 86400000);
+
+  const [lessonRows] = await db.execute(
+    `SELECT created_at FROM wallet_ledger
+     WHERE user_id = ? AND currency = 'milk' AND reason = 'lesson_first'
+       AND created_at >= ? AND created_at <= ?`,
+    [userId, startsAt.toISOString().slice(0, 19).replace('T', ' '), endsAt.toISOString().slice(0, 19).replace('T', ' ')]
+  );
+  const newLessonsInBanner = (lessonRows || []).length;
+
+  const [[prog]] = await db.execute(
+    'SELECT pet_data FROM user_progress WHERE user_id = ?',
+    [userId]
+  );
+  const petData = parsePetData(prog?.pet_data);
+  const hasCowdi = Object.values(petData.collection || {}).some((p) => p?.speciesId === 'cowdi');
+
+  const [[claimRow]] = await db.execute(
+    `SELECT claimed_banner, claimed_cowdi FROM user_banner_progress
+     WHERE user_id = ? AND banner_id = ? LIMIT 1`,
+    [userId, banner.id]
+  );
+
+  return {
+    ...banner,
+    requiredLessons: GACHA_CONFIG.BANNER_EVENT_LESSONS || 15,
+    newLessonsInBanner,
+    hasCowdi,
+    claimedBanner: Boolean(claimRow?.claimed_banner),
+    claimedCowdi: Boolean(claimRow?.claimed_cowdi),
+    canClaimBanner: Boolean(banner.limitedSpeciesId) && !claimRow?.claimed_banner && newLessonsInBanner >= (GACHA_CONFIG.BANNER_EVENT_LESSONS || 15),
+    canClaimCowdi: !hasCowdi && !claimRow?.claimed_cowdi && newLessonsInBanner >= (GACHA_CONFIG.COWDI_RECOVERY_LESSONS || 15),
+  };
+}
+
+export async function claimBannerEventReward(userId, target = 'cowdi', db = pool) {
+  await ensureGiftCardsSchema(db);
+  const progress = await getBannerProgress(userId, db);
+  const reqLessons = progress.requiredLessons;
+  if (progress.newLessonsInBanner < reqLessons) {
+    return { ok: false, error: `Bạn cần học đủ ${reqLessons} bài mới trong sự kiện (hiện tại: ${progress.newLessonsInBanner}/${reqLessons}).` };
+  }
+
+  const isCowdi = target === 'cowdi';
+  if (isCowdi) {
+    if (progress.hasCowdi || progress.claimedCowdi) {
+      return { ok: false, error: 'Bạn đã sở hữu Cowdi rồi.' };
+    }
+  } else {
+    if (!progress.limitedSpeciesId) {
+      return { ok: false, error: 'Banner hiện tại chưa cấu hình pet giới hạn.' };
+    }
+    if (progress.claimedBanner) {
+      return { ok: false, error: 'Bạn đã nhận thưởng nhiệm vụ banner này rồi.' };
+    }
+  }
+
+  const speciesId = isCowdi ? 'cowdi' : progress.limitedSpeciesId;
+  const conn = await db.getConnection();
+  try {
+    await conn.beginTransaction();
+    const [[prog]] = await conn.execute(
+      'SELECT pet_data FROM user_progress WHERE user_id = ? FOR UPDATE',
+      [userId]
+    );
+    const petData = parsePetData(prog?.pet_data);
+    if (!petData.collection) petData.collection = {};
+
+    const alreadyOwns = Object.values(petData.collection).some((p) => p?.speciesId === speciesId);
+    let grantedPet = null;
+    let grantedGiftCard = null;
+
+    if (alreadyOwns && !isCowdi) {
+      grantedGiftCard = await createGiftCard({
+        ownerId: userId,
+        speciesId,
+        sourceRefId: `banner:${progress.id}`,
+        db: conn,
+      });
+    } else if (!alreadyOwns) {
+      const { instanceId, pet } = buildNewPetInstance(speciesId, `event:${progress.id}`);
+      petData.collection[instanceId] = pet;
+      if (!petData.activePetId) petData.activePetId = instanceId;
+      grantedPet = pet;
+      await conn.execute(
+        'UPDATE user_progress SET pet_data = ? WHERE user_id = ?',
+        [JSON.stringify(petData), userId]
+      );
+    }
+
+    await conn.execute(
+      `INSERT INTO user_banner_progress (user_id, banner_id, new_lessons, claimed_banner, claimed_cowdi, updated_at)
+       VALUES (?, ?, ?, ?, ?, UTC_TIMESTAMP())
+       ON DUPLICATE KEY UPDATE
+         new_lessons = VALUES(new_lessons),
+         claimed_banner = GREATEST(claimed_banner, VALUES(claimed_banner)),
+         claimed_cowdi = GREATEST(claimed_cowdi, VALUES(claimed_cowdi)),
+         updated_at = UTC_TIMESTAMP()`,
+      [userId, progress.id, progress.newLessonsInBanner, isCowdi ? 0 : 1, isCowdi ? 1 : 0]
+    );
+
+    await conn.commit();
+    return {
+      ok: true,
+      grantedPet,
+      grantedGiftCard,
+      banner: await getBannerProgress(userId, db),
+    };
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+}
+
+/**
+ * Lấy thông tin Gacha: ví, bảng tỉ lệ công khai, thẻ tặng, banner và lịch sử 100 lượt.
  */
 export async function getGachaInfo(userId, db = pool) {
   await ensureGachaSchema(db);
+  await ensureGiftCardsSchema(db);
+  const giftCards = await getGiftCardSummary(userId, db);
   const wallet = await getWallet(userId, db);
+  const banner = await getBannerProgress(userId, db);
   const [history] = await db.execute(
     `SELECT id, pool_type, tier, reward_type, reward_id, reward_amount, is_duplicate, created_at
        FROM gacha_history
@@ -599,6 +795,8 @@ export async function getGachaInfo(userId, db = pool) {
     pools: getGachaPetPools(),
     starterPools: getStarterPool(),
     incompleteImagePets: GACHA_CONFIG.INCOMPLETE_IMAGE_PETS,
+    giftCards,
+    banner,
     history,
   };
 }

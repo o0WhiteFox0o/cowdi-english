@@ -82,6 +82,8 @@ export const LEDGER_REASONS = deepFreeze([
   'stone_exchange', 'shard_combine', 'evolve', 'purchase', 'migration', 'coin_migration', 'admin',
   'shop_freeze', 'shop_return_ticket', 'contract_deposit', 'contract_payout', 'shop_clock', 'clock_bonus',
   'invite_activated', 'invite_welcome', 'invite_milestone',
+  'gacha_ticket_purchase', 'gacha_pull', 'starter_pull', 'gacha_duplicate', 'gift_card_expired',
+  'weekly_quest', 'path_complete',
 ]);
 
 // ---------- Bạn bè & Thưởng mời bạn (SRS-FRIENDS v1.1, BR-01..BR-07) ----------
@@ -856,6 +858,28 @@ export const GACHA_CONFIG = deepFreeze({
 
   // Danh sách pet chưa đủ 5/5 hình (bị loại khỏi mọi bể quay cho tới khi bổ sung đủ ảnh)
   INCOMPLETE_IMAGE_PETS: ['mushroom', 'bun'],
+
+  // GĐ7: Thẻ tặng pet (D6) & nguồn vé miễn phí & Banner 3 tuần
+  GIFT_CARD_EXPIRY_DAYS: 60,        // Thẻ chưa tặng hết hạn sau 60 ngày -> +10 Gem
+  GIFT_CARD_EXPIRED_GEM: 10,        // +10 Gem khi thẻ hết hạn
+  GIFT_CARD_MONTHLY_SEND_LIMIT: 3,  // Tối đa 3 thẻ tặng/tháng dương lịch
+  GIFT_CARD_INVITE_EXPIRY_DAYS: 7,  // Link mời mang thẻ hết hạn sau 7 ngày -> trả thẻ về held
+
+  WEEKLY_QUEST_NEW_LESSONS: 5,      // Hoàn thành 5 bài mới/tuần -> +1 vé gacha
+  WEEKLY_QUEST_GACHA_TICKET: 1,
+  PATH_COMPLETE_GACHA_TICKET: 3,    // Hoàn thành 1 lộ trình -> +3 vé gacha
+
+  BANNER_DURATION_DAYS: 21,         // Mỗi banner kéo dài 3 tuần (21 ngày)
+  BANNER_EVENT_LESSONS: 15,         // Nhiệm vụ sự kiện 15 bài mới trong thời gian banner
+  COWDI_RECOVERY_LESSONS: 15,       // Nhiệm vụ sự kiện 15 bài lấy lại Cowdi (nếu chưa có Cowdi)
+  ACTIVE_BANNER: {
+    id: 'season_0_preview',
+    title: 'Mùa Khởi Hành',
+    limitedSpeciesId: null,         // Chờ chốt Pet giới hạn đầu tiên (tên, hệ, nhóm, 8 mức, 5 ảnh)
+    featuredEpicSpeciesIds: ['leo', 'shadow'],
+    startsAt: '2026-11-29T00:00:00Z',
+    endsAt: '2026-12-20T23:59:59Z',
+  },
 });
 
 /**

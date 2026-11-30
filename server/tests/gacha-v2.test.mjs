@@ -71,11 +71,15 @@ describe('GĐ6 — Lõi Gacha, Quay khởi đầu & Lọc pet đủ 5 ảnh', ()
     assert.ok(Math.abs(counts.epic / N - 0.08) < 0.02);
     assert.ok(Math.abs(counts.limited / N - 0.03) < 0.015);
 
-    // Kiểm tra trùng pet Sử thi/Đặc biệt đổi +10 Gem
+    // Kiểm tra trùng pet Sử thi -> +10 Gem; trùng pet Giới hạn -> Thẻ tặng pet (D6)
     const allReady = new Set(['bamboo', 'ginseng', 'leo', 'shadow', 'storm', 'bamboo_spirit', 'pumpkin', 'monk', 'draco', 'prisma']);
-    const dupRes = rollStandardGachaOutcome({ ownedPetSpecies: allReady, streakShields: 2 }, () => 0.98);
-    assert.equal(dupRes.isDuplicate, true);
-    assert.equal(dupRes.rewardType, 'gem');
-    assert.equal(dupRes.amount, GACHA_CONFIG.DUPLICATE_EPIC_GEM);
+    const epicDupRes = rollStandardGachaOutcome({ ownedPetSpecies: allReady, streakShields: 2 }, () => 0.92);
+    assert.equal(epicDupRes.isDuplicate, true);
+    assert.equal(epicDupRes.rewardType, 'gem');
+    assert.equal(epicDupRes.amount, GACHA_CONFIG.DUPLICATE_EPIC_GEM);
+
+    const limitedDupRes = rollStandardGachaOutcome({ ownedPetSpecies: allReady, streakShields: 2 }, () => 0.98);
+    assert.equal(limitedDupRes.isDuplicate, true);
+    assert.equal(limitedDupRes.rewardType, 'gift_card');
   });
 });

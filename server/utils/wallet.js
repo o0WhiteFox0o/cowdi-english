@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pool from '../config/database.js';
-import { ECONOMY } from '../../shared/game-config.js';
+import { ECONOMY, GACHA_CONFIG } from '../../shared/game-config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sharedDir = path.resolve(__dirname, '../../shared');
@@ -238,7 +238,77 @@ export async function grantLessonAndUnitRewards(userId, completedLessons = [], c
     }
   }
 
+  // 3. Nguồn vé Gacha miễn phí: hoàn thành trọn 1 lộ trình (+3 vé, idempotent)
+  await grantPathCompletionGachaTickets(userId, completedSet, checkpointScores, db);
+
   return getWallet(userId, db);
+}
+
+/**
+ * Cấp +3 vé Gacha khi hoàn thành 100% các unit trong 1 lộ trình (idempotent).
+ */
+export async function grantPathCompletionGachaTickets(userId, completedSet, checkpointScores = {}, db = pool) {
+  const tickets = Number(GACHA_CONFIG.PATH_COMPLETE_GACHA_TICKET || 3);
+  if (tickets <= 0 || validPathIdsSet.size === 0) return [];
+  const grantedPaths = [];
+  for (const pathId of validPathIdsSet) {
+    const unitsInPath = validUnitsList.filter(
+      (u) => (u.pathId === pathId || (Array.isArray(u.pathIds) && u.pathIds.includes(pathId)))
+        && Array.isArray(u.lessons) && u.lessons.length > 0
+    );
+    if (unitsInPath.length === 0) continue;
+    const allUnitsDone = unitsInPath.every((u) => {
+      if (!u.lessons.every((id) => completedSet.has(id))) return false;
+      if (!u.hasCheckpoint) return true;
+      const cp = checkpointScores?.[u.unitId];
+      return Boolean(cp && cp.passed && (cp.source ?? 'checkpoint') === 'checkpoint');
+    });
+    if (!allUnitsDone) continue;
+    const [res] = await db.execute(
+      `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+       VALUES (?, 'gacha_ticket', ?, 'path_complete', ?)`,
+      [userId, tickets, `path:${pathId}`]
+    );
+    if (res?.affectedRows > 0) grantedPaths.push(pathId);
+  }
+  return grantedPaths;
+}
+
+/**
+ * Cấp +1 vé Gacha khi hoàn thành 5 bài học mới trong tuần hiện tại (idempotent).
+ */
+export async function grantWeeklyNewLessonsGachaTicket(userId, db = pool, now = new Date()) {
+  const threshold = Number(GACHA_CONFIG.WEEKLY_QUEST_NEW_LESSONS || 5);
+  const tickets = Number(GACHA_CONFIG.WEEKLY_QUEST_GACHA_TICKET || 1);
+  const weekRef = getIsoWeekString(now);
+
+  const [rows] = await db.execute(
+    `SELECT created_at FROM wallet_ledger
+     WHERE user_id = ? AND currency = 'milk' AND reason = 'lesson_first'
+       AND created_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 8 DAY)`,
+    [userId]
+  );
+  const countThisWeek = (rows || []).filter((r) => {
+    const dt = r?.created_at ? new Date(r.created_at) : now;
+    return getIsoWeekString(dt) === weekRef;
+  }).length;
+
+  if (countThisWeek < threshold) {
+    return { granted: false, countThisWeek, threshold, weekRef };
+  }
+
+  const [res] = await db.execute(
+    `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+     VALUES (?, 'gacha_ticket', ?, 'weekly_quest', ?)`,
+    [userId, tickets, `weekly_5_lessons:${weekRef}`]
+  );
+  return {
+    granted: Number(res?.affectedRows || 0) > 0,
+    countThisWeek,
+    threshold,
+    weekRef,
+    tickets: Number(res?.affectedRows || 0) > 0 ? tickets : 0,
+  };
 }
 
 /**

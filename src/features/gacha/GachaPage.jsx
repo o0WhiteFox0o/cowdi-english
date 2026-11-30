@@ -17,11 +17,41 @@ export default function GachaPage() {
   const [loading, setLoading] = useState(true);
   const [buying, setBuying] = useState(false);
   const [pulling, setPulling] = useState(false);
+  const [claimingBanner, setClaimingBanner] = useState(false);
   const [lastOutcome, setLastOutcome] = useState(null);
   const [tab, setTab] = useState('machine'); // 'machine' | 'rates' | 'history'
 
   async function fetchInfo() {
-    if (!user) { setLoading(false); return; }
+    async function handleClaimBanner(target) {
+    if (claimingBanner) return;
+    setClaimingBanner(true);
+    try {
+      const res = await authFetch('/api/gacha/banner/claim', {
+        method: 'POST',
+        body: JSON.stringify({ target }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast?.(data.error || 'Chưa đủ điều kiện nhận thưởng.', 'warning');
+      } else {
+        showToast?.(target === 'cowdi' ? '🐮 Đã nhận lại Cowdi!' : '🎉 Đã nhận thưởng sự kiện Banner!', 'success');
+        if (data.grantedPet) {
+          setPetData((prev) => ({
+            ...prev,
+            collection: { ...(prev?.collection || {}), [data.grantedPet.instanceId]: data.grantedPet },
+            activePetId: prev?.activePetId || data.grantedPet.instanceId,
+          }));
+        }
+        fetchInfo();
+      }
+    } catch {
+      showToast?.('Lỗi kết nối khi nhận thưởng sự kiện.', 'danger');
+    } finally {
+      setClaimingBanner(false);
+    }
+  }
+
+  if (!user) { setLoading(false); return; }
     try {
       const res = await authFetch('/api/gacha/info');
       if (res.ok) {
@@ -42,7 +72,36 @@ export default function GachaPage() {
   // Người mới có lời mời đang chờ chọn ⇒ lượt quay khởi đầu nằm ở trang mời, không phải ở đây
   const [pendingStarterInvite, setPendingStarterInvite] = useState(null);
   useEffect(() => {
-    if (!user) { setPendingStarterInvite(null); return undefined; }
+    async function handleClaimBanner(target) {
+    if (claimingBanner) return;
+    setClaimingBanner(true);
+    try {
+      const res = await authFetch('/api/gacha/banner/claim', {
+        method: 'POST',
+        body: JSON.stringify({ target }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast?.(data.error || 'Chưa đủ điều kiện nhận thưởng.', 'warning');
+      } else {
+        showToast?.(target === 'cowdi' ? '🐮 Đã nhận lại Cowdi!' : '🎉 Đã nhận thưởng sự kiện Banner!', 'success');
+        if (data.grantedPet) {
+          setPetData((prev) => ({
+            ...prev,
+            collection: { ...(prev?.collection || {}), [data.grantedPet.instanceId]: data.grantedPet },
+            activePetId: prev?.activePetId || data.grantedPet.instanceId,
+          }));
+        }
+        fetchInfo();
+      }
+    } catch {
+      showToast?.('Lỗi kết nối khi nhận thưởng sự kiện.', 'danger');
+    } finally {
+      setClaimingBanner(false);
+    }
+  }
+
+  if (!user) { setPendingStarterInvite(null); return undefined; }
     let alive = true;
     authFetch('/api/starter/status')
       .then((r) => (r.ok ? r.json() : null))
@@ -112,6 +171,35 @@ export default function GachaPage() {
     }
   }
 
+  async function handleClaimBanner(target) {
+    if (claimingBanner) return;
+    setClaimingBanner(true);
+    try {
+      const res = await authFetch('/api/gacha/banner/claim', {
+        method: 'POST',
+        body: JSON.stringify({ target }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast?.(data.error || 'Chưa đủ điều kiện nhận thưởng.', 'warning');
+      } else {
+        showToast?.(target === 'cowdi' ? '🐮 Đã nhận lại Cowdi!' : '🎉 Đã nhận thưởng sự kiện Banner!', 'success');
+        if (data.grantedPet) {
+          setPetData((prev) => ({
+            ...prev,
+            collection: { ...(prev?.collection || {}), [data.grantedPet.instanceId]: data.grantedPet },
+            activePetId: prev?.activePetId || data.grantedPet.instanceId,
+          }));
+        }
+        fetchInfo();
+      }
+    } catch {
+      showToast?.('Lỗi kết nối khi nhận thưởng sự kiện.', 'danger');
+    } finally {
+      setClaimingBanner(false);
+    }
+  }
+
   if (!user) {
     return (
       <div className="text-center py-5">
@@ -178,6 +266,56 @@ export default function GachaPage() {
           </button>
         </div>
       </div>
+
+      {/* Banner 3 tuần + Nhiệm vụ sự kiện 15 bài & Thẻ tặng pet */}
+      {info?.banner && (
+        <div className="card shadow-sm mb-3 border-0" style={{ background: 'linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%)', borderRadius: 16 }}>
+          <div className="card-body py-2.5 px-3">
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <div className="fw-bold small">🎪 Banner 3 tuần: {info.banner.title}</div>
+                <div className="text-muted" style={{ fontSize: 12 }}>
+                  Tiến độ sự kiện: <strong>{info.banner.newLessonsInBanner}/{info.banner.requiredLessons}</strong> bài học mới
+                  {!info.banner.limitedSpeciesId && ' · (Đang chờ pet giới hạn mùa đầu)'}
+                </div>
+              </div>
+              <div className="d-flex gap-2">
+                {!info.banner.hasCowdi && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-warning fw-bold rounded-pill"
+                    disabled={claimingBanner || !info.banner.canClaimCowdi}
+                    onClick={() => handleClaimBanner('cowdi')}
+                  >
+                    {info.banner.canClaimCowdi ? '🐮 Nhận lại Cowdi' : `🐮 Cowdi (${info.banner.newLessonsInBanner}/15)`}
+                  </button>
+                )}
+                {info.banner.limitedSpeciesId && !info.banner.claimedBanner && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-primary fw-bold rounded-pill"
+                    disabled={claimingBanner || !info.banner.canClaimBanner}
+                    onClick={() => handleClaimBanner('banner')}
+                  >
+                    {info.banner.canClaimBanner ? '🎁 Nhận Pet Banner' : `Sự kiện (${info.banner.newLessonsInBanner}/15)`}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {info?.giftCards?.heldCards?.length > 0 && (
+        <div className="alert alert-warning d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-3 rounded-4">
+          <div className="small">
+            🎁 Bạn đang giữ <strong>{info.giftCards.heldCards.length} Thẻ tặng pet</strong> (còn {info.giftCards.remainingMonthlySends}/{info.giftCards.monthlyLimit} lượt gửi tháng này). Hết hạn 60 ngày tự đổi +10 💎.
+          </div>
+          <button type="button" className="btn btn-sm btn-dark rounded-pill text-nowrap" onClick={() => navigate('/friends')}>
+            Tặng bạn →
+          </button>
+        </div>
+      )}
 
       {/* Tabs */}
       <div className="btn-group w-100 mb-3" role="group">

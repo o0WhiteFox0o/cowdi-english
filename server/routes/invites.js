@@ -25,6 +25,12 @@ import {
   getOrCreatePersonalInvite,
   getUserClaim,
 } from '../utils/invite-claims.js';
+import {
+  ensureGiftCardsSchema,
+  reserveGiftCardForInvite,
+  claimGiftCardForNewUser,
+} from '../utils/gift-cards.js';
+import { GACHA_CONFIG } from '../../shared/game-config.js';
 
 // Giữ export cũ cho các module/test đang dùng
 export function generateCode(length = FRIEND_LIMITS.CODE_LENGTH) {
@@ -69,6 +75,9 @@ export function createInvitesRouter({
   const schemaReady = async () => {
     try { await ensureSchema(db); } catch (err) {
       console.warn('[invites] ensureInviteClaimsSchema warning:', err.message);
+    }
+    try { await ensureGiftCardsSchema(db); } catch {
+      /* ignore on mock db */
     }
   };
 
@@ -131,12 +140,47 @@ export function createInvitesRouter({
   router.post('/', authMiddleware, async (req, res) => {
     try {
       await schemaReady();
-      const { pet_species = 'cowdi', message = null } = req.body || {};
+      const { pet_species = 'cowdi', message = null, gift_card_id = null } = req.body || {};
       const safePet = String(pet_species).slice(0, 32);
       const safeMsg = message ? String(message).slice(0, 280) : null;
+      const giftCardId = gift_card_id ? Number(gift_card_id) : null;
       const senderDisplayName = await loadSenderDisplayName(req.user.id, db);
       const creatorIp = getClientIp(req);
       const creatorDeviceHash = clientDeviceHash(req);
+
+      // Thiệp kèm Thẻ tặng pet (D6): giới hạn 3 thẻ/tháng, link hết hạn sau 7 ngày
+      if (giftCardId) {
+        const code = await generateUniqueInviteCode(db);
+        if (!code) return res.status(500).json({ error: 'Không tạo được mã. Thử lại.' });
+
+        const reserved = await reserveGiftCardForInvite({
+          ownerId: req.user.id,
+          cardId: giftCardId,
+          inviteCode: code,
+          db,
+        });
+        if (!reserved.ok) {
+          return res.status(reserved.status || 400).json({ error: reserved.error });
+        }
+
+        const expiryDays = Number(GACHA_CONFIG.GIFT_CARD_INVITE_EXPIRY_DAYS || 7);
+        await db.execute(
+          `INSERT INTO invites
+             (code, sender_id, sender_name, sender_avatar, pet_species, message,
+              creator_ip, creator_device_hash, expires_at, is_personal, gift_card_id)
+           VALUES (?, ?, ?, NULL, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? DAY), 0, ?)`,
+          [code, req.user.id, senderDisplayName, reserved.speciesId, safeMsg || 'Mình tặng bạn 1 thẻ pet đặc biệt!', creatorIp, creatorDeviceHash, expiryDays, giftCardId]
+        );
+        const [[row]] = await db.execute('SELECT code, expires_at, gift_card_id, pet_species FROM invites WHERE code = ?', [code]);
+        return res.json({
+          code,
+          url: `/i/${code}`,
+          expires_at: row?.expires_at || null,
+          personal: false,
+          gift_card_id: giftCardId,
+          pet_species: reserved.speciesId,
+        });
+      }
 
       // Không có lời nhắn ⇒ dùng luôn mã cá nhân, không tạo thiệp mới
       if (!safeMsg) {
@@ -177,7 +221,7 @@ export function createInvitesRouter({
       const code = normalizeCode(req.params.code);
       const [[row]] = await db.execute(
         `SELECT i.code, i.sender_id, i.sender_name, i.pet_species, i.message, i.is_personal,
-                i.expires_at, i.created_at,
+                i.gift_card_id, i.expires_at, i.created_at,
                 u.nickname AS sender_nickname
            FROM invites i
            LEFT JOIN users u ON u.id = i.sender_id
@@ -194,6 +238,7 @@ export function createInvitesRouter({
         sender_id: row.sender_id,
         sender_name: row.sender_nickname || row.sender_name || 'Một người bạn',
         pet_species: row.pet_species,
+        gift_card_id: row.gift_card_id || null,
         message: row.message,
         personal,
         // Một mã dùng được cho nhiều người mới ⇒ thiệp không bao giờ "đã bị người khác nhận"
@@ -226,6 +271,13 @@ export function createInvitesRouter({
         [code]
       );
       if (!row) return res.status(404).json({ error: 'Thiệp không tồn tại.' });
+      let giftCardId = null;
+      try {
+        const [[gcRow]] = await db.execute('SELECT gift_card_id FROM invites WHERE code = ?', [code]);
+        giftCardId = gcRow?.gift_card_id || null;
+      } catch {
+        /* ignore on fake/old db */
+      }
       const personal = Number(row.is_personal || 0) === 1;
       if (row.sender_id === req.user.id) {
         return res.status(400).json({ error: 'Đây là mã mời của bạn.', code: 'OWN_INVITE' });
@@ -297,6 +349,27 @@ export function createInvitesRouter({
         `INSERT INTO app_events (user_id, name, props) VALUES (?, 'invite_claimed', ?)`,
         [req.user.id, JSON.stringify({ code, personal, flagged: Boolean(flagged), starterChoice: wantsChoice ? starterChoice : null })]
       ).catch(() => {});
+
+      // Nếu thiệp kèm Thẻ tặng pet (D6): cấp thẳng pet được tặng cho người mới
+      if (giftCardId) {
+        const gcRes = await claimGiftCardForNewUser({
+          userId: req.user.id,
+          giftCardId,
+          inviteCode: code,
+          db,
+        });
+        if (!gcRes.ok) {
+          return res.status(gcRes.status || 400).json({ error: gcRes.error });
+        }
+        return res.json({
+          ok: true,
+          already: false,
+          flagged: Boolean(flagged),
+          giftCardClaimed: true,
+          starter: { choice: 'gift_card', speciesId: gcRes.speciesId },
+          petData: gcRes.petData,
+        });
+      }
 
       return finishWithChoice({ ok: true, already: false, flagged: Boolean(flagged) });
     } catch (err) {

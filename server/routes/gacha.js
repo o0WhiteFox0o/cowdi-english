@@ -9,7 +9,9 @@ import {
   getGachaInfo,
   buyGachaTicket,
   pullStandardGacha,
+  claimBannerEventReward,
 } from '../utils/gacha-manager.js';
+import { getGiftCardSummary } from '../utils/gift-cards.js';
 
 export function createGachaRouter({ db = pool, authMiddleware = requireAuth } = {}) {
   const router = express.Router();
@@ -50,6 +52,32 @@ export function createGachaRouter({ db = pool, authMiddleware = requireAuth } = 
     } catch (err) {
       console.error('POST /api/gacha/pull error:', err);
       res.status(500).json({ error: 'Lỗi khi quay Gacha.' });
+    }
+  });
+
+  // GET /api/gacha/gift-cards
+  router.get('/gift-cards', authMiddleware, async (req, res) => {
+    try {
+      const summary = await getGiftCardSummary(req.user.id, db);
+      res.json(summary);
+    } catch (err) {
+      console.error('GET /api/gacha/gift-cards error:', err);
+      res.status(500).json({ error: 'Không tải được danh sách thẻ tặng pet.' });
+    }
+  });
+
+  // POST /api/gacha/banner/claim (nhận thưởng nhiệm vụ 15 bài banner hoặc lấy lại Cowdi)
+  router.post('/banner/claim', authMiddleware, async (req, res) => {
+    try {
+      const target = req.body?.target === 'banner' ? 'banner' : 'cowdi';
+      const result = await claimBannerEventReward(req.user.id, target, db);
+      if (!result.ok) {
+        return res.status(400).json({ error: result.error });
+      }
+      res.json(result);
+    } catch (err) {
+      console.error('POST /api/gacha/banner/claim error:', err);
+      res.status(500).json({ error: 'Không nhận được thưởng sự kiện.' });
     }
   });
 

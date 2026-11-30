@@ -7,7 +7,13 @@ import pool from '../config/database.js';
 import { ALL_LESSONS, UNITS, getGroup, getGroupOfPath } from '../../src/data/lessons/index.js';
 import { computeLessonResult, lessonMilk } from '../../shared/lesson-stars.js';
 import { ARENA_CONFIG, ECONOMY } from '../../shared/game-config.js';
-import { grantMilkLedger, grantLessonAndUnitRewards, getWallet } from './wallet.js';
+import {
+  grantMilkLedger,
+  grantLessonAndUnitRewards,
+  getWallet,
+  grantWeeklyNewLessonsGachaTicket,
+  grantPathCompletionGachaTickets,
+} from './wallet.js';
 import { processInviteActivationReward } from './invite-rewards.js';
 import { grantArenaTickets } from './arena-manager.js';
 
@@ -290,6 +296,12 @@ export async function completeLessonOnServer(userId, lessonId, body = {}, db = p
         await grantArenaTickets(userId, newlyCompleted.length * (ARENA_CONFIG.TICKETS.PER_NEW_LESSON || 2), db);
       } catch (err) {
         console.warn('grantArenaTickets warning:', err.message);
+      }
+      try {
+        await grantWeeklyNewLessonsGachaTicket(userId, db);
+        await grantPathCompletionGachaTickets(userId, new Set(updatedCompleted), existingCheckpoints, db);
+      } catch (err) {
+        console.warn('grantFreeGachaTickets warning:', err.message);
       }
     }
 

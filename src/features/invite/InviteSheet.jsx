@@ -22,6 +22,9 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
   const [copied, setCopied] = useState(false);
   const [qrFull, setQrFull] = useState(false);
   const [qrSrc, setQrSrc] = useState('');
+  const [giftCardInfo, setGiftCardInfo] = useState(null);
+  const [selectedGiftCardId, setSelectedGiftCardId] = useState('');
+  const [creatingGiftInvite, setCreatingGiftInvite] = useState(false);
   const canvasRef = useRef(null);
   const triedRef = useRef(false);
 
@@ -74,23 +77,65 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
     }
   }, [authFetch]);
 
+  const loadGiftCards = useCallback(async () => {
+    try {
+      const res = await authFetch('/api/gacha/gift-cards');
+      if (!res.ok) return null;
+      const data = await res.json();
+      setGiftCardInfo(data);
+      return data;
+    } catch {
+      return null;
+    }
+  }, [authFetch]);
+
   useEffect(() => {
     if (open && token && !triedRef.current) {
       triedRef.current = true;
       if (prefilledMessage) setMessage(prefilledMessage);
       loadStats();
       loadPersonalInvite();
+      loadGiftCards();
     }
     if (!open) {
       triedRef.current = false;
       setInvite(null);
       setStats(null);
+      setGiftCardInfo(null);
+      setSelectedGiftCardId('');
       setMessage('');
       setError(null);
       setCopied(false);
       setQrFull(false);
     }
-  }, [open, token, loadPersonalInvite, loadStats, prefilledMessage]);
+  }, [open, token, loadPersonalInvite, loadStats, loadGiftCards, prefilledMessage]);
+
+  async function handleCreateGiftCardInvite() {
+    if (!selectedGiftCardId || creatingGiftInvite) return;
+    setCreatingGiftInvite(true);
+    setError(null);
+    try {
+      const res = await authFetch('/api/invites', {
+        method: 'POST',
+        body: JSON.stringify({
+          gift_card_id: Number(selectedGiftCardId),
+          message: message || 'Mình tặng bạn 1 thẻ pet đặc biệt!',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || 'Không tạo được thiệp kèm thẻ tặng.');
+      } else {
+        setInvite(data);
+        setSelectedGiftCardId('');
+        loadGiftCards();
+      }
+    } catch {
+      setError('Lỗi mạng khi tạo thiệp tặng pet.');
+    } finally {
+      setCreatingGiftInvite(false);
+    }
+  }
 
   if (!open) return null;
 
@@ -181,6 +226,41 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
             <div className="alert alert-light border small py-2 px-3 mb-3">
               💡 Mời bạn cùng lớp hoặc cùng mục tiêu học để gặp nhau trên lộ trình.
             </div>
+
+            {giftCardInfo?.heldCards?.length > 0 && (
+              <div className="card border-warning bg-warning bg-opacity-10 p-2 mb-3">
+                <div className="small fw-bold mb-1">
+                  🎁 Bạn có {giftCardInfo.heldCards.length} Thẻ tặng pet (còn {giftCardInfo.remainingMonthlySends}/{giftCardInfo.monthlyLimit} lượt gửi tháng này)
+                </div>
+                <div className="d-flex gap-2">
+                  <select
+                    className="form-select form-select-sm"
+                    value={selectedGiftCardId}
+                    onChange={(e) => setSelectedGiftCardId(e.target.value)}
+                  >
+                    <option value="">-- Chọn thẻ để gửi kèm thiệp (hạn link 7 ngày) --</option>
+                    {giftCardInfo.heldCards.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        Thẻ #{c.id}: {c.species_id} (hạn {new Date(c.expires_at).toLocaleDateString('vi-VN')})
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-warning fw-bold text-nowrap"
+                    disabled={!selectedGiftCardId || creatingGiftInvite || giftCardInfo.remainingMonthlySends <= 0}
+                    onClick={handleCreateGiftCardInvite}
+                  >
+                    {creatingGiftInvite ? 'Đang tạo...' : 'Gắn thẻ'}
+                  </button>
+                </div>
+                {invite?.gift_card_id && (
+                  <div className="small text-success fw-semibold mt-1">
+                    ✓ Mã mời hiện tại đang kèm Thẻ tặng pet ({invite.pet_species}) — chỉ 1 bạn mới nhận được!
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Pet preview */}
                 <div className="text-center mb-2">

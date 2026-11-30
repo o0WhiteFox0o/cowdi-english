@@ -30,7 +30,7 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 | 5 | Đấu trường | `[~]` | `feat/arena` | |
 | 5b | Sửa Đấu trường theo đánh giá tổng thể | `[~]` | `feat/arena-p0` | |
 | 6 | Lõi gacha + thiệp mời + quay khởi đầu | `[x]` | `feat/gacha-core-invite` | 2026-11-27 |
-| 7 | Gacha đầy đủ | `[ ]` | `feat/gacha-full` | |
+| 7 | Gacha đầy đủ | `[~]` | `feat/gacha-full` | |
 | 8 | Thanh toán | `[ ]` | `feat/payments` | |
 | 9 | Theo dõi & điều chỉnh | `[ ]` | — | Liên tục |
 
@@ -191,14 +191,14 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 - [x] Người mới qua thiệp nhận đúng pet theo lựa chọn; không tạo nhầm Cowdi; tài khoản cũ không nhận được thiệp — 2026-11-29 (xác minh 28/28 test `gacha-v2` + `invite-starter-fix`)
 
 ## GĐ7 — Gacha đầy đủ
-- [ ] Vé gacha 50 Gem mua lẻ; nguồn vé miễn phí (dùng chung `wallet_ledger.currency = 'gacha_ticket'` đã có từ phân hệ Bạn bè)
-- [ ] Bể gacha thường (D5), không bảo hiểm; quà trùng đổi sang Gem/Sữa (`gacha_duplicate`: Thường/Hiếm đủ hết → 600 Sữa, Sử thi → +10 Gem)
-- [ ] Banner 3 tuần + pet giới hạn đầu tiên + nhiệm vụ sự kiện 15 bài (+ nhiệm vụ sự kiện lấy lại Cowdi)
-- [ ] Thẻ tặng pet qua `InviteSheet` (D6); bảng `pet_gift_cards`; hết hạn 60 ngày đổi +10 Gem (`gift_card_expired`)
+- [x] Vé gacha 50 Gem mua lẻ; nguồn vé miễn phí (dùng chung `wallet_ledger.currency = 'gacha_ticket'` đã có từ phân hệ Bạn bè: +1 vé/tuần 5 bài mới, +3 vé hoàn thành 1 lộ trình) — 2026-11-30 · feat/gacha-full
+- [x] Bể gacha thường (D5), không bảo hiểm; quà trùng đổi sang Gem/Sữa (`gacha_duplicate`: Thường/Hiếm đủ hết → 600 Sữa, Sử thi → +10 Gem) — 2026-11-30 · feat/gacha-full
+- [!] Banner 3 tuần + pet giới hạn đầu tiên + nhiệm vụ sự kiện 15 bài (+ nhiệm vụ sự kiện lấy lại Cowdi) — *khung banner & nhiệm vụ 15 bài sẵn sàng (2026-11-30 · feat/gacha-full); chờ chốt Pet giới hạn đầu tiên (tên, hệ, nhóm, 8 mức điểm, 5 ảnh)*
+- [x] Thẻ tặng pet qua `InviteSheet` (D6); bảng `pet_gift_cards`; giới hạn 3 thẻ/tháng; hết hạn 60 ngày đổi +10 Gem (`gift_card_expired`) — 2026-11-30 · feat/gacha-full
 - [-] Bụi sao và cửa hàng Bụi sao — Bỏ theo quyết định Q3 trong `SDD-GACHA-REFERRAL-TICKET-v0.3.md` v0.3 (đổi quà trùng thẳng sang Gem/Sữa)
 
 **Tiêu chí xong**
-- [ ] Mô phỏng 100 000 lượt ra đúng tỉ lệ; thẻ tặng chỉ người mới nhận được
+- [x] Mô phỏng 100 000 lượt ra đúng tỉ lệ; thẻ tặng chỉ người mới nhận được — 2026-11-30 · feat/gacha-full
 
 ## GĐ8 — Thanh toán
 - [ ] Thiết kế chi tiết Thẻ mùa (30 tầng, điểm mùa) và Thẻ tháng
@@ -309,13 +309,14 @@ Ví dụ dòng đã xong: `- [x] Tạo ledger milk/gem/stone — 2026-11-25 · a
 ## Vấn đề đang chặn
 | Ngày | GĐ | Vấn đề | Cần ai quyết | Trạng thái |
 |---|---|---|---|---|
-| | | | | |
+| 2026-11-29 | GĐ7 | Chưa chốt thông số & 5 ảnh cho **Pet giới hạn đầu tiên** (tên, hệ, nhóm, 8 mức điểm kỹ năng, 5 ảnh) | Người dùng | Đang chờ |
 
 ## Nhật ký
 > Claude Code thêm 1 dòng mỗi khi xong một việc hoặc kết thúc phiên. Mới nhất ở trên cùng.
 
 | Ngày | GĐ | Việc đã làm | Commit | Ghi chú |
 |---|---|---|---|---|
+| 2026-11-30 | GĐ7 — Gacha đầy đủ | Triển khai trọn bộ GĐ7 trên `feat/gacha-full`: migration `migrate-v2-gacha-full.sql` (`pet_gift_cards`, `user_banner_progress`, `invites.gift_card_id`), nguồn vé miễn phí (+1 vé/tuần 5 bài mới, +3 vé hoàn thành 1 lộ trình trong `wallet.js` + `lesson-grader.js`), bể Hiếm rơi đồ trang trí chưa có / fallback 600 Sữa, khung banner 3 tuần + nhiệm vụ sự kiện 15 bài + lấy lại Cowdi (`gacha-manager.js`, `routes/gacha.js`, `GachaPage.jsx`), Thẻ tặng pet (`gift-cards.js`, giới hạn 3 thẻ/tháng, hết hạn 60 ngày → +10 Gem, gắn vào `InviteSheet.jsx` & nhận ở `InvitePage.jsx`), bộ test `gacha-full.test.mjs` (mô phỏng 100 000 lượt) | `feat/gacha-full` | 32/32 test gacha/invite & `build` pass; còn chờ chốt Pet giới hạn đầu tiên |
 | 2026-11-29 | Realtime Đấu trường (Bước 7) | Hoàn tất Bước 7 (chốt trọn bộ Bước 1→7 Socket.IO Đấu trường): ghi quyết định `D25` vào `TASK.md`, cập nhật `PROC-ARENA-MATCHMAKING-v1.1.md` (AM-03/05/07), tổng hợp lệnh deploy (`npm install --omit=dev`, Nginx `/socket.io/`, WAF whitelist, `verify-deploy`, restart) | `feat/arena-p0` | Toàn bộ 7 bước Realtime Đấu trường đã hoàn tất; `build` + test server pass |
 | 2026-11-29 | Realtime Đấu trường (Bước 6) | Tạo `server/tests/realtime.test.mjs` (token sai, rate limit, matchmaking timeout, thưởng 1 lần) & `scripts/load-test-realtime.mjs` (mặc định `http://localhost:3001`, chặn `cowdi.net` nếu thiếu `--i-know-production`); chạy tải 300 socket / 100 lobby / 50 cặp 10 câu | `feat/arena-p0` | Load test đạt chuẩn (RSS +72MB, p95=35.26ms, 0 lỗi, 0 lệch); 100% test realtime + Đấu trường & `build` pass |
 | 2026-11-29 | Realtime Đấu trường (Bước 5) | Dọn polling cũ & thêm REST dự phòng: `invites.js` + `arena-manager.js` phát `invite:status` cho bên mời; `DuelPage.jsx` bỏ vòng poll chờ bạn đồng ý khi socket online, dùng `useRealtimeDegraded(15000)` hiện cảnh báo `"Mất kết nối thời gian thực, đang thử lại…"` & bật fallback `usePoll(syncLiveFriendRoom)` 5s có backoff, tự `room:join` lại khi socket kết nối lại; ghi chú REST dự phòng trong `server/routes/arena.js` | `feat/arena-p0` | `npm run build` pass; 33/33 test Đấu trường + phòng realtime pass |
