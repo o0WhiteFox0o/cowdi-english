@@ -275,8 +275,11 @@ function createLockingTransactionDb({ initialGem = 0, initialTicket = 0 } = {}) 
     if (q.startsWith('CREATE TABLE IF NOT EXISTS') || q.startsWith('SELECT COLUMN_NAME FROM INFORMATION_SCHEMA')) {
       return [[{ COLUMN_NAME: 'starter_choice' }, { COLUMN_NAME: 'starter_species' }, { COLUMN_NAME: 'gift_card_id' }]];
     }
-    if (q.startsWith('INSERT IGNORE INTO user_progress')) {
+    if (q.startsWith('INSERT IGNORE INTO user_progress') || q.startsWith('INSERT IGNORE INTO gacha_pity')) {
       return [{ affectedRows: 0 }];
+    }
+    if (q.includes('FROM gacha_pity WHERE user_id = ?')) {
+      return [[{ pulls_since_limited: 0, pulls_since_epic: 0, total_pulls: 0 }]];
     }
     if (q.includes('FROM user_progress WHERE user_id = ?')) {
       const [userId] = params;
@@ -301,16 +304,14 @@ function createLockingTransactionDb({ initialGem = 0, initialTicket = 0 } = {}) 
         currency = 'gem';
         reason = 'gacha_ticket_purchase';
         [userId, amount, refId] = params;
-      } else if (q.includes("'gacha_ticket', 1, 'gacha_ticket_purchase'")) {
+      } else if (q.includes("'gacha_ticket', ?, 'gacha_ticket_purchase'")) {
         currency = 'gacha_ticket';
         reason = 'gacha_ticket_purchase';
-        amount = 1;
-        [userId, refId] = params;
-      } else if (q.includes("'gacha_ticket', -1, 'gacha_pull'")) {
+        [userId, amount, refId] = params;
+      } else if (q.includes("'gacha_ticket', ?, 'gacha_pull'")) {
         currency = 'gacha_ticket';
         reason = 'gacha_pull';
-        amount = -1;
-        [userId, refId] = params;
+        [userId, amount, refId] = params;
       } else if (q.includes("'milk', ?, 'gacha_pull'")) {
         currency = 'milk';
         [userId, amount, refId] = params;
@@ -355,7 +356,7 @@ function createLockingTransactionDb({ initialGem = 0, initialTicket = 0 } = {}) 
         },
         async execute(sql, params = []) {
           const q = sql.trim().replace(/\s+/g, ' ');
-          if (q.includes('FOR UPDATE')) {
+          if (q.includes('FROM user_progress') && q.includes('FOR UPDATE')) {
             let myResolve;
             const prev = lockChain;
             lockChain = new Promise((r) => { myResolve = r; });

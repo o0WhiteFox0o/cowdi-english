@@ -27,12 +27,13 @@ export function createGachaRouter({ db = pool, authMiddleware = requireAuth } = 
     }
   });
 
-  // POST /api/gacha/buy-ticket (50 Gem -> 1 vé)
+  // POST /api/gacha/buy-ticket (count: 1 | 10, 50 Gem/vé, không giảm giá)
   router.post('/buy-ticket', authMiddleware, async (req, res) => {
     try {
-      const result = await buyGachaTicket(req.user.id, db);
+      const count = req.body?.count !== undefined ? Number(req.body.count) : 1;
+      const result = await buyGachaTicket(req.user.id, db, { count });
       if (!result.ok) {
-        return res.status(400).json({ error: result.error, wallet: result.wallet });
+        return res.status(result.status || 400).json({ error: result.error, wallet: result.wallet });
       }
       res.json(result);
     } catch (err) {
@@ -41,12 +42,13 @@ export function createGachaRouter({ db = pool, authMiddleware = requireAuth } = 
     }
   });
 
-  // POST /api/gacha/pull (1 vé -> quay bể thường 67/22/8/3)
+  // POST /api/gacha/pull (count: 1 | 10 -> quay bể thường 67/22/8/3 kèm bảo hiểm 60/10)
   router.post('/pull', authMiddleware, async (req, res) => {
     try {
-      const result = await pullStandardGacha(req.user.id, db);
+      const count = req.body?.count !== undefined ? Number(req.body.count) : 1;
+      const result = await pullStandardGacha(req.user.id, db, { count });
       if (!result.ok) {
-        return res.status(400).json({ error: result.error, wallet: result.wallet });
+        return res.status(result.status || 400).json({ error: result.error, wallet: result.wallet });
       }
       res.json(result);
     } catch (err) {

@@ -831,8 +831,22 @@ export const PET_SKILLS = deepFreeze({
 
 // ---------- Gacha & Quay khởi đầu (GĐ6–GĐ7 · D5, D6, D7) ----------
 export const GACHA_CONFIG = deepFreeze({
-  TICKET_PRICE_GEM: 50,         // 50 Gem / vé, không có gói 10
-  HAS_PITY: false,              // Không bảo hiểm (D5)
+  TICKET_PRICE_GEM: 50,         // 50 Gem / vé (Quay 10 = 10 vé = 500 Gem, không giảm giá)
+  HAS_PITY: true,               // Có bảo hiểm (thay D5 cũ)
+  PITY: {
+    LIMITED_HARD: 60,           // Lượt thứ 60 kể từ lần trúng Giới hạn gần nhất chắc chắn ra Giới hạn
+    EPIC_PLUS_EVERY: 10,        // Cứ 10 lượt chưa ra Sử thi+ thì lượt thứ 10 chắc chắn Sử thi hoặc Giới hạn (8:3)
+    CARRY_OVER_BANNER: true,    // Bộ đếm giữ nguyên khi đổi banner
+  },
+  MULTI_PULL_COUNT: 10,         // Quay 10 tốn 10 vé, không giảm giá
+  EFFECTIVE_RATES: {            // Tỉ lệ thực tế tính cả bảo hiểm (mô phỏng 1 000 000 lượt)
+    common: 0.6314,
+    rare: 0.2073,
+    epic: 0.1155,
+    limited: 0.0458,
+    epicPlus: 0.1613,
+    sampleSize: 1000000,
+  },
   HISTORY_LIMIT: 100,           // Lưu tối đa 100 lượt/user
   DUPLICATE_EPIC_GEM: 10,       // Trùng bậc Sử thi -> +10 Gem
   DUPLICATE_COMMON_MILK: 600,   // Trùng đồ Hiếm khi đã đủ hết -> 600 Sữa

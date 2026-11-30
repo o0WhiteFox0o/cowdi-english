@@ -8,8 +8,8 @@
 - **Không có hộp quà riêng cho mời bạn.** Thưởng mời bạn dùng Gem, Sữa và vé gacha thường theo mốc.
 - **Thiệp mời chỉ dành cho người mới** (tài khoản đã có không nhận thiệp mời nữa, kể cả thiệp kèm thẻ tặng).
 - Người mới vào qua **thiệp mời thường** được chọn: **nhận Cowdi (+ phụ kiện "Khăn Bạn Đầu Tiên")** hoặc **quay pet khởi đầu** (1 lượt miễn phí, bể gồm tất cả pet trừ Cowdi). Vào qua **thẻ tặng** thì nhận đúng pet được tặng. **Tự vào app** thì nhận Cowdi. Người không có Cowdi **có thể lấy lại Cowdi qua nhiệm vụ dạng sự kiện** (thiết kế sau).
-- Giá vé: **50 Gem/vé** (≈ 12 giờ học với người không nạp). **Không có gói 10 vé.**
-- **Không có bảo hiểm (pity).** Mọi lượt quay độc lập, tỉ lệ cố định.
+- Giá vé: **50 Gem/vé** (≈ 12 giờ học với người không nạp). Hỗ trợ **Mua 10 vé = 500 Gem** và **Quay 10 = 10 vé**, **không giảm giá** *(cập nhật 30/11/2026 — D28, thay D5 cũ)*.
+- **Có bảo hiểm (pity)** *(cập nhật 30/11/2026 — D28, thay D5 cũ)*: lượt thứ **60** kể từ lần trúng Giới hạn gần nhất chắc chắn ra bậc Giới hạn; cứ **10** lượt chưa ra Sử thi trở lên thì lượt thứ 10 chắc chắn ra Sử thi hoặc Giới hạn (tỉ lệ 8:3). Bộ đếm giữ nguyên khi đổi banner; lượt quay pet khởi đầu không tính vào bộ đếm.
 
 ## Nguyên tắc
 1. **Gacha dùng Gem**, không dùng Sữa, không đổi Gem ra Sữa (Sữa là nút thắt tiến hoá).
@@ -28,7 +28,7 @@
 | Mục | Giá |
 |---|---|
 | 1 vé | **50 Gem** (≈ 12 giờ học; ≈ 19 000–25 000 đ nếu nạp) |
-| Gói nhiều vé | **Không có** |
+| Mua 10 vé / Quay 10 | **500 Gem / 10 vé** (không giảm giá — D28) |
 
 ### Nguồn vé miễn phí
 | Nguồn | Vé |
@@ -68,17 +68,21 @@ Người chơi thường không nạp: **~7 lượt/mùa** (4 tuần).
 - Giá trị kỳ vọng mỗi lượt: ~100 Sữa và ~0,2 mảnh đá → rất nhỏ so với nút thắt Sữa (27 000/pet).
 - Không có Gem trong bể gacha.
 
-### Không có bảo hiểm — hệ quả cần biết
-| Với tỉ lệ Giới hạn 3% | |
-|---|---|
-| Số lượt trung bình để ra Giới hạn | ~33 lượt ≈ 1 650 Gem ≈ **~640 000 đ** |
-| Xác suất quay 33 lượt vẫn chưa ra | ~37% |
-| Xác suất quay 50 lượt vẫn chưa ra | ~22% |
-| Xác suất quay 100 lượt vẫn chưa ra | ~5% |
-| Người không nạp (~7 lượt/mùa) | trung bình ~5 mùa mới trúng; nhiều người không bao giờ trúng |
+### Bảo hiểm (Pity) và Tỉ lệ thực tế (cập nhật 30/11/2026 — D28)
+- **Giới hạn ở lượt 60 (`LIMITED_HARD = 60`):** Nếu 59 lượt liên tiếp chưa ra bậc Giới hạn, lượt thứ 60 chắc chắn ra bậc Giới hạn và reset cả 2 bộ đếm về 0.
+- **Sử thi trở lên mỗi 10 lượt (`EPIC_PLUS_EVERY = 10`):** Nếu 9 lượt liên tiếp chưa ra Sử thi trở lên, lượt thứ 10 chắc chắn ra Sử thi hoặc Giới hạn theo tỉ lệ **8:3** (Sử thi `8/11`, Giới hạn `3/11`). Ra Sử thi reset bộ đếm Sử thi về 0; ra Giới hạn reset cả 2 bộ đếm về 0.
+- **Giữ bộ đếm khi đổi banner (`CARRY_OVER_BANNER = true`):** Chỉ tính cho bể thường; lượt quay pet khởi đầu (thiệp mời) không tính.
 
+| Bậc | Tỉ lệ cơ bản | Tỉ lệ thực tế (kèm bảo hiểm, mô phỏng 1 000 000 lượt) |
+|---|---|---|
+| ⚪ Thường | 67% | **63,14%** |
+| 🔵 Hiếm | 22% | **20,73%** |
+| 🟣 Sử thi | 8% | **11,55%** |
+| 🟡 Giới hạn | 3% | **4,58%** |
+| **Tổng Sử thi trở lên (Sử thi + Giới hạn)** | **11%** | **16,13%** |
+
+- Khoảng cách tối đa giữa 2 lần ra Giới hạn: **≤ 60 lượt**; giữa 2 lần ra Sử thi+: **≤ 10 lượt**.
 - Pet giới hạn vẫn có **đường miễn phí** qua nhiệm vụ sự kiện 15 bài.
-- Nếu thấy quá khó, có thể tăng tỉ lệ Giới hạn lên 5% (trung bình 20 lượt ≈ 385 000 đ; 50 lượt chưa ra ≈ 8%).
 
 ### Trùng (không còn Bụi sao ✨)
 | Quà trùng | Đổi thành |

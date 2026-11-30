@@ -102,10 +102,13 @@ export function rollStandardGachaOutcome(
     streakShields = 0,
     unownedRareCosmetics = [],
     activeBanner = GACHA_CONFIG.ACTIVE_BANNER,
+    forcedTier = null,
   } = {},
   rng = cryptoRng
 ) {
-  const tierObj = pickWeighted(GACHA_CONFIG.STANDARD_RATES, rng) || GACHA_CONFIG.STANDARD_RATES[0];
+  const tierObj = forcedTier
+    ? (GACHA_CONFIG.STANDARD_RATES.find((r) => r.tier === forcedTier) || GACHA_CONFIG.STANDARD_RATES[0])
+    : (pickWeighted(GACHA_CONFIG.STANDARD_RATES, rng) || GACHA_CONFIG.STANDARD_RATES[0]);
   const tier = tierObj.tier;
   const pools = getGachaPetPools();
 
@@ -202,9 +205,66 @@ export function rollStandardGachaOutcome(
   };
 }
 
+/**
+ * Hàm thuần quay Gacha thường CÓ BẢO HIỂM (pity 60 Giới hạn, mỗi 10 Sử thi+).
+ * - Tăng cả 2 bộ đếm trước khi quay.
+ * - sinceLimited >= 60 → ép Giới hạn (forced = 'limited').
+ * - Ngược lại sinceEpic >= 10 → ép Sử thi+ theo tỉ lệ 8:3 (forced = 'epic').
+ * - Ra Giới hạn → reset cả 2 bộ đếm; ra Sử thi → reset sinceEpic.
+ */
+export function rollWithPity(state = {}, ctx = {}, rng = cryptoRng) {
+  const limitedHard = Number(GACHA_CONFIG.PITY?.LIMITED_HARD || 60);
+  const epicEvery = Number(GACHA_CONFIG.PITY?.EPIC_PLUS_EVERY || 10);
+
+  const curLimited = Number(state?.sinceLimited ?? state?.pulls_since_limited ?? 0);
+  const curEpic = Number(state?.sinceEpic ?? state?.pulls_since_epic ?? 0);
+  const curTotal = Number(state?.totalPulls ?? state?.total_pulls ?? 0);
+
+  const nextLimited = curLimited + 1;
+  const nextEpic = curEpic + 1;
+  const nextTotal = curTotal + 1;
+
+  let forced = null;
+  let forcedTier = null;
+
+  if (GACHA_CONFIG.HAS_PITY) {
+    if (nextLimited >= limitedHard) {
+      forced = 'limited';
+      forcedTier = 'limited';
+    } else if (nextEpic >= epicEvery) {
+      forced = 'epic';
+      const epicRate = GACHA_CONFIG.STANDARD_RATES.find((r) => r.tier === 'epic')?.rate ?? 0.08;
+      const limitedRate = GACHA_CONFIG.STANDARD_RATES.find((r) => r.tier === 'limited')?.rate ?? 0.03;
+      forcedTier = rng() < (epicRate / (epicRate + limitedRate)) ? 'epic' : 'limited';
+    }
+  }
+
+  const baseOutcome = rollStandardGachaOutcome({ ...ctx, forcedTier }, rng);
+  const outcome = { ...baseOutcome, pityForced: forced };
+
+  let outLimited = nextLimited;
+  let outEpic = nextEpic;
+  if (outcome.tier === 'limited') {
+    outLimited = 0;
+    outEpic = 0;
+  } else if (outcome.tier === 'epic') {
+    outEpic = 0;
+  }
+
+  return {
+    outcome,
+    forced,
+    nextState: {
+      sinceLimited: outLimited,
+      sinceEpic: outEpic,
+      totalPulls: nextTotal,
+    },
+  };
+}
+
 let schemaEnsured = false;
 export async function ensureGachaSchema(db = pool) {
-  if (schemaEnsured) return;
+  if (schemaEnsured && db === pool) return;
   try {
     await db.execute(`
       CREATE TABLE IF NOT EXISTS gacha_history (
@@ -216,25 +276,50 @@ export async function ensureGachaSchema(db = pool) {
         reward_id     VARCHAR(64) DEFAULT NULL,
         reward_amount INT NOT NULL DEFAULT 1,
         is_duplicate  TINYINT(1) NOT NULL DEFAULT 0,
+        pity_forced   VARCHAR(16) DEFAULT NULL,
+        batch_ref     VARCHAR(64) DEFAULT NULL,
         created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         INDEX idx_gacha_user_time (user_id, created_at)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     `);
+    await db.execute(`
+      CREATE TABLE IF NOT EXISTS gacha_pity (
+        user_id             INT UNSIGNED NOT NULL PRIMARY KEY,
+        pulls_since_limited INT NOT NULL DEFAULT 0,
+        pulls_since_epic    INT NOT NULL DEFAULT 0,
+        total_pulls         INT NOT NULL DEFAULT 0,
+        updated_at          DATETIME DEFAULT NULL
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    `);
+    const [histCols] = await db.execute(
+      `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'gacha_history'
+         AND COLUMN_NAME IN ('pity_forced', 'batch_ref')`
+    );
+    const existingHist = new Set((histCols || []).map((c) => c.COLUMN_NAME));
+    if (!existingHist.has('pity_forced')) {
+      await db.execute(`ALTER TABLE gacha_history ADD COLUMN pity_forced VARCHAR(16) DEFAULT NULL`);
+    }
+    if (!existingHist.has('batch_ref')) {
+      await db.execute(`ALTER TABLE gacha_history ADD COLUMN batch_ref VARCHAR(64) DEFAULT NULL`);
+    }
     const [cols] = await db.execute(
       `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'invites'
          AND COLUMN_NAME IN ('starter_choice', 'starter_species')`
     );
-    const existing = new Set(cols.map((c) => c.COLUMN_NAME));
+    const existing = new Set((cols || []).map((c) => c.COLUMN_NAME));
     if (!existing.has('starter_choice')) {
       await db.execute(`ALTER TABLE invites ADD COLUMN starter_choice VARCHAR(16) DEFAULT NULL`);
     }
     if (!existing.has('starter_species')) {
       await db.execute(`ALTER TABLE invites ADD COLUMN starter_species VARCHAR(32) DEFAULT NULL`);
     }
-    schemaEnsured = true;
+    if (db === pool) schemaEnsured = true;
   } catch (err) {
-    console.warn('[gacha] ensureGachaSchema warning:', err.message);
+    if (db === pool) {
+      console.warn('[gacha] ensureGachaSchema warning:', err.message);
+    }
   }
 }
 
@@ -473,9 +558,16 @@ export async function grantDefaultStarter({ userId, db = pool }) {
 }
 
 /**
- * Mua 1 vé Gacha (50 Gem) qua ledger trong transaction.
+ * Mua 1 hoặc 10 vé Gacha (50 Gem/vé, không giảm giá) qua ledger trong transaction.
  */
-export async function buyGachaTicket(userId, db = pool) {
+export async function buyGachaTicket(userId, db = pool, { count = 1 } = {}) {
+  const qty = Number(count);
+  const multiCount = Number(GACHA_CONFIG.MULTI_PULL_COUNT || 10);
+  if (qty !== 1 && qty !== multiCount) {
+    return { ok: false, status: 400, error: `Chỉ hỗ trợ mua 1 hoặc ${multiCount} vé mỗi lần.` };
+  }
+  const totalGem = qty * GACHA_CONFIG.TICKET_PRICE_GEM;
+
   await ensureGachaSchema(db);
   // Đảm bảo dòng user_progress tồn tại TRƯỚC transaction (tránh S-lock -> X-lock deadlock trong InnoDB)
   await db.execute(
@@ -491,24 +583,24 @@ export async function buyGachaTicket(userId, db = pool) {
       [userId]
     );
     const wallet = await getWallet(userId, conn);
-    if (wallet.gem < GACHA_CONFIG.TICKET_PRICE_GEM) {
+    if (wallet.gem < totalGem) {
       await conn.rollback();
-      return { ok: false, error: `Không đủ Gem (cần ${GACHA_CONFIG.TICKET_PRICE_GEM} Gem).`, wallet };
+      return { ok: false, error: `Không đủ Gem (cần ${totalGem} Gem).`, wallet };
     }
-    const refId = makeRefId('buy');
+    const refId = makeRefId(qty > 1 ? `buy${qty}` : 'buy');
     await conn.execute(
       `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
        VALUES (?, 'gem', ?, 'gacha_ticket_purchase', ?)`,
-      [userId, -GACHA_CONFIG.TICKET_PRICE_GEM, refId]
+      [userId, -totalGem, refId]
     );
     await conn.execute(
       `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-       VALUES (?, 'gacha_ticket', 1, 'gacha_ticket_purchase', ?)`,
-      [userId, refId]
+       VALUES (?, 'gacha_ticket', ?, 'gacha_ticket_purchase', ?)`,
+      [userId, qty, refId]
     );
     await conn.commit();
     const updatedWallet = await getWallet(userId, db);
-    return { ok: true, wallet: updatedWallet };
+    return { ok: true, count: qty, totalGem, wallet: updatedWallet };
   } catch (err) {
     await conn.rollback();
     throw err;
@@ -518,33 +610,57 @@ export async function buyGachaTicket(userId, db = pool) {
 }
 
 /**
- * Quay 1 lượt Gacha thường (tốn 1 gacha_ticket).
+ * Quay 1 hoặc 10 lượt Gacha thường (có bảo hiểm: Giới hạn ở lượt 60, Sử thi+ mỗi 10 lượt).
  */
-export async function pullStandardGacha(userId, db = pool) {
+export async function pullStandardGacha(userId, db = pool, { count = 1, rng = cryptoRng } = {}) {
+  const qty = Number(count);
+  const multiCount = Number(GACHA_CONFIG.MULTI_PULL_COUNT || 10);
+  if (qty !== 1 && qty !== multiCount) {
+    return { ok: false, status: 400, error: `Chỉ hỗ trợ quay 1 hoặc ${multiCount} lượt mỗi lần.` };
+  }
+
   await ensureGachaSchema(db);
   await ensureGiftCardsSchema(db);
-  // Đảm bảo dòng user_progress tồn tại TRƯỚC transaction (tránh S-lock -> X-lock deadlock trong InnoDB)
+  // Đảm bảo dòng user_progress & gacha_pity tồn tại TRƯỚC transaction (tránh S-lock -> X-lock deadlock trong InnoDB)
   await db.execute(
     'INSERT IGNORE INTO user_progress (user_id) VALUES (?)',
     [userId]
   );
+  await db.execute(
+    'INSERT IGNORE INTO gacha_pity (user_id, pulls_since_limited, pulls_since_epic, total_pulls, updated_at) VALUES (?, 0, 0, 0, UTC_TIMESTAMP())',
+    [userId]
+  );
+
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
-    // Khoá hàng user_progress trước khi đọc ví để tránh race condition (quay 2 lần với 1 vé)
+    // Khoá hàng user_progress và gacha_pity TRƯỚC khi đọc ví để tránh race condition
     const [[prog]] = await conn.execute(
       'SELECT pet_data FROM user_progress WHERE user_id = ? FOR UPDATE',
       [userId]
     );
+    const [[pityRow]] = await conn.execute(
+      'SELECT pulls_since_limited, pulls_since_epic, total_pulls FROM gacha_pity WHERE user_id = ? FOR UPDATE',
+      [userId]
+    );
     const wallet = await getWallet(userId, conn);
-    if (wallet.gacha_ticket < 1) {
+    if (wallet.gacha_ticket < qty) {
       await conn.rollback();
-      return { ok: false, error: 'Bạn đã hết vé Gacha! Hãy mua thêm bằng 50 Gem hoặc làm nhiệm vụ.', wallet };
+      return {
+        ok: false,
+        error: qty > 1
+          ? `Không đủ vé Gacha (cần ${qty} vé, đang có ${wallet.gacha_ticket}).`
+          : 'Bạn đã hết vé Gacha! Hãy mua thêm bằng 50 Gem hoặc làm nhiệm vụ.',
+        wallet,
+      };
     }
 
     const petData = parsePetData(prog?.pet_data);
+    if (!petData.collection || typeof petData.collection !== 'object') {
+      petData.collection = {};
+    }
     const ownedSpecies = new Set(
-      Object.values(petData.collection || {}).map((p) => p?.speciesId).filter(Boolean)
+      Object.values(petData.collection).map((p) => p?.speciesId).filter(Boolean)
     );
     let streakShields = 0;
     try {
@@ -557,7 +673,6 @@ export async function pullStandardGacha(userId, db = pool) {
       /* ignore if user_streak_state missing on mock DB */
     }
 
-    // Lấy danh sách đồ trang trí Thường/Hiếm chưa sở hữu
     let ownedCosmeticIds = new Set();
     try {
       const [cosRows] = await conn.execute(
@@ -568,80 +683,121 @@ export async function pullStandardGacha(userId, db = pool) {
     } catch {
       /* ignore if owned_cosmetics missing */
     }
-    const unownedRareCosmetics = (ALL_COSMETIC_ITEMS || []).filter(
-      (c) => (c.rarity === 'common' || c.rarity === 'rare') && !ownedCosmeticIds.has(c.id)
-    );
 
-    const outcome = rollStandardGachaOutcome({
-      ownedPetSpecies: ownedSpecies,
-      streakShields,
-      unownedRareCosmetics,
-      activeBanner: GACHA_CONFIG.ACTIVE_BANNER,
-    });
+    const batchId = `${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
+    const ticketRef = qty > 1 ? `pull10:${batchId}` : `pull:${batchId}`;
+    const batchRef = qty > 1 ? ticketRef : null;
 
-    const refId = makeRefId('pull');
-    // Trừ 1 vé gacha
+    // Trừ vé 1 dòng ledger cho toàn bộ lượt quay
     await conn.execute(
       `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-       VALUES (?, 'gacha_ticket', -1, 'gacha_pull', ?)`,
-      [userId, refId]
+       VALUES (?, 'gacha_ticket', ?, 'gacha_pull', ?)`,
+      [userId, -qty, ticketRef]
     );
 
-    let grantedPet = null;
-    let grantedGiftCard = null;
-    if (outcome.rewardType === 'milk') {
-      await conn.execute(
-        `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-         VALUES (?, 'milk', ?, 'gacha_pull', ?)`,
-        [userId, outcome.amount, refId]
+    let pityState = {
+      sinceLimited: Number(pityRow?.pulls_since_limited || 0),
+      sinceEpic: Number(pityRow?.pulls_since_epic || 0),
+      totalPulls: Number(pityRow?.total_pulls || 0),
+    };
+
+    const outcomes = [];
+    const grantedPets = [];
+    const grantedGiftCards = [];
+    let petDirty = false;
+
+    for (let i = 0; i < qty; i++) {
+      const unownedRareCosmetics = (ALL_COSMETIC_ITEMS || []).filter(
+        (c) => (c.rarity === 'common' || c.rarity === 'rare') && !ownedCosmeticIds.has(c.id)
       );
-      await conn.execute(
-        'UPDATE user_progress SET total_xp = COALESCE(total_xp, 0) + ? WHERE user_id = ?',
-        [outcome.amount, userId]
+
+      const rolled = rollWithPity(
+        pityState,
+        {
+          ownedPetSpecies: ownedSpecies,
+          streakShields,
+          unownedRareCosmetics,
+          activeBanner: GACHA_CONFIG.ACTIVE_BANNER,
+        },
+        rng
       );
-    } else if (outcome.rewardType === 'stone_shard') {
+      const { outcome, nextState, forced } = rolled;
+      pityState = nextState;
+
+      const itemRef = qty > 1 ? `${ticketRef}:${i + 1}` : ticketRef;
+
+      if (outcome.rewardType === 'milk') {
+        await conn.execute(
+          `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+           VALUES (?, 'milk', ?, 'gacha_pull', ?)`,
+          [userId, outcome.amount, itemRef]
+        );
+        await conn.execute(
+          'UPDATE user_progress SET total_xp = COALESCE(total_xp, 0) + ? WHERE user_id = ?',
+          [outcome.amount, userId]
+        );
+      } else if (outcome.rewardType === 'stone_shard') {
+        await conn.execute(
+          `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+           VALUES (?, 'stone_shard', ?, 'gacha_pull', ?)`,
+          [userId, outcome.amount, itemRef]
+        );
+      } else if (outcome.rewardType === 'gem') {
+        await conn.execute(
+          `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+           VALUES (?, 'gem', ?, 'gacha_duplicate', ?)`,
+          [userId, outcome.amount, itemRef]
+        );
+      } else if (outcome.rewardType === 'arena_ticket') {
+        await conn.execute(
+          `INSERT INTO arena_profiles (user_id, tickets) VALUES (?, LEAST(15, 3 + ?))
+           ON DUPLICATE KEY UPDATE tickets = LEAST(15, tickets + ?)`,
+          [userId, outcome.amount, outcome.amount]
+        );
+      } else if (outcome.rewardType === 'streak_shield') {
+        streakShields = Math.min(2, streakShields + 1);
+        await conn.execute(
+          `INSERT INTO user_streak_state (user_id, freeze_count) VALUES (?, 1)
+           ON DUPLICATE KEY UPDATE freeze_count = LEAST(2, COALESCE(freeze_count, 0) + 1)`,
+          [userId]
+        );
+      } else if (outcome.rewardType === 'cosmetic') {
+        ownedCosmeticIds.add(outcome.rewardId);
+        await conn.execute(
+          `INSERT IGNORE INTO owned_cosmetics (user_id, cosmetic_id, unlocked_via)
+           VALUES (?, ?, 'gacha')`,
+          [userId, outcome.rewardId]
+        );
+      } else if (outcome.rewardType === 'gift_card') {
+        const card = await createGiftCard({
+          ownerId: userId,
+          speciesId: outcome.rewardId,
+          sourceRefId: itemRef,
+          db: conn,
+        });
+        grantedGiftCards.push(card);
+      } else if (outcome.rewardType === 'pet') {
+        const { instanceId, pet } = buildNewPetInstance(outcome.rewardId, 'gacha');
+        // Đảm bảo instanceId duy nhất kể cả trong cùng 1ms
+        const uniqueInstanceId = petData.collection[instanceId] ? `${instanceId}_${i}` : instanceId;
+        pet.instanceId = uniqueInstanceId;
+        petData.collection[uniqueInstanceId] = pet;
+        if (!petData.activePetId) petData.activePetId = uniqueInstanceId;
+        ownedSpecies.add(outcome.rewardId);
+        grantedPets.push(pet);
+        petDirty = true;
+      }
+
       await conn.execute(
-        `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-         VALUES (?, 'stone_shard', ?, 'gacha_pull', ?)`,
-        [userId, outcome.amount, refId]
+        `INSERT INTO gacha_history (user_id, pool_type, tier, reward_type, reward_id, reward_amount, is_duplicate, pity_forced, batch_ref)
+         VALUES (?, 'standard', ?, ?, ?, ?, ?, ?, ?)`,
+        [userId, outcome.tier, outcome.rewardType, outcome.rewardId, outcome.amount, outcome.isDuplicate ? 1 : 0, forced, batchRef]
       );
-    } else if (outcome.rewardType === 'gem') {
-      await conn.execute(
-        `INSERT INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
-         VALUES (?, 'gem', ?, 'gacha_duplicate', ?)`,
-        [userId, outcome.amount, refId]
-      );
-    } else if (outcome.rewardType === 'arena_ticket') {
-      await conn.execute(
-        `INSERT INTO arena_profiles (user_id, tickets) VALUES (?, LEAST(15, 3 + ?))
-         ON DUPLICATE KEY UPDATE tickets = LEAST(15, tickets + ?)`,
-        [userId, outcome.amount, outcome.amount]
-      );
-    } else if (outcome.rewardType === 'streak_shield') {
-      await conn.execute(
-        `INSERT INTO user_streak_state (user_id, freeze_count) VALUES (?, 1)
-         ON DUPLICATE KEY UPDATE freeze_count = LEAST(2, COALESCE(freeze_count, 0) + 1)`,
-        [userId]
-      );
-    } else if (outcome.rewardType === 'cosmetic') {
-      await conn.execute(
-        `INSERT IGNORE INTO owned_cosmetics (user_id, cosmetic_id, unlocked_via)
-         VALUES (?, ?, 'gacha')`,
-        [userId, outcome.rewardId]
-      );
-    } else if (outcome.rewardType === 'gift_card') {
-      grantedGiftCard = await createGiftCard({
-        ownerId: userId,
-        speciesId: outcome.rewardId,
-        sourceRefId: refId,
-        db: conn,
-      });
-    } else if (outcome.rewardType === 'pet') {
-      const { instanceId, pet } = buildNewPetInstance(outcome.rewardId, 'gacha');
-      if (!petData.collection) petData.collection = {};
-      petData.collection[instanceId] = pet;
-      if (!petData.activePetId) petData.activePetId = instanceId;
-      grantedPet = pet;
+
+      outcomes.push(outcome);
+    }
+
+    if (petDirty) {
       await conn.execute(
         'UPDATE user_progress SET pet_data = ? WHERE user_id = ?',
         [JSON.stringify(petData), userId]
@@ -649,18 +805,32 @@ export async function pullStandardGacha(userId, db = pool) {
     }
 
     await conn.execute(
-      `INSERT INTO gacha_history (user_id, pool_type, tier, reward_type, reward_id, reward_amount, is_duplicate)
-       VALUES (?, 'standard', ?, ?, ?, ?, ?)`,
-      [userId, outcome.tier, outcome.rewardType, outcome.rewardId, outcome.amount, outcome.isDuplicate ? 1 : 0]
+      `UPDATE gacha_pity
+       SET pulls_since_limited = ?, pulls_since_epic = ?, total_pulls = ?, updated_at = UTC_TIMESTAMP()
+       WHERE user_id = ?`,
+      [pityState.sinceLimited, pityState.sinceEpic, pityState.totalPulls, userId]
     );
 
     await conn.commit();
     const updatedWallet = await getWallet(userId, db);
     return {
       ok: true,
-      outcome,
-      grantedPet,
-      grantedGiftCard,
+      count: qty,
+      batchRef,
+      outcome: outcomes[0],
+      outcomes,
+      grantedPet: grantedPets[0] || null,
+      grantedPets,
+      grantedGiftCard: grantedGiftCards[0] || null,
+      grantedGiftCards,
+      pity: {
+        sinceLimited: pityState.sinceLimited,
+        sinceEpic: pityState.sinceEpic,
+        totalPulls: pityState.totalPulls,
+        limitedHard: Number(GACHA_CONFIG.PITY?.LIMITED_HARD || 60),
+        epicEvery: Number(GACHA_CONFIG.PITY?.EPIC_PLUS_EVERY || 10),
+        carryOverBanner: Boolean(GACHA_CONFIG.PITY?.CARRY_OVER_BANNER ?? true),
+      },
       wallet: updatedWallet,
     };
   } catch (err) {
@@ -805,9 +975,19 @@ export async function getGachaInfo(userId, db = pool) {
   const giftCards = await getGiftCardSummary(userId, db);
   const wallet = await getWallet(userId, db);
   const banner = await getBannerProgress(userId, db);
+  let pityRow = null;
+  try {
+    const [[row]] = await db.execute(
+      'SELECT pulls_since_limited, pulls_since_epic, total_pulls FROM gacha_pity WHERE user_id = ? LIMIT 1',
+      [userId]
+    );
+    pityRow = row || null;
+  } catch {
+    pityRow = null;
+  }
   const historyLimit = Math.max(1, Math.min(500, Math.floor(Number(GACHA_CONFIG.HISTORY_LIMIT) || 100)));
   const [history] = await db.execute(
-    `SELECT id, pool_type, tier, reward_type, reward_id, reward_amount, is_duplicate, created_at
+    `SELECT id, pool_type, tier, reward_type, reward_id, reward_amount, is_duplicate, pity_forced, batch_ref, created_at
        FROM gacha_history
       WHERE user_id = ?
       ORDER BY id DESC
@@ -818,8 +998,18 @@ export async function getGachaInfo(userId, db = pool) {
   return {
     wallet,
     ticketPriceGem: GACHA_CONFIG.TICKET_PRICE_GEM,
+    multiPullCount: GACHA_CONFIG.MULTI_PULL_COUNT || 10,
     hasPity: GACHA_CONFIG.HAS_PITY,
+    pity: {
+      sinceLimited: Number(pityRow?.pulls_since_limited || 0),
+      sinceEpic: Number(pityRow?.pulls_since_epic || 0),
+      totalPulls: Number(pityRow?.total_pulls || 0),
+      limitedHard: Number(GACHA_CONFIG.PITY?.LIMITED_HARD || 60),
+      epicEvery: Number(GACHA_CONFIG.PITY?.EPIC_PLUS_EVERY || 10),
+      carryOverBanner: Boolean(GACHA_CONFIG.PITY?.CARRY_OVER_BANNER ?? true),
+    },
     standardRates: GACHA_CONFIG.STANDARD_RATES,
+    effectiveRates: GACHA_CONFIG.EFFECTIVE_RATES,
     starterRates: GACHA_CONFIG.STARTER_POOL_RATES,
     pools: getGachaPetPools(),
     starterPools: getStarterPool(),
