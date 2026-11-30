@@ -12,6 +12,7 @@
 
 | Ngày | Người | Mốc / thay đổi chính | Tài liệu / commit |
 |---|---|---|---|
+| 2026-11-30 | Sonny + Antigravity | Ban hành ERD v3.1 (Review, 12 chức năng × 4 bản, 51 trang) thay ERD v2.2; lưu trữ v2.2 vào `_archive/superseded/`; bổ sung `DEC-10..16` và `RK-013..16` | [ERD-COWDI-v3.1](../../04-design/ERD-COWDI-v3.1.md) · [PROMPT](../../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) |
 | 2026-11-28 | Sonny | Đóng gói lại `deploy.zip` nhiều lần trong ngày cho StageIntro, mobile speech, học tiếp màn dở | `06c4b4e`, `b30cac7`, `e9f6e7c` |
 | 2026-11-27 | Trần Trọng Phúc | Tương thích MySQL 5.5/5.6 cho `arena_profiles`; PWA fallback `index.html` | `f24d43b`, `d5ed60e` |
 | 2026-11-24 | Sonny | Migration Kinh tế v2 chạy trên production; vá MySQL < 5.6.5 (RK-005); `deploy.ps1` chuẩn POSIX | `e3f3c36`, [GDE-DEPLOY-PRODUCTION](../../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) |

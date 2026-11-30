@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (PO) |
-| Cập nhật gần nhất | 2026-11-30 · Sonny + Antigravity — bổ sung bộ tài liệu Giọng văn Mùa 2 v1.1 + Kịch bản Mùa 2 v2.0 + ERD v2.2 (`npc_cast`) + Prompt áp gói |
+| Cập nhật gần nhất | 2026-11-30 · Sonny + Antigravity — nâng cấp ERD v2.2 → ERD v3.1 (Review, 12 chức năng × 4 bản), lưu trữ v2.2 và đăng ký `PROMPT-OPS-ERD-V3-UPGRADE-v1.0` |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) |
 
 > - Mỗi file tài liệu = 1 dòng. Tạo / đổi tên / đổi phiên bản / đổi trạng thái → **sửa dòng tương ứng trong cùng commit**.
@@ -72,8 +72,9 @@
 | Loại | Tài liệu | File | Chức năng | Ver | Trạng thái | Tên cũ |
 |---|---|---|---|---|---|---|
 | SDD | Thiết kế toàn hệ thống (bản Word) | [SDD-COWDI-v1.0.docx](../04-design/SDD-COWDI-v1.0.docx) | COWDI | 1.0 | Approved | Cowdi_SDD_v1.0.docx |
-| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](../04-design/ERD-COWDI-v1.0.md) · [Excel](../04-design/Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Superseded bởi ERD v2.2 | — |
-| ERD | **Sơ đồ cơ sở dữ liệu v2.2 (12 trang, thêm bảng `npc_cast` ở trang 3 & 9)** | [ERD-COWDI-v2.2.drawio](../04-design/ERD-COWDI-v2.2.drawio) | OPS, STORY | 2.2 | Approved | (mới 2026-11-29) |
+| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](../04-design/ERD-COWDI-v1.0.md) · [Excel](../04-design/Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Superseded bởi ERD v3.1 | — |
+| ERD | **Thiết kế cơ sở dữ liệu toàn hệ thống v3.1 (bản chữ: 12 chức năng × 4 bản, 34 bảng, lỗ hổng H1–H7, lộ trình M0–M4)** | [ERD-COWDI-v3.1.md](../04-design/ERD-COWDI-v3.1.md) | OPS | 3.1 | Review | — |
+| ERD | **Sơ đồ cơ sở dữ liệu toàn hệ thống v3.1 (bản vẽ draw.io 51 trang: 12 chức năng × 4 bản)** | [ERD-COWDI-v3.1.drawio](../04-design/ERD-COWDI-v3.1.drawio) | OPS | 3.1 | Review | (thay ERD v2.2) |
 | WRD | Sơ đồ trang web & phân hệ | [WRD-COWDI-v1.0.md](../04-design/WRD-COWDI-v1.0.md) | PLATFORM | 1.0 | Approved | WEB-RELATIONSHIP-DIAGRAM-v1.0.md |
 | SDD | **Kinh tế & Chiến đấu v2.1 — nguồn sự thật hiện hành** | [SDD-ECONOMY-BATTLE-v2.1.md](../04-design/SDD-ECONOMY-BATTLE-v2.1.md) | ECONOMY, ARENA | 2.1 | Approved | ECONOMY-BATTLE-V2-IMPLEMENTATION.md |
 | SDD | Đặc tả chiến đấu pet v2 (bản Word gốc) | [SDD-PET-BATTLE-SPEC-v2.0.docx](../04-design/SDD-PET-BATTLE-SPEC-v2.0.docx) | ARENA | 2.0 | Superseded bởi v2.1 khi mâu thuẫn | Dac-ta-chien-dau-pet-Cowdi-v2.docx |
@@ -119,6 +120,7 @@
 | RPT | Khảo sát code Bước 0 — Bạn bè | [RPT-FRIENDS-SURVEY.md](../05-implementation/RPT-FRIENDS-SURVEY.md) | FRIENDS | — | Approved | — |
 | TASK | **Kế hoạch 8 bước Bạn bè & Thưởng mời bạn** | [TASK-FRIENDS.md](../05-implementation/TASK-FRIENDS.md) | FRIENDS | 2.0 | Done (gộp `main`) | — |
 | PROMPT | **Sửa luồng mời bạn: người mới chọn Cowdi hoặc Quay pet** | [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | FRIENDS, GACHA, PET | 1.0 | Done (2026-11-29) | GEMINI-INVITE-STARTER-FIX.md |
+| PROMPT | **Cập nhật bộ tài liệu & quy tắc làm việc từ ERD v2.2 lên ERD v3.1** | [PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | OPS, DOCS | 1.0 | Review | (mới 2026-11-30) |
 | RPT | Khảo sát code Bước 0 — Pet Director V2 | [RPT-PET-DIRECTOR-SURVEY.md](../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) | PET | — | Approved | — |
 | TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](../05-implementation/TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) | — |
 | RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](../05-implementation/RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved | — |
@@ -190,6 +192,7 @@
 | Tài liệu | File | Trạng thái | Ghi chú |
 |---|---|---|---|
 | Quy tắc tài liệu v1.1 | [superseded/DOCP-COWDI-v1.1.md](../_archive/superseded/DOCP-COWDI-v1.1.md) | Superseded | Thay bằng DOCP-COWDI-v2.0 (2026-11-28) |
+| Sơ đồ cơ sở dữ liệu v2.2 (12 trang) | [superseded/ERD-COWDI-v2.2.drawio](../_archive/superseded/ERD-COWDI-v2.2.drawio) | Superseded bởi ERD v3.1 | Thay bằng ERD-COWDI-v3.1 (2026-11-30) |
 | SCMP v0.1 (khung rỗng) | [superseded/SCMP-COWDI-v0.1.md](../_archive/superseded/SCMP-COWDI-v0.1.md) | Superseded | Thay bằng SCMP-COWDI-v1.0 |
 | STP v0.1 (khung rỗng) | [superseded/STP-COWDI-v0.1.md](../_archive/superseded/STP-COWDI-v0.1.md) | Superseded | Thay bằng STP-COWDI-v1.0 |
 | Kinh tế & Chiến đấu v2.0 | [obsolete/SDD-ECONOMY-BATTLE-v2.0.md](../_archive/obsolete/SDD-ECONOMY-BATTLE-v2.0.md) | Obsolete | Thay bằng v2.1 |
