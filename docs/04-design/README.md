@@ -40,3 +40,4 @@ Chuẩn: IEEE 1016-2009. Mẫu: [SDD](../templates/SDD-TEMPLATE.md), [Feature de
 | SDD | Duel kiểu Pokémon bản đầu | [SDD-DUEL-BATTLE-v1.0.md](SDD-DUEL-BATTLE-v1.0.md) | ARENA | 1.0 | Superseded một phần (công thức trận) |
 | SDD | Gửi trứng pet cho bạn (Invite) | [SDD-INVITE-v1.0.md](SDD-INVITE-v1.0.md) | FRIENDS | 1.0 | Approved |
 | SDD | Chia sẻ không làm phiền | [SDD-SHARE-v1.0.md](SDD-SHARE-v1.0.md) | FRIENDS | 1.0 | Approved |
+| SDD | **Tiện ích trình duyệt Cowdi Dict: dịch nhanh kiểu DDict, Mẹo nhớ Cowdi & đồng bộ Sổ từ** | [SDD-COWDI-DICT-v1.0.md](SDD-COWDI-DICT-v1.0.md) | FLASHCARD, PLATFORM | 1.0 | Approved |

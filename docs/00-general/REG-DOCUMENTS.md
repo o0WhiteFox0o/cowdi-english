@@ -101,6 +101,7 @@
 | SDD | Duel kiểu Pokémon bản đầu | [SDD-DUEL-BATTLE-v1.0.md](../04-design/SDD-DUEL-BATTLE-v1.0.md) | ARENA | 1.0 | Superseded một phần (công thức trận) | DUEL-BATTLE-DESIGN.md |
 | SDD | Gửi trứng pet cho bạn (Invite) | [SDD-INVITE-v1.0.md](../04-design/SDD-INVITE-v1.0.md) | FRIENDS | 1.0 | Approved | INVITE-FEATURE-DESIGN.md |
 | SDD | Chia sẻ không làm phiền | [SDD-SHARE-v1.0.md](../04-design/SDD-SHARE-v1.0.md) | FRIENDS | 1.0 | Approved | SHARE-FEATURE-DESIGN.md |
+| SDD | **Tiện ích trình duyệt Cowdi Dict: dịch nhanh kiểu DDict, Mẹo nhớ Cowdi & đồng bộ Sổ từ** | [SDD-COWDI-DICT-v1.0.md](../04-design/SDD-COWDI-DICT-v1.0.md) | FLASHCARD, PLATFORM | 1.0 | Approved | — |
 
 ## 05 — Triển khai: quy chuẩn, hướng dẫn, kế hoạch (ISO/IEC/IEEE 12207 · 26514)
 
@@ -112,6 +113,7 @@
 | GDE | Triển khai & dùng PWA | [GDE-PWA-v1.0.md](../05-implementation/GDE-PWA-v1.0.md) | OPS | 1.0 | Approved | PWA-GUIDE.md |
 | GDE | **Rà soát & phát hiện lỗi hệ thống trước khi deploy** | [GDE-SYSTEM-AUDIT-BUGS-v1.0.md](../05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | PLATFORM | 1.0 | Approved | — |
 | GDE | Hệ thống từ vựng | [GDE-VOCABULARY-v1.0.md](../05-implementation/GDE-VOCABULARY-v1.0.md) | FLASHCARD | 1.0 | Approved | VOCABULARY.md |
+| GDE | **Xuất bản Cowdi Dict lên Chrome Web Store & Edge Add-ons** | [GDE-COWDI-DICT-PUBLISH-v1.0.md](../05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md) | PLATFORM, FLASHCARD | 1.0 | Approved | — |
 | GDE | **Cách dùng trang admin chỉnh động tác pet `/admin/pet-motion`** | [GDE-PET-MOTION-ADMIN.md](../05-implementation/GDE-PET-MOTION-ADMIN.md) | PET | sống | Approved | docs/HUONG-DAN-CHINH-DONG-TAC-PET.md |
 | GDE | Cấu trúc ảnh pet WebP & danh mục 22 pet | [GDE-PET-IMAGES-v1.0.md](../05-implementation/GDE-PET-IMAGES-v1.0.md) | PET, ART | 1.0 | Superseded một phần bởi STD-ART-STYLE-v1.1 | PET-IMAGE-GUIDE.md |
 | REG | Danh mục tài nguyên hình ảnh | [REG-IMAGE-CATALOG.md](../05-implementation/REG-IMAGE-CATALOG.md) | ART | sống | Approved | IMAGE_CATALOG.md |

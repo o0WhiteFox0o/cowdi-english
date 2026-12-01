@@ -9,6 +9,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
 import StudyJournalCard from './StudyJournalCard';
+import SavedWebWordsCard from './SavedWebWordsCard';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
 
@@ -620,6 +621,9 @@ export default function ReviewPage() {
 
       {/* Nhật ký học tập */}
       <StudyJournalCard />
+
+      {/* Sổ từ lưu khi đọc Web từ tiện ích Cowdi Dict */}
+      <SavedWebWordsCard onSpeak={speakWord} />
 
       
       {/* Trading Cards Grid matching Image 1 */}

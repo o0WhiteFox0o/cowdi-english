@@ -62,6 +62,16 @@ export function AuthProvider({ children }) {
     return () => { active = false; };
   }, [token]);
 
+  // Gắn địa chỉ API lên dataset của <html> để tiện ích Cowdi Dict đồng bộ không phụ thuộc ID cứng
+  useEffect(() => {
+    try {
+      document.documentElement.dataset.cowdiApi = API;
+      window.dispatchEvent(new CustomEvent('cowdi:auth-sync'));
+    } catch {
+      // ignore
+    }
+  }, [token]);
+
   // Kết nối Socket.IO khi đã đăng nhập; ngắt khi logout hoặc token đổi
   useEffect(() => {
     if (token) {

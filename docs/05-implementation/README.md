@@ -16,6 +16,7 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | GDE | Triển khai & dùng PWA | [GDE-PWA-v1.0.md](GDE-PWA-v1.0.md) | OPS | 1.0 | Approved |
 | GDE | **Rà soát & phát hiện lỗi hệ thống trước khi deploy** | [GDE-SYSTEM-AUDIT-BUGS-v1.0.md](GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | PLATFORM | 1.0 | Approved |
 | GDE | Hệ thống từ vựng | [GDE-VOCABULARY-v1.0.md](GDE-VOCABULARY-v1.0.md) | FLASHCARD | 1.0 | Approved |
+| GDE | **Xuất bản Cowdi Dict lên Chrome Web Store & Edge Add-ons** | [GDE-COWDI-DICT-PUBLISH-v1.0.md](GDE-COWDI-DICT-PUBLISH-v1.0.md) | PLATFORM, FLASHCARD | 1.0 | Approved |
 | GDE | **Cách dùng trang admin chỉnh động tác pet `/admin/pet-motion`** | [GDE-PET-MOTION-ADMIN.md](GDE-PET-MOTION-ADMIN.md) | PET | sống | Approved |
 | GDE | Cấu trúc ảnh pet WebP & danh mục 22 pet | [GDE-PET-IMAGES-v1.0.md](GDE-PET-IMAGES-v1.0.md) | PET, ART | 1.0 | Superseded một phần bởi STD-ART-STYLE-v1.1 |
 | REG | Danh mục tài nguyên hình ảnh | [REG-IMAGE-CATALOG.md](REG-IMAGE-CATALOG.md) | ART | sống | Approved |
