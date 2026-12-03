@@ -30,12 +30,12 @@ const ALL_PIC_STEPS = [
 ];
 
 const DEFAULT_INSTRUCTIONS = {
-  look:      'Chạm vào hình để nghe nhé!',
-  listen:    'Nghe và chọn đúng hình.',
-  match:     'Chọn chữ rồi chạm đúng hình.',
-  pattern:   'Chọn từ đúng với hình nhé!',
-  repeat:    'Nói theo Cowdi nào!',
-  challenge: 'Thử thách: đúng 4 câu là qua!',
+  look:      'Bạn hãy chạm vào hình để nghe.',
+  listen:    'Bạn hãy nghe và chọn đúng hình.',
+  match:     'Bạn hãy chọn chữ rồi chạm đúng hình.',
+  pattern:   'Bạn hãy chọn từ đúng với hình.',
+  repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+  challenge: 'Bạn hãy trả lời đúng bốn câu.',
 };
 
 export default function PictureLesson({

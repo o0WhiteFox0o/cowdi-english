@@ -47,7 +47,8 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | STD | **Chuẩn nội dung bài học 3 cấp** | [content/STD-LESSON-CONTENT-v1.0.md](content/STD-LESSON-CONTENT-v1.0.md) | LESSON | 1.0 | Approved |
 | STD | **Chuẩn chất lượng câu hỏi trắc nghiệm** (5 luật cứng, 14 mã kiểm tra) | [content/STD-QUESTION-QUALITY-v1.0.md](content/STD-QUESTION-QUALITY-v1.0.md) | QUESTION | 1.0 | Approved |
 | STD | Chuẩn văn phong lời dẫn & hội thoại Mở ải (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved (bổ sung bởi STD-STORY-VOICE v1.1) |
-| STD | **Chuẩn giọng văn câu dẫn truyện Mùa 2 (V1–V9) & mô hình dàn NPC quản lý động (`npc_cast`)** | [content/STD-STORY-VOICE-v1.1.md](content/STD-STORY-VOICE-v1.1.md) | STORY | 1.1 | Approved |
+| STD | Chuẩn giọng văn câu dẫn truyện v1.1 & mô hình dàn NPC quản lý động (`npc_cast`) | [content/STD-STORY-VOICE-v1.1.md](content/STD-STORY-VOICE-v1.1.md) | STORY | 1.1 | Superseded bởi v2.0 (giữ mục 4 NPC) |
+| STD | **Chuẩn giọng văn sách giáo khoa tiểu học cho lời dẫn truyện (`STD-STORY-VOICE v2.0`)** | [content/STD-STORY-VOICE-v2.0.md](content/STD-STORY-VOICE-v2.0.md) | STORY | 2.0 | Approved |
 | PROMPT | Giao AI rà soát câu hỏi | [content/PROMPT-QUESTION-QA.md](content/PROMPT-QUESTION-QA.md) | QUESTION | 1.0 | Approved |
 | PROMPT | Giao AI soạn / nâng cấp bài học | [content/PROMPT-LESSON-CONTENT.md](content/PROMPT-LESSON-CONTENT.md) | LESSON | sống | Approved |
 | GDE | Đối chiếu bài v2 với UI hiện tại & 10 việc sửa UI `U1–U10` | [content/GDE-LESSON-UI-MAPPING.md](content/GDE-LESSON-UI-MAPPING.md) | LESSON | sống | Approved |

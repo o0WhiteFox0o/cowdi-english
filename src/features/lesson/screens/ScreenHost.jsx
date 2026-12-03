@@ -16,7 +16,7 @@ import PetStage from '../../../pet-director/PetStage';
 import { ScreenPetGuideContext } from './friendly/FriendlyFrame';
 import { speakWord } from '../../../utils/speech';
 import { SCREEN_CONFIG } from '../../../data/config/screens';
-import { hashString } from './seededRandom';
+import { createRng, hashString } from './seededRandom';
 import { mixLesson, computeMiddleOrder } from './mixer';
 import { pictureToScreenLesson, isPictureLesson } from './pictureAdapter';
 import { getScreen } from './registry';
@@ -54,12 +54,12 @@ async function fetchScreenIntrosForRegion(region) {
   }
 }
 
-function buildItemsForSlot(slot, lesson) {
+function buildItemsForSlot(slot, lesson, rng) {
   switch (slot) {
     case 'listen': return listenItems(lesson);
     case 'speak':  return speakItems(lesson);
     case 'write':  return writeItems(lesson, 4);
-    case 'boss':   return bossItems(lesson);
+    case 'boss':   return bossItems(lesson, rng);
     default:       return [];
   }
 }
@@ -281,7 +281,7 @@ export default function ScreenHost({
   const currentEntry = screens[session.currentIndex] || null;
   const currentMeta = currentEntry ? getScreen(currentEntry.code) : null;
 
-  // Biến nội suy cho câu dẫn ({npc}, {region}, {word1}, {word2})
+  // Biến nội suy cho câu dẫn ({npc}, {region}, {pet}, {word1}, {word2})
   const introVars = useMemo(() => {
     const npcId = lesson?.story?.npc || REGIONS[region]?.humanHost || 'ong_tu';
     const npcName = HUMAN_CAST[npcId]?.nameVi || REGIONS[region]?.nameVi || 'ông Tư';
@@ -289,10 +289,11 @@ export default function ScreenHost({
     return {
       npc: npcName,
       region: REGIONS[region]?.nameVi || 'Bến Đò Ông Tư',
+      pet: activePet?.customName || 'Cowdi',
       word1: vocab[0]?.word || '',
       word2: vocab[1]?.word || '',
     };
-  }, [lesson?.story?.npc, lesson?.vocabulary, region]);
+  }, [lesson?.story?.npc, lesson?.vocabulary, region, activePet?.customName]);
 
   // Câu dẫn Mở ải (OPEN) khi bài chưa có story.introVi
   const openIntro = useMemo(() => {
@@ -337,19 +338,25 @@ export default function ScreenHost({
     setIntroEnLine('');
   }, [phase, currentEntry, lesson, regionIntros, region, userData?.recentIntros, introVars, activePet?.customName, session.seed, session.currentIndex, dispatch]);
 
-  // Khách quen (Q8, §5) — chốt cho ải hiện tại
+  // A3: Khách quen (Q8, §5) — chốt bất biến theo (session.seed, session.currentIndex).
+  // Cố ý đọc userData qua ref để khi bé trả lời đúng làm đổi wordProgress giữa màn,
+  // danh sách guestWords không bị tính lại gây nhảy/lệch câu hỏi đang chơi.
+  const guestUserDataRef = useRef(userData);
+  guestUserDataRef.current = userData;
   const guestWords = useMemo(() => {
     if (sandbox) return [];
+    const ud = guestUserDataRef.current;
     return pickGuestWords({
       currentLesson: lesson,
       allLessons: pathLessons,
-      completedLessons: userData?.completedLessons || [],
-      wordProgress: userData?.wordProgress || {},
+      completedLessons: ud?.completedLessons || [],
+      wordProgress: ud?.wordProgress || {},
       rules,
       screenItemCount: 8,
       maxGuests: 3,
     });
-  }, [sandbox, lesson, pathLessons, userData?.completedLessons, userData?.wordProgress, rules]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sandbox, lesson?.id, pathLessons, rules, session.seed, session.currentIndex]);
 
   useEffect(() => {
     const dlg = exitDialogRef.current;
@@ -387,8 +394,9 @@ export default function ScreenHost({
 
   const currentItems = useMemo(() => {
     if (!currentEntry) return [];
-    return buildItemsForSlot(currentEntry.slot, lesson);
-  }, [currentEntry, lesson]);
+    const slotRng = createRng((Number(session.seed) || 0) + (Number(session.currentIndex) || 0) * 101);
+    return buildItemsForSlot(currentEntry.slot, lesson, slotRng);
+  }, [currentEntry, lesson, session.seed, session.currentIndex]);
 
   const handleStartFromStageIntro = useCallback(() => {
     // 1 chạm vận hành mở khoá audio cho toàn ải (P10)
@@ -571,7 +579,7 @@ export default function ScreenHost({
   );
   const landmarkName = resolvedStory.landmarkName || '';
   const afterVi = resolvedStory.afterVi || '';
-  const bossTitle = resolvedStory.boss ? `Boss: Legendary ${resolvedStory.boss.name}` : '';
+  const bossTitle = resolvedStory.boss ? `Boss: ${resolvedStory.boss.name}` : '';
 
   const ActiveComponent = currentMeta?.Component || null;
   const currentTitle = currentEntry

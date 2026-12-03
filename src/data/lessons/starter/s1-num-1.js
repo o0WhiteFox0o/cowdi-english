@@ -28,13 +28,18 @@ export const S1_NUM_1_LESSON = {
     sceneBrief: 'Cowdi giơ năm ngón tay đếm năm quả táo đầy màu sắc trên nền sáng, không có chữ.',
   },
 
+  story: {
+    intro_vi: 'Trên bàn gỗ có một rổ táo chín đỏ. Bạn hãy cùng bé {mai} đếm từ một đến năm.',
+    dialogue: { speaker_id: 'mai', text_en: 'One, two, three, four, five.' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào số để nghe nhé!',
-    listen:    'Nghe và chọn đúng số.',
-    match:     'Kéo chữ vào đúng số.',
-    pattern:   'Chọn số để hoàn thành câu.',
-    repeat:    'Đếm theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào số để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng số.',
+    match:     'Bạn hãy ghép chữ vào đúng số.',
+    pattern:   'Bạn hãy chọn số điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi đếm theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Giơ 1 đến 5 ngón tay bất kỳ và để con đếm nhanh "one, two, three, four, five".',

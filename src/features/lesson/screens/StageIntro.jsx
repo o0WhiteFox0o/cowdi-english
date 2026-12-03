@@ -215,11 +215,11 @@ export default function StageIntro({
   const stageChipText = `Ải ${stageNumber}/${stageTotal} · ${sceneDisplayName}`;
   const cols = Math.min(6, Math.max(3, screens.length || 6));
 
-  // Dòng mô tả trên thẻ Boss theo đúng ải đang xem
+  // Dòng mô tả trên thẻ Boss theo đúng ải đang xem (không trộn chữ Anh "Legendary" vào câu Việt — G6, B3)
   const bossTitleLine = regionBoss
     ? (isFinalStage
-        ? `Legendary ${regionBoss.name}`
-        : `Legendary ${regionBoss.name} chờ ở cuối vùng`)
+        ? `Boss: ${regionBoss.name}`
+        : `${regionBoss.name} chờ ở cuối vùng`)
     : (isFinalStage
         ? `Boss vùng ${regionInfo.nameVi}`
         : `Boss vùng ${regionInfo.nameVi} chờ ở cuối vùng`);

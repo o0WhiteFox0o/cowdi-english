@@ -17,6 +17,11 @@ export default function T07Quiz({ items = [], rules, onEvent, onDone, muted, pla
   const [wrongAnswers, setWrongAnswers] = useState([]);
   const [correctAnim, setCorrectAnim] = useState(false);
   const [wrongAnim, setWrongAnim] = useState(false);
+  const advancingRef = useRef(false);
+
+  useEffect(() => {
+    advancingRef.current = false;
+  }, [qIndex]);
 
   const q = items[qIndex];
   const isListeningQ = Boolean(q?.audioText);
@@ -96,6 +101,8 @@ export default function T07Quiz({ items = [], rules, onEvent, onDone, muted, pla
   };
 
   const handleNext = () => {
+    if (answered === null || advancingRef.current) return;
+    advancingRef.current = true;
     stopSpeaking();
     if (qIndex + 1 < items.length) {
       setQIndex((i) => i + 1);

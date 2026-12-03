@@ -14,27 +14,27 @@ import {
 
 const toWordId = (w) => String(w || '').trim().toLowerCase();
 
-export function shuffleArray(arr) {
+export function shuffleArray(arr, rng = Math.random) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
 }
 
 /** Sinh câu tự động từ vocabulary và grammar của một bài học. */
-export function generateAutoQuestions(lesson) {
+export function generateAutoQuestions(lesson, { rng = Math.random } = {}) {
   const vocab = lesson?.vocabulary || [];
   const questions = [];
 
   // Type 1: Word → Meaning
   for (const v of vocab) {
-    const distractors = shuffleArray(vocab.filter((w) => w.word !== v.word && w.meaning !== v.meaning))
+    const distractors = shuffleArray(vocab.filter((w) => w.word !== v.word && w.meaning !== v.meaning), rng)
       .slice(0, 3)
       .map((w) => w.meaning);
     if (distractors.length < 3) continue;
-    const options = shuffleArray([v.meaning, ...distractors]);
+    const options = shuffleArray([v.meaning, ...distractors], rng);
     questions.push({
       question: `"${v.word}" nghĩa là:`,
       options,
@@ -46,11 +46,11 @@ export function generateAutoQuestions(lesson) {
 
   // Type 2: Meaning → Word
   for (const v of vocab) {
-    const distractors = shuffleArray(vocab.filter((w) => w.word !== v.word))
+    const distractors = shuffleArray(vocab.filter((w) => w.word !== v.word), rng)
       .slice(0, 3)
       .map((w) => w.word);
     if (distractors.length < 3) continue;
-    const options = shuffleArray([v.word, ...distractors]);
+    const options = shuffleArray([v.word, ...distractors], rng);
     questions.push({
       question: `Từ nào có nghĩa "${v.meaning}"?`,
       options,
@@ -70,19 +70,20 @@ export function generateAutoQuestions(lesson) {
             .map((w, i) => ({ w: w.replace(/[.,!?;:'"]/g, ''), i }))
             .filter((c) => c.i > 0 && c.i < words.length - 1 && c.w.length >= 3);
           if (candidates.length > 0) {
-            const pick = candidates[Math.floor(Math.random() * candidates.length)];
+            const pick = candidates[Math.floor(rng() * candidates.length)];
             const blank = words.map((w, i) => (i === pick.i ? '___' : w)).join(' ');
             const otherWords = shuffleArray(
-              words.filter((_, i) => i !== pick.i && _.replace(/[.,!?;:'"]/g, '').length >= 3)
+              words.filter((_, i) => i !== pick.i && _.replace(/[.,!?;:'"]/g, '').length >= 3),
+              rng,
             ).slice(0, 2);
             const vocabDistractor = vocab.length > 0
-              ? vocab[Math.floor(Math.random() * vocab.length)].word.toLowerCase()
+              ? vocab[Math.floor(rng() * vocab.length)].word.toLowerCase()
               : 'something';
             const distractors = [...new Set([...otherWords.map((w) => w.replace(/[.,!?;:'"]/g, '')), vocabDistractor])]
               .filter((d) => d.toLowerCase() !== pick.w.toLowerCase())
               .slice(0, 3);
             if (distractors.length >= 3) {
-              const options = shuffleArray([pick.w, ...distractors.slice(0, 3)]);
+              const options = shuffleArray([pick.w, ...distractors.slice(0, 3)], rng);
               questions.push({
                 question: `Điền vào chỗ trống: "${blank}"`,
                 options,
@@ -104,14 +105,14 @@ export function generateAutoQuestions(lesson) {
  * — U2: nếu bài là contentVersion === 2, dùng TOÀN BỘ lesson.quiz (xáo), chỉ bù câu tự sinh nếu < 10.
  * — Bài cũ: trộn câu tự sinh + tối đa 3 câu gốc, lấy 10 câu.
  */
-export function generateQuizFromLesson(lesson) {
+export function generateQuizFromLesson(lesson, { rng = Math.random } = {}) {
   const original = (lesson?.quiz || []).map((q) => ({ ...q, _type: 'original' }));
 
   if (lesson?.contentVersion === 2 && original.length > 0) {
-    const picked = shuffleArray(original);
+    const picked = shuffleArray(original, rng);
     if (picked.length < 10) {
       const seen = new Set(picked.map((q) => q.question));
-      for (const q of shuffleArray(generateAutoQuestions(lesson))) {
+      for (const q of shuffleArray(generateAutoQuestions(lesson, { rng }), rng)) {
         if (picked.length >= 10) break;
         if (!seen.has(q.question)) {
           seen.add(q.question);
@@ -119,13 +120,13 @@ export function generateQuizFromLesson(lesson) {
         }
       }
     }
-    return shuffleArray(picked);
+    return shuffleArray(picked, rng);
   }
 
-  const questions = [...generateAutoQuestions(lesson), ...original];
+  const questions = [...generateAutoQuestions(lesson, { rng }), ...original];
 
   const byType = {};
-  for (const q of shuffleArray(questions)) {
+  for (const q of shuffleArray(questions, rng)) {
     const t = q._type;
     if (!byType[t]) byType[t] = [];
     byType[t].push(q);
@@ -139,7 +140,7 @@ export function generateQuizFromLesson(lesson) {
   }
 
   const selectedSet = new Set(selected);
-  for (const q of shuffleArray(questions)) {
+  for (const q of shuffleArray(questions, rng)) {
     if (selected.length >= 10) break;
     if (!selectedSet.has(q)) {
       selected.push(q);
@@ -147,7 +148,7 @@ export function generateQuizFromLesson(lesson) {
     }
   }
 
-  return shuffleArray(selected).slice(0, Math.max(10, (lesson?.quiz || []).length));
+  return shuffleArray(selected, rng).slice(0, Math.max(10, (lesson?.quiz || []).length));
 }
 
 export const CATEGORY_PROMPTS = {

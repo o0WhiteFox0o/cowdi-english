@@ -29,13 +29,18 @@ export const S1_WILD_LESSON = {
     sceneBrief: 'Cowdi đội mũ thám hiểm cầm ống nhòm đứng trong công viên thú dễ thương với sư tử, hổ, voi, khỉ, gấu và rắn vui vẻ, không có chữ.',
   },
 
+  story: {
+    intro_vi: 'Foxie dẫn cả nhóm xem tranh các loài thú rừng xanh. Bạn hãy học tên từng loài thú.',
+    dialogue: { speaker_id: 'foxie', text_en: 'Many animals live in forests.' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng hình.',
-    match:     'Kéo chữ vào đúng hình.',
-    pattern:   'Chọn hình để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào hình để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng hình.',
+    match:     'Bạn hãy ghép chữ vào đúng hình.',
+    pattern:   'Bạn hãy chọn hình điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Khi đi thảo cầm viên hoặc xem phim hoạt hình, khuyến khích con nói "Look at the elephant!" hoặc "Look at the monkey!".',

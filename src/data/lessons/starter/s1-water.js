@@ -29,13 +29,18 @@ export const S1_WATER_LESSON = {
     sceneBrief: 'Cowdi đeo kính lặn vui vẻ bên bờ biển trong xanh có ếch, rùa, cua, tôm, cá mập thân thiện và cá voi phun nước, không có chữ.',
   },
 
+  story: {
+    intro_vi: 'Mặt nước trong xanh dưới tán tràm có nhiều loài bơi lội. Bạn hãy gọi tên các con vật.',
+    dialogue: { speaker_id: 'lan', text_en: 'Fish swim in clear water.' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng hình.',
-    match:     'Kéo chữ vào đúng hình.',
-    pattern:   'Chọn hình để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào hình để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng hình.',
+    match:     'Bạn hãy ghép chữ vào đúng hình.',
+    pattern:   'Bạn hãy chọn hình điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Hỏi con "Can a turtle swim?" hoặc "Can a frog swim?" để con luyện trả lời "Yes!" cùng tiếng Anh.',

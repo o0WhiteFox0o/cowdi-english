@@ -741,6 +741,27 @@ export default function LessonDetailPage() {
     };
   }, [lesson, access.locked, quizMode, qIndex, finished, quiz, speakWord, defaultTtsRate]);
 
+  // A1: Memo hoá bài picture & probeMix TRƯỚC mọi lệnh return sớm; đọc lastMix qua ref để không tạo lại lesson giữa màn
+  const lastMixRef = useRef(userData?.lastMix || {});
+  lastMixRef.current = userData?.lastMix || {};
+
+  const adaptedPictureLesson = useMemo(
+    () => (lesson?.format === 'picture' ? pictureToScreenLesson(lesson) : null),
+    [lesson],
+  );
+
+  const pictureProbeMix = useMemo(() => {
+    if (!adaptedPictureLesson) return null;
+    return mixLesson({
+      lesson: adaptedPictureLesson,
+      group: 'beginner',
+      lastMix: lastMixRef.current,
+      config: screenConfig,
+      isTester: isScreenTester,
+      seed: hashString(`stage:${adaptedPictureLesson.id}`),
+    });
+  }, [adaptedPictureLesson, screenConfig, isScreenTester]);
+
   if (!lesson) {
     return (
       <div className="text-center py-5">
@@ -2234,18 +2255,9 @@ export default function LessonDetailPage() {
 
   if (isScreenSystemEnabled()) {
     if (lesson.format === 'picture') {
-      const adapted = pictureToScreenLesson(lesson);
-      const probeMix = mixLesson({
-        lesson: adapted,
-        group: 'beginner',
-        lastMix: userData?.lastMix || {},
-        config: screenConfig,
-        isTester: isScreenTester,
-        seed: hashString(`stage:${lesson.id}`),
-      });
-      if (canUseMixedScreensForPicture(probeMix)) {
+      if (adaptedPictureLesson && canUseMixedScreensForPicture(pictureProbeMix)) {
         useScreenSystem = true;
-        screenHostLesson = adapted;
+        screenHostLesson = adaptedPictureLesson;
         screenHostGroup = 'beginner';
       }
     } else if (group.id !== 'beginner') {

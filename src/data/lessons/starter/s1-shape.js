@@ -29,13 +29,18 @@ export const S1_SHAPE_LESSON = {
     sceneBrief: 'Cowdi chơi xếp khối gỗ gồm hình tròn, vuông, tam giác, ngôi sao, trái tim và chữ nhật trên thảm sáng, không có chữ.',
   },
 
+  story: {
+    intro_vi: 'Trên bàn học ở chòi rẫy có các khối gỗ nhỏ. Bạn hãy nhận biết từng hình khối.',
+    dialogue: { speaker_id: 'minh', text_en: 'This is a round circle.' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng hình.',
-    match:     'Kéo chữ vào đúng hình.',
-    pattern:   'Chọn hình để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào hình để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng hình.',
+    match:     'Bạn hãy ghép chữ vào đúng hình.',
+    pattern:   'Bạn hãy chọn hình điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Cùng con vẽ hình lên giấy và đoán nhanh: "Is it a circle or a star?" để con nhớ hình thật tự nhiên.',

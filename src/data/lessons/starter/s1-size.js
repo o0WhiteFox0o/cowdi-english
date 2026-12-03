@@ -29,13 +29,18 @@ export const S1_SIZE_LESSON = {
     sceneBrief: 'Cowdi vui đùa ngoài công viên cạnh một chú voi to, kiến nhỏ, ốc sên chậm và chú báo chạy nhanh, nền sáng, không có chữ.',
   },
 
+  story: {
+    intro_vi: 'Hai luống cây trên rẫy có cây cao và cây thấp. Bạn hãy học các từ chỉ đặc điểm.',
+    dialogue: { speaker_id: 'paddy', text_en: 'Some trees are very tall.' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng hình.',
-    match:     'Kéo chữ vào đúng hình.',
-    pattern:   'Chọn hình để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào hình để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng hình.',
+    match:     'Bạn hãy ghép chữ vào đúng hình.',
+    pattern:   'Bạn hãy chọn hình điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Dùng hai tay dang rộng khi nói "big", chụm nhỏ khi nói "small" để con học qua vận động cơ thể.',

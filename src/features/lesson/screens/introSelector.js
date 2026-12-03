@@ -3,16 +3,18 @@
  */
 
 import { mulberry32 } from './seededRandom.js';
+import { fillCast } from '../../../../shared/human-cast.js';
 
 const VAR_RE = /\{(\w+)\}/g;
 
 export function interpolateIntro(template, vars = {}) {
   if (!template) return null;
-  const needed = [...template.matchAll(VAR_RE)].map((m) => m[1]);
+  const resolved = fillCast(template);
+  const needed = [...resolved.matchAll(VAR_RE)].map((m) => m[1]);
   for (const k of needed) {
     if (vars[k] == null || String(vars[k]).trim() === '') return null;
   }
-  return template.replace(VAR_RE, (_, k) => String(vars[k]).trim());
+  return resolved.replace(VAR_RE, (_, k) => String(vars[k]).trim());
 }
 
 /**

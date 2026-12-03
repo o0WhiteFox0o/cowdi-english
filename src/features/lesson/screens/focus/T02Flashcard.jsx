@@ -1,4 +1,4 @@
-import { useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Flashcard from '../../../../components/learn/Flashcard';
 import {
   orderCards,
@@ -18,11 +18,20 @@ export default function T02Flashcard({ lesson, rules, onEvent, onDone, muted, ex
   const wordProgress = extra?.wordProgress || {};
   const ttsRate = rules?.ttsRate ?? 0.85;
 
-  const cards = useMemo(() => {
+  // A6: Xếp thứ tự bộ thẻ MỘT LẦN khi vào màn (không xếp lại giữa chừng khi wordProgress đổi)
+  const [cards, setCards] = useState(() => {
     const vocab = lesson?.vocabulary || [];
-    if (!vocab.length) return [];
-    return orderCards(vocab, wordProgress, rules);
-  }, [lesson?.vocabulary, wordProgress, rules]);
+    return vocab.length ? orderCards(vocab, wordProgress, rules) : [];
+  });
+  const prevLessonIdRef = useRef(lesson?.id);
+  useEffect(() => {
+    if (prevLessonIdRef.current !== lesson?.id) {
+      prevLessonIdRef.current = lesson?.id;
+      const vocab = lesson?.vocabulary || [];
+      setCards(vocab.length ? orderCards(vocab, wordProgress, rules) : []);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson?.id]);
 
   const handleEncounter = useCallback((cardObj) => {
     const wid = getWordId(cardObj);
