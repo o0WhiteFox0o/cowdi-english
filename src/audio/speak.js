@@ -28,11 +28,38 @@ export function getVoices() {
   try { return synth().getVoices() || []; } catch { return []; }
 }
 
+const normLang = (l) => String(l || '').toLowerCase().replace('_', '-'); // Android có thể trả 'vi_VN'
+
 /** Máy có giọng của ngôn ngữ `lang` ('en' | 'vi' | 'en-US'…) không. */
 export function hasVoice(lang) {
-  const prefix = String(lang || '').toLowerCase().slice(0, 2);
+  const prefix = normLang(lang).slice(0, 2);
   if (!prefix) return false;
-  return getVoices().some((v) => v?.lang && v.lang.toLowerCase().startsWith(prefix));
+  return getVoices().some((v) => v?.lang && normLang(v.lang).startsWith(prefix));
+}
+
+/**
+ * Chọn giọng cho ngôn ngữ không phải tiếng Anh (V4/F2: tiếng Việt).
+ * @returns {SpeechSynthesisVoice|null|undefined}
+ *   giọng tìm được · null = danh sách giọng đã nạp mà KHÔNG có giọng này (không đọc, tránh giọng Tây đọc tiếng Việt)
+ *   · undefined = danh sách giọng chưa nạp (Chrome nạp bất đồng bộ) → để trình duyệt tự chọn theo lang
+ */
+export function pickVoice(bcp) {
+  const voices = getVoices();
+  if (!voices.length) return undefined;
+  const want = normLang(bcp);
+  const prefix = want.slice(0, 2);
+  return voices.find((v) => normLang(v?.lang) === want)
+    || voices.find((v) => normLang(v?.lang).startsWith(prefix))
+    || null;
+}
+
+/** Tiếng Anh giữ hành vi cũ (chỉ đặt lang). Ngôn ngữ khác: đặt giọng cụ thể. false = không đọc được. */
+function applyVoice(u, bcp) {
+  if (normLang(bcp).startsWith('en')) return true;
+  const v = pickVoice(bcp);
+  if (v === null) return false;
+  if (v) u.voice = v;
+  return true;
 }
 
 /** Đăng ký nghe trình duyệt nạp xong danh sách giọng (bất đồng bộ). Trả hàm huỷ. */
@@ -122,8 +149,13 @@ export function speak(text, opts = {}) {
   }
   if (lang === 'auto') return speakAuto(clean, { rate, onStart, onEnd, eagerStart });
 
-  token += 1;
   const bcp = LANG_BCP[lang] || lang;
+  // Máy không có giọng tiếng Việt → không đọc (F2), thay vì giọng Tây đọc tiếng Việt
+  if (!normLang(bcp).startsWith('en') && pickVoice(bcp) === null) {
+    onEnd?.();
+    return Promise.resolve('none');
+  }
+  token += 1;
 
   return new Promise((resolve, reject) => {
     let settled = false;
@@ -149,6 +181,7 @@ export function speak(text, opts = {}) {
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = bcp;
       u.rate = rate;
+      applyVoice(u, bcp);
       u.onstart = () => {
         started = true;
         if (startWatchdog) { clearTimeout(startWatchdog); startWatchdog = null; }
@@ -189,6 +222,7 @@ function speakAuto(clean, { rate, onStart, onEnd, eagerStart }) {
   const queue = splitByLanguage(clean);
   return new Promise((resolve) => {
     let ended = false;
+    let startedOnce = false;
     const end = () => {
       if (ended) return;
       ended = true;
@@ -205,7 +239,10 @@ function speakAuto(clean, { rate, onStart, onEnd, eagerStart }) {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = lang;
         u.rate = rate;
-        if (i === 0 && !eagerStart) u.onstart = () => onStart?.();
+        // Đoạn tiếng Việt mà máy không có giọng Việt → bỏ qua đoạn đó, đọc tiếp đoạn sau
+        if (!applyVoice(u, lang)) { next(i + 1); return; }
+        if (!startedOnce && !eagerStart) u.onstart = () => onStart?.();
+        startedOnce = true;
         u.onend = () => next(i + 1);
         u.onerror = () => next(i + 1);
         currentUtterance = u;

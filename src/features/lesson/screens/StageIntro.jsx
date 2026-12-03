@@ -7,6 +7,7 @@ import { REGIONS, REGION_COLOR, getRegionVariant, getRegionImageUrl } from '../.
 import { HUMAN_CAST } from '../../../../shared/human-cast';
 import { getScreenTitle } from '../../../../shared/screen-scenarios';
 import { speakWord } from '../../../utils/speech';
+import { useCanSpeak } from '../../../audio/useCanSpeak';
 import { resolveImage } from '../../../utils/imageOverrides';
 import { getStoryPetImage, getHumanNpcImage, isStorySeen, markStorySeen } from '../story/petImage';
 import { resolveLessonStory } from '../story/resolveStory';
@@ -94,6 +95,8 @@ export default function StageIntro({
   const [narratorFailed, setNarratorFailed] = useState(false);
   const [companionFailed, setCompanionFailed] = useState(false);
   const [bossImgFailed, setBossImgFailed] = useState(false);
+  // Máy không có giọng vi-VN → ẩn loa lời dẫn (tránh giọng Tây đọc tiếng Việt)
+  const canSpeakVi = useCanSpeak('vi');
 
   const regionInfo = REGIONS[region] || REGIONS.BD;
   const regionColor = REGION_COLOR[region] || REGION_COLOR.BD;
@@ -309,7 +312,7 @@ export default function StageIntro({
       {introVi && (
         <section className="si-intro-box" aria-label="Lời dẫn truyện">
           <p className="si-intro-text">{introVi}</p>
-          <button
+          {canSpeakVi && <button
             type="button"
             className="si-speak-btn si-speak-btn--vi"
             aria-label="Nghe lời dẫn tiếng Việt"
@@ -317,7 +320,7 @@ export default function StageIntro({
             onClick={() => speakWord(introVi, { rate: 0.92, lang: 'vi-VN' }).catch(() => {})}
           >
             <Icon name="sound" size={14} />
-          </button>
+          </button>}
         </section>
       )}
 

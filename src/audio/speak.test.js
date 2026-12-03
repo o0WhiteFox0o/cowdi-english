@@ -95,6 +95,39 @@ test('splitByLanguage: gom đoạn cùng ngôn ngữ, bỏ đoạn chỉ có d�
   assert.deepEqual(splitByLanguage('...'), []);
 });
 
+test('tiếng Việt: chọn giọng vi; máy có giọng nhưng không có vi → không đọc ("none")', async () => {
+  // Chưa nạp danh sách giọng → vẫn đọc, để trình duyệt tự chọn theo lang
+  speak('Xin chào', { lang: 'vi-VN' });
+  assert.equal(fake.spoken.length, 1);
+  assert.equal(fake.spoken[0].voice, undefined);
+
+  // Có giọng vi (kể cả dạng Android 'vi_VN') → gán đúng giọng
+  const viVoice = { lang: 'vi_VN', name: 'Vietnamese' };
+  fake.voices = [{ lang: 'en-US', name: 'English' }, viVoice];
+  speak('Xin chào', { lang: 'vi-VN' });
+  assert.equal(fake.spoken.at(-1).voice, viVoice);
+
+  // Chỉ có giọng Anh → không đọc tiếng Việt bằng giọng Tây
+  fake.voices = [{ lang: 'en-US', name: 'English' }];
+  const before = fake.spoken.length;
+  let ends = 0;
+  assert.equal(await speak('Sáng sớm ở Vườn Sữa.', { lang: 'vi-VN', onEnd: () => ends++ }), 'none');
+  assert.equal(fake.spoken.length, before);
+  assert.equal(ends, 1);
+
+  // Tiếng Anh giữ hành vi cũ: không đặt voice
+  speak('Hello', { lang: 'en-US' });
+  assert.equal(fake.spoken.at(-1).voice, undefined);
+});
+
+test('lang "auto": máy không có giọng vi → bỏ đoạn tiếng Việt, vẫn đọc đoạn tiếng Anh', () => {
+  fake.voices = [{ lang: 'en-US' }];
+  speak('Xin chào bạn. Hello friend.', { lang: 'auto' });
+  assert.equal(fake.spoken.length, 1);
+  assert.equal(fake.spoken[0].lang, 'en-US');
+  assert.match(fake.spoken[0].text, /Hello friend/);
+});
+
 test('canSpeak / hasVoice / onVoicesChanged', () => {
   assert.equal(canSpeak('en'), true); // giữ kiểm tra cũ: có speechSynthesis là đủ
   assert.equal(canSpeak('vi'), false);

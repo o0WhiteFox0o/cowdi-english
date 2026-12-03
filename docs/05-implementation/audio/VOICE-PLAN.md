@@ -57,12 +57,14 @@
 1. Hàng đợi tách đoạn Anh/Việt của LessonDetail: trước đây `cancel()` vẫn đọc tiếp đoạn sau (onerror → next); nay dừng hẳn. Sửa lỗi.
 2. `PracticePage` / `StudyPreviewTab`: văn bản rỗng sau làm sạch nay vẫn gọi `onEnd` (pet về trạng thái nghỉ) — không có tác dụng thấy được.
 3. Giữ tham chiếu utterance đang phát (Chrome có thể GC và không bắn `onend`).
+4. **Sửa 2026-12-03 sau deploy (Sonny báo: lời dẫn `intro_vi` ở StageIntro bị giọng Tây đọc tiếng Việt).** Nguyên nhân có từ bản cũ: chỉ đặt `u.lang = 'vi-VN'`, không chọn giọng → máy không có giọng Việt (hoặc Chrome desktop không tự chọn) thì dùng giọng mặc định tiếng Anh. Sửa theo V4/F2: tiếng Việt chọn hẳn giọng `vi` (`pickVoice`, nhận cả `vi_VN` của Android); danh sách giọng đã nạp mà không có giọng Việt → **không đọc** (`'none'`); câu trộn `auto` bỏ đoạn Việt, vẫn đọc đoạn Anh. Tiếng Anh giữ nguyên (không đặt `voice`). Thêm `src/audio/useCanSpeak.js`; StageIntro ẩn loa lời dẫn khi máy không có giọng Việt. Đã kiểm: tách đoạn Anh/Việt bản mới = bản cũ trên 25.179 chuỗi dữ liệu bài (0 khác biệt).
 
 ### 3.5 Lỗi cũ phát hiện, để lại cho A2b
 - `LessonDetailPage.speakWord` dùng `useCallback(…, [])` → `defaultTtsRate` bị chốt ở lần render đầu (trước khi có bài). Giữ nguyên ở A2a (N15), sửa khi thêm `scope: lesson.id` ở A2b.
 
 ### 3.6 Kiểm thử (2026-12-03)
-- `npm test`: **404/408 pass**; 4 fail `server/tests/realtime-*` do máy dev không có MySQL `:3306` (có sẵn, không liên quan — `ECONNREFUSED 127.0.0.1:3306`). Chạy lại trên máy có DB trước khi deploy.
+- **Đính chính:** commit `5addc4a` thiếu dấu cách trong script `test` của `package.json` → `src/audio/*.test.js` và `src/features/lesson/screens/*.test.mjs` không chạy; số 404/408 dưới đây thiếu 2 nhóm này. Đã sửa ở `fix(audio)`; chạy đủ: **440/444 pass** (4 fail realtime như dưới).
+- `npm test` (số cũ, thiếu 2 nhóm): 404/408 pass; 4 fail `server/tests/realtime-*` do máy dev không có MySQL `:3306` (có sẵn, không liên quan — `ECONNREFUSED 127.0.0.1:3306`). Chạy lại trên máy có DB trước khi deploy.
 - Test mới: K1 (20 mẫu × 5 tốc độ, khoá WebCrypto = `node:crypto`), `speak.test.js` (7 ca với speechSynthesis giả), `feature-flags.test.js` (3 ca).
 - `npm run build:prod` **xanh** (prebuild validate bài + câu hỏi 0 lỗi cứng, PWA precache 395 file).
 - N1: `grep speechSynthesis|SpeechSynthesisUtterance|getVoices src` → chỉ `src/audio/speak.js` (+ test cùng thư mục).
