@@ -22,10 +22,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **25** · Từ **2026-04-20** đến **2026-11-29** · Người đóng góp: Trần Trọng Phúc (18), Sonny (7)
+> Số commit: **26** · Từ **2026-04-20** đến **2026-11-30** · Người đóng góp: Trần Trọng Phúc (19), Sonny (7)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-30 | Trần Trọng Phúc | Sửa lỗi | handle realtime room leave/away/forfeit sync + add Boss & Arena design review docs | `aa2f6b7` |
 | 2026-11-29 | Trần Trọng Phúc | Sửa lỗi | auto-ensure arena_matches.client_request_id schema on startup and match start | `4609e2d` |
 | 2026-11-29 | Trần Trọng Phúc | Tính năng | socket.io buoc 1-5 + hotfix ket noi | `68cb2ef` |
 | 2026-11-29 | Trần Trọng Phúc | Tài liệu | step 7 record D25, update PROC-ARENA-MATCHMAKING & complete TASK.md | `59359fc` |

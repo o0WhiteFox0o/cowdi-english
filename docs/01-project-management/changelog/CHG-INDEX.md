@@ -7,20 +7,20 @@
 <!-- COUNTS:START -->
 | Mã | Chức năng | Tên | Số commit | Cập nhật gần nhất |
 |---|---|---|---|---|
-| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 42 | 2026-11-29 |
+| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 43 | 2026-12-01 |
 | `FT-02` | [PATH](CHG-PATH.md) | Lộ trình học, 3 nhóm người học & kiểm tra đầu vào | 11 | 2026-11-28 |
-| `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 32 | 2026-11-26 |
+| `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 33 | 2026-12-03 |
 | `FT-04` | [QUESTION](CHG-QUESTION.md) | Chất lượng ngân hàng câu hỏi | 5 | 2026-11-26 |
 | `FT-05` | [SCREEN](CHG-SCREEN.md) | Hệ thống Màn học (màn T/F, trộn 6 màn) | 22 | 2026-11-28 |
-| `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 8 | 2026-11-30 |
+| `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 9 | 2026-11-30 |
 | `FT-07` | [FLASHCARD](CHG-FLASHCARD.md) | Flashcard & từ vựng | 2 | 2026-11-26 |
 | `FT-08` | [PET](CHG-PET.md) | Pet: bộ sưu tập, hình ảnh, chuyển động, Pet Director | 47 | 2026-11-26 |
 | `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 37 | 2026-11-28 |
-| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 25 | 2026-11-29 |
-| `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 3 | 2026-11-30 |
+| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 26 | 2026-11-30 |
+| `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 5 | 2026-11-30 |
 | `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 19 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
-| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 25 | 2026-11-30 |
+| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 27 | 2026-12-01 |
 | `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 31 | 2026-11-30 |
 <!-- COUNTS:END -->
 
@@ -30,18 +30,24 @@
 
 | Tài liệu | Sửa nội dung gần nhất | Người | Commit | Số lần sửa |
 |---|---|---|---|---|
-| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 30 |
-| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 5 |
-| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 36 |
-| [04-design/ERD-COWDI-v3.1.md](../../04-design/ERD-COWDI-v3.1.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
-| [04-design/README.md](../../04-design/README.md) | 2026-11-30 | Sonny | `9719515` docs(docs): sync folder indexes and changelogs after ERD v3.1 | 11 |
+| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 32 |
+| [05-implementation/content/STD-STORY-VOICE-v1.1.md](../../05-implementation/content/STD-STORY-VOICE-v1.1.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 2 |
+| [05-implementation/content/STD-STORY-VOICE-v2.0.md](../../05-implementation/content/STD-STORY-VOICE-v2.0.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 1 |
+| [05-implementation/README.md](../../05-implementation/README.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 13 |
+| [04-design/README.md](../../04-design/README.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 12 |
+| [04-design/SDD-COWDI-DICT-v1.0.md](../../04-design/SDD-COWDI-DICT-v1.0.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 1 |
+| [05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md](../../05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 1 |
+| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 5 |
+| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 36 |
+| [04-design/economy-v2/SDD-GACHA-v2.1.md](../../04-design/economy-v2/SDD-GACHA-v2.1.md) | 2026-11-30 | Trần Trọng Phúc | `1bbfc0c` feat(gacha): bao hiem (Gioi han luot 60, Su thi+ moi 10) va quay 10 | 4 |
+| [04-design/ERD-COWDI-v3.1.md](../../04-design/ERD-COWDI-v3.1.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
 | [04-design/SDD-STORY-S2-INTRO-v2.0.md](../../04-design/SDD-STORY-S2-INTRO-v2.0.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
-| [04-design/WRD-COWDI-v1.0.md](../../04-design/WRD-COWDI-v1.0.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 3 |
-| [05-implementation/content/STD-STORY-VOICE-v1.1.md](../../05-implementation/content/STD-STORY-VOICE-v1.1.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
-| [05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](../../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | 2026-11-30 | Sonny | `55d2606` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
-| [05-implementation/README.md](../../05-implementation/README.md) | 2026-11-30 | Sonny | `9719515` docs(docs): sync folder indexes and changelogs after ERD v3.1 | 11 |
+| [04-design/WRD-COWDI-v1.0.md](../../04-design/WRD-COWDI-v1.0.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 3 |
+| [05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](../../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
 | [05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md](../../05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
-| [TASK.md](../../../TASK.md) | 2026-11-30 | Trần Trọng Phúc | `019ae88` feat(gacha): GD7 gacha full — gift cards, banner 3 weeks, free tickets, cosmetic | 81 |
+| [de-xuat-ghep-tran-va-san-boss-v1.md](../../de-xuat-ghep-tran-va-san-boss-v1.md) | 2026-11-30 | Trần Trọng Phúc | `aa2f6b7` fix(arena): handle realtime room leave/away/forfeit sync + add Boss & Arena desi | 2 |
+| [DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md](../../DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md) | 2026-11-30 | Trần Trọng Phúc | `aa2f6b7` fix(arena): handle realtime room leave/away/forfeit sync + add Boss & Arena desi | 2 |
+| [TASK.md](../../../TASK.md) | 2026-11-30 | Trần Trọng Phúc | `1bbfc0c` feat(gacha): bao hiem (Gioi han luot 60, Su thi+ moi 10) va quay 10 | 82 |
 | [00-general/GDE-DOCS-MANAGEMENT-v1.0.md](../../00-general/GDE-DOCS-MANAGEMENT-v1.0.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 1 |
 | [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
 | [00-general/README.md](../../00-general/README.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
@@ -80,7 +86,6 @@
 | [04-design/economy-v2/SDD-ECONOMY-MONETIZATION-ROADMAP-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-MONETIZATION-ROADMAP-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md](../../04-design/economy-v2/SDD-ECONOMY-SHOP-ITEMS-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md](../../04-design/economy-v2/SDD-GACHA-REFERRAL-TICKET-v0.3.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
-| [04-design/economy-v2/SDD-GACHA-v2.1.md](../../04-design/economy-v2/SDD-GACHA-v2.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [04-design/SDD-ECONOMY-BATTLE-v2.1.md](../../04-design/SDD-ECONOMY-BATTLE-v2.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md](../../04-design/SDD-FLASHCARD-AUDIO-UX-v1.4.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [04-design/SDD-PET-DIRECTOR-v1.1.md](../../04-design/SDD-PET-DIRECTOR-v1.1.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
@@ -194,12 +199,20 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **318** · Từ **2026-03-13** đến **2026-11-30** · Người đóng góp: Sonny (210), Trần Trọng Phúc (86), Larry Ng (22)
+> Số commit: **326** · Từ **2026-03-13** đến **2026-12-03** · Người đóng góp: Sonny (215), Trần Trọng Phúc (89), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
-| 2026-11-30 | Sonny | [DOCS](CHG-DOCS.md) | Tài liệu | sync folder indexes and changelogs after ERD v3.1 | `9719515` |
-| 2026-11-30 | Sonny | [OPS](CHG-OPS.md) | Tài liệu | ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | `55d2606` |
+| 2026-12-03 | Sonny | [LESSON](CHG-LESSON.md) | Sửa lỗi | lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY-VOICE v2.0 | `19ef939` |
+| 2026-12-01 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip with Cowdi Dict sync & privacy page | `0cc111f` |
+| 2026-12-01 | Sonny | [PLATFORM](CHG-PLATFORM.md) | Tính năng | add Cowdi Dict MV3 extension, saved words sync API & review deck | `e549d97` |
+| 2026-11-30 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip with Gacha pity/10-pull, Arena Socket.IO & Story/NPC | `ddc5b55` |
+| 2026-11-30 | Sonny | [STORY](CHG-STORY.md) | Kiểm thử | read int-u1..u3 story from SEASON2_LESSONS in screen-system-p3 test | `ab0e286` |
+| 2026-11-30 | Sonny | [DOCS](CHG-DOCS.md) | Tài liệu | sync folder indexes and changelogs after ERD v3.1 | `fda8531` |
+| 2026-11-30 | Sonny | [OPS](CHG-OPS.md) | Tài liệu | ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | `a13528f` |
+| 2026-11-30 | Trần Trọng Phúc | [GACHA](CHG-GACHA.md) | Tính năng | bao hiem (Gioi han luot 60, Su thi+ moi 10) va quay 10 | `1bbfc0c` |
+| 2026-11-30 | Trần Trọng Phúc | [GACHA](CHG-GACHA.md) | Sửa lỗi | resolve pre-deploy bugs — LIMIT SQL 500, FOR UPDATE lock, VN timezone, GachaPage cleanup & SVG egg | `fc08ae7` |
+| 2026-11-30 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Sửa lỗi | handle realtime room leave/away/forfeit sync + add Boss & Arena design review docs | `aa2f6b7` |
 | 2026-11-30 | Trần Trọng Phúc | [GACHA](CHG-GACHA.md) | Tính năng | GD7 gacha full — gift cards, banner 3 weeks, free tickets, cosmetic rare pool | `019ae88` |
 | 2026-11-30 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip for story voice v1.1 + npc_cast | `5664dfc` |
 | 2026-11-30 | Sonny | [STORY](CHG-STORY.md) | Tài liệu | cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ đăng ký | `d52e72e` |

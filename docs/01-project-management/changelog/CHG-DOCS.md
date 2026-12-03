@@ -27,7 +27,7 @@
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
-| 2026-11-30 | Sonny | Tài liệu | sync folder indexes and changelogs after ERD v3.1 | `9719515` |
+| 2026-11-30 | Sonny | Tài liệu | sync folder indexes and changelogs after ERD v3.1 | `fda8531` |
 | 2026-11-29 | Trần Trọng Phúc | Tài liệu | record D26, D27 and mark GD6 done in TASK.md | `d1e1e16` |
 | 2026-11-29 | Sonny | Tài liệu | sync changelogs | `f279c97` |
 | 2026-11-29 | Sonny | Tài liệu | add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | `c1b2be3` |

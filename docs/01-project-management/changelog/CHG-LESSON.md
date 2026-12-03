@@ -22,10 +22,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **32** · Từ **2026-03-17** đến **2026-11-26** · Người đóng góp: Sonny (32)
+> Số commit: **33** · Từ **2026-03-17** đến **2026-12-03** · Người đóng góp: Sonny (33)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-03 | Sonny | Sửa lỗi | lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY-VOICE v2.0 | `19ef939` |
 | 2026-11-26 | Sonny | Sửa lỗi | eliminate all 70 Q-LEN and 89 Q-POS warnings across 54 v2 lessons (Q5 wave 2) | `8c74ea8` |
 | 2026-11-26 | Sonny | Sửa lỗi | resolve all 29 hard question quality errors across lessons and QUIZ_BANK (Q5 wave 1) | `51bca1f` |
 | 2026-11-26 | Sonny | Tài liệu | add STD-QUESTION-QUALITY v1.0 and GEMINI-QUESTION-QA (Q0) | `f66a981` |
