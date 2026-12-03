@@ -21,10 +21,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **9** · Từ **2026-11-28** đến **2026-11-30** · Người đóng góp: Sonny (9)
+> Số commit: **10** · Từ **2026-11-28** đến **2026-12-03** · Người đóng góp: Sonny (10)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-03 | Sonny | Sửa lỗi | pick a Vietnamese voice explicitly, skip vi when the device has none (V4/F2); hide StageIntro vi speaker; fix npm test glob | `f2ec843` |
 | 2026-11-30 | Sonny | Kiểm thử | read int-u1..u3 story from SEASON2_LESSONS in screen-system-p3 test | `ab0e286` |
 | 2026-11-30 | Sonny | Tài liệu | cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ đăng ký | `d52e72e` |
 | 2026-11-30 | Sonny | Tính năng | giọng văn Mùa 2 v1.1 + dàn NPC quản lý động (npc_cast) | `1e7a407` |

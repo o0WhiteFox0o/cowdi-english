@@ -24,10 +24,12 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **28** · Từ **2026-03-15** đến **2026-12-03** · Người đóng góp: Sonny (24), Trần Trọng Phúc (4)
+> Số commit: **30** · Từ **2026-03-15** đến **2026-12-03** · Người đóng góp: Sonny (26), Trần Trọng Phúc (4)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-03 | Sonny | Sửa lỗi | ship scripts/verify-deploy.mjs in deploy.zip and run it from site root | `1b7514d` |
+| 2026-12-03 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with unified speak() (PR-A0 + PR-A2a) | `d52e12c` |
 | 2026-12-03 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Boss fix & STD-STORY-VOICE v2.0 | `1f51672` |
 | 2026-12-01 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Cowdi Dict sync & privacy page | `0cc111f` |
 | 2026-11-30 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Gacha pity/10-pull, Arena Socket.IO & Story/NPC | `ddc5b55` |
