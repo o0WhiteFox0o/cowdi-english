@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
+import { speakQuiet } from '../../audio/speak';
 import { useSEO } from '../../hooks/useSEO';
 import { SEO_CONFIGS } from '../../data/seo-config';
 import { useNavigate } from 'react-router-dom';
@@ -198,20 +199,7 @@ export default function ReviewPage() {
   }, [srsEntries]);
 
   const speakWord = useCallback((text) => {
-    if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
-      const clean = String(text || '')
-        .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-        .replace(/_+/g, ', ')
-        .replace(/\//g, ', ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!clean) return;
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-US';
-      u.rate = 0.85;
-      speechSynthesis.speak(u);
-    }
+    speakQuiet(text, { lang: 'en', rate: 0.85 });
   }, []);
 
   function handleGrade(quality) {

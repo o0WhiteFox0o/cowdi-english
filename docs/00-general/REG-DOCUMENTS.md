@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (PO) |
-| Cập nhật gần nhất | 2026-11-30 · Sonny + Antigravity — nâng cấp ERD v2.2 → ERD v3.1 (Review, 12 chức năng × 4 bản), lưu trữ v2.2 và đăng ký `PROMPT-OPS-ERD-V3-UPGRADE-v1.0` |
+| Cập nhật gần nhất | 2026-12-03 · Sonny + Claude Code — đăng ký gói Âm thanh: `audio/VOICE-PLAN.md` + 2 spec trong `audio/specs/` |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) |
 
 > - Mỗi file tài liệu = 1 dòng. Tạo / đổi tên / đổi phiên bản / đổi trạng thái → **sửa dòng tương ứng trong cùng commit**.
@@ -127,6 +127,12 @@
 | TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](../05-implementation/TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) | — |
 | RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](../05-implementation/RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved | — |
 | TASK | **Kế hoạch Flashcard v1.4 (PR A–C)** | [TASK-FLASHCARD-v1.4.md](../05-implementation/TASK-FLASHCARD-v1.4.md) | FLASHCARD | 1.4 | Done (gộp `main`) | — |
+| TASK | **Kế hoạch gói Âm thanh: howler.js + giọng đọc Kokoro (PR A0–A5), kết quả Bước 0, nghiệm thu N1–N15** | [audio/VOICE-PLAN.md](../05-implementation/audio/VOICE-PLAN.md) | PLATFORM, FLASHCARD | sống | In Progress (A0 + A2a code xong, chờ UAT N15) | (mới 2026-12-03) |
+| PROMPT | Giao AI: howler.js + giọng đọc dựng sẵn Kokoro (spec gốc) | [audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md](../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md) | PLATFORM, FLASHCARD | 1.0 | Approved (bổ sung bởi Addendum v1.1) | (mới 2026-12-03) |
+| PROMPT | Bổ sung v1.1: trả lời Bước 0, thứ tự PR chốt, iOS/SW/`voice_miss`, N13–N15 | [audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md](../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md) | PLATFORM, FLASHCARD | 1.1 | Approved | (mới 2026-12-03) |
+| STD | **Audio Design Bible: 5 trụ cột, kiến trúc 4 bus, leitmotif pet, Fog Filter, bản đồ âm thanh, prompt Lyria** | [audio/specs/AUDIO-DESIGN-BIBLE.md](../05-implementation/audio/specs/AUDIO-DESIGN-BIBLE.md) | PLATFORM, PET, STORY | 1.0 | Approved | claude/AUDIO-DESIGN-BIBLE.md (chép vào repo 2026-12-03) |
+| PROMPT | Giao AI: chọn và tích hợp SFX + ambience từ thư viện có giấy phép | [audio/specs/GEMINI-SFX-INTEGRATION.md](../05-implementation/audio/specs/GEMINI-SFX-INTEGRATION.md) | PLATFORM | 1.0 | Approved (chưa làm) | claude/GEMINI-SFX-INTEGRATION.md (chép vào repo 2026-12-03) |
+| PROMPT | Giao AI: Safe Release — khoá tính năng PvP cho staff, ẩn tên thật, sửa SEO (A0 âm thanh dùng §2.1 + §3.1) | [audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md](../05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md) | ARENA, PLATFORM | 1.0 | Approved (§2.1 + §3.1 đã làm; phần còn lại chưa làm) | claude/GEMINI-SAFE-RELEASE-STAFF-GATE.md (chép vào repo 2026-12-03) |
 | RPT | Khảo sát code Bước 0 — Hệ thống Màn học | [RPT-SCREEN-SYSTEM-SURVEY.md](../05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md) | SCREEN | — | Approved | — |
 | TASK | **Kế hoạch Hệ thống Màn học 4 đợt (`WS-11`)** | [TASK-SCREEN-SYSTEM.md](../05-implementation/TASK-SCREEN-SYSTEM.md) | SCREEN | 1.2 | In Progress (Đợt 1–4b xong; 4c chờ 2 tuần chạy thật) | — |
 | PROMPT | **Gói giao việc Màn học cho AI: README + Đợt 1–4 + Phụ lục Đợt 3** | [screen-system/README.md](../05-implementation/screen-system/README.md) · [P1](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) · [P2](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) · [P3](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) · [P3-Phụ lục](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) · [P4](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | SCREEN | 1.3 | Approved | GEMINI-SCREEN-SYSTEM-PHASE1..4.md, GEMINI-PHASE3-ADDENDUM.md |

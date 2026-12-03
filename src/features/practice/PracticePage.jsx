@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { speakQuiet } from '../../audio/speak';
 import { useSearchParams } from 'react-router-dom';
 import { useSEO } from '../../hooks/useSEO';
 import { SEO_CONFIGS } from '../../data/seo-config';
@@ -535,30 +536,18 @@ export default function PracticePage() {
   const speechRec = useSpeechRec();
 
   const speakWord = useCallback((text) => {
-    if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
-      const clean = String(text || '')
-        .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-        .replace(/_+/g, ', ')
-        .replace(/\//g, ', ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!clean) return;
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-US';
-      u.rate = 0.8;
-      u.onstart = () => {
+    speakQuiet(text, {
+      lang: 'en',
+      rate: 0.8,
+      onStart: () => {
         dispatch('pet_speak_start');
         petRef.current?.setVoiceLevel(0.7);
-      };
-      const done = () => {
+      },
+      onEnd: () => {
         petRef.current?.setVoiceLevel(0);
         dispatch('pet_speak_end');
-      };
-      u.onend = done;
-      u.onerror = done;
-      speechSynthesis.speak(u);
-    }
+      },
+    });
   }, [dispatch]);
 
   // Sự kiện pet: vào bài luyện tập & hoàn thành bài

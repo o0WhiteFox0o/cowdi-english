@@ -6,6 +6,7 @@
 // — Huy hiệu Gem unit đúng luật L6 & ước tính Sữa theo công thức thật (H8)
 // ════════════════════════════════════════════════════════════════
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { speakQuiet, canSpeak } from '../audio/speak';
 import { useSEO } from '../hooks/useSEO';
 import { SEO_CONFIGS } from '../data/seo-config';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
@@ -229,20 +230,8 @@ export default function LearningPathPage() {
   }, [pathTab, testUnit]);
 
   const speakWord = useCallback((text) => {
-    if ('speechSynthesis' in window && text) {
-      speechSynthesis.cancel();
-      const clean = String(text || '')
-        .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-        .replace(/_+/g, ', ')
-        .replace(/\//g, ', ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!clean) return;
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-US';
-      u.rate = pathGroup?.rules?.ttsRate || 0.85;
-      speechSynthesis.speak(u);
-    }
+    if (!text) return;
+    speakQuiet(text, { lang: 'en', rate: pathGroup?.rules?.ttsRate || 0.85 });
   }, [pathGroup]);
 
   const cpRules = pathGroup.rules.checkpoint;
@@ -257,7 +246,7 @@ export default function LearningPathPage() {
   // Start checkpoint test (dùng buildCheckpointQuestions mới — H5 + guard STD 5.3)
   function startCheckpoint(unit, isTestOut = false) {
     const rawQs = buildCheckpointQuestions(unit, cpRules.questionCount, ALL_LESSONS, pathGroup.id);
-    const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    const ttsAvailable = canSpeak('en');
     let qs = rawQs;
     if (pathGroup.id === 'beginner') {
       const extraPool = buildCheckpointQuestions(unit, cpRules.questionCount * 2, ALL_LESSONS, pathGroup.id);

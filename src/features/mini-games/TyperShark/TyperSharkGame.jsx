@@ -9,20 +9,12 @@ import {
 } from '../../../data/pets';
 import Icon from '../../../components/Icon';
 import Emoji from '../../../components/Emoji';
+import { speakQuiet } from '../../../audio/speak';
 
 // ── TTS: phát âm tiếng Anh khi bắt được pet ──────────────────────────
+// speak() tự huỷ bản đang đọc → không xếp chồng khi combo nhanh
 function speakWord(text) {
-  try {
-    if (!('speechSynthesis' in window)) return;
-    // Huỷ phát âm trước đó để tránh xếp chồng khi combo nhanh
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text));
-    u.lang = 'en-US';
-    u.rate = 1.05;
-    u.pitch = 1;
-    u.volume = 1;
-    window.speechSynthesis.speak(u);
-  } catch { /* ignore */ }
+  speakQuiet(text, { lang: 'en', rate: 1.05, scope: 'shared-minigame' });
 }
 
 // ═════════════════════════════════════════════════════════════════
