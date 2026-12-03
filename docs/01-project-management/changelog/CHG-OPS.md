@@ -24,10 +24,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **27** · Từ **2026-03-15** đến **2026-12-01** · Người đóng góp: Sonny (23), Trần Trọng Phúc (4)
+> Số commit: **28** · Từ **2026-03-15** đến **2026-12-03** · Người đóng góp: Sonny (24), Trần Trọng Phúc (4)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-03 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Boss fix & STD-STORY-VOICE v2.0 | `1f51672` |
 | 2026-12-01 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Cowdi Dict sync & privacy page | `0cc111f` |
 | 2026-11-30 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Gacha pity/10-pull, Arena Socket.IO & Story/NPC | `ddc5b55` |
 | 2026-11-30 | Sonny | Tài liệu | ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | `a13528f` |

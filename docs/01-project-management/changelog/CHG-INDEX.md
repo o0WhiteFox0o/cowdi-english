@@ -7,7 +7,7 @@
 <!-- COUNTS:START -->
 | Mã | Chức năng | Tên | Số commit | Cập nhật gần nhất |
 |---|---|---|---|---|
-| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 43 | 2026-12-01 |
+| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 44 | 2026-12-03 |
 | `FT-02` | [PATH](CHG-PATH.md) | Lộ trình học, 3 nhóm người học & kiểm tra đầu vào | 11 | 2026-11-28 |
 | `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 33 | 2026-12-03 |
 | `FT-04` | [QUESTION](CHG-QUESTION.md) | Chất lượng ngân hàng câu hỏi | 5 | 2026-11-26 |
@@ -20,7 +20,7 @@
 | `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 5 | 2026-11-30 |
 | `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 19 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
-| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 27 | 2026-12-01 |
+| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 28 | 2026-12-03 |
 | `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 31 | 2026-11-30 |
 <!-- COUNTS:END -->
 
@@ -30,7 +30,14 @@
 
 | Tài liệu | Sửa nội dung gần nhất | Người | Commit | Số lần sửa |
 |---|---|---|---|---|
-| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 32 |
+| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 33 |
+| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 37 |
+| [05-implementation/audio/specs/AUDIO-DESIGN-BIBLE.md](../../05-implementation/audio/specs/AUDIO-DESIGN-BIBLE.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
+| [05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md](../../05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
+| [05-implementation/audio/specs/GEMINI-SFX-INTEGRATION.md](../../05-implementation/audio/specs/GEMINI-SFX-INTEGRATION.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
+| [05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md](../../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
+| [05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md](../../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
+| [05-implementation/audio/VOICE-PLAN.md](../../05-implementation/audio/VOICE-PLAN.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
 | [05-implementation/content/STD-STORY-VOICE-v1.1.md](../../05-implementation/content/STD-STORY-VOICE-v1.1.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 2 |
 | [05-implementation/content/STD-STORY-VOICE-v2.0.md](../../05-implementation/content/STD-STORY-VOICE-v2.0.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 1 |
 | [05-implementation/README.md](../../05-implementation/README.md) | 2026-12-03 | Sonny | `19ef939` fix(lesson): lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY | 13 |
@@ -38,7 +45,6 @@
 | [04-design/SDD-COWDI-DICT-v1.0.md](../../04-design/SDD-COWDI-DICT-v1.0.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 1 |
 | [05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md](../../05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 1 |
 | [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 5 |
-| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 36 |
 | [04-design/economy-v2/SDD-GACHA-v2.1.md](../../04-design/economy-v2/SDD-GACHA-v2.1.md) | 2026-11-30 | Trần Trọng Phúc | `1bbfc0c` feat(gacha): bao hiem (Gioi han luot 60, Su thi+ moi 10) va quay 10 | 4 |
 | [04-design/ERD-COWDI-v3.1.md](../../04-design/ERD-COWDI-v3.1.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
 | [04-design/SDD-STORY-S2-INTRO-v2.0.md](../../04-design/SDD-STORY-S2-INTRO-v2.0.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
@@ -199,10 +205,12 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **326** · Từ **2026-03-13** đến **2026-12-03** · Người đóng góp: Sonny (215), Trần Trọng Phúc (89), Larry Ng (22)
+> Số commit: **328** · Từ **2026-03-13** đến **2026-12-03** · Người đóng góp: Sonny (217), Trần Trọng Phúc (89), Larry Ng (22)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-12-03 | Sonny | [PLATFORM](CHG-PLATFORM.md) | Tính năng | unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | `5addc4a` |
+| 2026-12-03 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip with Boss fix & STD-STORY-VOICE v2.0 | `1f51672` |
 | 2026-12-03 | Sonny | [LESSON](CHG-LESSON.md) | Sửa lỗi | lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY-VOICE v2.0 | `19ef939` |
 | 2026-12-01 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip with Cowdi Dict sync & privacy page | `0cc111f` |
 | 2026-12-01 | Sonny | [PLATFORM](CHG-PLATFORM.md) | Tính năng | add Cowdi Dict MV3 extension, saved words sync API & review deck | `e549d97` |
