@@ -113,7 +113,7 @@ export const SPORTS_TOPIC = {
           examples: [
             {"en":"My parents play badminton in the yard.","vi":"Bố mẹ tôi chơi cầu lông ngoài sân.","context":"Ở nhà"},
             {"en":"Badminton is easy to play with neighbors.","vi":"Cầu lông dễ chơi cùng hàng xóm.","context":"Khu phố"},
-            {"en":"It is too windy for badminton outside.","vi":"Ngoài trời gió quá to để đánh cầu lông.","context":"Thời tiết"}
+            {"en":"It is too windy to play badminton outside.","vi":"Ngoài trời gió to quá, không đánh cầu lông được.","context":"Thời tiết"}
           ]
         },
         {
@@ -407,7 +407,7 @@ export const SPORTS_TOPIC = {
         ,
           examples: [
             {"en":"She won a gold medal in swimming.","vi":"Cô ấy giành huy chương vàng môn bơi lội.","context":"Cuộc thi"},
-            {"en":"He keeps his school medals on his desk.","vi":"Cậu ấy để huy chương ở trường trên bàn học.","context":"Ở nhà"},
+            {"en":"He keeps his running medals on his desk.","vi":"Cậu ấy để mấy tấm huy chương chạy bộ trên bàn học.","context":"Ở nhà"},
             {"en":"Every runner got a small medal at the end.","vi":"Mỗi người chạy đều nhận một huy chương nhỏ ở cuối chặng.","context":"Giải chạy"}
           ]
         },
@@ -550,7 +550,7 @@ export const SPORTS_TOPIC = {
         ,
           examples: [
             {"en":"We went bowling with friends on Friday night.","vi":"Tối thứ Sáu chúng tôi đi chơi bowling cùng bạn bè.","context":"Cuối tuần"},
-            {"en":"This bowling ball feels too heavy for me.","vi":"Quả bóng bowling này nặng quá đối với tôi.","context":"Khu vui chơi"},
+            {"en":"This bowling ball feels too heavy for me.","vi":"Quả bóng bowling này nặng quá với tôi.","context":"Khu vui chơi"},
             {"en":"You rent special shoes at the bowling alley.","vi":"Bạn thuê giày riêng ở sân chơi bowling.","context":"Đi chơi"}
           ]
         },
@@ -757,7 +757,7 @@ export const SPORTS_TOPIC = {
           illustration: "🚶"
         ,
           examples: [
-            {"en":"Walking to school takes me fifteen minutes.","vi":"Đi bộ đến trường mất của tôi mười lăm phút.","context":"Đi học"},
+            {"en":"Walking to school takes me fifteen minutes.","vi":"Tôi đi bộ đến trường mất mười lăm phút.","context":"Đi học"},
             {"en":"My doctor told me to do daily walking.","vi":"Bác sĩ bảo tôi đi bộ hằng ngày.","context":"Sức khỏe"},
             {"en":"We enjoy evening walking by the river.","vi":"Chúng tôi thích đi bộ buổi tối bên sông.","context":"Buổi tối"}
           ]
@@ -889,7 +889,7 @@ export const SPORTS_TOPIC = {
           examples: [
             {"en":"A decathlon tests athletes in ten different events.","vi":"Mười môn phối hợp kiểm tra vận động viên ở mười nội dung khác nhau.","context":"Thể thao"},
             {"en":"The decathlon takes two full days to finish.","vi":"Mười môn phối hợp cần trọn hai ngày để hoàn thành.","context":"Cuộc thi"},
-            {"en":"He won the gold medal in the decathlon.","vi":"Anh ấy giành huy chương vàng môn mười môn phối hợp.","context":"Tin tức"}
+            {"en":"He won the gold medal in the decathlon.","vi":"Anh ấy giành huy chương vàng ở nội dung mười môn phối hợp.","context":"Tin tức"}
           ]
         },
         {
@@ -1045,7 +1045,7 @@ export const SPORTS_TOPIC = {
           examples: [
             {"en":"I drink lots of water after a workout.","vi":"Tôi uống nhiều nước sau một buổi tập.","context":"Phòng tập"},
             {"en":"A twenty-minute home workout fits my schedule.","vi":"Một buổi tập hai mươi phút ở nhà hợp với lịch của tôi.","context":"Ở nhà"},
-            {"en":"Take a warm shower after your evening workout.","vi":"Tắm nước ấm sau buổi tập tối của bạn.","context":"Buổi tối"}
+            {"en":"Take a warm shower after your evening workout.","vi":"Tắm nước ấm sau buổi tập tối.","context":"Buổi tối"}
           ]
         },
         {
@@ -1160,7 +1160,7 @@ export const SPORTS_TOPIC = {
           illustration: "🏅"
         ,
           examples: [
-            {"en":"Lan was chosen as our team captain.","vi":"Lan được chọn làm đội trưởng đội chúng tôi.","context":"Ở trường"},
+            {"en":"Lan was chosen as our captain.","vi":"Lan được chọn làm đội trưởng của chúng tôi.","context":"Ở trường"},
             {"en":"The captain led the players onto the field.","vi":"Đội trưởng dẫn các cầu thủ ra sân.","context":"Trận đấu"},
             {"en":"Our captain always helps new members.","vi":"Đội trưởng của chúng tôi luôn giúp các thành viên mới.","context":"Luyện tập"}
           ]
@@ -1331,7 +1331,7 @@ export const SPORTS_TOPIC = {
           examples: [
             {"en":"I broke a string on my badminton racket.","vi":"Tôi bị đứt một dây trên vợt cầu lông.","context":"Sân tập"},
             {"en":"She keeps two tennis rackets in her bag.","vi":"Cô ấy để hai chiếc vợt quần vợt trong túi.","context":"Chuẩn bị"},
-            {"en":"Hold the racket firmly with your right hand.","vi":"Cầm chắc chiếc vợt bằng tay phải của bạn.","context":"Lớp học"}
+            {"en":"Hold the racket firmly with your right hand.","vi":"Cầm chắc vợt bằng tay phải.","context":"Lớp học"}
           ]
         },
         {
@@ -1849,7 +1849,7 @@ export const SPORTS_TOPIC = {
           illustration: "🧠"
         ,
           examples: [
-            {"en":"A clear strategy helps the team stay organized.","vi":"Chiến lược rõ ràng giúp cả đội giữ đội hình gọn gàng.","context":"Đội bóng"},
+            {"en":"A clear strategy helps the team work together.","vi":"Chiến lược rõ ràng giúp cả đội phối hợp ăn ý.","context":"Đội bóng"},
             {"en":"Before the race, she planned her running strategy.","vi":"Trước cuộc đua, cô ấy lên chiến lược chạy của mình.","context":"Giải chạy"},
             {"en":"Good chess players think ahead with smart strategy.","vi":"Người chơi cờ giỏi nghĩ trước bằng chiến lược thông minh.","context":"Cờ vua"}
           ]
@@ -2006,8 +2006,8 @@ export const SPORTS_TOPIC = {
         ,
           examples: [
             {"en":"She received the best player award this season.","vi":"Cô ấy nhận giải thưởng cầu thủ hay nhất mùa này.","context":"Giải đấu"},
-            {"en":"Our coach won the teacher of the year award.","vi":"Huấn luyện viên của chúng tôi nhận giải thưởng giáo viên của năm.","context":"Ở trường"},
-            {"en":"He smiled holding his fair play award.","vi":"Cậu ấy mỉm cười cầm giải thưởng chơi đẹp.","context":"Lễ trao giải"}
+            {"en":"Our coach won the coach of the year award.","vi":"Huấn luyện viên của chúng tôi nhận giải huấn luyện viên của năm.","context":"Giải đấu"},
+            {"en":"He smiled while holding his fair play award.","vi":"Cậu ấy vừa cầm giải thưởng chơi đẹp vừa mỉm cười.","context":"Lễ trao giải"}
           ]
         },
         {

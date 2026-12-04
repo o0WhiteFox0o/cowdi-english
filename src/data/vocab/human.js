@@ -151,7 +151,7 @@ export const HUMAN_TOPIC = {
           examples: [
             {"en":"Cold air makes my lips dry.","vi":"Không khí lạnh làm môi tôi bị khô.","context":"Mùa đông"},
             {"en":"She put red color on her lips.","vi":"Cô ấy tô màu đỏ lên môi.","context":"Trang điểm"},
-            {"en":"There is milk on your top lip.","vi":"Có sữa dính trên môi trên của bạn.","context":"Quán nước"}
+            {"en":"There is milk on your upper lip.","vi":"Môi trên của bạn bị dính sữa.","context":"Quán nước"}
           ]
         },
         {
@@ -233,7 +233,7 @@ export const HUMAN_TOPIC = {
           memoryTip: "Necklace = Neck (cổ) + Lace → dây chuyền đeo cổ"
         ,
           examples: [
-            {"en":"Wear a warm scarf around your neck.","vi":"Quấn khăn ấm quanh cổ của bạn.","context":"Mùa đông"},
+            {"en":"Wear a warm scarf around your neck.","vi":"Quấn khăn ấm quanh cổ đi.","context":"Mùa đông"},
             {"en":"My neck hurts after using the computer.","vi":"Cổ tôi đau sau khi dùng máy tính.","context":"Đi làm"},
             {"en":"She wears a gold chain on her neck.","vi":"Cô ấy đeo dây chuyền vàng trên cổ.","context":"Trang phục"}
           ]
@@ -409,7 +409,7 @@ export const HUMAN_TOPIC = {
         ,
           examples: [
             {"en":"These pants are too wide at my waist.","vi":"Chiếc quần này quá rộng ở phần eo của tôi.","context":"Mua sắm"},
-            {"en":"Tie the belt around your waist.","vi":"Thắt dây lưng quanh eo của bạn.","context":"Trang phục"},
+            {"en":"Tie the belt around your waist.","vi":"Thắt dây lưng quanh eo vào.","context":"Trang phục"},
             {"en":"The pool water came up to my waist.","vi":"Nước bể bơi dâng lên đến eo tôi.","context":"Bơi lội"}
           ]
         },
@@ -1499,7 +1499,7 @@ export const HUMAN_TOPIC = {
         ,
           examples: [
             {"en":"My eyes feel tired after reading all night.","vi":"Mắt tôi thấy mỏi sau khi đọc sách cả đêm.","context":"Học tập"},
-            {"en":"He was too tired to cook dinner.","vi":"Anh ấy quá mệt nên không nấu bữa tối.","context":"Buổi tối"},
+            {"en":"He was too tired to cook dinner.","vi":"Anh ấy mệt quá nên không nấu bữa tối.","context":"Buổi tối"},
             {"en":"We felt tired after walking up the hill.","vi":"Chúng tôi thấy mệt sau khi đi bộ lên đồi.","context":"Dã ngoại"}
           ]
         },
@@ -2343,7 +2343,7 @@ export const HUMAN_TOPIC = {
           illustration: "💦"
         ,
           examples: [
-            {"en":"Bring a towel to wipe your sweat.","vi":"Mang khăn để lau mồ hôi của bạn.","context":"Phòng tập"},
+            {"en":"Bring a towel to wipe your sweat.","vi":"Mang khăn theo để lau mồ hôi.","context":"Phòng tập"},
             {"en":"My shirt was wet with sweat after running.","vi":"Áo tôi ướt mồ hôi sau khi chạy.","context":"Thể thao"},
             {"en":"In the hot sun, sweat ran down his face.","vi":"Dưới nắng nóng, mồ hôi chảy xuống mặt anh ấy.","context":"Ngoài trời"}
           ]
