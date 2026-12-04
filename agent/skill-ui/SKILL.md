@@ -71,3 +71,5 @@ Reply in Vietnamese first, then English. Include:
 
 ## Output style (Phong cách)
 Short, concrete, no jargon. Write code comments in English. Explain to the user in Vietnamese unless they write in English.
+
+Chuẩn hiện hành: `claude/GEMINI-UI-APPLE-FEEL-v1.0.md`. Mọi chỉnh sửa giao diện phải qua `npm run lint:ui`.
