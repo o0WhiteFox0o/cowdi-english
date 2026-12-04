@@ -2,6 +2,7 @@ import pool from '../config/database.js';
 import { ARENA_CONFIG, ticketsEnforced } from '../../shared/game-config.js';
 import { ensureArenaProfile, createMatchedFriendRoom } from '../utils/arena-manager.js';
 import { loadUserPetSnapshotFromDb } from '../utils/arena-match-service.js';
+import { resolveUserDisplayName } from '../utils/friends-manager.js';
 import {
   loadPairStatsForUsers,
   getPairStatsFromMap,
@@ -194,9 +195,20 @@ export function register(io, socket) {
       const petInstanceId = payload?.petInstanceId || null;
       const [petSnap, userResult] = await Promise.all([
         loadUserPetSnapshotFromDb(userId, petInstanceId, pool),
-        pool.execute('SELECT display_name FROM users WHERE id = ?', [userId]),
+        pool.execute(
+          `SELECT u.nickname, up.nickname AS progress_nickname, up.pet_data
+             FROM users u
+             LEFT JOIN user_progress up ON up.user_id = u.id
+            WHERE u.id = ?`,
+          [userId]
+        ),
       ]);
       const [[userRow]] = userResult;
+      const resolvedNick = resolveUserDisplayName({
+        petData: userRow?.pet_data,
+        userNickname: userRow?.nickname,
+        progressNickname: userRow?.progress_nickname,
+      });
 
       // Kiểm tra lại sau await (tránh 2 tab cùng user bấm trong cùng mili-giây)
       if (_queue.has(userId)) {
@@ -210,7 +222,7 @@ export function register(io, socket) {
         userId,
         socketId: socket.id,
         deviceId: socket.data.deviceId || null,
-        displayName: userRow?.display_name || 'Người chơi Cowdi',
+        displayName: resolvedNick,
         lp: profile.lp || 0,
         tier: profile.tier || 'bronze',
         petSnapshot: petSnap,

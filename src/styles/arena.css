@@ -929,3 +929,178 @@
     min-height: 0;
   }
 }
+
+/* ── Bảng Thách đấu 3 Đối thủ (OMG3Q) & Đánh Boss Nguyên tố ───────────── */
+.arena-omg3q-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arena-omg3q-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.arena-omg3q-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.10);
+}
+
+.arena-omg3q-avatar-wrap {
+  position: relative;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arena-boss-banner {
+  background: linear-gradient(135deg, #fffaf0 0%, #fff5f5 100%);
+  border: 1.5px solid #fed7aa;
+}
+
+.arena-boss-portrait {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #fb923c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.arena-boss-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.arena-boss-tier-btn {
+  background: #ffffff;
+  min-height: 76px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arena-boss-tier-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.arena-boss-milestone-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: rgba(15, 23, 42, 0.45);
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+}
+
+.arena-boss-milestone-tick.is-reached {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.85);
+}
+
+.arena-omg3q-tier-badge {
+  font-size: 0.7rem;
+}
+
+.arena-omg3q-twin-badge,
+.arena-omg3q-meta-badge {
+  font-size: 0.68rem;
+}
+
+.arena-omg3q-stats {
+  font-size: 0.74rem;
+}
+
+@media (max-width: 767.98px) {
+  .arena-challenge-board-card {
+    padding: 10px 8px !important;
+  }
+
+  .arena-omg3q-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .arena-omg3q-card {
+    padding: 8px 6px;
+    border-radius: 12px;
+  }
+
+  .arena-omg3q-top-badges {
+    flex-direction: column;
+    align-items: center !important;
+    gap: 3px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .arena-omg3q-tier-badge,
+  .arena-omg3q-twin-badge {
+    font-size: 0.58rem;
+    padding: 2px 5px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .arena-omg3q-avatar-wrap {
+    height: 58px;
+  }
+
+  .arena-omg3q-avatar-wrap img,
+  .arena-omg3q-avatar-wrap canvas {
+    width: 54px !important;
+    height: 54px !important;
+    max-width: 54px !important;
+    max-height: 54px !important;
+  }
+
+  .arena-omg3q-name {
+    font-size: 0.74rem;
+    line-height: 1.2;
+  }
+
+  .arena-omg3q-tags {
+    gap: 2px !important;
+  }
+
+  .arena-omg3q-meta-badge {
+    font-size: 0.56rem;
+    padding: 2px 4px;
+  }
+
+  .arena-omg3q-stats {
+    font-size: 0.66rem;
+    margin-top: 3px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .arena-omg3q-fight-btn {
+    font-size: 0.72rem;
+    padding: 4px 6px;
+  }
+
+  .arena-boss-tier-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+

@@ -420,3 +420,52 @@ export async function combineShards(userId, db = pool) {
   const updatedWallet = await getWallet(userId, db);
   return { ok: true, wallet: updatedWallet };
 }
+
+/**
+ * Cộng Mảnh đá nguyên tố (stone_shard) qua wallet_ledger trong cùng transaction/connection,
+ * và tự động gộp 10 Mảnh đá = 1 Đá nguyên tố (reason = 'shard_combine') nếu đủ.
+ */
+export async function grantStoneShardsAndAutoCombine(userId, amount, reason, refId, db = pool) {
+  const amt = Math.round(Number(amount) || 0);
+  if (amt <= 0) return { inserted: false, shardsAdded: 0, autoCombinedStones: 0 };
+
+  const [ins] = await db.execute(
+    `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+     VALUES (?, 'stone_shard', ?, ?, ?)`,
+    [userId, amt, reason, refId]
+  );
+  const inserted = ins?.affectedRows === 1;
+  if (!inserted) {
+    return { inserted: false, shardsAdded: 0, autoCombinedStones: 0 };
+  }
+
+  const shardCost = ECONOMY.SHARDS_PER_STONE || 10;
+  const [[balRow]] = await db.execute(
+    `SELECT COALESCE(SUM(amount), 0) AS total
+       FROM wallet_ledger
+      WHERE user_id = ? AND currency = 'stone_shard'`,
+    [userId]
+  );
+  const totalShards = Math.max(0, Number(balRow?.total || 0));
+  const stonesGained = Math.floor(totalShards / shardCost);
+
+  if (stonesGained > 0) {
+    const combineRef = `${refId}:auto`.slice(0, 64);
+    await db.execute(
+      `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+       VALUES (?, 'stone_shard', ?, 'shard_combine', ?)`,
+      [userId, -(stonesGained * shardCost), combineRef]
+    );
+    await db.execute(
+      `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
+       VALUES (?, 'stone', ?, 'shard_combine', ?)`,
+      [userId, stonesGained, combineRef]
+    );
+  }
+
+  return {
+    inserted: true,
+    shardsAdded: amt,
+    autoCombinedStones: stonesGained,
+  };
+}

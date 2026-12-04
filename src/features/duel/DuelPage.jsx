@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useSEO } from '../../hooks/useSEO';
 import { SEO_CONFIGS } from '../../data/seo-config';
 import { useAuth } from '../../hooks/useAuth';
+import { useFeature } from '../../hooks/useFeature';
 import { usePet } from '../../hooks/usePet';
 import { useUser } from '../../hooks/useUser';
 import { generateDuelQuiz } from '../../data/quiz/duel-quiz-pool';
@@ -19,6 +20,7 @@ import { speakWord, stopSpeaking } from '../../utils/speech';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
 import { ARENA_CONFIG, BATTLE, PET_SKILLS, ticketsEnforced } from '../../../shared/game-config.js';
+import { ARENA_SHOW_MATCHMAKING_UI } from '../../../shared/feature-flags.js';
 import '../../styles/arena.css';
 
 // Phòng đấu 2 người đang dở (để tải lại trang / quay lại /duel thì vào lại)
@@ -117,6 +119,7 @@ function speakText(text, rate = 0.9, callbacks = {}) {
 export default function DuelPage() {
   useSEO(SEO_CONFIGS['/duel']);
   const { user, authFetch } = useAuth();
+  const canUsePvp = useFeature('pvp');
   const socketStatus = useSocketStatus();
   const realtimeDegraded = useRealtimeDegraded(15000);
   const { petData } = usePet();
@@ -138,6 +141,14 @@ export default function DuelPage() {
       setPendingFriendlyInvite({ id: oppId, nickname: oppNick });
       searchParams.delete('opponentId');
       searchParams.delete('opponentNick');
+      setSearchParams(searchParams, { replace: true });
+      return;
+    }
+
+    const twinFriendId = Number(searchParams.get('friendTwin'));
+    if (Number.isInteger(twinFriendId) && twinFriendId > 0) {
+      setPendingTwinFriendId(twinFriendId);
+      searchParams.delete('friendTwin');
       setSearchParams(searchParams, { replace: true });
       return;
     }
@@ -164,6 +175,10 @@ export default function DuelPage() {
 
   // Lời mời giao hữu đến từ /duel?opponentId=... (trang pet của bạn)
   const [pendingFriendlyInvite, setPendingFriendlyInvite] = useState(null);
+  // Đấu Bản sao số đến từ /duel?friendTwin=... hoặc chọn trong danh sách bạn bè
+  const [pendingTwinFriendId, setPendingTwinFriendId] = useState(null);
+  const [friendTwinPreview, setFriendTwinPreview] = useState(null);
+  const [friendTwinLoading, setFriendTwinLoading] = useState(false);
 
   // Setup state (pre-create)
   const [setupCount, setSetupCount] = useState(10);
@@ -196,6 +211,7 @@ export default function DuelPage() {
   const [arenaMatch, setArenaMatch] = useState(null);
   const [serverMatchId, setServerMatchId] = useState(null);
   const [pvpCountdown, setPvpCountdown] = useState(null);
+  const [friendRoundReady, setFriendRoundReady] = useState(true);
   const [activeFriendRoomId, setActiveFriendRoomId] = useState(null);
   // Đối thủ tạm vắng (mất mạng / rời trang): mốc hết giờ giữ chỗ (ms) để hiện đếm ngược
   const [oppAwayUntil, setOppAwayUntil] = useState(null);
@@ -262,19 +278,61 @@ export default function DuelPage() {
 
   // Result state
   const [result, setResult] = useState(null);
+  // Bảng 3 Đối thủ (OMG3Q) & Đánh Boss Nguyên tố (Cách B)
+  const [challengeBoard, setChallengeBoard] = useState(null);
+  const [boardLoading, setBoardLoading] = useState(false);
+  const [boardRefreshing, setBoardRefreshing] = useState(false);
+  const [boardRefillSec, setBoardRefillSec] = useState(0);
+  const [bossStatus, setBossStatus] = useState(null);
+  const [bossBattleState, setBossBattleState] = useState(null);
   const showToast = useToast();
   const { play } = useSound();
+
+  // Đếm ngược hồi lượt Làm mới (tự hồi +1 lượt mỗi 30 phút, tối đa 5 lượt)
+  useEffect(() => {
+    const nextAt = Number(challengeBoard?.nextRefillAt || 0);
+    if (!nextAt || (challengeBoard?.refreshesRemaining ?? 5) >= (challengeBoard?.dailyRefreshLimit ?? 5)) {
+      setBoardRefillSec(0);
+      return;
+    }
+    const updateTick = () => {
+      const left = Math.max(0, Math.ceil((nextAt - Date.now()) / 1000));
+      setBoardRefillSec(left);
+      return left;
+    };
+    if (updateTick() <= 0) return;
+    const id = setInterval(() => {
+      if (updateTick() <= 0) {
+        clearInterval(id);
+        authFetch('/api/arena/challenge-board')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => { if (d && Array.isArray(d.slots)) setChallengeBoard(d); })
+          .catch(() => {});
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  }, [challengeBoard?.nextRefillAt, challengeBoard?.refreshesRemaining, challengeBoard?.dailyRefreshLimit, authFetch]);
+
+  const formatMmSs = (sec) => {
+    const s = Math.max(0, Math.ceil(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  };
 
   // ── Load lobby data ─────────────────────────────────────────
   const loadLobby = useCallback(async () => {
     if (!user) { setLoading(false); return; }
     setLoading(true);
+    setBoardLoading(true);
     try {
-      const [openRes, myRes, statsRes, arenaRes] = await Promise.all([
-        authFetch('/api/duel/open').then(r => r.ok ? r.json() : []),
-        authFetch('/api/duel').then(r => r.ok ? r.json() : []),
+      const [openRes, myRes, statsRes, arenaRes, boardRes, bossRes] = await Promise.all([
+        canUsePvp ? authFetch('/api/duel/open').then(r => r.ok ? r.json() : []) : Promise.resolve([]),
+        canUsePvp ? authFetch('/api/duel').then(r => r.ok ? r.json() : []) : Promise.resolve([]),
         authFetch('/api/my-stats').then(r => r.ok ? r.json() : {}),
         authFetch('/api/arena/profile').then(r => r.ok ? r.json() : null),
+        authFetch('/api/arena/challenge-board').then(r => r.ok ? r.json() : null),
+        authFetch('/api/arena/boss/status').then(r => r.ok ? r.json() : null),
       ]);
       setOpenDuels(Array.isArray(openRes) ? openRes : []);
       setMyDuels(Array.isArray(myRes) ? myRes : []);
@@ -285,11 +343,18 @@ export default function DuelPage() {
       if (arenaRes?.wallet && typeof syncWallet === 'function') {
         syncWallet(arenaRes.wallet);
       }
+      if (boardRes && Array.isArray(boardRes.slots)) {
+        setChallengeBoard(boardRes);
+      }
+      if (bossRes?.boss) {
+        setBossStatus(bossRes);
+      }
     } catch {
       // silent
     }
+    setBoardLoading(false);
     setLoading(false);
-  }, [user, authFetch, syncWallet]);
+  }, [user, authFetch, syncWallet, canUsePvp]);
 
   useEffect(() => { loadLobby(); }, [loadLobby]);
 
@@ -589,8 +654,12 @@ export default function DuelPage() {
     };
   }, [socketStatus]);
 
-  // Đồng bộ lời mời thách đấu bạn bè qua Socket.IO (chỉ gọi REST 1 lần khi vào lobby / resync)
+  // Đồng bộ lời mời thách đấu bạn bè qua Socket.IO (chỉ chạy khi PvP mở cho staff)
   const fetchIncomingLobby = useCallback(async () => {
+    if (!canUsePvp) {
+      setIncomingFriendRooms([]);
+      return;
+    }
     try {
       const res = await authFetch('/api/arena/friend-room/incoming');
       if (!res.ok) return;
@@ -599,7 +668,7 @@ export default function DuelPage() {
         setIncomingFriendRooms(data.rooms);
       }
     } catch { /* ignore */ }
-  }, [authFetch]);
+  }, [authFetch, canUsePvp]);
 
   useEffect(() => {
     if (mode !== 'lobby' || pendingFriendRoom || activeFriendRoomId || matchmaking) return undefined;
@@ -771,7 +840,10 @@ export default function DuelPage() {
       setMyHp(isCh ? room.liveBattle.challengerHpPct : room.liveBattle.opponentHpPct);
       setOpponentHp(isCh ? room.liveBattle.opponentHpPct : room.liveBattle.challengerHpPct);
     }
-    if (room.question) setPvpCountdown(null); // vào lại giữa trận: bỏ màn đếm ngược
+    if (room.question) {
+      setPvpCountdown(null); // vào lại giữa trận: bỏ màn đếm ngược
+      setFriendRoundReady(true);
+    }
     if (room.question && Number.isInteger(room.currentIndex)) {
       setQuestions((prev) => {
         const next = Array.isArray(prev) ? [...prev] : [];
@@ -793,6 +865,7 @@ export default function DuelPage() {
   useRealtime('room:countdown', (payload) => {
     if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
     const sec = Math.max(1, Number(payload?.seconds) || 3);
+    setFriendRoundReady(false);
     setPvpCountdown(sec);
   });
 
@@ -800,6 +873,7 @@ export default function DuelPage() {
     if (!activeFriendRoomId || payload?.roomId !== activeFriendRoomId) return;
     const nextIdx = Number(payload?.index);
     setPvpCountdown(null);
+    setFriendRoundReady(true);
     if (payload?.question && Number.isInteger(nextIdx)) {
       setQuestions((prev) => {
         const next = Array.isArray(prev) ? [...prev] : [];
@@ -807,7 +881,7 @@ export default function DuelPage() {
         return next;
       });
     }
-    if (Number.isInteger(nextIdx) && nextIdx !== currentQRef.current) {
+    if (Number.isInteger(nextIdx)) {
       setCurrentQ(nextIdx);
       setSelectedOption(null);
       setWaitingStepSync(false);
@@ -995,6 +1069,15 @@ export default function DuelPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pendingFriendlyInvite, loading, mode, matchmaking]);
 
+  // Mở hộp xác nhận Đấu Bản sao số khi đi từ /duel?friendTwin=...
+  useEffect(() => {
+    if (!pendingTwinFriendId || loading || mode !== 'lobby' || matchmaking) return;
+    const fid = pendingTwinFriendId;
+    setPendingTwinFriendId(null);
+    openFriendTwinConfirm(fid);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingTwinFriendId, loading, mode, matchmaking]);
+
   // Báo luật chống gian lận (hạ giao hữu / 50% thưởng) — mỗi phòng 1 lần
   function notifyRoomRewardRule(room) {
     if (!room?.roomId) return;
@@ -1021,6 +1104,7 @@ export default function DuelPage() {
     const quiz = Array.isArray(room.quizData) ? room.quizData : [];
 
     setActiveFriendRoomId(room.roomId);
+    setFriendRoundReady(socketStatus !== 'connected');
     if (socketStatus === 'connected') {
       emitWithAck('room:join', { roomId: room.roomId }).catch(() => {});
     }
@@ -1216,11 +1300,12 @@ export default function DuelPage() {
         return;
       }
 
-      // Bước 3 Socket.IO: Khi Ghép cặp xếp hạng (useTicket), vào hàng đợi realtime trên server (15s theo ARENA_CONFIG.MATCHMAKING_WAIT_MS)
+      // Bước 3 Socket.IO: Khi Ghép cặp xếp hạng (useTicket) và PvP được mở, vào hàng đợi realtime (15s).
+      // Khi PvP đang khóa với người dùng thường, nhảy thẳng xuống trận xếp hạng Bản sao số / Máy AI.
       if (useTicket) {
         let matchedRoom = null;
 
-        if (socketStatus === 'connected') {
+        if (canUsePvp && socketStatus === 'connected') {
           const joinAck = await emitWithAck('matchmaking:join', {
             petInstanceId: petData?.activePetId || null,
           });
@@ -1305,84 +1390,241 @@ export default function DuelPage() {
       }
 
       // Chưa có người chơi thật (hoặc Luyện tập AI) -> vào trận server-side (/api/arena/match/start)
-      const clientRequestId = makeClientRequestId();
-      const { res: startRes, data: startData, error: startErr } = await fetchWithRetry(
-        () => authFetch('/api/arena/match/start', {
-          method: 'POST',
-          body: JSON.stringify({
-            mode: useTicket ? 'ranked' : 'practice',
-            petInstanceId: petData?.activePetId || null,
-            category: 'all',
-            clientRequestId,
-          }),
-        }),
-        { retries: 1, delays: [600] }
-      );
-      if (startErr || !startRes || !startRes.ok || !startData?.matchId) {
-        showToast(formatArenaError(startErr, startRes, startData), 'danger');
-        setMatchmaking(false);
-        setMatchWaitLeft(0);
-        return;
-      }
-
-      try {
-        const opp = startData.opponent || {};
-        const oppSnap = opp.petSnapshot || {};
-        const oppSpecies = PET_REGISTRY[oppSnap.speciesId] || PET_REGISTRY.mushroom;
-        const oppEvo = Math.max(0, Number(oppSnap.evolution ?? 0) || 0);
-        const oppImg = resolvePetImage(oppSnap.speciesId, oppEvo);
-        const totalQ = Number(startData.totalQuestions || 10);
-        const initialQuestions = new Array(totalQ).fill(null);
-        if (startData.question) initialQuestions[0] = startData.question;
-
-        if (useTicket && ticketsEnforced()) {
-          setArenaProfile((prev) => prev ? { ...prev, tickets: Math.max(0, (prev.tickets || 0) - 1) } : prev);
-        }
-
-        setServerMatchId(startData.matchId);
-        setArenaMatch({
-          ...opp,
-          isBot: Boolean(startData.isBot),
-          petSnapshot: oppSnap,
-        });
-        setArenaHasTicket(Boolean(startData.hasTicket));
-        setQuestions(initialQuestions);
-        setAnswers(new Array(totalQ).fill(-1));
-        setQuestionTimes(new Array(totalQ).fill(0));
-        setCurrentQ(0);
-        setSelectedOption(null);
-        setQuizStartTime(Date.now());
-        setQuestionStartTime(Date.now());
-        setElapsed(0);
-        setMyHp(100);
-        setOpponentHp(100);
-        setComboCount(0);
-        setEnergy(0);
-        setSkillBubble(null);
-        setCloverSent(false);
-        setDuelCategory('all');
-        setDuelMessage(null);
-        setChallengerNick(opp.displayName || 'Đối thủ');
-        setOpponentPet({
-          speciesId: oppSnap.speciesId || 'mushroom',
-          evolution: oppEvo,
-          group: oppSnap.group || oppSpecies?.group || 'herb',
-          name: opp.displayName || oppSpecies?.name || 'Đối thủ',
-          emoji: oppSpecies?.emoji || '🍄',
-          image: oppImg,
-          element: oppSnap.element || oppSpecies?.element || 'earth',
-          skills: oppSnap.skills || {},
-        });
-        setMode('arena');
-      } catch (uiErr) {
-        console.error('Lỗi hiển thị trận đấu (startArenaMatch):', uiErr);
-        showToast('Lỗi hiển thị trận đấu, vui lòng thử lại.', 'danger');
-      }
+      await launchServerArenaMatch({
+        mode: useTicket ? 'ranked' : 'practice',
+        deductTicket: useTicket,
+      });
     } catch (netErr) {
       showToast(formatArenaError(netErr, null, null), 'danger');
     }
     setMatchmaking(false);
     setMatchWaitLeft(0);
+  }
+
+  /**
+   * Làm mới Bảng 3 Đối thủ (tối đa 5 lượt, tự hồi +1 lượt mỗi 30 phút).
+   */
+  async function handleRefreshChallengeBoard() {
+    if (boardRefreshing) return;
+    if (challengeBoard && challengeBoard.refreshesRemaining <= 0) {
+      const waitText = boardRefillSec > 0 ? `Tự hồi +1 lượt sau ${formatMmSs(boardRefillSec)}.` : 'Đang hồi lượt, thử lại sau giây lát.';
+      showToast(`Hết lượt làm mới! ${waitText}`, 'warning');
+      return;
+    }
+    setBoardRefreshing(true);
+    try {
+      const res = await authFetch('/api/arena/challenge-board/refresh', {
+        method: 'POST',
+        body: JSON.stringify({ petInstanceId: petData?.activePetId || null }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast(data?.error || 'Không thể làm mới đối thủ.', 'warning');
+      } else if (Array.isArray(data?.slots)) {
+        setChallengeBoard(data);
+        showToast(`Đã làm mới 3 đối thủ! (Còn ${data.refreshesRemaining}/${data.dailyRefreshLimit} lượt · hồi 1 lượt/${data.regenMinutes || 30} phút)`, 'info');
+      }
+    } catch {
+      showToast('Lỗi kết nối khi làm mới bảng đối thủ.', 'danger');
+    } finally {
+      setBoardRefreshing(false);
+    }
+  }
+
+  /**
+   * Chiến đấu ngay với 1 trong 3 đối thủ trên Bảng Thách đấu.
+   */
+  async function handleStartChallengeBoardMatch(slot) {
+    if (!slot || matchmaking) return;
+    if (ticketsEnforced() && arenaProfile && (arenaProfile.tickets || 0) <= 0) {
+      showToast('Bạn đã hết vé Đấu trường! Hãy học bài mới để nhận thêm vé hoặc Đánh Boss (0 vé).', 'warning');
+      return;
+    }
+    setMatchmaking(true);
+    try {
+      await launchServerArenaMatch({
+        mode: 'challenge_board',
+        slotIndex: slot.slotIndex,
+        opponentId: slot.isAiFiller ? null : slot.opponentId,
+        deductTicket: true,
+      });
+    } finally {
+      setMatchmaking(false);
+    }
+  }
+
+  /**
+   * Khiêu chiến Boss Nguyên tố hôm nay (0 vé · 0 LP · mốc sát thương 30%/60%/100%).
+   */
+  async function handleStartBossMatch(bossTier) {
+    if (matchmaking) return;
+    setMatchmaking(true);
+    try {
+      await launchServerArenaMatch({
+        mode: 'boss',
+        bossTier,
+        deductTicket: false,
+      });
+    } finally {
+      setMatchmaking(false);
+    }
+  }
+
+  /**
+   * Dùng chung để khởi tạo trận đấu server-authoritative (ranked, practice, friend_twin, challenge_board, boss).
+   */
+  async function launchServerArenaMatch({
+    mode: matchMode,
+    friendId = null,
+    slotIndex = undefined,
+    opponentId = undefined,
+    bossTier = undefined,
+    deductTicket = false,
+  }) {
+    const clientRequestId = makeClientRequestId();
+    const { res: startRes, data: startData, error: startErr } = await fetchWithRetry(
+      () => authFetch('/api/arena/match/start', {
+        method: 'POST',
+        body: JSON.stringify({
+          mode: matchMode,
+          ...(friendId ? { friendId } : {}),
+          ...(slotIndex !== undefined ? { slotIndex } : {}),
+          ...(opponentId !== undefined ? { opponentId } : {}),
+          ...(bossTier ? { bossTier } : {}),
+          petInstanceId: petData?.activePetId || null,
+          category: 'all',
+          clientRequestId,
+        }),
+      }),
+      { retries: 1, delays: [600] }
+    );
+    if (startErr || !startRes || !startRes.ok || !startData?.matchId) {
+      showToast(formatArenaError(startErr, startRes, startData), 'danger');
+      return false;
+    }
+
+    try {
+      const opp = startData.opponent || {};
+      const oppSnap = opp.petSnapshot || {};
+      const oppSpecies = PET_REGISTRY[oppSnap.speciesId] || PET_REGISTRY.mushroom;
+      const oppEvo = Math.max(0, Number(oppSnap.evolution ?? 0) || 0);
+      const oppImg = resolvePetImage(oppSnap.speciesId, oppEvo);
+      const totalQ = Number(startData.totalQuestions || 10);
+      const initialQuestions = new Array(totalQ).fill(null);
+      if (startData.question) initialQuestions[0] = startData.question;
+
+      if (deductTicket && ticketsEnforced()) {
+        setArenaProfile((prev) => prev ? { ...prev, tickets: Math.max(0, (prev.tickets || 0) - 1) } : prev);
+      }
+
+      if (startData.mode === 'boss' && startData.boss) {
+        setBossBattleState({
+          boss: startData.boss,
+          bossTier: startData.boss.tier,
+          bossHp: startData.boss.maxHp,
+          bossMaxHp: startData.boss.maxHp,
+          bossDamagePct: 0,
+          totalDamageToBoss: 0,
+          isExhausted: false,
+          bossDefeated: false,
+          reachedMilestones: [],
+        });
+      } else {
+        setBossBattleState(null);
+      }
+
+      setServerMatchId(startData.matchId);
+      setArenaMatch({
+        ...opp,
+        mode: startData.mode || matchMode,
+        isBot: Boolean(startData.isBot),
+        isBoss: startData.mode === 'boss',
+        isDigitalTwin: Boolean(startData.isDigitalTwin || opp.isDigitalTwin),
+        petSnapshot: oppSnap,
+      });
+      setArenaHasTicket(Boolean(startData.hasTicket));
+      setQuestions(initialQuestions);
+      setAnswers(new Array(totalQ).fill(-1));
+      setQuestionTimes(new Array(totalQ).fill(0));
+      setCurrentQ(0);
+      setSelectedOption(null);
+      setQuizStartTime(Date.now());
+      setQuestionStartTime(Date.now());
+      setElapsed(0);
+      setMyHp(100);
+      setOpponentHp(100);
+      setComboCount(0);
+      setEnergy(0);
+      setSkillBubble(null);
+      setCloverSent(false);
+      setDuelCategory('all');
+      setDuelMessage(null);
+      setChallengerNick(opp.displayName || 'Đối thủ');
+      setOpponentPet({
+        speciesId: oppSnap.speciesId || 'mushroom',
+        evolution: oppEvo,
+        group: oppSnap.group || oppSpecies?.group || 'herb',
+        name: opp.displayName || oppSpecies?.name || 'Đối thủ',
+        emoji: oppSpecies?.emoji || '🍄',
+        image: oppImg,
+        element: oppSnap.element || oppSpecies?.element || 'earth',
+        skills: oppSnap.skills || {},
+      });
+      setMode('arena');
+      return true;
+    } catch (uiErr) {
+      console.error('Lỗi hiển thị trận đấu (launchServerArenaMatch):', uiErr);
+      showToast('Lỗi hiển thị trận đấu, vui lòng thử lại.', 'danger');
+      return false;
+    }
+  }
+
+  // ── Mở hộp xác nhận Đấu Bản sao số bạn bè (FR-VIS-04) ──────
+  async function openFriendTwinConfirm(friendId) {
+    if (!friendId || matchmaking || friendTwinLoading) return;
+    if (ticketsEnforced() && (arenaProfile?.tickets || 0) <= 0) {
+      showToast('Bạn đã hết vé đấu! Hãy học bài mới để nhận thêm vé.', 'warning');
+      return;
+    }
+    play('click');
+    setFriendTwinLoading(true);
+    try {
+      const petParam = petData?.activePetId ? `?petInstanceId=${encodeURIComponent(petData.activePetId)}` : '';
+      const res = await authFetch(`/api/arena/friend-twin/${encodeURIComponent(friendId)}/preview${petParam}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast(data?.error || 'Không thể tải Bản sao số của bạn bè.', 'warning');
+        return;
+      }
+      if (!data.canPlay) {
+        showToast(`Bạn đã đấu đủ ${data.dailyLimit || 2} trận có thưởng với ${data.friendName || 'bạn này'} hôm nay.`, 'warning');
+        return;
+      }
+      setShowFriendPicker(false);
+      setFriendTwinPreview(data);
+    } catch {
+      showToast('Không kết nối được máy chủ.', 'danger');
+    } finally {
+      setFriendTwinLoading(false);
+    }
+  }
+
+  async function confirmStartFriendTwin() {
+    if (!friendTwinPreview?.friendId || matchmaking) return;
+    const fid = friendTwinPreview.friendId;
+    setFriendTwinPreview(null);
+    setMatchmaking(true);
+    try {
+      await launchServerArenaMatch({
+        mode: 'friend_twin',
+        friendId: fid,
+        deductTicket: true,
+      });
+    } catch (err) {
+      showToast(formatArenaError(err, null, null), 'danger');
+    } finally {
+      setMatchmaking(false);
+    }
   }
 
   // ── Claim Weekly Chest ──────────────────────────────────────
@@ -1433,7 +1675,7 @@ export default function DuelPage() {
   //  - Opponent pet attacks if THEY answered this question correctly
   //    (in 'playing' mode, derived from challengerResults persisted by the creator;
   //     in 'creating' mode there is no real opponent so we mirror: opponent attacks when I miss)
-  function runBattleAnimation(isCorrect, isCritical, questionIdx, callback) {
+  function runBattleAnimation(isCorrect, isCritical, questionIdx, callback, serverMeta = null) {
     const myElement = myPetInfo.element;
     const oppElement = opponentPet?.element || 'neutral';
     const challengerTurn = challengerResults[questionIdx];
@@ -1448,11 +1690,14 @@ export default function DuelPage() {
 
     clearTimeout(battleAnimTimeoutRef.current);
 
+    const isServerAuthoritative = Boolean(serverMeta?.isServerAuthoritative);
     // Decide who attacks this turn
     const myPetAttacks = isCorrect;
-    const oppPetAttacks = mode === 'playing'
-      ? oppAnsweredCorrectly       // real challenger result
-      : !isCorrect;                // creating mode mock
+    const oppPetAttacks = isServerAuthoritative
+      ? Boolean(serverMeta.oppCorrect)
+      : mode === 'playing'
+        ? oppAnsweredCorrectly       // real challenger result
+        : !isCorrect;                // creating mode mock
 
     // Scale damage to question count so HP=100 survives the full duel.
     // Budget total damage ≤ ~85% HP even when EVERY answer is a critical hit:
@@ -1473,14 +1718,23 @@ export default function DuelPage() {
           setBattleAnim('damage-opponent');
           dispatch('battle_hit', { target: 'opp' });
           setEffectClass(`effect-${myElement}`);
-          const dmg = isCritical ? critDmg : baseDmg;
+          const dmg = isServerAuthoritative && serverMeta?.myHit
+            ? Number(serverMeta.myHit.damage || 0)
+            : (isCritical ? critDmg : baseDmg);
+          const myDodged = Boolean(serverMeta?.myHit?.dodged);
+          const myBlocked = Boolean(serverMeta?.myHit?.blocked);
           if (isCritical) {
             play('battleCritical');
           } else {
             play('battleHit');
           }
-          setDamagePopup({ target: 'opponent', amount: dmg, isCritical });
-          if (!activeFriendRoomId) {
+          setDamagePopup({
+            target: 'opponent',
+            amount: dmg,
+            label: myDodged ? '💨 Né đòn!' : myBlocked ? '🛡️ Chặn khiên!' : null,
+            isCritical,
+          });
+          if (!activeFriendRoomId && !isServerAuthoritative) {
             setOpponentHp(prev => Math.max(0, prev - dmg));
           }
           battleAnimTimeoutRef.current = setTimeout(() => {
@@ -1503,14 +1757,24 @@ export default function DuelPage() {
           setBattleAnim('damage-mine');
           dispatch('battle_hit', { target: 'mine' });
           setEffectClass(`effect-${oppElement}`);
-          const oppDmg = oppCritical ? critDmg : baseDmg;
-          if (oppCritical) {
+          const oppDmg = isServerAuthoritative && serverMeta?.oppHit
+            ? Number(serverMeta.oppHit.damage || 0)
+            : (oppCritical ? critDmg : baseDmg);
+          const oppDodged = Boolean(serverMeta?.oppHit?.dodged);
+          const oppBlocked = Boolean(serverMeta?.oppHit?.blocked);
+          const effectiveOppCrit = isServerAuthoritative ? Boolean(serverMeta?.oppCrit) : oppCritical;
+          if (effectiveOppCrit) {
             play('battleCritical');
           } else {
             play('battleDamage');
           }
-          setDamagePopup({ target: 'mine', amount: oppDmg, isCritical: oppCritical });
-          if (!activeFriendRoomId) {
+          setDamagePopup({
+            target: 'mine',
+            amount: oppDmg,
+            label: oppDodged ? '💨 Né đòn!' : oppBlocked ? '🛡️ Chặn khiên!' : null,
+            isCritical: effectiveOppCrit,
+          });
+          if (!activeFriendRoomId && !isServerAuthoritative) {
             setMyHp(prev => Math.max(0, prev - oppDmg));
           }
           battleAnimTimeoutRef.current = setTimeout(() => {
@@ -1545,6 +1809,7 @@ export default function DuelPage() {
   // ── Select an answer (battle version) ──────────────────────
   async function selectAnswer(optionIdx) {
     if (selectedOption !== null || submitting || (pvpCountdown !== null && pvpCountdown > 0)) return;
+    if (mode === 'arena' && activeFriendRoomId && socketStatus === 'connected' && !friendRoundReady) return;
     setSelectedOption(optionIdx);
 
     const q = questions[currentQ];
@@ -1554,6 +1819,9 @@ export default function DuelPage() {
     let isCritical = answerTime * 1000 < BATTLE.FAST_ANSWER_MS && isCorrect;
     let serverOppCorrect = null;
     let serverFinished = false;
+    let serverMyHit = null;
+    let serverOppHit = null;
+    let serverOppCrit = false;
 
     // P0-3: Trận Đấu trường server-side -> gửi lựa chọn lên /answer (retry tối đa 3 lần khi lỗi mạng/5xx)
     if (mode === 'arena' && serverMatchId && !activeFriendRoomId) {
@@ -1574,9 +1842,37 @@ export default function DuelPage() {
       answerTime = (Number(ansData.timeMs) || 3500) / 1000;
       serverOppCorrect = Boolean(ansData.oppCorrect);
       serverFinished = Boolean(ansData.finished);
+      serverMyHit = ansData.myHit || null;
+      serverOppHit = ansData.oppHit || null;
+      serverOppCrit = Boolean(ansData.oppCrit);
+      if (Number.isInteger(ansData.correctChoice)) {
+        setQuestions((prev) => {
+          const copy = [...prev];
+          if (copy[currentQ]) {
+            copy[currentQ] = { ...copy[currentQ], correct: ansData.correctChoice };
+          }
+          return copy;
+        });
+      }
       if (ansData.hp) {
         setMyHp(ansData.hp.me);
         setOpponentHp(ansData.hp.opp);
+      }
+      if (ansData.boss) {
+        const prevReached = bossBattleState?.reachedMilestones || [];
+        const nextReached = ansData.boss.reachedMilestones || [];
+        const newlyUnlocked = nextReached.filter((m) => !prevReached.includes(m));
+        setBossBattleState((prev) => ({
+          ...(prev || {}),
+          ...ansData.boss,
+        }));
+        if (ansData.boss.bossDefeated) {
+          showToast('🎉 HẠ GỤC BOSS! Chốt quà mốc 100%!', 'success');
+        } else if (ansData.boss.playerDefeated) {
+          showToast('💥 Pet của bạn đã hết HP! Đang tổng kết trận Đánh Boss...', 'warning');
+        } else if (newlyUnlocked.length > 0) {
+          showToast(`🎁 Vượt mốc ${newlyUnlocked[newlyUnlocked.length - 1]}% sát thương Boss!`, 'success');
+        }
       }
       if (ansData.nextQuestion) {
         setQuestions((prev) => {
@@ -1608,6 +1904,13 @@ export default function DuelPage() {
           choice: optionIdx,
         });
         if (!ack.ok && ack.error !== 'duplicate') {
+          if (ack.error === 'not_current_question') {
+            // Server chưa mở lượt hoặc vừa tự chốt câu khi hết giờ -> đồng bộ lại state, không bắn REST 400
+            setSelectedOption(null);
+            setWaitingStepSync(false);
+            emitWithAck('room:join', { roomId: activeFriendRoomId }).catch(() => {});
+            return;
+          }
           // Fallback REST nếu ack lỗi tạm thời
           try {
             await authFetch(`/api/arena/friend-room/${encodeURIComponent(activeFriendRoomId)}/answer`, {
@@ -1749,6 +2052,12 @@ export default function DuelPage() {
       } else {
         finishQuiz(newAnswers, newTimes);
       }
+    }, {
+      isServerAuthoritative: mode === 'arena' && Boolean(serverMatchId) && !activeFriendRoomId,
+      oppCorrect: serverOppCorrect,
+      myHit: serverMyHit,
+      oppHit: serverOppHit,
+      oppCrit: serverOppCrit,
     });
   }
 
@@ -1849,7 +2158,7 @@ export default function DuelPage() {
       }
     } else if (mode === 'arena') {
       try {
-        const chAnswersBool = finalAnswers.map((a, i) => a === questions[i].correct);
+        const chAnswersBool = finalAnswers.map((a, i) => Boolean(questions[i]) && a === questions[i].correct);
         const chTimesMs = qTimes.map((sec) => Math.round((Number(sec) || 3) * 1000));
 
         // Nếu đang ở phòng mời bạn đồng bộ 2 người
@@ -1970,7 +2279,8 @@ export default function DuelPage() {
           }
 
           setResult({
-            mode: 'arena',
+            mode: data.mode === 'boss' ? 'boss' : 'arena',
+            arenaMode: data.mode,
             matchId: data.matchId,
             myScore: data.challengerScore,
             theirScore: data.opponentScore,
@@ -1982,7 +2292,10 @@ export default function DuelPage() {
             lpDelta: data.challengerLpDelta || 0,
             hasTicket: data.hasTicket,
             isBot: Boolean(arenaMatch?.isBot),
+            isDigitalTwin: Boolean(data.isDigitalTwin || arenaMatch?.isDigitalTwin),
             opponentId: arenaMatch?.opponentId || null,
+            bossResult: data.bossResult || null,
+            bossInfo: bossBattleState?.boss || bossStatus?.boss || null,
             battleLog: br.log || data.battleLog || [],
             isWin,
             isDraw,
@@ -2309,9 +2622,13 @@ export default function DuelPage() {
             <div className="arena-title-wrap">
               <h5>
                 {mode === 'arena'
-                  ? (arenaMatch?.isFriendRoom
+                  ? (bossBattleState
+                      ? `👹 Đánh Boss: ${bossBattleState.boss?.nameVi || 'Boss Nguyên tố'}`
+                      : arenaMatch?.isFriendRoom
                       ? (arenaHasTicket ? 'Đấu Bạn bè (1 vé)' : 'Đấu Bạn bè (Giao hữu)')
-                      : (arenaHasTicket ? 'Đấu trường Xếp hạng' : 'Đấu trường Luyện tập AI'))
+                      : arenaMatch?.isDigitalTwin
+                        ? 'Đấu Bản sao số (1 vé · 50%)'
+                        : (arenaHasTicket ? 'Đấu trường Xếp hạng' : 'Đấu trường Luyện tập AI'))
                   : mode === 'creating'
                     ? 'Tạo thách đấu'
                     : 'Thách đấu'}
@@ -2393,11 +2710,49 @@ export default function DuelPage() {
                 </div>
                 <div className="arena-bar-wrap">
                   <span className="arena-bar-label">HP</span>
-                  <div className="arena-bar-track">
+                  <div className="arena-bar-track" style={{ position: 'relative' }}>
                     <div className="arena-hp-fill" style={{ width: `${opponentHp}%`, backgroundColor: hpColor(opponentHp) }}></div>
+                    {bossBattleState && [30, 60, 100].map((m) => {
+                      const reached = (bossBattleState.reachedMilestones || []).includes(m);
+                      // Mốc bào X% máu Boss tương ứng vị trí (100 - X)% tính từ trái thanh HP còn lại
+                      const leftPct = 100 - m;
+                      return (
+                        <span
+                          key={m}
+                          title={`Mốc ${m}% sát thương`}
+                          className={`arena-boss-milestone-tick ${reached ? 'is-reached' : ''}`}
+                          style={{ left: `${leftPct}%` }}
+                        >
+                          {reached ? '🎁' : ''}
+                        </span>
+                      );
+                    })}
                   </div>
-                  <span className="arena-bar-val">{opponentHp}/100</span>
+                  <span className="arena-bar-val">
+                    {bossBattleState ? `${bossBattleState.bossHp}/${bossBattleState.bossMaxHp}` : `${opponentHp}/100`}
+                  </span>
                 </div>
+                {bossBattleState && (
+                  <div className="d-flex align-items-center justify-content-between gap-1 mt-1 flex-nowrap" style={{ fontSize: '0.68rem' }}>
+                    <span className="fw-bold text-warning-emphasis text-nowrap">
+                      ⚡ {bossBattleState.bossDamagePct}%
+                    </span>
+                    <div className="d-flex gap-1 flex-nowrap">
+                      {[30, 60, 100].map((m) => {
+                        const hit = (bossBattleState.reachedMilestones || []).includes(m);
+                        return (
+                          <span
+                            key={m}
+                            className={`badge ${hit ? 'bg-warning text-dark' : 'bg-light text-muted border'}`}
+                            style={{ fontSize: '0.6rem', padding: '1px 4px' }}
+                          >
+                            {hit ? '✓' : ''}{m}%
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
                 {oppSkill ? (
                   <div className="arena-skill-chip" title={oppSkill.descVi}>
                     <span className="arena-skill-name">✨ {oppSkill.nameVi}</span>
@@ -2443,6 +2798,11 @@ export default function DuelPage() {
                   </div>
                   <span className="arena-bar-val">{myHp}/100</span>
                 </div>
+                {bossBattleState?.isExhausted && (
+                  <div className="badge bg-warning-subtle text-dark border border-warning mt-1 w-100" style={{ fontSize: '0.7rem' }}>
+                    😓 Suy yếu (−30% sát thương · vẫn trả lời tiếp!)
+                  </div>
+                )}
                 {mySkill ? (
                   <div className="arena-skill-chip" title={mySkill.descVi}>
                     <span className="arena-skill-name">✨ {mySkill.nameVi}</span>
@@ -2473,7 +2833,7 @@ export default function DuelPage() {
             )}
             {damagePopup?.target === 'mine' && (
               <div className={`arena-damage-pop ${damagePopup.isHeal ? 'is-heal' : ''}`}>
-                {damagePopup.isHeal ? damagePopup.amount : `-${damagePopup.amount}`}
+                {damagePopup.label || (damagePopup.isHeal ? damagePopup.amount : `-${damagePopup.amount}`)}
               </div>
             )}
             <div className="pet-render-slot position-relative d-flex align-items-center justify-content-center">
@@ -2533,7 +2893,7 @@ export default function DuelPage() {
             )}
             {damagePopup?.target === 'opponent' && (
               <div className={`arena-damage-pop ${damagePopup.isHeal ? 'is-heal' : ''}`}>
-                {damagePopup.isHeal ? damagePopup.amount : `${damagePopup.isCritical ? '💥 ' : ''}-${damagePopup.amount}`}
+                {damagePopup.label || (damagePopup.isHeal ? damagePopup.amount : `${damagePopup.isCritical ? '💥 ' : ''}-${damagePopup.amount}`)}
               </div>
             )}
             <div className="pet-render-slot">
@@ -2640,6 +3000,101 @@ export default function DuelPage() {
     const league = LEAGUES[myStats.league] || LEAGUES.bronze;
     const elementTheme = ELEMENT_THEME[myPetInfo.element] || ELEMENT_THEME.neutral;
 
+    if (result.mode === 'boss' && result.bossResult) {
+      const br = result.bossResult;
+      const tierCfg = ARENA_CONFIG.BOSS?.TIERS?.[br.bossTier] || ARENA_CONFIG.BOSS?.TIERS?.normal;
+      const defeated = br.damagePct >= 100;
+      const playerKnockedOut = !defeated && (result.myHpPct ?? 100) <= 0;
+      const bossName = result.bossInfo?.nameVi || 'Boss Nguyên tố';
+      return (
+        <div className="arena-result-screen fade-in" style={{ overflowY: 'auto', height: 'auto' }}>
+          <div className="cowdi-card p-3 p-sm-4 text-center mx-auto" style={{ maxWidth: 520, width: '100%' }}>
+            <div className="fs-1 mb-1">{defeated ? '🎉' : playerKnockedOut ? '💥' : br.highestMilestonePct > 0 ? '🎁' : '⚔️'}</div>
+            <h4 className={`fw-bold mb-1 ${defeated ? 'text-success' : playerKnockedOut ? 'text-danger' : 'text-primary'}`}>
+              {defeated
+                ? 'HẠ GỤC BOSS THÀNH CÔNG!'
+                : playerKnockedOut
+                  ? 'THẤT BẠI — TỔNG KẾT ĐÁNH BOSS'
+                  : 'HOÀN TẤT TRẬN ĐÁNH BOSS'}
+            </h4>
+            <div className="text-muted small mb-3">
+              {bossName} · Cấp <strong>{tierCfg?.labelVi || br.bossTier}</strong> · Đúng {result.myScore}/{result.total} câu
+            </div>
+
+            <div className="p-3 rounded-3 bg-light border mb-3">
+              <div className="d-flex justify-content-between small fw-bold mb-1">
+                <span>⚡ Tổng sát thương gây lên Boss</span>
+                <span className="text-danger">{br.damagePct}% ({br.damageRaw} HP)</span>
+              </div>
+              <div className="progress mb-2" style={{ height: 10 }}>
+                <div
+                  className="progress-bar bg-warning"
+                  style={{ width: `${Math.min(100, br.damagePct)}%` }}
+                />
+              </div>
+              <div className="d-flex justify-content-between gap-2 mt-2">
+                {(tierCfg?.milestones || []).map((m) => {
+                  const unlocked = (br.reachedMilestones || []).includes(m.pct);
+                  return (
+                    <div
+                      key={m.pct}
+                      className={`flex-fill p-2 rounded border small ${unlocked ? 'bg-warning-subtle border-warning fw-bold' : 'bg-white text-muted'}`}
+                    >
+                      <div>{unlocked ? '🎁' : '🔒'} {m.pct}%</div>
+                      <div style={{ fontSize: '0.72rem' }}>
+                        {m.milk}🥛{m.shards > 0 ? ` · ${m.shards}🧩` : ''}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mb-3">
+              {br.deltaMilk > 0 || br.deltaShards > 0 ? (
+                <div className="d-flex justify-content-center gap-2 flex-wrap">
+                  {br.deltaMilk > 0 && <span className="badge bg-primary fs-6">+{br.deltaMilk} Sữa 🥛</span>}
+                  {br.deltaShards > 0 && <span className="badge bg-info text-dark fs-6">+{br.deltaShards} Mảnh đá 🧩</span>}
+                  {br.autoCombinedStones > 0 && (
+                    <span className="badge bg-success fs-6">✨ Tự gộp +{br.autoCombinedStones} Đá nguyên tố 🪨</span>
+                  )}
+                </div>
+              ) : (
+                <div className="small text-muted">
+                  {br.isPracticeOnly
+                    ? 'Chế độ Luyện tập · Bạn đã nhận đủ quà Boss hôm nay!'
+                    : br.highestMilestonePct === 0
+                      ? 'Chưa chạm mốc 30% HP Boss — hãy đổi pet khắc hệ hoặc nâng cấp pet rồi thử lại!'
+                      : 'Bạn đã nhận phần quà tương đương ở lượt trước trong ngày.'}
+                </div>
+              )}
+              <div className="small text-muted mt-2">
+                Quà Boss hôm nay: <strong>{br.claimedMilk}/{br.maxDailyMilk} 🥛</strong> · <strong>{br.claimedShards}/{br.maxDailyShards} 🧩</strong>
+                {' · '}Kỷ lục hôm nay: <strong>{br.bestDamagePct}%</strong>
+              </div>
+            </div>
+
+            <div className="d-flex justify-content-center gap-2 flex-wrap">
+              <button
+                type="button"
+                className="btn btn-cowdi-primary fw-bold"
+                onClick={() => handleStartBossMatch(br.bossTier)}
+              >
+                👹 Đánh lại ({tierCfg?.labelVi})
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={backToLobby}
+              >
+                ← Về Sảnh Đấu trường
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     if (result.mode === 'created') {
       return (
         <div className="text-center fade-in py-4">
@@ -2722,6 +3177,11 @@ export default function DuelPage() {
                 <span className={`badge ${result.lpDelta >= 0 ? 'bg-info text-dark' : 'bg-danger'}`}>
                   {result.lpDelta >= 0 ? `+${result.lpDelta}` : result.lpDelta} LP
                 </span>
+                {result.isDigitalTwin && (
+                  <span className="badge bg-primary-subtle text-primary border border-primary-subtle">
+                    🤖 Bản sao số (50%)
+                  </span>
+                )}
                 {!result.isBot && result.opponentId && (
                   <button
                     type="button"
@@ -3080,51 +3540,45 @@ export default function DuelPage() {
         </div>
       )}
 
-      {/* Primary Arena v2 Actions: 2 chức năng chính (Ghép cặp & Mời bạn) */}
-      {pendingFriendRoom ? (
-        <div className="cowdi-card p-3 mb-3 text-center border border-primary bg-light">
-          <div className="fw-bold mb-1">
-            ⏳ Đang chờ {pendingFriendRoom.friendName} đồng ý vào phòng...
-          </div>
-          <div className="small text-muted mb-2">
-            Khi bạn của bạn bấm "Đồng ý vào phòng", cả hai sẽ cùng thi đấu bộ 10 câu hỏi giống nhau!
-          </div>
-          <button
-            type="button"
-            className="btn btn-sm btn-outline-secondary"
-            onClick={cancelFriendRoomWait}
-          >
-            Huỷ lời mời
-          </button>
-        </div>
-      ) : matchmaking && matchWaitLeft > 0 ? (
-        <div className="cowdi-card p-3 mb-3 text-center border border-warning bg-light">
-          <div className="fw-bold mb-1">
-            ⏳ Đang tìm người chơi ghép cặp... ({matchWaitLeft}s)
-          </div>
-          <div className="small text-muted mb-2">
-            Nếu sau {matchWaitLeft}s chưa có người đang ghép, hệ thống sẽ ghép Máy mang tên người chơi (thưởng 50%).
-          </div>
-          <div className="d-flex gap-2 justify-content-center">
-            <button
-              type="button"
-              className="btn btn-sm btn-warning fw-bold"
-              onClick={() => { matchForceBotRef.current = true; }}
-            >
-              ⚡ Đấu ngay với Máy (50%)
-            </button>
+      {/* Primary Arena v2 Actions: Ẩn hoàn toàn Ghép cặp khi !ARENA_SHOW_MATCHMAKING_UI */}
+      {ARENA_SHOW_MATCHMAKING_UI && (
+        pendingFriendRoom ? (
+          <div className="cowdi-card p-3 mb-3 text-center border border-primary bg-light">
+            <div className="fw-bold mb-1">
+              ⏳ Đang chờ {pendingFriendRoom.friendName} đồng ý vào phòng...
+            </div>
             <button
               type="button"
               className="btn btn-sm btn-outline-secondary"
-              onClick={cancelMatchmaking}
+              onClick={cancelFriendRoomWait}
             >
-              Huỷ tìm trận
+              Huỷ lời mời
             </button>
           </div>
-        </div>
-      ) : (
-        <>
-          <div className="row g-2 mb-2">
+        ) : matchmaking && matchWaitLeft > 0 ? (
+          <div className="cowdi-card p-3 mb-3 text-center border border-warning bg-light">
+            <div className="fw-bold mb-1">
+              ⏳ Đang tìm người chơi ghép cặp... ({matchWaitLeft}s)
+            </div>
+            <div className="d-flex gap-2 justify-content-center mt-2">
+              <button
+                type="button"
+                className="btn btn-sm btn-warning fw-bold"
+                onClick={() => { matchForceBotRef.current = true; }}
+              >
+                ⚡ Đấu ngay với Máy (50%)
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-secondary"
+                onClick={cancelMatchmaking}
+              >
+                Huỷ tìm trận
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="row g-2 mb-3">
             <div className="col-12 col-md-6">
               <button
                 type="button"
@@ -3132,7 +3586,7 @@ export default function DuelPage() {
                 disabled={matchmaking}
                 onClick={() => startArenaMatch(true)}
               >
-                {matchmaking ? '⏳ Đang ghép trận...' : '⚔️ Ghép cặp (1 vé · Người 8/5/2 🥛 · Máy 4/2/1 🥛)'}
+                {matchmaking ? '⏳ Đang ghép trận...' : '⚔️ Ghép cặp (1 vé)'}
               </button>
             </div>
             <div className="col-12 col-md-6">
@@ -3142,35 +3596,221 @@ export default function DuelPage() {
                 disabled={matchmaking}
                 onClick={openFriendPicker}
               >
-                👥 Mời bạn đấu trực tiếp (100% thưởng)
+                👥 Mời bạn đấu trực tiếp
               </button>
             </div>
           </div>
-          {socketStatus === 'connected' && (
-            <div className="text-center small text-muted mb-2">
-              👥 Đang có <strong>{waitingQueueCount}</strong> người tìm trận
-            </div>
-          )}
-        </>
+        )
       )}
 
-      {/* Secondary Action: Luyện tập AI (0 vé · 0 thưởng) */}
-      <div className="mb-4">
-        <button
-          type="button"
-          className="btn btn-outline-secondary w-100 py-2 fw-bold"
-          disabled={matchmaking}
-          onClick={() => startArenaMatch(false)}
-        >
-          🤖 Luyện tập AI (0 vé · 0 LP · 0 Sữa)
-        </button>
+      {/* KHU VỰC 1: BẢNG ĐẤU BẢN SAO SỐ (3 ĐỐI THỦ OMG3Q) */}
+      <div className="cowdi-card p-3 mb-3 arena-challenge-board-card">
+        <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <h5 className="fw-bold mb-0">⚔️ Đấu Bản sao số</h5>
+            <div className="small text-muted">
+              1 vé · {challengeBoard?.rewardMode === 'ranked' ? '100% thưởng Sữa & LP' : '+2 🥛/câu đúng · thắng +4 🥛 · tính LP & Rương tuần'}
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn btn-sm btn-outline-primary fw-semibold"
+            disabled={boardRefreshing || boardLoading || (challengeBoard && challengeBoard.refreshesRemaining <= 0)}
+            onClick={handleRefreshChallengeBoard}
+            title={
+              challengeBoard?.refreshesRemaining <= 0
+                ? `Tự hồi +1 lượt sau ${formatMmSs(boardRefillSec)} (tối đa ${challengeBoard?.dailyRefreshLimit ?? 5} lượt)`
+                : boardRefillSec > 0
+                  ? `Đổi 3 đối thủ mới · Hồi +1 lượt sau ${formatMmSs(boardRefillSec)}`
+                  : `Đổi 3 đối thủ mới (tự hồi +1 lượt mỗi ${challengeBoard?.regenMinutes ?? 30} phút)`
+            }
+          >
+            {boardRefreshing
+              ? '⏳ Đang làm mới...'
+              : challengeBoard && challengeBoard.refreshesRemaining <= 0
+                ? `🔄 Hồi lượt sau ${formatMmSs(boardRefillSec)}`
+                : `🔄 Làm mới (${challengeBoard?.refreshesRemaining ?? 5}/${challengeBoard?.dailyRefreshLimit ?? 5}${boardRefillSec > 0 ? ` · +1 sau ${formatMmSs(boardRefillSec)}` : ''})`}
+          </button>
+        </div>
+
+        {boardLoading && !challengeBoard ? (
+          <div className="text-center py-4 text-muted small">
+            <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+            Đang tải 3 đối thủ phù hợp...
+          </div>
+        ) : (
+          <div className="arena-omg3q-grid">
+            {(challengeBoard?.slots || []).map((slot) => {
+              const snap = slot.petSnapshot || {};
+              const sp = PET_REGISTRY[snap.speciesId] || PET_REGISTRY.cowdi;
+              const img = resolvePetImage(snap.speciesId, snap.evolution || 0);
+              const tierObj = LEAGUES[slot.tier] || LEAGUES.bronze;
+              const elemObj = ELEMENT_COLORS[snap.element] || ELEMENT_COLORS.neutral;
+              const limitReached = !slot.isAiFiller && (slot.dailyMatchesPlayed >= (slot.dailyMatchesLimit || 2));
+              return (
+                <div key={`slot_${slot.slotIndex}_${slot.opponentId || 'ai'}`} className="arena-omg3q-card">
+                  <div className="arena-omg3q-top-badges d-flex justify-content-between align-items-center gap-1 mb-1">
+                    <span className="badge rounded-pill arena-omg3q-tier-badge" style={{ background: tierObj.bg, color: tierObj.color }}>
+                      {tierObj.icon} <span className="d-none d-md-inline">{tierObj.name} · </span>{slot.lp} LP
+                    </span>
+                    {slot.isFriend ? (
+                      <span className="badge bg-primary-subtle text-primary arena-omg3q-twin-badge">
+                        <span className="d-none d-md-inline">👥 Bạn bè · </span>🤖 Bản sao số
+                      </span>
+                    ) : (
+                      <span className="badge bg-info-subtle text-info-emphasis arena-omg3q-twin-badge">🤖 Bản sao số</span>
+                    )}
+                  </div>
+
+                  <div className="arena-omg3q-avatar-wrap">
+                    {slot.cosmetics?.effect && (
+                      <PetAura effectId={slot.cosmetics.effect} size={86} />
+                    )}
+                    <PetAvatar
+                      petId={snap.speciesId || 'cowdi'}
+                      stage={(snap.evolution || 0) + 1}
+                      group={snap.group || sp?.group || 'herb'}
+                      bond={bondOf(snap.skills)}
+                      topSkill={topSkillOf(snap.skills)}
+                      mode="idle"
+                      canvasBubble={false}
+                      fallbackSrc={img || undefined}
+                      alt={slot.displayName}
+                      style={{ width: 82, maxWidth: 82, maxHeight: 82 }}
+                    />
+                  </div>
+
+                  <div className="arena-omg3q-name fw-bold text-truncate text-center mt-1" title={slot.displayName}>
+                    {slot.displayName}
+                  </div>
+                  <div className="arena-omg3q-tags d-flex justify-content-center align-items-center gap-1 flex-wrap mt-1">
+                    <span className="badge bg-dark arena-omg3q-meta-badge">
+                      {sp?.name || 'Pet'} · C{(snap.evolution || 0) + 1}
+                    </span>
+                    <span
+                      className="badge arena-omg3q-meta-badge"
+                      style={{ backgroundColor: elemObj?.bg || '#eee', color: elemObj?.color || '#333' }}
+                    >
+                      {elemObj?.name || snap.element}
+                    </span>
+                  </div>
+
+                  <div className="arena-omg3q-stats d-flex justify-content-center gap-2 small text-muted mt-1 mb-2">
+                    <span>⚔️ LC <strong>{slot.powerScore || 0}</strong></span>
+                    {slot.stats && <span className="d-none d-md-inline">❤️ {slot.stats.hp} · 💥 {slot.stats.atk}</span>}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="btn btn-cowdi-primary btn-sm w-100 fw-bold mt-auto arena-omg3q-fight-btn"
+                    disabled={matchmaking || limitReached}
+                    onClick={() => handleStartChallengeBoardMatch(slot)}
+                  >
+                    {limitReached
+                      ? 'Đủ 2/2'
+                      : matchmaking
+                        ? '⏳...'
+                        : (<><span className="d-none d-md-inline">⚔️ Chiến đấu</span><span className="d-md-none">⚔️ Đấu</span></>)}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
+
+      {/* KHU VỰC 2: ĐÁNH BOSS NGUYÊN TỐ (THAY NÚT LUYỆN TẬP AI) */}
+      {bossStatus?.boss && (() => {
+        const b = bossStatus.boss;
+        const daily = bossStatus.daily || {};
+        const bossImg = resolvePetImage(b.speciesId, 4);
+        const bossElem = ELEMENT_COLORS[b.element] || ELEMENT_COLORS.fire;
+        const counterElem = ELEMENT_COLORS[b.counterElement] || ELEMENT_COLORS.water;
+        const milkPct = Math.min(100, Math.round(((daily.claimedMilk || 0) / (daily.maxDailyMilk || 40)) * 100));
+        return (
+          <div className="cowdi-card p-3 mb-4 arena-boss-banner">
+            <div className="d-flex align-items-center justify-content-between gap-3 flex-wrap mb-3">
+              <div className="d-flex align-items-center gap-3">
+                <div className="arena-boss-portrait">
+                  <PetAura effectId="aura_golden_flame" size={76} />
+                  <img
+                    src={bossImg || '/assets/images/pets/Cowdi/Cowdi_junior.webp'}
+                    alt={b.nameVi}
+                    style={{ width: 66, height: 66, objectFit: 'contain', position: 'relative', zIndex: 2 }}
+                  />
+                </div>
+                <div>
+                  <div className="d-flex align-items-center gap-2 flex-wrap">
+                    <h5 className="fw-bold mb-0">👹 Đánh Boss: {b.nameVi}</h5>
+                    <span className="badge" style={{ backgroundColor: bossElem?.bg || '#fee2e2', color: bossElem?.color || '#b91c1c' }}>
+                      Hệ {b.elementLabelVi}
+                    </span>
+                    <span className="badge bg-success-subtle text-success border border-success-subtle">
+                      0 vé · 0 LP
+                    </span>
+                  </div>
+                  <div className="small text-muted mt-1">
+                    Gợi ý mang pet hệ{' '}
+                    <strong style={{ color: counterElem?.color || '#0284c7' }}>
+                      {b.counterElementLabelVi} (×1.2 sát thương)
+                    </strong>
+                    {' · '}Bào máu đạt mốc <strong>30% / 60% / 100%</strong> để nhận thưởng bù!
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-end" style={{ minWidth: 185 }}>
+                <div className="small fw-semibold">
+                  Quà hôm nay: <span className="text-primary">{daily.claimedMilk || 0}/{daily.maxDailyMilk || 40} 🥛</span>
+                  {' · '}
+                  <span className="text-info-emphasis">{daily.claimedShards || 0}/{daily.maxDailyShards || 2} 🧩</span>
+                </div>
+                <div className="progress mt-1" style={{ height: 6 }}>
+                  <div className="progress-bar bg-warning" style={{ width: `${milkPct}%` }} />
+                </div>
+                {daily.isDailyCapReached && (
+                  <div className="small text-success fw-semibold mt-1">
+                    ✓ Đã nhận đủ quà ngày (vẫn luyện tập thoải mái)
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="arena-boss-tier-grid">
+              {(bossStatus.tiers || []).map((t) => {
+                const m30 = t.milestones?.[0];
+                const m60 = t.milestones?.[1];
+                const m100 = t.milestones?.[2];
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`arena-boss-tier-btn w-100 h-100 d-flex flex-column justify-content-between text-start p-2 px-3 rounded-3 border ${t.id === 'legendary' ? 'border-danger-subtle' : t.id === 'elite' ? 'border-warning-subtle' : 'border-success-subtle'}`}
+                    disabled={matchmaking}
+                    onClick={() => handleStartBossMatch(t.id)}
+                  >
+                    <div className="d-flex justify-content-between align-items-center w-100 gap-2">
+                      <span className="fw-bold">{t.badgeIcon} {t.labelVi}</span>
+                      <span className="badge bg-dark">{t.maxHp} HP</span>
+                    </div>
+                    <div className="small text-muted mt-2" style={{ fontSize: '0.73rem', lineHeight: 1.4 }}>
+                      30%: {m30?.milk}🥛 · 60%: {m60?.milk}🥛{m60?.shards ? `+${m60.shards}🧩` : ''} · 100%: {m100?.milk}🥛{m100?.shards ? `+${m100.shards}🧩` : ''}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Modal chọn bạn bè đấu trực tiếp */}
       {showFriendPicker && (
         <div className="cowdi-card p-3 mb-4 border border-primary">
           <div className="d-flex justify-content-between align-items-center mb-2">
-            <h6 className="fw-bold mb-0">👥 Chọn bạn bè để mời đấu (100% thưởng)</h6>
+            <h6 className="fw-bold mb-0">
+              {canUsePvp ? '👥 Chọn bạn bè để mời đấu (100% thưởng)' : '🤖 Chọn bạn bè để đấu Bản sao số'}
+            </h6>
             <button
               type="button"
               className="btn btn-sm btn-outline-secondary"
@@ -3210,21 +3850,33 @@ export default function DuelPage() {
                     </div>
                     <div className="small text-muted">Mã: {fr.friendCode || '—'}</div>
                   </div>
-                  <div className="d-flex gap-1">
+                  <div className="d-flex gap-1 flex-wrap justify-content-end">
                     <button
                       type="button"
-                      className="btn btn-sm btn-cowdi-primary fw-bold"
-                      onClick={() => startArenaMatch(true, fr.userId || fr.id, fr.displayName || fr.nickname || 'Bạn bè')}
+                      className="btn btn-sm btn-outline-primary fw-semibold"
+                      disabled={friendTwinLoading}
+                      onClick={() => openFriendTwinConfirm(fid)}
                     >
-                      Đấu 1 vé (100%)
+                      🤖 Bản sao số (1 vé · 50%)
                     </button>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline-secondary"
-                      onClick={() => startArenaMatch(false, fr.userId || fr.id, fr.displayName || fr.nickname || 'Bạn bè')}
-                    >
-                      Giao hữu (0 vé)
-                    </button>
+                    {canUsePvp && (
+                      <>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-cowdi-primary fw-bold"
+                          onClick={() => startArenaMatch(true, fr.userId || fr.id, fr.displayName || fr.nickname || 'Bạn bè')}
+                        >
+                          Đấu 1 vé (100%)
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-outline-secondary"
+                          onClick={() => startArenaMatch(false, fr.userId || fr.id, fr.displayName || fr.nickname || 'Bạn bè')}
+                        >
+                          Giao hữu (0 vé)
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
                 );
@@ -3233,6 +3885,76 @@ export default function DuelPage() {
           )}
         </div>
       )}
+
+      {/* Hộp xác nhận Đấu Bản sao số bạn bè (FR-VIS-04, kèm cảnh báo chênh cấp/LP) */}
+      {friendTwinPreview && (() => {
+        const oppSnap = friendTwinPreview.petSnapshot || {};
+        const oppSpecies = PET_REGISTRY[oppSnap.speciesId] || PET_REGISTRY.cowdi;
+        const oppImg = resolvePetImage(oppSnap.speciesId, oppSnap.evolution || 0);
+        const oppTier = LEAGUES[friendTwinPreview.tier] || LEAGUES.bronze;
+        return (
+          <div className="cowdi-card p-3 mb-4 border border-primary bg-light shadow-sm">
+            <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <div className="fw-bold text-primary">
+                🤖 Xác nhận đấu {friendTwinPreview.displayName}
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-secondary py-0"
+                onClick={() => setFriendTwinPreview(null)}
+              >
+                Đóng
+              </button>
+            </div>
+
+            <div className="d-flex align-items-center gap-3 p-2 bg-white rounded border mb-2">
+              {oppImg ? (
+                <img src={oppImg} alt={oppSpecies?.name || 'Pet'} width="56" height="56" style={{ objectFit: 'contain' }} />
+              ) : (
+                <span className="fs-2"><Emoji e={oppSpecies?.emoji || '🐮'} size={40} /></span>
+              )}
+              <div className="flex-grow-1 small">
+                <div className="fw-bold">
+                  {oppSpecies?.name || 'Pet'} · <span className="badge bg-dark">C{(oppSnap.evolution || 0) + 1}</span>
+                </div>
+                <div className="text-muted">
+                  {oppTier.icon} {oppTier.name} ({friendTwinPreview.lp} LP) · Đã đấu hôm nay: <strong>{friendTwinPreview.dailyRewardedCount}/{friendTwinPreview.dailyLimit}</strong>
+                </div>
+                <div className="text-muted">
+                  Tốn <strong>1 vé</strong> · Nhận <strong>50%</strong> Sữa (4/2/1 + 2/câu đúng) &amp; <strong>50% LP</strong> (như Ghost Bot).
+                </div>
+              </div>
+            </div>
+
+            {friendTwinPreview.hasGapWarning && (
+              <div className="alert alert-warning py-2 px-3 small mb-2">
+                ⚠️ <strong>Cảnh báo chênh lệch sức mạnh:</strong>{' '}
+                {friendTwinPreview.evoDiff > 1 && `Chênh ${friendTwinPreview.evoDiff} cấp tiến hoá. `}
+                {friendTwinPreview.lpDiff > 150 && `Chênh ${friendTwinPreview.lpDiff} LP. `}
+                Bản sao số vẫn giữ nguyên chỉ số pet thật của bạn bè!
+              </div>
+            )}
+
+            <div className="d-flex justify-content-end gap-2">
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-secondary"
+                onClick={() => setFriendTwinPreview(null)}
+              >
+                Huỷ
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-cowdi-primary fw-bold"
+                disabled={matchmaking}
+                onClick={confirmStartFriendTwin}
+              >
+                ⚔️ Vào trận (1 vé)
+              </button>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Lời thách đấu kiểu cũ (/api/duel) đã bỏ: giao hữu với bạn dùng phòng 2 người realtime (Mời bạn → Giao hữu 0 vé). */}
 

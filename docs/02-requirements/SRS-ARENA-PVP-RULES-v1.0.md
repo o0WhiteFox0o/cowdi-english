@@ -1,12 +1,14 @@
 # SRS-ARENA-PVP-RULES — Đặc tả Nghiệp vụ Luật Thi đấu Đấu trường (PvP)
 
-> **Phiên bản:** 1.0 · **Ngày lập:** 2026-11-26 · **Trạng thái:** Approved (Tổng hợp chuẩn Kinh tế v2 & GĐ5)
-> **Tài liệu nguồn đối chiếu:**
-> - [TASK.md](../../TASK.md) (Quyết định đã chốt: D4, D9, D15, D16, D17 — ưu tiên cao nhất)
-> - [SDD-ECONOMY-BATTLE-v2.1.md](../04-design/SDD-ECONOMY-BATTLE-v2.1.md) (Mục 4–5: Chỉ số & Chiến đấu)
-> - [SDD-ARENA-REWARDS-v2.0.md](../04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md) (Thể thức, Vé, LP, Rương, Mùa)
-> - [SRS-FRIENDS-v1.1.md](SRS-FRIENDS-v1.1.md) (Thách đấu bạn bè giao hữu)
-> - Mã nguồn thực thi: `shared/game-config.js`, `shared/battle-engine.js`, `server/utils/arena-manager.js`, `server/routes/arena.js`
+| Mục | Giá trị |
+|---|---|
+| Loại tài liệu | SRS — Đặc tả yêu cầu phần mềm · ISO/IEC/IEEE 29148 |
+| Chức năng | `FT-10 ARENA` — Đấu trường & Duel (`FT-12 FRIENDS` liên quan) |
+| Phiên bản · Trạng thái | `1.0.1` · Review (bổ sung Bản sao số bạn bè 2026-12-03) |
+| Chủ sở hữu | Trần Trọng Phúc · Sonny (PO) |
+| Cập nhật gần nhất | 2026-12-03 · Trần Trọng Phúc — bổ sung cơ chế **Bản sao số bạn bè** từ danh sách kết bạn cho Ghép cặp & Đấu bạn bất đồng bộ |
+| Tài liệu nguồn đối chiếu | [TASK.md](../../TASK.md) (D4, D9, D15–D25) · [SDD-ECONOMY-BATTLE-v2.1.md](../04-design/SDD-ECONOMY-BATTLE-v2.1.md) · [SDD-ARENA-REWARDS-v2.0.md](../04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md) · [SRS-FRIENDS-v1.1.md](SRS-FRIENDS-v1.1.md) · [PROC-ARENA-MATCHMAKING-v1.1.md](PROC-ARENA-MATCHMAKING-v1.1.md) |
+| Mã nguồn thực thi | `shared/game-config.js`, `shared/battle-engine.js`, `server/utils/arena-manager.js`, `server/utils/arena-match-service.js`, `server/routes/arena.js` |
 
 ---
 
@@ -27,9 +29,10 @@ Theo định hướng vận hành Đấu trường (đảm bảo luôn có đố
 
 | Chức năng | Cơ chế ghép | Vé đấu | Tính LP | Thưởng Sữa trận | Chống lạm dụng |
 |---|---|---|---|---|---|
-| **1. Ghép cặp (Ngẫu nhiên)** | Tìm người đang ghép trong **10–15 giây**; hết giờ tự động ghép **Máy mang tên & pet người chơi** (Ghost Bot) | Tốn **1 vé** | Người thật: **100% LP**<br>Máy (Ghost Bot): **50% LP** | Người thật: **8 / 5 / 2 Sữa**<br>Máy: **4 / 2 / 1 Sữa** *(tỉ lệ 1:2)* | Tối đa **2 trận/ngày** tính thưởng với cùng 1 đối thủ |
-| **2. Mời bạn (Đấu với Người)** | Mời trực tiếp từ danh sách **Bạn bè** (100% người vs người) | Tốn **1 vé** *(hoặc giao hữu 0 vé)* | Có vé: **100% LP**<br>Giao hữu 0 vé: **0 LP** | Có vé: **8 / 5 / 2 Sữa** *(100%)*<br>Giao hữu 0 vé: **0 Sữa** | Tối đa **2 trận/ngày** tính thưởng với cùng 1 người bạn (chống cày hộ) |
-| **Luyện tập (Tuỳ chọn phụ)** | Tự chọn Máy (Dễ / Trung bình / Khó) | **0 vé** | **0 LP** | **0 Sữa** (không tính rương) | Thuần luyện tập phản xạ & test pet |
+| **1. Ghép cặp (Ngẫu nhiên)** | Tìm người đang ghép trong **15 giây** *(code hiện tại `12s`/`15s`)*; hết giờ ưu tiên lấy **Bản sao số từ danh sách Bạn bè** (cùng cấp `±1`, LP gần), nếu không có bạn phù hợp mới ghép **Ghost Bot hệ thống / AI Bot** | Tốn **1 vé** | Người thật: **100% LP**<br>Bản sao số / Ghost Bot: **50% LP** | Người thật: **100%**<br>Bản sao số / Máy: **50%** *(tỉ lệ 1:2)* | Tối đa **2 trận/ngày** tính thưởng với cùng 1 đối thủ (gồm cả bản sao số) |
+| **2a. Mời bạn trực tiếp (Đồng bộ)** | Mời trực tiếp bạn trong danh sách **Bạn bè** vào phòng 2 người real-time | Tốn **1 vé** *(hoặc giao hữu 0 vé)* | Có vé: **100% LP**<br>Giao hữu 0 vé: **0 LP** | Có vé: **100%**<br>Giao hữu 0 vé: **0 Sữa** | Tối đa **2 trận/ngày** tính thưởng với cùng 1 người bạn |
+| **2b. Đấu Bản sao số bạn bè (Bất đồng bộ)** | Chọn trực tiếp 1 người bạn trong danh sách **Bạn bè** (đấu ngay kể cả khi bạn offline); đổi tên thành **Bản sao số** và dùng **đúng chỉ số pet thật của bạn đó** | Tốn **1 vé** | **50% LP** *(như Ghost Bot)* | **50% mức Máy** *(như Ghost Bot)* | Dùng chung trần **2 trận/ngày** có thưởng với cùng 1 người bạn |
+| **3. Luyện tập (Tuỳ chọn phụ)** | Tự chọn Máy (Dễ / Trung bình / Khó) | **0 vé** | **0 LP** | **0 Sữa** *(hoặc trần Luyện tập server theo D21)* | Thuần luyện tập phản xạ & test pet |
 
 ### Quy tắc Bảo vệ người mới
 - **10 trận đầu tiên** của tài khoản chỉ ghép với người mới khác hoặc Máy luyện tập.
@@ -62,17 +65,33 @@ Theo định hướng vận hành Đấu trường (đảm bảo luôn có đố
    - **Chênh lệch cấp tiến hoá pet:** Tối đa **±1 cấp** (`|evo_A - evo_B| <= 1`).
    - **Chênh lệch điểm hạng (LP):** Trong khoảng **±150 LP** (ưu tiên người có `|LP_A - LP_B|` nhỏ nhất).
    - **Chống cày/lạm dụng cùng đối thủ:** Số trận đã đấu giữa cặp `(challenger_id, opponent_id)` trong ngày hôm nay **< 2 trận** (`MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT = 2`).
-2. **Giai đoạn Fallback sau 10–15 giây — Máy mang tên người chơi (Ghost/Shadow Bot):**
-   - Nếu sau **10–15 giây** không có người chơi thực nào đang ghép cặp phù hợp, hệ thống tự động chọn hồ sơ (tên hiển thị, ảnh chụp pet cùng cấp tiến hoá ±1 và LP tương đương) của một người chơi trong hệ thống và cho **AI điều khiển** vào đấu thay.
-   - Tỉ lệ trả lời đúng của Máy: ~72%, thời gian trả lời ngẫu nhiên 2.5s – 5.5s mỗi câu.
-   - Trận gặp Máy tính **tỉ lệ thưởng 1:2** so với gặp người (50% Sữa trận & 50% LP).
+2. **Giai đoạn Fallback sau 10–15 giây — Ưu tiên Bản sao số bạn bè rồi mới tới Ghost Bot hệ thống:**
+   - **Tầng 1 (Ưu tiên) — Bản sao số từ danh sách Bạn bè (`Friend Digital Twin`):**
+     - Truy vấn danh sách bạn đã kết bạn chính thức (`friendships.status = 'accepted'`, loại trừ chính mình và người bị chặn) để tìm ứng viên thoả điều kiện cân bằng: `|evo_A - evo_B| <= 1`, `|LP_A - LP_B| <= 150` (ưu tiên `|LP_A - LP_B|` nhỏ nhất), và tổng số trận có thưởng giữa 2 người trong ngày `< 2`.
+     - Lấy **đúng pet chính & chỉ số thật** của người bạn đó từ DB (`users`, `arena_profiles`, `user_progress.pet_data` qua `resolveSnapshot`), không tự tăng/giảm chỉ số.
+     - Đổi tên hiển thị thành nhãn **Bản sao số** (ví dụ: `"Bản sao số · <Tên bạn>"`, kèm cờ `isBot: true`, `isDigitalTwin: true`) để phân biệt rõ với trận đấu đồng bộ với người thật.
+   - **Tầng 2 (Fallback khi không có bạn phù hợp) — Ghost Bot hệ thống / AI Bot:**
+     - Chỉ khi người chơi chưa có bạn bè hoặc không có bạn nào trong danh sách đạt điều kiện cân bằng (`±1` cấp, `±150` LP, `< 2` trận/ngày), hệ thống mới lấy hồ sơ người chơi phù hợp trong DB (`findGhostBotOpponent`) hoặc fallback AI Bot (`generateAiBotOpponent`).
+   - **Điều khiển & Thưởng:** AI trên server sinh đáp án theo bậc LP (`BOT_ACCURACY_BY_TIER`: Đồng `60%` → Cao thủ `85%`, thời gian `2.5s – 5.5s`/câu); trận tính **tỉ lệ thưởng Máy 1:2** (50% Sữa trận & 50% LP).
 
-### 4.2 Chức năng 2 — Mời bạn (Phòng đấu đồng bộ 2 người)
+### 4.2 Chức năng 2a — Mời bạn đồng bộ (Phòng đấu 2 người real-time)
 - Người chơi chọn bạn từ danh sách **Bạn bè** (`/api/friends`) để gửi lời mời thách đấu trực tiếp.
 - Hệ thống tạo **Phòng đấu chung (`friend-room`)** kèm bộ 10 câu hỏi chung và hiển thị thông báo lời mời theo thời gian thực trên màn hình của người được mời.
 - Khi người được mời bấm **Đồng ý vào phòng**, **cả hai người chơi cùng vào chung 1 trận đấu** với cùng bộ 10 câu hỏi; server chờ cả hai trả lời xong rồi chạy `simulateBattle` bằng **đáp án thật và thời gian thật của cả hai** để phân định thắng thua.
-- Nếu chọn **Đấu 1 vé**: cả hai tính **100% thưởng Sữa** (8/5/2) và **100% LP** (+20/+5/−12), giới hạn tối đa **2 trận tính thưởng/ngày** với cùng một người bạn để chống nhường điểm (win-trading).
+- Nếu chọn **Đấu 1 vé**: cả hai đều bị trừ 1 vé, tính **100% thưởng Sữa** và **100% LP** (+20/+5/−12), giới hạn tối đa **2 trận tính thưởng/ngày** với cùng một người bạn để chống nhường điểm (win-trading).
 - Nếu chọn **Đấu giao hữu (0 vé)**: không tốn vé, không giới hạn số trận, **0 LP – 0 Sữa – 0 Rương**.
+
+### 4.3 Chức năng 2b — Đấu với Bản sao số bạn bè (Chọn trực tiếp từ Danh sách Bạn bè)
+- **Mục tiêu:** Cho phép người chơi đấu ngay với pet của bạn bè bất cứ lúc nào (kể cả khi bạn đang **offline**) bằng cơ chế Bản sao số giống các game đối kháng/thẻ bài khác.
+- **Nguồn ứng viên & Quyền truy cập:** Chỉ áp dụng cho các tài khoản đang có quan hệ `accepted` trong bảng `friendships` (không bị `blocked`). Server bắt buộc kiểm tra lại quan hệ bạn bè trước khi tạo trận để chống gọi API chéo sang người lạ (IDOR).
+- **Tên hiển thị & Chỉ số thật:**
+  - Tên đối thủ trên sân đấu và bảng lịch sử được gắn nhãn rõ: **`Bản sao số · <Tên hiển thị bạn bè>`** (hoặc badge `Bản sao số`).
+  - Hệ thống đọc **nguyên trạng dữ liệu pet chính của bạn đó từ DB** (`speciesId`, `evolution`, `skills` 4 kỹ năng, `element`, `group`, `rarity`, `lp`, `tier`, đồ trang trí đang mặc) và chạy `resolveSnapshot` trên server để ra bộ chỉ số chiến đấu chính xác (`HP`, `ATK`, `DEF`, `AGI`, `CRITX`, kỹ năng nhóm & kỹ năng pet).
+- **Không lọc loại trừ chênh lệch khi chọn đích danh:** Khác với luồng Ghép cặp ngẫu nhiên (§4.1), khi người chơi chủ động chọn đích danh 1 người bạn từ danh sách bạn bè để đấu Bản sao số, hệ thống **không chặn** nếu chênh lệch tiến hoá `> 1` hoặc chênh `> 150 LP` mà giữ nguyên chỉ số thật của bạn đó để đấu. Nếu `|evo_A - evo_B| > 1` hoặc `|LP_A - LP_B| > 150`, giao diện hiển thị cảnh báo chênh lệch sức mạnh trước khi người chơi xác nhận vào trận.
+- **Điều khiển, Vé đấu, Thưởng & Giới hạn:**
+  - Server điều khiển Bản sao số theo độ chính xác AI ứng với bậc LP của bạn đó (`BOT_ACCURACY_BY_TIER`, nếu chưa có thì theo bậc người chơi).
+  - Tốn **1 vé đấu**, tính **50% thưởng Sữa** (mức Máy) và **50% LP** như Ghost Bot; đánh đủ **10 câu**, **không** cộng điểm kỹ năng học tập (D15).
+  - Dùng chung giới hạn tối đa **2 trận có thưởng/ngày** với cùng 1 người bạn (tính gộp cả Ghép cặp trúng bản sao số bạn đó, Đấu bản sao số trực tiếp và Mời bạn có vé) để chống farm LP/Sữa. Khi chạm ngưỡng 2 trận/ngày với người bạn đó, server từ chối bắt đầu trận có vé.
 
 ---
 
@@ -214,11 +233,13 @@ Sau khi kết thúc đủ 10 câu hỏi, server xác định kết quả theo th
 
 ## 9. Quy tắc Chống gian lận & Lạm dụng
 
-1. **Giới hạn cày cùng đối thủ:** Cùng một cặp người chơi chỉ được tính thưởng và ghép trận tối đa **2 trận/ngày**.
+1. **Giới hạn cày cùng đối thủ:** Cùng một cặp người chơi chỉ được tính thưởng và ghép trận có vé tối đa **2 trận/ngày** (tính gộp cả trận Ghép cặp trúng Bản sao số bạn, Đấu Bản sao số trực tiếp từ danh sách bạn, Ghost Bot và Mời bạn có vé theo cả 2 chiều).
 2. **Bảo toàn dữ liệu & chống giả mạo:**
-   - Client không tự tính kết quả hoặc cộng Sữa/LP.
-   - Server kiểm tra quyền sở hữu pet, số dư vé, và chạy lại `simulateBattle` với `seed` lưu trong `arena_matches`.
-3. **Kiểm tra thời gian trả lời:** Thời gian từng câu do client gửi lên được chuẩn hoá; giá trị âm/không hợp lệ bị loại bỏ về mặc định.
+   - Client không tự tính kết quả, thời gian hay cộng Sữa/LP; mọi trận đi qua vòng đời server (`start` → `answer` → `finish`).
+   - Server kiểm tra quyền sở hữu pet, số dư vé, và đối với **Bản sao số bạn bè** bắt buộc xác minh quan hệ `friendships.status = 'accepted'` (không cho truyền `friendId` của người lạ — chống IDOR) rồi tự đọc `petSnapshot` của bạn từ DB.
+   - Chạy lại `simulateBattle` với `seed` lưu trong `arena_matches`.
+3. **Kiểm tra thời gian trả lời:** Thời gian từng câu do server tự đo (`answeredAt - servedAt`, trừ hao độ trễ mạng tối đa `300 ms`) hoặc chuẩn hoá hợp lệ.
+4. **Quyền riêng tư dữ liệu bạn bè (`AT-11` / NFR-03):** Dữ liệu Bản sao số bạn bè chỉ trả về tên hiển thị có gắn nhãn `Bản sao số`, pet, chỉ số chiến đấu, LP và bậc hạng; tuyệt đối không trả email, `google_sub`, IP, thiết bị, số dư ví hay tiến độ bài học chi tiết. Khuyến nghị bổ sung tuỳ chọn *"Cho phép bạn bè đấu với Bản sao số của tôi"* (mặc định Bật) trong Cài đặt tài khoản.
 
 ---
 
@@ -233,3 +254,13 @@ Sau khi kết thúc đủ 10 câu hỏi, server xác định kết quả theo th
    - Làm tròn điểm Hoà với AI: `Math.round(5 * 0.5) = +3 LP` (tài liệu ghi `+2`).
    - Ngưỡng bậc Cao thủ: D15 chốt *"Top 100 Kim cương"*, `game-config.js` tạm đặt `minLp: 2000`.
    - Mùa 0 thử nghiệm 2 tuần, phát thưởng cuối mùa, bảo vệ người mới 10 trận đầu, bảo vệ 3 trận khi lên bậc mới, nhiệm vụ Đấu trường (Ngày +1 vé, Tuần +1 Gem).
+   - **Triển khai Bản sao số bạn bè (2026-12-03):** cập nhật `findGhostBotOpponent` / thêm `findFriendDigitalTwinOpponent` trong `server/utils/arena-manager.js` + chế độ `friend_twin` trong `server/utils/arena-match-service.js` (giữ đúng tên hiển thị `Bản sao số · <Tên bạn>` khi tạo trận và khi khôi phục trận, thay cho chuỗi cứng `'Đối thủ Cowdi'`) + nút **Đấu Bản sao số** ở `FriendsPage.jsx` / `DuelPage.jsx`.
+
+---
+
+## Lịch sử sửa đổi
+
+| Phiên bản | Ngày | Người | Nội dung |
+|---|---|---|---|
+| 1.0 | 2026-11-26 | Trần Trọng Phúc | Bản đầu: tổng hợp luật Đấu trường PvP, 2 chế độ Ghép cặp & Mời bạn, công thức chiến đấu v2.1 + Trigger v0.2 |
+| 1.0.1 | 2026-12-03 | Trần Trọng Phúc + Antigravity | Bổ sung cơ chế **Bản sao số bạn bè** theo góp ý thầy hướng dẫn: ưu tiên lấy bạn bè từ `friendships` (`accepted`) đổi tên thành `Bản sao số` giữ nguyên chỉ số pet thật ở cả Ghép cặp fallback (lọc `±1` cấp, `±150` LP) và chọn trực tiếp từ danh sách Bạn bè (không lọc chênh lệch, có cảnh báo), áp luật 1 vé · 50% thưởng Máy · giới hạn 2 trận/ngày |

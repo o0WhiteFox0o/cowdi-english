@@ -12,6 +12,7 @@
 
 | Ngày | Người | Mốc / thay đổi chính | Tài liệu / commit |
 |---|---|---|---|
+| 2026-12-03 | Trần Trọng Phúc + Antigravity | Triển khai trọn bộ **Bản sao số bạn bè** (`findFriendDigitalTwinOpponent` Tầng 1 fallback, `mode = 'friend_twin'`, `/api/arena/friend-twin/:friendId/preview`, migration `migrate-v2-arena-friend-twin.sql`, UI `FriendsPage`/`FriendPetPage`/`DuelPage` kèm cảnh báo chênh cấp, `AT-12`/`AT-11` trong `arena-friend-twin.test.mjs`) | [SRS-ARENA-PVP-RULES](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md), [PROC-ARENA-MATCHMAKING](../../02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md) |
 | 2026-11-28 | Sonny | Sửa âm thanh/nhãn câu hỏi trận đấu, xác nhận hướng pet | `e0b6b5e` |
 | 2026-11-27 | Trần Trọng Phúc | PvP: ghép cặp 12s + Ghost Bot, phòng đấu real-time, thưởng Máy 1 : Người 2; tối ưu mobile 1 màn hình | `6160ec6`, `371bcdc`, [SRS-ARENA-PVP-RULES](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) |
 | 2026-11-26 | Trần Trọng Phúc | **GĐ5 Đấu trường v2**: kỹ năng tự kích hoạt (5 trigger), vé đấu (D4), LP 6 bậc, AI 50% LP (D15–D17), rương tuần | `bc47729` |

@@ -14,7 +14,8 @@ Xem [RTM-COWDI.md](RTM-COWDI.md).
 |---|---|---|---|---|---|
 | SRS | Yêu cầu phần mềm toàn hệ thống (bản Word) | [SRS-COWDI-v1.0.docx](SRS-COWDI-v1.0.docx) | COWDI | 1.0 | Approved |
 | SRS | **Yêu cầu bài học 3 cấp (Starter / Intermediate / Exam)** | [SRS-LESSON-3-LEVELS-v1.0.md](SRS-LESSON-3-LEVELS-v1.0.md) | LESSON, PATH | 1.0 | Approved |
-| SRS | **Luật thi đấu Đấu trường PvP** | [SRS-ARENA-PVP-RULES-v1.0.md](SRS-ARENA-PVP-RULES-v1.0.md) | ARENA | 1.0 | Approved |
-| PROC | Quy trình nghiệp vụ triển khai Đấu trường PvP | [PROC-ARENA-PVP-WORKFLOW-v1.0.md](PROC-ARENA-PVP-WORKFLOW-v1.0.md) | ARENA | 1.0 | Approved |
-| SRS | **Yêu cầu Bạn bè & Thưởng mời bạn** (OG, QR, chống gian lận, thăm pet, lộ trình) | [SRS-FRIENDS-v1.1.md](SRS-FRIENDS-v1.1.md) | FRIENDS | 1.1.1 | Approved (đã triển khai) |
+| SRS | **Luật thi đấu Đấu trường PvP** (cập nhật Bản sao số bạn bè 2026-12-03) | [SRS-ARENA-PVP-RULES-v1.0.md](SRS-ARENA-PVP-RULES-v1.0.md) | ARENA | 1.0.1 | Review |
+| PROC | Quy trình nghiệp vụ triển khai Đấu trường PvP (cập nhật Bản sao số bạn bè 2026-12-03) | [PROC-ARENA-PVP-WORKFLOW-v1.0.md](PROC-ARENA-PVP-WORKFLOW-v1.0.md) | ARENA | 1.0.1 | Review |
+| PROC | **Kiểm toán & quy trình ghép cặp Đấu trường (2 tầng Bản sao số bạn bè + Ghost Bot)** | [PROC-ARENA-MATCHMAKING-v1.1.md](PROC-ARENA-MATCHMAKING-v1.1.md) | ARENA | 1.1.1 | Review |
+| SRS | **Yêu cầu Bạn bè & Thưởng mời bạn** (OG, QR, chống gian lận, thăm pet, lộ trình, Bản sao số bạn bè) | [SRS-FRIENDS-v1.1.md](SRS-FRIENDS-v1.1.md) | FRIENDS | 1.1.2 | Approved + cập nhật `FR-VIS-04` |
 | RTM | **Ma trận truy vết: yêu cầu → thiết kế → code → test** | [RTM-COWDI.md](RTM-COWDI.md) | COWDI | sống | Approved |

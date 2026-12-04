@@ -79,11 +79,10 @@ export async function loadPairStatsForUsers(userIds, db, nowMs = Date.now()) {
   const [rows] = await db.execute(
     `SELECT challenger_id, opponent_id,
             SUM(CASE WHEN has_ticket = 1 AND UNIX_TIMESTAMP(created_at) >= ? THEN 1 ELSE 0 END) AS rewarded_today,
-            SUM(CASE WHEN has_ticket = 1 THEN 1 ELSE 0 END) AS rewarded_week,
-            MAX(UNIX_TIMESTAMP(created_at)) AS last_at
+            SUM(CASE WHEN is_bot = 0 AND has_ticket = 1 THEN 1 ELSE 0 END) AS rewarded_week,
+            MAX(CASE WHEN is_bot = 0 THEN UNIX_TIMESTAMP(created_at) ELSE 0 END) AS last_at
      FROM arena_matches
-     WHERE is_bot = 0
-       AND challenger_id IN (${ph}) AND opponent_id IN (${ph})
+     WHERE challenger_id IN (${ph}) AND opponent_id IN (${ph})
        AND UNIX_TIMESTAMP(created_at) >= ?
      GROUP BY challenger_id, opponent_id`,
     [dayStart, ...uids, ...uids, since]

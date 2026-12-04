@@ -3,7 +3,7 @@
 // ============================================================
 
 import express from 'express';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, requireFeature } from '../middleware/auth.js';
 import {
   ensureArenaProfile,
   findArenaMatch,
@@ -21,6 +21,7 @@ import {
   forfeitFriendRoom,
   submitFriendRoomStep,
   submitFriendRoomAnswers,
+  loadFriendDigitalTwin,
 } from '../utils/arena-manager.js';
 import { getWallet } from '../utils/wallet.js';
 import {
@@ -30,6 +31,11 @@ import {
   getPracticeMilkRemainingToday,
   loadUserPetSnapshotFromDb,
 } from '../utils/arena-match-service.js';
+import {
+  getOrInitChallengeBoard,
+  refreshChallengeBoard,
+} from '../utils/arena-challenge-board.js';
+import { getBossDailyStatus } from '../utils/arena-boss.js';
 import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { ARENA_CONFIG } from '../../shared/game-config.js';
 import { hasFriendRoomRuntime, handleRoomAnswer, publishFriendRoomResult } from '../realtime/friend-room.js';
@@ -76,12 +82,14 @@ router.get('/profile', requireAuth, async (req, res) => {
   }
 });
 
+const requirePvp = requireFeature('pvp');
+
 /**
  * POST /api/arena/matchmake
  * Ghép trận Đấu trường v2 (REST dự phòng/đồng bộ lại khi Socket.IO offline):
  * - Ghép cặp ngẫu nhiên hoặc mời bạn trực tiếp hoặc luyện tập AI.
  */
-router.post('/matchmake', requireAuth, async (req, res) => {
+router.post('/matchmake', requireAuth, requirePvp, async (req, res) => {
   try {
     const { petInstanceId, practice, allowBotFallback, friendId } = req.body || {};
     const myPetSnap = await loadUserPetSnapshotFromDb(req.user.id, petInstanceId);
@@ -110,7 +118,7 @@ router.post('/matchmake', requireAuth, async (req, res) => {
  * POST /api/arena/matchmake/cancel
  * Rời hàng đợi ghép cặp Đấu trường.
  */
-router.post('/matchmake/cancel', requireAuth, (req, res) => {
+router.post('/matchmake/cancel', requireAuth, requirePvp, (req, res) => {
   leaveArenaQueue(req.user.id);
   res.json({ ok: true });
 });
@@ -131,15 +139,122 @@ router.get('/practice-status', requireAuth, async (req, res) => {
 });
 
 /**
+ * GET /api/arena/friend-twin/:friendId/preview
+ * Xem thông tin Bản sao số bạn bè trước khi đấu (kiểm tra IDOR, cảnh báo chênh cấp/LP, hạn mức 2 trận/ngày).
+ */
+router.get('/friend-twin/:friendId/preview', requireAuth, async (req, res) => {
+  try {
+    const [myProfile, myPetSnap, twin] = await Promise.all([
+      ensureArenaProfile(req.user.id),
+      loadUserPetSnapshotFromDb(req.user.id, req.query.petInstanceId || null),
+      loadFriendDigitalTwin(req.user.id, req.params.friendId),
+    ]);
+    const myEvo = Math.max(0, Number(myPetSnap?.evolution) || 0);
+    const oppEvo = Math.max(0, Number(twin.petSnapshot?.evolution) || 0);
+    const evoDiff = Math.abs(myEvo - oppEvo);
+    const lpDiff = Math.abs(Number(myProfile?.lp || 0) - Number(twin.lp || 0));
+    res.json({
+      friendId: twin.opponentId,
+      friendName: twin.friendName,
+      displayName: twin.displayName,
+      lp: twin.lp,
+      tier: twin.tier,
+      petSnapshot: twin.petSnapshot,
+      cosmetics: twin.cosmetics || {},
+      dailyRewardedCount: twin.dailyRewardedCount,
+      dailyLimit: twin.dailyLimit,
+      canPlay: twin.dailyRewardedCount < twin.dailyLimit,
+      evoDiff,
+      lpDiff,
+      hasGapWarning: evoDiff > 1 || lpDiff > 150,
+    });
+  } catch (err) {
+    console.error('GET /api/arena/friend-twin/:friendId/preview error:', err);
+    res.status(err.status || 400).json({
+      error: err.message || 'Không thể tải Bản sao số của bạn bè.',
+      code: err.code || undefined,
+    });
+  }
+});
+
+/**
+ * GET /api/arena/challenge-board
+ * Lấy Bảng Thách đấu 3 Đối thủ ngẫu nhiên hôm nay (F5 không đổi, mở cho mọi user).
+ */
+router.get('/challenge-board', requireAuth, async (req, res) => {
+  try {
+    const board = await getOrInitChallengeBoard(req.user.id, {
+      petInstanceId: req.query.petInstanceId || null,
+    });
+    res.json(board);
+  } catch (err) {
+    console.error('GET /api/arena/challenge-board error:', err);
+    res.status(err.status || 500).json({
+      error: err.message || 'Không thể tải Bảng Thách đấu 3 Đối thủ.',
+      code: err.code || undefined,
+    });
+  }
+});
+
+/**
+ * POST /api/arena/challenge-board/refresh
+ * Làm mới 3 đối thủ ngẫu nhiên — giới hạn tối đa 5 lần/ngày VN (khoá FOR UPDATE).
+ */
+router.post('/challenge-board/refresh', requireAuth, userRateLimit('board_refresh', 1, 1000), async (req, res) => {
+  try {
+    const board = await refreshChallengeBoard(req.user.id, {
+      petInstanceId: req.body?.petInstanceId || null,
+    });
+    res.json(board);
+  } catch (err) {
+    if (err?.code !== 'daily_refresh_limit') {
+      console.error('POST /api/arena/challenge-board/refresh error:', err);
+    }
+    res.status(err.status || 400).json({
+      error: err.message || 'Không thể làm mới bảng đối thủ.',
+      code: err.code || undefined,
+    });
+  }
+});
+
+/**
+ * GET /api/arena/boss/status
+ * Lấy Boss hệ hôm nay theo giờ VN + tiến độ quà 30%/60%/100% đã nhận trong ngày.
+ */
+router.get('/boss/status', requireAuth, async (req, res) => {
+  try {
+    const status = await getBossDailyStatus(req.user.id);
+    res.json(status);
+  } catch (err) {
+    console.error('GET /api/arena/boss/status error:', err);
+    res.status(500).json({ error: 'Không thể tải thông tin Boss Nguyên tố.' });
+  }
+});
+
+/**
  * POST /api/arena/match/start
  * Server tạo trận, đọc snapshot pet từ DB, sinh câu hỏi (không kèm đáp án),
- * trừ vé ngay nếu mode='ranked'.
+ * trừ vé ngay nếu mode='ranked' | 'friend_twin' | 'challenge_board'.
  */
 router.post('/match/start', requireAuth, userRateLimit('match_start', 1, 1500), async (req, res) => {
   try {
-    const { mode = 'ranked', petInstanceId, friendRoomId, category, clientRequestId } = req.body || {};
+    const {
+      mode = 'ranked',
+      friendId,
+      slotIndex,
+      opponentId,
+      bossTier,
+      petInstanceId,
+      friendRoomId,
+      category,
+      clientRequestId,
+    } = req.body || {};
     const out = await startArenaMatch(req.user.id, {
       mode,
+      friendId,
+      slotIndex,
+      opponentId,
+      bossTier,
       petInstanceId,
       friendRoomId,
       category,
@@ -148,7 +263,10 @@ router.post('/match/start', requireAuth, userRateLimit('match_start', 1, 1500), 
     res.json(out);
   } catch (err) {
     console.error('POST /api/arena/match/start error:', err);
-    res.status(err.status || 400).json({ error: err.message || 'Không thể bắt đầu trận đấu.' });
+    res.status(err.status || 400).json({
+      error: err.message || 'Không thể bắt đầu trận đấu.',
+      code: err.code || undefined,
+    });
   }
 });
 
@@ -248,7 +366,7 @@ router.get('/leaderboard', async (req, res) => {
 
 // ── Phòng mời bạn đồng bộ 2 người (REST dự phòng/đồng bộ lại khi Socket.IO offline) ──
 
-router.post('/friend-room', requireAuth, async (req, res) => {
+router.post('/friend-room', requireAuth, requirePvp, async (req, res) => {
   try {
     // Không nhận bộ câu hỏi từ client (client tự tạo thì biết sẵn đáp án) → server luôn tự sinh.
     // Pet: chỉ nhận instanceId để chọn pet trong DB, không nhận chỉ số.
@@ -267,7 +385,7 @@ router.post('/friend-room', requireAuth, async (req, res) => {
   }
 });
 
-router.get('/friend-room/incoming', requireAuth, (req, res) => {
+router.get('/friend-room/incoming', requireAuth, requirePvp, (req, res) => {
   try {
     const rooms = getIncomingFriendRooms(req.user.id);
     res.json({ rooms });
@@ -277,7 +395,7 @@ router.get('/friend-room/incoming', requireAuth, (req, res) => {
   }
 });
 
-router.get('/friend-room/:roomId', requireAuth, (req, res) => {
+router.get('/friend-room/:roomId', requireAuth, requirePvp, (req, res) => {
   try {
     const room = getFriendRoomState(req.params.roomId, req.user.id);
     const since = req.query.since !== undefined ? Number(req.query.since) : null;
@@ -290,7 +408,7 @@ router.get('/friend-room/:roomId', requireAuth, (req, res) => {
   }
 });
 
-router.post('/friend-room/:roomId/respond', requireAuth, async (req, res) => {
+router.post('/friend-room/:roomId/respond', requireAuth, requirePvp, async (req, res) => {
   try {
     const { accept, petSnapshot } = req.body || {};
     const room = await respondFriendRoom(req.params.roomId, req.user.id, {
@@ -305,7 +423,7 @@ router.post('/friend-room/:roomId/respond', requireAuth, async (req, res) => {
   }
 });
 
-router.post('/friend-room/:roomId/cancel', requireAuth, (req, res) => {
+router.post('/friend-room/:roomId/cancel', requireAuth, requirePvp, (req, res) => {
   try {
     const out = cancelFriendRoom(req.params.roomId, req.user.id);
     res.json(out);
@@ -314,7 +432,7 @@ router.post('/friend-room/:roomId/cancel', requireAuth, (req, res) => {
   }
 });
 
-router.post('/friend-room/:roomId/forfeit', requireAuth, async (req, res) => {
+router.post('/friend-room/:roomId/forfeit', requireAuth, requirePvp, async (req, res) => {
   try {
     const room = await forfeitFriendRoom(req.params.roomId, req.user.id, undefined, { reason: 'left' });
     // Báo ngay cho đối thủ đang ở phòng Socket.IO (trước đây REST forfeit không báo → đối thủ chờ mãi)
@@ -326,7 +444,7 @@ router.post('/friend-room/:roomId/forfeit', requireAuth, async (req, res) => {
   }
 });
 
-router.post('/friend-room/:roomId/answer', requireAuth, async (req, res) => {
+router.post('/friend-room/:roomId/answer', requireAuth, requirePvp, async (req, res) => {
   try {
     const { questionIndex, choice } = req.body || {};
     const rid = req.params.roomId;
@@ -348,7 +466,7 @@ router.post('/friend-room/:roomId/answer', requireAuth, async (req, res) => {
   }
 });
 
-router.post('/friend-room/:roomId/submit', requireAuth, async (req, res) => {
+router.post('/friend-room/:roomId/submit', requireAuth, requirePvp, async (req, res) => {
   try {
     if (hasFriendRoomRuntime(req.params.roomId)) {
       return res.status(409).json({ error: 'socket_mode_room' });

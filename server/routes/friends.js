@@ -100,7 +100,7 @@ export function createFriendsRouter({
         return res.status(400).json({ error: 'INVALID_CODE', messageVi: 'Mã bạn bè không hợp lệ.' });
       }
       const [[owner]] = await db.execute(
-        'SELECT id, nickname, display_name FROM users WHERE friend_code = ?',
+        'SELECT id, nickname FROM users WHERE friend_code = ?',
         [friendCode]
       );
       if (!owner) return res.status(404).json({ error: 'NOT_FOUND', messageVi: 'Không tìm thấy mã bạn bè.' });
@@ -109,7 +109,7 @@ export function createFriendsRouter({
       }
       try { await ensureInviteClaimsSchema(db); } catch { /* đã chạy lúc khởi động */ }
       const info = await getOrCreatePersonalInvite(owner.id, {
-        senderName: owner.nickname || owner.display_name || '',
+        senderName: owner.nickname || '',
         db,
       });
       res.json({ code: info.code, url: info.url });

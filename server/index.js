@@ -17,6 +17,7 @@ import { createMotionCache } from './utils/petMotion.js';
 import invitesRouter from './routes/invites.js';
 import friendsRouter from './routes/friends.js';
 import arenaRouter from './routes/arena.js';
+import minigameRouter from './routes/minigame.js';
 import gachaRouter from './routes/gacha.js';
 import starterRouter from './routes/starter.js';
 import { ensureInviteClaimsSchema } from './utils/invite-claims.js';
@@ -29,8 +30,10 @@ import { startScheduleJob } from './jobs/schedule-reminder.js';
 import { startArenaCleanupJob } from './jobs/arena-cleanup.js';
 import { refundOrphanedFriendRoomTickets } from './utils/arena-manager.js';
 import { ensureArenaMatchSchema } from './utils/arena-match-service.js';
+import { ensureUsersTokenVersionSchema } from './middleware/auth.js';
 import { isPushReady } from './config/push.js';
-import { attachRealtime, getRealtimeStats } from './realtime/index.js';
+import { attachRealtime } from './realtime/index.js';
+import { securityHeaders } from './middleware/security.js';
 
 const app  = express();
 const PORT = process.env.PORT || 3001;
@@ -40,23 +43,32 @@ app.use('/storage/cosmetics', express.static(path.resolve(__serverDir, 'storage/
 // ── Trust proxy (Nginx reverse proxy trên aaPanel) ───────────────────────────
 app.set('trust proxy', 1);
 
+// ── Security headers (Luật 9 — STD-v1.2) ─────────────────────────────────────
+app.use(securityHeaders());
+
 // ── CORS: chỉ cho phép frontend domain ──────────────────────────────────────
 app.use(cors({
   origin:      process.env.FRONTEND_URL || 'http://localhost:5173',
   credentials: true,
 }));
 
-// ── Body parser ──────────────────────────────────────────────────────────────
-app.use(express.json({ limit: '10mb' }));
+// ── Body parser (giảm trần 256kb chống DoS) ──────────────────────────────────
+app.use(express.json({ limit: '256kb' }));
 
 // ── Session (chỉ dùng trong quá trình OAuth dance) ──────────────────────────
+const sessionSecret = process.env.SESSION_SECRET;
+if (process.env.NODE_ENV === 'production' && (!sessionSecret || sessionSecret.length < 32)) {
+  console.error('❌ FATAL: SESSION_SECRET thiếu hoặc ngắn hơn 32 ký tự ở môi trường production.');
+  process.exit(1);
+}
 app.use(session({
-  secret:            process.env.SESSION_SECRET || 'cowdi_session_secret',
+  secret:            sessionSecret || 'dev_only_local_session_secret_do_not_use_in_prod',
   resave:            false,
   saveUninitialized: false,
   cookie: {
     secure:   process.env.NODE_ENV === 'production', // HTTPS only in prod
     httpOnly: true,
+    sameSite: 'lax',
     maxAge:   5 * 60 * 1000, // 5 phút – chỉ đủ cho OAuth dance
   },
 }));
@@ -92,11 +104,12 @@ app.use('/api/arena', (req, res, next) => {
   });
   next();
 }, arenaRouter);
+app.use('/api/minigame', minigameRouter);
 app.use('/api/gacha', gachaRouter);
 app.use('/api/starter', starterRouter);
 app.use('/api',  apiRouter);
 
-// ── Health check sâu (kiểm DB timeout 2s, uptimeSec, rssMB) ──────────────────
+// ── Health check công khai rút gọn (Luật 9 — không lộ uptime/rss/realtime) ───
 app.get('/health', async (_req, res) => {
   let db = 'error';
   try {
@@ -111,11 +124,6 @@ app.get('/health', async (_req, res) => {
   const statusCode = db === 'ok' ? 200 : 503;
   res.status(statusCode).json({
     status: db === 'ok' ? 'ok' : 'degraded',
-    db,
-    uptimeSec: Math.floor(process.uptime()),
-    rssMB: Math.round(process.memoryUsage().rss / 1024 / 1024),
-    realtime: getRealtimeStats(),
-    time: new Date(),
   });
 });
 
@@ -126,12 +134,14 @@ app.use('/api', (req, res) => {
 
 app.use((err, _req, res, _next) => {
   const status = err?.status || err?.statusCode || (err?.type === 'entity.parse.failed' ? 400 : 500);
-  const message = err?.type === 'entity.parse.failed'
+  const isProd = process.env.NODE_ENV === 'production';
+  const rawMessage = err?.type === 'entity.parse.failed'
     ? 'Dữ liệu JSON không hợp lệ.'
     : (err?.message || 'Lỗi máy chủ nội bộ.');
-  console.error('[express-error]', status, message, err?.stack || '');
+  console.error('[express-error]', status, rawMessage, err?.stack || '');
   if (res.headersSent) return;
-  res.status(status).json({ error: message });
+  const publicMessage = (isProd && status >= 500) ? 'Lỗi máy chủ nội bộ.' : rawMessage;
+  res.status(status).json({ error: publicMessage });
 });
 
 // ── Bắt lỗi không xử lý để log đầy đủ stack ──────────────────────────────────
@@ -154,6 +164,12 @@ async function start() {
       console.log('✅ invite_claims schema sẵn sàng');
     } catch (err) {
       console.warn('⚠️  ensureInviteClaimsSchema:', err.message);
+    }
+    try {
+      await ensureUsersTokenVersionSchema(pool);
+      console.log('✅ users.token_version schema sẵn sàng');
+    } catch (err) {
+      console.warn('⚠️  ensureUsersTokenVersionSchema:', err.message);
     }
     try {
       await ensureArenaMatchSchema(pool);

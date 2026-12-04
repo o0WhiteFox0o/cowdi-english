@@ -76,13 +76,24 @@ export function AuthProvider({ children }) {
     setToken(newToken);
   }, []);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    const currentToken = token || localStorage.getItem(JWT_KEY);
+    if (currentToken) {
+      try {
+        await fetch(`${API}/auth/logout`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${currentToken}` },
+        });
+      } catch {
+        /* best effort: vẫn xóa phiên phía client */
+      }
+    }
     disconnectRealtime();
     localStorage.removeItem(JWT_KEY);
     setToken(null);
     // Redirect về trang chủ sau khi đăng xuất
     window.location.href = '/';
-  }, []);
+  }, [token]);
 
   /**
    * Redirect tới Google OAuth (server sẽ xử lý flow).

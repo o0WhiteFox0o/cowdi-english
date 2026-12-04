@@ -466,6 +466,12 @@ export default function FriendsPage() {
                     </div>
 
                     <div className="d-flex align-items-center gap-2 flex-wrap">
+                      <Link to={`/mini-games?friend=${f.userId}`} className="btn btn-sm btn-outline-success fw-semibold">
+                        🎮 Mini Games
+                      </Link>
+                      <Link to={`/duel?friendTwin=${f.userId}`} className="btn btn-sm btn-outline-primary fw-semibold">
+                        🤖 Đấu Bản sao số
+                      </Link>
                       <Link to={`/friends/${f.userId}`} className="btn btn-sm btn-cowdi-primary">
                         🐾 Thăm pet
                       </Link>

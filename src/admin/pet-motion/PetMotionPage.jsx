@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useSEO } from '../../hooks/useSEO';
 import { PET_REGISTRY, ELEMENT_COLORS, mergeDynamicPetCatalog } from '../../data/pets';
@@ -1554,7 +1554,16 @@ export default function PetMotionPage() {
       <div className="pm-admin fade-in">
         <div className="pm-header">
           <div>
-            <h1>Quản lý Pet · Rig &amp; Động tác</h1>
+            <div className="d-flex align-items-center gap-2 flex-wrap">
+              <Link
+                to="/admin"
+                className="pm-btn pm-btn-sm text-decoration-none d-inline-flex align-items-center"
+                title="Quay lại trang Quản trị"
+              >
+                ← Quản trị
+              </Link>
+              <h1>Quản lý Pet · Rig &amp; Động tác</h1>
+            </div>
             <p className="pm-sub">
               Quản lý toàn bộ {overview?.totalPets || dynamicPetList.length} loài pet × 5 cấp: thêm pet mới, sửa thông tin, tải ảnh 5 cấp và chỉnh <strong>Rig</strong> / <strong>Motion</strong> trực tiếp.
             </p>

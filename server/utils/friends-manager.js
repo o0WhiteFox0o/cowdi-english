@@ -74,10 +74,10 @@ export function extractActivePetPublic(rawPetData) {
 }
 
 /**
- * Lấy tên hiển thị thống nhất từ tài khoản (đồng bộ với AccountPage):
- * Ưu tiên tên hiển thị người dùng đã đặt trong Tài khoản -> users.nickname -> display_name Google.
+ * Lấy tên hiển thị thống nhất từ tài khoản (tuyệt đối KHÔNG fallback về display_name Google):
+ * Ưu tiên pet_data.nickname -> users.nickname -> user_progress.nickname -> 'Người dùng Cowdi'.
  */
-export function resolveUserDisplayName({ petData, userNickname, progressNickname, displayName } = {}) {
+export function resolveUserDisplayName({ petData, userNickname, progressNickname } = {}) {
   let petNick = null;
   if (petData) {
     let pd = petData;
@@ -88,7 +88,7 @@ export function resolveUserDisplayName({ petData, userNickname, progressNickname
       petNick = pd.nickname.trim();
     }
   }
-  const candidates = [petNick, userNickname, progressNickname, displayName];
+  const candidates = [petNick, userNickname, progressNickname];
   for (const c of candidates) {
     if (typeof c === 'string' && c.trim()) return c.trim().slice(0, 40);
   }
@@ -100,13 +100,12 @@ export function resolveUserDisplayName({ petData, userNickname, progressNickname
  */
 export async function ensureFriendCode(userId, db = pool) {
   const [[row]] = await db.execute(
-    'SELECT friend_code, nickname, display_name FROM users WHERE id = ?',
+    'SELECT friend_code, nickname FROM users WHERE id = ?',
     [userId]
   );
   if (!row) return null;
   const resolvedName = resolveUserDisplayName({
     userNickname: row.nickname,
-    displayName: row.display_name,
   });
   if (row.friend_code) {
     return { friendCode: row.friend_code, nickname: resolvedName };
@@ -124,7 +123,7 @@ export async function ensureFriendCode(userId, db = pool) {
       [candidate, userId]
     );
     const [[after]] = await db.execute(
-      'SELECT friend_code, nickname, display_name FROM users WHERE id = ?',
+      'SELECT friend_code, nickname FROM users WHERE id = ?',
       [userId]
     );
     if (after?.friend_code) {
@@ -132,7 +131,6 @@ export async function ensureFriendCode(userId, db = pool) {
         friendCode: after.friend_code,
         nickname: resolveUserDisplayName({
           userNickname: after.nickname,
-          displayName: after.display_name,
         }),
       };
     }
@@ -264,7 +262,7 @@ export async function lookupFriendTarget(
     }
     const email = normalizeEmail(trimmed);
     const [[row]] = await db.execute(
-      `SELECT u.id, u.nickname, u.display_name, u.friend_code,
+      `SELECT u.id, u.nickname, u.friend_code,
               up.nickname AS progress_nickname, up.pet_data, up.learner_group, up.active_path
          FROM users u
          LEFT JOIN user_progress up ON up.user_id = u.id
@@ -284,7 +282,7 @@ export async function lookupFriendTarget(
       };
     }
     const [[row]] = await db.execute(
-      `SELECT u.id, u.nickname, u.display_name, u.friend_code,
+      `SELECT u.id, u.nickname, u.friend_code,
               up.nickname AS progress_nickname, up.pet_data, up.learner_group, up.active_path
          FROM users u
          LEFT JOIN user_progress up ON up.user_id = u.id
@@ -318,7 +316,6 @@ export async function lookupFriendTarget(
     petData: target.pet_data,
     userNickname: target.nickname,
     progressNickname: target.progress_nickname,
-    displayName: target.display_name,
   });
 
   return {
@@ -370,7 +367,7 @@ export async function sendFriendRequest(
     }
     const email = normalizeEmail(trimmed);
     const [[row]] = await db.execute(
-      'SELECT id, nickname, display_name FROM users WHERE LOWER(email) = ? LIMIT 1',
+      'SELECT id, nickname FROM users WHERE LOWER(email) = ? LIMIT 1',
       [email]
     );
     target = row || null;
@@ -385,7 +382,7 @@ export async function sendFriendRequest(
       };
     }
     const [[row]] = await db.execute(
-      'SELECT id, nickname, display_name FROM users WHERE friend_code = ? LIMIT 1',
+      'SELECT id, nickname FROM users WHERE friend_code = ? LIMIT 1',
       [code]
     );
     target = row || null;
@@ -404,7 +401,6 @@ export async function sendFriendRequest(
 
   const targetDisplayName = resolveUserDisplayName({
     userNickname: target.nickname,
-    displayName: target.display_name,
   });
 
   if (Number(target.id) === Number(requesterId)) {
@@ -682,7 +678,7 @@ export async function getFriendsOverview(userId, db = pool) {
     `SELECT
        f.user_low, f.user_high, f.status, f.requested_by, f.blocked_by,
        f.source, f.created_at, f.accepted_at,
-       u.id AS other_id, u.nickname AS other_nickname, u.display_name AS other_display_name,
+       u.id AS other_id, u.nickname AS other_nickname,
        up.nickname AS other_progress_nickname, up.pet_data, up.learner_group, up.active_path, up.last_active_date
      FROM friendships f
      JOIN users u ON u.id = IF(f.user_low = ?, f.user_high, f.user_low)
@@ -703,7 +699,6 @@ export async function getFriendsOverview(userId, db = pool) {
       petData: r.pet_data,
       userNickname: r.other_nickname,
       progressNickname: r.other_progress_nickname,
-      displayName: r.other_display_name,
     });
     const baseItem = {
       userId: Number(r.other_id),
@@ -771,7 +766,7 @@ export async function getFriendPetProfile(viewerId, friendId, db = pool) {
   }
 
   const [[row]] = await db.execute(
-    `SELECT u.id, u.nickname, u.display_name,
+    `SELECT u.id, u.nickname,
             up.nickname AS progress_nickname, up.pet_data, up.learner_group, up.active_path, up.last_active_date
        FROM users u
        LEFT JOIN user_progress up ON up.user_id = u.id
@@ -787,7 +782,6 @@ export async function getFriendPetProfile(viewerId, friendId, db = pool) {
     petData: row.pet_data,
     userNickname: row.nickname,
     progressNickname: row.progress_nickname,
-    displayName: row.display_name,
   });
   return {
     ok: true,
@@ -844,7 +838,7 @@ export async function getFriendsPathProgress(userId, db = pool) {
   // Truy vấn 2: lấy toàn bộ tiến độ lộ trình trong 1 câu IN (...)
   const placeholders = friendIds.map(() => '?').join(',');
   const [rows] = await db.execute(
-    `SELECT u.id, u.nickname, u.display_name,
+    `SELECT u.id, u.nickname,
             up.nickname AS progress_nickname, up.pet_data, up.learner_group, up.active_path,
             up.completed_lessons, up.checkpoint_scores
        FROM users u
@@ -859,7 +853,6 @@ export async function getFriendsPathProgress(userId, db = pool) {
       petData: r.pet_data,
       userNickname: r.nickname,
       progressNickname: r.progress_nickname,
-      displayName: r.display_name,
     });
 
     let completedLessons = [];

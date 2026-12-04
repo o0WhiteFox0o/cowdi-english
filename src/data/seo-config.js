@@ -15,11 +15,11 @@ export const BASE_DOMAIN = 'https://cowdi.net';
 
 export const SEO_CONFIGS = {
   '/': {
-    title: 'Cowdi — Nuôi pet, học tiếng Anh, đấu bạn bè 🐮',
+    title: 'Cowdi — Học tiếng Anh mỗi ngày cùng thú cưng 🐮',
     description:
-      'Học tiếng Anh mỗi ngày 5 phút qua game nuôi pet. Luyện IELTS/TOEIC, Duel bạn bè, leo bảng xếp hạng. Vào nhận trứng miễn phí!',
+      'Học tiếng Anh mỗi ngày 5 phút cùng thú cưng ảo Cowdi. Luyện IELTS, TOEIC, CEFR và ôn từ vựng ngắn gọn mỗi ngày. Vào nhận trứng miễn phí!',
     keywords:
-      'học tiếng anh, nuôi pet, cowdi, ielts, toeic, từ vựng tiếng anh, game học tiếng anh, cowdi english, web học tiếng anh miễn phí, web luyện từ vựng tiếng anh hàng ngày, game học từ vựng ielts, vừa chơi vừa học tiếng anh',
+      'học tiếng anh, nuôi pet, cowdi, ielts, toeic, cefr, từ vựng tiếng anh, cowdi english, web học tiếng anh miễn phí, luyện từ vựng tiếng anh hàng ngày',
     ogType: 'website',
   },
 
@@ -110,20 +110,20 @@ export const SEO_CONFIGS = {
   },
 
   '/duel': {
-    title: 'Duel bạn bè — Cowdi',
+    title: 'Luyện phản xạ từ vựng — Cowdi',
     description:
-      'Thách đấu từ vựng với bạn bè real-time. Ai trả lời nhanh và chính xác hơn sẽ thắng! Chơi ngay — hoàn toàn miễn phí.',
+      'Luyện tập từ vựng và ngữ pháp cùng AI và Bản sao số. Trả lời nhanh và chính xác để rèn kỹ năng mỗi ngày!',
     keywords:
-      'duel tiếng anh, thách đấu từ vựng, pvp tiếng anh, cowdi duel, battle tiếng anh, vừa chơi vừa học tiếng anh, game học từ vựng ielts',
+      'luyện phản xạ từ vựng, ôn từ vựng tiếng anh, luyện thi tiếng anh, cowdi english',
     ogType: 'website',
   },
 
   '/mini-games': {
-    title: 'Mini Games — Cowdi',
+    title: 'Mini Games luyện từ vựng — Cowdi',
     description:
-      'Luyện tiếng Anh qua các mini game vui nhộn: đoán từ, nối từ, điền từ... Học mà vui, không chán!',
+      'Ôn tập từ vựng và câu tiếng Anh qua 6 mini game tương tác: bắt từ, ghép câu, lật thẻ nhớ, đánh vần, phản xạ nhanh và xáo chữ.',
     keywords:
-      'mini game tiếng anh, game từ vựng, học qua game, cowdi game, vừa chơi vừa học tiếng anh, game học từ vựng ielts',
+      'mini game tiếng anh, luyện từ vựng tiếng anh, học từ vựng tương tác, cowdi english',
     ogType: 'website',
   },
 

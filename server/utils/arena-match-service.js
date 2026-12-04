@@ -14,7 +14,21 @@ import {
   generateBotAnswers,
   generateAiBotOpponent,
   findGhostBotOpponent,
+  loadFriendDigitalTwin,
+  getRewardedMatchesCountToday,
 } from './arena-manager.js';
+import {
+  ensureChallengeBoardSchema,
+  validateBoardSelection,
+  markBoardNeedsAutoRefresh,
+} from './arena-challenge-board.js';
+import {
+  ensureBossDailySchema,
+  getDailyBossConfig,
+  buildBossSnapshot,
+  calculateBossMilestones,
+  settleBossDailyReward,
+} from './arena-boss.js';
 
 const MATCH_DURATION_MS = 5 * 60 * 1000; // 5 phút cho 10 câu
 const NETWORK_GRACE_MS = 300;
@@ -29,16 +43,26 @@ let arenaMatchSchemaEnsured = false;
 export async function ensureArenaMatchSchema(db = pool) {
   if (arenaMatchSchemaEnsured && db === pool) return;
   try {
-    const [cols] = await db.execute(
-      `SELECT COLUMN_NAME FROM information_schema.COLUMNS
-       WHERE TABLE_SCHEMA = DATABASE()
-         AND TABLE_NAME = 'arena_matches'
-         AND COLUMN_NAME = 'client_request_id'`
-    );
-    if (Array.isArray(cols) && cols.length === 0) {
-      await db.execute(
-        'ALTER TABLE arena_matches ADD COLUMN client_request_id VARCHAR(64) DEFAULT NULL'
+    const neededCols = [
+      ['client_request_id', 'VARCHAR(64) DEFAULT NULL'],
+      ['is_digital_twin', 'TINYINT(1) NOT NULL DEFAULT 0'],
+      ['opponent_display_name', 'VARCHAR(120) DEFAULT NULL'],
+      ['boss_tier', 'VARCHAR(16) DEFAULT NULL'],
+      ['boss_damage_pct', 'TINYINT UNSIGNED DEFAULT NULL'],
+    ];
+    for (const [colName, colDef] of neededCols) {
+      const [cols] = await db.execute(
+        `SELECT COLUMN_NAME FROM information_schema.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE()
+           AND TABLE_NAME = 'arena_matches'
+           AND COLUMN_NAME = ?`,
+        [colName]
       );
+      if (Array.isArray(cols) && cols.length === 0) {
+        await db.execute(
+          `ALTER TABLE arena_matches ADD COLUMN ${colName} ${colDef}`
+        );
+      }
     }
     const [idxs] = await db.execute(
       `SELECT INDEX_NAME FROM information_schema.STATISTICS
@@ -51,6 +75,8 @@ export async function ensureArenaMatchSchema(db = pool) {
         'ALTER TABLE arena_matches ADD UNIQUE KEY uq_arena_match_client_req (challenger_id, client_request_id)'
       );
     }
+    await ensureChallengeBoardSchema(db);
+    await ensureBossDailySchema(db);
     if (db === pool) arenaMatchSchemaEnsured = true;
   } catch (err) {
     // Bỏ qua trên mock DB trong test; log cảnh báo nếu chạy trên pool thật
@@ -147,17 +173,33 @@ async function buildExistingMatchResponse(matchRow, db) {
     ? matchRow.deadline_at.toISOString()
     : (matchRow.deadline_at ? new Date(matchRow.deadline_at).toISOString() : null);
 
+  const isDigitalTwin = Boolean(matchRow.is_digital_twin || matchRow.mode === 'friend_twin');
+  let oppDisplayName = matchRow.opponent_display_name || null;
+  if (!oppDisplayName && isDigitalTwin && matchRow.opponent_id) {
+    try {
+      const twin = await loadFriendDigitalTwin(matchRow.challenger_id, matchRow.opponent_id, db);
+      oppDisplayName = twin.displayName;
+    } catch { /* fallback bên dưới */ }
+  }
+  if (!oppDisplayName) {
+    oppDisplayName = isDigitalTwin
+      ? 'Bản sao số'
+      : (matchRow.is_bot ? 'Đối thủ Cowdi' : 'Bạn bè');
+  }
+
   return {
     matchId: Number(matchRow.id),
     mode: matchRow.mode || 'ranked',
     hasTicket: Boolean(matchRow.has_ticket),
     isBot: Boolean(matchRow.is_bot),
+    isDigitalTwin,
     totalQuestions: qRows.length || 10,
     myPetSnapshot: myPetSnap,
     opponent: {
       userId: matchRow.opponent_id ? Number(matchRow.opponent_id) : null,
-      displayName: matchRow.is_bot ? 'Đối thủ Cowdi' : 'Bạn bè',
+      displayName: oppDisplayName,
       isBot: Boolean(matchRow.is_bot),
+      isDigitalTwin,
       petSnapshot: oppPetSnap,
     },
     question: firstQuestion,
@@ -173,7 +215,10 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
   if (!arenaMatchSchemaEnsured && db === pool) {
     await ensureArenaMatchSchema(db);
   }
-  const mode = ['ranked', 'friend', 'practice'].includes(params.mode) ? params.mode : 'ranked';
+  const mode = ['ranked', 'friend', 'practice', 'friend_twin', 'challenge_board', 'boss'].includes(params.mode)
+    ? params.mode
+    : 'ranked';
+  const isTicketMode = mode === 'ranked' || mode === 'friend_twin' || mode === 'challenge_board';
   const enforceTickets = params.enforceTickets !== undefined
     ? Boolean(params.enforceTickets)
     : ticketsEnforced();
@@ -198,27 +243,129 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
   const myPetSnap = await loadUserPetSnapshotFromDb(userId, petInstanceId, db);
   const profile = await ensureArenaProfile(userId, db);
 
-  const rawQuestions = generateDuelQuiz(questionCount, category);
-  if (!Array.isArray(rawQuestions) || rawQuestions.length === 0) {
-    throw new Error('Không thể tạo bộ câu hỏi cho trận đấu.');
-  }
-
   let isBot = true;
+  let isDigitalTwin = false;
   let hasTicket = false;
   let opponent = null;
   let opponentId = null;
+  let botAccuracyTier = profile.tier;
+  let botAccuracyOverride = null;
+  let bossTier = null;
+  let bossMeta = null;
+  const dailyLimit = ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT || 2;
 
   if (mode === 'ranked') {
     hasTicket = true;
-    // Chọn Ghost Bot mang tên người chơi thật (nếu có) hoặc AI bot cùng cấp
+    // Tầng 1: Bản sao số bạn bè -> Tầng 2: Ghost Bot hệ thống / AI Bot
     const bot = await findGhostBotOpponent(userId, myPetSnap, profile.lp, db);
+    isDigitalTwin = Boolean(bot.isDigitalTwin);
+    opponentId = bot.opponentId ? Number(bot.opponentId) : null;
+    botAccuracyTier = bot.tier ?? profile.tier;
     opponent = {
-      userId: null,
+      userId: opponentId,
       displayName: bot.displayName,
       lp: bot.lp ?? profile.lp,
       tier: bot.tier ?? profile.tier,
       isBot: true,
+      isDigitalTwin,
       petSnapshot: bot.petSnapshot,
+      cosmetics: bot.cosmetics || {},
+    };
+  } else if (mode === 'challenge_board') {
+    const slot = await validateBoardSelection(
+      userId,
+      { slotIndex: params.slotIndex, opponentId: params.opponentId, nowMs: params.nowMs },
+      db
+    );
+    hasTicket = true;
+    isBot = (ARENA_CONFIG.CHALLENGE_BOARD?.REWARD_MODE || 'bot') !== 'ranked';
+    isDigitalTwin = Boolean(slot.isFriend);
+    opponentId = slot.isAiFiller ? null : Number(slot.opponentId);
+    botAccuracyTier = slot.tier || profile.tier;
+
+    if (opponentId) {
+      const countToday = await getRewardedMatchesCountToday(userId, opponentId, db);
+      if (countToday >= dailyLimit) {
+        const err = new Error(`Bạn đã đấu đủ ${dailyLimit} trận có thưởng với đối thủ này hôm nay.`);
+        err.status = 409;
+        err.code = 'daily_opponent_limit';
+        throw err;
+      }
+    }
+
+    // Luôn đọc lại pet thật của đối thủ từ DB nếu không phải AI filler
+    const freshOppSnap = opponentId
+      ? await loadUserPetSnapshotFromDb(opponentId, null, db)
+      : slot.petSnapshot;
+
+    opponent = {
+      userId: opponentId,
+      displayName: slot.displayName,
+      lp: Number(slot.lp || 0),
+      tier: slot.tier || 'bronze',
+      isBot,
+      isDigitalTwin,
+      isAiFiller: Boolean(slot.isAiFiller),
+      isFriend: Boolean(slot.isFriend),
+      petSnapshot: freshOppSnap,
+      cosmetics: slot.cosmetics || {},
+    };
+  } else if (mode === 'boss') {
+    const rawTier = typeof params.bossTier === 'string' ? params.bossTier : 'normal';
+    const tierCfg = ARENA_CONFIG.BOSS?.TIERS?.[rawTier];
+    if (!tierCfg) {
+      const err = new Error('Cấp độ Boss không hợp lệ.');
+      err.status = 400;
+      err.code = 'invalid_boss_tier';
+      throw err;
+    }
+    bossTier = rawTier;
+    const bossConfig = getDailyBossConfig(params.nowMs || Date.now());
+    const bossSnap = buildBossSnapshot(bossConfig, bossTier);
+    isBot = true;
+    hasTicket = false;
+    opponentId = null;
+    botAccuracyOverride = tierCfg.accuracy;
+    bossMeta = {
+      ...bossConfig,
+      tier: bossTier,
+      tierInfo: tierCfg,
+      maxHp: tierCfg.maxHp,
+    };
+    opponent = {
+      userId: null,
+      displayName: `${bossConfig.nameVi} (${tierCfg.labelVi})`,
+      lp: 0,
+      tier: bossTier,
+      isBot: true,
+      isBoss: true,
+      isDigitalTwin: false,
+      petSnapshot: bossSnap,
+      cosmetics: {},
+    };
+  } else if (mode === 'friend_twin') {
+    const friendId = params.friendId ? Number(params.friendId) : null;
+    const twin = await loadFriendDigitalTwin(userId, friendId, db);
+    if (twin.dailyRewardedCount >= twin.dailyLimit) {
+      const err = new Error(`Bạn đã đấu đủ ${twin.dailyLimit} trận có thưởng với ${twin.friendName} hôm nay. Quay lại vào ngày mai nhé!`);
+      err.status = 409;
+      err.code = 'daily_friend_limit';
+      throw err;
+    }
+    isBot = true;
+    isDigitalTwin = true;
+    hasTicket = true;
+    opponentId = twin.opponentId;
+    botAccuracyTier = twin.tier || profile.tier;
+    opponent = {
+      userId: twin.opponentId,
+      displayName: twin.displayName,
+      lp: twin.lp,
+      tier: twin.tier,
+      isBot: true,
+      isDigitalTwin: true,
+      petSnapshot: twin.petSnapshot,
+      cosmetics: twin.cosmetics || {},
     };
   } else if (mode === 'practice') {
     isBot = true;
@@ -230,6 +377,7 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
       lp: 0,
       tier: profile.tier,
       isBot: true,
+      isDigitalTwin: false,
       petSnapshot: bot.petSnapshot,
     };
   } else if (mode === 'friend') {
@@ -245,18 +393,28 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
       lp: 0,
       tier: profile.tier,
       isBot: false,
+      isDigitalTwin: false,
       petSnapshot: oppSnap,
     };
   }
 
-  const botAccuracy = ARENA_CONFIG.BOT_ACCURACY_BY_TIER?.[profile.tier] ?? 0.72;
-  const botAnswers = isBot ? generateBotAnswers(rawQuestions.length, botAccuracy) : [];
+  const rawQuestions = generateDuelQuiz(questionCount, category);
+  if (!Array.isArray(rawQuestions) || rawQuestions.length === 0) {
+    throw new Error('Không thể tạo bộ câu hỏi cho trận đấu.');
+  }
+
+  const botAccuracy = botAccuracyOverride != null
+    ? botAccuracyOverride
+    : (ARENA_CONFIG.BOT_ACCURACY_BY_TIER?.[botAccuracyTier] ?? 0.72);
+  const botAnswers = (isBot || mode === 'challenge_board' || mode === 'boss')
+    ? generateBotAnswers(rawQuestions.length, botAccuracy)
+    : [];
 
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
 
-    if (mode === 'ranked' && enforceTickets) {
+    if (isTicketMode && enforceTickets) {
       const [[lockedProfile]] = await conn.execute(
         'SELECT tickets, lp, tier FROM arena_profiles WHERE user_id = ? FOR UPDATE',
         [userId]
@@ -266,6 +424,17 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
         const err = new Error('Bạn đã hết vé Đấu trường. Hãy học bài mới để nhận thêm vé!');
         err.status = 400;
         throw err;
+      }
+
+      if ((mode === 'friend_twin' || mode === 'challenge_board') && opponentId) {
+        const countToday = await getRewardedMatchesCountToday(userId, opponentId, conn);
+        if (countToday >= dailyLimit) {
+          await conn.rollback();
+          const err = new Error(`Bạn đã đấu đủ ${dailyLimit} trận có thưởng với đối thủ này hôm nay.`);
+          err.status = 409;
+          err.code = mode === 'friend_twin' ? 'daily_friend_limit' : 'daily_opponent_limit';
+          throw err;
+        }
       }
 
       const [upd] = await conn.execute(
@@ -287,8 +456,9 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
       `INSERT INTO arena_matches
          (challenger_id, opponent_id, is_bot, has_ticket, winner,
           challenger_score, opponent_score, challenger_lp_delta, opponent_lp_delta, reward_milk,
-          season_id, mode, status, deadline_at, challenger_pet_json, opponent_pet_json, bot_answers_json, friend_room_id, client_request_id)
-       VALUES (?, ?, ?, ?, 'pending', 0, 0, 0, 0, 0, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`,
+          season_id, mode, status, deadline_at, challenger_pet_json, opponent_pet_json, bot_answers_json, friend_room_id, client_request_id,
+          is_digital_twin, opponent_display_name, boss_tier)
+       VALUES (?, ?, ?, ?, 'pending', 0, 0, 0, 0, 0, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         userId,
         opponentId,
@@ -302,12 +472,15 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
         JSON.stringify(botAnswers),
         friendRoomId,
         clientRequestId,
+        isDigitalTwin ? 1 : 0,
+        opponent?.displayName ? String(opponent.displayName).slice(0, 120) : null,
+        bossTier,
       ]
     );
 
     const matchId = matchIns.insertId;
 
-    if (mode === 'ranked' && enforceTickets) {
+    if (isTicketMode && enforceTickets) {
       await conn.execute(
         `INSERT IGNORE INTO wallet_ledger (user_id, currency, amount, reason, ref_id)
          VALUES (?, 'arena_ticket', -1, 'arena_match_start', ?)`,
@@ -348,9 +521,11 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
       mode,
       hasTicket,
       isBot,
+      isDigitalTwin,
       totalQuestions: rawQuestions.length,
       myPetSnapshot: myPetSnap,
       opponent,
+      boss: bossMeta,
       question: firstQuestion,
       deadlineAt: deadlineAt.toISOString(),
     };
@@ -470,14 +645,23 @@ export async function answerArenaMatch(userId, matchId, { questionIndex, choice 
     const oppPetSnap = parseJSON(matchRow.opponent_pet_json, { speciesId: 'mushroom', evolution: 0, skills: {} });
     const botAnswers = parseJSON(matchRow.bot_answers_json, []);
 
+    const isBossMode = matchRow.mode === 'boss';
     const answeredRows = qRows.filter((r) => r.answered_at_ms != null);
     const answersA = answeredRows.map((r) => ({
       correct: Boolean(r.is_correct),
       timeMs: Number(r.time_ms || 3500),
       category: r.category || 'vocabulary',
     }));
-    const answersB = answeredRows.map((r, i) => {
+    const answersB = answeredRows.map((r) => {
       const ba = botAnswers[Number(r.question_index)] || { correct: false, timeMs: 3500 };
+      if (isBossMode) {
+        // Đánh Boss: trả lời ĐÚNG thì Boss không đánh lại; chỉ khi trả lời SAI Boss mới phản công
+        return {
+          correct: !Boolean(r.is_correct),
+          timeMs: Number(ba.timeMs || 3500),
+          category: r.category || 'vocabulary',
+        };
+      }
       return {
         correct: Boolean(ba.correct),
         timeMs: Number(ba.timeMs || 3500),
@@ -485,14 +669,33 @@ export async function answerArenaMatch(userId, matchId, { questionIndex, choice 
       };
     });
 
-    const battleResult = simulateBattle(myPetSnap, oppPetSnap, answersA, answersB, `match:${mId}`);
-    const lastTurn = battleResult.log?.[battleResult.log.length - 1] || {};
+    const bossTier = matchRow.boss_tier || oppPetSnap.bossTier || 'normal';
+    const stopOnPlayerDefeat = ARENA_CONFIG.BOSS?.STOP_ON_PLAYER_DEFEAT !== false;
+    const bossOpts = isBossMode
+      ? {
+          opponentMaxHp: oppPetSnap.bossMaxHp || ARENA_CONFIG.BOSS?.TIERS?.[bossTier]?.maxHp,
+          exhaustedDamageMult: stopOnPlayerDefeat ? null : (ARENA_CONFIG.BOSS?.EXHAUSTED_DAMAGE_MULT ?? 0.70),
+          stopAtZero: stopOnPlayerDefeat,
+          stopOnOpponentZero: ARENA_CONFIG.BOSS?.STOP_ON_BOSS_DEFEAT !== false,
+        }
+      : {};
+
+    const battleResult = simulateBattle(myPetSnap, oppPetSnap, answersA, answersB, `match:${mId}`, bossOpts);
+    const turnNum = answeredRows.length;
+    const myHit = (battleResult.log || []).find(
+      (e) => e.q === turnNum && e.side === 'challenger' && (e.type === 'attack' || e.type === 'miss')
+    ) || null;
+    const oppHit = (battleResult.log || []).find(
+      (e) => e.q === turnNum && e.side === 'opponent' && (e.type === 'attack' || e.type === 'miss')
+    ) || null;
     const meHpPct = Math.round((battleResult.challenger?.hpPct ?? 1) * 100);
     const oppHpPct = Math.round((battleResult.opponent?.hpPct ?? 1) * 100);
 
     const nextQRow = qRows.find((r) => Number(r.question_index) === qIdx + 1);
     const koEnded = matchRow.mode === 'practice' && (meHpPct <= 0 || oppHpPct <= 0);
-    const finished = !nextQRow || koEnded;
+    const bossDefeated = isBossMode && Boolean(battleResult.bossDefeated) && (ARENA_CONFIG.BOSS?.STOP_ON_BOSS_DEFEAT !== false);
+    const playerDefeated = isBossMode && stopOnPlayerDefeat && (battleResult.challenger?.hp ?? 0) <= 0;
+    const finished = !nextQRow || koEnded || bossDefeated || playerDefeated;
 
     if (!finished && nextQRow && nextQRow.served_at_ms == null) {
       await conn.execute(
@@ -503,21 +706,36 @@ export async function answerArenaMatch(userId, matchId, { questionIndex, choice 
 
     await conn.commit();
 
+    const bossPayload = isBossMode
+      ? {
+          bossTier,
+          bossHp: battleResult.opponent?.hp ?? 0,
+          bossMaxHp: battleResult.opponent?.maxHp ?? 160,
+          totalDamageToBoss: battleResult.totalDamageToOpponent ?? 0,
+          bossDamagePct: battleResult.bossDamagePct ?? 0,
+          isExhausted: Boolean(battleResult.challenger?.isExhausted),
+          bossDefeated,
+          playerDefeated,
+          reachedMilestones: calculateBossMilestones(bossTier, battleResult.bossDamagePct ?? 0).reachedMilestones,
+        }
+      : undefined;
+
     return {
       matchId: mId,
       questionIndex: qIdx,
       correct: isCorrect,
       correctChoice: Number(curQ.correct_index),
       timeMs,
-      crit: Boolean(lastTurn.challenger?.crit),
+      crit: Boolean(myHit?.crit),
       oppCorrect: Boolean(answersB[answersB.length - 1]?.correct),
-      oppCrit: Boolean(lastTurn.opponent?.crit),
-      myHit: lastTurn.challenger || null,
-      oppHit: lastTurn.opponent || null,
+      oppCrit: Boolean(oppHit?.crit),
+      myHit,
+      oppHit,
       hp: {
         me: meHpPct,
         opp: oppHpPct,
       },
+      boss: bossPayload,
       nextQuestion: (!finished && nextQRow) ? parseJSON(nextQRow.question_json, null) : null,
       finished,
     };
@@ -564,6 +782,8 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
         matchId: mId,
         alreadyFinished: true,
         mode: matchRow.mode,
+        isDigitalTwin: Boolean(matchRow.is_digital_twin || matchRow.mode === 'friend_twin'),
+        opponentDisplayName: matchRow.opponent_display_name || null,
         winner: matchRow.winner,
         challengerScore: Number(matchRow.challenger_score || 0),
         opponentScore: Number(matchRow.opponent_score || 0),
@@ -585,6 +805,7 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
     const oppPetSnap = parseJSON(matchRow.opponent_pet_json, { speciesId: 'mushroom', evolution: 0, skills: {} });
     const botAnswers = parseJSON(matchRow.bot_answers_json, []);
 
+    const isBossMode = matchRow.mode === 'boss';
     const answersA = qRows.map((r) => ({
       correct: r.answered_at_ms != null ? Boolean(r.is_correct) : false,
       timeMs: r.answered_at_ms != null ? Number(r.time_ms || 3500) : 30000,
@@ -592,6 +813,14 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
     }));
     const answersB = qRows.map((r, i) => {
       const ba = botAnswers[i] || { correct: false, timeMs: 3500 };
+      if (isBossMode) {
+        const playerWrong = r.answered_at_ms != null ? !Boolean(r.is_correct) : true;
+        return {
+          correct: playerWrong,
+          timeMs: Number(ba.timeMs || 3500),
+          category: r.category || 'vocabulary',
+        };
+      }
       return {
         correct: Boolean(ba.correct),
         timeMs: Number(ba.timeMs || 3500),
@@ -599,10 +828,23 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
       };
     });
 
-    const battleResult = simulateBattle(myPetSnap, oppPetSnap, answersA, answersB, `match:${mId}`);
+    const bossTier = matchRow.boss_tier || oppPetSnap.bossTier || 'normal';
+    const stopOnPlayerDefeat = ARENA_CONFIG.BOSS?.STOP_ON_PLAYER_DEFEAT !== false;
+    const bossOpts = isBossMode
+      ? {
+          opponentMaxHp: oppPetSnap.bossMaxHp || ARENA_CONFIG.BOSS?.TIERS?.[bossTier]?.maxHp,
+          exhaustedDamageMult: stopOnPlayerDefeat ? null : (ARENA_CONFIG.BOSS?.EXHAUSTED_DAMAGE_MULT ?? 0.70),
+          stopAtZero: stopOnPlayerDefeat,
+          stopOnOpponentZero: ARENA_CONFIG.BOSS?.STOP_ON_BOSS_DEFEAT !== false,
+        }
+      : {};
+
+    const battleResult = simulateBattle(myPetSnap, oppPetSnap, answersA, answersB, `match:${mId}`, bossOpts);
     const isExpired = Boolean(opts.expired);
     const hasAnyAnswer = qRows.some((r) => r.answered_at_ms != null);
-    const winner = (isExpired && !hasAnyAnswer) ? 'opponent' : battleResult.winner;
+    const winner = isBossMode
+      ? (battleResult.bossDefeated ? 'challenger' : 'opponent')
+      : ((isExpired && !hasAnyAnswer) ? 'opponent' : battleResult.winner);
 
     const chScore = answersA.filter((a) => a.correct).length;
     const oppScore = answersB.filter((b) => b.correct).length;
@@ -610,12 +852,14 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
     let chLpDelta = 0;
     let oppLpDelta = 0;
     let rewardMilk = 0;
+    let bossResult = null;
     let updatedProfile = null;
 
     const isBot = Boolean(matchRow.is_bot);
     const hasTicket = Boolean(matchRow.has_ticket);
+    const isDigitalTwin = Boolean(matchRow.is_digital_twin || matchRow.mode === 'friend_twin');
 
-    if (matchRow.mode === 'ranked' && hasTicket) {
+    if ((matchRow.mode === 'ranked' || matchRow.mode === 'friend_twin' || matchRow.mode === 'challenge_board') && hasTicket) {
       const [[lockedProfile]] = await conn.execute(
         'SELECT * FROM arena_profiles WHERE user_id = ? FOR UPDATE',
         [userId]
@@ -684,6 +928,20 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
       if (rewardMilk > 0) {
         await grantMilkLedger(userId, rewardMilk, 'practice', `practice:${mId}`, conn);
       }
+    } else if (isBossMode) {
+      bossResult = await settleBossDailyReward(
+        userId,
+        {
+          bossId: oppPetSnap.bossId,
+          bossTier,
+          damageRaw: hasAnyAnswer ? (battleResult.totalDamageToOpponent ?? 0) : 0,
+          damagePct: hasAnyAnswer ? (battleResult.bossDamagePct ?? 0) : 0,
+          matchId: mId,
+          nowMs: opts.nowMs,
+        },
+        conn
+      );
+      rewardMilk = bossResult.deltaMilk;
     }
 
     const nextStatus = isExpired ? 'expired' : 'finished';
@@ -691,6 +949,8 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
       `UPDATE arena_matches
        SET status = ?, winner = ?, challenger_score = ?, opponent_score = ?,
            challenger_lp_delta = ?, opponent_lp_delta = ?, reward_milk = ?,
+           boss_tier = COALESCE(boss_tier, ?),
+           boss_damage_pct = ?,
            battle_log = ?, finished_at = UTC_TIMESTAMP()
        WHERE id = ?`,
       [
@@ -701,12 +961,18 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
         chLpDelta,
         oppLpDelta,
         rewardMilk,
+        isBossMode ? bossTier : null,
+        isBossMode ? (battleResult.bossDamagePct ?? 0) : null,
         JSON.stringify(battleResult.log || []),
         mId,
       ]
     );
 
     await conn.commit();
+
+    if (matchRow.mode === 'challenge_board') {
+      await markBoardNeedsAutoRefresh(userId, db);
+    }
 
     if (!updatedProfile) {
       updatedProfile = await ensureArenaProfile(userId, db);
@@ -719,12 +985,15 @@ export async function finishArenaMatch(userId, matchId, db = pool, opts = {}) {
     return {
       matchId: mId,
       mode: matchRow.mode,
+      isDigitalTwin,
+      opponentDisplayName: matchRow.opponent_display_name || null,
       winner,
       challengerScore: chScore,
       opponentScore: oppScore,
       challengerLpDelta: chLpDelta,
       rewardMilk,
       hasTicket,
+      bossResult,
       battleResult,
       updatedProfile,
       wallet,

@@ -1,7 +1,7 @@
 import express from 'express';
 import pool from '../config/database.js';
-import { requireAuth } from '../middleware/auth.js';
-import { sendPushToUser, getPublicKey, isPushReady } from '../config/push.js';
+import { requireAuth, requireAdmin, requireFeature } from '../middleware/auth.js';
+import { sendPushToUser, getPublicKey, isPushReady, isAllowedPushEndpoint } from '../config/push.js';
 import { pickPetIcon } from '../utils/pet-icon.js';
 import { PET_BATTLE_DATA } from '../../shared/game-config.js';
 import { computePowerScore, canEvolve, simulateBattle, canMatch, resolveSnapshot } from '../../shared/battle-engine.js';
@@ -29,6 +29,7 @@ import {
 import { filterLockedStarterCowdi, protectServerGrantedPets } from '../utils/invite-claims.js';
 
 const router = express.Router();
+const requirePvp = requireFeature('pvp');
 
 // ── GET /api/me – thông tin user hiện tại ─────────────────────────
 router.get('/me', requireAuth, async (req, res) => {
@@ -750,12 +751,6 @@ router.put('/pet-data', requireAuth, async (req, res) => {
        ON DUPLICATE KEY UPDATE pet_data = VALUES(pet_data)`,
       [req.user.id, JSON.stringify(clean)]
     );
-    // Đồng bộ tên hiển thị từ AccountPage sang users.nickname & user_progress.nickname
-    if (typeof clean.nickname === 'string' && clean.nickname.trim()) {
-      const syncedNick = clean.nickname.trim().slice(0, 32);
-      await pool.execute('UPDATE users SET nickname = ? WHERE id = ?', [syncedNick, req.user.id]).catch(() => {});
-      await pool.execute('UPDATE user_progress SET nickname = ? WHERE user_id = ?', [syncedNick.slice(0, 20), req.user.id]).catch(() => {});
-    }
     res.json({ ok: true });
   } catch (err) {
     console.error('PUT /api/pet-data error:', err);
@@ -769,7 +764,8 @@ router.get('/leaderboard', async (req, res) => {
   const skill = req.query.skill || 'listening';
   try {
     const [rows] = await pool.execute(
-      `SELECT up.pet_data, up.league_points, up.duel_wins, up.duel_losses, u.display_name
+      `SELECT up.pet_data, up.league_points, up.duel_wins, up.duel_losses,
+              up.nickname AS progress_nickname, u.nickname AS user_nickname
        FROM user_progress up
        LEFT JOIN users u ON u.id = up.user_id
        WHERE up.pet_data IS NOT NULL`
@@ -778,7 +774,7 @@ router.get('/leaderboard', async (req, res) => {
     for (const row of rows) {
       const data = typeof row.pet_data === 'string' ? JSON.parse(row.pet_data) : row.pet_data;
       if (!data || !data.collection) continue;
-      const nick = data.nickname || row.display_name || 'Ẩn danh';
+      const nick = data.nickname || row.progress_nickname || row.user_nickname || 'Ẩn danh';
       const collection = data.collection;
       const collectionCount = Object.keys(collection).length;
       // Find best pet (for power), active pet (for display)
@@ -915,7 +911,7 @@ router.get('/my-stats', requireAuth, async (req, res) => {
 });
 
 // ── POST /api/duel – Tạo thách đấu mới (hỗ trợ opponentId cho bạn bè FR-VIS-02)
-router.post('/duel', requireAuth, async (req, res) => {
+router.post('/duel', requireAuth, requirePvp, async (req, res) => {
   const { quizData, answers, time, questionTimes, category, message, opponentId } = req.body;
   if (!Array.isArray(quizData) || quizData.length < 5 || quizData.length > 30) {
     return res.status(400).json({ error: 'Quiz data không hợp lệ.' });
@@ -1012,7 +1008,7 @@ router.post('/duel', requireAuth, async (req, res) => {
 
 // ── GET /api/duel/open – Danh sách thách đấu đang chờ ───────────────────────
 // IMPORTANT: This route must be before /api/duel/:id
-router.get('/duel/open', requireAuth, async (req, res) => {
+router.get('/duel/open', requireAuth, requirePvp, async (req, res) => {
   try {
     // Expire old challenges
     await pool.execute(
@@ -1035,7 +1031,7 @@ router.get('/duel/open', requireAuth, async (req, res) => {
     const [rows] = await pool.execute(
       `SELECT c.*,
               p1.pet_data AS challenger_pet,
-              COALESCE(p1.nickname, u1.display_name, 'Ẩn danh') AS challenger_nick
+              COALESCE(NULLIF(TRIM(p1.nickname), ''), NULLIF(TRIM(u1.nickname), ''), 'Ẩn danh') AS challenger_nick
        FROM challenges c
        LEFT JOIN user_progress p1 ON c.challenger_id = p1.user_id
        LEFT JOIN users u1 ON c.challenger_id = u1.id
@@ -1070,14 +1066,14 @@ router.get('/duel/open', requireAuth, async (req, res) => {
 });
 
 // ── GET /api/duel – Thách đấu của tôi (gửi + nhận) ─────────────────────────
-router.get('/duel', requireAuth, async (req, res) => {
+router.get('/duel', requireAuth, requirePvp, async (req, res) => {
   try {
     const [rows] = await pool.execute(
       `SELECT c.*,
               p1.pet_data AS challenger_pet,
-              COALESCE(p1.nickname, u1.display_name, 'Ẩn danh') AS challenger_nick,
+              COALESCE(NULLIF(TRIM(p1.nickname), ''), NULLIF(TRIM(u1.nickname), ''), 'Ẩn danh') AS challenger_nick,
               p2.pet_data AS opponent_pet,
-              COALESCE(p2.nickname, u2.display_name, 'Ẩn danh') AS opponent_nick
+              COALESCE(NULLIF(TRIM(p2.nickname), ''), NULLIF(TRIM(u2.nickname), ''), 'Ẩn danh') AS opponent_nick
        FROM challenges c
        LEFT JOIN user_progress p1 ON c.challenger_id = p1.user_id
        LEFT JOIN users u1 ON c.challenger_id = u1.id
@@ -1096,13 +1092,13 @@ router.get('/duel', requireAuth, async (req, res) => {
 });
 
 // ── GET /api/duel/:id – Chi tiết thách đấu (câu hỏi cho opponent) ──────────
-router.get('/duel/:id', requireAuth, async (req, res) => {
+router.get('/duel/:id', requireAuth, requirePvp, async (req, res) => {
   const challengeId = parseInt(req.params.id);
   if (!challengeId) return res.status(400).json({ error: 'ID không hợp lệ.' });
   try {
     const [[row]] = await pool.execute(
       `SELECT c.*,
-              COALESCE(p1.nickname, u1.display_name, 'Ẩn danh') AS challenger_nick,
+              COALESCE(NULLIF(TRIM(p1.nickname), ''), NULLIF(TRIM(u1.nickname), ''), 'Ẩn danh') AS challenger_nick,
               p1.pet_data AS challenger_pet
        FROM challenges c
        LEFT JOIN user_progress p1 ON c.challenger_id = p1.user_id
@@ -1156,7 +1152,7 @@ router.get('/duel/:id', requireAuth, async (req, res) => {
 });
 
 // ── POST /api/duel/:id/join – Chấp nhận + nộp bài ──────────────────────────
-router.post('/duel/:id/join', requireAuth, async (req, res) => {
+router.post('/duel/:id/join', requireAuth, requirePvp, async (req, res) => {
   const challengeId = parseInt(req.params.id);
   const { answers, time, questionTimes } = req.body;
   if (!challengeId) return res.status(400).json({ error: 'ID không hợp lệ.' });
@@ -1367,7 +1363,11 @@ router.post('/duel/:id/join', requireAuth, async (req, res) => {
         [challenge.challenger_id]
       );
       const { petName, icon, badge } = pickPetIcon(chRow?.pet_data);
-      const opponentName = req.user.display_name || 'Một người';
+      const [[oppUserRow]] = await pool.execute(
+        'SELECT nickname FROM users WHERE id = ?',
+        [req.user.id]
+      ).catch(() => [[null]]);
+      const opponentName = oppUserRow?.nickname || 'Một người bạn';
       const isWin = winnerId === challenge.challenger_id;
       const isDraw = winnerId === null;
 
@@ -1401,7 +1401,7 @@ router.get('/rankings', async (req, res) => {
   try {
     const [rows] = await pool.execute(
       `SELECT up.nickname, up.pet_data, up.league_points,
-              up.duel_wins, up.duel_losses, up.duel_streak, u.display_name
+              up.duel_wins, up.duel_losses, up.duel_streak, u.nickname AS user_nickname
        FROM user_progress up
        LEFT JOIN users u ON u.id = up.user_id
        WHERE up.pet_data IS NOT NULL
@@ -1413,7 +1413,7 @@ router.get('/rankings', async (req, res) => {
       const lp = row.league_points || 0;
       const pet = parsePetSummary(row.pet_data);
       return {
-        nickname: row.nickname || pd?.nickname || row.display_name || 'Ẩn danh',
+        nickname: row.nickname || pd?.nickname || row.user_nickname || 'Ẩn danh',
         leaguePoints: lp,
         league: getLeague(lp),
         duelWins: row.duel_wins || 0,
@@ -1472,13 +1472,13 @@ function computeStreaks(activeDays) {
   return { current, best };
 }
 
-router.get('/student-rankings', async (req, res) => {
+router.get('/student-rankings', requireAuth, async (req, res) => {
   const sort = req.query.sort || 'score'; // score | xp | streak | lessons | words | quizzes | achievements
   try {
     const [rows] = await pool.execute(
       `SELECT up.total_xp, up.streak, up.lessons_completed, up.quizzes_completed,
               up.perfect_quizzes, up.words_learned, up.achievements, up.active_days,
-              up.nickname, up.pet_data, u.display_name
+              up.nickname, up.pet_data, u.nickname AS user_nickname
        FROM user_progress up
        LEFT JOIN users u ON u.id = up.user_id
        WHERE up.total_xp > 0 OR up.lessons_completed > 0`
@@ -1490,7 +1490,7 @@ router.get('/student-rankings', async (req, res) => {
       const pet = parsePetSummary(row.pet_data);
       const streaks = computeStreaks(Array.isArray(activeDays) ? activeDays : []);
       const e = {
-        nickname: row.nickname || pd?.nickname || row.display_name || 'Ẩn danh',
+        nickname: row.nickname || pd?.nickname || row.user_nickname || 'Ẩn danh',
         totalXP: row.total_xp || 0,
         streak: streaks.current,
         bestStreak: Math.max(streaks.best, streaks.current),
@@ -1540,15 +1540,31 @@ router.post('/push/subscribe', requireAuth, async (req, res) => {
   if (!endpoint || !keys?.p256dh || !keys?.auth) {
     return res.status(400).json({ error: 'Subscription không hợp lệ.' });
   }
+  if (!isAllowedPushEndpoint(endpoint)) {
+    return res.status(400).json({ error: 'Push endpoint không nằm trong danh sách cho phép.' });
+  }
   try {
     const userAgent = (req.headers['user-agent'] || '').slice(0, 250);
-    await pool.execute(
-      `INSERT INTO push_subscriptions (user_id, endpoint, p256dh, auth_key, user_agent)
-       VALUES (?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), p256dh = VALUES(p256dh),
-                               auth_key = VALUES(auth_key), user_agent = VALUES(user_agent)`,
-      [req.user.id, endpoint, keys.p256dh, keys.auth, userAgent]
+    const [[existing]] = await pool.execute(
+      'SELECT user_id FROM push_subscriptions WHERE endpoint = ?',
+      [endpoint]
     );
+    if (existing && Number(existing.user_id) !== Number(req.user.id)) {
+      return res.status(409).json({ error: 'Endpoint đã thuộc tài khoản khác.' });
+    }
+    if (existing) {
+      await pool.execute(
+        `UPDATE push_subscriptions SET p256dh = ?, auth_key = ?, user_agent = ?
+          WHERE user_id = ? AND endpoint = ?`,
+        [keys.p256dh, keys.auth, userAgent, req.user.id, endpoint]
+      );
+    } else {
+      await pool.execute(
+        `INSERT INTO push_subscriptions (user_id, endpoint, p256dh, auth_key, user_agent)
+         VALUES (?, ?, ?, ?, ?)`,
+        [req.user.id, endpoint, keys.p256dh, keys.auth, userAgent]
+      );
+    }
     // Bật cờ push_enabled
     await pool.execute(
       'UPDATE user_progress SET push_enabled = 1 WHERE user_id = ?',
@@ -1589,8 +1605,13 @@ router.delete('/push/subscribe', requireAuth, async (req, res) => {
   }
 });
 
-// ── POST /api/push/test – gửi push thử (dev only) ─────────────────────────
-router.post('/push/test', requireAuth, async (req, res) => {
+// ── POST /api/push/test – gửi push thử (prod chỉ cho admin) ─────────────────
+router.post('/push/test', requireAuth, (req, res, next) => {
+  if (process.env.NODE_ENV === 'production') {
+    return requireAdmin(req, res, next);
+  }
+  return next();
+}, async (req, res) => {
   try {
     const [[row]] = await pool.execute(
       'SELECT pet_data FROM user_progress WHERE user_id = ?',
@@ -1602,7 +1623,7 @@ router.post('/push/test', requireAuth, async (req, res) => {
       body: 'Push notification đã hoạt động — Cowdi sẽ nhắc bạn học mỗi ngày 💪',
       icon, badge,
       tag: 'test', url: '/',
-    });
+    }, { bypassQuietHours: true });
     res.json(result);
   } catch (err) {
     console.error('POST /api/push/test error:', err);

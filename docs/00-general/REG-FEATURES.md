@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 (record) + IEEE 828 (configuration item) |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (Product Owner) |
-| Cập nhật gần nhất | 2026-11-30 · Sonny + Antigravity — cập nhật hồ sơ `FT-06 STORY` và `FT-14 OPS` với bộ tài liệu Giọng văn Mùa 2 v1.1 + Kịch bản v2.0 + ERD v2.2 |
+| Cập nhật gần nhất | 2026-12-03 · Trần Trọng Phúc + Antigravity — cập nhật hồ sơ `FT-10 ARENA` & `FT-12 FRIENDS` bổ sung tài liệu Bản sao số bạn bè |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) §3 (mã chức năng) và §7 (nhật ký) |
 
 > **Dùng file này khi:** muốn biết một chức năng gồm những tài liệu nào, ai phụ trách, đang ở trạng thái gì, và đã phát triển ra sao.
@@ -100,9 +100,9 @@
 
 <a id="ft-10"></a>
 ### FT-10 · ARENA — Đấu trường & Duel
-- **Là gì:** Đấu trường PvP: vé đấu, LP 6 bậc, ghép cặp 12 giây + Ghost Bot, phòng đấu real-time, thưởng Sữa, rương tuần, kỹ năng pet tự kích hoạt.
-- **Code chính:** `server/routes/arena.js`, `server/utils/arena-manager.js`, `src/features/duel/`, `src/pages/DuelPage.jsx`, `src/styles/arena.css`.
-- **Tài liệu:** Yêu cầu [SRS-ARENA-PVP-RULES-v1.0](../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) · Quy trình [PROC-ARENA-PVP-WORKFLOW-v1.0](../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md) · Đề xuất thưởng [SDD-ARENA-REWARDS-v2.0](../04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md) · Kế hoạch [TASK.md §GĐ5](../../TASK.md) · Cũ: [SDD-DUEL-BATTLE-v1.0](../04-design/SDD-DUEL-BATTLE-v1.0.md)
+- **Là gì:** Đấu trường PvP: vé đấu, LP 6 bậc, ghép cặp 15s + ưu tiên Bản sao số bạn bè + Ghost Bot, phòng đấu real-time, đấu Bản sao số từ danh sách bạn, thưởng Sữa, rương tuần, kỹ năng pet tự kích hoạt.
+- **Code chính:** `server/routes/arena.js`, `server/utils/arena-manager.js`, `server/utils/arena-match-service.js`, `server/realtime/`, `src/features/duel/`, `src/pages/DuelPage.jsx`, `src/styles/arena.css`.
+- **Tài liệu:** Yêu cầu [SRS-ARENA-PVP-RULES-v1.0](../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) · Quy trình [PROC-ARENA-PVP-WORKFLOW-v1.0](../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md), [PROC-ARENA-MATCHMAKING-v1.1](../02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md) · Đề xuất thưởng [SDD-ARENA-REWARDS-v2.0](../04-design/economy-v2/SDD-ARENA-REWARDS-v2.0.md) · Kế hoạch [TASK.md §GĐ5](../../TASK.md) · Cũ: [SDD-DUEL-BATTLE-v1.0](../04-design/SDD-DUEL-BATTLE-v1.0.md)
 
 <a id="ft-11"></a>
 ### FT-11 · GACHA — Gacha & quay pet

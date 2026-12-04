@@ -69,7 +69,7 @@ describe('Bước 7 — Kiểm định bảo mật AT-11, sự kiện NFR-06 & q
             created_at: new Date().toISOString(),
           }]];
         }
-        if (/SELECT friend_code, nickname, display_name FROM users/i.test(q)) {
+        if (/SELECT friend_code, nickname(?:, display_name)? FROM users/i.test(q)) {
           return [[{ friend_code: 'MYCD2345', nickname: 'Mình', display_name: 'Nguyen Van Google Real' }]];
         }
         if (/SELECT f\.user_low, f\.user_high, f\.status/i.test(q)) {
@@ -98,7 +98,7 @@ describe('Bước 7 — Kiểm định bảo mật AT-11, sự kiện NFR-06 & q
         if (/SELECT status, requested_by, blocked_by, source, accepted_at FROM friendships/i.test(q)) {
           return [[{ status: 'accepted', requested_by: 1, blocked_by: null, source: 'invite', accepted_at: '2026-11-25' }]];
         }
-        if (/SELECT u\.id, u\.nickname, u\.display_name, up\.nickname AS progress_nickname, up\.pet_data, up\.learner_group, up\.active_path, up\.last_active_date/i.test(q)) {
+        if (/SELECT u\.id, u\.nickname, (?:u\.display_name, )?up\.nickname AS progress_nickname, up\.pet_data, up\.learner_group, up\.active_path, up\.last_active_date/i.test(q)) {
           return [[{
             id: 2,
             nickname: 'Bé Sóc',

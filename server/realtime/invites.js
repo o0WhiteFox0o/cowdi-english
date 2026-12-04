@@ -1,5 +1,6 @@
 import { getIO } from './index.js';
 import { getIncomingFriendRooms, registerArenaRealtimeHooks } from '../utils/arena-manager.js';
+import { STAFF_ONLY_FEATURES } from '../../shared/feature-flags.js';
 
 function serializeInvite(room) {
   return {
@@ -16,20 +17,38 @@ function serializeInvite(room) {
   };
 }
 
-export function emitInviteNew(room) {
+export async function emitInviteNew(room) {
   const io = getIO();
   if (!io || !room?.opponent?.userId) return;
+  if (STAFF_ONLY_FEATURES.pvp) {
+    const sockets = await io.in(`user:${room.opponent.userId}`).fetchSockets();
+    const payload = serializeInvite(room);
+    for (const s of sockets) {
+      if (s.data?.isAdmin) s.emit('invite:new', payload);
+    }
+    return;
+  }
   io.to(`user:${room.opponent.userId}`).emit('invite:new', serializeInvite(room));
 }
 
-export function emitInviteClosed({ roomId, opponentId, challengerId, reason, roomForChallenger }) {
+export async function emitInviteClosed({ roomId, opponentId, challengerId, reason, roomForChallenger }) {
   const io = getIO();
   if (!io || !roomId) return;
+  const emitToAllowed = async (uid, evt, data) => {
+    if (!STAFF_ONLY_FEATURES.pvp) {
+      io.to(`user:${uid}`).emit(evt, data);
+      return;
+    }
+    const sockets = await io.in(`user:${uid}`).fetchSockets();
+    for (const s of sockets) {
+      if (s.data?.isAdmin) s.emit(evt, data);
+    }
+  };
   if (opponentId) {
-    io.to(`user:${opponentId}`).emit('invite:closed', { roomId, reason: reason || 'closed' });
+    await emitToAllowed(opponentId, 'invite:closed', { roomId, reason: reason || 'closed' });
   }
   if (challengerId) {
-    io.to(`user:${challengerId}`).emit('invite:status', {
+    await emitToAllowed(challengerId, 'invite:status', {
       roomId,
       status: reason || 'closed',
       room: roomForChallenger || null,

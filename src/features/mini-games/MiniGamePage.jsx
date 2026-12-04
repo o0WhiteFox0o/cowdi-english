@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useSEO } from '../../hooks/useSEO';
 import { SEO_CONFIGS } from '../../data/seo-config';
 import { LESSONS, getGroup, getGroupOfPath } from '../../data/lessons';
@@ -12,16 +13,10 @@ import { useSound } from '../../hooks/useSound';
 import { PET_REGISTRY, getEvolutionInfo } from '../../data/pets';
 import Icon from '../../components/Icon';
 import Emoji from '../../components/Emoji';
-
+import FriendCopyName from '../../components/FriendCopyName';
+import { simulateRace } from '../../../shared/minigame-race';
 
 const COWDI_JUNIOR_IMG = '/assets/images/pets/Cowdi/Cowdi_junior.webp';
-
-// XP mini-game đi qua trần ngày (useUser.addXP source='game'); trả về chuỗi toast phù hợp
-function gameXpMsg(granted, raw, tail = '') {
-  if (granted <= 0) return `Hôm nay đã đạt trần XP mini-game — vào Bài tập/Ôn tập để nhận thêm nhé! ${tail}`;
-  if (granted < raw) return `+${granted} XP (đã gần trần XP game hôm nay) ${tail}`;
-  return `+${granted} XP! ${tail}`;
-}
 
 function resolvePetImg(speciesId, stage) {
   if (!speciesId) return null;
@@ -35,8 +30,30 @@ function hpColor(hp) {
   return '#e74c3c';
 }
 
+function tierBadgeClass(tier) {
+  if (tier === 'easier') return 'bg-success-subtle text-success border border-success-subtle';
+  if (tier === 'even') return 'bg-primary-subtle text-primary border border-primary-subtle';
+  if (tier === 'stronger') return 'bg-warning-subtle text-dark border border-warning-subtle';
+  return 'bg-danger-subtle text-danger border border-danger-subtle';
+}
+
 // ── Compact Battle Arena ─────────────────────────────────────────────────────
-function MiniGameArena({ playerHp, opponentHp, battleAnim, damagePopup, myPetImg, myPetEmoji, myPetName }) {
+function MiniGameArena({
+  playerHp,
+  opponentHp,
+  battleAnim,
+  damagePopup,
+  copyStumble,
+  myPetImg,
+  myPetEmoji,
+  myPetName,
+  opponent,
+}) {
+  const isFriendCopy = opponent?.mode === 'friend_copy';
+  const oppPetImg = isFriendCopy
+    ? (resolvePetImg(opponent.speciesId, opponent.evolution || 0) || COWDI_JUNIOR_IMG)
+    : COWDI_JUNIOR_IMG;
+
   return (
     <div className="battle-arena minigame-battle-arena mb-3">
       <div className="battle-ground-line"></div>
@@ -50,7 +67,7 @@ function MiniGameArena({ playerHp, opponentHp, battleAnim, damagePopup, myPetImg
             ) : (
               <span style={{ fontSize: '0.9rem' }}>{myPetEmoji || '🐮'}</span>
             )}
-            <span className="fw-bold text-truncate" style={{ fontSize: '0.78rem' }}>{myPetName || 'Tôi'}</span>
+            <span className="fw-bold text-truncate" style={{ fontSize: '0.78rem' }}>{myPetName || 'Bạn'}</span>
           </div>
           <span className="fw-bold" style={{ fontSize: '0.75rem', color: hpColor(playerHp) }}>
             {playerHp}/100
@@ -68,8 +85,14 @@ function MiniGameArena({ playerHp, opponentHp, battleAnim, damagePopup, myPetImg
             {opponentHp}/100
           </span>
           <div className="d-flex align-items-center gap-1 text-truncate">
-            <span className="fw-bold text-truncate" style={{ fontSize: '0.78rem' }}>Cowdi Jr.</span>
-            <img src={COWDI_JUNIOR_IMG} alt="" style={{ width: 18, height: 18, objectFit: 'contain' }} />
+            {isFriendCopy ? (
+              <span className="fw-bold" style={{ fontSize: '0.78rem' }}>
+                <FriendCopyName nickname={opponent.nickname} size={15} maxWidth={105} />
+              </span>
+            ) : (
+              <span className="fw-bold text-truncate" style={{ fontSize: '0.78rem' }}>Cowdi Jr.</span>
+            )}
+            <img src={oppPetImg} alt="" style={{ width: 18, height: 18, objectFit: 'contain' }} />
           </div>
         </div>
         <div className="hp-bar">
@@ -84,20 +107,48 @@ function MiniGameArena({ playerHp, opponentHp, battleAnim, damagePopup, myPetImg
         playerHp <= 0 ? 'anim-faint' : ''
       }`}>
         {myPetImg ? (
-          <img src={myPetImg} alt="My pet" />
+          <img src={myPetImg} alt="Pet của bạn" />
         ) : (
           <div className="pet-emoji-lg emoji-big"><Emoji e={myPetEmoji || '🐮'} size={96} /></div>
         )}
       </div>
 
-      {/* Opponent: Cowdi Junior (Bottom-Right) */}
-      <div className={`battle-pet battle-pet-opponent ${
-        battleAnim === 'attack-opponent' ? 'anim-attack-opponent' :
-        battleAnim === 'damage-opponent' ? 'anim-damage' :
-        opponentHp <= 0 ? 'anim-faint' : ''
-      }`}>
-        <img src={COWDI_JUNIOR_IMG} alt="Cowdi Junior" />
+      {/* Opponent Pet (Bottom-Right) */}
+      <div
+        className={`battle-pet battle-pet-opponent ${
+          battleAnim === 'attack-opponent' ? 'anim-attack-opponent' :
+          battleAnim === 'damage-opponent' ? 'anim-damage' :
+          opponentHp <= 0 ? 'anim-faint' : ''
+        }`}
+        style={isFriendCopy ? {
+          opacity: 0.85,
+          borderRadius: '18px',
+          border: '2px dashed rgba(99, 102, 241, 0.45)',
+          padding: 4,
+          transform: copyStumble ? 'translateX(6px) rotate(4deg)' : undefined,
+          transition: 'transform 0.15s ease',
+        } : undefined}
+      >
+        <img src={oppPetImg} alt={isFriendCopy ? `${opponent.nickname}, bản sao` : 'Cowdi Junior'} />
       </div>
+
+      {/* Copy stumble cue ("Hụt!") */}
+      {copyStumble && (
+        <div
+          className="badge bg-light text-secondary border shadow-sm"
+          style={{
+            position: 'absolute',
+            right: '14%',
+            top: '34%',
+            fontSize: '0.78rem',
+            fontWeight: 700,
+            pointerEvents: 'none',
+            zIndex: 6,
+          }}
+        >
+          Hụt!
+        </div>
+      )}
 
       {/* Damage popup */}
       {damagePopup && (
@@ -232,14 +283,27 @@ const GAMES = [
   },
 ];
 
-function MiniGameResultCard({ matchResult, score, rounds, onRestart, onExit }) {
+function MiniGameResultCard({
+  matchResult,
+  score,
+  rounds,
+  rewardMilk,
+  rewardLoading,
+  opponent,
+  onRestart,
+  onChangeOpponent,
+  onContinueLearning,
+}) {
   const isWin = matchResult === 'victory';
+  const isDraw = matchResult === 'draw';
+  const isFriendCopy = opponent?.mode === 'friend_copy';
+  const needsMoreStudy = isFriendCopy && (opponent.tier === 'stronger' || opponent.tier === 'much_stronger');
 
   return (
     <div
-      className={`card shadow-sm p-4 text-center my-3 border-2 ${isWin ? 'border-success' : 'border-danger'}`}
+      className={`card shadow-sm p-4 text-center my-3 border-2 ${isWin ? 'border-success' : isDraw ? 'border-primary' : 'border-warning'}`}
       style={{
-        backgroundColor: isWin ? '#f4fbf5' : '#fff5f5',
+        backgroundColor: isWin ? '#f4fbf5' : isDraw ? '#f4f8ff' : '#fffaf2',
         borderRadius: '16px',
         animation: 'cowdiSlideUp 0.25s ease-out',
         maxWidth: 500,
@@ -247,15 +311,31 @@ function MiniGameResultCard({ matchResult, score, rounds, onRestart, onExit }) {
       }}
     >
       <div style={{ fontSize: '4.2rem' }} className="emoji-big">
-        {isWin ? '🏆' : '💔'}
+        {isWin ? '🏆' : isDraw ? '🤝' : '🌱'}
       </div>
-      <h3 className={`fw-bold mt-2 ${isWin ? 'text-success' : 'text-danger'}`}>
-        {isWin ? 'CHIẾN THẮNG K.O!' : 'BẠN ĐÃ BỊ HẠ GỤC!'}
+      <h3 className={`fw-bold mt-2 ${isWin ? 'text-success' : isDraw ? 'text-primary' : 'text-dark'}`}>
+        {isFriendCopy ? (
+          isWin ? (
+            <>Bạn đã vượt qua <FriendCopyName nickname={opponent.nickname} size={20} />!</>
+          ) : (
+            <>Chưa vượt qua <FriendCopyName nickname={opponent.nickname} size={20} /></>
+          )
+        ) : (
+          isWin ? 'Hoàn thành xuất sắc!' : isDraw ? 'Ngang tài ngang sức!' : 'Chưa vượt qua'
+        )}
       </h3>
       <p className="text-muted mb-3" style={{ fontSize: '0.95rem' }}>
-        {isWin
-          ? `Xuất sắc! Bạn đã hạ gục Cowdi Jr. sau ${rounds} lượt đấu!`
-          : `Cowdi Jr. đã giành phần thắng sau ${rounds} lượt. Đừng nản lòng, hãy phục thù nhé!`}
+        {isFriendCopy ? (
+          isWin
+            ? `Tuyệt vời! Bạn đã hoàn thành ván luyện tập sau ${rounds} lượt.`
+            : needsMoreStudy && opponent.hint
+              ? opponent.hint
+              : 'Thử lại nhé!'
+        ) : (
+          isWin
+            ? `Xuất sắc! Bạn đã vượt qua Cowdi Jr. sau ${rounds} lượt!`
+            : `Cowdi Jr. đã dẫn trước sau ${rounds} lượt. Thử lại nhé!`
+        )}
       </p>
 
       <div className="d-flex justify-content-center gap-3 mb-4 flex-wrap">
@@ -263,20 +343,173 @@ function MiniGameResultCard({ matchResult, score, rounds, onRestart, onExit }) {
           <span className="text-muted small d-block">Số câu đúng</span>
           <strong className="fs-5 text-dark">{score} câu</strong>
         </div>
-        <div className="p-2 px-3 rounded bg-white border shadow-sm" style={{ minWidth: 120 }}>
-          <span className="text-muted small d-block">{isWin ? 'Phần thưởng' : 'Điểm tích luỹ'}</span>
-          <strong className={`fs-5 ${isWin ? 'text-warning' : 'text-primary'}`}>
-            +{isWin ? score * 6 : Math.max(5, score * 3)} XP {isWin ? '· +20 🥛' : ''}
+        <div className="p-2 px-3 rounded bg-white border shadow-sm" style={{ minWidth: 130 }}>
+          <span className="text-muted small d-block">Sữa nhận được</span>
+          <strong className="fs-5 text-primary">
+            {rewardLoading
+              ? 'Đang tính...'
+              : (rewardMilk != null ? `+${rewardMilk} 🥛` : '0 🥛')}
           </strong>
         </div>
       </div>
 
-      <div className="d-flex justify-content-center gap-2">
+      <div className="d-flex justify-content-center gap-2 flex-wrap">
         <button type="button" className="btn btn-cowdi-primary px-4 py-2 fw-bold" onClick={onRestart}>
-          <Icon name="rocket" size={18} /> {isWin ? 'Đấu tiếp' : 'Thử lại ngay'}
+          <Icon name="rocket" size={18} /> Thử lại
         </button>
-        <button type="button" className="btn btn-outline-secondary px-3 py-2" onClick={onExit}>
-          Chọn game khác
+        <button type="button" className="btn btn-outline-secondary px-3 py-2" onClick={onChangeOpponent}>
+          Chọn đối thủ khác
+        </button>
+        <button type="button" className="btn btn-outline-success px-3 py-2" onClick={onContinueLearning}>
+          Học bài tiếp
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function OpponentPickerSheet({
+  gameMeta,
+  opponents,
+  loading,
+  selectedKey,
+  onSelect,
+  onStart,
+  onClose,
+  starting,
+  isLoggedIn,
+}) {
+  if (!gameMeta) return null;
+  const selectedOpp = selectedKey === 'cowdi_jr'
+    ? null
+    : opponents.find((o) => String(o.friendId) === String(selectedKey)) || null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Chọn đối thủ luyện tập"
+      onClick={onClose}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        backgroundColor: 'rgba(20, 24, 38, 0.45)',
+        zIndex: 1050,
+        display: 'flex',
+        alignItems: 'flex-end',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white shadow-lg w-100"
+        style={{
+          maxWidth: 540,
+          borderTopLeftRadius: 22,
+          borderTopRightRadius: 22,
+          maxHeight: '82vh',
+          display: 'flex',
+          flexDirection: 'column',
+          padding: '16px 18px 20px',
+          animation: 'cowdiSlideUp 0.2s ease-out',
+        }}
+      >
+        <div className="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <div className="text-muted small fw-semibold">{gameMeta.title}</div>
+            <h5 className="fw-bold mb-0">Chọn đối thủ luyện tập</h5>
+          </div>
+          <button type="button" className="btn btn-sm btn-outline-secondary" onClick={onClose}>
+            Đóng
+          </button>
+        </div>
+
+        <div style={{ overflowY: 'auto', flex: '1 1 auto', paddingRight: 2 }} className="d-flex flex-column gap-2 my-2">
+          {/* Dòng đầu: Cowdi Jr. */}
+          <button
+            type="button"
+            className={`btn text-start p-2 px-3 rounded-3 border ${selectedKey === 'cowdi_jr' ? 'border-primary bg-primary-subtle' : 'bg-white'}`}
+            onClick={() => onSelect('cowdi_jr')}
+          >
+            <div className="d-flex align-items-center justify-content-between gap-2">
+              <div className="d-flex align-items-center gap-2">
+                <img src={COWDI_JUNIOR_IMG} alt="Cowdi Jr." width="40" height="40" style={{ objectFit: 'contain' }} />
+                <div>
+                  <div className="fw-bold text-dark">Cowdi Jr.</div>
+                  <div className="small text-muted">Luyện tập cơ bản theo nhịp của bạn</div>
+                </div>
+              </div>
+              <span className="badge bg-light text-dark border">Mặc định</span>
+            </div>
+          </button>
+
+          {/* Danh sách bản sao bạn bè */}
+          {loading ? (
+            <div className="text-center text-muted small py-3">Đang tải danh sách bạn bè...</div>
+          ) : opponents.length > 0 ? (
+            opponents.map((opp) => {
+              const img = resolvePetImg(opp.speciesId, opp.evolution || 0) || COWDI_JUNIOR_IMG;
+              const isSelected = String(selectedKey) === String(opp.friendId);
+              return (
+                <button
+                  key={opp.friendId}
+                  type="button"
+                  className={`btn text-start p-2 px-3 rounded-3 border ${isSelected ? 'border-primary bg-primary-subtle' : 'bg-white'}`}
+                  onClick={() => onSelect(String(opp.friendId))}
+                >
+                  <div className="d-flex align-items-center justify-content-between gap-2">
+                    <div className="d-flex align-items-center gap-2 min-w-0">
+                      <img
+                        src={img}
+                        alt={opp.nickname}
+                        width="40"
+                        height="40"
+                        className="rounded-circle bg-light p-1"
+                        style={{ objectFit: 'contain', border: '1.5px dashed rgba(99,102,241,0.45)', opacity: 0.9 }}
+                      />
+                      <div className="min-w-0">
+                        <div className="fw-bold text-dark">
+                          <FriendCopyName nickname={opp.nickname} size={16} maxWidth={150} />
+                        </div>
+                        <div className="small text-muted text-truncate">{opp.hint}</div>
+                      </div>
+                    </div>
+                    <span className={`badge flex-shrink-0 ${tierBadgeClass(opp.tier)}`}>
+                      {opp.label}
+                    </span>
+                  </div>
+                </button>
+              );
+            })
+          ) : (
+            <div className="text-center small text-muted py-2 px-2 border rounded-3 bg-light">
+              {isLoggedIn ? (
+                <>
+                  Kết bạn để so tài với bản sao của bạn bè.{' '}
+                  <Link to="/friends" className="fw-semibold" onClick={onClose}>
+                    Mở mục Bạn bè →
+                  </Link>
+                </>
+              ) : (
+                'Đăng nhập và kết bạn để so tài với bản sao của bạn bè.'
+              )}
+            </div>
+          )}
+        </div>
+
+        {selectedOpp && (
+          <div className="small text-muted bg-light rounded-3 px-3 py-2 mb-2">
+            <strong>Gợi ý:</strong> {selectedOpp.hint}
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="btn btn-cowdi-primary w-100 py-2 fw-bold"
+          disabled={starting}
+          onClick={onStart}
+        >
+          {starting ? '⏳ Đang chuẩn bị...' : '🚀 Bắt đầu luyện tập'}
         </button>
       </div>
     </div>
@@ -285,22 +518,46 @@ function MiniGameResultCard({ matchResult, score, rounds, onRestart, onExit }) {
 
 export default function MiniGamePage() {
   useSEO(SEO_CONFIGS['/mini-games']);
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const preselectedFriendParam = searchParams.get('friend');
+
   const [game, setGame] = useState(null);
   const [gameKey, setGameKey] = useState(0);
+  const [pickerGameId, setPickerGameId] = useState(null);
+  const [opponents, setOpponents] = useState([]);
+  const [opponentsLoading, setOpponentsLoading] = useState(false);
+  const [selectedOpponentKey, setSelectedOpponentKey] = useState(() => (
+    preselectedFriendParam ? String(preselectedFriendParam) : 'cowdi_jr'
+  ));
+  const [startingMatch, setStartingMatch] = useState(false);
+  const [activeOpponent, setActiveOpponent] = useState({ mode: 'practice' });
+
   const { user, authFetch } = useAuth();
   const { petData, onQuizComplete } = usePet();
   const { userData, syncWallet, recordQuestionResult } = useUser();
   const [practiceRemaining, setPracticeRemaining] = useState(GAME_XP_DAILY_CAP);
+
   const gameRunSetRef = useRef(new Set());
-  const practiceMatchIdRef = useRef(null);
-  const practiceTurnRef = useRef(0);
-  const practiceTotalQRef = useRef(15);
+  const matchIdRef = useRef(null);
+  const matchSeedRef = useRef('local');
+  const matchStartMsRef = useRef(0);
+  const playerEventsRef = useRef([]);
+  const pendingEventsRef = useRef([]);
+  const copyScheduleRef = useRef([]);
+  const triggeredCopyEventsRef = useRef([]);
+  const copyIdxRef = useRef(0);
+  const copyTimerRef = useRef(null);
+  const flushTimerRef = useRef(null);
   const matchEndedRef = useRef(false);
   const matchScoreRef = useRef(0);
   const matchRoundsRef = useRef(0);
   const playerHpRef = useRef(100);
   const opponentHpRef = useRef(100);
   const matchEndTimerRef = useRef(null);
+  const battleAnimRef = useRef(null);
+  const stumbleTimerRef = useRef(null);
+
   const gameRules = useMemo(() => (
     getGroupOfPath(userData.activePath)?.rules
     || getGroup(userData.learnerGroup)?.rules
@@ -314,29 +571,44 @@ export default function MiniGamePage() {
   const [opponentHp, setOpponentHp] = useState(100);
   const [battleAnim, setBattleAnim] = useState(null);
   const [damagePopup, setDamagePopup] = useState(null);
-  const [matchResult, setMatchResult] = useState(null); // 'victory' | 'defeat' | null
+  const [copyStumble, setCopyStumble] = useState(false);
+  const [matchResult, setMatchResult] = useState(null); // 'victory' | 'defeat' | 'draw' | null
   const [matchScore, setMatchScore] = useState(0);      // số câu đúng
   const [matchRounds, setMatchRounds] = useState(0);    // tổng số câu
-  const battleAnimRef = useRef(null);
+  const [serverRewardMilk, setServerRewardMilk] = useState(null);
+  const [rewardLoading, setRewardLoading] = useState(false);
 
   const myPetInfo = useMemo(() => {
     const pet = petData?.collection?.[petData?.activePetId];
-    if (!pet) return { emoji: '🐮', speciesId: null, evolution: 0, name: 'Tôi' };
+    if (!pet) return { emoji: '🐮', speciesId: null, evolution: 0, name: 'Bạn' };
     const species = PET_REGISTRY[pet.speciesId];
     const evo = getEvolutionInfo(pet.speciesId, pet.evolution);
     return {
       emoji: evo?.emoji || species?.emoji || '🐮',
       speciesId: pet.speciesId,
       evolution: pet.evolution || 0,
-      name: pet.customName || evo?.name || species?.name || 'Tôi',
+      name: pet.customName || evo?.name || species?.name || 'Bạn',
     };
   }, [petData]);
 
   const myPetImg = useMemo(() => resolvePetImg(myPetInfo.speciesId, myPetInfo.evolution), [myPetInfo]);
 
+  const clearAllTimers = useCallback(() => {
+    clearTimeout(matchEndTimerRef.current);
+    clearTimeout(battleAnimRef.current);
+    clearTimeout(stumbleTimerRef.current);
+    clearInterval(copyTimerRef.current);
+    clearInterval(flushTimerRef.current);
+    copyTimerRef.current = null;
+    flushTimerRef.current = null;
+  }, []);
+
+  useEffect(() => () => clearAllTimers(), [clearAllTimers]);
+
+  // Tải hạn mức Sữa Luyện tập từ /api/minigame/status
   useEffect(() => {
     if (!user) return;
-    authFetch('/api/arena/practice-status')
+    authFetch('/api/minigame/status')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d && typeof d.remainingToday === 'number') {
@@ -346,129 +618,229 @@ export default function MiniGamePage() {
       .catch(() => {});
   }, [user, authFetch]);
 
-  function startPracticeServerMatch() {
-    practiceMatchIdRef.current = null;
-    practiceTurnRef.current = 0;
-    if (!user) return;
-    authFetch('/api/arena/match/start', {
-      method: 'POST',
-      body: JSON.stringify({
-        mode: 'practice',
-        petInstanceId: petData?.activePetId || null,
-      }),
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.matchId) {
-          practiceMatchIdRef.current = d.matchId;
-          practiceTotalQRef.current = Number(d.totalQuestions || 15);
+  // Tải danh sách đối thủ bạn bè khi mở tấm chọn đối thủ
+  const loadOpponents = useCallback(async (gId) => {
+    if (!user) {
+      setOpponents([]);
+      return;
+    }
+    setOpponentsLoading(true);
+    try {
+      const res = await authFetch(`/api/minigame/opponents?gameId=${encodeURIComponent(gId)}`);
+      if (res.ok) {
+        const data = await res.json();
+        const list = Array.isArray(data?.opponents) ? data.opponents : [];
+        setOpponents(list);
+        if (preselectedFriendParam && list.some((o) => String(o.friendId) === String(preselectedFriendParam))) {
+          setSelectedOpponentKey(String(preselectedFriendParam));
         }
-      })
-      .catch(() => {});
-  }
+      }
+    } catch {
+      setOpponents([]);
+    } finally {
+      setOpponentsLoading(false);
+    }
+  }, [user, authFetch, preselectedFriendParam]);
 
-  function resetBattle() {
-    clearTimeout(matchEndTimerRef.current);
+  // Gửi lô sự kiện lên server định kỳ
+  const flushEventsToServer = useCallback(async () => {
+    const mId = matchIdRef.current;
+    if (!user || !mId || pendingEventsRef.current.length === 0) return;
+    const batch = pendingEventsRef.current.splice(0, pendingEventsRef.current.length);
+    try {
+      await authFetch(`/api/minigame/${mId}/event`, {
+        method: 'POST',
+        body: JSON.stringify({ events: batch }),
+      });
+    } catch {
+      // Sẽ gửi bù trong /finish nếu cần
+    }
+  }, [user, authFetch]);
+
+  const applyRaceUpdate = useCallback((latestSide, latestCorrect, endAtMs) => {
+    const race = simulateRace({
+      playerEvents: playerEventsRef.current,
+      copyEvents: triggeredCopyEventsRef.current,
+      seed: matchSeedRef.current,
+    });
+    const lastStep = race.timeline[race.timeline.length - 1];
+    const dmg = lastStep?.dmg || 0;
+
+    playerHpRef.current = race.playerHp;
+    opponentHpRef.current = race.copyHp;
+    setPlayerHp(race.playerHp);
+    setOpponentHp(race.copyHp);
+
+    if (latestSide === 'copy' && !latestCorrect) {
+      clearTimeout(stumbleTimerRef.current);
+      setCopyStumble(true);
+      stumbleTimerRef.current = setTimeout(() => setCopyStumble(false), 650);
+    } else if (dmg > 0) {
+      clearTimeout(battleAnimRef.current);
+      const target = (latestSide === 'player' && latestCorrect) ? 'opponent' : 'mine';
+      setBattleAnim(target === 'opponent' ? 'attack-mine' : 'attack-opponent');
+      setDamagePopup({ target, amount: dmg, isCritical: false });
+      setTimeout(() => {
+        setBattleAnim(target === 'opponent' ? 'damage-opponent' : 'damage-mine');
+      }, 220);
+      battleAnimRef.current = setTimeout(() => {
+        setBattleAnim(null);
+        setDamagePopup(null);
+      }, 650);
+    }
+
+    if (race.copyHp <= 0 || race.playerHp <= 0) {
+      clearInterval(copyTimerRef.current);
+      copyTimerRef.current = null;
+      const outcome = race.winner === 'player' ? 'victory' : (race.winner === 'copy' ? 'defeat' : 'draw');
+      matchEndTimerRef.current = setTimeout(() => {
+        triggerMatchEnd(outcome, matchScoreRef.current, matchRoundsRef.current, endAtMs);
+      }, 700);
+    }
+  }, []);
+
+  // Khởi tạo ván chơi mới (Cowdi Jr. hoặc Bản sao bạn bè)
+  async function launchGameMatch(targetGameId, oppChoiceKey) {
+    clearAllTimers();
     gameRunSetRef.current = new Set();
     matchEndedRef.current = false;
     matchScoreRef.current = 0;
     matchRoundsRef.current = 0;
     playerHpRef.current = 100;
     opponentHpRef.current = 100;
+    playerEventsRef.current = [];
+    pendingEventsRef.current = [];
+    copyScheduleRef.current = [];
+    triggeredCopyEventsRef.current = [];
+    copyIdxRef.current = 0;
+    matchIdRef.current = null;
+    matchSeedRef.current = `local_${Date.now()}`;
+
     setPlayerHp(100);
     setOpponentHp(100);
     setBattleAnim(null);
     setDamagePopup(null);
+    setCopyStumble(false);
     setMatchResult(null);
     setMatchScore(0);
     setMatchRounds(0);
+    setServerRewardMilk(null);
+    setRewardLoading(false);
+
+    const isFriendCopy = Boolean(user && oppChoiceKey && oppChoiceKey !== 'cowdi_jr');
+    let nextOpponent = { mode: 'practice' };
+
+    if (user) {
+      setStartingMatch(true);
+      try {
+        const res = await authFetch('/api/minigame/start', {
+          method: 'POST',
+          body: JSON.stringify({
+            mode: isFriendCopy ? 'friend_copy' : 'practice',
+            gameId: targetGameId,
+            friendId: isFriendCopy ? Number(oppChoiceKey) : undefined,
+            petInstanceId: petData?.activePetId || null,
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          matchIdRef.current = data.matchId || null;
+          matchSeedRef.current = data.seed || matchSeedRef.current;
+          copyScheduleRef.current = Array.isArray(data.copyEvents) ? data.copyEvents : [];
+          if (data.mode === 'friend_copy' && data.copy) {
+            nextOpponent = { mode: 'friend_copy', ...data.copy };
+          }
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          if (isFriendCopy) {
+            showToast(errData.messageVi || 'Không thể bắt đầu với bản sao bạn bè, hãy thử lại sau giây lát.', 'warning');
+            setStartingMatch(false);
+            return;
+          }
+        }
+      } catch {
+        if (isFriendCopy) {
+          showToast('Kết nối tạm gián đoạn, vui lòng thử lại.', 'warning');
+          setStartingMatch(false);
+          return;
+        }
+      } finally {
+        setStartingMatch(false);
+      }
+    }
+
+    setActiveOpponent(nextOpponent);
+    setPickerGameId(null);
+    setGame(targetGameId);
     setGameKey((k) => k + 1);
-    startPracticeServerMatch();
+    matchStartMsRef.current = Date.now();
+
+    if (preselectedFriendParam) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('friend');
+      setSearchParams(nextParams, { replace: true });
+    }
+
+    // Gom lô sự kiện người chơi mỗi 1.5s
+    if (user && matchIdRef.current) {
+      flushTimerRef.current = setInterval(() => {
+        flushEventsToServer();
+      }, 1500);
+    }
+
+    // Chạy đồng hồ song song cho lịch sự kiện của Bản sao
+    if (nextOpponent.mode === 'friend_copy' && copyScheduleRef.current.length > 0) {
+      copyTimerRef.current = setInterval(() => {
+        if (matchEndedRef.current) return;
+        const elapsed = Date.now() - matchStartMsRef.current;
+        while (
+          copyIdxRef.current < copyScheduleRef.current.length &&
+          copyScheduleRef.current[copyIdxRef.current].atMs <= elapsed
+        ) {
+          const ev = copyScheduleRef.current[copyIdxRef.current];
+          copyIdxRef.current += 1;
+          triggeredCopyEventsRef.current.push(ev);
+          applyRaceUpdate('copy', Boolean(ev.correct), elapsed);
+          if (playerHpRef.current <= 0 || opponentHpRef.current <= 0) break;
+        }
+      }, 120);
+    }
   }
 
-  function sendPracticeTurn(choiceIdx) {
-    const mId = practiceMatchIdRef.current;
-    const qIdx = practiceTurnRef.current;
-    if (!user || !mId || qIdx >= practiceTotalQRef.current) return;
-    practiceTurnRef.current = qIdx + 1;
-    authFetch(`/api/arena/match/${mId}/answer`, {
-      method: 'POST',
-      body: JSON.stringify({ questionIndex: qIdx, choice: choiceIdx }),
-    }).catch(() => {});
-  }
-
-  function handleCorrect(targetWord) {
+  function handlePlayerEvent(correct, targetWord) {
     if (matchResult || matchEndedRef.current) return;
     if (targetWord) {
-      recordQuestionResult({ targetWords: [normalizeWordId(targetWord)] }, true, gameRunSetRef.current, gameRules);
+      recordQuestionResult({ targetWords: [normalizeWordId(targetWord)] }, correct, gameRunSetRef.current, gameRules);
     }
-    sendPracticeTurn(0);
-    clearTimeout(battleAnimRef.current);
-    setBattleAnim('attack-mine');
-    const nextScore = matchScoreRef.current + 1;
+    const atMs = Math.max(0, Date.now() - matchStartMsRef.current);
+    const ev = { atMs, correct };
+    playerEventsRef.current.push(ev);
+    pendingEventsRef.current.push(ev);
+
+    const nextScore = matchScoreRef.current + (correct ? 1 : 0);
     const nextRounds = matchRoundsRef.current + 1;
     matchScoreRef.current = nextScore;
     matchRoundsRef.current = nextRounds;
     setMatchScore(nextScore);
     setMatchRounds(nextRounds);
 
-    const dmg = Math.floor(Math.random() * 5) + 16; // 16-20 dmg
-    setDamagePopup({ target: 'opponent', amount: dmg, isCritical: false });
+    applyRaceUpdate('player', correct, atMs);
+  }
 
-    setTimeout(() => {
-      setBattleAnim('damage-opponent');
-    }, 250);
-
-    battleAnimRef.current = setTimeout(() => {
-      setBattleAnim(null);
-      setDamagePopup(null);
-    }, 700);
-
-    const nextHp = Math.max(0, opponentHpRef.current - dmg);
-    opponentHpRef.current = nextHp;
-    setOpponentHp(nextHp);
-    if (nextHp <= 0) {
-      matchEndTimerRef.current = setTimeout(() => triggerMatchEnd('victory', nextScore, nextRounds), 750);
-    }
+  function handleCorrect(targetWord) {
+    handlePlayerEvent(true, targetWord);
   }
 
   function handleWrong(targetWord) {
-    if (matchResult || matchEndedRef.current) return;
-    if (targetWord) {
-      recordQuestionResult({ targetWords: [normalizeWordId(targetWord)] }, false, gameRunSetRef.current, gameRules);
-    }
-    sendPracticeTurn(-1);
-    clearTimeout(battleAnimRef.current);
-    setBattleAnim('attack-opponent');
-    const nextScore = matchScoreRef.current;
-    const nextRounds = matchRoundsRef.current + 1;
-    matchRoundsRef.current = nextRounds;
-    setMatchRounds(nextRounds);
-
-    const dmg = Math.floor(Math.random() * 5) + 16; // 16-20 dmg
-    setDamagePopup({ target: 'mine', amount: dmg, isCritical: false });
-
-    setTimeout(() => {
-      setBattleAnim('damage-mine');
-    }, 250);
-
-    battleAnimRef.current = setTimeout(() => {
-      setBattleAnim(null);
-      setDamagePopup(null);
-    }, 700);
-
-    const nextHp = Math.max(0, playerHpRef.current - dmg);
-    playerHpRef.current = nextHp;
-    setPlayerHp(nextHp);
-    if (nextHp <= 0) {
-      matchEndTimerRef.current = setTimeout(() => triggerMatchEnd('defeat', nextScore, nextRounds), 750);
-    }
+    handlePlayerEvent(false, targetWord);
   }
 
-  async function triggerMatchEnd(result, finalScore, finalRounds) {
+  async function triggerMatchEnd(result, finalScore, finalRounds, endAtMs) {
     if (matchEndedRef.current) return;
     matchEndedRef.current = true;
+    clearAllTimers();
     setMatchResult(result);
+
     if (result === 'victory') {
       play('perfect');
       onQuizComplete('vocab', finalScore, finalRounds);
@@ -476,48 +848,77 @@ export default function MiniGamePage() {
       play('wrong');
     }
 
-    const mId = practiceMatchIdRef.current;
+    const mId = matchIdRef.current;
     if (user && mId) {
+      setRewardLoading(true);
+      const remainingBatch = pendingEventsRef.current.splice(0, pendingEventsRef.current.length);
       try {
-        const res = await authFetch(`/api/arena/match/${mId}/finish`, { method: 'POST' });
+        const res = await authFetch(`/api/minigame/${mId}/finish`, {
+          method: 'POST',
+          body: JSON.stringify({
+            endAtMs: endAtMs ?? Math.max(0, Date.now() - matchStartMsRef.current),
+            events: remainingBatch.length > 0 ? remainingBatch : undefined,
+          }),
+        });
         if (res.ok) {
           const data = await res.json();
+          const serverOutcome = data.winner === 'player' ? 'victory' : (data.winner === 'copy' ? 'defeat' : 'draw');
+          setMatchResult(serverOutcome);
+          if (typeof data.playerHp === 'number') setPlayerHp(data.playerHp);
+          if (typeof data.copyHp === 'number') setOpponentHp(data.copyHp);
           if (data.wallet && typeof syncWallet === 'function') syncWallet(data.wallet);
           if (typeof data.practiceDailyRemaining === 'number') {
             setPracticeRemaining(data.practiceDailyRemaining);
           }
           const earned = Number(data.rewardMilk || 0);
+          setServerRewardMilk(earned);
+          setRewardLoading(false);
           showToast(
             earned > 0
-              ? (result === 'victory' ? `🏆 HẠ GỤC ĐỐI THỦ! +${earned} 🥛` : `+${earned} 🥛 Sữa Luyện tập!`)
-              : (result === 'victory' ? '🏆 HẠ GỤC ĐỐI THỦ! (Đã đạt trần 120 Sữa/ngày)' : '💔 Bạn đã bị hạ gục!'),
-            result === 'victory' ? 'success' : 'info'
+              ? (serverOutcome === 'victory' ? `🏆 Hoàn thành xuất sắc! +${earned} 🥛` : `+${earned} 🥛 Sữa Luyện tập!`)
+              : (serverOutcome === 'victory' ? '🏆 Hoàn thành xuất sắc! (Đã đạt trần Sữa hôm nay)' : 'Chưa vượt qua — thử lại nhé!'),
+            serverOutcome === 'victory' ? 'success' : 'info'
           );
           return;
         }
       } catch {
         // fallback toast below
+      } finally {
+        setRewardLoading(false);
       }
     }
-    showToast(result === 'victory' ? '🏆 HẠ GỤC ĐỐI THỦ!' : '💔 Bạn đã bị hạ gục!', result === 'victory' ? 'success' : 'info');
+    setServerRewardMilk(0);
+    showToast(result === 'victory' ? '🏆 Hoàn thành xuất sắc!' : 'Chưa vượt qua — thử lại nhé!', result === 'victory' ? 'success' : 'info');
   }
 
-  function startGame(id) {
-    resetBattle();
-    setGame(id);
+  function openOpponentPicker(id) {
+    setPickerGameId(id);
+    loadOpponents(id);
   }
+
+  const pickerGameMeta = useMemo(
+    () => GAMES.find((g) => g.id === pickerGameId) || null,
+    [pickerGameId]
+  );
 
   if (!game) {
     return (
       <div className="fade-in">
         <div className="text-center mb-4">
           <h2 className="fw-bold"><Icon name="gamepad" size={32} /> Mini Games</h2>
-          <p className="text-muted">Chơi game vui mà vẫn học tiếng Anh!</p>
-          <div className="d-inline-flex align-items-center gap-2 book-slip" style={{ fontSize: '.9rem' }}>
-            <Icon name="star" size={18} />
-            <span>Sữa Luyện tập hôm nay: <b>{GAME_XP_DAILY_CAP - practiceRemaining}/{GAME_XP_DAILY_CAP}</b></span>
-            <div className="book-bar" style={{ width: 90 }}><i style={{ width: `${Math.round(((GAME_XP_DAILY_CAP - practiceRemaining) / GAME_XP_DAILY_CAP) * 100)}%` }} /></div>
-            {practiceRemaining === 0 && <small className="text-muted">— hết trần hôm nay, quay lại ngày mai nhé!</small>}
+          <p className="text-muted">Ôn từ vựng và luyện phản xạ tiếng Anh mỗi ngày cùng Cowdi Jr. hoặc bản sao của bạn bè!</p>
+          {preselectedFriendParam && (
+            <div className="alert alert-primary py-2 px-3 d-inline-block small mb-2">
+              Đã chọn sẵn bạn bè — hãy bấm vào một mini game bên dưới để bắt đầu!
+            </div>
+          )}
+          <div>
+            <div className="d-inline-flex align-items-center gap-2 book-slip" style={{ fontSize: '.9rem' }}>
+              <Icon name="star" size={18} />
+              <span>Sữa Luyện tập hôm nay: <b>{GAME_XP_DAILY_CAP - practiceRemaining}/{GAME_XP_DAILY_CAP}</b></span>
+              <div className="book-bar" style={{ width: 90 }}><i style={{ width: `${Math.round(((GAME_XP_DAILY_CAP - practiceRemaining) / GAME_XP_DAILY_CAP) * 100)}%` }} /></div>
+              {practiceRemaining === 0 && <small className="text-muted">— hết trần hôm nay, quay lại ngày mai nhé!</small>}
+            </div>
           </div>
         </div>
         <div className="topic-cards-grid" style={{ maxWidth: 780, margin: '0 auto' }}>
@@ -530,10 +931,10 @@ export default function MiniGamePage() {
                 '--card-border': g.border,
                 '--card-banner': g.banner,
               }}
-              onClick={() => startGame(g.id)}
+              onClick={() => openOpponentPicker(g.id)}
               role="button"
               tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') startGame(g.id); }}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') openOpponentPicker(g.id); }}
             >
               {/* Inner Illustration Frame with Glass Reflection */}
               <div className="topic-card-frame">
@@ -552,7 +953,7 @@ export default function MiniGamePage() {
                 <span className="topic-card-banner-decor">◆</span>
               </div>
 
-              {/* Bottom Footer matching Image 1 */}
+              {/* Bottom Footer */}
               <div className="topic-card-footer">
                 <div className="topic-card-footer-left">
                   <span className="topic-card-vi">{g.title}</span>
@@ -561,32 +962,57 @@ export default function MiniGamePage() {
                   </span>
                 </div>
                 <div className="topic-card-footer-right">
-                  <span className="topic-card-count">+XP</span>
+                  <span className="topic-card-count">+🥛</span>
                 </div>
               </div>
             </div>
           ))}
         </div>
+
+        <OpponentPickerSheet
+          gameMeta={pickerGameMeta}
+          opponents={opponents}
+          loading={opponentsLoading}
+          selectedKey={selectedOpponentKey}
+          onSelect={setSelectedOpponentKey}
+          onStart={() => launchGameMatch(pickerGameId, selectedOpponentKey)}
+          onClose={() => setPickerGameId(null)}
+          starting={startingMatch}
+          isLoggedIn={Boolean(user)}
+        />
       </div>
     );
   }
 
-  // (Pet Word Run / TyperShark đã có trang riêng tại /typing)
-
   return (
     <div className="fade-in">
-      <button className="btn btn-outline-secondary btn-sm mb-3" onClick={() => setGame(null)}>
-        ← Quay lại
-      </button>
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <button
+          className="btn btn-outline-secondary btn-sm"
+          onClick={() => {
+            clearAllTimers();
+            setGame(null);
+          }}
+        >
+          ← Quay lại
+        </button>
+        {activeOpponent?.mode === 'friend_copy' && activeOpponent.label && (
+          <span className={`badge ${tierBadgeClass(activeOpponent.tier)}`}>
+            {activeOpponent.label}
+          </span>
+        )}
+      </div>
 
       <MiniGameArena
         playerHp={playerHp}
         opponentHp={opponentHp}
         battleAnim={battleAnim}
         damagePopup={damagePopup}
+        copyStumble={copyStumble}
         myPetImg={myPetImg}
         myPetEmoji={myPetInfo.emoji}
         myPetName={myPetInfo.name}
+        opponent={activeOpponent}
       />
 
       {matchResult ? (
@@ -594,8 +1020,20 @@ export default function MiniGamePage() {
           matchResult={matchResult}
           score={matchScore}
           rounds={matchRounds}
-          onRestart={resetBattle}
-          onExit={() => setGame(null)}
+          rewardMilk={serverRewardMilk}
+          rewardLoading={rewardLoading}
+          opponent={activeOpponent}
+          onRestart={() => launchGameMatch(
+            game,
+            activeOpponent?.mode === 'friend_copy' ? String(activeOpponent.friendId) : 'cowdi_jr'
+          )}
+          onChangeOpponent={() => {
+            const currentGame = game;
+            clearAllTimers();
+            setGame(null);
+            openOpponentPicker(currentGame);
+          }}
+          onContinueLearning={() => navigate('/learning-path')}
         />
       ) : (
         <>
@@ -1124,7 +1562,7 @@ function SpeedMatchGame({ onCorrect, onWrong }) {
         <div className="fs-1 mb-3 emoji-big"><Icon name="bolt" size={44} /></div>
         <h4 className="fw-bold">Tốc độ ánh sáng</h4>
         <p className="text-muted mb-1">Từ tiếng Anh hiện lên — chọn <strong>nghĩa đúng</strong> trong 4 đáp án.</p>
-        <p className="text-muted">Mỗi câu có <strong>5 giây</strong>. Đấu sinh tử tới khi K.O!</p>
+        <p className="text-muted">Mỗi câu có <strong>5 giây</strong>. Trả lời nhanh và chính xác để vượt qua thử thách!</p>
         <button className="btn btn-cowdi-primary btn-lg" onClick={startGame}><Icon name="rocket" size={20} /> Bắt đầu!</button>
       </div>
     );

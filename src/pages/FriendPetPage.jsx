@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useFeature } from '../hooks/useFeature';
 import { PET_REGISTRY, getEvolutionInfo, ELEMENT_COLORS } from '../data/pets';
 import { COSMETIC_MAP } from '../../shared/cosmetics-data';
 import { getPathById } from '../data/path';
@@ -21,6 +22,7 @@ export default function FriendPetPage() {
   const { userId } = useParams();
   const navigate = useNavigate();
   const { user, token, authFetch } = useAuth();
+  const canUsePvp = useFeature('pvp');
 
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState(null);
@@ -197,21 +199,37 @@ export default function FriendPetPage() {
         </div>
       </div>
 
-      {/* FR-VIS-02 & FR-VIS-03: Thách đấu bạn bè (không tính LP) */}
+      {/* So tài Mini Games, Đấu Bản sao số (và Thách đấu trực tiếp chỉ dành cho Staff khi khóa PvP) */}
       <div className="card border-0 shadow-sm rounded-4 p-3">
         <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap">
           <div>
-            <div className="fw-bold">⚔️ Thách đấu giao hữu với {profile.nickname}</div>
+            <div className="fw-bold">🎮 So tài cùng bản sao của {profile.nickname}</div>
             <div className="text-muted small">
-              Dùng bộ câu hỏi Duel — trận bạn bè không cộng/trừ điểm xếp hạng (LP).
+              Luyện phản xạ Mini Games hoặc đấu với Bản sao số ngay cả khi bạn bè đang ngoại tuyến.
             </div>
           </div>
-          <button
-            className="btn btn-cowdi-primary"
-            onClick={() => navigate(`/duel?opponentId=${profile.userId}&opponentNick=${encodeURIComponent(profile.nickname)}`)}
-          >
-            ⚔️ Thách đấu
-          </button>
+          <div className="d-flex gap-2 flex-wrap">
+            <button
+              className="btn btn-cowdi-primary fw-semibold"
+              onClick={() => navigate(`/mini-games?friend=${profile.userId}`)}
+            >
+              🎮 So tài trong Mini Games
+            </button>
+            <button
+              className="btn btn-outline-primary fw-semibold"
+              onClick={() => navigate(`/duel?friendTwin=${profile.userId}`)}
+            >
+              🤖 Đấu Bản sao số
+            </button>
+            {canUsePvp && (
+              <button
+                className="btn btn-outline-secondary"
+                onClick={() => navigate(`/duel?opponentId=${profile.userId}&opponentNick=${encodeURIComponent(profile.nickname)}`)}
+              >
+                ⚔️ Thách đấu <span className="badge bg-dark ms-1" style={{ fontSize: '0.68rem' }}>Staff</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

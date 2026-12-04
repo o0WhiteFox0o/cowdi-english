@@ -45,7 +45,7 @@ const NOT_ELIGIBLE_MESSAGE = 'Quà pet khởi đầu chỉ dành cho tài khoả
 
 async function loadSenderDisplayName(userId, db) {
   const [[user]] = await db.execute(
-    `SELECT u.nickname, u.display_name, up.nickname AS progress_nickname, up.pet_data
+    `SELECT u.nickname, up.nickname AS progress_nickname, up.pet_data
        FROM users u
        LEFT JOIN user_progress up ON up.user_id = u.id
       WHERE u.id = ?`,
@@ -55,7 +55,6 @@ async function loadSenderDisplayName(userId, db) {
     petData: user?.pet_data,
     userNickname: user?.nickname,
     progressNickname: user?.progress_nickname,
-    displayName: user?.display_name,
   });
 }
 

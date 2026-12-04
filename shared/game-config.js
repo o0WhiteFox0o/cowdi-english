@@ -83,7 +83,7 @@ export const LEDGER_REASONS = deepFreeze([
   'shop_freeze', 'shop_return_ticket', 'contract_deposit', 'contract_payout', 'shop_clock', 'clock_bonus',
   'invite_activated', 'invite_welcome', 'invite_milestone',
   'gacha_ticket_purchase', 'gacha_pull', 'starter_pull', 'gacha_duplicate', 'gift_card_expired',
-  'weekly_quest', 'path_complete',
+  'weekly_quest', 'path_complete', 'arena_boss',
 ]);
 
 // ---------- Bạn bè & Thưởng mời bạn (SRS-FRIENDS v1.1, BR-01..BR-07) ----------
@@ -464,6 +464,82 @@ export const ARENA_CONFIG = deepFreeze({
     platinum: 0.75,
     diamond:  0.80,
     master:   0.85,
+  },
+  // Ẩn UI Ghép cặp cũ trên /duel (không xoá code/route/socket để có thể bật lại khi cần)
+  SHOW_MATCHMAKING_UI: false,
+  // Bảng Đấu Bản sao số 3 Đối thủ (kiểu OMG3Q — PROC-ARENA-CHALLENGE-BOARD v1.0)
+  CHALLENGE_BOARD: {
+    SOURCE: 'database',             // 'database': lấy 3 đối thủ ngẫu nhiên từ CSDL (bù AI nếu thiếu); 'digital_twin_ai': 100% AI
+    SLOTS: 3,
+    DAILY_REFRESH_LIMIT: 5,         // Tối đa 5 lượt làm mới tích trữ
+    REFRESH_REGEN_MINUTES: 30,      // Tự hồi +1 lượt làm mới mỗi 30 phút
+    LP_WINDOW: 150,
+    LP_WINDOW_FALLBACK: 300,
+    MAX_STAGE_DIFF: 1,
+    CANDIDATE_POOL_LIMIT: 60,
+    AUTO_REFRESH_AFTER_MATCH: true, // Q2: Đấu xong tự làm mới miễn phí, không trừ 5 lượt/ngày
+    REWARD_MODE: 'bot',             // Q1: 'bot' (50%) hoặc 'ranked' (100%)
+  },
+  // Đánh Boss Nguyên tố theo Mốc Sát thương 30% / 60% / 100% (Cách B — 0 vé · 0 LP)
+  BOSS: {
+    DAILY_SCHEDULE: [
+      { dayOfWeek: 0, bossId: 'boss_sun_light',   speciesId: 'prisma', element: 'light',   counterElement: 'dark',    nameVi: 'Prisma Tinh Tú' },
+      { dayOfWeek: 1, bossId: 'boss_mon_fire',    speciesId: 'draco',  element: 'fire',    counterElement: 'water',   nameVi: 'Draco Bạo Lửa' },
+      { dayOfWeek: 2, bossId: 'boss_tue_water',   speciesId: 'flippy', element: 'water',   counterElement: 'earth',   nameVi: 'Flippy Đại Dương' },
+      { dayOfWeek: 3, bossId: 'boss_wed_wood',    speciesId: 'leafy',  element: 'wood',    counterElement: 'metal',   nameVi: 'Leafy Cổ Thụ' },
+      { dayOfWeek: 4, bossId: 'boss_thu_metal',   speciesId: 'leo',    element: 'metal',   counterElement: 'fire',    nameVi: 'Leo Hoàng Kim' },
+      { dayOfWeek: 5, bossId: 'boss_fri_thunder', speciesId: 'storm',  element: 'thunder', counterElement: 'wind',    nameVi: 'Storm Lôi Thần' },
+      { dayOfWeek: 6, bossId: 'boss_sat_dark',    speciesId: 'shadow', element: 'dark',    counterElement: 'light',   nameVi: 'Shadow Hắc Ám' },
+    ],
+    TIERS: {
+      normal: {
+        id: 'normal',
+        labelVi: 'Thường',
+        badgeIcon: '🟢',
+        recommendedVi: 'Người mới (pet C1–C2)',
+        evolution: 1,
+        maxHp: 160,
+        accuracy: 0.55,
+        milestones: [
+          { pct: 30,  milk: 5,  shards: 0 },
+          { pct: 60,  milk: 10, shards: 0 },
+          { pct: 100, milk: 15, shards: 0 },
+        ],
+      },
+      elite: {
+        id: 'elite',
+        labelVi: 'Tinh Anh',
+        badgeIcon: '🟠',
+        recommendedVi: 'Trung bình (pet C3–C4)',
+        evolution: 3,
+        maxHp: 300,
+        accuracy: 0.70,
+        milestones: [
+          { pct: 30,  milk: 10, shards: 0 },
+          { pct: 60,  milk: 18, shards: 0 },
+          { pct: 100, milk: 25, shards: 1 },
+        ],
+      },
+      legendary: {
+        id: 'legendary',
+        labelVi: 'Huyền Thoại',
+        badgeIcon: '🔴',
+        recommendedVi: 'Cao thủ (pet C4–C5)',
+        evolution: 4,
+        maxHp: 460,
+        accuracy: 0.82,
+        milestones: [
+          { pct: 30,  milk: 15, shards: 0 },
+          { pct: 60,  milk: 25, shards: 1 },
+          { pct: 100, milk: 40, shards: 2 },
+        ],
+      },
+    },
+    EXHAUSTED_DAMAGE_MULT: 0.70,
+    STOP_ON_BOSS_DEFEAT: true,
+    STOP_ON_PLAYER_DEFEAT: true,
+    MAX_DAILY_MILK: 40,
+    MAX_DAILY_SHARDS: 2,
   },
 });
 
@@ -917,5 +993,35 @@ export function isPetImageComplete(petOrId) {
   }
   return true;
 }
+
+// ---------- Mini Games: So tài với Bản sao bạn bè (Friend Copy) ----------
+export const MINIGAME_COPY = deepFreeze({
+  CEFR_WEIGHT: { A1: 1, A2: 1.5, B1: 2.25, B2: 3.4, C1: 5, C2: 7.5 },
+  SMOOTHING: 10,
+  PRESSURE: 2,                 // GAMMA — độ áp lực khi bạn bè học nhiều hơn
+  P_MIN: 0.05,
+  P_MAX: 0.95,
+  SPEED_COUPLING: 1,
+  NOISE: 0.3,
+  SIM_RUNS: 300,
+  RECENT_RUNS: 5,
+  MIN_EVENT_GAP_MS: 300,
+  MIN_WIN_DURATION_MS: 3000,
+  MAX_EVENTS_PER_MATCH: 200,
+  MAX_MATCH_DURATION_MS: 180000,
+  START_RATE_WINDOW_MS: 5000,
+  PROFILE_CACHE_TTL_MS: 600000,
+  FRIEND_LIST_MAX: 100,
+  // TODO: Sonny chỉnh lại tốc độ/tỉ lệ đúng mặc định theo telemetry thực tế từng game
+  DEFAULTS: {
+    'word-catch': { p: 0.72, t: 4200 },
+    'sentence-puzzle': { p: 0.68, t: 9000 },
+    'memory-match': { p: 0.62, t: 3800 },
+    'spelling-bee': { p: 0.65, t: 7500 },
+    'speed-match': { p: 0.76, t: 2500 },
+    'word-scramble': { p: 0.68, t: 6000 },
+  },
+});
+
 
 

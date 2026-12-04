@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (PO) |
-| Cập nhật gần nhất | 2026-11-30 · Sonny + Antigravity — bổ sung bộ tài liệu Giọng văn Mùa 2 v1.1 + Kịch bản Mùa 2 v2.0 + ERD v2.2 (`npc_cast`) + Prompt áp gói |
+| Cập nhật gần nhất | 2026-12-04 · Trần Trọng Phúc + Antigravity — bổ sung `PROC-ARENA-CHALLENGE-BOARD-v1.0.md` & `PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md` (Đấu trường 3 đối thủ OMG3Q & Đánh Boss mốc sát thương) |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) |
 
 > - Mỗi file tài liệu = 1 dòng. Tạo / đổi tên / đổi phiên bản / đổi trạng thái → **sửa dòng tương ứng trong cùng commit**.
@@ -43,6 +43,7 @@
 | SCMP | **Quản lý cấu hình: nhánh Git, SemVer, luật MySQL 5.6+, sao lưu** | [SCMP-COWDI-v1.0.md](../01-project-management/SCMP-COWDI-v1.0.md) | OPS | 1.0 | Approved | SCMP-COWDI-v0.1.md |
 | PROC | Quy trình & thứ tự 9 giai đoạn triển khai Kinh tế v2 | [PROC-ECONOMY-V2-ROLLOUT.md](../01-project-management/PROC-ECONOMY-V2-ROLLOUT.md) | ECONOMY | sống | Approved | QUY-TRINH-TRIEN-KHAI-KINH-TE-V2.md |
 | PROMPT | Cách giao việc Kinh tế v2 cho Claude Code & Antigravity | [PROMPT-ECONOMY-V2-CLAUDE-CODE.md](../01-project-management/PROMPT-ECONOMY-V2-CLAUDE-CODE.md) | ECONOMY | sống | Approved | PROMPT-CLAUDE-CODE-KINH-TE-V2.md |
+| PROMPT | **Lệnh giao Antigravity triển khai Sảnh Đấu trường 3 Đối thủ (OMG3Q) & Đánh Boss mốc sát thương** | [PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md](../01-project-management/PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md) | ARENA | 1.0 | Approved | (mới 2026-12-04) |
 | SPMP | **Kế hoạch Lộ trình 3 nhóm & Chuẩn nội dung v2** | [SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md](../01-project-management/SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md) | PATH, LESSON | 1.0 | Approved | — |
 | SPMP | Kế hoạch Kinh tế & Nuôi pet bản đầu | [SPMP-ECONOMY-PET-v1.0.md](../01-project-management/SPMP-ECONOMY-PET-v1.0.md) | ECONOMY | 1.0 | Superseded một phần bởi SDD-ECONOMY-BATTLE-v2.1 | IMPLEMENT-COWDI-PLAN-V1.0.md |
 | STRAT | Chiến lược tăng người dùng qua chia sẻ | [STRAT-GROWTH-v1.0.md](../01-project-management/STRAT-GROWTH-v1.0.md) | FRIENDS | 1.0 | Approved | GROWTH-STRATEGY-2026-05.md |
@@ -54,9 +55,11 @@
 |---|---|---|---|---|---|---|
 | SRS | Yêu cầu phần mềm toàn hệ thống (bản Word) | [SRS-COWDI-v1.0.docx](../02-requirements/SRS-COWDI-v1.0.docx) | COWDI | 1.0 | Approved | Cowdi_SRS_v1.0.docx |
 | SRS | **Yêu cầu bài học 3 cấp (Starter / Intermediate / Exam)** | [SRS-LESSON-3-LEVELS-v1.0.md](../02-requirements/SRS-LESSON-3-LEVELS-v1.0.md) | LESSON, PATH | 1.0 | Approved | LESSON-REQUIREMENTS-3-LEVELS.md |
-| SRS | **Luật thi đấu Đấu trường PvP** | [SRS-ARENA-PVP-RULES-v1.0.md](../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) | ARENA | 1.0 | Approved | — |
-| PROC | Quy trình nghiệp vụ triển khai Đấu trường PvP | [PROC-ARENA-PVP-WORKFLOW-v1.0.md](../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md) | ARENA | 1.0 | Approved | — |
-| SRS | **Yêu cầu Bạn bè & Thưởng mời bạn** (OG, QR, chống gian lận, thăm pet, lộ trình) | [SRS-FRIENDS-v1.1.md](../02-requirements/SRS-FRIENDS-v1.1.md) | FRIENDS | 1.1.1 | Approved (đã triển khai) | 04-design/SRS-FRIENDS-v1.1.md |
+| SRS | **Luật thi đấu Đấu trường PvP** (cập nhật Bản sao số bạn bè 2026-12-03) | [SRS-ARENA-PVP-RULES-v1.0.md](../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) | ARENA | 1.0.1 | Review | — |
+| PROC | Quy trình nghiệp vụ triển khai Đấu trường PvP (cập nhật Bản sao số bạn bè 2026-12-03) | [PROC-ARENA-PVP-WORKFLOW-v1.0.md](../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md) | ARENA | 1.0.1 | Review | — |
+| PROC | **Kiểm toán & quy trình ghép cặp Đấu trường (2 tầng Bản sao số bạn bè + Ghost Bot)** | [PROC-ARENA-MATCHMAKING-v1.1.md](../02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md) | ARENA | 1.1.1 | Review | — |
+| PROC | **Quy trình Sảnh Đấu trường mới: Chọn 3 Đối thủ (OMG3Q, 5 làm mới/ngày) & Đánh Boss theo mốc sát thương 30/60/100%** | [PROC-ARENA-CHALLENGE-BOARD-v1.0.md](../02-requirements/PROC-ARENA-CHALLENGE-BOARD-v1.0.md) | ARENA | 1.0 | Approved | Đã triển khai 2026-12-04 |
+| SRS | **Yêu cầu Bạn bè & Thưởng mời bạn** (OG, QR, chống gian lận, thăm pet, lộ trình, Bản sao số bạn bè) | [SRS-FRIENDS-v1.1.md](../02-requirements/SRS-FRIENDS-v1.1.md) | FRIENDS | 1.1.2 | Approved + cập nhật `FR-VIS-04` | 04-design/SRS-FRIENDS-v1.1.md |
 | RTM | **Ma trận truy vết: yêu cầu → thiết kế → code → test** | [RTM-COWDI.md](../02-requirements/RTM-COWDI.md) | COWDI | sống | Approved | TRACEABILITY-MATRIX.md |
 
 ## 03 — Kiến trúc (ISO/IEC/IEEE 42010)
@@ -129,6 +132,8 @@
 | PROMPT | Gói giao việc cho AI: Kịch bản Mùa 2 | [screen-system/PROMPT-STORY-S2-INTRO.md](../05-implementation/screen-system/PROMPT-STORY-S2-INTRO.md) | STORY | 1.0 | Approved | GEMINI-STORY-INTRO-S2.md |
 | PROMPT | Gói giao việc cho AI: Story dự phòng khi bài chưa có story | [screen-system/PROMPT-STORY-FALLBACK.md](../05-implementation/screen-system/PROMPT-STORY-FALLBACK.md) | STORY | 1.0 | Approved | GEMINI-STORY-FALLBACK.md |
 | PROMPT | **Gói giao việc cho AI: Áp bản vá Giọng văn Mùa 2 v1.1 + Dàn NPC động (`npc_cast`)** | [screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md](../05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md) | STORY | 1.0 | Approved | GEMINI-APPLY-STORY-NPC.md |
+| STD | **Chuẩn bảo mật chặt cho gói Phát hành an toàn (10 luật AppSec & PDPL)** | [safe-release/STD-OPS-SAFE-RELEASE-SECURITY-v1.2.md](../05-implementation/safe-release/STD-OPS-SAFE-RELEASE-SECURITY-v1.2.md) | OPS, PLATFORM, ARENA, FRIENDS | 1.2 | Review | (mới 2026-12-03) |
+| PROMPT | **Gói Phát hành an toàn (EdTech): Staff Gate, Bản sao Mini Game, Điểm Chăm, PDPL 2025** | [safe-release/README.md](../05-implementation/safe-release/README.md) · [Staff Gate](../05-implementation/safe-release/PROMPT-PLATFORM-STAFF-GATE-v1.1.md) · [Friend Copy](../05-implementation/safe-release/PROMPT-ARENA-MINIGAME-FRIEND-COPY-v1.1.md) · [Quarter Points](../05-implementation/safe-release/PROMPT-ECONOMY-QUARTER-POINTS-v1.1.md) · [Privacy PDPL](../05-implementation/safe-release/PROMPT-OPS-PRIVACY-PDPL-v1.1.md) | PLATFORM, ARENA, ECONOMY, OPS | 1.1 | Review | GEMINI-SAFE-RELEASE-STAFF-GATE.md, GEMINI-MINIGAME-FRIEND-COPY.md, GEMINI-QUARTER-POINTS.md, GEMINI-PRIVACY-PDPL-2025.md |
 | TASK | **Kế hoạch Kịch bản dẫn nhập Mùa 2** | [TASK-STORY-INTRO-S2.md](../05-implementation/TASK-STORY-INTRO-S2.md) | STORY | 1.0 | In Progress (code Bước 0–5 xong, chờ UAT & ảnh) | — |
 | STD | **Chuẩn mỹ thuật toàn dự án (Art Bible v1.1 + Art Kit)** | [art/STD-ART-STYLE-v1.1.md](../05-implementation/art/STD-ART-STYLE-v1.1.md) · [art/README](../05-implementation/art/README.md) · [art-spec.json](../05-implementation/art/art-spec.json) | ART | 1.1 | Approved | — |
 | GDE | Cách dùng bộ chuẩn mỹ thuật & Art Kit | [art/GDE-ART-WORKFLOW-v1.1.md](../05-implementation/art/GDE-ART-WORKFLOW-v1.1.md) | ART | 1.1 | Approved | — |

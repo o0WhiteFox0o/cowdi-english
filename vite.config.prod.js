@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'Cowdi English',
         short_name: 'Cowdi',
-        description: 'Học tiếng Anh vui vẻ cùng pet ảo — Duel bạn bè, luyện IELTS/TOEIC',
+        description: 'Học tiếng Anh mỗi ngày cùng pet ảo — Luyện IELTS, TOEIC và CEFR',
         theme_color: '#FF6B9D',
         background_color: '#FFF8F0',
         display: 'standalone',
@@ -23,7 +23,7 @@ export default defineConfig({
         scope: '/',
         start_url: '/',
         lang: 'vi',
-        categories: ['education', 'games'],
+        categories: ['education'],
         icons: [
           { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -37,9 +37,9 @@ export default defineConfig({
             icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }],
           },
           {
-            name: 'Duel bạn bè',
-            short_name: 'Duel',
-            url: '/duel',
+            name: 'Mini Games',
+            short_name: 'Mini Games',
+            url: '/mini-games',
             icons: [{ src: '/pwa-192x192.png', sizes: '192x192' }],
           },
         ],

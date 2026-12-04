@@ -4,7 +4,7 @@
 |---|---|
 | Loại tài liệu | GLO — Thuật ngữ (tài liệu sống) · ISO/IEC/IEEE 24765 |
 | Chức năng | `FT-15 DOCS` |
-| Cập nhật gần nhất | 2026-11-28 · Sonny + Claude Code — tách phần viết tắt sang [GLO-ABBREVIATIONS](GLO-ABBREVIATIONS.md), bổ sung thuật ngữ nghiệp vụ |
+| Cập nhật gần nhất | 2026-12-03 · Trần Trọng Phúc + Antigravity — bổ sung thuật ngữ Bản sao số (bạn bè) |
 
 > Chữ viết tắt (SRS, SDD, WS, GĐ, LP, T-01, F-01…) → [GLO-ABBREVIATIONS](GLO-ABBREVIATIONS.md). Key code tiếng Anh ↔ nhãn tiếng Việt của Kinh tế & Chiến đấu → [GLO-ECONOMY-BATTLE-VI-EN](GLO-ECONOMY-BATTLE-VI-EN.md).
 
@@ -64,7 +64,8 @@
 | Thiệp mời | Link/QR mời người mới; người mới chọn Cowdi hoặc quay pet khởi đầu |
 | Mã bạn (friend code) | Mã ngắn để kết bạn |
 | Thăm pet bạn | Xem phòng pet của bạn bè |
-| Đấu bạn | Duel với bạn, không tính LP |
+| Đấu bạn | Đấu trực tiếp 2 người (có vé hoặc giao hữu không tính LP) |
+| Bản sao số (bạn bè) | Đối thủ AI lấy từ danh sách bạn bè (`accepted`), đổi tên thành `Bản sao số · <Tên bạn>` và giữ nguyên chỉ số pet thật của bạn đó từ DB để đấu bất kỳ lúc nào (kể cả khi bạn offline); dùng cho cả fallback Ghép cặp và thách đấu trực tiếp |
 
 ## 5. Quản trị dự án
 

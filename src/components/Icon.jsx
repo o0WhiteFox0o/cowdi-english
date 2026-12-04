@@ -1208,6 +1208,17 @@ const ICONS = {
       <Hi cx={11} cy={10.5} r={2.6} />
     </>
   ),
+  friend_copy: (
+    <>
+      <path {...S} fill="#E4DDFB" strokeDasharray="2.6 2.4" d="M5 10.5c0-1.6 1-3 2.4-3.4L8 4.5l2.6 2.2h2.8L16 4.5l.6 2.6c1.4.4 2.4 1.8 2.4 3.4v5.5a5.5 5.5 0 0 1-5.5 5.5h-3A5.5 5.5 0 0 1 5 16z" />
+      <path {...S} fill="#8FD0F2" d="M12 16c0-1.6 1-3 2.4-3.4L15 10l2.6 2.2h2.8L23 10l.6 2.6c1.4.4 2.4 1.8 2.4 3.4v5.5a5.5 5.5 0 0 1-5.5 5.5h-3A5.5 5.5 0 0 1 12 21.5z" />
+      <circle cx="16.6" cy="18.6" r="1.3" fill={INK} />
+      <circle cx="21.4" cy="18.6" r="1.3" fill={INK} />
+      <path d="M17.8 21.6q1.2 1 2.4 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <Hi cx={14.6} cy={15.2} r={1.4} />
+      <path fill="#F6D365" stroke={INK} strokeWidth="1.4" strokeLinejoin="round" d="M26.5 4.5l.9 2 2.1.4-1.6 1.4.4 2.1-1.8-1.1-1.8 1.1.4-2.1-1.6-1.4 2.1-.4z" />
+    </>
+  ),
 };
 
 /* Native emoji → Icon name (used by <Emoji> to upgrade common glyphs) */

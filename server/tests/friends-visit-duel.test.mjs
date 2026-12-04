@@ -18,7 +18,7 @@ function createVisitFakeDb({ users = [], progress = [], friendships = [] } = {})
         const row = friendships.find((f) => f.user_low === low && f.user_high === high);
         return [row ? [row] : []];
       }
-      if (/^SELECT u\.id, u\.nickname, u\.display_name, up\.nickname AS progress_nickname, up\.pet_data/i.test(q)) {
+      if (/^SELECT u\.id, u\.nickname, (?:u\.display_name, )?up\.nickname AS progress_nickname, up\.pet_data/i.test(q)) {
         const uid = params[0];
         const u = users.find((x) => x.id === uid);
         if (!u) return [[]];

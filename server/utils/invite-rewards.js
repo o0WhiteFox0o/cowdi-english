@@ -183,12 +183,12 @@ export async function processInviteActivationReward(
     // Mã cá nhân dùng cho nhiều người ⇒ ref_id thưởng phải riêng từng người nhận
     const rewardRef = `${invite.code}:${receiverUserId}`.slice(0, 64);
 
-    // Lấy tên hiển thị người được mời cho thông báo
+    // Lấy tên hiển thị người được mời cho thông báo (không dùng display_name Google)
     const [[receiverRow]] = await conn.execute(
-      'SELECT nickname, display_name FROM users WHERE id = ?',
+      'SELECT nickname FROM users WHERE id = ?',
       [receiverUserId]
     );
-    const receiverNick = receiverRow?.nickname || receiverRow?.display_name || 'Bạn mới';
+    const receiverNick = receiverRow?.nickname || 'Bạn mới';
 
     // 5. Thưởng người gửi: +3 Gem (BR-02: tối đa 10 lần / tháng dương lịch)
     const [[monthGemRow]] = await conn.execute(
@@ -351,7 +351,7 @@ export async function getInviteStats(userId, now = new Date(), db = pool) {
   const countsRow = { ...(sentRow || {}), ...(claimRow || {}) };
 
   const [[userRow]] = await db.execute(
-    'SELECT nickname, display_name FROM users WHERE id = ?',
+    'SELECT nickname FROM users WHERE id = ?',
     [userId]
   );
 
@@ -375,7 +375,7 @@ export async function getInviteStats(userId, now = new Date(), db = pool) {
   const nextMilestone = getNextMilestone(activatedCount);
 
   return {
-    nickname: userRow?.nickname || userRow?.display_name || null,
+    nickname: userRow?.nickname || null,
     sentCount,
     claimedCount,
     activatedCount,

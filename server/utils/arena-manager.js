@@ -13,8 +13,10 @@ import {
   evaluatePair,
   sameDevice,
   computeFriendRoomRewards,
+  vnDayStartSec,
   DOWNGRADE_MESSAGES,
 } from './arena-anti-abuse.js';
+import { getFriendshipStatus, resolveUserDisplayName } from './friends-manager.js';
 
 /** Lấy bậc xếp hạng từ điểm LP */
 export function getTierFromLp(lp) {
@@ -290,17 +292,226 @@ export function leaveArenaQueue(userId) {
   arenaMatchQueue.delete(userId);
 }
 
-/**
- * Tìm Ghost Bot: lấy tên hiển thị & pet snapshot của một người chơi thật trong DB
- * (cấp tiến hoá ±1, LP ±150, < 2 trận/ngày) nhưng đánh dấu isBot = true (thưởng 50%).
- * Nếu DB chưa có người phù hợp, fallback sang generateAiBotOpponent.
- */
-export async function findGhostBotOpponent(userId, userSnapshot, userLp = 0, db = pool) {
-  const userEvo = Math.max(0, Number(userSnapshot?.evolution) || 0);
-  const today = getTodayDateString();
+function formatDigitalTwinName(friendName) {
+  const clean = String(friendName || '').trim();
+  if (clean.startsWith('Bản sao số')) return clean;
+  return `Bản sao số · ${clean || 'Bạn bè Cowdi'}`;
+}
 
-  const [candidates] = await db.execute(
-    `SELECT ap.user_id, ap.lp, ap.tier, u.display_name, up.pet_data
+function parsePetSnapshotFromProgress(rawPetData, { requirePet = true } = {}) {
+  let petData = null;
+  try {
+    petData = typeof rawPetData === 'string' ? JSON.parse(rawPetData) : rawPetData;
+  } catch {
+    petData = null;
+  }
+  const collection = petData?.collection && typeof petData.collection === 'object'
+    ? petData.collection
+    : {};
+  const activeId = petData?.activePetId && collection[petData.activePetId]
+    ? petData.activePetId
+    : Object.keys(collection)[0];
+  const oppPet = (activeId ? collection[activeId] : null) || petData?.activePet || null;
+  if (!oppPet && requirePet) return null;
+
+  const src = oppPet || {};
+  const speciesId = src.speciesId || 'cowdi';
+  const reg = PET_BATTLE_DATA[speciesId] || PET_BATTLE_DATA.cowdi || {};
+  const evolution = Math.max(0, Math.min(4, Number(src.evolution) || 0));
+  const snap = resolveSnapshot({
+    speciesId,
+    evolution,
+    skills: src.skills || {},
+    element: reg.element || src.element,
+    group: reg.group || src.group,
+    rarity: reg.rarity || src.rarity,
+  });
+  const cosmetics = src.cosmetics && typeof src.cosmetics === 'object' ? src.cosmetics : {};
+  return { petData, petSnapshot: snap, cosmetics };
+}
+
+/**
+ * Đếm số trận có vé đã đấu giữa 2 người chơi trong ngày hôm nay (giờ VN, 2 chiều).
+ * Dùng chung cho Ghép cặp, Bản sao số bạn bè và Mời bạn có vé.
+ */
+export async function getRewardedMatchesCountToday(userA, userB, db = pool, nowMs = Date.now()) {
+  const a = Number(userA);
+  const b = Number(userB);
+  if (!Number.isInteger(a) || !Number.isInteger(b) || a <= 0 || b <= 0) return 0;
+  const dayStart = vnDayStartSec(nowMs);
+  const res = await db.execute(
+    `SELECT COUNT(*) AS total
+     FROM arena_matches
+     WHERE ((challenger_id = ? AND opponent_id = ?) OR (challenger_id = ? AND opponent_id = ?))
+       AND has_ticket = 1
+       AND UNIX_TIMESTAMP(created_at) >= ?`,
+    [a, b, b, a, dayStart]
+  );
+  const row = res?.[0]?.[0];
+  return Number(row?.total || 0);
+}
+
+/**
+ * Tầng 1 Fallback Ghép cặp: tìm Bản sao số từ danh sách bạn bè đã kết bạn ('accepted')
+ * thoả mãn điều kiện cân bằng: cấp tiến hoá ±1, LP ±150, < 2 trận có thưởng/ngày (2 chiều).
+ * Trả về null nếu không có bạn bè phù hợp.
+ */
+export async function findFriendDigitalTwinOpponent(userId, userSnapshot, userLp = 0, db = pool) {
+  const uid = Number(userId);
+  const userEvo = Math.max(0, Number(userSnapshot?.evolution) || 0);
+  const dayStart = vnDayStartSec();
+  const dailyLimit = ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT || 2;
+
+  const execRes = await db.execute(
+    `SELECT u.id AS user_id, u.nickname, u.display_name,
+            COALESCE(ap.lp, 0) AS lp, COALESCE(ap.tier, 'bronze') AS tier,
+            up.nickname AS progress_nickname, up.pet_data
+     FROM friendships f
+     JOIN users u ON u.id = IF(f.user_low = ?, f.user_high, f.user_low)
+     LEFT JOIN arena_profiles ap ON ap.user_id = u.id
+     LEFT JOIN user_progress up ON up.user_id = u.id
+     WHERE f.status = 'accepted'
+       AND (f.user_low = ? OR f.user_high = ?)
+       AND u.id != ?
+       AND ABS(COALESCE(ap.lp, 0) - ?) <= 150
+       AND (
+         SELECT COUNT(*)
+         FROM arena_matches am
+         WHERE ((am.challenger_id = ? AND am.opponent_id = u.id)
+             OR (am.challenger_id = u.id AND am.opponent_id = ?))
+           AND am.has_ticket = 1
+           AND UNIX_TIMESTAMP(am.created_at) >= ?
+       ) < ?
+     ORDER BY ABS(COALESCE(ap.lp, 0) - ?) ASC
+     LIMIT 20`,
+    [uid, uid, uid, uid, userLp, uid, uid, dayStart, dailyLimit, userLp]
+  );
+  const candidates = Array.isArray(execRes?.[0]) ? execRes[0] : [];
+
+  for (const cand of candidates) {
+    const parsed = parsePetSnapshotFromProgress(cand.pet_data, { requirePet: true });
+    if (!parsed) continue;
+    const oppEvo = Math.max(0, Number(parsed.petSnapshot.evolution) || 0);
+    if (Math.abs(userEvo - oppEvo) > 1) continue;
+
+    const friendName = resolveUserDisplayName({
+      petData: parsed.petData,
+      userNickname: cand.nickname,
+      progressNickname: cand.progress_nickname,
+      displayName: cand.display_name,
+    });
+    const lp = Number(cand.lp || 0);
+    return {
+      isBot: true,
+      isDigitalTwin: true,
+      isGhostBot: false,
+      opponentId: Number(cand.user_id),
+      friendName,
+      displayName: formatDigitalTwinName(friendName),
+      lp,
+      tier: cand.tier || getTierFromLp(lp),
+      petSnapshot: parsed.petSnapshot,
+      cosmetics: parsed.cosmetics,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Đọc dữ liệu Bản sao số của một người bạn cụ thể (mode = 'friend_twin'):
+ * - Xác minh quan hệ friendships.status = 'accepted' (chống IDOR).
+ * - Không lọc bỏ chênh lệch tiến hoá hay LP; giữ nguyên chỉ số thật từ DB.
+ * - Trả kèm số trận có thưởng 2 chiều trong ngày (giờ VN).
+ */
+export async function loadFriendDigitalTwin(userId, friendId, db = pool) {
+  const uid = Number(userId);
+  const fid = Number(friendId);
+  if (!Number.isInteger(fid) || fid <= 0 || fid === uid) {
+    const err = new Error('Người bạn được chọn không hợp lệ.');
+    err.status = 400;
+    err.code = 'invalid_friend';
+    throw err;
+  }
+
+  const rel = await getFriendshipStatus(uid, fid, db);
+  if (!rel || rel.status !== 'accepted') {
+    const err = new Error('Chỉ có thể đấu Bản sao số với bạn bè đã kết bạn.');
+    err.status = 403;
+    err.code = 'not_friends';
+    throw err;
+  }
+
+  const res = await db.execute(
+    `SELECT u.id AS user_id, u.nickname, u.display_name,
+            COALESCE(ap.lp, 0) AS lp, COALESCE(ap.tier, 'bronze') AS tier,
+            up.nickname AS progress_nickname, up.pet_data
+     FROM users u
+     LEFT JOIN arena_profiles ap ON ap.user_id = u.id
+     LEFT JOIN user_progress up ON up.user_id = u.id
+     WHERE u.id = ?
+     LIMIT 1`,
+    [fid]
+  );
+  const friendRow = res?.[0]?.[0];
+  if (!friendRow) {
+    const err = new Error('Không tìm thấy thông tin bạn bè.');
+    err.status = 404;
+    err.code = 'friend_not_found';
+    throw err;
+  }
+
+  const parsed = parsePetSnapshotFromProgress(friendRow.pet_data, { requirePet: false });
+  const friendName = resolveUserDisplayName({
+    petData: parsed.petData,
+    userNickname: friendRow.nickname,
+    progressNickname: friendRow.progress_nickname,
+    displayName: friendRow.display_name,
+  });
+  const lp = Number(friendRow.lp || 0);
+  const tier = friendRow.tier || getTierFromLp(lp);
+  const dailyRewardedCount = await getRewardedMatchesCountToday(uid, fid, db);
+  const dailyLimit = ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT || 2;
+
+  return {
+    isBot: true,
+    isDigitalTwin: true,
+    isGhostBot: false,
+    opponentId: fid,
+    friendName,
+    displayName: formatDigitalTwinName(friendName),
+    lp,
+    tier,
+    petSnapshot: parsed.petSnapshot,
+    cosmetics: parsed.cosmetics,
+    dailyRewardedCount,
+    dailyLimit,
+  };
+}
+
+/**
+ * Tìm đối thủ Fallback khi hết giờ ghép cặp:
+ * - Tầng 1: ưu tiên Bản sao số bạn bè (accepted, ±1 cấp, ±150 LP, < 2 trận/ngày).
+ * - Tầng 2: Ghost Bot hệ thống (người chơi thật trong DB) rồi mới tới AI Bot.
+ */
+export async function findGhostBotOpponent(userId, userSnapshot, userLp = 0, db = pool, options = {}) {
+  if (!options.skipFriendTwin) {
+    try {
+      const twin = await findFriendDigitalTwinOpponent(userId, userSnapshot, userLp, db);
+      if (twin) return twin;
+    } catch (err) {
+      console.warn('[arena] findFriendDigitalTwinOpponent warning:', err?.message || err);
+    }
+  }
+
+  const uid = Number(userId);
+  const userEvo = Math.max(0, Number(userSnapshot?.evolution) || 0);
+  const dayStart = vnDayStartSec();
+  const dailyLimit = ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT || 2;
+
+  const execRes = await db.execute(
+    `SELECT ap.user_id, ap.lp, ap.tier, u.nickname,
+            up.nickname AS progress_nickname, up.pet_data
      FROM arena_profiles ap
      JOIN users u ON u.id = ap.user_id
      LEFT JOIN user_progress up ON up.user_id = ap.user_id
@@ -309,42 +520,36 @@ export async function findGhostBotOpponent(userId, userSnapshot, userLp = 0, db 
        AND (
          SELECT COUNT(*)
          FROM arena_matches am
-         WHERE am.challenger_id = ?
-           AND am.opponent_id = ap.user_id
-           AND DATE(am.created_at) = ?
+         WHERE ((am.challenger_id = ? AND am.opponent_id = ap.user_id)
+             OR (am.challenger_id = ap.user_id AND am.opponent_id = ?))
+           AND am.has_ticket = 1
+           AND UNIX_TIMESTAMP(am.created_at) >= ?
        ) < ?
      ORDER BY ABS(ap.lp - ?) ASC
      LIMIT 10`,
-    [userId, userLp, userId, today, ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT, userLp]
+    [uid, userLp, uid, uid, dayStart, dailyLimit, userLp]
   );
+  const candidates = Array.isArray(execRes?.[0]) ? execRes[0] : [];
 
   for (const cand of candidates) {
-    let petData = null;
-    try {
-      petData = typeof cand.pet_data === 'string' ? JSON.parse(cand.pet_data) : cand.pet_data;
-    } catch {
-      petData = null;
-    }
-    const oppPet = petData?.activePet || (petData?.collection ? Object.values(petData.collection)[0] : null);
-    if (!oppPet) continue;
-    const oppEvo = Math.max(0, Number(oppPet.evolution) || 0);
+    const parsed = parsePetSnapshotFromProgress(cand.pet_data, { requirePet: true });
+    if (!parsed) continue;
+    const oppEvo = Math.max(0, Number(parsed.petSnapshot.evolution) || 0);
     if (Math.abs(userEvo - oppEvo) <= 1) {
-      const snap = resolveSnapshot({
-        speciesId: oppPet.speciesId || 'cowdi',
-        evolution: oppEvo,
-        skills: oppPet.skills || {},
-        element: oppPet.element,
-        group: oppPet.group,
-        rarity: oppPet.rarity,
+      const resolvedName = resolveUserDisplayName({
+        petData: parsed.petData,
+        userNickname: cand.nickname,
+        progressNickname: cand.progress_nickname,
       });
       return {
         isBot: true,
+        isDigitalTwin: false,
         isGhostBot: true,
-        opponentId: cand.user_id,
-        displayName: cand.display_name || 'Người chơi Cowdi',
-        lp: cand.lp || 0,
+        opponentId: Number(cand.user_id),
+        displayName: resolvedName || 'Người chơi Cowdi',
+        lp: Number(cand.lp || 0),
         tier: cand.tier || 'bronze',
-        petSnapshot: snap,
+        petSnapshot: parsed.petSnapshot,
       };
     }
   }
@@ -372,7 +577,8 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
   // Trường hợp 1: Mời bạn đấu trực tiếp
   if (friendId && friendId !== userId) {
     const [[friendRow]] = await db.execute(
-      `SELECT u.id AS user_id, u.display_name, COALESCE(ap.lp, 0) AS lp, COALESCE(ap.tier, 'bronze') AS tier, up.pet_data
+      `SELECT u.id AS user_id, u.nickname, COALESCE(ap.lp, 0) AS lp, COALESCE(ap.tier, 'bronze') AS tier,
+              up.nickname AS progress_nickname, up.pet_data
        FROM users u
        LEFT JOIN arena_profiles ap ON ap.user_id = u.id
        LEFT JOIN user_progress up ON up.user_id = u.id
@@ -406,6 +612,12 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
       rarity: oppPet.rarity,
     });
 
+    const friendDisplayName = resolveUserDisplayName({
+      petData,
+      userNickname: friendRow.nickname,
+      progressNickname: friendRow.progress_nickname,
+    });
+
     return {
       status: 'matched',
       dailyLimitReached: dailyRewardedCount >= ARENA_CONFIG.MAX_DAILY_REWARDED_MATCHES_PER_OPPONENT,
@@ -413,7 +625,7 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
         isBot: false,
         isFriendMatch: true,
         opponentId: friendRow.user_id,
-        displayName: friendRow.display_name || 'Bạn bè Cowdi',
+        displayName: friendDisplayName,
         lp: friendRow.lp || 0,
         tier: friendRow.tier || 'bronze',
         petSnapshot: snap,
@@ -437,8 +649,18 @@ export async function findArenaMatch(userId, userSnapshot, optionsOrDb = {}, may
   }
 
   // Lấy thông tin hiển thị của người tìm trận và số trận đã đấu trong ngày (1 query thay vì N+1 trong vòng lặp)
-  const [[userRow]] = await db.execute('SELECT display_name FROM users WHERE id = ?', [userId]);
-  const selfDisplayName = userRow?.display_name || 'Người chơi Cowdi';
+  const [[userRow]] = await db.execute(
+    `SELECT u.nickname, up.nickname AS progress_nickname, up.pet_data
+       FROM users u
+       LEFT JOIN user_progress up ON up.user_id = u.id
+      WHERE u.id = ?`,
+    [userId]
+  );
+  const selfDisplayName = resolveUserDisplayName({
+    petData: userRow?.pet_data,
+    userNickname: userRow?.nickname,
+    progressNickname: userRow?.progress_nickname,
+  });
   const [dailyOppRows] = await db.execute(
     `SELECT opponent_id, COUNT(*) AS total
      FROM arena_matches
@@ -893,7 +1115,8 @@ export async function sendArenaClover(senderId, receiverId, db = pool) {
  */
 export async function getArenaLeaderboard(limit = 50, db = pool) {
   const [rows] = await db.execute(
-    `SELECT ap.user_id, ap.lp, ap.tier, ap.wins_this_week, u.display_name, up.pet_data
+    `SELECT ap.user_id, ap.lp, ap.tier, ap.wins_this_week, u.nickname,
+            up.nickname AS progress_nickname, up.pet_data
      FROM arena_profiles ap
      JOIN users u ON u.id = ap.user_id
      LEFT JOIN user_progress up ON up.user_id = ap.user_id
@@ -904,16 +1127,22 @@ export async function getArenaLeaderboard(limit = 50, db = pool) {
 
   return rows.map((r, index) => {
     let pet = null;
+    let pd = null;
     try {
-      const pd = typeof r.pet_data === 'string' ? JSON.parse(r.pet_data) : r.pet_data;
+      pd = typeof r.pet_data === 'string' ? JSON.parse(r.pet_data) : r.pet_data;
       pet = pd?.activePet || (pd?.collection ? Object.values(pd.collection)[0] : null);
     } catch {
       pet = null;
     }
+    const displayName = resolveUserDisplayName({
+      petData: pd,
+      userNickname: r.nickname,
+      progressNickname: r.progress_nickname,
+    });
     return {
       rank: index + 1,
       userId: r.user_id,
-      displayName: r.display_name || 'Người chơi',
+      displayName,
       lp: r.lp || 0,
       tier: r.tier || 'bronze',
       tierInfo: ARENA_CONFIG.TIERS[r.tier] || ARENA_CONFIG.TIERS.bronze,
@@ -969,7 +1198,7 @@ function cleanupFriendRooms(now = Date.now()) {
 async function loadPlayerArenaSnap(userId, fallbackSnap = null, db = pool) {
   const profile = await ensureArenaProfile(userId, db);
   const [[row]] = await db.execute(
-    `SELECT u.display_name, u.created_at AS account_created_at, up.pet_data, up.lessons_completed
+    `SELECT u.nickname, u.created_at AS account_created_at, up.nickname AS progress_nickname, up.pet_data, up.lessons_completed
      FROM users u
      LEFT JOIN user_progress up ON up.user_id = u.id
      WHERE u.id = ?`,
@@ -1004,7 +1233,11 @@ async function loadPlayerArenaSnap(userId, fallbackSnap = null, db = pool) {
 
   return {
     userId,
-    displayName: row.display_name || 'Người chơi Cowdi',
+    displayName: resolveUserDisplayName({
+      petData,
+      userNickname: row.nickname,
+      progressNickname: row.progress_nickname,
+    }),
     lp: profile.lp,
     tier: profile.tier,
     tickets: profile.tickets,

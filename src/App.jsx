@@ -10,6 +10,7 @@ import FriendDuelInviteBanner from './features/duel/FriendDuelInviteBanner';
 import RequireAdmin from './components/RequireAdmin';
 import { SoundProvider } from './hooks/useSound';
 import { ScreenConfigProvider } from './hooks/useScreenConfig';
+import { useFeature } from './hooks/useFeature';
 import LearningPathPage from './pages/LearningPathPage';
 import { refreshCast } from './utils/npcCast';
 
@@ -62,6 +63,12 @@ function RealtimeAuthWatcher() {
     return () => window.removeEventListener('cowdi:realtime-unauthorized', onUnauthorized);
   }, [showToast]);
   return null;
+}
+
+function PvpInviteBannerGate() {
+  const canUsePvp = useFeature('pvp');
+  if (!canUsePvp) return null;
+  return <FriendDuelInviteBanner />;
 }
 
 export default function App() {
@@ -139,7 +146,7 @@ export default function App() {
       </BookShell>
       <RealtimeAuthWatcher />
       <InviteRewardNotice />
-      <FriendDuelInviteBanner />
+      <PvpInviteBannerGate />
       <PWAInstallPrompt />
     </PetDirectorProvider>
     </ScreenConfigProvider>

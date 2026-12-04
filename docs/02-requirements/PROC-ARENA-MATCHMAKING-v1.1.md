@@ -1,8 +1,14 @@
 # PROC-ARENA-MATCHMAKING — Kiểm toán Điểm yếu & Quy trình Nghiệp vụ Ghép cặp Đấu trường (v1.1)
 
-> **Phiên bản:** 1.1 · **Ngày lập:** 2026-11-28 · **Trạng thái:** Draft (Audit & Target Workflow)
-> **Tài liệu gốc:** [PROC-ARENA-PVP-WORKFLOW-v1.0.md](PROC-ARENA-PVP-WORKFLOW-v1.0.md) · [SRS-ARENA-PVP-RULES-v1.0.md](SRS-ARENA-PVP-RULES-v1.0.md)
-> **Mã nguồn đối chiếu:** `server/routes/arena.js` · `server/utils/arena-manager.js` · `src/features/duel/DuelPage.jsx` · `src/features/duel/FriendDuelInviteBanner.jsx`
+| Mục | Giá trị |
+|---|---|
+| Loại tài liệu | PROC — Quy trình nghiệp vụ · ISO/IEC/IEEE 12207 |
+| Chức năng | `FT-10 ARENA` — Đấu trường & Duel |
+| Phiên bản · Trạng thái | `1.1.1` · Review (bổ sung Bản sao số bạn bè 2026-12-03) |
+| Chủ sở hữu | Trần Trọng Phúc · Sonny (PO) |
+| Cập nhật gần nhất | 2026-12-03 · Trần Trọng Phúc — bổ sung ưu tiên **Bản sao số bạn bè** trong fallback ghép cặp và chế độ chọn đấu Bản sao số trực tiếp từ danh sách Bạn bè |
+| Tài liệu gốc | [PROC-ARENA-PVP-WORKFLOW-v1.0.md](PROC-ARENA-PVP-WORKFLOW-v1.0.md) · [SRS-ARENA-PVP-RULES-v1.0.md](SRS-ARENA-PVP-RULES-v1.0.md) |
+| Mã nguồn đối chiếu | `server/routes/arena.js` · `server/utils/arena-manager.js` · `server/utils/arena-match-service.js` · `server/realtime/matchmaking.js` · `src/features/duel/DuelPage.jsx` · `src/features/duel/FriendDuelInviteBanner.jsx` |
 
 ---
 
@@ -45,8 +51,10 @@ flowchart TD
     L -->|"false (đang chờ 0–12s)"| M["Đưa vào hàng đợi & Trả waiting"]
     M --> N["Client chờ 12s (poll nhẹ 2s/lần, tự bỏ qua lỗi mạng tạm)"]
     N -->|"User bấm Huỷ / Đóng tab"| O["Gửi /matchmake/cancel (keepalive) & Xoá khỏi queue"]
-    N -->|"Hết 12s hoặc bấm Đấu ngay với Máy"| P["Gọi lại với allowBotFallback = true"]
-    L -->|"true"| Q["Xoá khỏi queue & Tìm Ghost Bot (50% thưởng)<br/>Fallback AI Bot nếu DB chưa có ứng viên"]
+    N -->|"Hết 15s hoặc bấm Đấu ngay với Máy"| P["Gọi lại với allowBotFallback = true"]
+    L -->|"true"| Q1{"Có bạn bè (accepted) thoả<br/>±1 cấp, ±150 LP, <2 trận/ngày?"}
+    Q1 -->|"Có"| Q2["Ghép Bản sao số bạn bè (50% thưởng)<br/>Đổi tên 'Bản sao số · Tên bạn' + Chỉ số thật"]
+    Q1 -->|"Không"| Q3["Fallback Ghost Bot hệ thống (50% thưởng)<br/>hoặc AI Bot nếu DB chưa có ứng viên"]
 ```
 
 ### 2. Sơ đồ Tuần tự Chống Trùng Ghép (Concurrency Safe)
@@ -106,10 +114,15 @@ Khi quét hàng đợi `arenaMatchQueue`:
   - Tạo phòng đồng bộ (`arenaFriendRooms`), dùng chung bộ 10 câu hỏi do server sinh hoặc xác thực.
   - Cả 2 bên cùng vào trận đồng bộ câu hỏi; rời trận giữa chừng bị xử thua (`forfeitFriendRoom`).
   - Áp dụng **100% thưởng**: Sữa `8 / 5 / 2`, LP `+20 / +5 / −12`, tính thắng Rương tuần.
-- **Nhánh 2 — Hết 12 giây (hoặc chọn Đấu ngay với Máy)**:
+- **Nhánh 2 — Hết thời gian chờ (hoặc chọn Đấu ngay với Máy)**:
   - Xoá user khỏi `arenaMatchQueue` (`leaveArenaQueue`).
-  - Truy vấn Ghost Bot (`findGhostBotOpponent`): lấy tên & pet người chơi thật phù hợp trong DB (`is_bot = true`), hoặc fallback `generateAiBotOpponent`.
-  - Áp dụng **50% thưởng**: Sữa `4 / 2 / 1`, LP `+10 / +2 / −6`.
+  - **Tầng 1 — Bản sao số bạn bè (`findFriendDigitalTwinOpponent`):** truy vấn danh sách bạn đã kết bạn (`friendships.status = 'accepted'`, không bị chặn), lọc cân bằng `|evo_A - evo_B| <= 1`, `|LP_A - LP_B| <= 150`, số trận có vé trong ngày 2 chiều `< 2`. Lấy **đúng pet & chỉ số thật** của bạn đó qua `resolveSnapshot`, gắn tên hiển thị **`Bản sao số · <Tên bạn>`** (`isBot = true`, `isDigitalTwin = true`).
+  - **Tầng 2 — Ghost Bot hệ thống (`findGhostBotOpponent`):** chỉ chạy khi người chơi chưa có bạn bè hoặc không có bạn nào thoả điều kiện cân bằng trên; nếu DB vẫn chưa có ứng viên thì fallback `generateAiBotOpponent`.
+  - Áp dụng **50% thưởng**: Sữa mức Máy, LP `+10 / +2 (hoặc +3) / −6`.
+- **Nhánh 2b — Chọn đấu Bản sao số trực tiếp theo `friendId` (`mode = 'friend_twin'`)**:
+  - Không qua hàng đợi; gọi thẳng `/api/arena/match/start` với `{ mode: 'friend_twin', friendId, petInstanceId }`.
+  - Server xác minh `friendships.status = 'accepted'` (`403` nếu không phải bạn), kiểm tra Vé ≥ 1 và tổng trận trong ngày với `friendId` `< 2`.
+  - **Không lọc loại trừ chênh lệch tiến hoá / LP**: giữ nguyên pet & chỉ số thật của bạn đó từ DB, gắn tên **`Bản sao số · <Tên bạn>`** (cả lúc tạo trận lẫn lúc khôi phục trận `getArenaMatchState`). Áp dụng **50% thưởng Máy**.
 - **Nhánh 3 — Huỷ tìm trận / Thoát trang / Mất kết nối**:
   - Client gửi `POST /api/arena/matchmake/cancel` (dùng `keepalive: true` khi `pagehide`/`beforeunload`) để xoá ngay entry khỏi hàng đợi.
   - Hàng đợi tự dọn các entry quá `QUEUE_TTL_MS = 20s`.
@@ -128,3 +141,12 @@ Khi quét hàng đợi `arenaMatchQueue`:
 | **P1 (Ngắn hạn)** | Khắc phục **AM-04, AM-05, AM-06** | Kiểm tra `tickets >= 1` và đọc `pet_data` từ DB ngay trong `findArenaMatch`; kiểm tra giới hạn 2 trận/ngày theo cả 2 chiều; thêm `pagehide` cancel với `keepalive: true`. |
 | **P2 (Trung hạn)** | Giảm tải polling (**AM-07**) | Tăng chu kỳ poll banner `/friend-room/incoming` lên 5–8s (hoặc chỉ poll khi tab đang `visibilityState === 'visible'`), ghép cặp dùng long-polling hoặc SSE. |
 | **P3 (Dài hạn)** | Chuyển trạng thái khỏi RAM (**AM-03**) | Lưu `arenaMatchQueue` và `arenaFriendRooms` trên Redis (hoặc bảng tạm MySQL + WebSocket/Socket.IO) để hỗ trợ chạy nhiều worker/server không mất trận. |
+
+---
+
+## Lịch sử sửa đổi
+
+| Phiên bản | Ngày | Người | Nội dung |
+|---|---|---|---|
+| 1.1 | 2026-11-28 | Trần Trọng Phúc | Kiểm toán AM-01..AM-07 & quy trình ghép cặp Target v1.1 (cập nhật AM-03/05/07 sau Socket.IO 2026-11-29) |
+| 1.1.1 | 2026-12-03 | Trần Trọng Phúc + Antigravity | Bổ sung tầng ưu tiên **Bản sao số bạn bè** vào Nhánh 2 fallback của Ghép cặp và bổ sung Nhánh 2b đấu trực tiếp Bản sao số theo `friendId` |

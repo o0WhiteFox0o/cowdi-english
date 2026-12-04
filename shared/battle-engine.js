@@ -446,11 +446,20 @@ function executeSkillEffect(f, opp, skillEvent) {
  */
 export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed = '', options = {}) {
   const stopAtZero = options.stopAtZero ?? BATTLE.STOP_AT_ZERO;
+  const stopOnOpponentZero = Boolean(options.stopOnOpponentZero);
+  const exhaustedDamageMult = (typeof options.exhaustedDamageMult === 'number' && options.exhaustedDamageMult > 0 && options.exhaustedDamageMult <= 1)
+    ? options.exhaustedDamageMult
+    : null;
   const A = makeFighter(snapA, 'challenger');
   const B = makeFighter(snapB, 'opponent');
+  if (Number.isFinite(options.opponentMaxHp) && options.opponentMaxHp > 0) {
+    B.maxHp = Math.round(options.opponentMaxHp);
+    B.hp = B.maxHp;
+  }
   const n = Math.max(answersA.length, answersB.length);
   const log = [];
   let ended = false;
+  let totalDamageToOpponent = 0;
 
   const hpNow = () => ({ challenger: A.hp, opponent: B.hp });
 
@@ -485,9 +494,11 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
       att.stunned = false;
     }
 
+    const isExhaustedHit = Boolean(exhaustedDamageMult && att.side === 'challenger' && att.hp <= 0);
     const entry = {
       q, side: att.side, type: 'attack',
       fast, windFast, waveCrit, stunned, crit,
+      exhausted: isExhaustedHit,
       dodged: false, blocked: false,
       damage: 0, normal: 0, counter: getCounterMultiplier(att.snap.element, def.snap.element),
       burnApplied: false, stunApplied: false, immune: false,
@@ -513,8 +524,10 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
         atkBonusPct: att.hunterActive ? GROUP_SKILLS.huntersInstinct.atkBonusPct : 0,
         defenderHpRatio: def.hp / def.maxHp,
       });
+      const rawDmg = isExhaustedHit ? Math.max(1, Math.round(res.damage * exhaustedDamageMult)) : res.damage;
       entry.normal = res.normal;
-      entry.damage = takeDamage(def, res.damage);
+      entry.damage = takeDamage(def, rawDmg);
+      if (def.side === 'opponent') totalDamageToOpponent += entry.damage;
 
       if (att.el.burnPct) {
         if (tryApplyDebuff(def)) {
@@ -535,7 +548,7 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
         }
       }
       if (att.el.lifestealPct) {
-        entry.lifesteal = heal(att, res.damage * att.el.lifestealPct * dragonMult);
+        entry.lifesteal = heal(att, rawDmg * att.el.lifestealPct * dragonMult);
       }
     }
 
@@ -558,6 +571,7 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
   function tickBurn(f, q) {
     if (!f.burn || f.burn.turnsLeft <= 0) return;
     const dealt = takeDamage(f, f.burn.damage);
+    if (f.side === 'opponent') totalDamageToOpponent += dealt;
     f.burn.turnsLeft -= 1;
     if (f.burn.turnsLeft <= 0) f.burn = null;
     log.push({ q, side: f.side, type: 'burn', damage: dealt, hp: hpNow() });
@@ -590,13 +604,13 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
     attack(A, B, ansA, q);
     if (B.hp < hpBeforeB) B.tookDamageThisTurn = true;
 
-    if (stopAtZero && (A.hp <= 0 || B.hp <= 0)) { ended = true; break; }
+    if ((stopAtZero && (A.hp <= 0 || B.hp <= 0)) || (stopOnOpponentZero && B.hp <= 0)) { ended = true; break; }
 
     const hpBeforeA = A.hp;
     attack(B, A, ansB, q);
     if (A.hp < hpBeforeA) A.tookDamageThisTurn = true;
 
-    if (stopAtZero && (A.hp <= 0 || B.hp <= 0)) { ended = true; break; }
+    if ((stopAtZero && (A.hp <= 0 || B.hp <= 0)) || (stopOnOpponentZero && B.hp <= 0)) { ended = true; break; }
 
     // 3. Xét trigger cả 2 bên (v0.2) theo độ ưu tiên
     const triggerA = evaluateTrigger(A, B, ansA, q);
@@ -630,10 +644,14 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
         sk.cancelled = true;
         continue;
       }
+      const oppHpBeforeSkill = B.hp;
       executeSkillEffect(caster, target, sk);
+      if (B.hp < oppHpBeforeSkill) {
+        totalDamageToOpponent += (oppHpBeforeSkill - B.hp);
+      }
       sk.hp = hpNow();
       log.push({ q, side: sk.side, type: 'skill', skill: sk, hp: hpNow() });
-      if (stopAtZero && (A.hp <= 0 || B.hp <= 0)) {
+      if ((stopAtZero && (A.hp <= 0 || B.hp <= 0)) || (stopOnOpponentZero && B.hp <= 0)) {
         ended = true;
         break;
       }
@@ -647,7 +665,7 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
 
     tickBurn(A, q);
     tickBurn(B, q);
-    if (stopAtZero && (A.hp <= 0 || B.hp <= 0)) ended = true;
+    if ((stopAtZero && (A.hp <= 0 || B.hp <= 0)) || (stopOnOpponentZero && B.hp <= 0)) ended = true;
   }
 
   const sumTime = (arr) => arr.reduce((s, a) => s + (normalizeAnswer(a).timeMs ?? 0), 0);
@@ -663,6 +681,10 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
   else if (totalTimeB < totalTimeA) winner = 'opponent';
   else winner = 'draw';
 
+  const bossDamagePct = B.hp <= 0
+    ? 100
+    : Math.min(100, Math.floor((totalDamageToOpponent / Math.max(1, B.maxHp)) * 100));
+
   return {
     winner,
     challenger: {
@@ -673,6 +695,7 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
       stats: A.stats,
       combo: A.streak,
       energy: A.energy,
+      isExhausted: Boolean(exhaustedDamageMult && A.hp <= 0),
     },
     opponent: {
       hp: B.hp,
@@ -683,6 +706,9 @@ export function simulateBattle(snapA, snapB, answersA = [], answersB = [], seed 
       combo: B.streak,
       energy: B.energy,
     },
+    totalDamageToOpponent,
+    bossDamagePct,
+    bossDefeated: B.hp <= 0,
     questions: n,
     log,
   };

@@ -7,7 +7,8 @@
 | Ngày | 25/11/2026 |
 | Chủ sở hữu | Sonny (Nguyễn Hồng Sơn) |
 | Trạng thái | Approved (Đã triển khai trên `main`) |
-| Tài liệu liên quan | Repo: `docs/04-design/economy-v2/SDD-GACHA-v2.1.md`, `docs/04-design/SDD-INVITE-v1.0.md`, `TASK.md` (GĐ6–GĐ7). Project: `claude/SDD-GACHA-REFERRAL-TICKET-v0.3.md` v0.3, `claude/GEMINI-LEARNING-GROUPS.md` |
+| Cập nhật gần nhất | 2026-12-03 · Trần Trọng Phúc + Antigravity — bổ sung yêu cầu Đấu Bản sao số bạn bè (`FR-VIS-04`, `AT-12`) đồng bộ với [SRS-ARENA-PVP-RULES-v1.0.md](SRS-ARENA-PVP-RULES-v1.0.md) |
+| Tài liệu liên quan | Repo: `docs/04-design/economy-v2/SDD-GACHA-v2.1.md`, `docs/04-design/SDD-INVITE-v1.0.md`, `docs/02-requirements/SRS-ARENA-PVP-RULES-v1.0.md`, `TASK.md` (GĐ5–GĐ7). Project: `claude/SDD-GACHA-REFERRAL-TICKET-v0.3.md` v0.3, `claude/GEMINI-LEARNING-GROUPS.md` |
 
 **Bản 1.1 thay bản 1.0.** Bản 1.0 tự thiết kế hệ mời và hộp quà riêng, trùng với thiệp mời đã chạy và thiết kế gacha v2 trong repo. Bản 1.1 **xây trên thiệp mời có sẵn**, không làm gacha (thuộc GĐ6–GĐ7).
 
@@ -129,8 +130,9 @@ Khách (chưa đăng nhập), Người dùng, Hệ thống (server), Quản tr�
 | ID | Yêu cầu | Ưu tiên |
 |---|---|---|
 | FR-VIS-01 | Trang thăm pet của bạn: pet chính (cấp, trang phục), biệt danh, nhóm học, lộ trình đang học. Chỉ xem. | Must |
-| FR-VIS-02 | Thách đấu: tạo trận Duel có `opponentId` (phải là bạn `accepted`, không chặn nhau), dùng nguyên luồng Duel. | Must |
-| FR-VIS-03 | Trận bạn bè không cộng/trừ league points (BR-06). | Must |
+| FR-VIS-02 | Thách đấu: tạo trận Duel có `opponentId` (phải là bạn `accepted`, không chặn nhau), dùng nguyên luồng Đấu trường đồng bộ 2 người. | Must |
+| FR-VIS-03 | Trận giao hữu bạn bè (0 vé) không cộng/trừ league points (BR-06). | Must |
+| FR-VIS-04 | **Đấu Bản sao số bạn bè (2026-12-03):** trên thẻ Bạn bè / trang Thăm pet có nút **Đấu Bản sao số** (chơi ngay kể cả khi bạn offline). Server xác minh quan hệ `accepted`, lấy **đúng chỉ số pet thật** của bạn đó từ DB (không lọc chênh lệch cấp/LP, có cảnh báo nếu chênh `> 1` cấp), đổi tên hiển thị thành **`Bản sao số · <Tên bạn>`**, tính 1 vé · 50% thưởng Máy · dùng chung giới hạn tối đa `2 trận/ngày` với bạn đó. Ngoài ra, Ghép cặp Đấu trường khi fallback cũng ưu tiên chọn Bản sao số từ danh sách bạn bè (lọc `±1` cấp, `±150` LP) trước Ghost Bot hệ thống. | Must |
 
 ### 3.5 FR-MAP — Bạn bè trên lộ trình (Must)
 | ID | Yêu cầu | Ưu tiên |
@@ -247,6 +249,7 @@ Lỗi: `400` · `403` (không phải bạn / bị chặn) · `404` · `409` (vư
 | AT-09 | Học lại bài cũ không hiện "vượt qua"; học bài mới vượt bạn thì hiện | FR-MAP-07 |
 | AT-10 | Trận Duel bạn bè không đổi league points | BR-06 |
 | AT-11 | Rà payload mọi API của phân hệ: không có email, tên thật, ảnh Google | NFR-03 |
+| AT-12 | Đấu Bản sao số bạn bè: chặn `friendId` không phải bạn (`403`), tên hiển thị gắn nhãn `Bản sao số`, chỉ số pet khớp đúng `pet_data` bạn đó, giới hạn `2 trận/ngày` hoạt động chính xác | FR-VIS-04 |
 
 ---
 
@@ -264,3 +267,4 @@ Lỗi: `400` · `403` (không phải bạn / bị chặn) · `404` · `409` (vư
 | 1.0 | 24/11/2026 | Bản đầu (hệ mời và hộp quà riêng) |
 | 1.1 | 25/11/2026 | Xây trên thiệp mời có sẵn; bỏ Hộp Bạn Bè, Mảnh, pity, màn chọn pet (chuyển về GĐ6–GĐ7); thưởng bằng Gem/Sữa + vé gacha theo mốc |
 | 1.1.1 | 25/11/2026 | Đồng bộ sau triển khai & phản hồi PO: bỏ bước bắt buộc đặt biệt danh riêng (dùng thẳng tên hiển thị Tài khoản), bổ sung tìm kiếm & kết bạn bằng email khớp chính xác (`GET /api/friends/lookup`), thêm máy quét QR trong App (camera + chọn ảnh qua `jsqr`) & giữ mã `?add=` qua OAuth cho người chưa cài App, cập nhật bảng dữ liệu MySQL 5.5/5.6+ và route `/api/duel` khớp mã nguồn thật |
+| 1.1.2 | 2026-12-03 | Bổ sung `FR-VIS-04` và `AT-12` (**Đấu Bản sao số bạn bè**) theo góp ý thầy hướng dẫn, đồng bộ với `SRS-ARENA-PVP-RULES-v1.0.md` |

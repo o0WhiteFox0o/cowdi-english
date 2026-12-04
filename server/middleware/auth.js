@@ -1,27 +1,105 @@
 import '../config/env.js';
 import jwt from 'jsonwebtoken';
 import pool from '../config/database.js';
+import { STAFF_ONLY_FEATURES, canUseFeature } from '../../shared/feature-flags.js';
+
+let _tokenVersionEnsured = false;
 
 /**
- * Tạo middleware xác thực JWT từ header Authorization: Bearer <token>
- * Gắn req.user = { id, email, display_name, avatar_url, is_admin }
+ * Đảm bảo bảng users có cột token_version (idempotent, MySQL 5.6+).
+ * Giúp server không bị 503 khi vừa kéo code mà chưa kịp chạy migration tay.
  */
-export function createRequireAuth({ onHeartbeat = _runHeartbeat } = {}) {
-  return function requireAuthMiddleware(req, res, next) {
+export async function ensureUsersTokenVersionSchema(db = pool) {
+  if (_tokenVersionEnsured && db === pool) return;
+  try {
+    const [cols] = await db.execute(
+      `SELECT COLUMN_NAME FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = 'users'
+          AND COLUMN_NAME = 'token_version'`
+    );
+    if (Array.isArray(cols) && cols.length === 0) {
+      await db.execute('ALTER TABLE users ADD COLUMN token_version INT NOT NULL DEFAULT 1');
+    }
+    if (db === pool) _tokenVersionEnsured = true;
+  } catch (err) {
+    if (db === pool) {
+      console.warn('[auth] ensureUsersTokenVersionSchema warning:', err.message);
+    }
+  }
+}
+
+/**
+ * Tạo middleware xác thực JWT từ header Authorization: Bearer <token>.
+ * Kiểm tra thêm `token_version` (claim `tv`) trong DB để thu hồi phiên tức thì.
+ */
+export function createRequireAuth({ onHeartbeat = _runHeartbeat, db = pool } = {}) {
+  return async function requireAuthMiddleware(req, res, next) {
     const authHeader = req.headers['authorization'];
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return res.status(401).json({ error: 'Token không hợp lệ hoặc thiếu.' });
     }
 
     const token = authHeader.slice(7);
+    let payload;
     try {
-      const payload = jwt.verify(token, process.env.JWT_SECRET);
-      req.user = payload;
-      if (onHeartbeat) onHeartbeat(payload.id);
-      next();
+      payload = jwt.verify(token, process.env.JWT_SECRET);
     } catch {
       return res.status(401).json({ error: 'Token hết hạn hoặc không hợp lệ.' });
     }
+
+    if (!payload?.id) {
+      return res.status(401).json({ error: 'Token không hợp lệ.' });
+    }
+
+    // Kiểm tra token_version từ DB để thu hồi phiên khi logout / đổi quyền
+    if (db && typeof db.execute === 'function') {
+      try {
+        let row = null;
+        try {
+          const [[r]] = await db.execute(
+            'SELECT token_version, is_admin FROM users WHERE id = ?',
+            [payload.id]
+          );
+          row = r || null;
+        } catch (colErr) {
+          if (colErr?.code === 'ER_BAD_FIELD_ERROR' || String(colErr?.message || '').includes('token_version')) {
+            await ensureUsersTokenVersionSchema(db);
+            const [[r2]] = await db.execute(
+              'SELECT is_admin FROM users WHERE id = ?',
+              [payload.id]
+            );
+            row = r2 ? { ...r2, token_version: 1 } : null;
+          } else {
+            throw colErr;
+          }
+        }
+        if (!row) {
+          return res.status(401).json({ error: 'Tài khoản không còn tồn tại.' });
+        }
+        const dbVersion = Number(row.token_version ?? 1);
+        const tokenVersion = payload.tv !== undefined ? Number(payload.tv) : 1;
+        if (process.env.NODE_ENV === 'production' && payload.tv === undefined) {
+          return res.status(401).json({ error: 'Phiên đăng nhập cũ không còn hợp lệ.' });
+        }
+        if (tokenVersion !== dbVersion) {
+          return res.status(401).json({ error: 'Phiên đăng nhập đã bị thu hồi.' });
+        }
+        req.user = {
+          ...payload,
+          is_admin: row.is_admin ? 1 : 0,
+          isAdmin: Boolean(row.is_admin),
+        };
+      } catch (err) {
+        console.error('requireAuth session check error:', err.message);
+        return res.status(503).json({ error: 'Không thể xác thực phiên đăng nhập.' });
+      }
+    } else {
+      req.user = payload;
+    }
+
+    if (onHeartbeat) onHeartbeat(payload.id);
+    next();
   };
 }
 
@@ -53,6 +131,48 @@ export function createRequireAdmin(db = pool) {
 }
 
 export const requireAdmin = createRequireAdmin(pool);
+
+/**
+ * Fail-closed Staff Feature Gate (Luật 1 — STD-v1.2).
+ * Nếu `feature` không nằm trong `STAFF_ONLY_FEATURES` → luôn trả 403.
+ * Nếu cờ đang bật khóa → đọc động `is_admin` từ DB cho mỗi request.
+ */
+export function createRequireFeature(feature, db = pool) {
+  return async function requireFeatureMiddleware(req, res, next) {
+    if (typeof feature !== 'string' || !Object.prototype.hasOwnProperty.call(STAFF_ONLY_FEATURES, feature)) {
+      return res.status(403).json({ error: 'feature_locked', messageVi: 'Tính năng hiện không khả dụng.' });
+    }
+    if (!STAFF_ONLY_FEATURES[feature]) {
+      return next();
+    }
+    if (!req.user?.id) {
+      return res.status(401).json({ error: 'Chưa xác thực.' });
+    }
+    try {
+      const [[row]] = await db.execute(
+        'SELECT is_admin FROM users WHERE id = ?',
+        [req.user.id]
+      );
+      if (!canUseFeature(feature, row)) {
+        return res.status(403).json({
+          error: 'feature_locked',
+          feature,
+          messageVi: 'Tính năng đấu trực tiếp đang tạm khóa để bảo trì.',
+        });
+      }
+      req.user.is_admin = 1;
+      req.user.isAdmin = true;
+      next();
+    } catch (err) {
+      console.error('requireFeature error:', err.message);
+      return res.status(503).json({ error: 'feature_locked', messageVi: 'Không thể kiểm tra quyền tính năng.' });
+    }
+  };
+}
+
+export function requireFeature(feature, db = pool) {
+  return createRequireFeature(feature, db);
+}
 
 // In-memory throttle: { userId: lastTimestamp }
 const _hbCache = new Map();

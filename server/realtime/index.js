@@ -1,12 +1,27 @@
 import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
+import pool from '../config/database.js';
 import { register as registerPresence } from './presence.js';
 import { register as registerInvites } from './invites.js';
 import { register as registerMatchmaking } from './matchmaking.js';
 import { register as registerFriendRoom } from './friend-room.js';
 import { sanitizeDeviceId } from '../utils/arena-anti-abuse.js';
+import { canUseFeature } from '../../shared/feature-flags.js';
 
 let _io = null;
+
+const PVP_LOCKED_EVENTS = [
+  'invite:sync',
+  'matchmaking:join',
+  'matchmaking:leave',
+  'friend_room:create',
+  'friend_room:join',
+  'friend_room:respond',
+  'friend_room:cancel',
+  'friend_room:answer',
+  'friend_room:forfeit',
+  'friend_room:submit',
+];
 
 // Quản lý tối đa 5 socket / userId (theo thứ tự kết nối cũ -> mới)
 const MAX_SOCKETS_PER_USER = 5;
@@ -42,12 +57,33 @@ export function getIO() {
 }
 
 /**
+ * Ngắt toàn bộ socket đang mở của 1 user (khi logout hoặc thu hồi quyền).
+ */
+export function disconnectUserSockets(userId) {
+  const uid = Number(userId);
+  if (!uid) return;
+  if (_io) {
+    try {
+      _io.in(`user:${uid}`).disconnectSockets(true);
+    } catch { /* ignore */ }
+  }
+  const list = _userSockets.get(uid);
+  if (list) {
+    for (const s of [...list]) {
+      try { s.disconnect(true); } catch { /* ignore */ }
+    }
+    _userSockets.delete(uid);
+  }
+}
+
+/**
  * Gắn Socket.IO vào HTTP server (1 tiến trình Node).
  * Chỗ cắm @socket.io/redis-adapter được chuẩn bị sẵn khi mở rộng nhiều tiến trình.
  */
 export function attachRealtime(httpServer, options = {}) {
   const jwtSecret = options.jwtSecret || process.env.JWT_SECRET;
   const corsOrigin = options.corsOrigin || process.env.FRONTEND_URL || 'http://localhost:5173';
+  const db = options.db !== undefined ? options.db : pool;
 
   const io = new Server(httpServer, {
     path: '/socket.io',
@@ -73,8 +109,8 @@ export function attachRealtime(httpServer, options = {}) {
   //   io.adapter(createAdapter(pubClient, subClient));
   // }
 
-  // Xác thực JWT ngay ở handshake
-  io.use((socket, next) => {
+  // Xác thực JWT ngay ở handshake + kiểm tra token_version & is_admin từ DB
+  io.use(async (socket, next) => {
     const token = socket.handshake.auth?.token;
     if (!token || typeof token !== 'string') {
       return next(new Error('unauthorized'));
@@ -82,8 +118,42 @@ export function attachRealtime(httpServer, options = {}) {
     try {
       const payload = jwt.verify(token, jwtSecret);
       if (!payload?.id) return next(new Error('unauthorized'));
+
+      let isAdmin = Number(payload.is_admin) === 1;
+      if (db && typeof db.execute === 'function') {
+        let row = null;
+        try {
+          const [[r]] = await db.execute(
+            'SELECT token_version, is_admin FROM users WHERE id = ?',
+            [payload.id]
+          );
+          row = r || null;
+        } catch (colErr) {
+          if (colErr?.code === 'ER_BAD_FIELD_ERROR' || String(colErr?.message || '').includes('token_version')) {
+            const [[r2]] = await db.execute(
+              'SELECT is_admin FROM users WHERE id = ?',
+              [payload.id]
+            );
+            row = r2 ? { ...r2, token_version: 1 } : null;
+          } else {
+            throw colErr;
+          }
+        }
+        if (!row) return next(new Error('unauthorized'));
+        const dbVersion = Number(row.token_version ?? 1);
+        const tokenVersion = payload.tv !== undefined ? Number(payload.tv) : 1;
+        if (process.env.NODE_ENV === 'production' && payload.tv === undefined) {
+          return next(new Error('unauthorized'));
+        }
+        if (tokenVersion !== dbVersion) {
+          return next(new Error('unauthorized'));
+        }
+        isAdmin = Number(row.is_admin) === 1;
+      }
+
       socket.data.userId = Number(payload.id);
-      socket.data.user = payload;
+      socket.data.isAdmin = isAdmin;
+      socket.data.user = { ...payload, is_admin: isAdmin ? 1 : 0 };
       // Mã thiết bị (uuid lưu localStorage) — chỉ dùng chống 2 tài khoản cùng máy đấu có thưởng
       socket.data.deviceId = sanitizeDeviceId(socket.handshake.auth?.deviceId);
       return next();
@@ -159,9 +229,20 @@ export function attachRealtime(httpServer, options = {}) {
 
     // Đăng ký các module chức năng
     registerPresence(io, socket);
-    registerInvites(io, socket);
-    registerMatchmaking(io, socket);
-    registerFriendRoom(io, socket);
+    if (canUseFeature('pvp', { is_admin: socket.data.isAdmin ? 1 : 0 })) {
+      registerInvites(io, socket);
+      registerMatchmaking(io, socket);
+      registerFriendRoom(io, socket);
+    } else {
+      // Fail-closed: socket người dùng thường gọi sự kiện PvP luôn nhận lỗi feature_locked
+      for (const evt of PVP_LOCKED_EVENTS) {
+        socket.on(evt, (_payload, ack) => {
+          if (typeof ack === 'function') {
+            ack({ ok: false, error: 'feature_locked' });
+          }
+        });
+      }
+    }
 
     socket.on('disconnect', () => {
       const arr = _userSockets.get(userId);

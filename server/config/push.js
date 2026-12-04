@@ -23,14 +23,70 @@ if (PUBLIC_KEY && PRIVATE_KEY) {
 export const isPushReady = () => pushReady;
 export const getPublicKey = () => PUBLIC_KEY || '';
 
+const ALLOWED_PUSH_HOST_EXACT = new Set([
+  'fcm.googleapis.com',
+  'android.googleapis.com',
+  'updates.push.services.mozilla.com',
+  'push.services.mozilla.com',
+  'notify.windows.com',
+]);
+
+const ALLOWED_PUSH_HOST_SUFFIXES = [
+  '.push.apple.com',
+  '.notify.windows.com',
+  '.push.services.mozilla.com',
+];
+
+/**
+ * Chống SSRF (Luật 6): chỉ cho phép endpoint HTTPS thuộc các nhà cung cấp Web Push hợp lệ.
+ */
+export function isAllowedPushEndpoint(rawUrl) {
+  if (typeof rawUrl !== 'string' || rawUrl.length > 500) return false;
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  const host = parsed.hostname.toLowerCase();
+  if (!host) return false;
+  if (ALLOWED_PUSH_HOST_EXACT.has(host)) return true;
+  return ALLOWED_PUSH_HOST_SUFFIXES.some((suffix) => host.endsWith(suffix) && host.length > suffix.length);
+}
+
+/**
+ * Giờ yên lặng toàn cục: 21:00 – 07:00 theo giờ Việt Nam (UTC+7).
+ */
+export function isQuietHoursVN(now = new Date()) {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      hour: '2-digit',
+      hour12: false,
+    });
+    const hourStr = fmt.formatToParts(now).find((p) => p.type === 'hour')?.value || '12';
+    const hour = Number(hourStr === '24' ? '0' : hourStr);
+    return hour >= 21 || hour < 7;
+  } catch {
+    const vnHour = (now.getUTCHours() + 7) % 24;
+    return vnHour >= 21 || vnHour < 7;
+  }
+}
+
 /**
  * Gửi push notification tới TẤT CẢ thiết bị của user.
+ * Áp dụng giờ yên lặng 21:00–07:00 VN tập trung (trừ `bypassQuietHours: true`).
  * @param {number} userId
  * @param {object} payload  { title, body, icon, badge, tag, url, actions? }
- * @returns {Promise<{sent:number, failed:number}>}
+ * @param {object} [options] { bypassQuietHours?: boolean }
+ * @returns {Promise<{sent:number, failed:number, skipped?:string}>}
  */
-export async function sendPushToUser(userId, payload) {
+export async function sendPushToUser(userId, payload, options = {}) {
   if (!pushReady) return { sent: 0, failed: 0 };
+  if (!options?.bypassQuietHours && isQuietHoursVN()) {
+    return { sent: 0, failed: 0, skipped: 'quiet_hours' };
+  }
 
   const [subs] = await pool.execute(
     'SELECT id, endpoint, p256dh, auth_key FROM push_subscriptions WHERE user_id = ?',
