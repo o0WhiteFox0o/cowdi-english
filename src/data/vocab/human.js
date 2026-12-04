@@ -26,9 +26,9 @@ export const HUMAN_TOPIC = {
           related: "headache, headband, headline, headquarters"
         ,
           examples: [
-            {"en":"She nodded her head and agreed.","vi":"Cô ấy gật đầu đồng ý.","context":"Trò chuyện"},
-            {"en":"Wear a helmet to protect your head.","vi":"Đội mũ bảo hiểm để bảo vệ đầu.","context":"Đi đường"},
-            {"en":"He bumped his head on the low door.","vi":"Anh ấy đụng đầu vào khung cửa thấp.","context":"Ở nhà"}
+            {"en":"She nodded her head to say yes.","vi":"Cô ấy gật đầu để nói đồng ý.","context":"Trò chuyện"},
+            {"en":"Put a hat on your head in the sun.","vi":"Đội mũ lên đầu khi ra nắng.","context":"Ngoài trời"},
+            {"en":"He hit his head on the low door.","vi":"Anh ấy đụng đầu vào cánh cửa thấp.","context":"Ở nhà"}
           ]
         },
         {
@@ -42,9 +42,9 @@ export const HUMAN_TOPIC = {
           related: "facial, Facebook, face-to-face, surface"
         ,
           examples: [
-            {"en":"Wash your face with cool water.","vi":"Rửa mặt bằng nước mát đi.","context":"Buổi sáng"},
-            {"en":"A big smile lit up his face.","vi":"Nụ cười rạng rỡ hiện lên trên khuôn mặt anh.","context":"Gặp bạn"},
-            {"en":"I never forget a friendly face.","vi":"Tôi không bao giờ quên một khuôn mặt thân thiện.","context":"Giao tiếp"}
+            {"en":"Wash your face with cold water.","vi":"Rửa mặt bằng nước lạnh đi.","context":"Buổi sáng"},
+            {"en":"I saw a big smile on his face.","vi":"Tôi thấy nụ cười lớn trên khuôn mặt anh ấy.","context":"Gặp bạn"},
+            {"en":"Do you remember that man's face?","vi":"Bạn có nhớ khuôn mặt người đàn ông đó không?","context":"Trò chuyện"}
           ]
         },
         {
@@ -58,9 +58,9 @@ export const HUMAN_TOPIC = {
           related: "eyesight, eyebrow, eyelash, eyeglasses"
         ,
           examples: [
-            {"en":"Close your eyes and rest a minute.","vi":"Nhắm mắt nghỉ một phút đi.","context":"Nghỉ ngơi"},
-            {"en":"Smoke from the fire stung my eye.","vi":"Khói bếp làm cay mắt tôi.","context":"Nấu ăn"},
-            {"en":"Keep an eye on the soup pot.","vi":"Để mắt trông nồi canh giúp tôi.","context":"Ở bếp"}
+            {"en":"Close your eyes and sleep for a bit.","vi":"Nhắm mắt và ngủ một chút đi.","context":"Nghỉ ngơi"},
+            {"en":"Dust got into my left eye.","vi":"Bụi bay vào mắt trái của tôi.","context":"Đi đường"},
+            {"en":"The cat has two bright green eyes.","vi":"Con mèo có hai mắt màu xanh lá sáng.","context":"Thú cưng"}
           ]
         },
         {
@@ -74,9 +74,9 @@ export const HUMAN_TOPIC = {
           related: "earring, earphone, earbud, earworm"
         ,
           examples: [
-            {"en":"He whispered the password in my ear.","vi":"Cậu ấy thì thầm mật khẩu vào tai tôi.","context":"Ở lớp"},
-            {"en":"Cold wind made my ears turn red.","vi":"Gió lạnh làm hai tai tôi đỏ ửng.","context":"Mùa đông"},
-            {"en":"The doctor checked the boy's left ear.","vi":"Bác sĩ kiểm tra tai trái của cậu bé.","context":"Khám bệnh"}
+            {"en":"He said the word into my ear.","vi":"Cậu ấy nói từ đó vào tai tôi.","context":"Ở lớp"},
+            {"en":"My ears feel cold in this wind.","vi":"Tai tôi thấy lạnh trong cơn gió này.","context":"Mùa đông"},
+            {"en":"The doctor looked inside the boy's ear.","vi":"Bác sĩ nhìn vào bên trong tai cậu bé.","context":"Khám bệnh"}
           ]
         },
         {
@@ -90,9 +90,9 @@ export const HUMAN_TOPIC = {
           related: "nosy, nostril, nose-bleed"
         ,
           examples: [
-            {"en":"My nose feels stuffed from this cold.","vi":"Mũi tôi bị nghẹt vì trận cảm này.","context":"Sức khỏe"},
-            {"en":"The puppy pressed its cold nose against me.","vi":"Chú cún dí chiếc mũi lạnh vào người tôi.","context":"Thú cưng"},
-            {"en":"She pushed her glasses up her nose.","vi":"Cô ấy đẩy gọng kính lên sống mũi.","context":"Đọc sách"}
+            {"en":"My nose is red from the cold.","vi":"Mũi tôi đỏ lên vì trời lạnh.","context":"Mùa đông"},
+            {"en":"The dog put its nose on my hand.","vi":"Con chó đặt mũi lên bàn tay tôi.","context":"Thú cưng"},
+            {"en":"She wiped her nose with a tissue.","vi":"Cô ấy lau mũi bằng khăn giấy.","context":"Ở nhà"}
           ]
         },
         {
@@ -106,9 +106,9 @@ export const HUMAN_TOPIC = {
           related: "mouthwash, mouthful, mouth-watering"
         ,
           examples: [
-            {"en":"Open your mouth wide for the dentist.","vi":"Há miệng to ra cho nha sĩ khám.","context":"Nha khoa"},
-            {"en":"Don't talk with food in your mouth.","vi":"Đừng nói chuyện khi miệng đang có thức ăn.","context":"Bữa cơm"},
-            {"en":"He covered his mouth during a yawn.","vi":"Anh ấy che miệng khi ngáp.","context":"Lịch sự"}
+            {"en":"Open your mouth for the doctor.","vi":"Há miệng ra cho bác sĩ khám.","context":"Khám bệnh"},
+            {"en":"Do not talk with food in your mouth.","vi":"Đừng nói chuyện khi có thức ăn trong miệng.","context":"Bữa ăn"},
+            {"en":"He put his hand over his mouth.","vi":"Anh ấy đưa tay che miệng lại.","context":"Ở lớp"}
           ]
         },
         {
@@ -121,9 +121,9 @@ export const HUMAN_TOPIC = {
           related: "teeth (số nhiều), toothbrush, toothpaste, toothache"
         ,
           examples: [
-            {"en":"Brush your teeth before going to bed.","vi":"Đánh răng trước khi đi ngủ.","context":"Buổi tối"},
-            {"en":"A loose tooth fell out at lunch.","vi":"Một chiếc răng lung lay rụng lúc ăn trưa.","context":"Trẻ em"},
-            {"en":"Cold ice cream made my tooth ache.","vi":"Kem lạnh làm răng tôi ê buốt.","context":"Ăn uống"}
+            {"en":"Brush your teeth before bed.","vi":"Đánh răng trước khi đi ngủ.","context":"Buổi tối"},
+            {"en":"My little brother lost a front tooth.","vi":"Em trai tôi bị rụng một chiếc răng cửa.","context":"Gia đình"},
+            {"en":"Cold water hurts my back tooth.","vi":"Nước lạnh làm đau răng hàm của tôi.","context":"Ăn uống"}
           ]
         },
         {
@@ -135,9 +135,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Tongue → Tung (lưỡi tung thức ăn)"
         ,
           examples: [
-            {"en":"Hot soup burned the tip of my tongue.","vi":"Canh nóng làm bỏng đầu lưỡi tôi.","context":"Bữa ăn"},
-            {"en":"The cat licked milk with its pink tongue.","vi":"Con mèo liếm sữa bằng chiếc lưỡi hồng.","context":"Thú cưng"},
-            {"en":"His name is right on my tongue.","vi":"Tên anh ấy ở ngay đầu lưỡi tôi rồi.","context":"Trò chuyện"}
+            {"en":"Hot soup burned my tongue.","vi":"Canh nóng làm bỏng lưỡi tôi.","context":"Bữa ăn"},
+            {"en":"The dog drank water with its tongue.","vi":"Con chó uống nước bằng lưỡi.","context":"Thú cưng"},
+            {"en":"The doctor asked me to show my tongue.","vi":"Bác sĩ bảo tôi thè lưỡi ra.","context":"Khám bệnh"}
           ]
         },
         {
@@ -149,9 +149,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Lipstick = Lip (môi) + Stick → thỏi son môi"
         ,
           examples: [
-            {"en":"Dry winter air cracked my bottom lip.","vi":"Không khí mùa đông hanh khô làm nứt môi dưới tôi.","context":"Mùa đông"},
-            {"en":"She bit her lip while thinking hard.","vi":"Cô ấy mím môi khi suy nghĩ kỹ.","context":"Suy tư"},
-            {"en":"Wipe the milk foam off your upper lip.","vi":"Lau bọt sữa dính trên môi trên đi.","context":"Quán cà phê"}
+            {"en":"Cold air makes my lips dry.","vi":"Không khí lạnh làm môi tôi bị khô.","context":"Mùa đông"},
+            {"en":"She put red color on her lips.","vi":"Cô ấy tô màu đỏ lên môi.","context":"Trang điểm"},
+            {"en":"There is milk on your top lip.","vi":"Có sữa dính trên môi trên của bạn.","context":"Quán nước"}
           ]
         },
         {
@@ -163,9 +163,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Cheek gần giống \"cheeky\" → em bé má phúng phính hay cheeky (nghịch ngợm)"
         ,
           examples: [
-            {"en":"The baby's cheeks turned pink in the sun.","vi":"Hai má em bé ửng hồng dưới nắng.","context":"Ngoài trời"},
-            {"en":"Grandma kissed me gently on the cheek.","vi":"Bà hôn nhẹ lên má tôi.","context":"Gia đình"},
-            {"en":"A tear rolled slowly down her cheek.","vi":"Một giọt nước mắt lăn chậm trên má cô.","context":"Cảm xúc"}
+            {"en":"The baby's cheeks are pink and soft.","vi":"Má em bé hồng và mềm.","context":"Gia đình"},
+            {"en":"Grandma kissed me on the cheek.","vi":"Bà hôn lên má tôi.","context":"Ở nhà"},
+            {"en":"She had paint on her right cheek.","vi":"Cô bé dính sơn trên má phải.","context":"Vẽ tranh"}
           ]
         },
         {
@@ -177,9 +177,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Chin có 4 chữ → cằm ở dưới cùng giống hàng cuối"
         ,
           examples: [
-            {"en":"He rested his chin on both hands.","vi":"Cậu ấy chống cằm bằng hai tay.","context":"Ở lớp"},
-            {"en":"Keep your chin up and try again.","vi":"Ngẩng cao đầu lên và thử lại.","context":"Động viên"},
-            {"en":"A drop of sauce dripped onto his chin.","vi":"Một giọt nước sốt nhỏ xuống cằm anh.","context":"Ăn uống"}
+            {"en":"He put his chin on his hand.","vi":"Cậu ấy đặt cằm lên tay.","context":"Ở lớp"},
+            {"en":"There is soup on your chin.","vi":"Có canh dính trên cằm bạn.","context":"Bữa ăn"},
+            {"en":"The barber shaved under his chin.","vi":"Thợ cắt tóc cạo râu dưới cằm anh ấy.","context":"Tiệm tóc"}
           ]
         },
         {
@@ -191,9 +191,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Fore (trước) + Head (đầu) → phần trước của đầu = trán"
         ,
           examples: [
-            {"en":"Mom felt my forehead for a fever.","vi":"Mẹ sờ trán xem tôi có sốt không.","context":"Ở nhà"},
-            {"en":"He wiped sweat off his forehead after running.","vi":"Anh ấy lau mồ hôi trên trán sau khi chạy.","context":"Thể thao"},
-            {"en":"Bangs fell softly across her forehead.","vi":"Tóc mái buông nhẹ trước trán cô.","context":"Tiệm tóc"}
+            {"en":"Mom touched my forehead to check for fever.","vi":"Mẹ sờ trán tôi để kiểm tra xem có sốt không.","context":"Ở nhà"},
+            {"en":"He wiped sweat off his forehead.","vi":"Anh ấy lau mồ hôi trên trán.","context":"Thể thao"},
+            {"en":"Her hair covers her forehead.","vi":"Tóc cô ấy che phần trán.","context":"Tiệm tóc"}
           ]
         },
         {
@@ -205,9 +205,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Eye (mắt) + Brow → hàng lông phía trên mắt"
         ,
           examples: [
-            {"en":"Dad raised one eyebrow at my excuse.","vi":"Bố nhướng một bên lông mày trước lời giải thích của tôi.","context":"Gia đình"},
-            {"en":"She trimmed her eyebrows before the party.","vi":"Cô ấy tỉa lông mày trước buổi tiệc.","context":"Trang điểm"},
-            {"en":"His thick eyebrows almost meet in the middle.","vi":"Hàng lông mày rậm của anh gần như nối liền nhau.","context":"Ngoại hình"}
+            {"en":"Dad lifted one eyebrow when I spoke.","vi":"Bố nhướng một bên lông mày khi tôi nói.","context":"Gia đình"},
+            {"en":"She brushed her eyebrows before going out.","vi":"Cô ấy chải lông mày trước khi ra ngoài.","context":"Trang điểm"},
+            {"en":"He has thick black eyebrows.","vi":"Anh ấy có lông mày đen và dày.","context":"Ngoại hình"}
           ]
         },
         {
@@ -219,9 +219,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Eye (mắt) + Lash (sợi) → sợi lông mi"
         ,
           examples: [
-            {"en":"A stray eyelash fell onto my cheek.","vi":"Một sợi lông mi rụng rơi xuống má tôi.","context":"Đời thường"},
-            {"en":"The newborn already has long dark eyelashes.","vi":"Em bé mới sinh đã có hàng lông mi dài và đen.","context":"Gia đình"},
-            {"en":"Raindrops clung to her eyelashes.","vi":"Giọt mưa đọng trên hàng lông mi cô.","context":"Trời mưa"}
+            {"en":"An eyelash fell onto my cheek.","vi":"Một sợi lông mi rơi xuống má tôi.","context":"Đời thường"},
+            {"en":"The baby has long dark eyelashes.","vi":"Em bé có hàng lông mi dài và đen.","context":"Gia đình"},
+            {"en":"Rain got on her eyelashes.","vi":"Nước mưa dính lên lông mi cô ấy.","context":"Trời mưa"}
           ]
         },
         {
@@ -233,9 +233,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Necklace = Neck (cổ) + Lace → dây chuyền đeo cổ"
         ,
           examples: [
-            {"en":"Wrap a warm scarf around your neck.","vi":"Quấn khăn ấm quanh cổ vào.","context":"Ra ngoài"},
-            {"en":"Staring at screens gave me a stiff neck.","vi":"Nhìn màn hình lâu làm cổ tôi bị mỏi cứng.","context":"Đi làm"},
-            {"en":"She hung her ID card around her neck.","vi":"Cô ấy đeo thẻ nhân viên quanh cổ.","context":"Văn phòng"}
+            {"en":"Wear a warm scarf around your neck.","vi":"Quấn khăn ấm quanh cổ của bạn.","context":"Mùa đông"},
+            {"en":"My neck hurts after using the computer.","vi":"Cổ tôi đau sau khi dùng máy tính.","context":"Đi làm"},
+            {"en":"She wears a gold chain on her neck.","vi":"Cô ấy đeo dây chuyền vàng trên cổ.","context":"Trang phục"}
           ]
         },
         {
@@ -248,9 +248,9 @@ export const HUMAN_TOPIC = {
           context: "💡 Dùng khi: idiom: \"shoulder to shoulder\" = sát cánh, \"cold shoulder\" = lạnh nhạt"
         ,
           examples: [
-            {"en":"He carried the heavy backpack on one shoulder.","vi":"Cậu ấy đeo chiếc ba lô nặng trên một bên vai.","context":"Đi học"},
-            {"en":"My coach patted me on the shoulder.","vi":"Huấn luyện viên vỗ vai động viên tôi.","context":"Sân tập"},
-            {"en":"Look over your shoulder before crossing.","vi":"Ngoái nhìn qua vai trước khi sang đường.","context":"Giao thông"}
+            {"en":"He put the heavy bag on his shoulder.","vi":"Cậu ấy đeo chiếc túi nặng lên vai.","context":"Đi học"},
+            {"en":"My friend tapped me on the shoulder.","vi":"Bạn tôi vỗ lên vai tôi.","context":"Ngoài phố"},
+            {"en":"Look over your shoulder before you turn.","vi":"Nhìn qua vai trước khi bạn rẽ.","context":"Đi đường"}
           ]
         },
         {
@@ -262,9 +262,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Arm = Cánh tay, cũng có nghĩa \"vũ khí\" → tay là vũ khí"
         ,
           examples: [
-            {"en":"Raise your arm if you know the answer.","vi":"Giơ tay lên nếu bạn biết câu trả lời.","context":"Ở lớp"},
-            {"en":"She held the sleeping puppy in her arms.","vi":"Cô ấy bế chú cún đang ngủ trong vòng tay.","context":"Ở nhà"},
-            {"en":"The nurse gave the vaccine in my arm.","vi":"Y tá tiêm vắc xin vào cánh tay tôi.","context":"Phòng khám"}
+            {"en":"Raise your arm if you have a question.","vi":"Giơ tay lên nếu bạn có câu hỏi.","context":"Ở lớp"},
+            {"en":"She held the cat in her arms.","vi":"Cô ấy bế con mèo trong tay.","context":"Ở nhà"},
+            {"en":"My left arm feels tired after swimming.","vi":"Cánh tay trái tôi thấy mỏi sau khi bơi.","context":"Bể bơi"}
           ]
         },
         {
@@ -276,9 +276,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "El + Bow (cung) → khuỷu tay cong như cung"
         ,
           examples: [
-            {"en":"Take your elbows off the dining table.","vi":"Bỏ khuỷu tay khỏi bàn ăn đi.","context":"Bữa cơm"},
-            {"en":"I scraped my elbow falling off the bike.","vi":"Tôi trầy khuỷu tay khi ngã xe đạp.","context":"Ngoài phố"},
-            {"en":"He nudged my elbow to point at the stage.","vi":"Cậu ấy huých khuỷu tay tôi để chỉ lên sân khấu.","context":"Sự kiện"}
+            {"en":"Keep your elbows off the dinner table.","vi":"Đừng đặt khuỷu tay lên bàn ăn tối.","context":"Bữa ăn"},
+            {"en":"I hurt my elbow when I fell.","vi":"Tôi bị đau khuỷu tay khi ngã.","context":"Sân chơi"},
+            {"en":"My jacket has a hole at the elbow.","vi":"Áo khoác của tôi bị thủng ở khuỷu tay.","context":"Quần áo"}
           ]
         },
         {
@@ -290,9 +290,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Wristwatch = Wrist (cổ tay) + Watch → đồng hồ đeo cổ tay"
         ,
           examples: [
-            {"en":"She wears a silver watch on her wrist.","vi":"Cô ấy đeo chiếc đồng hồ bạc trên cổ tay.","context":"Trang phục"},
-            {"en":"Typing all day made my right wrist sore.","vi":"Gõ máy cả ngày làm cổ tay phải tôi đau nhức.","context":"Văn phòng"},
-            {"en":"The nurse checked the pulse on his wrist.","vi":"Y tá bắt mạch ở cổ tay anh ấy.","context":"Bệnh viện"}
+            {"en":"She wears a watch on her left wrist.","vi":"Cô ấy đeo đồng hồ ở cổ tay trái.","context":"Trang phục"},
+            {"en":"Writing a lot made my wrist hurt.","vi":"Viết nhiều làm cổ tay tôi bị đau.","context":"Ở lớp"},
+            {"en":"The nurse checked his wrist.","vi":"Y tá kiểm tra cổ tay anh ấy.","context":"Bệnh viện"}
           ]
         },
         {
@@ -306,9 +306,9 @@ export const HUMAN_TOPIC = {
           related: "handful, handshake, handmade, handy"
         ,
           examples: [
-            {"en":"Wash your hands with soap before eating.","vi":"Rửa tay bằng xà phòng trước khi ăn.","context":"Ở nhà"},
-            {"en":"Can you lend me a hand with this box?","vi":"Bạn phụ tôi khiêng chiếc thùng này được không?","context":"Chuyển đồ"},
-            {"en":"They walked down the street hand in hand.","vi":"Họ nắm tay nhau đi dọc con phố.","context":"Dạo phố"}
+            {"en":"Wash your hands before lunch.","vi":"Rửa tay trước bữa trưa.","context":"Ở nhà"},
+            {"en":"Hold my hand when we cross the road.","vi":"Nắm tay tôi khi chúng ta sang đường.","context":"Đi đường"},
+            {"en":"He carried two bags in one hand.","vi":"Anh ấy xách hai túi bằng một tay.","context":"Đi chợ"}
           ]
         },
         {
@@ -322,9 +322,9 @@ export const HUMAN_TOPIC = {
           related: "fingerprint, fingertip, fingernail"
         ,
           examples: [
-            {"en":"She pointed one finger at the map.","vi":"Cô ấy chỉ một ngón tay lên bản đồ.","context":"Du lịch"},
-            {"en":"I cut my finger slicing fresh carrots.","vi":"Tôi bị đứt tay khi thái cà rốt.","context":"Nấu ăn"},
-            {"en":"Count the coins on your fingers first.","vi":"Đếm số xu trên đầu ngón tay trước đi.","context":"Học toán"}
+            {"en":"She pointed her finger at the photo.","vi":"Cô ấy chỉ ngón tay vào bức ảnh.","context":"Ở nhà"},
+            {"en":"I cut my finger with a kitchen knife.","vi":"Tôi bị đứt ngón tay vì dao làm bếp.","context":"Nấu ăn"},
+            {"en":"The child counted on his fingers.","vi":"Đứa trẻ đếm bằng các ngón tay.","context":"Học toán"}
           ]
         },
         {
@@ -336,9 +336,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Thumbs up 👍 = giơ ngón cái"
         ,
           examples: [
-            {"en":"He gave me a big thumbs up.","vi":"Cậu ấy giơ ngón cái khen tôi.","context":"Cổ vũ"},
-            {"en":"The toddler still sucks his thumb at night.","vi":"Bé nhỏ vẫn mút ngón cái vào ban đêm.","context":"Gia đình"},
-            {"en":"Unlock the phone with your right thumb.","vi":"Mở khóa điện thoại bằng ngón cái phải.","context":"Công nghệ"}
+            {"en":"He gave me a thumbs up after class.","vi":"Cậu ấy giơ ngón cái với tôi sau giờ học.","context":"Ở trường"},
+            {"en":"The baby likes to suck his thumb.","vi":"Em bé thích mút ngón cái.","context":"Gia đình"},
+            {"en":"I use my thumb to open my phone.","vi":"Tôi dùng ngón cái để mở điện thoại.","context":"Điện thoại"}
           ]
         },
         {
@@ -350,9 +350,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Palm cũng có nghĩa \"cây cọ\" → lòng bàn tay phẳng như lá cọ"
         ,
           examples: [
-            {"en":"She held three shiny coins in her palm.","vi":"Cô ấy cầm ba đồng xu sáng bóng trong lòng bàn tay.","context":"Đi chợ"},
-            {"en":"My palms get sweaty before a speech.","vi":"Lòng bàn tay tôi hay đổ mồ hôi trước khi thuyết trình.","context":"Thuyết trình"},
-            {"en":"Rub the lotion between your palms first.","vi":"Xoa kem dưỡng giữa hai lòng bàn tay trước.","context":"Chăm sóc da"}
+            {"en":"She held three coins in her palm.","vi":"Cô ấy cầm ba đồng xu trong lòng bàn tay.","context":"Đi chợ"},
+            {"en":"My palms get wet when I feel hot.","vi":"Lòng bàn tay tôi bị ướt khi trời nóng.","context":"Mùa hè"},
+            {"en":"Put some cream on your palm first.","vi":"Cho một ít kem lên lòng bàn tay trước.","context":"Ở nhà"}
           ]
         },
         {
@@ -364,9 +364,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Chessboard → chest ~ bàn cờ đặt trước ngực"
         ,
           examples: [
-            {"en":"He placed his hand over his chest.","vi":"Anh ấy đặt tay lên ngực.","context":"Chào cờ"},
-            {"en":"Deep breathing eases tightness in the chest.","vi":"Hít thở sâu giúp giảm tức ngực.","context":"Thư giãn"},
-            {"en":"She hugged the photo tightly to her chest.","vi":"Cô ấy ôm chặt tấm ảnh vào ngực.","context":"Kỷ niệm"}
+            {"en":"He put his hand on his chest.","vi":"Anh ấy đặt tay lên ngực.","context":"Chào cờ"},
+            {"en":"I felt pain in my chest after running.","vi":"Tôi thấy đau ngực sau khi chạy.","context":"Thể thao"},
+            {"en":"The child held the book against her chest.","vi":"Cô bé ôm cuốn sách vào ngực.","context":"Ở trường"}
           ]
         },
         {
@@ -380,9 +380,9 @@ export const HUMAN_TOPIC = {
           related: "backbone, backpack, background, feedback"
         ,
           examples: [
-            {"en":"Sit straight so your back won't ache.","vi":"Ngồi thẳng lưng kẻo đau lưng.","context":"Học bài"},
-            {"en":"He lay on his back watching the clouds.","vi":"Cậu ấy nằm ngửa ngắm mây trời.","context":"Công viên"},
-            {"en":"The sun warmed my back during the walk.","vi":"Nắng sưởi ấm lưng tôi suốt đoạn đường đi bộ.","context":"Buổi sáng"}
+            {"en":"Sit up so your back does not hurt.","vi":"Ngồi thẳng lên để lưng bạn không đau.","context":"Học bài"},
+            {"en":"He lay on his back on the grass.","vi":"Cậu ấy nằm ngửa trên bãi cỏ.","context":"Công viên"},
+            {"en":"My back is wet with sweat.","vi":"Lưng tôi ướt mồ hôi.","context":"Mùa hè"}
           ]
         },
         {
@@ -394,9 +394,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Sto + mach → dạ dày \"máy\" tiêu hóa"
         ,
           examples: [
-            {"en":"My stomach growled loudly before noon.","vi":"Bụng tôi kêu ọc ọc trước giờ trưa.","context":"Ở lớp"},
-            {"en":"Ginger tea settled my upset stomach.","vi":"Trà gừng làm dịu cơn đau bụng của tôi.","context":"Ở nhà"},
-            {"en":"Don't swim right on a full stomach.","vi":"Đừng bơi ngay khi bụng đang no.","context":"Bể bơi"}
+            {"en":"My stomach hurts after eating too fast.","vi":"Bụng tôi đau sau khi ăn quá nhanh.","context":"Bữa ăn"},
+            {"en":"Warm tea helps my stomach feel better.","vi":"Trà ấm giúp bụng tôi dễ chịu hơn.","context":"Ở nhà"},
+            {"en":"I cannot swim on a full stomach.","vi":"Tôi không thể bơi khi bụng đang no.","context":"Bể bơi"}
           ]
         },
         {
@@ -408,9 +408,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Waist gần giống \"waste\" → đừng lãng phí (waste) eo thon!"
         ,
           examples: [
-            {"en":"These jeans feel a bit loose around my waist.","vi":"Chiếc quần bò này hơi rộng quanh eo tôi.","context":"Mua sắm"},
-            {"en":"Tie the apron firmly around your waist.","vi":"Buộc tạp dề chắc quanh eo vào.","context":"Nấu ăn"},
-            {"en":"Water reached up to our waists in the pool.","vi":"Nước trong bể dâng ngang eo chúng tôi.","context":"Bơi lội"}
+            {"en":"These pants are too wide at my waist.","vi":"Chiếc quần này quá rộng ở phần eo của tôi.","context":"Mua sắm"},
+            {"en":"Tie the belt around your waist.","vi":"Thắt dây lưng quanh eo của bạn.","context":"Trang phục"},
+            {"en":"The pool water came up to my waist.","vi":"Nước bể bơi dâng lên đến eo tôi.","context":"Bơi lội"}
           ]
         },
         {
@@ -422,9 +422,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Hip-hop → điệu nhảy lắc hông"
         ,
           examples: [
-            {"en":"She stood with both hands on her hips.","vi":"Cô ấy đứng chống hai tay lên hông.","context":"Ở nhà"},
-            {"en":"Warm up your hips before starting the run.","vi":"Khởi động khớp hông trước khi chạy.","context":"Thể thao"},
-            {"en":"Mom carried the baby resting on her hip.","vi":"Mẹ bế em bé tựa bên hông.","context":"Gia đình"}
+            {"en":"She put both hands on her hips.","vi":"Cô ấy đặt cả hai tay lên hông.","context":"Ở nhà"},
+            {"en":"My grandfather has pain in his hip.","vi":"Ông tôi bị đau ở hông.","context":"Sức khỏe"},
+            {"en":"Mom carried the baby on her hip.","vi":"Mẹ bế em bé bên hông.","context":"Gia đình"}
           ]
         },
         {
@@ -438,9 +438,9 @@ export const HUMAN_TOPIC = {
           related: "legacy, legend, leggings"
         ,
           examples: [
-            {"en":"My legs felt heavy after climbing ten floors.","vi":"Hai chân tôi mỏi nhừ sau khi leo mười tầng.","context":"Chung cư"},
-            {"en":"He stretched both legs before the race.","vi":"Cậu ấy giãn hai chân trước cuộc đua.","context":"Sân vận động"},
-            {"en":"The cat rubbed softly against my leg.","vi":"Con mèo cọ nhẹ vào chân tôi.","context":"Thú cưng"}
+            {"en":"My legs feel tired after the long walk.","vi":"Chân tôi thấy mỏi sau quãng đường đi bộ dài.","context":"Đi bộ"},
+            {"en":"He broke his right leg in a game.","vi":"Cậu ấy bị gãy chân phải trong một trận đấu.","context":"Thể thao"},
+            {"en":"The cat slept next to my leg.","vi":"Con mèo ngủ cạnh chân tôi.","context":"Thú cưng"}
           ]
         },
         {
@@ -453,9 +453,9 @@ export const HUMAN_TOPIC = {
           context: "💡 Dùng khi: vận động, idiom: \"on your knees\" = quỳ xuống"
         ,
           examples: [
-            {"en":"She scraped her knee on the gravel path.","vi":"Cô bé trầy đầu gối trên lối đi rải sỏi.","context":"Sân chơi"},
-            {"en":"Bend your knees when lifting heavy boxes.","vi":"Khuỵu đầu gối xuống khi nhấc thùng nặng.","context":"Chuyển nhà"},
-            {"en":"Rainy days make Grandpa's old knee ache.","vi":"Trời mưa làm đầu gối của ông đau nhức.","context":"Gia đình"}
+            {"en":"She fell and cut her left knee.","vi":"Cô bé ngã và bị trầy đầu gối trái.","context":"Sân chơi"},
+            {"en":"Bend your knees when you lift that box.","vi":"Gập đầu gối khi bạn nhấc chiếc hộp đó.","context":"Ở nhà"},
+            {"en":"My knee hurts when I climb stairs.","vi":"Đầu gối tôi đau khi leo cầu thang.","context":"Sức khỏe"}
           ]
         },
         {
@@ -467,9 +467,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Ankle bracelet → vòng mắt cá chân"
         ,
           examples: [
-            {"en":"I twisted my ankle stepping off the curb.","vi":"Tôi bị trẹo mắt cá chân khi bước xuống vỉa hè.","context":"Ngoài phố"},
-            {"en":"Ice helped bring down the swelling on his ankle.","vi":"Chườm đá giúp giảm sưng mắt cá chân anh ấy.","context":"Sơ cứu"},
-            {"en":"These socks barely cover my ankles.","vi":"Đôi tất này chỉ vừa phủ mắt cá chân tôi.","context":"Trang phục"}
+            {"en":"I hurt my ankle while playing football.","vi":"Tôi bị đau mắt cá chân khi đá bóng.","context":"Thể thao"},
+            {"en":"He put ice on his sore ankle.","vi":"Cậu ấy chườm đá lên mắt cá chân bị đau.","context":"Ở nhà"},
+            {"en":"These short socks stop at my ankle.","vi":"Đôi tất ngắn này chỉ tới mắt cá chân tôi.","context":"Quần áo"}
           ]
         },
         {
@@ -483,9 +483,9 @@ export const HUMAN_TOPIC = {
           related: "feet (số nhiều), footprint, footwear, barefoot"
         ,
           examples: [
-            {"en":"Sorry, I didn't mean to step on your foot.","vi":"Xin lỗi, tôi không cố ý giẫm lên chân bạn.","context":"Xe buýt"},
-            {"en":"We explored the whole old town on foot.","vi":"Chúng tôi đi bộ khám phá khắp khu phố cổ.","context":"Du lịch"},
-            {"en":"Take off your muddy shoes and dry your feet.","vi":"Cởi giày dính bùn ra rồi lau khô chân đi.","context":"Về nhà"}
+            {"en":"Sorry, I stepped on your foot.","vi":"Xin lỗi, tôi giẫm lên chân bạn.","context":"Xe buýt"},
+            {"en":"We went to the market on foot.","vi":"Chúng tôi đi bộ ra chợ.","context":"Đi chợ"},
+            {"en":"Dry your feet before coming inside.","vi":"Lau khô chân trước khi vào nhà.","context":"Ở nhà"}
           ]
         },
         {
@@ -497,9 +497,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Toe nhỏ bé → ngón chân nhỏ xinh"
         ,
           examples: [
-            {"en":"I stubbed my big toe on the bedpost.","vi":"Tôi đá ngón chân cái vào chân giường.","context":"Phòng ngủ"},
-            {"en":"Cold sand felt nice between my toes.","vi":"Cát mát luồn giữa các ngón chân thật dễ chịu.","context":"Bãi biển"},
-            {"en":"Stand on your toes to reach the top shelf.","vi":"Nhón mũi chân lên để với kệ trên cùng.","context":"Ở bếp"}
+            {"en":"I hit my big toe on the chair.","vi":"Tôi đá ngón chân cái vào chiếc ghế.","context":"Ở nhà"},
+            {"en":"My toes feel cold without socks.","vi":"Các ngón chân tôi thấy lạnh khi không đi tất.","context":"Mùa đông"},
+            {"en":"These shoes are too tight for my toes.","vi":"Đôi giày này quá chật với ngón chân tôi.","context":"Mua sắm"}
           ]
         },
         {
@@ -512,9 +512,9 @@ export const HUMAN_TOPIC = {
           related: "skincare, skinny, thick-skinned"
         ,
           examples: [
-            {"en":"Use sunscreen to protect your skin outdoors.","vi":"Bôi kem chống nắng để bảo vệ da khi ra ngoài.","context":"Mùa hè"},
-            {"en":"Drinking enough water keeps your skin healthy.","vi":"Uống đủ nước giúp làn da khỏe mạnh.","context":"Sức khỏe"},
-            {"en":"Dry air makes my skin feel itchy.","vi":"Không khí khô làm da tôi thấy ngứa.","context":"Mùa đông"}
+            {"en":"Put cream on your skin in summer.","vi":"Bôi kem lên da vào mùa hè.","context":"Mùa hè"},
+            {"en":"Drink water to keep your skin soft.","vi":"Uống nước để giữ da mềm.","context":"Sức khỏe"},
+            {"en":"The sun made his skin red.","vi":"Ánh nắng làm da anh ấy đỏ lên.","context":"Bãi biển"}
           ]
         },
         {
@@ -527,9 +527,9 @@ export const HUMAN_TOPIC = {
           related: "backbone, boneless"
         ,
           examples: [
-            {"en":"Milk provides calcium for strong bones.","vi":"Sữa cung cấp canxi giúp xương chắc khỏe.","context":"Dinh dưỡng"},
-            {"en":"The X-ray showed no broken bone.","vi":"Phim chụp X-quang cho thấy không bị gãy xương.","context":"Bệnh viện"},
-            {"en":"Watch out for tiny bones in the fish.","vi":"Cẩn thận xương dăm trong miếng cá.","context":"Bữa cơm"}
+            {"en":"Milk helps build strong bones.","vi":"Sữa giúp xương chắc khỏe.","context":"Ăn uống"},
+            {"en":"The doctor said no bone was broken.","vi":"Bác sĩ nói không có xương nào bị gãy.","context":"Bệnh viện"},
+            {"en":"Be careful of small bones in the fish.","vi":"Cẩn thận xương nhỏ trong cá.","context":"Bữa cơm"}
           ]
         },
         {
@@ -542,9 +542,9 @@ export const HUMAN_TOPIC = {
           related: "muscular, mussel (con trai)"
         ,
           examples: [
-            {"en":"Regular swimming builds strong back muscles.","vi":"Bơi lội đều đặn giúp cơ lưng săn chắc.","context":"Thể thao"},
-            {"en":"My leg muscles were sore after hiking.","vi":"Cơ chân tôi đau ê ẩm sau chuyến leo núi.","context":"Dã ngoại"},
-            {"en":"Stretch gently so you don't pull a muscle.","vi":"Giãn cơ nhẹ nhàng để không bị căng cơ.","context":"Phòng tập"}
+            {"en":"Swimming builds strong arm muscles.","vi":"Bơi lội giúp cơ tay khỏe hơn.","context":"Thể thao"},
+            {"en":"My leg muscles hurt after running.","vi":"Cơ chân tôi đau sau khi chạy.","context":"Chạy bộ"},
+            {"en":"Warm up so you do not hurt a muscle.","vi":"Khởi động để bạn không bị đau cơ.","context":"Phòng tập"}
           ]
         },
         {
@@ -557,9 +557,9 @@ export const HUMAN_TOPIC = {
           related: "bloody, bloodstream, blood pressure"
         ,
           examples: [
-            {"en":"The clinic takes a small blood sample.","vi":"Phòng khám lấy một mẫu máu nhỏ để xét nghiệm.","context":"Khám bệnh"},
-            {"en":"He donates blood twice every year.","vi":"Anh ấy hiến máu hai lần mỗi năm.","context":"Cộng đồng"},
-            {"en":"Warm soup gets the blood flowing in winter.","vi":"Bát canh nóng giúp ấm người vào mùa đông.","context":"Bữa ăn"}
+            {"en":"The nurse took a blood test.","vi":"Y tá lấy máu xét nghiệm.","context":"Bệnh viện"},
+            {"en":"He gives blood twice a year.","vi":"Anh ấy hiến máu hai lần mỗi năm.","context":"Cộng đồng"},
+            {"en":"There was blood on my finger.","vi":"Có máu trên ngón tay tôi.","context":"Ở nhà"}
           ]
         },
         {
@@ -573,9 +573,9 @@ export const HUMAN_TOPIC = {
           related: "heartbeat, heartbreak, heartfelt, sweetheart"
         ,
           examples: [
-            {"en":"My heart beat faster before the final match.","vi":"Tim tôi đập nhanh hơn trước trận chung kết.","context":"Thể thao"},
-            {"en":"Walking every day is good for your heart.","vi":"Đi bộ mỗi ngày rất tốt cho tim mạch.","context":"Sức khỏe"},
-            {"en":"She thanked everyone from the bottom of her heart.","vi":"Cô ấy cảm ơn mọi người từ tận đáy lòng.","context":"Cảm ơn"}
+            {"en":"My heart beat fast before the test.","vi":"Tim tôi đập nhanh trước bài kiểm tra.","context":"Ở trường"},
+            {"en":"Walking every day is good for your heart.","vi":"Đi bộ mỗi ngày tốt cho tim của bạn.","context":"Sức khỏe"},
+            {"en":"The doctor listened to my heart.","vi":"Bác sĩ nghe nhịp tim của tôi.","context":"Khám bệnh"}
           ]
         },
         {
@@ -589,9 +589,9 @@ export const HUMAN_TOPIC = {
           related: "brainy, brainstorm, brainwash, no-brainer"
         ,
           examples: [
-            {"en":"Good sleep helps your brain remember new words.","vi":"Ngủ đủ giấc giúp não ghi nhớ từ mới.","context":"Học tập"},
-            {"en":"Puzzles keep the brain sharp at any age.","vi":"Trò giải đố giúp trí não minh mẫn ở mọi lứa tuổi.","context":"Giải trí"},
-            {"en":"My brain feels foggy without morning coffee.","vi":"Đầu óc tôi hơi mụ mị nếu thiếu cà phê sáng.","context":"Buổi sáng"}
+            {"en":"Good sleep helps your brain work well.","vi":"Ngủ ngon giúp não bạn hoạt động tốt.","context":"Học tập"},
+            {"en":"Word games are good for the brain.","vi":"Trò chơi chữ tốt cho não.","context":"Giải trí"},
+            {"en":"My brain feels tired after three exams.","vi":"Não tôi thấy mệt sau ba bài thi.","context":"Thi cử"}
           ]
         },
         {
@@ -603,9 +603,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Lung → \"lùng\" → phổi lùng bắt oxy"
         ,
           examples: [
-            {"en":"Fresh mountain air filled our lungs.","vi":"Không khí núi rừng trong lành tràn ngập buồng phổi.","context":"Du lịch"},
-            {"en":"Smoking harms your lungs over time.","vi":"Hút thuốc lá gây hại cho phổi theo thời gian.","context":"Sức khỏe"},
-            {"en":"Deep breaths help expand the lungs.","vi":"Hít thở sâu giúp phổi giãn nở tốt hơn.","context":"Thể dục"}
+            {"en":"Clean air is good for our lungs.","vi":"Không khí sạch tốt cho phổi của chúng ta.","context":"Sức khỏe"},
+            {"en":"Smoke is bad for your lungs.","vi":"Khói không tốt cho phổi của bạn.","context":"Ngoài đường"},
+            {"en":"The doctor checked my lungs today.","vi":"Hôm nay bác sĩ kiểm tra phổi cho tôi.","context":"Bệnh viện"}
           ]
         }
       ]
@@ -627,9 +627,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ short. Tương tự: high, lofty"
         ,
           examples: [
-            {"en":"My younger brother grew very tall this summer.","vi":"Em trai tôi cao lên rất nhanh hè này.","context":"Gia đình"},
-            {"en":"Tall trees shade the whole schoolyard.","vi":"Những hàng cây cao tỏa bóng mát khắp sân trường.","context":"Ở trường"},
-            {"en":"Could the tall guy reach that top box?","vi":"Anh cao nhất có thể với giúp thùng trên cùng không?","context":"Siêu thị"}
+            {"en":"My brother is tall for his age.","vi":"Anh trai tôi cao so với tuổi.","context":"Gia đình"},
+            {"en":"There are tall trees near my school.","vi":"Có nhiều cây cao gần trường tôi.","context":"Ở trường"},
+            {"en":"Can that tall man reach the top shelf?","vi":"Người đàn ông cao đó có với được kệ trên cùng không?","context":"Siêu thị"}
           ]
         },
         {
@@ -643,9 +643,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ tall/long. Tương tự: brief, little"
         ,
           examples: [
-            {"en":"We took a short break between classes.","vi":"Chúng tôi nghỉ giải lao ngắn giữa hai tiết học.","context":"Ở trường"},
-            {"en":"She cut her hair short for the hot weather.","vi":"Cô ấy cắt tóc ngắn cho mát mẻ vào mùa nóng.","context":"Tiệm tóc"},
-            {"en":"The short stool fits neatly under the desk.","vi":"Chiếc ghế đẩu thấp đặt vừa gọn dưới bàn.","context":"Ở nhà"}
+            {"en":"We had a short break after class.","vi":"Chúng tôi có giờ nghỉ ngắn sau tiết học.","context":"Ở trường"},
+            {"en":"She cut her hair short for summer.","vi":"Cô ấy cắt tóc ngắn cho mùa hè.","context":"Tiệm tóc"},
+            {"en":"This short chair fits under my desk.","vi":"Chiếc ghế thấp này vừa dưới bàn tôi.","context":"Ở nhà"}
           ]
         },
         {
@@ -659,9 +659,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ thin/slim. Tương tự: chubby, overweight, obese"
         ,
           examples: [
-            {"en":"Our neighbor's fat orange cat naps all noon.","vi":"Con mèo mướp béo nhà hàng xóm ngủ cả buổi trưa.","context":"Hàng xóm"},
-            {"en":"Cut off the white fat before frying the pork.","vi":"Cắt bớt phần mỡ trắng trước khi chiên thịt.","context":"Nấu ăn"},
-            {"en":"The postman dropped a fat envelope in the box.","vi":"Người đưa thư bỏ một phong bì dày cộp vào hòm.","context":"Bưu điện"}
+            {"en":"Our neighbor has a fat orange cat.","vi":"Hàng xóm của chúng tôi có một con mèo cam béo.","context":"Hàng xóm"},
+            {"en":"Cut the white fat off the meat.","vi":"Cắt phần mỡ trắng khỏi miếng thịt.","context":"Nấu ăn"},
+            {"en":"This old dictionary is very fat.","vi":"Cuốn từ điển cũ này rất dày.","context":"Thư viện"}
           ]
         },
         {
@@ -675,9 +675,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ fat/thick. Tương tự: slim, slender, skinny"
         ,
           examples: [
-            {"en":"Slice the cucumber into thin round pieces.","vi":"Thái dưa chuột thành từng lát tròn mỏng.","context":"Nấu ăn"},
-            {"en":"He wore a thin jacket despite the cool wind.","vi":"Cậu ấy chỉ mặc áo khoác mỏng dù trời gió lạnh.","context":"Ra ngoài"},
-            {"en":"The stray dog looked thin and hungry.","vi":"Chú chó đi lạc trông gầy gò và đói bụng.","context":"Ngoài phố"}
+            {"en":"Cut the bread into thin slices.","vi":"Cắt bánh mì thành những lát mỏng.","context":"Nấu ăn"},
+            {"en":"He wore a thin shirt in the cold.","vi":"Cậu ấy mặc áo mỏng giữa trời lạnh.","context":"Ra ngoài"},
+            {"en":"The stray dog looked thin and hungry.","vi":"Con chó đi lạc trông gầy và đói.","context":"Ngoài phố"}
           ]
         },
         {
@@ -689,9 +689,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Slim → S-line → đường cong mảnh mai"
         ,
           examples: [
-            {"en":"This slim laptop slips easily into my tote.","vi":"Chiếc máy tính mỏng này bỏ vừa gọn trong túi vải.","context":"Đi làm"},
-            {"en":"Daily jogging kept her slim and energetic.","vi":"Chạy bộ hằng ngày giúp cô giữ dáng mảnh mai và khỏe khoắn.","context":"Thể thao"},
-            {"en":"There is only a slim chance of rain today.","vi":"Hôm nay khả năng mưa rất thấp.","context":"Thời tiết"}
+            {"en":"This slim phone fits in my pocket.","vi":"Chiếc điện thoại mỏng này vừa túi tôi.","context":"Mua sắm"},
+            {"en":"My sister is slim and runs fast.","vi":"Chị gái tôi mảnh mai và chạy nhanh.","context":"Gia đình"},
+            {"en":"He bought a slim blue notebook.","vi":"Cậu ấy mua một cuốn sổ màu xanh mỏng.","context":"Nhà sách"}
           ]
         },
         {
@@ -703,9 +703,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Muscle + ular → đầy cơ bắp"
         ,
           examples: [
-            {"en":"The swimmer has broad, muscular shoulders.","vi":"Vận động viên bơi có bờ vai rộng và cơ bắp.","context":"Thể thao"},
-            {"en":"Years of farming made his arms muscular.","vi":"Nhiều năm làm ruộng khiến cánh tay ông săn chắc.","context":"Nông thôn"},
-            {"en":"That big husky looks strong and muscular.","vi":"Chú chó husky to lớn kia trông rất khỏe khoắn.","context":"Công viên"}
+            {"en":"The swimmer has strong, muscular arms.","vi":"Người bơi có cánh tay khỏe và cơ bắp.","context":"Thể thao"},
+            {"en":"My uncle is tall and muscular.","vi":"Chú tôi cao và cơ bắp.","context":"Gia đình"},
+            {"en":"That big dog looks strong and muscular.","vi":"Con chó to kia trông khỏe và săn chắc.","context":"Công viên"}
           ]
         },
         {
@@ -717,9 +717,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Chubby → \"chả bi\" → em bé tròn như viên chả"
         ,
           examples: [
-            {"en":"The baby has soft, chubby little fingers.","vi":"Em bé có những ngón tay nhỏ mũm mĩm mềm mại.","context":"Gia đình"},
-            {"en":"Look at that chubby hamster stuffing its cheeks.","vi":"Nhìn chú chuột hamster mũm mĩm nhét đầy hai má kìa.","context":"Thú cưng"},
-            {"en":"He was a chubby toddler in old photos.","vi":"Trong ảnh cũ, cậu ấy là một cậu bé mũm mĩm.","context":"Album ảnh"}
+            {"en":"The baby has chubby little hands.","vi":"Em bé có đôi bàn tay nhỏ mũm mĩm.","context":"Gia đình"},
+            {"en":"Look at that chubby cat on the wall.","vi":"Nhìn con mèo mũm mĩm trên tường kìa.","context":"Ngoài phố"},
+            {"en":"I was a chubby kid in this photo.","vi":"Tôi là một đứa trẻ mũm mĩm trong tấm ảnh này.","context":"Xem ảnh"}
           ]
         },
         {
@@ -733,9 +733,9 @@ export const HUMAN_TOPIC = {
           related: "≈ good-looking, attractive. Dùng cho nam"
         ,
           examples: [
-            {"en":"The groom looked handsome in his dark suit.","vi":"Chú rể trông thật bảnh bao trong bộ vest tối màu.","context":"Đám cưới"},
-            {"en":"Grandpa was a very handsome young man.","vi":"Hồi trẻ ông nội rất đẹp trai.","context":"Gia đình"},
-            {"en":"That movie actor has a handsome smile.","vi":"Diễn viên phim đó có nụ cười rất điển trai.","context":"Xem phim"}
+            {"en":"My uncle looked handsome in his suit.","vi":"Chú tôi trông đẹp trai trong bộ vest.","context":"Đám cưới"},
+            {"en":"Grandpa was a handsome young man.","vi":"Hồi trẻ ông nội là người đàn ông đẹp trai.","context":"Gia đình"},
+            {"en":"The actor in that film is very handsome.","vi":"Diễn viên trong bộ phim đó rất đẹp trai.","context":"Xem phim"}
           ]
         },
         {
@@ -749,9 +749,9 @@ export const HUMAN_TOPIC = {
           related: "≈ pretty, gorgeous, stunning. ↔️ ugly"
         ,
           examples: [
-            {"en":"The sunset painted a beautiful sky over the bay.","vi":"Hoàng hôn nhuộm một bầu trời tuyệt đẹp trên vịnh.","context":"Du lịch"},
-            {"en":"Mom arranged beautiful yellow lilies on the table.","vi":"Mẹ cắm bình hoa ly vàng xinh đẹp trên bàn.","context":"Ở nhà"},
-            {"en":"What a beautiful morning for a bike ride.","vi":"Thật là một buổi sáng đẹp trời để đạp xe.","context":"Cuối tuần"}
+            {"en":"We saw a beautiful sunset at the beach.","vi":"Chúng tôi thấy hoàng hôn đẹp ở bãi biển.","context":"Du lịch"},
+            {"en":"Mom put beautiful yellow flowers on the table.","vi":"Mẹ đặt hoa màu vàng xinh đẹp lên bàn.","context":"Ở nhà"},
+            {"en":"Today is a beautiful day for a walk.","vi":"Hôm nay là một ngày đẹp để đi bộ.","context":"Cuối tuần"}
           ]
         },
         {
@@ -764,9 +764,9 @@ export const HUMAN_TOPIC = {
           context: "💡 Dùng cho phụ nữ, trẻ em. Cũng là trạng từ: \"pretty good\" = khá tốt"
         ,
           examples: [
-            {"en":"She picked a pretty blue ribbon for the gift.","vi":"Cô ấy chọn dải ruy băng xanh xinh xắn để gói quà.","context":"Quà tặng"},
-            {"en":"Our village looks pretty when peach blossoms open.","vi":"Làng tôi trông thật xinh khi hoa đào nở.","context":"Mùa xuân"},
-            {"en":"This café is pretty quiet on weekday mornings.","vi":"Quán cà phê này khá yên tĩnh vào sáng ngày thường.","context":"Quán cà phê"}
+            {"en":"She wore a pretty blue dress.","vi":"Cô ấy mặc một chiếc váy xanh xinh xắn.","context":"Trang phục"},
+            {"en":"The park looks pretty in spring.","vi":"Công viên trông xinh xắn vào mùa xuân.","context":"Mùa xuân"},
+            {"en":"This shop is pretty quiet today.","vi":"Hôm nay cửa hàng này khá yên tĩnh.","context":"Mua sắm"}
           ]
         },
         {
@@ -778,9 +778,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Ugly → \"ugh\" + ly → ugh! xấu"
         ,
           examples: [
-            {"en":"They painted over the ugly crack on the wall.","vi":"Họ sơn phủ lên vết nứt xấu xí trên tường.","context":"Sửa nhà"},
-            {"en":"An ugly storm cloud rolled in from the east.","vi":"Đám mây giông đen kịt kéo đến từ phía đông.","context":"Thời tiết"},
-            {"en":"The old sweater looks ugly but keeps me warm.","vi":"Chiếc áo len cũ trông xấu nhưng mặc rất ấm.","context":"Mùa đông"}
+            {"en":"We painted over the ugly mark on the wall.","vi":"Chúng tôi sơn đè lên vết xấu trên tường.","context":"Ở nhà"},
+            {"en":"That old gray building looks ugly.","vi":"Tòa nhà màu xám cũ đó trông xấu xí.","context":"Ngoài phố"},
+            {"en":"This sweater is ugly, but it is warm.","vi":"Chiếc áo len này xấu nhưng ấm.","context":"Mùa đông"}
           ]
         },
         {
@@ -793,9 +793,9 @@ export const HUMAN_TOPIC = {
           related: "≈ adorable, lovely, sweet"
         ,
           examples: [
-            {"en":"The kitten made a cute tiny meow.","vi":"Chú mèo con kêu tiếng meo nhỏ xíu dễ thương.","context":"Thú cưng"},
-            {"en":"She bought a cute notebook with bear stickers.","vi":"Cô bé mua cuốn sổ tay dễ thương có hình gấu.","context":"Nhà sách"},
-            {"en":"Your baby cousin has such a cute laugh.","vi":"Em họ nhỏ của bạn có tiếng cười dễ thương quá.","context":"Gia đình"}
+            {"en":"My friend has a cute white puppy.","vi":"Bạn tôi có một chú chó con màu trắng dễ thương.","context":"Thú cưng"},
+            {"en":"She bought a cute bag at the market.","vi":"Cô ấy mua một chiếc túi dễ thương ở chợ.","context":"Đi chợ"},
+            {"en":"Your baby sister has a cute smile.","vi":"Em gái nhỏ của bạn có nụ cười dễ thương.","context":"Gia đình"}
           ]
         },
         {
@@ -809,9 +809,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ old. ≈ youthful, juvenile. Họ: youngster, youth"
         ,
           examples: [
-            {"en":"Young learners pick up new sounds quickly.","vi":"Người học nhỏ tuổi tiếp thu âm mới rất nhanh.","context":"Học tập"},
+            {"en":"Young children learn new songs fast.","vi":"Trẻ nhỏ học bài hát mới nhanh.","context":"Ở trường"},
             {"en":"My aunt still looks young at fifty.","vi":"Dì tôi năm mươi tuổi mà trông vẫn trẻ.","context":"Gia đình"},
-            {"en":"A young couple moved into the house next door.","vi":"Một đôi vợ chồng trẻ mới chuyển đến nhà bên cạnh.","context":"Hàng xóm"}
+            {"en":"A young family moved into the house next door.","vi":"Một gia đình trẻ mới chuyển vào nhà bên cạnh.","context":"Hàng xóm"}
           ]
         },
         {
@@ -825,9 +825,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ young/new. ≈ ancient, elderly. Họ: olden, old-fashioned"
         ,
           examples: [
-            {"en":"This old bridge has stood for eighty years.","vi":"Cây cầu cũ này đã đứng vững tám mươi năm.","context":"Du lịch"},
-            {"en":"We donated our old textbooks to younger students.","vi":"Chúng tôi tặng lại sách giáo khoa cũ cho các em khóa dưới.","context":"Ở trường"},
-            {"en":"An old friend called me out of the blue.","vi":"Một người bạn cũ bất ngờ gọi điện cho tôi.","context":"Điện thoại"}
+            {"en":"This old bridge is fifty years old.","vi":"Cây cầu cũ này đã năm mươi năm tuổi.","context":"Đi đường"},
+            {"en":"I gave my old books to my cousin.","vi":"Tôi đưa sách cũ của tôi cho em họ.","context":"Gia đình"},
+            {"en":"An old friend called me last night.","vi":"Một người bạn cũ gọi cho tôi tối qua.","context":"Điện thoại"}
           ]
         },
         {
@@ -839,9 +839,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Ball + d → đầu tròn như quả bóng → hói"
         ,
           examples: [
-            {"en":"My uncle went bald before turning forty.","vi":"Chú tôi bị hói từ trước tuổi bốn mươi.","context":"Gia đình"},
-            {"en":"He shaves his bald head clean every Sunday.","vi":"Ông ấy cạo sạch đầu hói mỗi Chủ nhật.","context":"Đời thường"},
-            {"en":"A bald man needs a cap under strong sun.","vi":"Người đầu hói cần đội mũ khi ra nắng gắt.","context":"Mùa hè"}
+            {"en":"My uncle became bald at forty.","vi":"Chú tôi bị hói năm bốn mươi tuổi.","context":"Gia đình"},
+            {"en":"Our math teacher has a bald head.","vi":"Thầy dạy toán của chúng tôi bị hói đầu.","context":"Ở trường"},
+            {"en":"The bald man wore a cap outside.","vi":"Người đàn ông đầu hói đội mũ khi ra ngoài.","context":"Ngoài phố"}
           ]
         },
         {
@@ -853,9 +853,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Curly → curl (cuộn) → tóc xoăn cuộn"
         ,
           examples: [
-            {"en":"Humid weather makes her curly hair frizzy.","vi":"Trời nồm làm mái tóc xoăn của cô bị xù.","context":"Thời tiết"},
-            {"en":"The little girl bounced along with curly pigtails.","vi":"Cô bé nhảy chân sáo với hai bím tóc xoăn.","context":"Công viên"},
-            {"en":"He inherited curly hair from his mother.","vi":"Cậu ấy thừa hưởng mái tóc xoăn từ mẹ.","context":"Gia đình"}
+            {"en":"My sister has short curly hair.","vi":"Em gái tôi có mái tóc ngắn và xoăn.","context":"Gia đình"},
+            {"en":"She wants curly hair for the party.","vi":"Cô ấy muốn làm tóc xoăn cho buổi tiệc.","context":"Tiệm tóc"},
+            {"en":"That little dog has white curly fur.","vi":"Con chó nhỏ kia có bộ lông trắng xoăn.","context":"Thú cưng"}
           ]
         },
         {
@@ -867,9 +867,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Straight → thẳng (tóc thẳng)"
         ,
           examples: [
-            {"en":"Walk straight ahead until you see the bank.","vi":"Đi thẳng phía trước cho đến khi thấy ngân hàng.","context":"Chỉ đường"},
-            {"en":"She combed her long straight hair before school.","vi":"Cô bé chải mái tóc thẳng dài trước khi đi học.","context":"Buổi sáng"},
-            {"en":"Draw a straight line using a wooden ruler.","vi":"Kẻ một đường thẳng bằng thước gỗ.","context":"Ở lớp"}
+            {"en":"Walk straight until you see the bank.","vi":"Đi thẳng cho đến khi bạn thấy ngân hàng.","context":"Chỉ đường"},
+            {"en":"She has long straight black hair.","vi":"Cô ấy có mái tóc đen dài và thẳng.","context":"Ngoại hình"},
+            {"en":"Draw a straight line with your ruler.","vi":"Vẽ một đường thẳng bằng thước của bạn.","context":"Ở lớp"}
           ]
         },
         {
@@ -881,9 +881,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Blonde → tóc vàng (kiểu phương Tây)"
         ,
           examples: [
-            {"en":"The tourist had bright blonde hair and sunglasses.","vi":"Vị khách du lịch có mái tóc vàng sáng và đeo kính râm.","context":"Du lịch"},
-            {"en":"Her daughter was born with soft blonde curls.","vi":"Con gái cô sinh ra với mái tóc xoăn vàng mềm.","context":"Gia đình"},
-            {"en":"The singer dyed her hair blonde for the tour.","vi":"Nữ ca sĩ nhuộm tóc vàng cho chuyến lưu diễn.","context":"Âm nhạc"}
+            {"en":"The visitor had short blonde hair.","vi":"Vị khách có mái tóc vàng ngắn.","context":"Du lịch"},
+            {"en":"Her little girl has blonde hair.","vi":"Con gái nhỏ của cô ấy có tóc vàng.","context":"Gia đình"},
+            {"en":"The singer made her hair blonde.","vi":"Nữ ca sĩ nhuộm tóc màu vàng.","context":"Ca nhạc"}
           ]
         },
         {
@@ -895,9 +895,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Bear + d → gấu có râu"
         ,
           examples: [
-            {"en":"Grandpa stroked his white beard while telling stories.","vi":"Ông vuốt chòm râu trắng khi kể chuyện.","context":"Gia đình"},
-            {"en":"He trimmed his beard neatly before the interview.","vi":"Anh ấy tỉa râu gọn gàng trước buổi phỏng vấn.","context":"Xin việc"},
-            {"en":"A thick beard kept his chin warm in winter.","vi":"Bộ râu rậm giữ ấm cằm anh vào mùa đông.","context":"Mùa đông"}
+            {"en":"Grandpa has a long white beard.","vi":"Ông nội có bộ râu trắng dài.","context":"Gia đình"},
+            {"en":"He cut his beard before the job talk.","vi":"Anh ấy cắt gọn râu trước buổi phỏng vấn.","context":"Đi làm"},
+            {"en":"My dad does not like having a beard.","vi":"Bố tôi không thích để râu.","context":"Ở nhà"}
           ]
         },
         {
@@ -909,9 +909,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Freckle + s → những đốm tàn nhang trên da"
         ,
           examples: [
-            {"en":"Summer sun brings out light freckles on her nose.","vi":"Nắng hè làm hiện vài đốm tàn nhang nhẹ trên mũi cô.","context":"Mùa hè"},
-            {"en":"He has tiny freckles scattered across both cheeks.","vi":"Cậu bé có những nốt tàn nhang nhỏ lấm tấm hai bên má.","context":"Ngoại hình"},
-            {"en":"She never covers her freckles with heavy makeup.","vi":"Cô ấy không bao giờ che tàn nhang bằng lớp phấn dày.","context":"Trang điểm"}
+            {"en":"She has small freckles on her nose.","vi":"Cô ấy có vài đốm tàn nhang nhỏ trên mũi.","context":"Ngoại hình"},
+            {"en":"He gets more freckles in the summer sun.","vi":"Cậu ấy nổi nhiều tàn nhang hơn dưới nắng hè.","context":"Mùa hè"},
+            {"en":"The boy has freckles on both cheeks.","vi":"Cậu bé có tàn nhang trên cả hai má.","context":"Ở lớp"}
           ]
         },
         {
@@ -923,9 +923,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Wrinkle → \"rinkle\" → nếp nhăn"
         ,
           examples: [
-            {"en":"Iron the shirt to remove every wrinkle.","vi":"Là chiếc áo sơ mi cho hết nếp nhăn.","context":"Giặt ủi"},
-            {"en":"Smile wrinkles gathered gently around Grandma's eyes.","vi":"Nếp nhăn khi cười hiện nhẹ quanh khóe mắt bà.","context":"Gia đình"},
-            {"en":"Fold the dress neatly so it won't wrinkle.","vi":"Gấp váy gọn gàng để khỏi bị nhăn.","context":"Đóng gói"}
+            {"en":"Iron the shirt to fix the wrinkles.","vi":"Là chiếc áo sơ mi cho hết nếp nhăn.","context":"Ở nhà"},
+            {"en":"Grandma has wrinkles around her eyes.","vi":"Bà có nếp nhăn quanh mắt.","context":"Gia đình"},
+            {"en":"Fold your dress so it does not wrinkle.","vi":"Gấp váy của bạn lại để nó không bị nhăn.","context":"Quần áo"}
           ]
         },
         {
@@ -937,9 +937,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Scar → \"sca\" → sẹo (scary = đáng sợ vì sẹo)"
         ,
           examples: [
-            {"en":"He still has a small scar above his eyebrow.","vi":"Anh ấy vẫn còn vết sẹo nhỏ trên lông mày.","context":"Ngoại hình"},
-            {"en":"That old scar on my knee came from cycling.","vi":"Vết sẹo cũ trên đầu gối tôi là do ngã xe đạp.","context":"Kỷ niệm"},
-            {"en":"The ointment helped the scar fade over months.","vi":"Thuốc mỡ giúp vết sẹo mờ dần sau vài tháng.","context":"Chăm sóc"}
+            {"en":"He has a small scar above his eye.","vi":"Anh ấy có vết sẹo nhỏ trên mắt.","context":"Ngoại hình"},
+            {"en":"I got this scar when I fell off my bike.","vi":"Tôi bị vết sẹo này khi ngã xe đạp.","context":"Tuổi thơ"},
+            {"en":"The scar on my hand is small now.","vi":"Vết sẹo trên tay tôi giờ đã nhỏ lại.","context":"Sức khỏe"}
           ]
         },
         {
@@ -952,9 +952,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ tan. ≈ light, fair-skinned"
         ,
           examples: [
-            {"en":"You look pale, sit down and drink water.","vi":"Bạn trông nhợt nhạt lắm, ngồi xuống uống nước đi.","context":"Sức khỏe"},
-            {"en":"A pale moon hung above the quiet river.","vi":"Vầng trăng nhợt nhạt treo trên dòng sông yên tĩnh.","context":"Buổi tối"},
-            {"en":"She painted the bedroom walls pale green.","vi":"Cô ấy sơn tường phòng ngủ màu xanh nhạt.","context":"Trang trí"}
+            {"en":"You look pale today, please rest.","vi":"Hôm nay bạn trông nhợt nhạt, hãy nghỉ đi.","context":"Sức khỏe"},
+            {"en":"She wore a pale blue shirt to work.","vi":"Cô ấy mặc áo sơ mi xanh nhạt đi làm.","context":"Đi làm"},
+            {"en":"We painted the bedroom walls pale green.","vi":"Chúng tôi sơn tường phòng ngủ màu xanh lá nhạt.","context":"Ở nhà"}
           ]
         },
         {
@@ -966,9 +966,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Tan → \"ten\" → rám nắng. Suntan = cháy nắng"
         ,
           examples: [
-            {"en":"She came back from Nha Trang with a golden tan.","vi":"Cô ấy đi Nha Trang về với làn da rám nắng khỏe khoắn.","context":"Du lịch"},
-            {"en":"Farmers get a deep tan working in the fields.","vi":"Nông dân có làn da rám nắng vì làm việc ngoài đồng.","context":"Nông thôn"},
-            {"en":"He wore a tan coat over his white shirt.","vi":"Anh ấy mặc áo khoác màu nâu nhạt ngoài sơ mi trắng.","context":"Trang phục"}
+            {"en":"She got a tan after three days at the beach.","vi":"Cô ấy có làn da rám nắng sau ba ngày ở biển.","context":"Du lịch"},
+            {"en":"My brother has a tan from playing outside.","vi":"Em trai tôi bị rám nắng vì chơi ngoài trời.","context":"Mùa hè"},
+            {"en":"He bought a tan jacket at the store.","vi":"Anh ấy mua một chiếc áo khoác màu nâu nhạt ở cửa hàng.","context":"Mua sắm"}
           ]
         },
         {
@@ -982,9 +982,9 @@ export const HUMAN_TOPIC = {
           related: "≈ chubby, round. ↔️ slim, thin"
         ,
           examples: [
-            {"en":"Pick the plump red tomatoes at the front.","vi":"Chọn những quả cà chua đỏ căng mọng ở phía trước.","context":"Đi chợ"},
-            {"en":"The baker dusted sugar on the plump buns.","vi":"Thợ làm bánh rắc đường lên những chiếc bánh tròn đầy.","context":"Tiệm bánh"},
-            {"en":"A plump little sparrow hopped across the balcony.","vi":"Một chú chim sẻ tròn trĩnh nhảy qua ban công.","context":"Ở nhà"}
+            {"en":"Pick the plump red tomatoes in this box.","vi":"Chọn những quả cà chua đỏ căng mọng trong thùng này.","context":"Đi chợ"},
+            {"en":"The baby has plump pink cheeks.","vi":"Em bé có đôi má hồng đầy đặn.","context":"Gia đình"},
+            {"en":"The baker made plump warm bread.","vi":"Người làm bánh làm những ổ bánh mì ấm tròn đầy.","context":"Tiệm bánh"}
           ]
         }
       ]
@@ -1005,9 +1005,9 @@ export const HUMAN_TOPIC = {
           related: "≈ nice, gentle, generous. ↔️ mean, cruel"
         ,
           examples: [
-            {"en":"A kind stranger returned my lost wallet.","vi":"Một người lạ tốt bụng đã trả lại chiếc ví tôi đánh rơi.","context":"Ngoài phố"},
-            {"en":"Thank you for your kind words today.","vi":"Cảm ơn những lời tử tế của bạn hôm nay.","context":"Trò chuyện"},
-            {"en":"What kind of tea do you drink after dinner?","vi":"Bạn thường uống loại trà nào sau bữa tối?","context":"Ăn uống"}
+            {"en":"A kind woman helped me find the bus.","vi":"Một người phụ nữ tốt bụng giúp tôi tìm xe buýt.","context":"Ngoài phố"},
+            {"en":"Thank you for your kind help today.","vi":"Cảm ơn sự giúp đỡ tốt bụng của bạn hôm nay.","context":"Đi làm"},
+            {"en":"Our teacher is always kind to new students.","vi":"Cô giáo của chúng tôi luôn tốt bụng với học sinh mới.","context":"Ở trường"}
           ]
         },
         {
@@ -1020,9 +1020,9 @@ export const HUMAN_TOPIC = {
           related: "≈ courageous, fearless, bold. ↔️ cowardly, timid"
         ,
           examples: [
-            {"en":"The brave firefighter rescued a cat from the roof.","vi":"Chú lính cứu hỏa dũng cảm đã cứu con mèo trên mái nhà.","context":"Tin tức"},
-            {"en":"Be brave and speak up in front of class.","vi":"Hãy dũng cảm lên và phát biểu trước lớp.","context":"Ở trường"},
-            {"en":"The little boy was brave during his blood test.","vi":"Cậu bé rất dũng cảm khi lấy máu xét nghiệm.","context":"Phòng khám"}
+            {"en":"The brave man saved the cat from the tree.","vi":"Người đàn ông dũng cảm đã cứu con mèo trên cây.","context":"Khu phố"},
+            {"en":"Be brave and read your answer aloud.","vi":"Hãy dũng cảm và đọc to câu trả lời của bạn.","context":"Ở lớp"},
+            {"en":"My little sister was brave at the doctor's.","vi":"Em gái tôi dũng cảm khi đi khám bác sĩ.","context":"Phòng khám"}
           ]
         },
         {
@@ -1035,9 +1035,9 @@ export const HUMAN_TOPIC = {
           related: "≈ truthful, sincere, frank. ↔️ dishonest, deceitful"
         ,
           examples: [
-            {"en":"An honest shopkeeper gave back my extra change.","vi":"Chủ tiệm trung thực đã trả lại tiền thừa cho tôi.","context":"Mua sắm"},
-            {"en":"To be honest, I need more sleep tonight.","vi":"Nói thật là tối nay tôi cần ngủ nhiều hơn.","context":"Trò chuyện"},
-            {"en":"Parents appreciate an honest answer over excuses.","vi":"Cha mẹ trân trọng câu trả lời trung thực hơn lời bao biện.","context":"Gia đình"}
+            {"en":"The honest shop owner gave back my extra money.","vi":"Chủ cửa hàng trung thực trả lại tiền thừa cho tôi.","context":"Mua sắm"},
+            {"en":"Please give me an honest answer.","vi":"Hãy cho tôi một câu trả lời trung thực.","context":"Trò chuyện"},
+            {"en":"My friend is always honest with me.","vi":"Bạn tôi luôn trung thực với tôi.","context":"Tình bạn"}
           ]
         },
         {
@@ -1050,9 +1050,9 @@ export const HUMAN_TOPIC = {
           related: "≈ idle, sluggish. ↔️ hardworking, diligent"
         ,
           examples: [
-            {"en":"We spent a lazy Sunday reading on the sofa.","vi":"Chúng tôi có một ngày Chủ nhật thảnh thơi đọc sách trên ghế.","context":"Cuối tuần"},
-            {"en":"Don't be lazy about reviewing yesterday's notes.","vi":"Đừng lười ôn lại ghi chép hôm qua.","context":"Học tập"},
-            {"en":"Even the lazy dog jumped up for dinner.","vi":"Ngay cả chú chó lười biếng cũng bật dậy lúc ăn tối.","context":"Thú cưng"}
+            {"en":"Our lazy cat sleeps on the sofa all day.","vi":"Con mèo lười của chúng tôi ngủ trên ghế cả ngày.","context":"Ở nhà"},
+            {"en":"Do not be lazy about doing your homework.","vi":"Đừng lười làm bài tập về nhà.","context":"Học tập"},
+            {"en":"I feel lazy on rainy Sunday mornings.","vi":"Tôi thấy lười vào những sáng Chủ nhật trời mưa.","context":"Cuối tuần"}
           ]
         },
         {
@@ -1065,9 +1065,9 @@ export const HUMAN_TOPIC = {
           related: "≈ timid, bashful, reserved. ↔️ outgoing, bold"
         ,
           examples: [
-            {"en":"The shy child hid behind her mother's skirt.","vi":"Cô bé nhút nhát nấp sau váy mẹ.","context":"Gặp khách"},
-            {"en":"Don't feel shy about asking questions in class.","vi":"Đừng ngại đặt câu hỏi trong lớp.","context":"Ở trường"},
-            {"en":"He gave a shy smile when praised.","vi":"Cậu ấy mỉm cười e thẹn khi được khen.","context":"Giao tiếp"}
+            {"en":"The shy girl stood behind her mother.","vi":"Cô bé nhút nhát đứng sau mẹ mình.","context":"Gặp khách"},
+            {"en":"Do not be shy to ask a question.","vi":"Đừng ngại đặt câu hỏi.","context":"Ở lớp"},
+            {"en":"Our new puppy is still shy around guests.","vi":"Chú cún mới của chúng tôi vẫn nhút nhát khi gặp khách.","context":"Thú cưng"}
           ]
         },
         {
@@ -1080,9 +1080,9 @@ export const HUMAN_TOPIC = {
           related: "≈ self-assured, bold. ↔️ insecure, timid"
         ,
           examples: [
-            {"en":"Practice every day makes you a confident speaker.","vi":"Luyện tập hằng ngày giúp bạn nói chuyện tự tin hơn.","context":"Học tập"},
-            {"en":"She walked into the exam room feeling confident.","vi":"Cô ấy bước vào phòng thi với tâm thế tự tin.","context":"Thi cử"},
-            {"en":"Our team is confident we can finish on time.","vi":"Nhóm chúng tôi tin chắc có thể hoàn thành đúng hạn.","context":"Đi làm"}
+            {"en":"Practice helps you feel confident when speaking.","vi":"Luyện tập giúp bạn thấy tự tin khi nói.","context":"Học tập"},
+            {"en":"She felt confident before the math test.","vi":"Cô ấy thấy tự tin trước bài kiểm tra toán.","context":"Thi cử"},
+            {"en":"We are confident our team will win.","vi":"Chúng tôi tin chắc đội của mình sẽ thắng.","context":"Thể thao"}
           ]
         },
         {
@@ -1094,9 +1094,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Gene + rous → gene hào phóng"
         ,
           examples: [
-            {"en":"Our aunt always serves generous bowls of soup.","vi":"Dì tôi lúc nào cũng múc những bát canh đầy đặn.","context":"Gia đình"},
-            {"en":"Thank you for your generous donation to the school.","vi":"Cảm ơn khoản đóng góp hào phóng của bạn cho nhà trường.","context":"Cộng đồng"},
-            {"en":"He is generous with his time whenever friends call.","vi":"Anh ấy luôn rộng rãi thời gian mỗi khi bạn bè cần.","context":"Tình bạn"}
+            {"en":"My aunt is generous and shares food with us.","vi":"Dì tôi hào phóng và hay chia đồ ăn cho chúng tôi.","context":"Gia đình"},
+            {"en":"He gave a generous gift to the school.","vi":"Ông ấy tặng một món quà hào phóng cho nhà trường.","context":"Ở trường"},
+            {"en":"Thank you for being so generous with your time.","vi":"Cảm ơn bạn đã rộng rãi dành thời gian như vậy.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1109,9 +1109,9 @@ export const HUMAN_TOPIC = {
           related: "≈ self-centered, greedy. ↔️ selfless, generous"
         ,
           examples: [
-            {"en":"Taking the last cake without asking seems selfish.","vi":"Lấy miếng bánh cuối mà không hỏi ai thì thật ích kỷ.","context":"Ở nhà"},
-            {"en":"Team sports teach kids not to be selfish.","vi":"Thể thao đồng đội dạy trẻ không sống ích kỷ.","context":"Giáo dục"},
-            {"en":"He apologized for his selfish remark yesterday.","vi":"Cậu ấy xin lỗi vì câu nói ích kỷ hôm qua.","context":"Giao tiếp"}
+            {"en":"Taking all the cake is selfish.","vi":"Lấy hết bánh là ích kỷ.","context":"Ở nhà"},
+            {"en":"Team games teach children not to be selfish.","vi":"Trò chơi đồng đội dạy trẻ không ích kỷ.","context":"Ở trường"},
+            {"en":"He said sorry for being selfish yesterday.","vi":"Cậu ấy xin lỗi vì hôm qua đã ích kỷ.","context":"Tình bạn"}
           ]
         },
         {
@@ -1124,9 +1124,9 @@ export const HUMAN_TOPIC = {
           related: "≈ tolerant, enduring. ↔️ impatient"
         ,
           examples: [
-            {"en":"Teaching young kids takes a very patient heart.","vi":"Dạy trẻ nhỏ đòi hỏi sự kiên nhẫn rất lớn.","context":"Ở trường"},
-            {"en":"Please be patient while the page loads.","vi":"Xin kiên nhẫn chờ trong lúc trang đang tải.","context":"Công nghệ"},
-            {"en":"The nurse checked on each patient before noon.","vi":"Y tá thăm khám từng bệnh nhân trước giờ trưa.","context":"Bệnh viện"}
+            {"en":"A good teacher is always patient with kids.","vi":"Một giáo viên giỏi luôn kiên nhẫn với trẻ em.","context":"Ở trường"},
+            {"en":"Please be patient while the bus comes.","vi":"Xin kiên nhẫn trong lúc xe buýt tới.","context":"Trạm xe"},
+            {"en":"The doctor talked to every patient.","vi":"Bác sĩ nói chuyện với từng bệnh nhân.","context":"Bệnh viện"}
           ]
         },
         {
@@ -1139,9 +1139,9 @@ export const HUMAN_TOPIC = {
           related: "≈ obstinate, headstrong. ↔️ flexible, open-minded"
         ,
           examples: [
-            {"en":"This stubborn stain won't wash out easily.","vi":"Vết bẩn cứng đầu này không dễ giặt sạch.","context":"Giặt giũ"},
-            {"en":"My little brother is too stubborn to admit mistakes.","vi":"Em trai tôi bướng bỉnh không chịu nhận lỗi.","context":"Gia đình"},
-            {"en":"The stubborn mule refused to cross the stream.","vi":"Con la bướng bỉnh nhất quyết không chịu qua suối.","context":"Truyện kể"}
+            {"en":"My little brother is too stubborn to listen.","vi":"Em trai tôi quá bướng bỉnh nên không chịu nghe.","context":"Gia đình"},
+            {"en":"This stubborn door will not open easily.","vi":"Cánh cửa cứng đầu này không dễ mở.","context":"Ở nhà"},
+            {"en":"The stubborn dog refused to leave the park.","vi":"Con chó bướng bỉnh không chịu rời công viên.","context":"Thú cưng"}
           ]
         },
         {
@@ -1153,9 +1153,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Cheer + ful → đầy niềm vui"
         ,
           examples: [
-            {"en":"Her cheerful voice brightened the whole office.","vi":"Giọng nói vui vẻ của cô làm bừng sáng cả văn phòng.","context":"Đi làm"},
-            {"en":"Yellow curtains give the kitchen a cheerful look.","vi":"Rèm vàng mang lại vẻ tươi vui cho gian bếp.","context":"Ở nhà"},
-            {"en":"The baker greets every customer with a cheerful hello.","vi":"Người làm bánh chào mọi khách hàng bằng lời chào vui vẻ.","context":"Tiệm bánh"}
+            {"en":"Her cheerful voice made everyone smile.","vi":"Giọng nói vui vẻ của cô ấy làm mọi người mỉm cười.","context":"Đi làm"},
+            {"en":"The yellow room looks bright and cheerful.","vi":"Căn phòng màu vàng trông sáng và vui mắt.","context":"Ở nhà"},
+            {"en":"The shop clerk gave us a cheerful hello.","vi":"Nhân viên cửa hàng chào chúng tôi vui vẻ.","context":"Cửa hàng"}
           ]
         },
         {
@@ -1167,9 +1167,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Serious → \"si-ri-ớt\" → nghiêm túc"
         ,
           examples: [
-            {"en":"The coach gave us a serious talk at halftime.","vi":"Huấn luyện viên nói chuyện nghiêm túc với chúng tôi giữa hiệp.","context":"Thể thao"},
-            {"en":"Luckily, the bike crash caused no serious injury.","vi":"May mắn là cú ngã xe đạp không gây thương tích nghiêm trọng.","context":"An toàn"},
-            {"en":"Are you serious about moving to Da Nang?","vi":"Bạn có thật sự nghiêm túc chuyện chuyển vào Đà Nẵng không?","context":"Trò chuyện"}
+            {"en":"Our coach had a serious talk with us.","vi":"Huấn luyện viên đã nói chuyện nghiêm túc với chúng tôi.","context":"Thể thao"},
+            {"en":"He looks serious when he reads the news.","vi":"Ông ấy trông nghiêm túc khi đọc tin tức.","context":"Ở nhà"},
+            {"en":"Is this cold serious, or just mild?","vi":"Trận cảm này có nặng không hay chỉ nhẹ thôi?","context":"Khám bệnh"}
           ]
         },
         {
@@ -1183,9 +1183,9 @@ export const HUMAN_TOPIC = {
           related: "≈ smart, intelligent, bright. ↔️ foolish"
         ,
           examples: [
-            {"en":"What a clever way to reuse old glass jars.","vi":"Thật là cách thông minh để tái sử dụng lọ thủy tinh cũ.","context":"Đời thường"},
-            {"en":"The clever crow dropped pebbles into the pitcher.","vi":"Con quạ thông minh thả từng viên sỏi vào bình nước.","context":"Truyện cổ"},
-            {"en":"Minh found a clever shortcut to solve the puzzle.","vi":"Minh tìm ra cách giải câu đố rất khéo.","context":"Ở lớp"}
+            {"en":"That is a clever way to pack the bag.","vi":"Đó là cách xếp túi thông minh.","context":"Du lịch"},
+            {"en":"Minh is a clever boy who learns fast.","vi":"Minh là cậu bé thông minh và học nhanh.","context":"Ở lớp"},
+            {"en":"The clever dog opened the gate by itself.","vi":"Con chó thông minh tự mở cổng được.","context":"Thú cưng"}
           ]
         },
         {
@@ -1199,9 +1199,9 @@ export const HUMAN_TOPIC = {
           related: "≈ nosy, inquisitive. Họ: curiosity, curiously"
         ,
           examples: [
-            {"en":"A curious kitten poked its head into the bag.","vi":"Chú mèo con tò mò thò đầu vào trong túi.","context":"Thú cưng"},
-            {"en":"Curious students stayed after class to ask more.","vi":"Những học sinh ham học hỏi ở lại sau giờ để hỏi thêm.","context":"Ở trường"},
-            {"en":"I am curious about how this clock works.","vi":"Tôi tò mò chiếc đồng hồ này chạy như thế nào.","context":"Khám phá"}
+            {"en":"The curious cat looked inside the open box.","vi":"Con mèo tò mò nhìn vào trong chiếc hộp mở.","context":"Ở nhà"},
+            {"en":"Curious students ask many good questions.","vi":"Học sinh tò mò đặt nhiều câu hỏi hay.","context":"Ở trường"},
+            {"en":"I am curious about how this toy works.","vi":"Tôi tò mò món đồ chơi này chạy như thế nào.","context":"Giải trí"}
           ]
         },
         {
@@ -1213,9 +1213,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Po + lite (nhẹ) → nhẹ nhàng → lịch sự"
         ,
           examples: [
-            {"en":"Say thank you; it is polite and warm.","vi":"Hãy nói cảm ơn, như vậy vừa lịch sự vừa ấm áp.","context":"Giao tiếp"},
-            {"en":"The polite waiter refilled our water glasses promptly.","vi":"Người phục vụ lịch sự châm thêm nước cho chúng tôi rất nhanh.","context":"Nhà hàng"},
-            {"en":"Write a polite note when declining an invitation.","vi":"Viết lời nhắn lịch sự khi từ chối một lời mời.","context":"Ứng xử"}
+            {"en":"Saying thank you is a polite habit.","vi":"Nói cảm ơn là một thói quen lịch sự.","context":"Giao tiếp"},
+            {"en":"The polite waiter brought us cold water.","vi":"Người phục vụ lịch sự mang nước lạnh cho chúng tôi.","context":"Nhà hàng"},
+            {"en":"Our new neighbor is very polite.","vi":"Người hàng xóm mới của chúng tôi rất lịch sự.","context":"Hàng xóm"}
           ]
         },
         {
@@ -1229,9 +1229,9 @@ export const HUMAN_TOPIC = {
           related: "≈ impolite, disrespectful. ↔️ polite, courteous"
         ,
           examples: [
-            {"en":"Cutting in line at the counter is rude.","vi":"Chen ngang hàng ở quầy thanh toán là bất lịch sự.","context":"Siêu thị"},
-            {"en":"It feels rude to check your phone during dinner.","vi":"Vừa ăn tối vừa bấm điện thoại trông khá thiếu lịch sự.","context":"Bữa cơm"},
-            {"en":"He regretted sending such a rude reply.","vi":"Anh ấy hối hận vì đã gửi tin nhắn trả lời thô lỗ.","context":"Nhắn tin"}
+            {"en":"Pushing ahead in line is rude.","vi":"Chen lên trước khi xếp hàng là thô lỗ.","context":"Siêu thị"},
+            {"en":"It is rude to talk loud in a movie.","vi":"Nói to trong rạp phim là bất lịch sự.","context":"Rạp phim"},
+            {"en":"He felt bad about his rude answer.","vi":"Cậu ấy thấy áy náy về câu trả lời thô lỗ của mình.","context":"Trò chuyện"}
           ]
         },
         {
@@ -1244,9 +1244,9 @@ export const HUMAN_TOPIC = {
           related: "≈ warm, sociable, approachable. ↔️ unfriendly, hostile"
         ,
           examples: [
-            {"en":"Our new neighbors brought over a friendly basket of fruit.","vi":"Hàng xóm mới thân thiện mang sang biếu giỏ trái cây.","context":"Hàng xóm"},
-            {"en":"The shop dog is friendly with every visitor.","vi":"Chú chó của tiệm rất thân thiện với mọi khách ghé.","context":"Cửa hàng"},
-            {"en":"We played a friendly match on Saturday afternoon.","vi":"Chúng tôi đá một trận giao hữu vào chiều thứ Bảy.","context":"Thể thao"}
+            {"en":"Our neighbors are friendly and helpful.","vi":"Hàng xóm của chúng tôi thân thiện và hay giúp đỡ.","context":"Hàng xóm"},
+            {"en":"The shop dog is friendly with kids.","vi":"Con chó của cửa hàng thân thiện với trẻ em.","context":"Cửa hàng"},
+            {"en":"We played a friendly game after school.","vi":"Chúng tôi chơi một trận giao hữu sau giờ học.","context":"Thể thao"}
           ]
         },
         {
@@ -1259,9 +1259,9 @@ export const HUMAN_TOPIC = {
           related: "≈ mean, harsh, brutal. ↔️ kind, gentle. Họ: cruelty"
         ,
           examples: [
-            {"en":"Leaving a pet outside in heavy rain is cruel.","vi":"Bỏ thú cưng ngoài trời mưa lớn thật tàn nhẫn.","context":"Thú cưng"},
-            {"en":"Cruel teasing can hurt a classmate for years.","vi":"Những lời trêu chọc ác ý có thể làm tổn thương bạn học rất lâu.","context":"Ở trường"},
-            {"en":"In the fairy tale, the cruel stepmother locked the door.","vi":"Trong truyện cổ tích, bà mẹ kế độc ác khóa chặt cửa lại.","context":"Đọc truyện"}
+            {"en":"Leaving a dog in the rain is cruel.","vi":"Để chó ngoài mưa là tàn nhẫn.","context":"Thú cưng"},
+            {"en":"Cruel words can hurt your classmates.","vi":"Những lời tàn nhẫn có thể làm tổn thương bạn cùng lớp.","context":"Ở trường"},
+            {"en":"The story is about a cruel king.","vi":"Câu chuyện kể về một vị vua tàn nhẫn.","context":"Đọc sách"}
           ]
         },
         {
@@ -1273,9 +1273,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Humble → \"hâm-bồ\" → khiêm tốn"
         ,
           examples: [
-            {"en":"Even after winning gold, she stayed humble.","vi":"Dù giành huy chương vàng, cô ấy vẫn rất khiêm tốn.","context":"Thể thao"},
-            {"en":"He began his career in a humble little shop.","vi":"Ông bắt đầu sự nghiệp từ một cửa tiệm nhỏ giản dị.","context":"Kinh doanh"},
-            {"en":"True masters remain humble and keep learning.","vi":"Người giỏi thực sự luôn khiêm tốn và tiếp tục học hỏi.","context":"Học tập"}
+            {"en":"She won first prize, yet she stayed humble.","vi":"Cô ấy giành giải nhất nhưng vẫn khiêm tốn.","context":"Ở trường"},
+            {"en":"My grandfather is a quiet and humble man.","vi":"Ông nội tôi là người ít nói và khiêm tốn.","context":"Gia đình"},
+            {"en":"He lives in a small, humble house.","vi":"Ông ấy sống trong một ngôi nhà nhỏ giản dị.","context":"Làng quê"}
           ]
         },
         {
@@ -1288,9 +1288,9 @@ export const HUMAN_TOPIC = {
           related: "≈ driven, aspiring. Họ: ambition"
         ,
           examples: [
-            {"en":"She set an ambitious goal of reading fifty books.","vi":"Cô ấy đặt mục tiêu đầy tham vọng là đọc năm mươi cuốn sách.","context":"Đọc sách"},
-            {"en":"The ambitious chef opened two restaurants in one year.","vi":"Đầu bếp giàu tham vọng đã mở hai nhà hàng trong một năm.","context":"Ẩm thực"},
-            {"en":"Starting a garden on the roof sounds ambitious.","vi":"Làm vườn trên sân thượng nghe thật táo bạo.","context":"Ở nhà"}
+            {"en":"She is ambitious and wants to run a shop.","vi":"Cô ấy có tham vọng và muốn mở cửa hàng.","context":"Đi làm"},
+            {"en":"He set an ambitious plan to read fifty books.","vi":"Cậu ấy đặt kế hoạch lớn là đọc năm mươi cuốn sách.","context":"Học tập"},
+            {"en":"Our young team is very ambitious this year.","vi":"Đội trẻ của chúng tôi năm nay rất nhiều tham vọng.","context":"Thể thao"}
           ]
         },
         {
@@ -1304,9 +1304,9 @@ export const HUMAN_TOPIC = {
           related: "≈ faithful, devoted, dedicated. ↔️ disloyal, unfaithful"
         ,
           examples: [
-            {"en":"The loyal dog waited by the gate every evening.","vi":"Chú chó trung thành đợi bên cổng mỗi buổi chiều.","context":"Thú cưng"},
-            {"en":"Loyal customers have visited this pho stall for decades.","vi":"Khách quen trung thành đã ăn ở quán phở này hàng chục năm.","context":"Quán ăn"},
-            {"en":"A loyal friend stands beside you in tough times.","vi":"Người bạn trung thành luôn ở bên bạn lúc khó khăn.","context":"Tình bạn"}
+            {"en":"The loyal dog waited by the gate for me.","vi":"Con chó trung thành đợi tôi bên cổng.","context":"Thú cưng"},
+            {"en":"He has been a loyal customer for ten years.","vi":"Ông ấy là khách quen trung thành suốt mười năm.","context":"Cửa hàng"},
+            {"en":"A loyal friend helps you in hard times.","vi":"Người bạn trung thành giúp bạn lúc khó khăn.","context":"Tình bạn"}
           ]
         },
         {
@@ -1318,9 +1318,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Talk + ative → hay nói"
         ,
           examples: [
-            {"en":"The talkative barber told three jokes during my haircut.","vi":"Anh thợ cắt tóc hay nói kể liền ba chuyện cười lúc cắt tóc.","context":"Tiệm tóc"},
-            {"en":"Normally quiet, Lan gets talkative around close friends.","vi":"Bình thường ít nói, nhưng gặp bạn thân là Lan trò chuyện rôm rả.","context":"Gặp bạn"},
-            {"en":"Our talkative parrot greets everyone at the door.","vi":"Chú vẹt lắm lời của nhà tôi chào bất kỳ ai bước vào cửa.","context":"Ở nhà"}
+            {"en":"My seatmate is very talkative during breaks.","vi":"Bạn cùng bàn tôi rất hay nói vào giờ ra chơi.","context":"Ở trường"},
+            {"en":"The talkative driver told us funny stories.","vi":"Người tài xế hay nói kể cho chúng tôi chuyện vui.","context":"Đi xe"},
+            {"en":"Lan is quiet at first, then gets talkative.","vi":"Lúc đầu Lan ít nói, sau đó lại hay nói.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1332,9 +1332,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Quiet → \"quai-ớt\" → im lặng"
         ,
           examples: [
-            {"en":"Keep quiet inside the library reading room.","vi":"Giữ yên lặng trong phòng đọc thư viện.","context":"Thư viện"},
-            {"en":"We found a quiet bench under the banyan tree.","vi":"Chúng tôi tìm được chiếc ghế đá yên tĩnh dưới gốc đa.","context":"Công viên"},
-            {"en":"He is a quiet student who writes brilliant essays.","vi":"Cậu ấy là học sinh ít nói nhưng viết văn rất hay.","context":"Ở trường"}
+            {"en":"Please be quiet inside the library.","vi":"Xin giữ yên lặng trong thư viện.","context":"Thư viện"},
+            {"en":"Our street is very quiet at night.","vi":"Con phố của chúng tôi rất yên tĩnh vào ban đêm.","context":"Khu phố"},
+            {"en":"He is a quiet boy who loves to draw.","vi":"Cậu ấy là cậu bé ít nói nhưng thích vẽ.","context":"Ở lớp"}
           ]
         },
         {
@@ -1347,9 +1347,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ pessimistic. ≈ hopeful, positive"
         ,
           examples: [
-            {"en":"Despite the cloudy sky, we stayed optimistic about the picnic.","vi":"Dù trời nhiều mây, chúng tôi vẫn lạc quan về buổi dã ngoại.","context":"Dã ngoại"},
-            {"en":"An optimistic attitude helps you bounce back faster.","vi":"Thái độ lạc quan giúp bạn đứng dậy nhanh hơn.","context":"Đời thường"},
-            {"en":"Farmers are optimistic about this year's rice harvest.","vi":"Bà con nông dân lạc quan về vụ mùa lúa năm nay.","context":"Nông thôn"}
+            {"en":"She is optimistic about passing the exam.","vi":"Cô ấy lạc quan về việc đỗ kỳ thi.","context":"Thi cử"},
+            {"en":"We stayed optimistic even when it rained.","vi":"Chúng tôi vẫn lạc quan ngay cả khi trời mưa.","context":"Dã ngoại"},
+            {"en":"My dad is always optimistic about the future.","vi":"Bố tôi luôn lạc quan về tương lai.","context":"Gia đình"}
           ]
         },
         {
@@ -1362,9 +1362,9 @@ export const HUMAN_TOPIC = {
           related: "↔️ optimistic. ≈ negative, gloomy"
         ,
           examples: [
-            {"en":"Don't be pessimistic before you even try.","vi":"Đừng bi quan khi bạn còn chưa thử.","context":"Động viên"},
-            {"en":"A pessimistic forecast kept many tourists at home.","vi":"Dự báo thời tiết xấu khiến nhiều du khách ở nhà.","context":"Thời tiết"},
-            {"en":"He was pessimistic before good friends cheered him up.","vi":"Anh ấy từng bi quan trước khi bạn bè vực anh dậy.","context":"Tình bạn"}
+            {"en":"Do not be pessimistic before you try.","vi":"Đừng bi quan trước khi bạn thử.","context":"Động viên"},
+            {"en":"He feels pessimistic about the weather tomorrow.","vi":"Anh ấy thấy bi quan về thời tiết ngày mai.","context":"Thời tiết"},
+            {"en":"She was pessimistic at first, then felt better.","vi":"Lúc đầu cô ấy bi quan, sau đó thấy đỡ hơn.","context":"Trò chuyện"}
           ]
         }
       ]
@@ -1386,9 +1386,9 @@ export const HUMAN_TOPIC = {
           related: "≈ glad, joyful, cheerful, delighted. ↔️ sad, unhappy"
         ,
           examples: [
-            {"en":"Grandma looked so happy when we visited for Tet.","vi":"Bà trông thật vui khi chúng tôi về thăm dịp Tết.","context":"Gia đình"},
-            {"en":"Are you happy with your new desk chair?","vi":"Bạn có hài lòng với chiếc ghế làm việc mới không?","context":"Văn phòng"},
-            {"en":"Wishing you a happy birthday filled with laughter.","vi":"Chúc bạn sinh nhật vui vẻ và đầy ắp tiếng cười.","context":"Sinh nhật"}
+            {"en":"Grandma was happy when we came to visit.","vi":"Bà vui khi chúng tôi đến thăm.","context":"Gia đình"},
+            {"en":"Are you happy with your new desk?","vi":"Bạn có hài lòng với chiếc bàn mới không?","context":"Ở nhà"},
+            {"en":"We wish you a happy birthday.","vi":"Chúng tôi chúc bạn sinh nhật vui vẻ.","context":"Sinh nhật"}
           ]
         },
         {
@@ -1402,9 +1402,9 @@ export const HUMAN_TOPIC = {
           related: "≈ unhappy, sorrowful, melancholy. ↔️ happy, cheerful"
         ,
           examples: [
-            {"en":"The ending of that novel made me sad.","vi":"Cái kết của cuốn tiểu thuyết đó làm tôi buồn.","context":"Đọc sách"},
-            {"en":"It felt sad saying goodbye at the train station.","vi":"Chia tay ở nhà ga thật buồn.","context":"Nhà ga"},
-            {"en":"Our dog looks sad whenever we pack suitcases.","vi":"Chú chó nhà tôi trông buồn rười rượi mỗi khi chúng tôi xếp hành lý.","context":"Thú cưng"}
+            {"en":"The end of that movie made me sad.","vi":"Đoạn kết bộ phim đó làm tôi buồn.","context":"Xem phim"},
+            {"en":"I felt sad saying goodbye at the station.","vi":"Tôi thấy buồn khi chào tạm biệt ở nhà ga.","context":"Nhà ga"},
+            {"en":"Our dog looks sad when we leave home.","vi":"Con chó của chúng tôi trông buồn khi chúng tôi ra khỏi nhà.","context":"Thú cưng"}
           ]
         },
         {
@@ -1418,9 +1418,9 @@ export const HUMAN_TOPIC = {
           related: "≈ mad, furious, annoyed, irritated. ↔️ calm, peaceful"
         ,
           examples: [
-            {"en":"The coach got angry after the careless foul.","vi":"Huấn luyện viên nổi giận sau pha phạm lỗi bất cẩn.","context":"Thể thao"},
-            {"en":"Take a breath before replying when you feel angry.","vi":"Hít thở sâu trước khi trả lời lúc đang giận.","context":"Ứng xử"},
-            {"en":"Angry waves crashed hard against the rocky shore.","vi":"Sóng dữ vỗ mạnh vào bờ đá.","context":"Biển cả"}
+            {"en":"Dad got angry when I broke the cup.","vi":"Bố nổi giận khi tôi làm vỡ chiếc cốc.","context":"Ở nhà"},
+            {"en":"Wait a minute before you speak when angry.","vi":"Đợi một phút trước khi bạn nói lúc đang giận.","context":"Giao tiếp"},
+            {"en":"Why was your boss angry this morning?","vi":"Tại sao sáng nay sếp của bạn lại giận?","context":"Đi làm"}
           ]
         },
         {
@@ -1434,9 +1434,9 @@ export const HUMAN_TOPIC = {
           related: "≈ afraid, frightened, terrified. ↔️ brave, fearless"
         ,
           examples: [
-            {"en":"Thunder made the little puppy scared and shaky.","vi":"Tiếng sấm làm chú cún nhỏ sợ hãi run rẩy.","context":"Trời mưa"},
-            {"en":"I was scared of heights on the cable car.","vi":"Tôi thấy sợ độ cao khi đi cáp treo.","context":"Du lịch"},
-            {"en":"Don't be scared to make mistakes while speaking English.","vi":"Đừng sợ mắc lỗi khi tập nói tiếng Anh.","context":"Học tập"}
+            {"en":"The little dog was scared of loud rain.","vi":"Con chó nhỏ sợ tiếng mưa to.","context":"Trời mưa"},
+            {"en":"I am scared of high places.","vi":"Tôi sợ những nơi cao.","context":"Du lịch"},
+            {"en":"Do not be scared to speak English in class.","vi":"Đừng sợ nói tiếng Anh trong lớp.","context":"Ở lớp"}
           ]
         },
         {
@@ -1450,9 +1450,9 @@ export const HUMAN_TOPIC = {
           related: "≈ amazed, astonished, shocked. ↔️ expected"
         ,
           examples: [
-            {"en":"Mom was surprised by the breakfast we cooked.","vi":"Mẹ rất bất ngờ trước bữa sáng chúng tôi tự nấu.","context":"Ở nhà"},
-            {"en":"I was surprised to meet my old teacher downtown.","vi":"Tôi ngạc nhiên khi tình cờ gặp lại thầy giáo cũ trên phố.","context":"Ngoài phố"},
-            {"en":"Nobody seemed surprised when Minh won first prize.","vi":"Không ai thấy lạ khi Minh giành giải nhất.","context":"Ở trường"}
+            {"en":"Mom was surprised by the breakfast we made.","vi":"Mẹ ngạc nhiên vì bữa sáng chúng tôi làm.","context":"Ở nhà"},
+            {"en":"I was surprised to meet my teacher downtown.","vi":"Tôi ngạc nhiên khi gặp cô giáo trên phố.","context":"Ngoài phố"},
+            {"en":"Everyone was surprised when the rain stopped fast.","vi":"Mọi người đều ngạc nhiên khi mưa tạnh nhanh.","context":"Thời tiết"}
           ]
         },
         {
@@ -1466,9 +1466,9 @@ export const HUMAN_TOPIC = {
           related: "≈ thrilled, enthusiastic, eager. ↔️ bored, indifferent"
         ,
           examples: [
-            {"en":"The kids are excited about tomorrow's zoo trip.","vi":"Bọn trẻ háo hức về chuyến đi sở thú ngày mai.","context":"Gia đình"},
-            {"en":"Fans grew excited as the band walked onstage.","vi":"Khán giả phấn khích khi ban nhạc bước ra sân khấu.","context":"Ca nhạc"},
-            {"en":"She sounded excited on the phone about her new job.","vi":"Qua điện thoại, giọng cô ấy nghe rất hào hứng về công việc mới.","context":"Điện thoại"}
+            {"en":"The kids are excited about the zoo trip.","vi":"Bọn trẻ phấn khích về chuyến đi sở thú.","context":"Gia đình"},
+            {"en":"We got excited when the music started.","vi":"Chúng tôi phấn khích khi nhạc bắt đầu.","context":"Ca nhạc"},
+            {"en":"She sounded excited about her new job.","vi":"Cô ấy nghe có vẻ phấn khích về công việc mới.","context":"Điện thoại"}
           ]
         },
         {
@@ -1482,9 +1482,9 @@ export const HUMAN_TOPIC = {
           related: "≈ uninterested, tedious. ↔️ excited, interested"
         ,
           examples: [
-            {"en":"The toddler got bored waiting at the clinic.","vi":"Bé nhỏ thấy chán khi phải đợi ở phòng khám.","context":"Phòng khám"},
-            {"en":"Read a short story whenever you feel bored.","vi":"Đọc một truyện ngắn mỗi khi thấy chán.","context":"Giải trí"},
-            {"en":"I never get bored watching waves at the beach.","vi":"Tôi không bao giờ thấy chán khi ngắm sóng biển.","context":"Bãi biển"}
+            {"en":"The boy got bored waiting in the car.","vi":"Cậu bé thấy chán khi phải đợi trong xe.","context":"Đi xe"},
+            {"en":"Read a book when you feel bored.","vi":"Đọc sách khi bạn thấy chán.","context":"Ở nhà"},
+            {"en":"I never get bored at the beach.","vi":"Tôi không bao giờ thấy chán ở bãi biển.","context":"Bãi biển"}
           ]
         },
         {
@@ -1498,9 +1498,9 @@ export const HUMAN_TOPIC = {
           related: "≈ exhausted, weary, fatigued. ↔️ energetic, refreshed"
         ,
           examples: [
-            {"en":"My eyes feel tired after staring at spreadsheets.","vi":"Mắt tôi mỏi rã rời sau khi nhìn bảng tính lâu.","context":"Đi làm"},
-            {"en":"He was too tired to cook, so we ordered noodles.","vi":"Anh ấy mệt quá không nấu nổi nên chúng tôi gọi mì.","context":"Buổi tối"},
-            {"en":"The tired hikers rested beside a cool stream.","vi":"Những người leo núi mệt mỏi dừng chân bên dòng suối mát.","context":"Dã ngoại"}
+            {"en":"My eyes feel tired after reading all night.","vi":"Mắt tôi thấy mỏi sau khi đọc sách cả đêm.","context":"Học tập"},
+            {"en":"He was too tired to cook dinner.","vi":"Anh ấy quá mệt nên không nấu bữa tối.","context":"Buổi tối"},
+            {"en":"We felt tired after walking up the hill.","vi":"Chúng tôi thấy mệt sau khi đi bộ lên đồi.","context":"Dã ngoại"}
           ]
         },
         {
@@ -1514,9 +1514,9 @@ export const HUMAN_TOPIC = {
           related: "≈ anxious, worried, tense. ↔️ calm, relaxed"
         ,
           examples: [
-            {"en":"I always feel nervous before a driving test.","vi":"Tôi lúc nào cũng hồi hộp trước kỳ thi lái xe.","context":"Thi cử"},
-            {"en":"Her hands shook slightly from being nervous onstage.","vi":"Tay cô ấy hơi run vì lo lắng khi đứng trên sân khấu.","context":"Biểu diễn"},
-            {"en":"A warm cup of tea calmed my nervous stomach.","vi":"Một tách trà ấm làm dịu cảm giác bồn chồn của tôi.","context":"Thư giãn"}
+            {"en":"I always feel nervous before a big test.","vi":"Tôi luôn thấy hồi hộp trước bài kiểm tra lớn.","context":"Thi cử"},
+            {"en":"Her hands shook because she was nervous.","vi":"Tay cô ấy run vì cô ấy đang lo lắng.","context":"Ở lớp"},
+            {"en":"Drink some water if you feel nervous.","vi":"Uống một ít nước nếu bạn thấy hồi hộp.","context":"Phỏng vấn"}
           ]
         },
         {
@@ -1529,9 +1529,9 @@ export const HUMAN_TOPIC = {
           related: "≈ satisfied, fulfilled. ↔️ ashamed, humble"
         ,
           examples: [
-            {"en":"Dad felt proud watching me graduate today.","vi":"Bố rất tự hào khi nhìn tôi tốt nghiệp hôm nay.","context":"Tốt nghiệp"},
-            {"en":"She was proud of baking her first sponge cake.","vi":"Cô ấy tự hào vì tự nướng được chiếc bánh bông lan đầu tiên.","context":"Làm bánh"},
-            {"en":"We are proud of our town's clean river.","vi":"Chúng tôi tự hào về dòng sông sạch đẹp của thị trấn.","context":"Cộng đồng"}
+            {"en":"Dad felt proud when I finished school.","vi":"Bố thấy tự hào khi tôi học xong.","context":"Gia đình"},
+            {"en":"She was proud of her first homemade cake.","vi":"Cô ấy tự hào về chiếc bánh đầu tiên tự làm.","context":"Nấu ăn"},
+            {"en":"We are proud of our clean neighborhood.","vi":"Chúng tôi tự hào về khu phố sạch đẹp của mình.","context":"Khu phố"}
           ]
         },
         {
@@ -1543,9 +1543,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Jealous → \"giê-lớt\" → ghen tị"
         ,
           examples: [
-            {"en":"The older dog got jealous of the new kitten.","vi":"Chú chó lớn ghen tị với chú mèo con mới về.","context":"Thú cưng"},
-            {"en":"I felt slightly jealous of her window seat.","vi":"Tôi hơi ghen tị với chỗ ngồi cạnh cửa sổ của cô ấy.","context":"Máy bay"},
-            {"en":"Being jealous only steals your own peace.","vi":"Ghen tị chỉ làm mất đi sự bình yên của chính bạn.","context":"Suy ngẫm"}
+            {"en":"The older dog was jealous of the new puppy.","vi":"Con chó lớn ghen tị với chú cún mới.","context":"Thú cưng"},
+            {"en":"I felt jealous of her window seat.","vi":"Tôi thấy ghen tị với chỗ ngồi cạnh cửa sổ của cô ấy.","context":"Đi tàu"},
+            {"en":"Do not be jealous of your friend's prize.","vi":"Đừng ghen tị với giải thưởng của bạn mình.","context":"Ở trường"}
           ]
         },
         {
@@ -1558,9 +1558,9 @@ export const HUMAN_TOPIC = {
           related: "≈ embarrassed, humiliated. ↔️ proud"
         ,
           examples: [
-            {"en":"He felt ashamed for forgetting his mother's birthday.","vi":"Cậu ấy thấy hổ thẹn vì quên sinh nhật mẹ.","context":"Gia đình"},
-            {"en":"Never feel ashamed of speaking with an accent.","vi":"Đừng bao giờ thấy xấu hổ khi nói tiếng Anh có giọng địa phương.","context":"Học tập"},
-            {"en":"The boy looked ashamed after breaking the vase.","vi":"Cậu bé trông rất áy náy sau khi làm vỡ lọ hoa.","context":"Ở nhà"}
+            {"en":"He felt ashamed for forgetting Mom's birthday.","vi":"Cậu ấy thấy xấu hổ vì quên sinh nhật mẹ.","context":"Gia đình"},
+            {"en":"Never feel ashamed when you make a mistake.","vi":"Đừng bao giờ thấy xấu hổ khi bạn mắc lỗi.","context":"Học tập"},
+            {"en":"The boy felt ashamed after telling a lie.","vi":"Cậu bé thấy xấu hổ sau khi nói dối.","context":"Ở nhà"}
           ]
         },
         {
@@ -1574,9 +1574,9 @@ export const HUMAN_TOPIC = {
           related: "≈ thankful, appreciative. ↔️ ungrateful. Họ: gratitude"
         ,
           examples: [
-            {"en":"I am grateful to my neighbors for watering the plants.","vi":"Tôi rất biết ơn hàng xóm đã tưới cây giúp.","context":"Hàng xóm"},
-            {"en":"Write down three things you feel grateful for tonight.","vi":"Tối nay hãy viết ra ba điều bạn thấy biết ơn.","context":"Nhật ký"},
-            {"en":"The lost traveler was grateful for a hot meal.","vi":"Người lữ hành bị lạc rất biết ơn bữa cơm nóng.","context":"Du lịch"}
+            {"en":"I am grateful to my neighbors for their help.","vi":"Tôi biết ơn hàng xóm vì sự giúp đỡ của họ.","context":"Hàng xóm"},
+            {"en":"We are grateful for this warm meal.","vi":"Chúng tôi biết ơn bữa ăn ấm áp này.","context":"Bữa cơm"},
+            {"en":"She was grateful that her friend came early.","vi":"Cô ấy biết ơn vì bạn mình đã đến sớm.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1589,9 +1589,9 @@ export const HUMAN_TOPIC = {
           related: "≈ alone, isolated, solitary. ↔️ social, accompanied"
         ,
           examples: [
-            {"en":"The big house felt lonely after the kids moved out.","vi":"Ngôi nhà rộng trở nên vắng vẻ sau khi các con ra ở riêng.","context":"Gia đình"},
-            {"en":"Joining a book club helped her feel less lonely.","vi":"Tham gia câu lạc bộ đọc sách giúp cô bớt cô đơn.","context":"Cộng đồng"},
-            {"en":"A single lonely lamp lit the narrow alley.","vi":"Ngọn đèn lẻ loi soi sáng con hẻm nhỏ.","context":"Buổi tối"}
+            {"en":"The house felt lonely after my sister left.","vi":"Ngôi nhà thấy cô đơn sau khi chị tôi đi.","context":"Gia đình"},
+            {"en":"Joining a club helped him feel less lonely.","vi":"Tham gia câu lạc bộ giúp cậu ấy bớt cô đơn.","context":"Ở trường"},
+            {"en":"Call me whenever you feel lonely.","vi":"Gọi cho tôi bất cứ khi nào bạn thấy cô đơn.","context":"Điện thoại"}
           ]
         },
         {
@@ -1603,9 +1603,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Con + fuse (cầu chì) + d → cháy cầu chì → bối rối"
         ,
           examples: [
-            {"en":"The blurry road sign left every driver confused.","vi":"Biển báo mờ khiến mọi tài xế đều bối rối.","context":"Giao thông"},
-            {"en":"Ask the teacher if you feel confused about tense.","vi":"Hãy hỏi cô giáo nếu bạn thấy rối về thì động từ.","context":"Ở lớp"},
-            {"en":"I confused the two twin brothers at first.","vi":"Lúc đầu tôi nhầm hai anh em sinh đôi với nhau.","context":"Gặp bạn"}
+            {"en":"The unclear street sign made us confused.","vi":"Biển tên đường không rõ làm chúng tôi bối rối.","context":"Đi đường"},
+            {"en":"Ask the teacher if you feel confused.","vi":"Hỏi cô giáo nếu bạn thấy bối rối.","context":"Ở lớp"},
+            {"en":"I was confused by the two bus numbers.","vi":"Tôi bị bối rối bởi hai số xe buýt.","context":"Xe buýt"}
           ]
         },
         {
@@ -1617,9 +1617,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Dis (không) + appoint (bổ nhiệm) → không được bổ nhiệm → thất vọng"
         ,
           examples: [
-            {"en":"We were disappointed when rain canceled the fireworks.","vi":"Chúng tôi thất vọng khi trời mưa làm hủy màn pháo hoa.","context":"Lễ hội"},
-            {"en":"Don't be disappointed; next week brings another match.","vi":"Đừng buồn thất vọng, tuần sau còn một trận nữa.","context":"Thể thao"},
-            {"en":"She looked disappointed by the cold coffee.","vi":"Cô ấy trông hơi thất vọng vì ly cà phê bị nguội.","context":"Quán cà phê"}
+            {"en":"We were disappointed when rain stopped the game.","vi":"Chúng tôi thất vọng khi trời mưa làm dừng trận đấu.","context":"Thể thao"},
+            {"en":"Do not feel disappointed; we can try tomorrow.","vi":"Đừng thất vọng, ngày mai chúng ta có thể thử lại.","context":"Động viên"},
+            {"en":"She was disappointed with the cold coffee.","vi":"Cô ấy thất vọng với ly cà phê nguội.","context":"Quán cà phê"}
           ]
         },
         {
@@ -1633,9 +1633,9 @@ export const HUMAN_TOPIC = {
           related: "≈ peaceful, relaxed, serene. ↔️ anxious, nervous"
         ,
           examples: [
-            {"en":"The lake stayed calm like a mirror at dawn.","vi":"Mặt hồ phẳng lặng như gương lúc bình minh.","context":"Thiên nhiên"},
-            {"en":"Her calm voice soothed the crying toddler.","vi":"Giọng nói điềm tĩnh của cô làm dịu em bé đang khóc.","context":"Gia đình"},
-            {"en":"Stay calm and check the exit signs first.","vi":"Giữ bình tĩnh và quan sát biển chỉ lối thoát trước.","context":"An toàn"}
+            {"en":"The water in the lake was calm today.","vi":"Hôm nay nước trong hồ phẳng lặng.","context":"Công viên"},
+            {"en":"Her calm voice helped the child stop crying.","vi":"Giọng nói bình tĩnh của cô ấy giúp đứa trẻ nín khóc.","context":"Gia đình"},
+            {"en":"Stay calm and check the door first.","vi":"Giữ bình tĩnh và kiểm tra cửa trước.","context":"Ở nhà"}
           ]
         },
         {
@@ -1649,9 +1649,9 @@ export const HUMAN_TOPIC = {
           related: "≈ worried, nervous, uneasy. ↔️ calm, relaxed. Họ: anxiety"
         ,
           examples: [
-            {"en":"Parents get anxious when the school bus runs late.","vi":"Phụ huynh lo lắng mỗi khi xe buýt trường về trễ.","context":"Đưa đón"},
-            {"en":"Slow walking helps ease an anxious mind.","vi":"Đi bộ chậm rãi giúp tâm trí bớt lo âu.","context":"Thư giãn"},
-            {"en":"He waited in an anxious silence for the test score.","vi":"Cậu ấy lặng lẽ chờ điểm thi trong tâm trạng hồi hộp.","context":"Thi cử"}
+            {"en":"Parents feel anxious when the school bus is late.","vi":"Phụ huynh thấy lo âu khi xe buýt trường đến muộn.","context":"Đưa đón"},
+            {"en":"A short walk helps me feel less anxious.","vi":"Đi bộ ngắn giúp tôi bớt lo âu.","context":"Đi bộ"},
+            {"en":"He felt anxious waiting for his test score.","vi":"Cậu ấy thấy lo âu khi chờ điểm thi.","context":"Thi cử"}
           ]
         },
         {
@@ -1663,9 +1663,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Em + barr + assed → xấu hổ che mặt"
         ,
           examples: [
-            {"en":"I felt embarrassed when my phone rang during class.","vi":"Tôi thấy ngượng chín mặt khi điện thoại reo giữa lớp.","context":"Ở lớp"},
-            {"en":"She laughed off the spill instead of feeling embarrassed.","vi":"Cô ấy cười xòa khi làm đổ nước thay vì ngại ngùng.","context":"Quán ăn"},
-            {"en":"He got embarrassed after calling his boss the wrong name.","vi":"Anh ấy bối rối ngượng ngùng vì gọi nhầm tên sếp.","context":"Văn phòng"}
+            {"en":"I felt embarrassed when my phone rang in class.","vi":"Tôi thấy ngượng ngùng khi điện thoại reo trong lớp.","context":"Ở lớp"},
+            {"en":"She was embarrassed after spilling her tea.","vi":"Cô ấy thấy ngượng ngùng sau khi làm đổ trà.","context":"Quán nước"},
+            {"en":"He felt embarrassed for using the wrong name.","vi":"Anh ấy thấy ngượng ngùng vì gọi nhầm tên.","context":"Đi làm"}
           ]
         },
         {
@@ -1678,9 +1678,9 @@ export const HUMAN_TOPIC = {
           related: "≈ satisfied, pleased. ↔️ dissatisfied"
         ,
           examples: [
-            {"en":"The cat purred, warm and content on the rug.","vi":"Con mèo kêu gừ gừ đầy mãn nguyện trên tấm thảm.","context":"Thú cưng"},
-            {"en":"Grandpa feels content tending his small vegetable patch.","vi":"Ông nội thấy hài lòng khi chăm sóc luống rau nhỏ.","context":"Ở nhà"},
-            {"en":"Check the table of contents before starting the chapter.","vi":"Xem mục lục trước khi bắt đầu chương mới.","context":"Đọc sách"}
+            {"en":"The cat looked warm and content on the bed.","vi":"Con mèo trông ấm áp và hài lòng trên giường.","context":"Thú cưng"},
+            {"en":"Grandpa is content working in his small garden.","vi":"Ông nội hài lòng khi làm việc trong khu vườn nhỏ.","context":"Ở nhà"},
+            {"en":"She feels content with her simple life.","vi":"Cô ấy thấy hài lòng với cuộc sống giản dị của mình.","context":"Đời thường"}
           ]
         }
       ]
@@ -1701,9 +1701,9 @@ export const HUMAN_TOPIC = {
           related: "= spouse (chung). ↔️ wife"
         ,
           examples: [
-            {"en":"Her husband cooks dinner every Tuesday and Thursday.","vi":"Chồng cô ấy nấu bữa tối mỗi thứ Ba và thứ Năm.","context":"Gia đình"},
-            {"en":"She met her husband during college in Hue.","vi":"Cô ấy gặp chồng mình thời đại học ở Huế.","context":"Kỷ niệm"},
-            {"en":"My sister and her husband bought a small apartment.","vi":"Chị gái tôi và chồng mới mua một căn hộ nhỏ.","context":"Nhà ở"}
+            {"en":"Her husband cooks dinner every Tuesday.","vi":"Chồng cô ấy nấu bữa tối mỗi thứ Ba.","context":"Gia đình"},
+            {"en":"She met her husband at college in Hue.","vi":"Cô ấy gặp chồng ở trường đại học tại Huế.","context":"Kỷ niệm"},
+            {"en":"My sister and her husband bought a house.","vi":"Chị gái tôi và chồng đã mua một ngôi nhà.","context":"Nhà ở"}
           ]
         },
         {
@@ -1716,9 +1716,9 @@ export const HUMAN_TOPIC = {
           related: "= spouse (chung). ↔️ husband. Số nhiều: wives"
         ,
           examples: [
-            {"en":"He picked up fresh flowers for his wife.","vi":"Anh ấy mua bó hoa tươi mang về tặng vợ.","context":"Chợ hoa"},
-            {"en":"His wife teaches music at the local primary school.","vi":"Vợ anh ấy dạy nhạc ở trường tiểu học gần nhà.","context":"Nghề nghiệp"},
-            {"en":"They have been husband and wife for thirty years.","vi":"Họ đã là vợ chồng suốt ba mươi năm.","context":"Kỷ niệm"}
+            {"en":"He bought fresh flowers for his wife.","vi":"Anh ấy mua hoa tươi cho vợ.","context":"Đi chợ"},
+            {"en":"His wife teaches music at my school.","vi":"Vợ anh ấy dạy nhạc ở trường tôi.","context":"Ở trường"},
+            {"en":"They have been husband and wife for twenty years.","vi":"Họ đã là vợ chồng suốt hai mươi năm.","context":"Gia đình"}
           ]
         },
         {
@@ -1730,9 +1730,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Parent → Pa (bố) + rent → cha mẹ"
         ,
           examples: [
-            {"en":"Both parents came to cheer at the sports day.","vi":"Cả bố và mẹ đều đến cổ vũ trong ngày hội thể thao.","context":"Ở trường"},
-            {"en":"Ask a parent to sign the field trip slip.","vi":"Nhờ phụ huynh ký vào phiếu tham quan ngoại khóa.","context":"Lớp học"},
-            {"en":"Becoming a new parent changes your daily routine.","vi":"Làm cha mẹ lần đầu làm thay đổi nhịp sống hằng ngày.","context":"Gia đình"}
+            {"en":"Both parents came to watch the school play.","vi":"Cả hai phụ huynh đều đến xem vở kịch ở trường.","context":"Ở trường"},
+            {"en":"Ask a parent to sign this paper.","vi":"Nhờ phụ huynh ký vào tờ giấy này.","context":"Lớp học"},
+            {"en":"Being a new parent is busy work.","vi":"Làm cha mẹ lần đầu là công việc bận rộn.","context":"Gia đình"}
           ]
         },
         {
@@ -1744,9 +1744,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Children (số nhiều) → trẻ em. Childhood = tuổi thơ"
         ,
           examples: [
-            {"en":"Every child loves a good bedtime story.","vi":"Đứa trẻ nào cũng thích nghe truyện trước khi ngủ.","context":"Buổi tối"},
-            {"en":"Hold your child's hand near busy traffic.","vi":"Nắm chặt tay con khi đi gần đoạn đường đông xe.","context":"Giao thông"},
-            {"en":"As a child, I collected shiny river stones.","vi":"Hồi nhỏ, tôi hay sưu tầm những viên sỏi sông bóng đẹp.","context":"Tuổi thơ"}
+            {"en":"Every child likes a good bedtime story.","vi":"Đứa trẻ nào cũng thích truyện trước giờ ngủ.","context":"Buổi tối"},
+            {"en":"Hold your child's hand near the road.","vi":"Nắm tay con của bạn khi ở gần đường.","context":"Đi đường"},
+            {"en":"When I was a child, I lived in a village.","vi":"Khi còn nhỏ, tôi sống ở một ngôi làng.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -1759,9 +1759,9 @@ export const HUMAN_TOPIC = {
           related: "= infant. Họ: babysit, baby shower"
         ,
           examples: [
-            {"en":"Speak softly because the baby just fell asleep.","vi":"Nói khẽ thôi vì em bé vừa mới ngủ.","context":"Ở nhà"},
-            {"en":"Our neighbor welcomed a healthy baby girl yesterday.","vi":"Nhà hàng xóm vừa đón một bé gái khỏe mạnh hôm qua.","context":"Hàng xóm"},
-            {"en":"The baby giggled when Dad made funny faces.","vi":"Em bé cười khanh khách khi bố làm mặt xấu.","context":"Gia đình"}
+            {"en":"Please talk softly because the baby is sleeping.","vi":"Xin nói nhỏ vì em bé đang ngủ.","context":"Ở nhà"},
+            {"en":"My aunt had a healthy baby girl yesterday.","vi":"Hôm qua dì tôi sinh một bé gái khỏe mạnh.","context":"Gia đình"},
+            {"en":"The baby laughed when Dad clapped his hands.","vi":"Em bé cười khi bố vỗ tay.","context":"Chơi đùa"}
           ]
         },
         {
@@ -1773,9 +1773,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Uncle Sam → chú Sam (biểu tượng Mỹ)"
         ,
           examples: [
-            {"en":"My uncle runs a small bike repair shop.","vi":"Chú tôi mở một tiệm sửa xe đạp nhỏ.","context":"Gia đình"},
-            {"en":"Uncle Tuan taught me how to fly a kite.","vi":"Cậu Tuấn dạy tôi cách thả diều.","context":"Tuổi thơ"},
-            {"en":"We sent a box of tea to our uncle abroad.","vi":"Chúng tôi gửi một hộp trà sang cho bác ở nước ngoài.","context":"Bưu điện"}
+            {"en":"My uncle fixes bikes at his small shop.","vi":"Chú tôi sửa xe đạp ở cửa hàng nhỏ của chú.","context":"Gia đình"},
+            {"en":"Uncle Tuan taught me how to swim.","vi":"Chú Tuấn dạy tôi cách bơi.","context":"Tuổi thơ"},
+            {"en":"We sent tea to our uncle in Hanoi.","vi":"Chúng tôi gửi trà cho bác ở Hà Nội.","context":"Bưu điện"}
           ]
         },
         {
@@ -1787,9 +1787,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Aunt → \"ăn\" + t → dì/cô thường hay \"ăn\""
         ,
           examples: [
-            {"en":"My aunt bakes the softest banana bread.","vi":"Dì tôi nướng món bánh chuối mềm ngon nhất nhà.","context":"Ăn uống"},
-            {"en":"Aunt Mai brought mangoes straight from her garden.","vi":"Cô Mai mang xoài vừa hái từ vườn nhà sang.","context":"Gia đình"},
-            {"en":"We stayed at my aunt's house during summer break.","vi":"Chúng tôi ở nhà cô suốt kỳ nghỉ hè.","context":"Nghỉ hè"}
+            {"en":"My aunt makes the best banana cake.","vi":"Dì tôi làm món bánh chuối ngon nhất.","context":"Ăn uống"},
+            {"en":"Aunt Mai brought fruit from her garden.","vi":"Cô Mai mang trái cây từ vườn của cô sang.","context":"Gia đình"},
+            {"en":"We stayed at my aunt's house last summer.","vi":"Mùa hè năm ngoái chúng tôi ở nhà cô.","context":"Nghỉ hè"}
           ]
         },
         {
@@ -1801,9 +1801,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Cousin → \"cờ-zin\" → anh chị em họ"
         ,
           examples: [
-            {"en":"My cousin and I share the exact same birthday.","vi":"Tôi và anh họ có cùng ngày sinh nhật.","context":"Gia đình"},
-            {"en":"All my cousins gather at Grandma's house every Tet.","vi":"Tất cả anh chị em họ đều tụ họp ở nhà bà mỗi dịp Tết.","context":"Ngày lễ"},
-            {"en":"Her cousin plays badminton for the city team.","vi":"Em họ cô ấy đánh cầu lông cho đội tuyển thành phố.","context":"Thể thao"}
+            {"en":"My cousin and I have the same birthday.","vi":"Tôi và anh họ có cùng ngày sinh nhật.","context":"Gia đình"},
+            {"en":"All my cousins meet at Grandma's house for Tet.","vi":"Tất cả anh chị em họ gặp nhau ở nhà bà dịp Tết.","context":"Ngày Tết"},
+            {"en":"Her cousin plays football for the town team.","vi":"Em họ cô ấy đá bóng cho đội của thị trấn.","context":"Thể thao"}
           ]
         },
         {
@@ -1815,9 +1815,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Ne + phew → phù, cháu trai nghịch quá"
         ,
           examples: [
-            {"en":"My nephew just learned to ride without training wheels.","vi":"Cháu trai tôi vừa tập đi xe đạp bỏ bánh phụ.","context":"Công viên"},
-            {"en":"I bought a wooden train set for my nephew.","vi":"Tôi mua bộ tàu hỏa gỗ tặng cháu trai.","context":"Quà tặng"},
-            {"en":"Her nephew visits every weekend to play chess.","vi":"Cháu trai cô ấy sang chơi cờ vua mỗi cuối tuần.","context":"Cuối tuần"}
+            {"en":"My nephew learned to ride a bike today.","vi":"Hôm nay cháu trai tôi học đi xe đạp.","context":"Công viên"},
+            {"en":"I bought a toy train for my nephew.","vi":"Tôi mua một đoàn tàu đồ chơi cho cháu trai.","context":"Mua sắm"},
+            {"en":"Her nephew visits every Sunday to play chess.","vi":"Cháu trai cô ấy đến chơi cờ vua mỗi Chủ nhật.","context":"Cuối tuần"}
           ]
         },
         {
@@ -1829,9 +1829,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Niece → \"nít\" → cháu gái nhỏ"
         ,
           examples: [
-            {"en":"My niece painted a bright rainbow on her door.","vi":"Cháu gái tôi vẽ một cầu vồng rực rỡ lên cửa phòng.","context":"Ở nhà"},
-            {"en":"He took his niece to the puppet show downtown.","vi":"Chú ấy đưa cháu gái đi xem múa rối ở trung tâm.","context":"Giải trí"},
-            {"en":"My little niece already counts to twenty in English.","vi":"Cháu gái nhỏ của tôi đã đếm được tới hai mươi bằng tiếng Anh.","context":"Học tập"}
+            {"en":"My niece drew a sun on her notebook.","vi":"Cháu gái tôi vẽ ông mặt trời lên vở.","context":"Ở nhà"},
+            {"en":"He took his niece to the park.","vi":"Chú ấy đưa cháu gái đi công viên.","context":"Cuối tuần"},
+            {"en":"My little niece can count to twenty now.","vi":"Cháu gái nhỏ của tôi giờ đếm được đến hai mươi.","context":"Học tập"}
           ]
         },
         {
@@ -1843,9 +1843,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Grand + Child → cháu (của ông bà)"
         ,
           examples: [
-            {"en":"Grandma knits a warm sweater for every grandchild.","vi":"Bà đan một chiếc áo len ấm cho từng đứa cháu.","context":"Gia đình"},
-            {"en":"Their grandchildren filled the garden with noisy games.","vi":"Mấy đứa cháu làm khu vườn rộn ràng tiếng vui chơi.","context":"Cuối tuần"},
-            {"en":"He loves teaching his grandchild old folk songs.","vi":"Ông thích dạy cháu hát những làn điệu dân ca xưa.","context":"Âm nhạc"}
+            {"en":"Grandma makes a warm hat for each grandchild.","vi":"Bà làm một chiếc mũ ấm cho từng đứa cháu.","context":"Gia đình"},
+            {"en":"Their grandchildren love playing in the yard.","vi":"Các cháu của họ thích chơi ngoài sân.","context":"Ở nhà"},
+            {"en":"He likes singing old songs to his grandchild.","vi":"Ông thích hát những bài hát cũ cho cháu nghe.","context":"Âm nhạc"}
           ]
         },
         {
@@ -1857,9 +1857,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Relate + ive → có liên quan → họ hàng"
         ,
           examples: [
-            {"en":"We visited close relatives on the first day of Tet.","vi":"Chúng tôi đi chúc Tết họ hàng thân thiết vào mùng Một.","context":"Ngày Tết"},
-            {"en":"A distant relative sent us a postcard from Canada.","vi":"Một người họ hàng xa gửi cho chúng tôi tấm bưu thiếp từ Canada.","context":"Thư từ"},
-            {"en":"Many relatives traveled far to attend the wedding.","vi":"Nhiều người họ hàng đi đường xa về dự đám cưới.","context":"Đám cưới"}
+            {"en":"We visited our relatives on Tet holiday.","vi":"Chúng tôi đến thăm họ hàng vào dịp Tết.","context":"Ngày Tết"},
+            {"en":"A relative sent us a card from Canada.","vi":"Một người họ hàng gửi cho chúng tôi tấm thiệp từ Canada.","context":"Thư từ"},
+            {"en":"Many relatives came to my sister's wedding.","vi":"Nhiều người họ hàng đến dự đám cưới chị tôi.","context":"Đám cưới"}
           ]
         },
         {
@@ -1871,9 +1871,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Neigh (hàng) + bor → hàng xóm. Neighbourhood = khu phố"
         ,
           examples: [
-            {"en":"Our neighbor lent us a ladder to fix the light.","vi":"Hàng xóm cho chúng tôi mượn thang để sửa bóng đèn.","context":"Hàng xóm"},
-            {"en":"Good neighbors watch the house while you travel.","vi":"Hàng xóm tốt bụng trông nhà giúp khi bạn đi du lịch.","context":"Đời thường"},
-            {"en":"We shared fresh sticky rice with our upstairs neighbor.","vi":"Chúng tôi biếu xôi mới nấu cho nhà hàng xóm tầng trên.","context":"Chung cư"}
+            {"en":"Our neighbor lent us a chair for guests.","vi":"Hàng xóm cho chúng tôi mượn ghế cho khách.","context":"Hàng xóm"},
+            {"en":"Our neighbor watches our house when we travel.","vi":"Hàng xóm trông nhà cho chúng tôi khi chúng tôi đi du lịch.","context":"Đi xa"},
+            {"en":"We gave fresh fruit to our next-door neighbor.","vi":"Chúng tôi biếu trái cây tươi cho hàng xóm kế bên.","context":"Ở nhà"}
           ]
         },
         {
@@ -1885,9 +1885,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Co (cùng) + league → cùng đội → đồng nghiệp"
         ,
           examples: [
-            {"en":"My colleagues surprised me with a cake at lunch.","vi":"Đồng nghiệp làm tôi bất ngờ với chiếc bánh kem giờ trưa.","context":"Văn phòng"},
-            {"en":"She teamed up with a colleague on the sales report.","vi":"Cô ấy phối hợp cùng đồng nghiệp làm báo cáo doanh số.","context":"Đi làm"},
-            {"en":"I ran into a former colleague at the airport.","vi":"Tôi tình cờ gặp một đồng nghiệp cũ ở sân bay.","context":"Sân bay"}
+            {"en":"My colleagues bought me a cake at lunch.","vi":"Đồng nghiệp mua cho tôi một chiếc bánh vào bữa trưa.","context":"Văn phòng"},
+            {"en":"She worked with a colleague on this plan.","vi":"Cô ấy làm việc cùng một đồng nghiệp cho kế hoạch này.","context":"Đi làm"},
+            {"en":"I met an old colleague at the airport.","vi":"Tôi gặp một đồng nghiệp cũ ở sân bay.","context":"Sân bay"}
           ]
         },
         {
@@ -1899,9 +1899,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Class + Mate (bạn) → bạn cùng lớp"
         ,
           examples: [
-            {"en":"My classmate lent me notes after I missed Monday.","vi":"Bạn cùng lớp cho tôi mượn vở ghi sau khi tôi nghỉ thứ Hai.","context":"Ở trường"},
-            {"en":"We still meet our high school classmates once a year.","vi":"Chúng tôi vẫn họp mặt bạn cấp ba mỗi năm một lần.","context":"Họp lớp"},
-            {"en":"Help your new classmate find the science lab.","vi":"Chỉ giúp bạn mới vào lớp đường tới phòng thí nghiệm.","context":"Lớp học"}
+            {"en":"My classmate lent me her pen in class.","vi":"Bạn cùng lớp cho tôi mượn bút trong lớp.","context":"Ở lớp"},
+            {"en":"We still meet our classmates once a year.","vi":"Chúng tôi vẫn gặp bạn cùng lớp mỗi năm một lần.","context":"Họp lớp"},
+            {"en":"Please show our new classmate the way.","vi":"Hãy chỉ đường cho bạn cùng lớp mới của chúng ta.","context":"Ở trường"}
           ]
         },
         {
@@ -1913,9 +1913,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Boy + Friend → bạn trai"
         ,
           examples: [
-            {"en":"Her boyfriend cooked pho from scratch on Sunday.","vi":"Bạn trai cô ấy tự nấu phở từ đầu vào ngày Chủ nhật.","context":"Cuối tuần"},
-            {"en":"She introduced her boyfriend to her parents at dinner.","vi":"Cô ấy ra mắt bạn trai với bố mẹ trong bữa tối.","context":"Gia đình"},
-            {"en":"My sister's boyfriend fixes bikes as a hobby.","vi":"Bạn trai chị tôi có sở thích sửa xe đạp.","context":"Sở thích"}
+            {"en":"Her boyfriend cooked soup for us on Sunday.","vi":"Bạn trai cô ấy nấu canh cho chúng tôi vào Chủ nhật.","context":"Cuối tuần"},
+            {"en":"She brought her boyfriend home for dinner.","vi":"Cô ấy đưa bạn trai về nhà ăn tối.","context":"Gia đình"},
+            {"en":"My sister's boyfriend fixes cars at work.","vi":"Bạn trai chị tôi sửa ô tô ở chỗ làm.","context":"Nghề nghiệp"}
           ]
         },
         {
@@ -1927,9 +1927,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Girl + Friend → bạn gái"
         ,
           examples: [
-            {"en":"He baked cookies for his girlfriend's birthday.","vi":"Anh ấy tự nướng bánh quy mừng sinh nhật bạn gái.","context":"Sinh nhật"},
-            {"en":"His girlfriend speaks fluent French and Japanese.","vi":"Bạn gái anh ấy nói trôi chảy tiếng Pháp và tiếng Nhật.","context":"Ngoại ngữ"},
-            {"en":"They rode scooters to the beach with his girlfriend's family.","vi":"Họ chạy xe máy ra biển cùng gia đình bạn gái anh.","context":"Du lịch"}
+            {"en":"He made cookies for his girlfriend's birthday.","vi":"Anh ấy làm bánh quy cho sinh nhật bạn gái.","context":"Sinh nhật"},
+            {"en":"His girlfriend speaks English and Japanese.","vi":"Bạn gái anh ấy nói tiếng Anh và tiếng Nhật.","context":"Ngoại ngữ"},
+            {"en":"He went to the beach with his girlfriend.","vi":"Anh ấy đi biển cùng bạn gái.","context":"Du lịch"}
           ]
         },
         {
@@ -1941,9 +1941,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Fiancé (nam) / Fiancée (nữ) → hôn phu/hôn thê (gốc Pháp)"
         ,
           examples: [
-            {"en":"She brought her fiancé home for the Mid-Autumn dinner.","vi":"Cô ấy đưa vị hôn phu về nhà ăn cơm Trung thu.","context":"Gia đình"},
-            {"en":"They invited friends to meet her fiancé this Friday.","vi":"Họ mời bạn bè gặp mặt vị hôn phu của cô vào thứ Sáu này.","context":"Tụ họp"},
-            {"en":"Her fiancé designed the wedding invitations himself.","vi":"Vị hôn phu của cô tự tay thiết kế thiệp cưới.","context":"Đám cưới"}
+            {"en":"She invited her fiancé to Sunday lunch.","vi":"Cô ấy mời hôn phu đến ăn trưa Chủ nhật.","context":"Gia đình"},
+            {"en":"We met her fiancé at the coffee shop.","vi":"Chúng tôi gặp hôn phu của cô ấy ở quán cà phê.","context":"Quán cà phê"},
+            {"en":"Her fiancé picked the date for the wedding.","vi":"Hôn phu của cô ấy đã chọn ngày cưới.","context":"Đám cưới"}
           ]
         },
         {
@@ -1955,9 +1955,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Widow → \"ui-đâu\" → góa phụ. Widower = đàn ông góa"
         ,
           examples: [
-            {"en":"The kind widow runs a cozy flower stall nearby.","vi":"Bà góa tốt bụng mở một sạp hoa nhỏ ấm cúng gần đây.","context":"Khu phố"},
-            {"en":"Neighbors helped the elderly widow carry her groceries.","vi":"Hàng xóm phụ bà cụ góa xách đồ đi chợ về nhà.","context":"Hàng xóm"},
-            {"en":"The widow still keeps her late husband's watch.","vi":"Bà góa vẫn giữ chiếc đồng hồ của người chồng quá cố.","context":"Kỷ niệm"}
+            {"en":"The widow runs a small flower shop nearby.","vi":"Bà góa mở một tiệm hoa nhỏ gần đây.","context":"Khu phố"},
+            {"en":"We helped the old widow carry her bags.","vi":"Chúng tôi giúp bà cụ góa xách túi đồ.","context":"Hàng xóm"},
+            {"en":"The widow still keeps her husband's watch.","vi":"Bà góa vẫn giữ chiếc đồng hồ của chồng mình.","context":"Ở nhà"}
           ]
         },
         {
@@ -1969,9 +1969,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Orphan → \"o-phần\" → trẻ mồ côi. Orphanage = trại mồ côi"
         ,
           examples: [
-            {"en":"Volunteers read stories to orphans every Saturday morning.","vi":"Tình nguyện viên đọc truyện cho trẻ mồ côi mỗi sáng thứ Bảy.","context":"Thiện nguyện"},
-            {"en":"The storybook follows a brave young orphan in London.","vi":"Cuốn truyện kể về một cậu bé mồ côi dũng cảm ở London.","context":"Đọc sách"},
-            {"en":"Our school collected winter coats for local orphans.","vi":"Trường tôi quyên góp áo ấm cho trẻ em mồ côi địa phương.","context":"Cộng đồng"}
+            {"en":"Students read books to orphans every Saturday.","vi":"Học sinh đọc sách cho trẻ mồ côi mỗi thứ Bảy.","context":"Cộng đồng"},
+            {"en":"The book is about a young orphan in London.","vi":"Cuốn sách kể về một đứa trẻ mồ côi ở London.","context":"Đọc sách"},
+            {"en":"Our school sent warm coats to local orphans.","vi":"Trường tôi gửi áo ấm cho trẻ mồ côi địa phương.","context":"Ở trường"}
           ]
         }
       ]
@@ -1991,9 +1991,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Born → \"bon\" → được sinh ra. Birthday = ngày sinh"
         ,
           examples: [
-            {"en":"My youngest cousin was born in a snowy winter.","vi":"Em họ út của tôi sinh ra vào một mùa đông có tuyết.","context":"Gia đình"},
-            {"en":"Three tiny kittens were born behind the shed.","vi":"Ba chú mèo con mới sinh sau nhà kho.","context":"Thú cưng"},
-            {"en":"She was born and raised near the Mekong River.","vi":"Cô ấy sinh ra và lớn lên bên dòng sông Cửu Long.","context":"Quê hương"}
+            {"en":"My little cousin was born in winter.","vi":"Em họ nhỏ của tôi sinh ra vào mùa đông.","context":"Gia đình"},
+            {"en":"Three small kittens were born in our yard.","vi":"Ba chú mèo con mới sinh ngoài sân nhà tôi.","context":"Thú cưng"},
+            {"en":"She was born in a town near the river.","vi":"Cô ấy sinh ra ở một thị trấn gần sông.","context":"Quê hương"}
           ]
         },
         {
@@ -2005,9 +2005,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Grow (lớn) + Up (lên) → lớn lên, trưởng thành"
         ,
           examples: [
-            {"en":"Kids grow up faster than parents expect.","vi":"Trẻ con lớn nhanh hơn cha mẹ tưởng.","context":"Gia đình"},
-            {"en":"I want to build bridges when I grow up.","vi":"Lớn lên tôi muốn làm kỹ sư xây cầu.","context":"Ước mơ"},
-            {"en":"Did you grow up in the countryside or the city?","vi":"Bạn lớn lên ở nông thôn hay thành phố?","context":"Trò chuyện"}
+            {"en":"Children grow up very fast.","vi":"Trẻ em lớn lên rất nhanh.","context":"Gia đình"},
+            {"en":"I want to be a doctor when I grow up.","vi":"Tôi muốn làm bác sĩ khi lớn lên.","context":"Ước mơ"},
+            {"en":"Where did you grow up?","vi":"Bạn lớn lên ở đâu?","context":"Trò chuyện"}
           ]
         },
         {
@@ -2019,9 +2019,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Teen + ager → tuổi teen (13-19)"
         ,
           examples: [
-            {"en":"Most teenagers stay up late on Friday nights.","vi":"Hầu hết các bạn tuổi thiếu niên hay thức khuya tối thứ Sáu.","context":"Đời thường"},
-            {"en":"As a teenager, Dad played guitar in a band.","vi":"Thời thiếu niên, bố tôi từng chơi ghi-ta trong ban nhạc.","context":"Kỷ niệm"},
-            {"en":"That library corner holds comics for teenagers.","vi":"Góc thư viện kia xếp truyện tranh dành cho thiếu niên.","context":"Thư viện"}
+            {"en":"Many teenagers like music and video games.","vi":"Nhiều bạn thiếu niên thích âm nhạc và trò chơi điện tử.","context":"Giải trí"},
+            {"en":"When Dad was a teenager, he played guitar.","vi":"Khi bố còn là thiếu niên, bố chơi ghi-ta.","context":"Gia đình"},
+            {"en":"That shelf has books for teenagers.","vi":"Kệ đó có sách dành cho thiếu niên.","context":"Thư viện"}
           ]
         },
         {
@@ -2033,9 +2033,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Adult → \"ơ-đớt\" → người trưởng thành"
         ,
           examples: [
-            {"en":"Tickets cost half price for kids under adult supervision.","vi":"Vé giảm một nửa cho trẻ em có người lớn đi cùng.","context":"Rạp chiếu"},
-            {"en":"Learning to cook well is a handy adult skill.","vi":"Biết nấu ăn ngon là kỹ năng hữu ích của người trưởng thành.","context":"Cuộc sống"},
-            {"en":"An adult elephant drinks dozens of liters daily.","vi":"Một con voi trưởng thành uống hàng chục lít nước mỗi ngày.","context":"Thiên nhiên"}
+            {"en":"One adult ticket costs fifty thousand dong.","vi":"Một vé người lớn giá năm mươi nghìn đồng.","context":"Mua vé"},
+            {"en":"Children must swim with an adult nearby.","vi":"Trẻ em phải bơi khi có người lớn ở gần.","context":"Bể bơi"},
+            {"en":"An adult elephant eats a lot of grass.","vi":"Một con voi trưởng thành ăn rất nhiều cỏ.","context":"Sở thú"}
           ]
         },
         {
@@ -2047,9 +2047,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Elder + ly → người cao tuổi (lịch sự hơn \"old\")"
         ,
           examples: [
-            {"en":"Offer your bus seat to elderly passengers.","vi":"Nhường ghế xe buýt cho hành khách cao tuổi.","context":"Xe buýt"},
-            {"en":"An elderly couple walks around the lake every sunrise.","vi":"Hai ông bà cao tuổi đi dạo quanh hồ mỗi sáng bình minh.","context":"Công viên"},
-            {"en":"The clinic opens early for elderly checkups.","vi":"Phòng khám mở cửa sớm để khám cho người cao tuổi.","context":"Y tế"}
+            {"en":"Please give your bus seat to elderly people.","vi":"Xin nhường ghế xe buýt cho người cao tuổi.","context":"Xe buýt"},
+            {"en":"An elderly couple walks in the park every morning.","vi":"Hai ông bà cao tuổi đi bộ trong công viên mỗi sáng.","context":"Công viên"},
+            {"en":"This clinic opens early for elderly visitors.","vi":"Phòng khám này mở cửa sớm cho người cao tuổi.","context":"Khám bệnh"}
           ]
         },
         {
@@ -2061,9 +2061,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Breath (hơi thở) + e → thở. Breathe in = hít vào"
         ,
           examples: [
-            {"en":"Step outside and breathe the cool morning air.","vi":"Bước ra ngoài hít thở bầu không khí sáng sớm mát lành.","context":"Buổi sáng"},
-            {"en":"Swimmers turn their heads sideways to breathe.","vi":"Người bơi xoay đầu sang một bên để lấy hơi thở.","context":"Bơi lội"},
-            {"en":"Breathe slowly in and out to steady your nerves.","vi":"Hít vào thở ra chậm rãi để lấy lại bình tĩnh.","context":"Thư giãn"}
+            {"en":"Go outside and breathe the fresh morning air.","vi":"Ra ngoài và hít thở không khí buổi sáng trong lành.","context":"Buổi sáng"},
+            {"en":"Fish cannot breathe out of water.","vi":"Cá không thể thở khi ra khỏi nước.","context":"Khoa học"},
+            {"en":"Breathe slowly when you feel nervous.","vi":"Thở chậm khi bạn thấy hồi hộp.","context":"Thư giãn"}
           ]
         },
         {
@@ -2075,9 +2075,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Sleep → \"x-líp\" → ngủ. Sleepy = buồn ngủ"
         ,
           examples: [
-            {"en":"Try to sleep eight hours before a big test.","vi":"Cố gắng ngủ đủ tám tiếng trước kỳ thi quan trọng.","context":"Thi cử"},
-            {"en":"Rain tapping the roof helped me sleep deeply.","vi":"Tiếng mưa gõ mái nhà giúp tôi ngủ say giấc.","context":"Buổi tối"},
-            {"en":"I couldn't sleep after drinking strong coffee late.","vi":"Tôi không ngủ được vì uống cà phê đặc quá muộn.","context":"Sức khỏe"}
+            {"en":"I try to sleep eight hours every night.","vi":"Tôi cố gắng ngủ tám tiếng mỗi đêm.","context":"Buổi tối"},
+            {"en":"Rain on the roof helps me sleep well.","vi":"Tiếng mưa trên mái nhà giúp tôi ngủ ngon.","context":"Ở nhà"},
+            {"en":"I could not sleep after drinking coffee late.","vi":"Tôi không ngủ được sau khi uống cà phê muộn.","context":"Sức khỏe"}
           ]
         },
         {
@@ -2089,9 +2089,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Wake (thức) + Up (dậy) → thức dậy. Alarm = báo thức"
         ,
           examples: [
-            {"en":"I wake up early to water the balcony herbs.","vi":"Tôi dậy sớm để tưới mấy chậu rau thơm ngoài ban công.","context":"Buổi sáng"},
-            {"en":"The rooster's crow made the whole village wake up.","vi":"Tiếng gà gáy đánh thức cả xóm dậy.","context":"Nông thôn"},
-            {"en":"Wake up, or you will miss the morning ferry.","vi":"Dậy thôi, kẻo lỡ chuyến phà sáng.","context":"Đi lại"}
+            {"en":"I wake up at six every school day.","vi":"Tôi thức dậy lúc sáu giờ mỗi ngày đi học.","context":"Buổi sáng"},
+            {"en":"Loud traffic made me wake up early.","vi":"Tiếng xe cộ ồn ào làm tôi thức dậy sớm.","context":"Ở nhà"},
+            {"en":"Wake up, or you will miss the bus.","vi":"Thức dậy đi, không thì bạn sẽ lỡ xe buýt.","context":"Đi học"}
           ]
         },
         {
@@ -2103,9 +2103,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Walk → \"uóc\" → đi bộ. Sidewalk = vỉa hè"
         ,
           examples: [
-            {"en":"We walk to the corner market every morning.","vi":"Chúng tôi đi bộ ra chợ góc phố mỗi sáng.","context":"Đi chợ"},
-            {"en":"Don't forget to walk the dog before rain starts.","vi":"Đừng quên dắt chó đi dạo trước khi trời mưa.","context":"Thú cưng"},
-            {"en":"A ten-minute walk after lunch clears my head.","vi":"Đi bộ mười phút sau bữa trưa giúp tôi tỉnh táo.","context":"Văn phòng"}
+            {"en":"We walk to the market every morning.","vi":"Chúng tôi đi bộ ra chợ mỗi sáng.","context":"Đi chợ"},
+            {"en":"I walk my dog before dinner.","vi":"Tôi dắt chó đi dạo trước bữa tối.","context":"Thú cưng"},
+            {"en":"A short walk after lunch feels good.","vi":"Đi bộ ngắn sau bữa trưa thấy dễ chịu.","context":"Đi làm"}
           ]
         },
         {
@@ -2117,9 +2117,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Run → \"rắn\" → chạy. Runner = người chạy"
         ,
           examples: [
-            {"en":"They run three laps around the park at dawn.","vi":"Họ chạy ba vòng quanh công viên lúc sáng sớm.","context":"Thể thao"},
-            {"en":"We had to run to catch the last train.","vi":"Chúng tôi phải chạy vội để kịp chuyến tàu cuối.","context":"Nhà ga"},
-            {"en":"Does the bus still run on Sunday evenings?","vi":"Xe buýt có còn chạy vào tối Chủ nhật không?","context":"Giao thông"}
+            {"en":"They run in the park every morning.","vi":"Họ chạy bộ trong công viên mỗi sáng.","context":"Thể thao"},
+            {"en":"We had to run to catch the train.","vi":"Chúng tôi phải chạy để kịp chuyến tàu.","context":"Nhà ga"},
+            {"en":"Do buses run late on Sundays?","vi":"Chủ nhật xe buýt có chạy muộn không?","context":"Đi lại"}
           ]
         },
         {
@@ -2131,9 +2131,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Sit → \"xít\" → ngồi. Sit down = ngồi xuống"
         ,
           examples: [
-            {"en":"Come in and sit wherever you feel comfortable.","vi":"Mời vào, cứ ngồi chỗ nào bạn thấy thoải mái.","context":"Đón khách"},
-            {"en":"Let's sit under the mango tree out of the sun.","vi":"Ngồi dưới tán cây xoài cho mát nắng đi.","context":"Sân vườn"},
-            {"en":"The puppy learned to sit for a biscuit.","vi":"Chú cún đã học được lệnh ngồi để nhận bánh thưởng.","context":"Thú cưng"}
+            {"en":"Come in and sit on the sofa.","vi":"Vào đi và ngồi lên ghế sofa.","context":"Đón khách"},
+            {"en":"Let's sit under the tree for shade.","vi":"Hãy ngồi dưới tán cây cho mát.","context":"Công viên"},
+            {"en":"The dog learned to sit for a snack.","vi":"Con chó học cách ngồi để nhận đồ ăn vặt.","context":"Thú cưng"}
           ]
         },
         {
@@ -2145,9 +2145,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Stand → \"x-ten-đ\" → đứng. Stand up = đứng lên"
         ,
           examples: [
-            {"en":"Please stand back behind the yellow safety line.","vi":"Xin đứng lùi lại sau vạch an toàn màu vàng.","context":"Nhà ga"},
-            {"en":"We had to stand because the café was packed.","vi":"Chúng tôi phải đứng vì quán cà phê chật kín chỗ.","context":"Quán cà phê"},
-            {"en":"Stand tall when you greet the judges.","vi":"Đứng thẳng người khi chào ban giám khảo.","context":"Cuộc thi"}
+            {"en":"Please stand behind the yellow line.","vi":"Xin đứng sau vạch màu vàng.","context":"Nhà ga"},
+            {"en":"We had to stand because the bus was full.","vi":"Chúng tôi phải đứng vì xe buýt đã đầy.","context":"Xe buýt"},
+            {"en":"Stand up when the teacher comes in.","vi":"Đứng lên khi cô giáo bước vào.","context":"Ở lớp"}
           ]
         },
         {
@@ -2159,9 +2159,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Speak → Speaker (loa/người nói). Speak up = nói to lên"
         ,
           examples: [
-            {"en":"Speak a little slower so everyone can follow.","vi":"Nói chậm hơn một chút để mọi người theo kịp.","context":"Ở lớp"},
-            {"en":"My grandfather can speak both Vietnamese and French.","vi":"Ông nội tôi nói được cả tiếng Việt lẫn tiếng Pháp.","context":"Gia đình"},
-            {"en":"May I speak with the store manager please?","vi":"Cho tôi gặp quản lý cửa hàng một lát được không?","context":"Cửa hàng"}
+            {"en":"Please speak slowly so I can understand.","vi":"Xin nói chậm để tôi có thể hiểu.","context":"Ở lớp"},
+            {"en":"My uncle can speak English and French.","vi":"Chú tôi nói được tiếng Anh và tiếng Pháp.","context":"Gia đình"},
+            {"en":"May I speak with the store manager?","vi":"Tôi có thể nói chuyện với quản lý cửa hàng không?","context":"Cửa hàng"}
           ]
         },
         {
@@ -2173,9 +2173,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Listen → \"lít-xần\" → nghe. T im lặng. Listener = người nghe"
         ,
           examples: [
-            {"en":"Listen closely to the bird singing outside.","vi":"Lắng nghe tiếng chim hót ngoài kia kìa.","context":"Thiên nhiên"},
-            {"en":"I listen to English podcasts while washing dishes.","vi":"Tôi nghe podcast tiếng Anh trong lúc rửa bát.","context":"Ở nhà"},
-            {"en":"Good friends listen without jumping to judge.","vi":"Bạn tốt luôn lắng nghe mà không vội phán xét.","context":"Tình bạn"}
+            {"en":"Listen to the birds outside our window.","vi":"Nghe tiếng chim ngoài cửa sổ nhà chúng ta kìa.","context":"Buổi sáng"},
+            {"en":"I listen to English radio at home.","vi":"Tôi nghe đài tiếng Anh ở nhà.","context":"Học tập"},
+            {"en":"Good friends listen when you talk.","vi":"Bạn tốt lắng nghe khi bạn nói.","context":"Tình bạn"}
           ]
         },
         {
@@ -2187,9 +2187,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Think → \"think\" → nghĩ. Thinker = nhà tư tưởng"
         ,
           examples: [
-            {"en":"Pause and think twice before clicking that link.","vi":"Dừng lại nghĩ kỹ trước khi bấm vào đường dẫn đó.","context":"An toàn mạng"},
-            {"en":"What do you think of this green paint color?","vi":"Bạn thấy màu sơn xanh này thế nào?","context":"Trang trí"},
-            {"en":"I think I left my umbrella on the bus.","vi":"Tôi nghĩ mình để quên ô trên xe buýt rồi.","context":"Đi lại"}
+            {"en":"Think carefully before you answer the question.","vi":"Suy nghĩ kỹ trước khi bạn trả lời câu hỏi.","context":"Ở lớp"},
+            {"en":"What do you think of this green shirt?","vi":"Bạn nghĩ sao về chiếc áo màu xanh này?","context":"Mua sắm"},
+            {"en":"I think I left my keys at work.","vi":"Tôi nghĩ mình để quên chìa khóa ở chỗ làm.","context":"Đi làm"}
           ]
         },
         {
@@ -2201,9 +2201,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Laugh → \"láp\" → cười. GH đọc là /f/. Laughter = tiếng cười"
         ,
           examples: [
-            {"en":"Grandpa's funny story made the whole table laugh.","vi":"Câu chuyện hài của ông làm cả bàn ăn bật cười.","context":"Bữa cơm"},
-            {"en":"It feels great to laugh until your sides hurt.","vi":"Cười đến đau cả bụng thật sảng khoái.","context":"Gặp bạn"},
-            {"en":"Don't laugh at someone trying a new language.","vi":"Đừng cười người đang tập nói một ngôn ngữ mới.","context":"Ứng xử"}
+            {"en":"His funny joke made everyone laugh.","vi":"Câu chuyện cười của cậu ấy làm mọi người cười lớn.","context":"Gặp bạn"},
+            {"en":"We always laugh a lot at family dinners.","vi":"Chúng tôi luôn cười rất nhiều trong bữa tối gia đình.","context":"Gia đình"},
+            {"en":"Do not laugh at someone who makes a mistake.","vi":"Đừng cười người mắc lỗi.","context":"Ở trường"}
           ]
         },
         {
@@ -2215,9 +2215,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Cry → \"crai\" → khóc. Cũng = kêu, hét (a cry for help)"
         ,
           examples: [
-            {"en":"Chopping raw onions always makes my eyes cry.","vi":"Thái hành tây sống lúc nào cũng làm tôi chảy nước mắt.","context":"Nấu ăn"},
-            {"en":"The baby stopped crying once Mom sang softly.","vi":"Em bé nín khóc ngay khi mẹ hát ru khẽ.","context":"Ở nhà"},
-            {"en":"Sometimes a good cry helps release stress.","vi":"Đôi khi khóc một trận lại giúp giải tỏa căng thẳng.","context":"Cảm xúc"}
+            {"en":"Cutting onions makes my eyes cry.","vi":"Thái hành làm mắt tôi chảy nước mắt.","context":"Nấu ăn"},
+            {"en":"The baby stopped crying when Mom came.","vi":"Em bé ngừng khóc khi mẹ đến.","context":"Ở nhà"},
+            {"en":"The sad film made my sister cry.","vi":"Bộ phim buồn làm chị tôi khóc.","context":"Xem phim"}
           ]
         },
         {
@@ -2229,9 +2229,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Smile → \"x-mai-ồ\" → mỉm cười 😊"
         ,
           examples: [
-            {"en":"A simple smile breaks the ice with strangers.","vi":"Một nụ cười giản dị giúp dễ bắt chuyện với người lạ.","context":"Giao tiếp"},
-            {"en":"Look at the lens and give a natural smile.","vi":"Nhìn vào ống kính và cười tự nhiên nào.","context":"Chụp ảnh"},
-            {"en":"Your postcard brought a big smile to my morning.","vi":"Tấm bưu thiếp của bạn làm sáng nay tôi vui hẳn lên.","context":"Thư từ"}
+            {"en":"A warm smile makes guests feel welcome.","vi":"Nụ cười ấm áp làm khách thấy được chào đón.","context":"Đón khách"},
+            {"en":"Look at the camera and smile.","vi":"Nhìn vào máy ảnh và mỉm cười.","context":"Chụp ảnh"},
+            {"en":"Your message brought a smile to my face.","vi":"Tin nhắn của bạn làm tôi mỉm cười.","context":"Nhắn tin"}
           ]
         },
         {
@@ -2243,9 +2243,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Hug → \"hắc\" → ôm 🤗"
         ,
           examples: [
-            {"en":"She ran up to hug her dad at the gate.","vi":"Cô bé chạy tới ôm bố ngay ngoài cổng.","context":"Đón con"},
-            {"en":"Sometimes a warm hug says more than words.","vi":"Đôi khi một cái ôm ấm áp nói được nhiều hơn lời nói.","context":"Gia đình"},
-            {"en":"The teddy bear is soft enough to hug all night.","vi":"Chú gấu bông mềm mại để ôm ngủ cả đêm.","context":"Phòng ngủ"}
+            {"en":"The girl ran to hug her father.","vi":"Cô bé chạy lại ôm bố mình.","context":"Đón con"},
+            {"en":"Mom gave me a big hug before school.","vi":"Mẹ ôm tôi một cái thật chặt trước khi đi học.","context":"Buổi sáng"},
+            {"en":"She likes to hug her teddy bear at night.","vi":"Cô bé thích ôm gấu bông vào ban đêm.","context":"Phòng ngủ"}
           ]
         },
         {
@@ -2257,9 +2257,9 @@ export const HUMAN_TOPIC = {
           memoryTip: "Wave → \"uây-v\" → vẫy tay. Cũng = sóng (ocean wave)"
         ,
           examples: [
-            {"en":"Kids on the shore waved at the passing boat.","vi":"Lũ trẻ trên bờ vẫy tay chào con thuyền đi qua.","context":"Sông nước"},
-            {"en":"A tall ocean wave splashed over our sandals.","vi":"Con sóng biển cao tràn qua đôi dép của chúng tôi.","context":"Bãi biển"},
-            {"en":"She gave a quick wave before stepping onto the bus.","vi":"Cô ấy vẫy tay nhanh trước khi bước lên xe buýt.","context":"Trạm xe"}
+            {"en":"The children waved at the passing boat.","vi":"Lũ trẻ vẫy tay với con thuyền đi qua.","context":"Bờ sông"},
+            {"en":"A big ocean wave hit our feet.","vi":"Một con sóng biển lớn đánh vào chân chúng tôi.","context":"Bãi biển"},
+            {"en":"She waved goodbye before getting on the bus.","vi":"Cô ấy vẫy tay tạm biệt trước khi lên xe buýt.","context":"Trạm xe"}
           ]
         }
       ]
@@ -2278,9 +2278,9 @@ export const HUMAN_TOPIC = {
           illustration: "✨"
         ,
           examples: [
-            {"en":"Soft violin music seems to soothe the soul.","vi":"Tiếng vĩ cầm dịu êm như xoa dịu tâm hồn.","context":"Âm nhạc"},
-            {"en":"Not a single soul walked down the lane at noon.","vi":"Giữa trưa không một bóng người đi qua con ngõ.","context":"Làng quê"},
-            {"en":"She poured her heart and soul into that painting.","vi":"Cô ấy dồn hết tâm huyết vào bức tranh đó.","context":"Nghệ thuật"}
+            {"en":"Soft music is good for the soul.","vi":"Nhạc nhẹ tốt cho tâm hồn.","context":"Âm nhạc"},
+            {"en":"She put her whole soul into that song.","vi":"Cô ấy đặt cả tâm hồn vào bài hát đó.","context":"Ca hát"},
+            {"en":"Kind words can warm a tired soul.","vi":"Lời nói tử tế có thể sưởi ấm một tâm hồn mệt mỏi.","context":"Động viên"}
           ]
         },
         {
@@ -2291,9 +2291,9 @@ export const HUMAN_TOPIC = {
           illustration: "🧠"
         ,
           examples: [
-            {"en":"Do you mind opening the window for fresh air?","vi":"Bạn có phiền mở cửa sổ cho thoáng khí không?","context":"Ở lớp"},
-            {"en":"Writing a list clears my busy mind.","vi":"Viết ra danh sách giúp đầu óc tôi đỡ rối.","context":"Công việc"},
-            {"en":"He changed his mind and ordered iced tea instead.","vi":"Anh ấy đổi ý và gọi trà đá thay thế.","context":"Quán nước"}
+            {"en":"Do you mind opening the window?","vi":"Bạn có phiền mở cửa sổ không?","context":"Ở lớp"},
+            {"en":"Writing a list helps clear my mind.","vi":"Viết danh sách giúp tâm trí tôi nhẹ hơn.","context":"Đi làm"},
+            {"en":"He changed his mind and ordered tea.","vi":"Anh ấy đổi ý và gọi trà.","context":"Quán nước"}
           ]
         },
         {
@@ -2304,9 +2304,9 @@ export const HUMAN_TOPIC = {
           illustration: "💫"
         ,
           examples: [
-            {"en":"Our class showed great team spirit during the relay.","vi":"Lớp tôi thể hiện tinh thần đồng đội tuyệt vời trong cuộc chạy tiếp sức.","context":"Thể thao"},
-            {"en":"Keep your spirits high even on rainy Mondays.","vi":"Giữ tinh thần phấn chấn kể cả vào sáng thứ Hai mưa gió.","context":"Động viên"},
-            {"en":"Lanterns everywhere bring out the festive spirit.","vi":"Đèn lồng treo khắp nơi làm không khí lễ hội thêm rộn ràng.","context":"Lễ hội"}
+            {"en":"Our class showed great team spirit today.","vi":"Hôm nay lớp chúng tôi thể hiện tinh thần đồng đội rất tốt.","context":"Thể thao"},
+            {"en":"She kept her spirits up after the loss.","vi":"Cô ấy giữ tinh thần vững vàng sau trận thua.","context":"Động viên"},
+            {"en":"Red flowers bring Tet spirit into our home.","vi":"Hoa đỏ mang không khí Tết vào nhà chúng tôi.","context":"Ngày Tết"}
           ]
         },
         {
@@ -2317,9 +2317,9 @@ export const HUMAN_TOPIC = {
           illustration: "🗣️"
         ,
           examples: [
-            {"en":"Drinking honey lemon helps a hoarse voice.","vi":"Uống chanh mật ong giúp đỡ khàn giọng.","context":"Sức khỏe"},
-            {"en":"I recognized my aunt's cheerful voice right away.","vi":"Tôi nhận ra ngay giọng nói vui tươi của dì.","context":"Điện thoại"},
-            {"en":"Lower your voice slightly inside the museum.","vi":"Nói nhỏ giọng lại một chút trong bảo tàng.","context":"Bảo tàng"}
+            {"en":"Warm water with honey helps my voice.","vi":"Nước ấm pha mật ong giúp giọng nói của tôi đỡ hơn.","context":"Sức khỏe"},
+            {"en":"I knew my aunt's voice right away.","vi":"Tôi nhận ra giọng nói của dì ngay lập tức.","context":"Điện thoại"},
+            {"en":"Please use a low voice in the museum.","vi":"Xin nói nhỏ giọng trong bảo tàng.","context":"Bảo tàng"}
           ]
         },
         {
@@ -2330,9 +2330,9 @@ export const HUMAN_TOPIC = {
           illustration: "😢"
         ,
           examples: [
-            {"en":"She wiped happy tears at her brother's wedding.","vi":"Cô ấy lau những giọt nước mắt hạnh phúc trong đám cưới anh trai.","context":"Đám cưới"},
-            {"en":"Cold wind brought tears to my eyes on the bike.","vi":"Gió lạnh làm tôi chảy nước mắt khi đạp xe.","context":"Đi đường"},
-            {"en":"Be careful not to tear the thin wrapping paper.","vi":"Cẩn thận kẻo làm rách tờ giấy gói quà mỏng.","context":"Gói quà"}
+            {"en":"She wiped a tear at her brother's wedding.","vi":"Cô ấy lau một giọt nước mắt trong đám cưới anh trai.","context":"Đám cưới"},
+            {"en":"Cold wind brought tears to my eyes.","vi":"Gió lạnh làm nước mắt tôi chảy ra.","context":"Đi đường"},
+            {"en":"Be careful not to tear this thin paper.","vi":"Cẩn thận kẻo làm rách tờ giấy mỏng này.","context":"Ở lớp"}
           ]
         },
         {
@@ -2343,9 +2343,9 @@ export const HUMAN_TOPIC = {
           illustration: "💦"
         ,
           examples: [
-            {"en":"Pack a small towel to wipe away gym sweat.","vi":"Mang theo khăn nhỏ để lau mồ hôi lúc tập.","context":"Phòng tập"},
-            {"en":"Cotton shirts dry sweat faster in summer heat.","vi":"Áo vải cotton thấm mồ hôi nhanh hơn trong nắng hè.","context":"Trang phục"},
-            {"en":"Beads of sweat shone on the runner's brow.","vi":"Những giọt mồ hôi lấm tấm trên trán vận động viên chạy bộ.","context":"Thể thao"}
+            {"en":"Bring a towel to wipe your sweat.","vi":"Mang khăn để lau mồ hôi của bạn.","context":"Phòng tập"},
+            {"en":"My shirt was wet with sweat after running.","vi":"Áo tôi ướt mồ hôi sau khi chạy.","context":"Thể thao"},
+            {"en":"Hot sun made sweat run down his face.","vi":"Nắng nóng làm mồ hôi chảy xuống mặt anh ấy.","context":"Ngoài trời"}
           ]
         },
         {
@@ -2356,9 +2356,9 @@ export const HUMAN_TOPIC = {
           illustration: "💨"
         ,
           examples: [
-            {"en":"I ran upstairs and arrived completely out of breath.","vi":"Tôi chạy lên cầu thang nên đến nơi thở không ra hơi.","context":"Đời thường"},
-            {"en":"Fresh mint leaves keep your breath clean.","vi":"Lá bạc hà tươi giúp hơi thở thơm mát.","context":"Sức khỏe"},
-            {"en":"Take one steady breath before answering the question.","vi":"Hít một hơi thật đều trước khi trả lời câu hỏi.","context":"Phỏng vấn"}
+            {"en":"I ran upstairs and was out of breath.","vi":"Tôi chạy lên cầu thang và hết hơi.","context":"Ở nhà"},
+            {"en":"Take a deep breath before you start.","vi":"Hít một hơi thật sâu trước khi bạn bắt đầu.","context":"Thi cử"},
+            {"en":"Brush your teeth for fresh breath.","vi":"Đánh răng để có hơi thở thơm mát.","context":"Buổi sáng"}
           ]
         },
         {
@@ -2369,9 +2369,9 @@ export const HUMAN_TOPIC = {
           illustration: "💭"
         ,
           examples: [
-            {"en":"I had a funny dream about flying bicycles.","vi":"Tôi mơ một giấc mơ buồn cười về những chiếc xe đạp biết bay.","context":"Giấc ngủ"},
-            {"en":"Opening a small neighborhood bakery is her dream.","vi":"Mở một tiệm bánh nhỏ trong khu phố là ước mơ của cô.","context":"Ước mơ"},
-            {"en":"Never give up on a dream you work hard for.","vi":"Đừng từ bỏ ước mơ mà bạn đang nỗ lực từng ngày.","context":"Động viên"}
+            {"en":"I had a funny dream last night.","vi":"Tối qua tôi có một giấc mơ buồn cười.","context":"Giấc ngủ"},
+            {"en":"Opening a small bakery is her dream.","vi":"Mở một tiệm bánh nhỏ là ước mơ của cô ấy.","context":"Ước mơ"},
+            {"en":"Work hard for the dream you love.","vi":"Làm việc chăm chỉ cho ước mơ bạn yêu thích.","context":"Động viên"}
           ]
         },
         {
@@ -2382,9 +2382,9 @@ export const HUMAN_TOPIC = {
           illustration: "🧠"
         ,
           examples: [
-            {"en":"Summer nights on Grandpa's porch are my favorite memory.","vi":"Những đêm hè ngoài hiên nhà ông là kỷ niệm đẹp nhất của tôi.","context":"Tuổi thơ"},
-            {"en":"My phone ran out of memory from too many photos.","vi":"Điện thoại tôi đầy bộ nhớ vì chụp quá nhiều ảnh.","context":"Công nghệ"},
-            {"en":"Short daily quizzes strengthen your word memory.","vi":"Bài kiểm tra ngắn mỗi ngày giúp củng cố trí nhớ từ vựng.","context":"Học tập"}
+            {"en":"That summer trip is my favorite memory.","vi":"Chuyến đi mùa hè đó là kỷ niệm yêu thích của tôi.","context":"Du lịch"},
+            {"en":"My phone memory is full of photos.","vi":"Bộ nhớ điện thoại của tôi đầy ảnh.","context":"Điện thoại"},
+            {"en":"Daily review helps your word memory.","vi":"Ôn tập hằng ngày giúp trí nhớ từ vựng của bạn.","context":"Học tập"}
           ]
         },
         {
@@ -2395,9 +2395,9 @@ export const HUMAN_TOPIC = {
           illustration: "💖"
         ,
           examples: [
-            {"en":"I have a good feeling about today's interview.","vi":"Tôi có linh cảm tốt về buổi phỏng vấn hôm nay.","context":"Xin việc"},
-            {"en":"Music puts tricky feelings into simple melodies.","vi":"Âm nhạc gửi gắm những cảm xúc khó nói vào giai điệu giản dị.","context":"Âm nhạc"},
-            {"en":"Share your honest feelings instead of bottling them up.","vi":"Chia sẻ cảm xúc thật thay vì giữ kín trong lòng.","context":"Giao tiếp"}
+            {"en":"I have a good feeling about today's test.","vi":"Tôi có cảm giác tốt về bài kiểm tra hôm nay.","context":"Thi cử"},
+            {"en":"Tell me your honest feelings.","vi":"Nói cho tôi biết cảm giác thật của bạn.","context":"Trò chuyện"},
+            {"en":"Music can change my feeling very fast.","vi":"Âm nhạc có thể thay đổi cảm giác của tôi rất nhanh.","context":"Âm nhạc"}
           ]
         },
         {
@@ -2408,9 +2408,9 @@ export const HUMAN_TOPIC = {
           illustration: "💡"
         ,
           examples: [
-            {"en":"What a sweet thought to bring warm soup over.","vi":"Mang canh nóng sang thật là tấm lòng chu đáo.","context":"Hàng xóm"},
-            {"en":"Write your main thoughts down before the meeting.","vi":"Ghi sẵn những ý chính trước cuộc họp.","context":"Văn phòng"},
-            {"en":"He sat by the window, deep in quiet thought.","vi":"Anh ấy ngồi bên cửa sổ, chìm trong suy nghĩ lặng lẽ.","context":"Buổi chiều"}
+            {"en":"What a nice thought to bring us fruit.","vi":"Mang trái cây cho chúng tôi thật là suy nghĩ chu đáo.","context":"Hàng xóm"},
+            {"en":"Write your main thoughts on this page.","vi":"Viết những suy nghĩ chính của bạn lên trang này.","context":"Ở lớp"},
+            {"en":"She had a good thought for our project.","vi":"Cô ấy có một ý nghĩ hay cho dự án của chúng tôi.","context":"Đi làm"}
           ]
         },
         {
@@ -2421,9 +2421,9 @@ export const HUMAN_TOPIC = {
           illustration: "😃"
         ,
           examples: [
-            {"en":"Each puppy in the litter has its own personality.","vi":"Mỗi chú cún trong đàn đều có tính cách riêng.","context":"Thú cưng"},
-            {"en":"Her warm personality puts new guests at ease.","vi":"Tính cách ấm áp của cô khiến khách mới thấy thoải mái.","context":"Đón khách"},
-            {"en":"Good design gives a small room real personality.","vi":"Thiết kế khéo mang lại nét riêng cho căn phòng nhỏ.","context":"Trang trí"}
+            {"en":"Each puppy has its own personality.","vi":"Mỗi chú cún đều có tính cách riêng.","context":"Thú cưng"},
+            {"en":"Her warm personality makes guests feel comfortable.","vi":"Tính cách ấm áp của cô ấy làm khách thấy thoải mái.","context":"Đón khách"},
+            {"en":"The two sisters have very different personalities.","vi":"Hai chị em có tính cách rất khác nhau.","context":"Gia đình"}
           ]
         },
         {
@@ -2434,9 +2434,9 @@ export const HUMAN_TOPIC = {
           illustration: "👍"
         ,
           examples: [
-            {"en":"The teacher praised the class for polite behavior.","vi":"Cô giáo khen cả lớp vì cách cư xử lễ phép.","context":"Ở trường"},
-            {"en":"Unusual pet behavior often signals hunger or illness.","vi":"Hành vi lạ ở thú cưng thường báo hiệu đói hoặc ốm.","context":"Thú cưng"},
-            {"en":"Calm behavior in traffic keeps everyone safer.","vi":"Cư xử điềm tĩnh khi đi đường giúp mọi người an toàn hơn.","context":"Giao thông"}
+            {"en":"The teacher praised our polite behavior.","vi":"Cô giáo khen hành vi lịch sự của chúng tôi.","context":"Ở trường"},
+            {"en":"Strange pet behavior can mean it is sick.","vi":"Hành vi lạ của thú cưng có thể cho thấy nó bị ốm.","context":"Thú cưng"},
+            {"en":"Good behavior on the road keeps us safe.","vi":"Hành vi tốt trên đường giúp chúng ta an toàn.","context":"Đi đường"}
           ]
         },
         {
@@ -2447,9 +2447,9 @@ export const HUMAN_TOPIC = {
           illustration: "🔁"
         ,
           examples: [
-            {"en":"Reading ten pages before bed is a great habit.","vi":"Đọc mười trang sách trước khi ngủ là thói quen rất tốt.","context":"Buổi tối"},
-            {"en":"Drinking water right after waking became my habit.","vi":"Uống nước ngay khi thức dậy đã thành thói quen của tôi.","context":"Sức khỏe"},
-            {"en":"Biting nails is a hard habit to break.","vi":"Cắn móng tay là thói quen khó bỏ.","context":"Đời thường"}
+            {"en":"Reading before bed is a good habit.","vi":"Đọc sách trước khi ngủ là một thói quen tốt.","context":"Buổi tối"},
+            {"en":"Drinking water each morning is my habit.","vi":"Uống nước mỗi sáng là thói quen của tôi.","context":"Sức khỏe"},
+            {"en":"Eating late at night is a bad habit.","vi":"Ăn khuya là một thói quen xấu.","context":"Ăn uống"}
           ]
         },
         {
@@ -2460,9 +2460,9 @@ export const HUMAN_TOPIC = {
           illustration: "💗"
         ,
           examples: [
-            {"en":"Her voice trembled with emotion during the speech.","vi":"Giọng cô ấy run lên vì xúc động trong bài phát biểu.","context":"Sự kiện"},
-            {"en":"Stories help children name and understand each emotion.","vi":"Những câu chuyện giúp trẻ gọi tên và hiểu từng cảm xúc.","context":"Giáo dục"},
-            {"en":"Good actors show strong emotion with just one glance.","vi":"Diễn viên giỏi thể hiện cảm xúc mạnh chỉ qua một ánh nhìn.","context":"Điện ảnh"}
+            {"en":"Her voice was full of emotion.","vi":"Giọng nói của cô ấy tràn đầy cảm xúc.","context":"Sự kiện"},
+            {"en":"Books help kids talk about their emotions.","vi":"Sách giúp trẻ nói về cảm xúc của mình.","context":"Giáo dục"},
+            {"en":"It is normal to show emotion when sad.","vi":"Thể hiện cảm xúc khi buồn là điều bình thường.","context":"Trò chuyện"}
           ]
         },
         {
@@ -2473,9 +2473,9 @@ export const HUMAN_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"You can start learning a language at any age.","vi":"Bạn có thể bắt đầu học ngoại ngữ ở bất kỳ độ tuổi nào.","context":"Học tập"},
-            {"en":"Our two kids are close in age and share toys.","vi":"Hai đứa nhỏ nhà tôi gần tuổi nhau nên chơi chung đồ chơi.","context":"Gia đình"},
-            {"en":"That wooden temple shows its age gracefully.","vi":"Ngôi chùa gỗ mang nét cổ kính theo năm tháng.","context":"Du lịch"}
+            {"en":"You can learn English at any age.","vi":"Bạn có thể học tiếng Anh ở bất kỳ độ tuổi nào.","context":"Học tập"},
+            {"en":"My two sons are close in age.","vi":"Hai con trai tôi gần tuổi nhau.","context":"Gia đình"},
+            {"en":"What age do kids start school here?","vi":"Ở đây trẻ em bắt đầu đi học ở độ tuổi nào?","context":"Ở trường"}
           ]
         },
         {
@@ -2486,9 +2486,9 @@ export const HUMAN_TOPIC = {
           illustration: "❤️"
         ,
           examples: [
-            {"en":"Fresh vegetables and daily walks support good health.","vi":"Rau tươi và đi bộ hằng ngày rất có lợi cho sức khỏe.","context":"Dinh dưỡng"},
-            {"en":"Wish your grandparents good health this New Year.","vi":"Chúc ông bà dồi dào sức khỏe nhân dịp năm mới.","context":"Ngày Tết"},
-            {"en":"Don't skip sleep; your health comes first.","vi":"Đừng bỏ ngủ, sức khỏe là trên hết.","context":"Đời thường"}
+            {"en":"Fresh food and exercise support good health.","vi":"Thức ăn tươi và tập thể dục tốt cho sức khỏe.","context":"Sức khỏe"},
+            {"en":"We wish Grandpa good health this year.","vi":"Chúng tôi chúc ông sức khỏe tốt trong năm nay.","context":"Ngày Tết"},
+            {"en":"Sleep is important for your health.","vi":"Giấc ngủ quan trọng với sức khỏe của bạn.","context":"Buổi tối"}
           ]
         },
         {
@@ -2499,9 +2499,9 @@ export const HUMAN_TOPIC = {
           illustration: "🌱"
         ,
           examples: [
-            {"en":"Country life moves at a gentle, unhurried pace.","vi":"Cuộc sống ở quê trôi qua nhẹ nhàng, thong thả.","context":"Nông thôn"},
-            {"en":"Good books add color to everyday life.","vi":"Sách hay làm cuộc sống thường ngày thêm phong phú.","context":"Đọc sách"},
-            {"en":"Planting herbs brought new life to our balcony.","vi":"Trồng thêm rau thơm mang sức sống mới cho ban công.","context":"Ở nhà"}
+            {"en":"Life in the village is quiet and slow.","vi":"Cuộc sống ở làng yên tĩnh và chậm rãi.","context":"Làng quê"},
+            {"en":"Good friends make life much better.","vi":"Bạn tốt làm cuộc sống tốt đẹp hơn nhiều.","context":"Tình bạn"},
+            {"en":"She started a new life in Da Nang.","vi":"Cô ấy bắt đầu cuộc sống mới ở Đà Nẵng.","context":"Chuyển nhà"}
           ]
         },
         {
@@ -2512,9 +2512,9 @@ export const HUMAN_TOPIC = {
           illustration: "🕊️"
         ,
           examples: [
-            {"en":"The whole town mourned the old teacher's death.","vi":"Cả thị trấn thương tiếc trước sự ra đi của thầy giáo cũ.","context":"Cộng đồng"},
-            {"en":"Frost caused the sudden death of my basil plant.","vi":"Sương giá làm chậu húng quế của tôi chết héo đột ngột.","context":"Làm vườn"},
-            {"en":"The movie's quiet ending spoke gently about life and death.","vi":"Cái kết lặng lẽ của bộ phim nói nhẹ nhàng về sinh tử.","context":"Điện ảnh"}
+            {"en":"Everyone felt sad after the old teacher's death.","vi":"Mọi người đều thấy buồn sau cái chết của thầy giáo cũ.","context":"Cộng đồng"},
+            {"en":"Too much water caused the plant's death.","vi":"Quá nhiều nước gây ra cái chết của cái cây.","context":"Làm vườn"},
+            {"en":"The film talks gently about life and death.","vi":"Bộ phim nói nhẹ nhàng về sự sống và cái chết.","context":"Xem phim"}
           ]
         }
       ]
