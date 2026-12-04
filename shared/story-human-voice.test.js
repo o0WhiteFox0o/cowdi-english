@@ -19,7 +19,7 @@ const FUNCTIONAL = /Bạn hãy nhớ đáp án và làm tiếp câu sau\.|Bạn 
 const narr = (t) => String(t).replace(FUNCTIONAL, '').trim();
 
 // Danh sách file vocab đã viết lại theo E1–E7 (bỏ lọc khi xong toàn bộ 14 file)
-const COMPLETED_VOCAB_FILES = new Set([]);
+const COMPLETED_VOCAB_FILES = new Set(['human.js']);
 
 // Gom toàn bộ lời dẫn Mùa 2
 const lessons = Object.entries(SEASON2_LESSONS);
