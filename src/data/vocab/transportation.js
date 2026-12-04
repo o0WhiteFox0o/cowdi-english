@@ -25,9 +25,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "carpool, car park, car wash, racing car"
         ,
           examples: [
-            {"en":"He drives a red car to work.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the car to work every day.","vi":"Tôi đi Ô tô đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the car ride take?","vi":"Đi bằng Ô tô mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"My dad drives a white car to work.","vi":"Bố tôi lái một chiếc ô tô trắng đi làm.","context":"Đi làm"},
+            {"en":"We washed the family car on Sunday.","vi":"Chủ nhật chúng tôi rửa chiếc ô tô của gia đình.","context":"Ở nhà"},
+            {"en":"Please lock the car door before leaving.","vi":"Xin khóa cửa ô tô trước khi rời đi.","context":"Bãi đỗ xe"}
           ]
         },
         {
@@ -40,9 +40,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "bus stop, bus driver, school bus, minibus"
         ,
           examples: [
-            {"en":"I take the bus to school.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the bus to work every day.","vi":"Tôi đi Xe buýt đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the bus ride take?","vi":"Đi bằng Xe buýt mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"I take bus number nine to school.","vi":"Tôi đi xe buýt số chín đến trường.","context":"Đi học"},
+            {"en":"The morning bus arrived five minutes early.","vi":"Chuyến xe buýt sáng đến sớm năm phút.","context":"Trạm xe"},
+            {"en":"We sat near the back of the bus.","vi":"Chúng tôi ngồi gần phía sau xe buýt.","context":"Đi lại"}
           ]
         },
         {
@@ -55,9 +55,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "train station, training, high-speed train"
         ,
           examples: [
-            {"en":"The train arrives at 9 AM.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the train to work every day.","vi":"Tôi đi Tàu hỏa đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the train ride take?","vi":"Đi bằng Tàu hỏa mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The night train to Da Nang leaves at eight.","vi":"Chuyến tàu hỏa đêm đi Đà Nẵng chạy lúc tám giờ.","context":"Nhà ga"},
+            {"en":"Our kids love watching trains cross the bridge.","vi":"Các con chúng tôi thích ngắm tàu hỏa chạy qua cầu.","context":"Cuối tuần"},
+            {"en":"You can buy train tickets online now.","vi":"Bây giờ bạn có thể mua vé tàu hỏa trực tuyến.","context":"Du lịch"}
           ]
         },
         {
@@ -70,9 +70,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "bike (viết tắt), cycling, cyclist"
         ,
           examples: [
-            {"en":"She rides her bicycle to the park.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the bicycle to work every day.","vi":"Tôi đi Xe đạp đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the bicycle ride take?","vi":"Đi bằng Xe đạp mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"She rides her blue bicycle to class.","vi":"Cô bé đi chiếc xe đạp màu xanh tới lớp.","context":"Đi học"},
+            {"en":"My bicycle chain came off near the park.","vi":"Xích xe đạp của tôi bị tuột gần công viên.","context":"Ngoài phố"},
+            {"en":"Put your bicycle inside the gate at night.","vi":"Cất xe đạp vào trong cổng vào ban đêm.","context":"Ở nhà"}
           ]
         },
         {
@@ -84,9 +84,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Motor + Cycle → xe máy"
         ,
           examples: [
-            {"en":"He bought a new motorcycle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the motorcycle to work every day.","vi":"Tôi đi Xe máy đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the motorcycle ride take?","vi":"Đi bằng Xe máy mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Most workers in Hanoi ride a motorcycle.","vi":"Phần lớn người đi làm ở Hà Nội đi xe máy.","context":"Đi làm"},
+            {"en":"Always wear a helmet on a motorcycle.","vi":"Luôn đội mũ bảo hiểm khi đi xe máy.","context":"An toàn"},
+            {"en":"He parked his motorcycle outside the bakery.","vi":"Anh ấy đỗ xe máy bên ngoài tiệm bánh.","context":"Mua sắm"}
           ]
         },
         {
@@ -99,9 +99,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "= plane, aircraft. Airport, airline"
         ,
           examples: [
-            {"en":"The airplane is flying above the clouds.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the airplane to work every day.","vi":"Tôi đi Máy bay đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the airplane ride take?","vi":"Đi bằng Máy bay mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our airplane landed smoothly in Ho Chi Minh City.","vi":"Máy bay của chúng tôi hạ cánh êm ở Thành phố Hồ Chí Minh.","context":"Sân bay"},
+            {"en":"Turn off your phone before the airplane takes off.","vi":"Tắt điện thoại trước khi máy bay cất cánh.","context":"Chuyến bay"},
+            {"en":"We saw a small white airplane above the clouds.","vi":"Chúng tôi thấy một chiếc máy bay trắng nhỏ trên mây.","context":"Ngoài trời"}
           ]
         },
         {
@@ -113,9 +113,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Ship → \"sip\" → tàu thủy"
         ,
           examples: [
-            {"en":"The ship sailed across the ocean.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the ship to work every day.","vi":"Tôi đi Tàu thủy đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the ship ride take?","vi":"Đi bằng Tàu thủy mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A large cargo ship entered the harbor.","vi":"Một con tàu thủy chở hàng lớn vào bến cảng.","context":"Bến cảng"},
+            {"en":"The ship carries tourists across the bay.","vi":"Con tàu thủy chở du khách đi qua vịnh.","context":"Du lịch"},
+            {"en":"We waved at the ship from the beach.","vi":"Chúng tôi vẫy tay với con tàu thủy từ bãi biển.","context":"Bãi biển"}
           ]
         },
         {
@@ -127,9 +127,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Boat → \"bâu-t\" → thuyền nhỏ"
         ,
           examples: [
-            {"en":"We rowed a boat on the lake.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the boat to work every day.","vi":"Tôi đi Thuyền đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the boat ride take?","vi":"Đi bằng Thuyền mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We took a wooden boat across the river.","vi":"Chúng tôi đi thuyền gỗ sang bên kia sông.","context":"Sông nước"},
+            {"en":"Put on a life vest before getting in the boat.","vi":"Mặc áo phao trước khi bước xuống thuyền.","context":"An toàn"},
+            {"en":"Fishermen pulled their small boats onto the sand.","vi":"Ngư dân kéo những chiếc thuyền nhỏ lên bãi cát.","context":"Biển cả"}
           ]
         },
         {
@@ -141,9 +141,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Taxi → \"tắc-xi\" → taxi (từ mượn)"
         ,
           examples: [
-            {"en":"Call a taxi to the airport.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the taxi to work every day.","vi":"Tôi đi Xe taxi đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the taxi ride take?","vi":"Đi bằng Xe taxi mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We called a taxi because it was raining.","vi":"Chúng tôi gọi xe taxi vì trời đang mưa.","context":"Trời mưa"},
+            {"en":"The taxi dropped us right at the hotel.","vi":"Xe taxi đưa chúng tôi tới tận cửa khách sạn.","context":"Du lịch"},
+            {"en":"How much is a taxi to the airport?","vi":"Đi xe taxi ra sân bay hết bao nhiêu tiền?","context":"Sân bay"}
           ]
         },
         {
@@ -155,9 +155,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Truck → \"trắc\" → xe tải"
         ,
           examples: [
-            {"en":"The truck carries heavy goods.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the truck to work every day.","vi":"Tôi đi Xe tải đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the truck ride take?","vi":"Đi bằng Xe tải mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A delivery truck stopped in front of the store.","vi":"Một chiếc xe tải giao hàng dừng trước cửa tiệm.","context":"Cửa hàng"},
+            {"en":"We rented a small truck to move our furniture.","vi":"Chúng tôi thuê một chiếc xe tải nhỏ để chuyển đồ đạc.","context":"Chuyển nhà"},
+            {"en":"Big trucks cannot enter this narrow street.","vi":"Xe tải lớn không vào được con phố nhỏ này.","context":"Đường phố"}
           ]
         },
         {
@@ -169,9 +169,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Sub (dưới) + Way (đường) → đường ngầm"
         ,
           examples: [
-            {"en":"Take the subway to downtown.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the subway to work every day.","vi":"Tôi đi Tàu điện ngầm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the subway ride take?","vi":"Đi bằng Tàu điện ngầm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Taking the subway avoids city traffic jams.","vi":"Đi tàu điện ngầm giúp tránh tắc đường trong thành phố.","context":"Đi làm"},
+            {"en":"The subway map shows five colored lines.","vi":"Bản đồ tàu điện ngầm hiển thị năm tuyến màu khác nhau.","context":"Du lịch"},
+            {"en":"Stand back when the subway doors open.","vi":"Đứng lùi lại khi cửa tàu điện ngầm mở.","context":"Nhà ga"}
           ]
         },
         {
@@ -183,9 +183,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Heli + copter → trực thăng"
         ,
           examples: [
-            {"en":"The helicopter landed on the rooftop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the helicopter to work every day.","vi":"Tôi đi Trực thăng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the helicopter ride take?","vi":"Đi bằng Trực thăng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A rescue helicopter flew over the flooded village.","vi":"Một chiếc trực thăng cứu hộ bay qua ngôi làng bị ngập.","context":"Tin tức"},
+            {"en":"The loud helicopter landed on the hospital roof.","vi":"Chiếc trực thăng ồn ào hạ cánh trên nóc bệnh viện.","context":"Bệnh viện"},
+            {"en":"Kids pointed up at the passing helicopter.","vi":"Trẻ em chỉ tay lên chiếc trực thăng bay qua.","context":"Ngoài trời"}
           ]
         },
         {
@@ -197,9 +197,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Scooter → \"x-cú-tơ\" → xe tay ga/scooter"
         ,
           examples: [
-            {"en":"She rides a scooter in the city.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the scooter to work every day.","vi":"Tôi đi Xe tay ga đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the scooter ride take?","vi":"Đi bằng Xe tay ga mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"My sister rides a red scooter to college.","vi":"Chị tôi đi chiếc xe tay ga màu đỏ tới trường đại học.","context":"Đại học"},
+            {"en":"She keeps her raincoat under the scooter seat.","vi":"Cô ấy cất áo mưa dưới yên xe tay ga.","context":"Đời thường"},
+            {"en":"He rented a scooter to explore Phu Quoc.","vi":"Anh ấy thuê xe tay ga để đi quanh Phú Quốc.","context":"Du lịch"}
           ]
         },
         {
@@ -211,9 +211,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Ambulance → \"am-biu-lần-x\" → xe cứu thương 🚑"
         ,
           examples: [
-            {"en":"Call an ambulance quickly!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the ambulance to work every day.","vi":"Tôi đi Xe cứu thương đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the ambulance ride take?","vi":"Đi bằng Xe cứu thương mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Drivers pulled over to let the ambulance pass.","vi":"Các tài xế táp vào lề để nhường đường cho xe cứu thương.","context":"Giao thông"},
+            {"en":"The ambulance reached the house in ten minutes.","vi":"Xe cứu thương đến nhà trong mười phút.","context":"Khẩn cấp"},
+            {"en":"We heard an ambulance siren down the road.","vi":"Chúng tôi nghe tiếng còi xe cứu thương phía cuối đường.","context":"Đường phố"}
           ]
         },
         {
@@ -225,9 +225,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Fire (lửa) + Truck → xe cứu hỏa 🚒"
         ,
           examples: [
-            {"en":"The fire truck raced to the fire.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the fire truck to work every day.","vi":"Tôi đi Xe cứu hỏa đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the fire truck ride take?","vi":"Đi bằng Xe cứu hỏa mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Two red fire trucks raced down the street.","vi":"Hai chiếc xe cứu hỏa màu đỏ chạy nhanh xuống phố.","context":"Đường phố"},
+            {"en":"The fire truck carried a tall metal ladder.","vi":"Xe cứu hỏa chở một chiếc thang kim loại cao.","context":"Khẩn cấp"},
+            {"en":"Students visited a station to see a fire truck.","vi":"Học sinh tham quan trạm để xem xe cứu hỏa.","context":"Ở trường"}
           ]
         }
       ]
@@ -248,9 +248,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "roadside, road trip, crossroad, railroad"
         ,
           examples: [
-            {"en":"The road is long and straight.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the road to work every day.","vi":"Tôi đi Đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the road ride take?","vi":"Đi bằng Đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Look both ways before crossing the road.","vi":"Nhìn hai bên trước khi sang đường.","context":"An toàn"},
+            {"en":"Workers fixed the broken road near my house.","vi":"Công nhân sửa đoạn đường hỏng gần nhà tôi.","context":"Khu phố"},
+            {"en":"This narrow road leads straight to the beach.","vi":"Con đường nhỏ này dẫn thẳng ra bãi biển.","context":"Du lịch"}
           ]
         },
         {
@@ -263,9 +263,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "street food, street art, Wall Street, Main Street"
         ,
           examples: [
-            {"en":"She lives on a quiet street.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the street to work every day.","vi":"Tôi đi Phố / Đường phố đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the street ride take?","vi":"Đi bằng Phố / Đường phố mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our street has tall green trees on both sides.","vi":"Phố chúng tôi có cây xanh cao ở hai bên.","context":"Khu phố"},
+            {"en":"That street market opens at five every morning.","vi":"Chợ trên phố đó mở cửa lúc năm giờ mỗi sáng.","context":"Đi chợ"},
+            {"en":"Do not leave your bike on the street.","vi":"Đừng để xe đạp trên đường phố.","context":"An toàn"}
           ]
         },
         {
@@ -278,9 +278,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "freeway (Mỹ), motorway (Anh), expressway"
         ,
           examples: [
-            {"en":"The highway is very busy today.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the highway to work every day.","vi":"Tôi đi Đường cao tốc đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the highway ride take?","vi":"Đi bằng Đường cao tốc mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The new highway cuts travel time in half.","vi":"Đường cao tốc mới rút ngắn một nửa thời gian đi lại.","context":"Đi xa"},
+            {"en":"Cars move fast on the highway.","vi":"Ô tô chạy nhanh trên đường cao tốc.","context":"Giao thông"},
+            {"en":"We stopped for coffee off the highway.","vi":"Chúng tôi dừng uống cà phê bên ngoài đường cao tốc.","context":"Du lịch"}
           ]
         },
         {
@@ -293,9 +293,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "footbridge, drawbridge, bridge the gap"
         ,
           examples: [
-            {"en":"The bridge crosses the river.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the bridge to work every day.","vi":"Tôi đi Cầu đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the bridge ride take?","vi":"Đi bằng Cầu mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The stone bridge crosses the wide river.","vi":"Cây cầu đá bắc qua con sông rộng.","context":"Du lịch"},
+            {"en":"Buses slow down on the old wooden bridge.","vi":"Xe buýt đi chậm lại khi qua cây cầu gỗ cũ.","context":"Đi lại"},
+            {"en":"We walked across the bridge to watch sunset.","vi":"Chúng tôi đi bộ qua cầu để ngắm hoàng hôn.","context":"Buổi chiều"}
           ]
         },
         {
@@ -307,9 +307,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Inter (giữa) + Section (đoạn) → ngã tư, giao lộ"
         ,
           examples: [
-            {"en":"Turn left at the intersection.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the intersection to work every day.","vi":"Tôi đi Ngã tư đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the intersection ride take?","vi":"Đi bằng Ngã tư mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Turn left at the next big intersection.","vi":"Rẽ trái ở ngã tư lớn phía trước.","context":"Chỉ đường"},
+            {"en":"Traffic police stood at the busy intersection.","vi":"Cảnh sát giao thông đứng ở ngã tư đông đúc.","context":"Giao thông"},
+            {"en":"Slow down when you reach an intersection.","vi":"Giảm tốc độ khi bạn đến ngã tư.","context":"Lái xe"}
           ]
         },
         {
@@ -321,9 +321,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Side (bên) + Walk (đi) → vỉa hè"
         ,
           examples: [
-            {"en":"Walk on the sidewalk, not the road.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the sidewalk to work every day.","vi":"Tôi đi Vỉa hè đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the sidewalk ride take?","vi":"Đi bằng Vỉa hè mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Please walk on the sidewalk, not the road.","vi":"Xin đi trên vỉa hè, đừng đi dưới lòng đường.","context":"An toàn"},
+            {"en":"The shop placed flower pots along the sidewalk.","vi":"Cửa hàng đặt chậu hoa dọc theo vỉa hè.","context":"Đường phố"},
+            {"en":"Wet leaves made the sidewalk slippery today.","vi":"Lá ướt làm vỉa hè hôm nay trơn.","context":"Trời mưa"}
           ]
         },
         {
@@ -335,9 +335,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Traffic (giao thông) + Light (đèn) → đèn giao thông 🚦"
         ,
           examples: [
-            {"en":"Stop at the red traffic light.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the traffic light to work every day.","vi":"Tôi đi Đèn giao thông đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the traffic light ride take?","vi":"Đi bằng Đèn giao thông mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Wait for the traffic light to turn green.","vi":"Đợi đèn giao thông chuyển sang màu xanh.","context":"Giao thông"},
+            {"en":"The traffic light on our corner stopped working.","vi":"Đèn giao thông ở góc phố nhà tôi bị hỏng.","context":"Khu phố"},
+            {"en":"Drivers must stop at a red traffic light.","vi":"Tài xế phải dừng lại khi đèn giao thông đỏ.","context":"Luật lệ"}
           ]
         },
         {
@@ -349,9 +349,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Park (đỗ) + ing + Lot (bãi) → bãi đỗ xe"
         ,
           examples: [
-            {"en":"The parking lot is full.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the parking lot to work every day.","vi":"Tôi đi Bãi đỗ xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the parking lot ride take?","vi":"Đi bằng Bãi đỗ xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The mall parking lot is full on Sundays.","vi":"Bãi đỗ xe trung tâm thương mại đầy vào Chủ nhật.","context":"Mua sắm"},
+            {"en":"I left my car near the parking lot gate.","vi":"Tôi để ô tô gần cổng bãi đỗ xe.","context":"Bãi đỗ xe"},
+            {"en":"Our hospital built a larger parking lot.","vi":"Bệnh viện của chúng tôi xây một bãi đỗ xe lớn hơn.","context":"Bệnh viện"}
           ]
         },
         {
@@ -363,9 +363,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Cross (băng qua) + Walk → vạch sang đường"
         ,
           examples: [
-            {"en":"Use the crosswalk to cross safely.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the crosswalk to work every day.","vi":"Tôi đi Vạch sang đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the crosswalk ride take?","vi":"Đi bằng Vạch sang đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Use the white crosswalk to cross safely.","vi":"Đi trên vạch sang đường màu trắng cho an toàn.","context":"An toàn"},
+            {"en":"Drivers slow down near a school crosswalk.","vi":"Tài xế giảm tốc độ gần vạch sang đường của trường học.","context":"Ở trường"},
+            {"en":"Wait at the crosswalk until cars stop.","vi":"Đợi ở vạch sang đường cho đến khi ô tô dừng.","context":"Đường phố"}
           ]
         },
         {
@@ -377,9 +377,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Speed (tốc độ) + Limit (giới hạn) → giới hạn tốc độ"
         ,
           examples: [
-            {"en":"The speed limit here is 60 km/h.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the speed limit to work every day.","vi":"Tôi đi Giới hạn tốc độ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the speed limit ride take?","vi":"Đi bằng Giới hạn tốc độ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The speed limit near schools is thirty kilometers.","vi":"Giới hạn tốc độ gần trường học là ba mươi ki-lô-mét.","context":"Ở trường"},
+            {"en":"Check the sign to know the speed limit.","vi":"Xem biển báo để biết giới hạn tốc độ.","context":"Lái xe"},
+            {"en":"Following the speed limit keeps everyone safe.","vi":"Tuân thủ giới hạn tốc độ giúp mọi người an toàn.","context":"An toàn"}
           ]
         },
         {
@@ -392,9 +392,9 @@ export const TRANSPORTATION_TOPIC = {
           context: "💡 \"Stuck in traffic\" = bị kẹt xe. Rush hour = giờ cao điểm"
         ,
           examples: [
-            {"en":"We were stuck in a traffic jam.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the traffic jam to work every day.","vi":"Tôi đi Tắc đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the traffic jam ride take?","vi":"Đi bằng Tắc đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"I was late because of a morning traffic jam.","vi":"Tôi đến muộn vì tắc đường buổi sáng.","context":"Đi làm"},
+            {"en":"Heavy rain often causes a traffic jam downtown.","vi":"Mưa lớn thường gây tắc đường ở trung tâm.","context":"Trời mưa"},
+            {"en":"We took a side street to avoid the traffic jam.","vi":"Chúng tôi đi đường nhánh để tránh tắc đường.","context":"Giao thông"}
           ]
         },
         {
@@ -407,9 +407,9 @@ export const TRANSPORTATION_TOPIC = {
           context: "💡 Ở Anh rất phổ biến, ở VN ít gặp hơn"
         ,
           examples: [
-            {"en":"Go around the roundabout.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the roundabout to work every day.","vi":"Tôi đi Bùng binh đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the roundabout ride take?","vi":"Đi bằng Bùng binh mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Take the second exit at the roundabout.","vi":"Đi theo lối ra thứ hai ở bùng binh.","context":"Chỉ đường"},
+            {"en":"Cars go slowly around the flower roundabout.","vi":"Ô tô đi chậm quanh bùng binh trồng hoa.","context":"Thành phố"},
+            {"en":"Watch for bikes entering the roundabout.","vi":"Chú ý xe đạp đi vào bùng binh.","context":"Lái xe"}
           ]
         }
       ]
@@ -430,9 +430,9 @@ export const TRANSPORTATION_TOPIC = {
           related: "driver, driveway, driving license, drive-through"
         ,
           examples: [
-            {"en":"He drives to work every day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the drive to work every day.","vi":"Tôi đi Lái xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the drive ride take?","vi":"Đi bằng Lái xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"My aunt learned to drive last year.","vi":"Năm ngoái dì tôi học lái xe.","context":"Gia đình"},
+            {"en":"Do not use your phone while you drive.","vi":"Đừng dùng điện thoại khi bạn lái xe.","context":"An toàn"},
+            {"en":"We drive to Grandma's village every Tet.","vi":"Mỗi dịp Tết chúng tôi lái xe về quê bà.","context":"Ngày Tết"}
           ]
         },
         {
@@ -444,9 +444,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Ride → \"rai-đ\" → cưỡi/đi (xe). Enjoy the ride!"
         ,
           examples: [
-            {"en":"She rides the bus to school.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the ride to work every day.","vi":"Tôi đi Đi / Cưỡi đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the ride ride take?","vi":"Đi bằng Đi / Cưỡi mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"My brother and I ride bikes to school.","vi":"Anh trai và tôi đi xe đạp tới trường.","context":"Đi học"},
+            {"en":"She loves to ride horses at the farm.","vi":"Cô bé thích cưỡi ngựa ở trang trại.","context":"Du lịch"},
+            {"en":"Can I ride with you to the station?","vi":"Tôi đi nhờ xe bạn ra nhà ga được không?","context":"Gặp bạn"}
           ]
         },
         {
@@ -458,9 +458,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Fly → \"phlai\" → bay. Fly/Flew/Flown"
         ,
           examples: [
-            {"en":"We fly to Japan next week.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the fly to work every day.","vi":"Tôi đi Bay đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the fly ride take?","vi":"Đi bằng Bay mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We will fly from Hanoi to Phu Quoc.","vi":"Chúng tôi sẽ bay từ Hà Nội đến Phú Quốc.","context":"Du lịch"},
+            {"en":"My uncle flies to Singapore for work.","vi":"Chú tôi bay sang Singapore công tác.","context":"Đi làm"},
+            {"en":"It takes two hours to fly south.","vi":"Bay vào miền Nam mất hai tiếng.","context":"Chuyến bay"}
           ]
         },
         {
@@ -472,9 +472,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Sail → \"xây-ồ\" → đi thuyền buồm. Sailor = thủy thủ"
         ,
           examples: [
-            {"en":"They sailed around the island.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the sail to work every day.","vi":"Tôi đi Chèo thuyền / Đi thuyền đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the sail ride take?","vi":"Đi bằng Chèo thuyền / Đi thuyền mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The wooden boat sailed smoothly across the bay.","vi":"Con thuyền gỗ đi êm ả qua vịnh.","context":"Du lịch"},
+            {"en":"My grandfather taught me how to sail.","vi":"Ông nội dạy tôi cách chèo thuyền.","context":"Tuổi thơ"},
+            {"en":"Small boats cannot sail during a storm.","vi":"Thuyền nhỏ không thể ra khơi khi có bão.","context":"Thời tiết"}
           ]
         },
         {
@@ -486,9 +486,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Park cũng có nghĩa \"đỗ xe\" → công viên 🌳"
         ,
           examples: [
-            {"en":"Park the car near the entrance.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the park to work every day.","vi":"Tôi đi Đỗ xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the park ride take?","vi":"Đi bằng Đỗ xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"You can park your motorbike near the gate.","vi":"Bạn có thể đỗ xe máy gần cổng.","context":"Đón khách"},
+            {"en":"It is hard to park downtown at noon.","vi":"Buổi trưa khó tìm chỗ đỗ xe ở trung tâm.","context":"Thành phố"},
+            {"en":"Do not park in front of the fire exit.","vi":"Đừng đỗ xe trước lối thoát hiểm.","context":"An toàn"}
           ]
         },
         {
@@ -500,9 +500,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "De + Part → rời đi. Departure = khởi hành"
         ,
           examples: [
-            {"en":"The flight departs at noon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the depart to work every day.","vi":"Tôi đi Khởi hành đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the depart ride take?","vi":"Đi bằng Khởi hành mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our train departs from track three at nine.","vi":"Chuyến tàu của chúng tôi khởi hành từ đường ray số ba lúc chín giờ.","context":"Nhà ga"},
+            {"en":"The morning ferry departs on time every day.","vi":"Chuyến phà sáng khởi hành đúng giờ mỗi ngày.","context":"Bến phà"},
+            {"en":"Please arrive one hour before your flight departs.","vi":"Xin đến trước một tiếng khi chuyến bay khởi hành.","context":"Sân bay"}
           ]
         },
         {
@@ -514,9 +514,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Arrive → \"ơ-rai-v\" → đến nơi. Arrival = sự đến"
         ,
           examples: [
-            {"en":"We arrive at 6 PM.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the arrive to work every day.","vi":"Tôi đi Đến nơi đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the arrive ride take?","vi":"Đi bằng Đến nơi mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"What time does the bus arrive in Hue?","vi":"Xe buýt đến Huế lúc mấy giờ?","context":"Du lịch"},
+            {"en":"Text me when you arrive safely at home.","vi":"Nhắn tin cho tôi khi bạn về đến nhà an toàn.","context":"Nhắn tin"},
+            {"en":"We arrived at the airport thirty minutes early.","vi":"Chúng tôi đến sân bay sớm ba mươi phút.","context":"Sân bay"}
           ]
         },
         {
@@ -528,9 +528,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Board → \"bo-đ\" → lên (tàu/máy bay). Boarding pass"
         ,
           examples: [
-            {"en":"Please board the plane now.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the board to work every day.","vi":"Tôi đi Lên (tàu/xe/máy bay) đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the board ride take?","vi":"Đi bằng Lên (tàu/xe/máy bay) mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Passengers may board the plane at gate four.","vi":"Hành khách có thể lên máy bay ở cửa số bốn.","context":"Sân bay"},
+            {"en":"Show your ticket before you board the train.","vi":"Đưa vé trước khi bạn lên tàu.","context":"Nhà ga"},
+            {"en":"Kids boarded the school bus in a neat line.","vi":"Trẻ em xếp hàng gọn gàng lên xe buýt trường.","context":"Đi học"}
           ]
         },
         {
@@ -543,9 +543,9 @@ export const TRANSPORTATION_TOPIC = {
           context: "💡 \"My commute is 30 minutes\" = đi làm mất 30 phút"
         ,
           examples: [
-            {"en":"She commutes by train.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the commute to work every day.","vi":"Tôi đi Đi làm hàng ngày đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the commute ride take?","vi":"Đi bằng Đi làm hàng ngày mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"She commutes to the office by bus daily.","vi":"Cô ấy đi làm hằng ngày bằng xe buýt.","context":"Đi làm"},
+            {"en":"My morning commute takes thirty minutes.","vi":"Quãng đường đi làm buổi sáng của tôi mất ba mươi phút.","context":"Buổi sáng"},
+            {"en":"Many workers commute from nearby towns.","vi":"Nhiều người lao động đi làm hằng ngày từ các thị trấn lân cận.","context":"Thành phố"}
           ]
         },
         {
@@ -557,9 +557,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Navi + gate → dẫn đường. Navigator = GPS"
         ,
           examples: [
-            {"en":"Use the map to navigate.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the navigate to work every day.","vi":"Tôi đi Dẫn đường / Định hướng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the navigate ride take?","vi":"Đi bằng Dẫn đường / Định hướng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"This phone map helps us navigate new cities.","vi":"Bản đồ điện thoại giúp chúng tôi định hướng ở thành phố mới.","context":"Du lịch"},
+            {"en":"Our driver knew how to navigate narrow alleys.","vi":"Tài xế của chúng tôi biết cách đi qua những con ngõ nhỏ.","context":"Đường phố"},
+            {"en":"Sailors use stars and maps to navigate at sea.","vi":"Thủy thủ dùng sao và bản đồ để định hướng trên biển.","context":"Biển cả"}
           ]
         },
         {
@@ -571,9 +571,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Pass + enger → hành khách. Passengers on board"
         ,
           examples: [
-            {"en":"The bus has 40 passengers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the passenger to work every day.","vi":"Tôi đi Hành khách đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the passenger ride take?","vi":"Đi bằng Hành khách mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Every passenger must fasten the seatbelt.","vi":"Mọi hành khách phải thắt dây an toàn.","context":"Chuyến bay"},
+            {"en":"The bus stopped to pick up three passengers.","vi":"Xe buýt dừng lại đón ba hành khách.","context":"Trạm xe"},
+            {"en":"Kind passengers offered seats to older people.","vi":"Hành khách tốt bụng nhường ghế cho người lớn tuổi.","context":"Xe buýt"}
           ]
         },
         {
@@ -585,9 +585,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Ticket → \"tí-kít\" → vé. Bus ticket = vé xe buýt"
         ,
           examples: [
-            {"en":"Buy a ticket before boarding.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the ticket to work every day.","vi":"Tôi đi Vé đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the ticket ride take?","vi":"Đi bằng Vé mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Keep your bus ticket until you get off.","vi":"Giữ vé xe buýt cho đến khi bạn xuống xe.","context":"Xe buýt"},
+            {"en":"I bought two return tickets to Nha Trang.","vi":"Tôi mua hai vé khứ hồi đi Nha Trang.","context":"Du lịch"},
+            {"en":"The ticket counter closes at six.","vi":"Quầy bán vé đóng cửa lúc sáu giờ.","context":"Nhà ga"}
           ]
         },
         {
@@ -599,9 +599,9 @@ export const TRANSPORTATION_TOPIC = {
           memoryTip: "Station → \"x-tây-shần\" → ga/trạm"
         ,
           examples: [
-            {"en":"Meet me at the train station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the station to work every day.","vi":"Tôi đi Nhà ga / Trạm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the station ride take?","vi":"Đi bằng Nhà ga / Trạm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Meet me outside the train station at seven.","vi":"Gặp tôi ngoài nhà ga tàu hỏa lúc bảy giờ.","context":"Nhà ga"},
+            {"en":"The bus station is a five-minute walk away.","vi":"Trạm xe buýt cách đây năm phút đi bộ.","context":"Chỉ đường"},
+            {"en":"We bought bottled water at the station.","vi":"Chúng tôi mua nước đóng chai ở nhà ga.","context":"Đi lại"}
           ]
         }
       ]
@@ -620,9 +620,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"Fly a plane.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the plane to work every day.","vi":"Tôi đi Máy bay đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the plane ride take?","vi":"Đi bằng Máy bay mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our plane left the gate ten minutes late.","vi":"Máy bay của chúng tôi rời cửa muộn mười phút.","context":"Sân bay"},
+            {"en":"She chose a window seat on the plane.","vi":"Cô ấy chọn ghế cạnh cửa sổ trên máy bay.","context":"Chuyến bay"},
+            {"en":"I watched the plane land from the glass wall.","vi":"Tôi nhìn máy bay hạ cánh qua vách kính.","context":"Đón người"}
           ]
         },
         {
@@ -633,9 +633,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚲"
         ,
           examples: [
-            {"en":"A new bike.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the bike to work every day.","vi":"Tôi đi Xe đạp / xe máy đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the bike ride take?","vi":"Đi bằng Xe đạp / xe máy mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"My bike tires need more air today.","vi":"Hôm nay lốp xe đạp của tôi cần bơm thêm hơi.","context":"Ở nhà"},
+            {"en":"We rented two bikes near the old town.","vi":"Chúng tôi thuê hai chiếc xe đạp gần phố cổ.","context":"Du lịch"},
+            {"en":"Lock your bike when you enter the shop.","vi":"Khóa xe đạp khi bạn vào cửa hàng.","context":"An toàn"}
           ]
         },
         {
@@ -646,9 +646,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚐"
         ,
           examples: [
-            {"en":"A delivery van.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the van to work every day.","vi":"Tôi đi Xe tải nhỏ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the van ride take?","vi":"Đi bằng Xe tải nhỏ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our family hired a white van for the trip.","vi":"Gia đình chúng tôi thuê một chiếc xe tải nhỏ màu trắng đi chơi.","context":"Du lịch"},
+            {"en":"The flower shop uses a blue van for deliveries.","vi":"Tiệm hoa dùng xe tải nhỏ màu xanh để giao hàng.","context":"Cửa hàng"},
+            {"en":"We loaded six suitcases into the back of the van.","vi":"Chúng tôi chất sáu chiếc vali lên phía sau xe tải nhỏ.","context":"Sân bay"}
           ]
         },
         {
@@ -659,9 +659,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚓"
         ,
           examples: [
-            {"en":"The police car.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the police car to work every day.","vi":"Tôi đi Xe cảnh sát đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the police car ride take?","vi":"Đi bằng Xe cảnh sát mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A police car patrolled our quiet street at night.","vi":"Một chiếc xe cảnh sát tuần tra con phố yên tĩnh buổi tối.","context":"Khu phố"},
+            {"en":"The police car turned on its flashing blue light.","vi":"Xe cảnh sát bật đèn xanh nhấp nháy.","context":"Đường phố"},
+            {"en":"Drivers slowed down near the parked police car.","vi":"Tài xế giảm tốc độ gần chiếc xe cảnh sát đang đỗ.","context":"Giao thông"}
           ]
         },
         {
@@ -672,9 +672,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚇"
         ,
           examples: [
-            {"en":"The metro station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the metro to work every day.","vi":"Tôi đi Tàu điện ngầm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the metro ride take?","vi":"Đi bằng Tàu điện ngầm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The new city metro runs every ten minutes.","vi":"Tuyến tàu điện ngầm mới của thành phố chạy mười phút một chuyến.","context":"Thành phố"},
+            {"en":"Tap your card to enter the metro station.","vi":"Chạm thẻ để vào ga tàu điện ngầm.","context":"Đi lại"},
+            {"en":"Taking the metro keeps you dry in rain.","vi":"Đi tàu điện ngầm giúp bạn không bị ướt khi trời mưa.","context":"Trời mưa"}
           ]
         },
         {
@@ -685,9 +685,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚋"
         ,
           examples: [
-            {"en":"A vintage tram.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the tram to work every day.","vi":"Tôi đi Xe điện đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the tram ride take?","vi":"Đi bằng Xe điện mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Old yellow trams still run in that city.","vi":"Những chiếc xe điện màu vàng cũ vẫn chạy ở thành phố đó.","context":"Du lịch"},
+            {"en":"We rode the tram down the main street.","vi":"Chúng tôi đi xe điện dọc con phố chính.","context":"Tham quan"},
+            {"en":"The tram rings a bell before stopping.","vi":"Xe điện rung chuông trước khi dừng.","context":"Giao thông"}
           ]
         },
         {
@@ -698,9 +698,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛴️"
         ,
           examples: [
-            {"en":"Take the ferry.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the ferry to work every day.","vi":"Tôi đi Phà đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the ferry ride take?","vi":"Đi bằng Phà mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The morning ferry carries bikes across the river.","vi":"Chuyến phà sáng chở xe đạp sang bên kia sông.","context":"Bến phà"},
+            {"en":"We took a ferry to reach the island.","vi":"Chúng tôi đi phà để ra đảo.","context":"Du lịch"},
+            {"en":"Wait in line until the ferry gate opens.","vi":"Xếp hàng đợi cho đến khi cổng phà mở.","context":"Đi lại"}
           ]
         },
         {
@@ -711,9 +711,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛥️"
         ,
           examples: [
-            {"en":"A luxury yacht.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the yacht to work every day.","vi":"Tôi đi Du thuyền đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the yacht ride take?","vi":"Đi bằng Du thuyền mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A white yacht sailed slowly past the island.","vi":"Một chiếc du thuyền trắng chạy chậm qua hòn đảo.","context":"Biển cả"},
+            {"en":"Several yachts rested in the calm harbor.","vi":"Vài chiếc du thuyền neo đậu trong bến cảng yên bình.","context":"Bến cảng"},
+            {"en":"We took a photo of the big yacht.","vi":"Chúng tôi chụp ảnh chiếc du thuyền lớn.","context":"Du lịch"}
           ]
         },
         {
@@ -724,9 +724,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛵"
         ,
           examples: [
-            {"en":"A sailboat on the sea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the sailboat to work every day.","vi":"Tôi đi Thuyền buồm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the sailboat ride take?","vi":"Đi bằng Thuyền buồm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Wind pushed the small sailboat across the lake.","vi":"Gió đẩy chiếc thuyền buồm nhỏ băng qua hồ.","context":"Ngoài trời"},
+            {"en":"Her uncle built a wooden sailboat himself.","vi":"Chú cô ấy tự đóng một chiếc thuyền buồm bằng gỗ.","context":"Gia đình"},
+            {"en":"The sailboat had a tall white sail.","vi":"Chiếc thuyền buồm có cánh buồm trắng cao.","context":"Biển cả"}
           ]
         },
         {
@@ -737,9 +737,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚢"
         ,
           examples: [
-            {"en":"A navy submarine.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the submarine to work every day.","vi":"Tôi đi Tàu ngầm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the submarine ride take?","vi":"Đi bằng Tàu ngầm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A submarine can travel deep under the sea.","vi":"Tàu ngầm có thể đi sâu dưới lòng biển.","context":"Khoa học"},
+            {"en":"My son built a yellow toy submarine.","vi":"Con trai tôi lắp một chiếc tàu ngầm đồ chơi màu vàng.","context":"Ở nhà"},
+            {"en":"We watched a TV show about a submarine.","vi":"Chúng tôi xem chương trình TV về tàu ngầm.","context":"Giải trí"}
           ]
         },
         {
@@ -750,9 +750,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚀"
         ,
           examples: [
-            {"en":"Launch a rocket.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the rocket to work every day.","vi":"Tôi đi Tên lửa đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the rocket ride take?","vi":"Đi bằng Tên lửa mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The space rocket rose into the clear sky.","vi":"Tên lửa vũ trụ bay lên bầu trời quang đãng.","context":"Khoa học"},
+            {"en":"Students made a paper rocket in science class.","vi":"Học sinh làm tên lửa giấy trong giờ khoa học.","context":"Ở trường"},
+            {"en":"A rocket moves faster than any airplane.","vi":"Tên lửa bay nhanh hơn bất kỳ máy bay nào.","context":"Kiến thức"}
           ]
         },
         {
@@ -763,9 +763,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛸"
         ,
           examples: [
-            {"en":"A futuristic spaceship.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the spaceship to work every day.","vi":"Tôi đi Tàu vũ trụ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the spaceship ride take?","vi":"Đi bằng Tàu vũ trụ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The movie showed a silver spaceship near Mars.","vi":"Bộ phim chiếu một con tàu vũ trụ màu bạc gần sao Hỏa.","context":"Xem phim"},
+            {"en":"My nephew drew a spaceship in his notebook.","vi":"Cháu trai tôi vẽ một con tàu vũ trụ vào vở.","context":"Vẽ tranh"},
+            {"en":"Astronauts sleep inside the spaceship during trips.","vi":"Phi hành gia ngủ bên trong tàu vũ trụ trong các chuyến đi.","context":"Khoa học"}
           ]
         },
         {
@@ -776,9 +776,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚡"
         ,
           examples: [
-            {"en":"Ride the cable car.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the cable car to work every day.","vi":"Tôi đi Cáp treo đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the cable car ride take?","vi":"Đi bằng Cáp treo mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We rode the cable car up the mountain.","vi":"Chúng tôi đi cáp treo lên núi.","context":"Du lịch"},
+            {"en":"You can see the whole bay from the cable car.","vi":"Bạn có thể ngắm cả vịnh từ cáp treo.","context":"Tham quan"},
+            {"en":"The cable car closes when wind gets strong.","vi":"Cáp treo đóng cửa khi gió thổi mạnh.","context":"Thời tiết"}
           ]
         },
         {
@@ -789,9 +789,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛹"
         ,
           examples: [
-            {"en":"Ride a skateboard.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the skateboard to work every day.","vi":"Tôi đi Ván trượt đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the skateboard ride take?","vi":"Đi bằng Ván trượt mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Teens practice tricks on skateboards at the park.","vi":"Các bạn trẻ tập trượt ván ở công viên.","context":"Công viên"},
+            {"en":"He carried his wooden skateboard under his arm.","vi":"Cậu ấy kẹp chiếc ván trượt gỗ dưới cánh tay.","context":"Ngoài phố"},
+            {"en":"Wear knee pads when learning the skateboard.","vi":"Đeo bảo vệ đầu gối khi tập ván trượt.","context":"An toàn"}
           ]
         },
         {
@@ -802,9 +802,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛼"
         ,
           examples: [
-            {"en":"Wear rollerblades.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the rollerblade to work every day.","vi":"Tôi đi Giày patin đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the rollerblade ride take?","vi":"Đi bằng Giày patin mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"She puts on her rollerblades every Sunday afternoon.","vi":"Chiều Chủ nhật nào cô bé cũng đi giày patin.","context":"Cuối tuần"},
+            {"en":"Rollerblades need smooth ground to roll well.","vi":"Giày patin cần mặt đường phẳng để trượt tốt.","context":"Công viên"},
+            {"en":"He bought new wheels for his rollerblades.","vi":"Cậu ấy mua bánh xe mới cho đôi giày patin.","context":"Mua sắm"}
           ]
         },
         {
@@ -815,9 +815,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛶"
         ,
           examples: [
-            {"en":"Paddle a canoe.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the canoe to work every day.","vi":"Tôi đi Xuồng ca-nô đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the canoe ride take?","vi":"Đi bằng Xuồng ca-nô mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Two friends paddled a green canoe down the stream.","vi":"Hai người bạn chèo chiếc xuồng ca-nô xanh dọc con suối.","context":"Dã ngoại"},
+            {"en":"Keep your bag dry inside the canoe.","vi":"Giữ túi của bạn khô ráo trong xuồng ca-nô.","context":"Du lịch"},
+            {"en":"Sit still so the canoe does not tip.","vi":"Ngồi yên để xuồng ca-nô không bị lật.","context":"An toàn"}
           ]
         },
         {
@@ -828,9 +828,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛶"
         ,
           examples: [
-            {"en":"A single kayak.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the kayak to work every day.","vi":"Tôi đi Thuyền kayak đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the kayak ride take?","vi":"Đi bằng Thuyền kayak mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We rented a yellow kayak in Ha Long Bay.","vi":"Chúng tôi thuê một chiếc thuyền kayak màu vàng ở vịnh Hạ Long.","context":"Du lịch"},
+            {"en":"A kayak fits easily into small sea caves.","vi":"Thuyền kayak đi lọt dễ dàng vào các hang biển nhỏ.","context":"Biển cả"},
+            {"en":"Paddling a kayak works your arm muscles.","vi":"Chèo thuyền kayak giúp tập cơ tay.","context":"Thể thao"}
           ]
         },
         {
@@ -841,9 +841,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"A private jet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the jet to work every day.","vi":"Tôi đi Máy bay phản lực đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the jet ride take?","vi":"Đi bằng Máy bay phản lực mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A fast white jet crossed the blue sky.","vi":"Một chiếc máy bay phản lực trắng bay nhanh qua trời xanh.","context":"Ngoài trời"},
+            {"en":"The jet left a long white trail behind.","vi":"Máy bay phản lực để lại vệt trắng dài phía sau.","context":"Bầu trời"},
+            {"en":"Modern passenger jets fly across oceans quickly.","vi":"Máy bay phản lực chở khách hiện đại bay qua đại dương nhanh.","context":"Hàng không"}
           ]
         },
         {
@@ -854,9 +854,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"A commercial airliner.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the airliner to work every day.","vi":"Tôi đi Máy bay dân dụng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the airliner ride take?","vi":"Đi bằng Máy bay dân dụng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The big airliner carries three hundred passengers.","vi":"Chiếc máy bay dân dụng lớn chở ba trăm hành khách.","context":"Hàng không"},
+            {"en":"We watched the airliner roll toward the gate.","vi":"Chúng tôi nhìn máy bay dân dụng lăn bánh về phía cửa.","context":"Sân bay"},
+            {"en":"Every airliner is checked carefully before flight.","vi":"Mỗi máy bay dân dụng đều được kiểm tra kỹ trước khi bay.","context":"An toàn"}
           ]
         },
         {
@@ -867,9 +867,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"A cargo plane.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the cargo plane to work every day.","vi":"Tôi đi Máy bay chở hàng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the cargo plane ride take?","vi":"Đi bằng Máy bay chở hàng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A cargo plane brought fresh fruit from abroad.","vi":"Một máy bay chở hàng mang trái cây tươi từ nước ngoài về.","context":"Thương mại"},
+            {"en":"Cargo planes often fly late at night.","vi":"Máy bay chở hàng thường bay vào đêm muộn.","context":"Sân bay"},
+            {"en":"Workers loaded large boxes onto the cargo plane.","vi":"Công nhân xếp những thùng lớn lên máy bay chở hàng.","context":"Vận chuyển"}
           ]
         },
         {
@@ -880,9 +880,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛫"
         ,
           examples: [
-            {"en":"International airport.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the airport to work every day.","vi":"Tôi đi Sân bay đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the airport ride take?","vi":"Đi bằng Sân bay mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We arrived at the airport two hours early.","vi":"Chúng tôi đến sân bay sớm hai tiếng.","context":"Sân bay"},
+            {"en":"My uncle picked us up outside the airport.","vi":"Chú tôi đón chúng tôi bên ngoài sân bay.","context":"Đón người"},
+            {"en":"There is a direct bus to the airport.","vi":"Có một tuyến xe buýt chạy thẳng ra sân bay.","context":"Đi lại"}
           ]
         },
         {
@@ -893,9 +893,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⚓"
         ,
           examples: [
-            {"en":"A busy harbor.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the harbor to work every day.","vi":"Tôi đi Bến cảng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the harbor ride take?","vi":"Đi bằng Bến cảng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Fishing boats returned to the harbor before noon.","vi":"Thuyền đánh cá quay về bến cảng trước buổi trưa.","context":"Biển cả"},
+            {"en":"Our hotel window looks out over the harbor.","vi":"Cửa sổ khách sạn chúng tôi nhìn ra bến cảng.","context":"Du lịch"},
+            {"en":"Calm water keeps ships safe inside the harbor.","vi":"Nước êm giữ tàu thuyền an toàn trong bến cảng.","context":"Bến cảng"}
           ]
         },
         {
@@ -906,9 +906,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⚓"
         ,
           examples: [
-            {"en":"The port city.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the port to work every day.","vi":"Tôi đi Cảng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the port ride take?","vi":"Đi bằng Cảng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Hai Phong is a busy sea port.","vi":"Hải Phòng là một cảng biển nhộn nhịp.","context":"Địa lý"},
+            {"en":"Trucks carry goods away from the port daily.","vi":"Xe tải chở hàng rời cảng mỗi ngày.","context":"Vận chuyển"},
+            {"en":"The big ship stayed at port for two days.","vi":"Con tàu lớn đậu ở cảng hai ngày.","context":"Hàng hải"}
           ]
         },
         {
@@ -919,9 +919,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚢"
         ,
           examples: [
-            {"en":"Dock the ship.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the dock to work every day.","vi":"Tôi đi Bến tàu đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the dock ride take?","vi":"Đi bằng Bến tàu mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We waited on the wooden dock for the boat.","vi":"Chúng tôi đợi thuyền trên bến tàu bằng gỗ.","context":"Bến tàu"},
+            {"en":"He tied the small boat firmly to the dock.","vi":"Ông ấy buộc chặt con thuyền nhỏ vào bến tàu.","context":"Sông nước"},
+            {"en":"Walk slowly because the dock is wet.","vi":"Đi chậm thôi vì bến tàu đang ướt.","context":"An toàn"}
           ]
         },
         {
@@ -932,9 +932,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛫"
         ,
           examples: [
-            {"en":"Terminal 1.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the terminal to work every day.","vi":"Tôi đi Nhà ga / bến đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the terminal ride take?","vi":"Đi bằng Nhà ga / bến mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"International flights leave from terminal two.","vi":"Các chuyến bay quốc tế khởi hành từ nhà ga số hai.","context":"Sân bay"},
+            {"en":"A free bus connects both airport terminals.","vi":"Có xe buýt miễn phí nối hai nhà ga sân bay.","context":"Đi lại"},
+            {"en":"Wait for your bags inside the bus terminal.","vi":"Đợi hành lý của bạn bên trong bến xe.","context":"Bến xe"}
           ]
         },
         {
@@ -945,9 +945,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚉"
         ,
           examples: [
-            {"en":"Platform 9.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the platform to work every day.","vi":"Tôi đi Sân ga đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the platform ride take?","vi":"Đi bằng Sân ga mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our train leaves from platform five.","vi":"Tàu của chúng tôi rời ga ở sân ga số năm.","context":"Nhà ga"},
+            {"en":"Stand behind the yellow line on the platform.","vi":"Đứng sau vạch vàng trên sân ga.","context":"An toàn"},
+            {"en":"Passengers waited on the platform with suitcases.","vi":"Hành khách đứng đợi trên sân ga cùng vali.","context":"Đi lại"}
           ]
         },
         {
@@ -958,9 +958,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"A long runway.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the runway to work every day.","vi":"Tôi đi Đường băng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the runway ride take?","vi":"Đi bằng Đường băng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The plane lined up on the long runway.","vi":"Máy bay vào vị trí trên đường băng dài.","context":"Sân bay"},
+            {"en":"Bright lights mark both edges of the runway.","vi":"Đèn sáng đánh dấu hai bên đường băng.","context":"Buổi tối"},
+            {"en":"Our flight waited ten minutes for a clear runway.","vi":"Chuyến bay của chúng tôi đợi mười phút để đường băng trống.","context":"Chuyến bay"}
           ]
         },
         {
@@ -971,9 +971,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"A fast freeway.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the freeway to work every day.","vi":"Tôi đi Đường cao tốc miễn phí đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the freeway ride take?","vi":"Đi bằng Đường cao tốc miễn phí mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Cars do not pay tolls on a freeway.","vi":"Ô tô không phải trả phí trên đường cao tốc miễn phí.","context":"Giao thông"},
+            {"en":"Take exit four off the freeway.","vi":"Ra ở lối số bốn khỏi đường cao tốc miễn phí.","context":"Chỉ đường"},
+            {"en":"Traffic moves quickly on the morning freeway.","vi":"Xe cộ đi nhanh trên đường cao tốc miễn phí buổi sáng.","context":"Đi làm"}
           ]
         },
         {
@@ -984,9 +984,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛰️"
         ,
           examples: [
-            {"en":"A long tunnel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the tunnel to work every day.","vi":"Tôi đi Đường hầm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the tunnel ride take?","vi":"Đi bằng Đường hầm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Turn on your headlights inside the dark tunnel.","vi":"Bật đèn pha khi đi trong đường hầm tối.","context":"Lái xe"},
+            {"en":"The Hai Van tunnel saves forty minutes of driving.","vi":"Đường hầm Hải Vân tiết kiệm bốn mươi phút lái xe.","context":"Du lịch"},
+            {"en":"Our train passed through a long mountain tunnel.","vi":"Tàu của chúng tôi đi qua một đường hầm xuyên núi dài.","context":"Nhà ga"}
           ]
         },
         {
@@ -997,9 +997,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"At the crossroads.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the crossroads to work every day.","vi":"Tôi đi Ngã tư đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the crossroads ride take?","vi":"Đi bằng Ngã tư mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The bakery sits right at the village crossroads.","vi":"Tiệm bánh nằm ngay ngã tư làng.","context":"Làng quê"},
+            {"en":"Stop and check both sides at the crossroads.","vi":"Dừng lại và quan sát hai bên ở ngã tư.","context":"An toàn"},
+            {"en":"We met our guide at the main crossroads.","vi":"Chúng tôi gặp hướng dẫn viên ở ngã tư chính.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1010,9 +1010,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"The fast lane.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the lane to work every day.","vi":"Tôi đi Làn đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the lane ride take?","vi":"Đi bằng Làn đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Stay in the right lane for motorbikes.","vi":"Đi đúng làn đường bên phải dành cho xe máy.","context":"Giao thông"},
+            {"en":"Check your mirror before changing lanes.","vi":"Nhìn gương trước khi chuyển làn đường.","context":"Lái xe"},
+            {"en":"The park has a separate lane for bikes.","vi":"Công viên có làn đường riêng cho xe đạp.","context":"Công viên"}
           ]
         },
         {
@@ -1023,9 +1023,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"Bus route 5.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the route to work every day.","vi":"Tôi đi Tuyến đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the route ride take?","vi":"Đi bằng Tuyến đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Which bus route goes past the hospital?","vi":"Tuyến xe buýt nào đi qua bệnh viện?","context":"Xe buýt"},
+            {"en":"We picked the coastal route for better views.","vi":"Chúng tôi chọn tuyến đường ven biển để ngắm cảnh đẹp hơn.","context":"Du lịch"},
+            {"en":"The map showed a faster route home.","vi":"Bản đồ chỉ một tuyến đường về nhà nhanh hơn.","context":"Chỉ đường"}
           ]
         },
         {
@@ -1036,9 +1036,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Heavy traffic.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the traffic to work every day.","vi":"Tôi đi Giao thông đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the traffic ride take?","vi":"Đi bằng Giao thông mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Morning traffic moves slowly near the bridge.","vi":"Giao thông buổi sáng di chuyển chậm gần cây cầu.","context":"Đi làm"},
+            {"en":"Leave early to beat the evening traffic.","vi":"Đi sớm để tránh đông xe buổi tối.","context":"Giao thông"},
+            {"en":"There is almost no traffic on Sunday morning.","vi":"Sáng Chủ nhật hầu như không có nhiều xe cộ.","context":"Cuối tuần"}
           ]
         },
         {
@@ -1049,9 +1049,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚥"
         ,
           examples: [
-            {"en":"Turn signal.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the signal to work every day.","vi":"Tôi đi Tín hiệu đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the signal ride take?","vi":"Đi bằng Tín hiệu mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Use your turn signal before turning right.","vi":"Bật tín hiệu rẽ trước khi rẽ phải.","context":"Lái xe"},
+            {"en":"Wait for the green walk signal at the corner.","vi":"Đợi tín hiệu đi bộ màu xanh ở góc đường.","context":"An toàn"},
+            {"en":"The train stopped at a red track signal.","vi":"Tàu hỏa dừng lại trước tín hiệu đường ray màu đỏ.","context":"Nhà ga"}
           ]
         },
         {
@@ -1062,9 +1062,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛑"
         ,
           examples: [
-            {"en":"Stop sign.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the sign to work every day.","vi":"Tôi đi Biển báo đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the sign ride take?","vi":"Đi bằng Biển báo mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"That blue sign shows a hospital ahead.","vi":"Biển báo màu xanh kia chỉ có bệnh viện phía trước.","context":"Đường phố"},
+            {"en":"Never miss a red stop sign.","vi":"Đừng bỏ qua biển báo dừng màu đỏ.","context":"Lái xe"},
+            {"en":"The wooden sign points toward the beach.","vi":"Biển báo bằng gỗ chỉ hướng ra bãi biển.","context":"Du lịch"}
           ]
         },
         {
@@ -1075,9 +1075,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🅿️"
         ,
           examples: [
-            {"en":"Free parking.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the parking to work every day.","vi":"Tôi đi Bãi đỗ xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the parking ride take?","vi":"Đi bằng Bãi đỗ xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Free parking is behind the coffee shop.","vi":"Bãi đỗ xe miễn phí nằm sau quán cà phê.","context":"Quán cà phê"},
+            {"en":"No parking is allowed on this narrow street.","vi":"Không được đỗ xe trên con phố hẹp này.","context":"Đường phố"},
+            {"en":"Does the hotel offer underground parking?","vi":"Khách sạn có bãi đỗ xe dưới hầm không?","context":"Du lịch"}
           ]
         },
         {
@@ -1088,9 +1088,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Park in the garage.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the garage to work every day.","vi":"Tôi đi Gara đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the garage ride take?","vi":"Đi bằng Gara mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Dad parks his car inside our garage.","vi":"Bố đỗ ô tô bên trong gara nhà tôi.","context":"Ở nhà"},
+            {"en":"We took the scooter to a repair garage.","vi":"Chúng tôi đưa xe tay ga đến gara sửa chữa.","context":"Sửa xe"},
+            {"en":"Close the garage door before going upstairs.","vi":"Đóng cửa gara trước khi lên lầu.","context":"An toàn"}
           ]
         },
         {
@@ -1101,9 +1101,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛽"
         ,
           examples: [
-            {"en":"Low on fuel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the fuel to work every day.","vi":"Tôi đi Nhiên liệu đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the fuel ride take?","vi":"Đi bằng Nhiên liệu mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our car ran low on fuel near town.","vi":"Ô tô của chúng tôi sắp hết nhiên liệu gần thị trấn.","context":"Đi xa"},
+            {"en":"Electric bikes do not need gas fuel.","vi":"Xe đạp điện không cần nhiên liệu xăng.","context":"Môi trường"},
+            {"en":"Check the fuel meter before a long drive.","vi":"Kiểm tra đồng hồ nhiên liệu trước chuyến đi xa.","context":"Chuẩn bị"}
           ]
         },
         {
@@ -1114,9 +1114,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛽"
         ,
           examples: [
-            {"en":"Fill up the gas.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the gas to work every day.","vi":"Tôi đi Xăng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the gas ride take?","vi":"Đi bằng Xăng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"I stopped to fill up with gas.","vi":"Tôi dừng lại đổ đầy xăng.","context":"Trạm xăng"},
+            {"en":"Gas prices went up slightly this month.","vi":"Tháng này giá xăng tăng nhẹ.","context":"Tin tức"},
+            {"en":"My scooter uses little gas each week.","vi":"Xe tay ga của tôi tốn ít xăng mỗi tuần.","context":"Đi làm"}
           ]
         },
         {
@@ -1127,9 +1127,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛽"
         ,
           examples: [
-            {"en":"Expensive petrol.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the petrol to work every day.","vi":"Tôi đi Xăng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the petrol ride take?","vi":"Đi bằng Xăng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"British drivers say petrol instead of gas.","vi":"Tài xế người Anh gọi xăng là petrol thay vì gas.","context":"Học tập"},
+            {"en":"We need twenty liters of petrol for the trip.","vi":"Chúng tôi cần hai mươi lít xăng cho chuyến đi.","context":"Đi xa"},
+            {"en":"Turn off the engine while adding petrol.","vi":"Tắt máy trong lúc đổ xăng.","context":"An toàn"}
           ]
         },
         {
@@ -1140,9 +1140,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛽"
         ,
           examples: [
-            {"en":"Stop at the gas station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the gas station to work every day.","vi":"Tôi đi Trạm xăng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the gas station ride take?","vi":"Đi bằng Trạm xăng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"There is a gas station on the next corner.","vi":"Có một trạm xăng ở góc đường kế tiếp.","context":"Chỉ đường"},
+            {"en":"We bought cold water at the gas station.","vi":"Chúng tôi mua nước mát ở trạm xăng.","context":"Đi xa"},
+            {"en":"The gas station stays open all night.","vi":"Trạm xăng mở cửa suốt đêm.","context":"Buổi tối"}
           ]
         },
         {
@@ -1153,9 +1153,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⚙️"
         ,
           examples: [
-            {"en":"The engine started.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the engine to work every day.","vi":"Tôi đi Động cơ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the engine ride take?","vi":"Đi bằng Động cơ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Turn off the engine while waiting outside.","vi":"Tắt động cơ khi đang đợi bên ngoài.","context":"Lái xe"},
+            {"en":"The car engine made a strange noise today.","vi":"Hôm nay động cơ ô tô phát ra tiếng lạ.","context":"Sửa xe"},
+            {"en":"Change the oil to protect your engine.","vi":"Thay dầu định kỳ để bảo vệ động cơ.","context":"Bảo dưỡng"}
           ]
         },
         {
@@ -1166,9 +1166,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🎡"
         ,
           examples: [
-            {"en":"Four wheels.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the wheel to work every day.","vi":"Tôi đi Bánh xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the wheel ride take?","vi":"Đi bằng Bánh xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A bicycle has two round wheels.","vi":"Xe đạp có hai bánh xe tròn.","context":"Đời thường"},
+            {"en":"One suitcase wheel broke at the airport.","vi":"Một bánh xe vali bị hỏng ở sân bay.","context":"Sân bay"},
+            {"en":"The front wheel needs air right now.","vi":"Bánh xe trước cần bơm hơi ngay.","context":"Sửa xe"}
           ]
         },
         {
@@ -1179,9 +1179,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛞"
         ,
           examples: [
-            {"en":"Flat tire.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the tire to work every day.","vi":"Tôi đi Lốp xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the tire ride take?","vi":"Đi bằng Lốp xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Dad changed a flat tire on the roadside.","vi":"Bố thay chiếc lốp xe bị xẹp bên đường.","context":"Đi xa"},
+            {"en":"Check your bike tires before riding far.","vi":"Kiểm tra lốp xe đạp trước khi đi xa.","context":"An toàn"},
+            {"en":"New tires grip wet roads much better.","vi":"Lốp xe mới bám đường ướt tốt hơn nhiều.","context":"Trời mưa"}
           ]
         },
         {
@@ -1192,9 +1192,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛑"
         ,
           examples: [
-            {"en":"Hit the brake.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the brake to work every day.","vi":"Tôi đi Phanh đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the brake ride take?","vi":"Đi bằng Phanh mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Press the brake gently on wet roads.","vi":"Bóp phanh nhẹ khi đi trên đường ướt.","context":"An toàn"},
+            {"en":"The mechanic fixed my squeaky bike brake.","vi":"Thợ sửa xe đã sửa chiếc phanh xe đạp kêu cót két của tôi.","context":"Sửa xe"},
+            {"en":"Always test your brakes before going downhill.","vi":"Luôn thử phanh trước khi xuống dốc.","context":"Đạp xe"}
           ]
         },
         {
@@ -1205,9 +1205,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🎡"
         ,
           examples: [
-            {"en":"Hold the steering wheel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the steering wheel to work every day.","vi":"Tôi đi Vô lăng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the steering wheel ride take?","vi":"Đi bằng Vô lăng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Keep both hands on the steering wheel.","vi":"Giữ cả hai tay trên vô lăng.","context":"Lái xe"},
+            {"en":"She turned the steering wheel slowly to park.","vi":"Cô ấy xoay nhẹ vô lăng để đỗ xe.","context":"Bãi đỗ xe"},
+            {"en":"The car horn sits in the steering wheel.","vi":"Còi xe nằm trên vô lăng.","context":"Ô tô"}
           ]
         },
         {
@@ -1218,9 +1218,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "💺"
         ,
           examples: [
-            {"en":"Take a seat.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the seat to work every day.","vi":"Tôi đi Ghế ngồi đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the seat ride take?","vi":"Đi bằng Ghế ngồi mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Is this bus seat free right now?","vi":"Ghế ngồi xe buýt này hiện có trống không?","context":"Xe buýt"},
+            {"en":"Kids sit safely in the back seat.","vi":"Trẻ em ngồi an toàn ở ghế sau.","context":"Ô tô"},
+            {"en":"I booked a window seat on the train.","vi":"Tôi đặt một ghế ngồi cạnh cửa sổ trên tàu.","context":"Nhà ga"}
           ]
         },
         {
@@ -1231,9 +1231,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🎗️"
         ,
           examples: [
-            {"en":"Fasten your seatbelt.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the seatbelt to work every day.","vi":"Tôi đi Dây an toàn đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the seatbelt ride take?","vi":"Đi bằng Dây an toàn mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Fasten your seatbelt before the car moves.","vi":"Thắt dây an toàn trước khi xe chạy.","context":"An toàn"},
+            {"en":"The pilot turned on the seatbelt light.","vi":"Phi công bật đèn báo thắt dây an toàn.","context":"Chuyến bay"},
+            {"en":"My little son knows how to click his seatbelt.","vi":"Con trai nhỏ của tôi biết cách cài dây an toàn.","context":"Gia đình"}
           ]
         },
         {
@@ -1244,9 +1244,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⛑️"
         ,
           examples: [
-            {"en":"Wear a helmet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the helmet to work every day.","vi":"Tôi đi Mũ bảo hiểm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the helmet ride take?","vi":"Đi bằng Mũ bảo hiểm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Clip your helmet strap tightly under your chin.","vi":"Cài chặt dây mũ bảo hiểm dưới cằm.","context":"An toàn"},
+            {"en":"She hangs her white helmet on the mirror.","vi":"Cô ấy treo chiếc mũ bảo hiểm màu trắng lên gương xe.","context":"Đỗ xe"},
+            {"en":"Buy a light helmet that fits your child.","vi":"Mua chiếc mũ bảo hiểm nhẹ vừa đầu con bạn.","context":"Mua sắm"}
           ]
         },
         {
@@ -1257,9 +1257,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🆔"
         ,
           examples: [
-            {"en":"Driver's license.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the license to work every day.","vi":"Tôi đi Bằng lái đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the license ride take?","vi":"Đi bằng Bằng lái mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"He passed the test for his driver's license.","vi":"Anh ấy thi đỗ để lấy bằng lái xe.","context":"Thi cử"},
+            {"en":"Always carry your license when driving.","vi":"Luôn mang theo bằng lái khi lái xe.","context":"Luật lệ"},
+            {"en":"My sister got her motorbike license at eighteen.","vi":"Chị tôi thi lấy bằng lái xe máy năm mười tám tuổi.","context":"Gia đình"}
           ]
         },
         {
@@ -1270,9 +1270,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "👨"
         ,
           examples: [
-            {"en":"A safe driver.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the driver to work every day.","vi":"Tôi đi Tài xế đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the driver ride take?","vi":"Đi bằng Tài xế mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The bus driver greeted every morning passenger.","vi":"Tài xế xe buýt chào từng hành khách buổi sáng.","context":"Xe buýt"},
+            {"en":"Thank the taxi driver when you get out.","vi":"Cảm ơn tài xế taxi khi bạn xuống xe.","context":"Lịch sự"},
+            {"en":"A careful driver never speeds in rain.","vi":"Tài xế cẩn thận không bao giờ chạy nhanh khi trời mưa.","context":"An toàn"}
           ]
         },
         {
@@ -1283,9 +1283,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧑‍✈️"
         ,
           examples: [
-            {"en":"A skilled pilot.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the pilot to work every day.","vi":"Tôi đi Phi công đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the pilot ride take?","vi":"Đi bằng Phi công mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The pilot welcomed us over the cabin speaker.","vi":"Phi công chào đón chúng tôi qua loa trong khoang.","context":"Chuyến bay"},
+            {"en":"My cousin wants to become an airline pilot.","vi":"Anh họ tôi muốn trở thành phi công hàng không.","context":"Ước mơ"},
+            {"en":"Both pilots checked the map before takeoff.","vi":"Cả hai phi công kiểm tra bản đồ trước khi cất cánh.","context":"Sân bay"}
           ]
         },
         {
@@ -1296,9 +1296,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧑‍✈️"
         ,
           examples: [
-            {"en":"The ship captain.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the captain to work every day.","vi":"Tôi đi Thuyền trưởng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the captain ride take?","vi":"Đi bằng Thuyền trưởng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The ship captain stood on the upper deck.","vi":"Thuyền trưởng đứng ở boong trên của tàu.","context":"Biển cả"},
+            {"en":"Our boat captain knew every rock in the bay.","vi":"Thuyền trưởng của chúng tôi thuộc từng mỏm đá trong vịnh.","context":"Du lịch"},
+            {"en":"Listen to the captain if weather turns rough.","vi":"Nghe theo thuyền trưởng nếu thời tiết xấu đi.","context":"An toàn"}
           ]
         },
         {
@@ -1309,9 +1309,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧑‍🔧"
         ,
           examples: [
-            {"en":"A train conductor.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the conductor to work every day.","vi":"Tôi đi Người soát vé đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the conductor ride take?","vi":"Đi bằng Người soát vé mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The train conductor checked our tickets twice.","vi":"Người soát vé tàu kiểm tra vé của chúng tôi hai lần.","context":"Nhà ga"},
+            {"en":"Ask the bus conductor which stop is next.","vi":"Hỏi người soát vé xe buýt xem trạm tiếp theo là gì.","context":"Xe buýt"},
+            {"en":"The conductor smiled and helped us with bags.","vi":"Người soát vé mỉm cười và giúp chúng tôi xách túi.","context":"Đi lại"}
           ]
         },
         {
@@ -1322,9 +1322,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🎫"
         ,
           examples: [
-            {"en":"Your boarding pass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the boarding pass to work every day.","vi":"Tôi đi Thẻ lên máy bay đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the boarding pass ride take?","vi":"Đi bằng Thẻ lên máy bay mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Keep your boarding pass and passport together.","vi":"Giữ thẻ lên máy bay và hộ chiếu cùng nhau.","context":"Sân bay"},
+            {"en":"I saved my boarding pass on my phone.","vi":"Tôi lưu thẻ lên máy bay trên điện thoại.","context":"Công nghệ"},
+            {"en":"Your seat number is printed on the boarding pass.","vi":"Số ghế của bạn được in trên thẻ lên máy bay.","context":"Chuyến bay"}
           ]
         },
         {
@@ -1335,9 +1335,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧳"
         ,
           examples: [
-            {"en":"Check your luggage.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the luggage to work every day.","vi":"Tôi đi Hành lý đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the luggage ride take?","vi":"Đi bằng Hành lý mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Pack light luggage for a three-day trip.","vi":"Mang hành lý gọn nhẹ cho chuyến đi ba ngày.","context":"Chuẩn bị"},
+            {"en":"We waited ten minutes for our luggage.","vi":"Chúng tôi đợi mười phút để lấy hành lý.","context":"Sân bay"},
+            {"en":"Put a name tag on every piece of luggage.","vi":"Gắn thẻ tên lên từng kiện hành lý.","context":"An toàn"}
           ]
         },
         {
@@ -1348,9 +1348,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧳"
         ,
           examples: [
-            {"en":"A big suitcase.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the suitcase to work every day.","vi":"Tôi đi Vali đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the suitcase ride take?","vi":"Đi bằng Vali mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"She rolled her blue suitcase into the hotel.","vi":"Cô ấy kéo chiếc vali màu xanh vào khách sạn.","context":"Khách sạn"},
+            {"en":"My suitcase feels too heavy to lift alone.","vi":"Chiếc vali của tôi nặng quá, một mình nhấc không nổi.","context":"Sân bay"},
+            {"en":"Zip the suitcase tightly before leaving home.","vi":"Kéo khóa vali thật chặt trước khi rời nhà.","context":"Ở nhà"}
           ]
         },
         {
@@ -1361,9 +1361,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🎒"
         ,
           examples: [
-            {"en":"A travel backpack.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the backpack to work every day.","vi":"Tôi đi Ba lô đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the backpack ride take?","vi":"Đi bằng Ba lô mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"He carries books in a green backpack.","vi":"Cậu ấy đựng sách trong chiếc ba lô màu xanh lá.","context":"Đi học"},
+            {"en":"A small backpack fits under the plane seat.","vi":"Một chiếc ba lô nhỏ để vừa dưới ghế máy bay.","context":"Chuyến bay"},
+            {"en":"I packed water and snacks in my backpack.","vi":"Tôi bỏ nước và đồ ăn vặt vào ba lô.","context":"Dã ngoại"}
           ]
         },
         {
@@ -1374,9 +1374,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"A business trip.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the trip to work every day.","vi":"Tôi đi Chuyến đi đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the trip ride take?","vi":"Đi bằng Chuyến đi mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Have a safe trip back to Da Nang.","vi":"Chúc bạn có chuyến đi về Đà Nẵng an toàn.","context":"Tạm biệt"},
+            {"en":"Our boat trip lasted three hours.","vi":"Chuyến đi thuyền của chúng tôi kéo dài ba tiếng.","context":"Du lịch"},
+            {"en":"We planned a weekend trip to the hills.","vi":"Chúng tôi lên kế hoạch chuyến đi cuối tuần lên đồi.","context":"Cuối tuần"}
           ]
         },
         {
@@ -1387,9 +1387,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🗺️"
         ,
           examples: [
-            {"en":"A long journey.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the journey to work every day.","vi":"Tôi đi Cuộc hành trình đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the journey ride take?","vi":"Đi bằng Cuộc hành trình mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The train journey along the coast is lovely.","vi":"Cuộc hành trình bằng tàu dọc bờ biển thật đẹp.","context":"Du lịch"},
+            {"en":"Pack snacks for the six-hour bus journey.","vi":"Mang đồ ăn vặt cho cuộc hành trình sáu tiếng bằng xe buýt.","context":"Đi xa"},
+            {"en":"Our journey ended safely before dark.","vi":"Cuộc hành trình của chúng tôi kết thúc an toàn trước khi trời tối.","context":"Về nhà"}
           ]
         },
         {
@@ -1400,9 +1400,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"I love to travel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the travel to work every day.","vi":"Tôi đi Du lịch đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the travel ride take?","vi":"Đi bằng Du lịch mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"My grandparents love to travel by train.","vi":"Ông bà tôi thích đi du lịch bằng tàu hỏa.","context":"Gia đình"},
+            {"en":"Light clothes make summer travel much easier.","vi":"Quần áo nhẹ giúp việc du lịch mùa hè thoải mái hơn.","context":"Chuẩn bị"},
+            {"en":"She saves money each month to travel abroad.","vi":"Cô ấy tiết kiệm tiền mỗi tháng để đi du lịch nước ngoài.","context":"Kế hoạch"}
           ]
         },
         {
@@ -1413,9 +1413,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚌"
         ,
           examples: [
-            {"en":"A city tour.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the tour to work every day.","vi":"Tôi đi Tour du lịch đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the tour ride take?","vi":"Đi bằng Tour du lịch mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We joined a morning city tour by bus.","vi":"Chúng tôi tham gia một tour du lịch thành phố buổi sáng bằng xe buýt.","context":"Du lịch"},
+            {"en":"The tour includes lunch and boat tickets.","vi":"Tour du lịch bao gồm bữa trưa và vé thuyền.","context":"Đặt vé"},
+            {"en":"Our guide spoke clearly during the cave tour.","vi":"Hướng dẫn viên nói rõ ràng trong tour tham quan hang động.","context":"Tham quan"}
           ]
         },
         {
@@ -1426,9 +1426,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚶"
         ,
           examples: [
-            {"en":"Walk to school.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the walk to work every day.","vi":"Tôi đi Đi bộ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the walk ride take?","vi":"Đi bằng Đi bộ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"I walk ten minutes from home to school.","vi":"Tôi đi bộ mười phút từ nhà đến trường.","context":"Đi học"},
+            {"en":"Let's walk instead of taking a short taxi.","vi":"Đi bộ đi thay vì gọi taxi đoạn ngắn.","context":"Đường phố"},
+            {"en":"They walked around the lake after dinner.","vi":"Họ đi bộ quanh hồ sau bữa tối.","context":"Buổi tối"}
           ]
         },
         {
@@ -1439,9 +1439,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🏃"
         ,
           examples: [
-            {"en":"Run fast.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the run to work every day.","vi":"Tôi đi Chạy đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the run ride take?","vi":"Đi bằng Chạy mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We had to run to catch the ferry.","vi":"Chúng tôi phải chạy để kịp chuyến phà.","context":"Bến phà"},
+            {"en":"Do not run across a busy road.","vi":"Đừng chạy qua con đường đông xe.","context":"An toàn"},
+            {"en":"He ran back home to get his umbrella.","vi":"Cậu ấy chạy về nhà lấy ô.","context":"Trời mưa"}
           ]
         },
         {
@@ -1452,9 +1452,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "💨"
         ,
           examples: [
-            {"en":"High speed.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the speed to work every day.","vi":"Tôi đi Tốc độ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the speed ride take?","vi":"Đi bằng Tốc độ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Lower your speed on rainy roads.","vi":"Giảm tốc độ khi đi trên đường mưa.","context":"An toàn"},
+            {"en":"This new train runs at a high speed.","vi":"Đoàn tàu mới này chạy với tốc độ cao.","context":"Nhà ga"},
+            {"en":"Watch your speed when passing a school.","vi":"Chú ý tốc độ khi đi qua trường học.","context":"Lái xe"}
           ]
         },
         {
@@ -1465,9 +1465,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"A long distance.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the distance to work every day.","vi":"Tôi đi Khoảng cách đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the distance ride take?","vi":"Đi bằng Khoảng cách mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The distance from my house to work is five kilometers.","vi":"Khoảng cách từ nhà tôi đến chỗ làm là năm ki-lô-mét.","context":"Đi làm"},
+            {"en":"Keep a safe distance behind large trucks.","vi":"Giữ khoảng cách an toàn phía sau xe tải lớn.","context":"An toàn"},
+            {"en":"Walking that short distance takes ten minutes.","vi":"Đi bộ quãng khoảng cách ngắn đó mất mười phút.","context":"Đi bộ"}
           ]
         },
         {
@@ -1478,9 +1478,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧭"
         ,
           examples: [
-            {"en":"Which direction?","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the direction to work every day.","vi":"Tôi đi Hướng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the direction ride take?","vi":"Đi bằng Hướng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Which direction is the central market from here?","vi":"Chợ trung tâm nằm theo hướng nào từ đây?","context":"Hỏi đường"},
+            {"en":"Follow the sign pointing in the north direction.","vi":"Đi theo biển báo chỉ về hướng bắc.","context":"Du lịch"},
+            {"en":"The wind blew in the opposite direction today.","vi":"Hôm nay gió thổi theo hướng ngược lại.","context":"Thời tiết"}
           ]
         },
         {
@@ -1491,9 +1491,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🗺️"
         ,
           examples: [
-            {"en":"Read the map.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the map to work every day.","vi":"Tôi đi Bản đồ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the map ride take?","vi":"Đi bằng Bản đồ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Check the bus map at the stop.","vi":"Xem bản đồ xe buýt ở trạm dừng.","context":"Xe buýt"},
+            {"en":"She folded the paper map into her bag.","vi":"Cô ấy gấp bản đồ giấy bỏ vào túi.","context":"Du lịch"},
+            {"en":"This map marks every bridge in the city.","vi":"Bản đồ này đánh dấu mọi cây cầu trong thành phố.","context":"Thành phố"}
           ]
         },
         {
@@ -1504,9 +1504,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "📡"
         ,
           examples: [
-            {"en":"Use the GPS.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the gps to work every day.","vi":"Tôi đi Định vị đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the gps ride take?","vi":"Đi bằng Định vị mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Turn on GPS before driving to a new place.","vi":"Bật định vị trước khi lái xe đến nơi mới.","context":"Lái xe"},
+            {"en":"The phone GPS showed a traffic jam ahead.","vi":"Định vị trên điện thoại báo có tắc đường phía trước.","context":"Giao thông"},
+            {"en":"Our delivery driver uses GPS to find houses.","vi":"Người giao hàng dùng định vị để tìm nhà.","context":"Giao hàng"}
           ]
         },
         {
@@ -1517,9 +1517,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧭"
         ,
           examples: [
-            {"en":"A magnetic compass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the compass to work every day.","vi":"Tôi đi La bàn đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the compass ride take?","vi":"Đi bằng La bàn mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A compass needle always points north.","vi":"Kim la bàn luôn chỉ về hướng bắc.","context":"Khoa học"},
+            {"en":"Hikers pack a small compass in the hills.","vi":"Người leo núi mang theo một chiếc la bàn nhỏ.","context":"Dã ngoại"},
+            {"en":"My phone has a simple compass app.","vi":"Điện thoại của tôi có một ứng dụng la bàn đơn giản.","context":"Công nghệ"}
           ]
         },
         {
@@ -1530,9 +1530,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⬆️"
         ,
           examples: [
-            {"en":"Go north.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the north to work every day.","vi":"Tôi đi Hướng Bắc đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the north ride take?","vi":"Đi bằng Hướng Bắc mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Hanoi is in the north of Vietnam.","vi":"Hà Nội nằm ở phía bắc Việt Nam.","context":"Địa lý"},
+            {"en":"Take the north road to reach the mountains.","vi":"Đi theo đường hướng bắc để lên núi.","context":"Chỉ đường"},
+            {"en":"Cold wind blows from the north in winter.","vi":"Gió lạnh thổi từ hướng bắc vào mùa đông.","context":"Thời tiết"}
           ]
         },
         {
@@ -1543,9 +1543,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⬇️"
         ,
           examples: [
-            {"en":"Travel south.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the south to work every day.","vi":"Tôi đi Hướng Nam đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the south ride take?","vi":"Đi bằng Hướng Nam mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We flew south for warm beach weather.","vi":"Chúng tôi bay về hướng nam để đón nắng biển ấm.","context":"Du lịch"},
+            {"en":"Birds fly south before winter arrives.","vi":"Chim bay về hướng nam trước khi mùa đông đến.","context":"Thiên nhiên"},
+            {"en":"The bus stop is on the south side.","vi":"Trạm xe buýt nằm ở phía nam.","context":"Chỉ đường"}
           ]
         },
         {
@@ -1556,9 +1556,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "➡️"
         ,
           examples: [
-            {"en":"Face east.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the east to work every day.","vi":"Tôi đi Hướng Đông đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the east ride take?","vi":"Đi bằng Hướng Đông mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The sun rises in the east every morning.","vi":"Mặt trời mọc ở hướng đông mỗi sáng.","context":"Buổi sáng"},
+            {"en":"Walk east for two blocks to the river.","vi":"Đi bộ về hướng đông hai dãy nhà là tới sông.","context":"Chỉ đường"},
+            {"en":"Our bedroom window faces east.","vi":"Cửa sổ phòng ngủ nhà tôi quay về hướng đông.","context":"Ở nhà"}
           ]
         },
         {
@@ -1569,9 +1569,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⬅️"
         ,
           examples: [
-            {"en":"West coast.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the west to work every day.","vi":"Tôi đi Hướng Tây đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the west ride take?","vi":"Đi bằng Hướng Tây mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The sun sets in the west over the sea.","vi":"Mặt trời lặn ở hướng tây trên mặt biển.","context":"Buổi chiều"},
+            {"en":"Drive west until you see the gas station.","vi":"Lái xe về hướng tây cho đến khi thấy trạm xăng.","context":"Chỉ đường"},
+            {"en":"West Lake is a popular place in Hanoi.","vi":"Hồ Tây là một địa điểm quen thuộc ở Hà Nội.","context":"Thành phố"}
           ]
         },
         {
@@ -1582,9 +1582,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "💨"
         ,
           examples: [
-            {"en":"A fast car.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the fast to work every day.","vi":"Tôi đi Nhanh đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the fast ride take?","vi":"Đi bằng Nhanh mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The new express train is clean and fast.","vi":"Đoàn tàu nhanh mới sạch sẽ và chạy nhanh.","context":"Nhà ga"},
+            {"en":"Do not ride too fast on wet streets.","vi":"Đừng đi xe quá nhanh trên đường ướt.","context":"An toàn"},
+            {"en":"Taking the metro is fast during morning hours.","vi":"Đi tàu điện ngầm nhanh vào buổi sáng.","context":"Đi làm"}
           ]
         },
         {
@@ -1595,9 +1595,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🐢"
         ,
           examples: [
-            {"en":"A slow bus.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the slow to work every day.","vi":"Tôi đi Chậm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the slow ride take?","vi":"Đi bằng Chậm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Buses are slow when streets are full.","vi":"Xe buýt đi chậm khi đường đông xe.","context":"Giao thông"},
+            {"en":"Keep a slow pace near the school gate.","vi":"Đi tốc độ chậm gần cổng trường.","context":"Ở trường"},
+            {"en":"The old ferry is slow, yet relaxing.","vi":"Chuyến phà cũ đi chậm nhưng thư giãn.","context":"Bến phà"}
           ]
         },
         {
@@ -1608,9 +1608,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚶"
         ,
           examples: [
-            {"en":"Pedestrian crossing.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the pedestrian to work every day.","vi":"Tôi đi Người đi bộ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the pedestrian ride take?","vi":"Đi bằng Người đi bộ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Drivers must yield to pedestrians at crosswalks.","vi":"Tài xế phải nhường người đi bộ tại vạch sang đường.","context":"Luật lệ"},
+            {"en":"That old town street is for pedestrians only.","vi":"Con phố cổ đó chỉ dành cho người đi bộ.","context":"Du lịch"},
+            {"en":"A bridge helps pedestrians cross the wide road.","vi":"Cây cầu giúp người đi bộ qua con đường rộng.","context":"An toàn"}
           ]
         },
         {
@@ -1621,9 +1621,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⏰"
         ,
           examples: [
-            {"en":"Avoid rush hour.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the rush hour to work every day.","vi":"Tôi đi Giờ cao điểm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the rush hour ride take?","vi":"Đi bằng Giờ cao điểm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Avoid the main bridge during evening rush hour.","vi":"Tránh đi qua cây cầu chính vào giờ cao điểm buổi tối.","context":"Giao thông"},
+            {"en":"Trains get crowded during morning rush hour.","vi":"Tàu đông người vào giờ cao điểm buổi sáng.","context":"Đi làm"},
+            {"en":"Rush hour usually starts around five o'clock.","vi":"Giờ cao điểm thường bắt đầu khoảng năm giờ.","context":"Thành phố"}
           ]
         },
         {
@@ -1634,9 +1634,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "💵"
         ,
           examples: [
-            {"en":"Bus fare.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the fare to work every day.","vi":"Tôi đi Giá vé đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the fare ride take?","vi":"Đi bằng Giá vé mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The bus fare is seven thousand dong.","vi":"Giá vé xe buýt là bảy nghìn đồng.","context":"Xe buýt"},
+            {"en":"Students pay half fare on city trains.","vi":"Học sinh trả nửa giá vé trên tàu nội đô.","context":"Đi học"},
+            {"en":"Check the taxi fare before starting the ride.","vi":"Kiểm tra giá vé taxi trước khi lên xe.","context":"Đi lại"}
           ]
         },
         {
@@ -1647,9 +1647,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "💰"
         ,
           examples: [
-            {"en":"Pay the toll.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the toll to work every day.","vi":"Tôi đi Phí đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the toll ride take?","vi":"Đi bằng Phí đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We paid a highway toll at the gate.","vi":"Chúng tôi trả phí đường cao tốc ở trạm thu phí.","context":"Đi xa"},
+            {"en":"Automatic cards make paying road tolls faster.","vi":"Thẻ tự động giúp trả phí đường nhanh hơn.","context":"Giao thông"},
+            {"en":"Small bikes do not pay a bridge toll here.","vi":"Ở đây xe đạp không phải trả phí qua cầu.","context":"Đường phố"}
           ]
         },
         {
@@ -1660,9 +1660,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"Busy expressway.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the expressway to work every day.","vi":"Tôi đi Đường cao tốc đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the expressway ride take?","vi":"Đi bằng Đường cao tốc mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The expressway links Hanoi and Hai Phong smoothly.","vi":"Đường cao tốc nối Hà Nội và Hải Phòng thuận tiện.","context":"Đi xa"},
+            {"en":"Bicycles are not allowed on the expressway.","vi":"Xe đạp không được đi vào đường cao tốc.","context":"Luật lệ"},
+            {"en":"We drove two hours along the expressway.","vi":"Chúng tôi lái xe hai tiếng dọc đường cao tốc.","context":"Du lịch"}
           ]
         },
         {
@@ -1673,9 +1673,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🌉"
         ,
           examples: [
-            {"en":"Walk the overpass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the overpass to work every day.","vi":"Tôi đi Cầu vượt đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the overpass ride take?","vi":"Đi bằng Cầu vượt mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Cars take the overpass to skip the intersection.","vi":"Ô tô đi lên cầu vượt để tránh ngã tư.","context":"Giao thông"},
+            {"en":"Students use the walking overpass near school.","vi":"Học sinh dùng cầu vượt đi bộ gần trường.","context":"Ở trường"},
+            {"en":"Traffic flows faster under the new overpass.","vi":"Xe cộ đi nhanh hơn bên dưới cây cầu vượt mới.","context":"Thành phố"}
           ]
         },
         {
@@ -1686,9 +1686,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚇"
         ,
           examples: [
-            {"en":"Use the underpass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the underpass to work every day.","vi":"Tôi đi Hầm chui đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the underpass ride take?","vi":"Đi bằng Hầm chui mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Walk through the clean underpass to cross safely.","vi":"Đi qua hầm chui sạch sẽ để sang đường an toàn.","context":"An toàn"},
+            {"en":"The car underpass stays cool in summer.","vi":"Hầm chui ô tô mát mẻ vào mùa hè.","context":"Giao thông"},
+            {"en":"Lights stay on all day inside the underpass.","vi":"Đèn bật suốt ngày bên trong hầm chui.","context":"Thành phố"}
           ]
         },
         {
@@ -1699,9 +1699,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🔁"
         ,
           examples: [
-            {"en":"Take a detour.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the detour to work every day.","vi":"Tôi đi Đường vòng đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the detour ride take?","vi":"Đi bằng Đường vòng mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Road repair forced us to take a detour.","vi":"Sửa đường buộc chúng tôi phải đi đường vòng.","context":"Giao thông"},
+            {"en":"Follow the yellow arrow for the detour.","vi":"Đi theo mũi tên màu vàng cho tuyến đường vòng.","context":"Chỉ đường"},
+            {"en":"The detour added ten minutes to our trip.","vi":"Đường vòng làm chuyến đi của chúng tôi thêm mười phút.","context":"Đi làm"}
           ]
         },
         {
@@ -1712,9 +1712,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "➡️"
         ,
           examples: [
-            {"en":"Know a shortcut.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the shortcut to work every day.","vi":"Tôi đi Đường tắt đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the shortcut ride take?","vi":"Đi bằng Đường tắt mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"I know a quiet shortcut to the market.","vi":"Tôi biết một đường tắt yên tĩnh ra chợ.","context":"Đi chợ"},
+            {"en":"That alley is a handy shortcut on foot.","vi":"Con ngõ đó là đường tắt tiện lợi khi đi bộ.","context":"Khu phố"},
+            {"en":"Our shortcut saved us five minutes today.","vi":"Hôm nay đường tắt giúp chúng tôi tiết kiệm năm phút.","context":"Đi học"}
           ]
         },
         {
@@ -1725,9 +1725,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "↗️"
         ,
           examples: [
-            {"en":"One-way street.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the one-way to work every day.","vi":"Tôi đi Một chiều đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the one-way ride take?","vi":"Đi bằng Một chiều mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Watch out; this is a one-way street.","vi":"Cẩn thận, đây là đường một chiều.","context":"Giao thông"},
+            {"en":"Cars only move north on a one-way road.","vi":"Ô tô chỉ chạy hướng bắc trên đường một chiều.","context":"Luật lệ"},
+            {"en":"I bought a one-way train ticket to Hue.","vi":"Tôi mua vé tàu một chiều đi Huế.","context":"Nhà ga"}
           ]
         },
         {
@@ -1738,9 +1738,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "↔️"
         ,
           examples: [
-            {"en":"Two-way traffic.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the two-way to work every day.","vi":"Tôi đi Hai chiều đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the two-way ride take?","vi":"Đi bằng Hai chiều mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Most village roads are narrow two-way streets.","vi":"Phần lớn đường làng là đường hai chiều hẹp.","context":"Làng quê"},
+            {"en":"Keep right when driving on a two-way road.","vi":"Đi bên phải khi lái xe trên đường hai chiều.","context":"Lái xe"},
+            {"en":"The city turned our lane into a two-way street.","vi":"Thành phố đổi con đường nhà tôi thành đường hai chiều.","context":"Khu phố"}
           ]
         },
         {
@@ -1751,9 +1751,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"Roadside stand.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the roadside to work every day.","vi":"Tôi đi Bên đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the roadside ride take?","vi":"Đi bằng Bên đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"We bought fresh coconuts at a roadside stall.","vi":"Chúng tôi mua dừa tươi ở một quầy bên đường.","context":"Du lịch"},
+            {"en":"Stop on the roadside if you feel sleepy.","vi":"Dừng lại bên đường nếu bạn thấy buồn ngủ.","context":"An toàn"},
+            {"en":"Wild yellow flowers grew along the roadside.","vi":"Hoa dại màu vàng mọc dọc bên đường.","context":"Nông thôn"}
           ]
         },
         {
@@ -1764,9 +1764,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"Park by the curb.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the curb to work every day.","vi":"Tôi đi Lề đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the curb ride take?","vi":"Đi bằng Lề đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Wait behind the curb until the bus stops.","vi":"Đợi phía sau lề đường cho đến khi xe buýt dừng.","context":"Trạm xe"},
+            {"en":"Do not park too far from the curb.","vi":"Đừng đỗ xe quá xa lề đường.","context":"Đỗ xe"},
+            {"en":"Step carefully down from the high curb.","vi":"Bước cẩn thận xuống khỏi lề đường cao.","context":"An toàn"}
           ]
         },
         {
@@ -1777,9 +1777,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚸"
         ,
           examples: [
-            {"en":"Road median.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the median to work every day.","vi":"Tôi đi Dải phân cách đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the median ride take?","vi":"Đi bằng Dải phân cách mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Green bushes grow along the road median.","vi":"Cây xanh trồng dọc theo dải phân cách giữa đường.","context":"Đường phố"},
+            {"en":"The concrete median separates both traffic lanes.","vi":"Dải phân cách bê tông chia tách hai làn xe.","context":"Giao thông"},
+            {"en":"Do not climb over the street median.","vi":"Đừng trèo qua dải phân cách đường.","context":"An toàn"}
           ]
         },
         {
@@ -1790,9 +1790,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"Pull over to the shoulder.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the shoulder to work every day.","vi":"Tôi đi Vai đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the shoulder ride take?","vi":"Đi bằng Vai đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Pull onto the highway shoulder if your car stops.","vi":"Táp vào vai đường cao tốc nếu xe của bạn hỏng.","context":"An toàn"},
+            {"en":"Do not drive on the emergency shoulder.","vi":"Đừng lái xe vào làn vai đường khẩn cấp.","context":"Luật lệ"},
+            {"en":"He fixed his flat tire on the road shoulder.","vi":"Anh ấy thay lốp xẹp ngay trên vai đường.","context":"Đi xa"}
           ]
         },
         {
@@ -1803,9 +1803,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🔧"
         ,
           examples: [
-            {"en":"Car breakdown.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the breakdown to work every day.","vi":"Tôi đi Hỏng xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the breakdown ride take?","vi":"Đi bằng Hỏng xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A sudden car breakdown made us late.","vi":"Sự cố hỏng xe đột ngột làm chúng tôi đến muộn.","context":"Đi xa"},
+            {"en":"Call for help right away after a breakdown.","vi":"Gọi hỗ trợ ngay sau khi bị hỏng xe.","context":"Khẩn cấp"},
+            {"en":"Regular oil checks help prevent a breakdown.","vi":"Kiểm tra dầu định kỳ giúp tránh hỏng xe.","context":"Bảo dưỡng"}
           ]
         },
         {
@@ -1816,9 +1816,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚛"
         ,
           examples: [
-            {"en":"Call a tow truck.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the tow truck to work every day.","vi":"Tôi đi Xe kéo đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the tow truck ride take?","vi":"Đi bằng Xe kéo mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"A yellow tow truck pulled the broken car away.","vi":"Một chiếc xe kéo màu vàng kéo chiếc ô tô hỏng đi.","context":"Đường phố"},
+            {"en":"We waited thirty minutes for the tow truck.","vi":"Chúng tôi đợi ba mươi phút để xe kéo tới.","context":"Khẩn cấp"},
+            {"en":"The tow truck brought our van to the garage.","vi":"Xe kéo đưa xe tải nhỏ của chúng tôi tới gara.","context":"Sửa xe"}
           ]
         },
         {
@@ -1829,9 +1829,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧑‍🔧"
         ,
           examples: [
-            {"en":"Car mechanic.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the mechanic to work every day.","vi":"Tôi đi Thợ máy đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the mechanic ride take?","vi":"Đi bằng Thợ máy mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Our local mechanic fixed my bike in ten minutes.","vi":"Thợ máy gần nhà sửa xe đạp cho tôi trong mười phút.","context":"Sửa xe"},
+            {"en":"Ask the mechanic to check the front brakes.","vi":"Nhờ thợ máy kiểm tra phanh trước.","context":"Bảo dưỡng"},
+            {"en":"My uncle works as a car mechanic.","vi":"Chú tôi làm nghề thợ máy ô tô.","context":"Gia đình"}
           ]
         },
         {
@@ -1842,9 +1842,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🔧"
         ,
           examples: [
-            {"en":"Car repair shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the repair to work every day.","vi":"Tôi đi Sửa chữa đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the repair ride take?","vi":"Đi bằng Sửa chữa mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The bike repair cost only fifty thousand dong.","vi":"Tiền sửa chữa xe đạp chỉ hết năm mươi nghìn đồng.","context":"Sửa xe"},
+            {"en":"Workers will repair the bridge this weekend.","vi":"Cuối tuần này công nhân sẽ sửa chữa cây cầu.","context":"Tin tức"},
+            {"en":"My scooter is in the shop for repair.","vi":"Xe tay ga của tôi đang ở tiệm để sửa chữa.","context":"Đi làm"}
           ]
         },
         {
@@ -1855,9 +1855,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "📄"
         ,
           examples: [
-            {"en":"Car insurance.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the insurance to work every day.","vi":"Tôi đi Bảo hiểm đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the insurance ride take?","vi":"Đi bằng Bảo hiểm mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Every motorbike needs valid road insurance.","vi":"Mỗi chiếc xe máy đều cần bảo hiểm giao thông còn hạn.","context":"Luật lệ"},
+            {"en":"Keep your insurance card under the seat.","vi":"Giữ thẻ bảo hiểm dưới yên xe.","context":"An toàn"},
+            {"en":"Car insurance helps pay after an accident.","vi":"Bảo hiểm ô tô giúp chi trả sau tai nạn.","context":"Tài chính"}
           ]
         },
         {
@@ -1868,9 +1868,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "📄"
         ,
           examples: [
-            {"en":"Vehicle registration.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the registration to work every day.","vi":"Tôi đi Đăng ký đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the registration ride take?","vi":"Đi bằng Đăng ký mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Bring your bike registration when riding far.","vi":"Mang theo giấy đăng ký xe khi đi xa.","context":"Luật lệ"},
+            {"en":"He finished his new car registration today.","vi":"Hôm nay anh ấy hoàn thành đăng ký chiếc ô tô mới.","context":"Thủ tục"},
+            {"en":"Check the date on your vehicle registration.","vi":"Kiểm tra ngày trên giấy đăng ký xe.","context":"Giấy tờ"}
           ]
         },
         {
@@ -1881,9 +1881,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"License plate.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the plate to work every day.","vi":"Tôi đi Biển số đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the plate ride take?","vi":"Đi bằng Biển số mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Clean mud off your motorbike license plate.","vi":"Lau sạch bùn dính trên biển số xe máy.","context":"Rửa xe"},
+            {"en":"Each province has its own plate number.","vi":"Mỗi tỉnh có mã biển số riêng.","context":"Địa lý"},
+            {"en":"The security guard wrote down our car plate.","vi":"Bảo vệ ghi lại biển số ô tô của chúng tôi.","context":"Bãi đỗ xe"}
           ]
         },
         {
@@ -1894,9 +1894,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⏱️"
         ,
           examples: [
-            {"en":"Check the speedometer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the speedometer to work every day.","vi":"Tôi đi Đồng hồ tốc độ đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the speedometer ride take?","vi":"Đi bằng Đồng hồ tốc độ mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Glance at the speedometer to check your speed.","vi":"Liếc nhìn đồng hồ tốc độ để kiểm tra tốc độ.","context":"Lái xe"},
+            {"en":"My old bike speedometer stopped moving today.","vi":"Hôm nay đồng hồ tốc độ xe cũ của tôi ngừng chạy.","context":"Sửa xe"},
+            {"en":"The speedometer showed sixty kilometers an hour.","vi":"Đồng hồ tốc độ chỉ sáu mươi ki-lô-mét một giờ.","context":"Đi xa"}
           ]
         },
         {
@@ -1907,9 +1907,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"High odometer reading.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the odometer to work every day.","vi":"Tôi đi Đồng hồ quãng đường đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the odometer ride take?","vi":"Đi bằng Đồng hồ quãng đường mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The car odometer shows fifty thousand kilometers.","vi":"Đồng hồ quãng đường ô tô chỉ năm mươi nghìn ki-lô-mét.","context":"Ô tô"},
+            {"en":"Check the odometer before buying a used bike.","vi":"Xem đồng hồ quãng đường trước khi mua xe cũ.","context":"Mua sắm"},
+            {"en":"Our mechanic writes down the odometer number.","vi":"Thợ máy ghi lại số trên đồng hồ quãng đường.","context":"Bảo dưỡng"}
           ]
         },
         {
@@ -1920,9 +1920,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⚙️"
         ,
           examples: [
-            {"en":"Shift gear.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the gear to work every day.","vi":"Tôi đi Số (xe) đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the gear ride take?","vi":"Đi bằng Số (xe) mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Shift to first gear when climbing a steep hill.","vi":"Về số một khi leo dốc cao.","context":"Lái xe"},
+            {"en":"My bicycle has six gears for hills.","vi":"Xe đạp của tôi có sáu số để đi đường dốc.","context":"Đạp xe"},
+            {"en":"Put the car in reverse gear slowly.","vi":"Cài số lùi ô tô từ từ.","context":"Bãi đỗ xe"}
           ]
         },
         {
@@ -1933,9 +1933,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⚙️"
         ,
           examples: [
-            {"en":"Press the clutch.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the clutch to work every day.","vi":"Tôi đi Ly hợp đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the clutch ride take?","vi":"Đi bằng Ly hợp mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Press the clutch before changing car gears.","vi":"Đạp ly hợp trước khi chuyển số ô tô.","context":"Lái xe"},
+            {"en":"Automatic cars do not have a clutch pedal.","vi":"Ô tô số tự động không có bàn đạp ly hợp.","context":"Ô tô"},
+            {"en":"Release the clutch smoothly so the engine runs.","vi":"Nhả ly hợp nhẹ nhàng để động cơ chạy êm.","context":"Học lái"}
           ]
         },
         {
@@ -1946,9 +1946,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "📢"
         ,
           examples: [
-            {"en":"Honk the horn.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the horn to work every day.","vi":"Tôi đi Còi xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the horn ride take?","vi":"Đi bằng Còi xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Use your horn lightly only when needed.","vi":"Chỉ bấm còi xe nhẹ khi cần thiết.","context":"Lịch sự"},
+            {"en":"The driver tapped the horn at the blind turn.","vi":"Tài xế bấm còi xe ở khúc cua khuất tầm nhìn.","context":"An toàn"},
+            {"en":"Loud horns make street traffic noisy.","vi":"Tiếng còi xe to làm đường phố ồn ào.","context":"Thành phố"}
           ]
         },
         {
@@ -1959,9 +1959,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Clean the windshield.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the windshield to work every day.","vi":"Tôi đi Kính chắn gió đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the windshield ride take?","vi":"Đi bằng Kính chắn gió mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Clean dust off the front windshield before driving.","vi":"Lau sạch bụi trên kính chắn gió trước khi lái.","context":"Chuẩn bị"},
+            {"en":"Heavy rain hit the car windshield loudly.","vi":"Mưa lớn đập mạnh vào kính chắn gió ô tô.","context":"Trời mưa"},
+            {"en":"A small stone cracked the bus windshield.","vi":"Một viên đá nhỏ làm nứt kính chắn gió xe buýt.","context":"Đi xa"}
           ]
         },
         {
@@ -1972,9 +1972,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "💧"
         ,
           examples: [
-            {"en":"Windshield wiper.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the wiper to work every day.","vi":"Tôi đi Gạt nước đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the wiper ride take?","vi":"Đi bằng Gạt nước mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Turn on the wipers when rain starts.","vi":"Bật gạt nước khi trời bắt đầu mưa.","context":"Trời mưa"},
+            {"en":"We bought new rubber blades for the wipers.","vi":"Chúng tôi mua lưỡi cao su mới cho cần gạt nước.","context":"Bảo dưỡng"},
+            {"en":"Clean wipers keep the glass clear at night.","vi":"Gạt nước sạch giữ mặt kính rõ vào ban đêm.","context":"An toàn"}
           ]
         },
         {
@@ -1985,9 +1985,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Open the trunk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the trunk to work every day.","vi":"Tôi đi Cốp xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the trunk ride take?","vi":"Đi bằng Cốp xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Put the two big bags in the car trunk.","vi":"Bỏ hai chiếc túi lớn vào cốp xe ô tô.","context":"Du lịch"},
+            {"en":"Dad keeps a spare tire inside the trunk.","vi":"Bố để một chiếc lốp dự phòng trong cốp xe.","context":"Chuẩn bị"},
+            {"en":"Close the trunk lid until it clicks.","vi":"Đóng nắp cốp xe cho đến khi kêu tách.","context":"Bãi đỗ xe"}
           ]
         },
         {
@@ -1998,9 +1998,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Open the hood.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the hood to work every day.","vi":"Tôi đi Nắp capo đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the hood ride take?","vi":"Đi bằng Nắp capo mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The mechanic lifted the car hood to check oil.","vi":"Thợ máy mở nắp capo ô tô để kiểm tra dầu.","context":"Sửa xe"},
+            {"en":"Do not touch the hot hood after driving.","vi":"Đừng chạm vào nắp capo nóng sau khi chạy xe.","context":"An toàn"},
+            {"en":"Wait until the hood locks shut.","vi":"Đợi cho đến khi nắp capo khóa chặt.","context":"Ô tô"}
           ]
         },
         {
@@ -2011,9 +2011,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Front bumper.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the bumper to work every day.","vi":"Tôi đi Cản xe đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the bumper ride take?","vi":"Đi bằng Cản xe mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"The rear bumper got a small scratch today.","vi":"Hôm nay cản xe phía sau bị một vết xước nhỏ.","context":"Bãi đỗ xe"},
+            {"en":"Plastic bumpers protect the car at low speed.","vi":"Cản xe bằng nhựa bảo vệ ô tô khi đi chậm.","context":"Ô tô"},
+            {"en":"He washed mud off the front bumper.","vi":"Anh ấy rửa sạch bùn trên cản xe phía trước.","context":"Rửa xe"}
           ]
         },
         {
@@ -2024,9 +2024,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🪞"
         ,
           examples: [
-            {"en":"Side mirror.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the mirror to work every day.","vi":"Tôi đi Gương đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the mirror ride take?","vi":"Đi bằng Gương mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Check your side mirror before opening the door.","vi":"Nhìn gương bên hông trước khi mở cửa xe.","context":"An toàn"},
+            {"en":"Adjust the car mirror so you see clearly.","vi":"Chỉnh gương xe để bạn nhìn rõ phía sau.","context":"Lái xe"},
+            {"en":"Every motorbike needs two working mirrors.","vi":"Mỗi xe máy cần hai chiếc gương hoạt động tốt.","context":"Luật lệ"}
           ]
         },
         {
@@ -2037,9 +2037,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "💡"
         ,
           examples: [
-            {"en":"Turn on headlights.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I take the headlight to work every day.","vi":"Tôi đi Đèn pha đến chỗ làm mỗi ngày.","context":"🚦 Đi làm"},
-            {"en":"How long does the headlight ride take?","vi":"Đi bằng Đèn pha mất bao lâu?","context":"⏰ Hỏi giờ"}
+            {"en":"Turn on your headlights before sunset.","vi":"Bật đèn pha trước khi mặt trời lặn.","context":"Buổi tối"},
+            {"en":"One front headlight burned out last night.","vi":"Tối qua một bên đèn pha trước bị cháy bóng.","context":"Sửa xe"},
+            {"en":"Lower bright headlights when meeting other cars.","vi":"Hạ đèn pha sáng khi gặp xe đi ngược chiều.","context":"Lịch sự"}
           ]
         }
       ]

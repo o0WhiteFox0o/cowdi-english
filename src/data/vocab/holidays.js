@@ -24,9 +24,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Christ + mas → ngày của Chúa → Giáng sinh 🎄"
         ,
           examples: [
-            {"en":"We decorate the tree at Christmas.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate christmas every year with family.","vi":"Chúng tôi tổ chức Giáng sinh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy christmas to you and your family!","vi":"Chúc bạn và gia đình Giáng sinh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Christmas comes on December twenty-fifth.","vi":"Giáng sinh đến vào ngày hai mươi lăm tháng Mười hai.","context":"Lịch lễ"},
+            {"en":"Our street hangs bright lights before Christmas.","vi":"Phố chúng tôi treo đèn sáng trước dịp lễ Noel.","context":"Khu phố"},
+            {"en":"Kids love opening gifts on Christmas morning.","vi":"Trẻ em thích mở quà vào sáng Noel.","context":"Gia đình"}
           ]
         },
         {
@@ -38,9 +38,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "New (mới) + Year (năm) → Năm mới 🎆"
         ,
           examples: [
-            {"en":"Happy New Year to everyone!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate new year every year with family.","vi":"Chúng tôi tổ chức Năm mới hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy new year to you and your family!","vi":"Chúc bạn và gia đình Năm mới vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"New Year starts with family visits.","vi":"Năm mới bắt đầu bằng những chuyến thăm gia đình.","context":"Gia đình"},
+            {"en":"We clean the house before New Year.","vi":"Chúng tôi dọn nhà trước khi sang năm mới.","context":"Ở nhà"},
+            {"en":"My aunt sends cards for the New Year.","vi":"Dì tôi gửi thiệp chúc mừng năm mới.","context":"Thư từ"}
           ]
         },
         {
@@ -52,9 +52,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Hallow + een → Lễ hội ma 🎃"
         ,
           examples: [
-            {"en":"Children wear costumes on Halloween.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate halloween every year with family.","vi":"Chúng tôi tổ chức Lễ Halloween hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy halloween to you and your family!","vi":"Chúc bạn và gia đình Lễ Halloween vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Halloween is on the last night of October.","vi":"Lễ Halloween diễn ra vào đêm cuối tháng Mười.","context":"Lịch lễ"},
+            {"en":"The shop sells orange hats for Halloween.","vi":"Cửa hàng bán mũ màu cam cho dịp hóa trang tháng Mười.","context":"Mua sắm"},
+            {"en":"Our English club held a small Halloween game.","vi":"Câu lạc bộ tiếng Anh tổ chức trò chơi vui vào tối hóa trang.","context":"Ở trường"}
           ]
         },
         {
@@ -66,9 +66,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Easter → \"ít-tơ\" → Lễ Phục Sinh 🐣"
         ,
           examples: [
-            {"en":"We hunt for eggs at Easter.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate easter every year with family.","vi":"Chúng tôi tổ chức Lễ Phục sinh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy easter to you and your family!","vi":"Chúc bạn và gia đình Lễ Phục sinh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Easter falls on a Sunday in spring.","vi":"Lễ Phục sinh rơi vào một ngày Chủ nhật mùa xuân.","context":"Lịch lễ"},
+            {"en":"Children paint eggs for Easter.","vi":"Trẻ em vẽ lên trứng trong dịp Phục sinh.","context":"Hoạt động"},
+            {"en":"My friend visits her parents at Easter.","vi":"Bạn tôi về thăm bố mẹ vào dịp Phục sinh.","context":"Gia đình"}
           ]
         },
         {
@@ -81,9 +81,9 @@ export const HOLIDAYS_TOPIC = {
           related: "Valentine's Day, valentine card"
         ,
           examples: [
-            {"en":"She got roses on Valentine's Day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate valentine every year with family.","vi":"Chúng tôi tổ chức Lễ tình nhân hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy valentine to you and your family!","vi":"Chúc bạn và gia đình Lễ tình nhân vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Flower shops stay busy on Valentine day.","vi":"Các tiệm hoa luôn bận rộn vào ngày tình nhân.","context":"Cửa hàng"},
+            {"en":"He bought dark chocolate for Valentine day.","vi":"Anh ấy mua sô-cô-la đen cho ngày tình nhân.","context":"Quà tặng"},
+            {"en":"She wrote a short note on Valentine day.","vi":"Cô ấy viết một lời nhắn ngắn vào ngày tình nhân.","context":"Tình cảm"}
           ]
         },
         {
@@ -95,9 +95,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Thanks (cảm ơn) + Giving (cho) → Lễ Tạ Ơn 🦃"
         ,
           examples: [
-            {"en":"We eat turkey at Thanksgiving.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate thanksgiving every year with family.","vi":"Chúng tôi tổ chức Lễ Tạ ơn hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy thanksgiving to you and your family!","vi":"Chúc bạn và gia đình Lễ Tạ ơn vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Thanksgiving is a big family holiday in America.","vi":"Lễ Tạ ơn là ngày lễ gia đình lớn ở Mỹ.","context":"Thế giới"},
+            {"en":"Families cook a big dinner for Thanksgiving.","vi":"Các gia đình nấu bữa tối thịnh soạn dịp Tạ ơn.","context":"Gia đình"},
+            {"en":"Airports get busy before Thanksgiving.","vi":"Sân bay đông đúc trước kỳ nghỉ Tạ ơn.","context":"Đi lại"}
           ]
         },
         {
@@ -109,9 +109,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Birth (sinh) + Day (ngày) → sinh nhật 🎂"
         ,
           examples: [
-            {"en":"Happy birthday to you!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate birthday every year with family.","vi":"Chúng tôi tổ chức Sinh nhật hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy birthday to you and your family!","vi":"Chúc bạn và gia đình Sinh nhật vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Mom baked a cake for my birthday.","vi":"Mẹ nướng một chiếc bánh cho sinh nhật tôi.","context":"Ở nhà"},
+            {"en":"We sang loudly at Lan's birthday.","vi":"Chúng tôi hát lớn trong sinh nhật Lan.","context":"Gặp bạn"},
+            {"en":"When is your father's birthday?","vi":"Sinh nhật bố bạn vào ngày nào?","context":"Gia đình"}
           ]
         },
         {
@@ -123,9 +123,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Independence (độc lập) + Day → Quốc khánh"
         ,
           examples: [
-            {"en":"We celebrate Independence Day with fireworks.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate independence day every year with family.","vi":"Chúng tôi tổ chức Ngày Quốc khánh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy independence day to you and your family!","vi":"Chúc bạn và gia đình Ngày Quốc khánh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Independence Day is on September second in Vietnam.","vi":"Ngày Quốc khánh ở Việt Nam là mùng Hai tháng Chín.","context":"Lịch lễ"},
+            {"en":"Red flags line every road on Independence Day.","vi":"Cờ đỏ treo dọc các con đường vào dịp Quốc khánh.","context":"Đường phố"},
+            {"en":"Schools close for Independence Day.","vi":"Trường học đóng cửa nghỉ Quốc khánh.","context":"Ở trường"}
           ]
         },
         {
@@ -138,9 +138,9 @@ export const HOLIDAYS_TOPIC = {
           context: "💡 Tết Nguyên Đán - lễ hội lớn nhất VN, TQ, Hàn"
         ,
           examples: [
-            {"en":"Lunar New Year is very important in Vietnam.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate lunar new year every year with family.","vi":"Chúng tôi tổ chức Tết Nguyên đán hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy lunar new year to you and your family!","vi":"Chúc bạn và gia đình Tết Nguyên đán vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Lunar New Year is the biggest holiday in Vietnam.","vi":"Tết Nguyên đán là kỳ nghỉ lớn nhất ở Việt Nam.","context":"Văn hóa"},
+            {"en":"Trains sell out fast before Lunar New Year.","vi":"Vé tàu bán hết nhanh trước dịp đón năm mới âm lịch.","context":"Nhà ga"},
+            {"en":"We buy peach flowers for Lunar New Year.","vi":"Chúng tôi mua hoa đào cho dịp năm mới âm lịch.","context":"Chợ hoa"}
           ]
         },
         {
@@ -153,9 +153,9 @@ export const HOLIDAYS_TOPIC = {
           context: "💡 Mid-Autumn Festival: bánh trung thu, đèn lồng, ngắm trăng"
         ,
           examples: [
-            {"en":"Children carry lanterns at Mid-Autumn Festival.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate mid-autumn every year with family.","vi":"Chúng tôi tổ chức Tết Trung thu hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy mid-autumn to you and your family!","vi":"Chúc bạn và gia đình Tết Trung thu vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Mid-Autumn falls on the fifteenth of the eighth lunar month.","vi":"Tết Trung thu rơi vào ngày rằm tháng Tám âm lịch.","context":"Lịch lễ"},
+            {"en":"Kids carry star lamps during Mid-Autumn.","vi":"Trẻ em rước đèn ông sao vào dịp rằm tháng Tám.","context":"Khu phố"},
+            {"en":"Our family drinks tea together at Mid-Autumn.","vi":"Gia đình chúng tôi uống trà cùng nhau vào đêm rằm tháng Tám.","context":"Gia đình"}
           ]
         },
         {
@@ -168,9 +168,9 @@ export const HOLIDAYS_TOPIC = {
           related: "on holiday, public holiday, holiday season"
         ,
           examples: [
-            {"en":"We have a holiday next Monday.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate holiday every year with family.","vi":"Chúng tôi tổ chức Ngày lễ / Kỳ nghỉ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy holiday to you and your family!","vi":"Chúc bạn và gia đình Ngày lễ / Kỳ nghỉ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Monday is a public holiday, so offices close.","vi":"Thứ Hai là ngày nghỉ lễ nên văn phòng đóng cửa.","context":"Đi làm"},
+            {"en":"We went to Da Lat during the summer holiday.","vi":"Chúng tôi đi Đà Lạt trong kỳ nghỉ hè.","context":"Du lịch"},
+            {"en":"Do you have plans for the next holiday?","vi":"Bạn có kế hoạch gì cho kỳ nghỉ tới không?","context":"Trò chuyện"}
           ]
         },
         {
@@ -183,9 +183,9 @@ export const HOLIDAYS_TOPIC = {
           context: "💡 Music festival, food festival, film festival..."
         ,
           examples: [
-            {"en":"The music festival was amazing.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate festival every year with family.","vi":"Chúng tôi tổ chức Lễ hội hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy festival to you and your family!","vi":"Chúc bạn và gia đình Lễ hội vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our village holds a boat festival each spring.","vi":"Làng chúng tôi tổ chức lễ hội đua thuyền mỗi mùa xuân.","context":"Làng quê"},
+            {"en":"Many visitors came to the lantern festival.","vi":"Nhiều du khách đến dự lễ hội đèn lồng.","context":"Du lịch"},
+            {"en":"The music festival lasted three days.","vi":"Lễ hội âm nhạc kéo dài ba ngày.","context":"Âm nhạc"}
           ]
         }
       ]
@@ -206,9 +206,9 @@ export const HOLIDAYS_TOPIC = {
           related: "celebration, celebrity, celebratory"
         ,
           examples: [
-            {"en":"We celebrate with a big party.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate celebrate every year with family.","vi":"Chúng tôi tổ chức Ăn mừng / Kỷ niệm hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy celebrate to you and your family!","vi":"Chúc bạn và gia đình Ăn mừng / Kỷ niệm vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We went out to celebrate Dad's new job.","vi":"Chúng tôi ra ngoài ăn mừng công việc mới của bố.","context":"Gia đình"},
+            {"en":"How does your family celebrate the New Year?","vi":"Gia đình bạn kỷ niệm năm mới như thế nào?","context":"Trò chuyện"},
+            {"en":"The class had ice cream to celebrate finishing exams.","vi":"Cả lớp ăn kem để ăn mừng thi xong.","context":"Ở trường"}
           ]
         },
         {
@@ -221,9 +221,9 @@ export const HOLIDAYS_TOPIC = {
           related: "decoration, decorator, decorative"
         ,
           examples: [
-            {"en":"Decorate the house for the party.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate decorate every year with family.","vi":"Chúng tôi tổ chức Trang trí hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy decorate to you and your family!","vi":"Chúc bạn và gia đình Trang trí vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We decorate the living room with yellow flowers.","vi":"Chúng tôi trang trí phòng khách bằng hoa vàng.","context":"Ở nhà"},
+            {"en":"Students helped decorate the hall for Friday.","vi":"Học sinh phụ trang trí hội trường cho thứ Sáu.","context":"Ở trường"},
+            {"en":"She likes to decorate cupcakes with fruit.","vi":"Cô ấy thích trang trí bánh nhỏ bằng trái cây.","context":"Làm bánh"}
           ]
         },
         {
@@ -237,9 +237,9 @@ export const HOLIDAYS_TOPIC = {
           related: "firecracker (pháo), sparkler (pháo sáng)"
         ,
           examples: [
-            {"en":"We watched the fireworks at midnight.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate fireworks every year with family.","vi":"Chúng tôi tổ chức Pháo hoa hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy fireworks to you and your family!","vi":"Chúc bạn và gia đình Pháo hoa vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Bright fireworks lit up the night sky.","vi":"Pháo hoa sáng rực chiếu lên bầu trời đêm.","context":"Giao thừa"},
+            {"en":"Our dog hides under the bed during fireworks.","vi":"Con chó của chúng tôi trốn dưới gầm giường khi có pháo hoa.","context":"Thú cưng"},
+            {"en":"We stood on the bridge to watch fireworks.","vi":"Chúng tôi đứng trên cầu xem pháo hoa.","context":"Ngoài phố"}
           ]
         },
         {
@@ -251,9 +251,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Costume → \"cót-tium\" → trang phục hóa trang 🎭"
         ,
           examples: [
-            {"en":"She wore a princess costume.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate costume every year with family.","vi":"Chúng tôi tổ chức Trang phục hóa trang hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy costume to you and your family!","vi":"Chúc bạn và gia đình Trang phục hóa trang vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"My son wore a lion costume to school.","vi":"Con trai tôi mặc trang phục hóa trang sư tử đến trường.","context":"Ở trường"},
+            {"en":"She made a paper hat for her costume.","vi":"Cô bé làm một chiếc mũ giấy cho bộ hóa trang.","context":"Ở nhà"},
+            {"en":"That shop rents costumes for school plays.","vi":"Cửa hàng đó cho thuê đồ hóa trang cho kịch ở trường.","context":"Cửa hàng"}
           ]
         },
         {
@@ -265,9 +265,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Parade → \"pơ-rây-đ\" → diễu hành"
         ,
           examples: [
-            {"en":"The parade went through the city.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate parade every year with family.","vi":"Chúng tôi tổ chức Diễu hành hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy parade to you and your family!","vi":"Chúc bạn và gia đình Diễu hành vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Kids lined the street to see the parade.","vi":"Trẻ em đứng dọc phố để xem diễu hành.","context":"Đường phố"},
+            {"en":"A brass band marched in the morning parade.","vi":"Một đội kèn đi đều trong đoàn diễu hành buổi sáng.","context":"Lễ hội"},
+            {"en":"Roads closed for two hours during the parade.","vi":"Đường phố đóng hai tiếng trong lúc diễu hành.","context":"Giao thông"}
           ]
         },
         {
@@ -279,9 +279,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Card → \"cát\" → thiệp. Christmas card = thiệp Noel"
         ,
           examples: [
-            {"en":"Send a birthday card to your friend.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate card every year with family.","vi":"Chúng tôi tổ chức Thiệp hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy card to you and your family!","vi":"Chúc bạn và gia đình Thiệp vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"I drew flowers on a birthday card for Mom.","vi":"Tôi vẽ hoa lên tấm thiệp sinh nhật tặng mẹ.","context":"Gia đình"},
+            {"en":"She sent a thank-you card to her teacher.","vi":"Cô bé gửi thiệp cảm ơn cho cô giáo.","context":"Ở trường"},
+            {"en":"Please sign your name inside this card.","vi":"Xin ký tên bạn vào bên trong tấm thiệp này.","context":"Văn phòng"}
           ]
         },
         {
@@ -293,9 +293,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Candle → \"ken-đồ\" → nến 🕯️"
         ,
           examples: [
-            {"en":"Blow out the candles on the cake.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate candle every year with family.","vi":"Chúng tôi tổ chức Nến hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy candle to you and your family!","vi":"Chúc bạn và gia đình Nến vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She blew out eight candles on her cake.","vi":"Cô bé thổi tắt tám cây nến trên bánh.","context":"Sinh nhật"},
+            {"en":"Dad lit a candle when the power went out.","vi":"Bố thắp một cây nến khi mất điện.","context":"Ở nhà"},
+            {"en":"Put the candle on a flat plate.","vi":"Đặt cây nến lên một chiếc đĩa phẳng.","context":"An toàn"}
           ]
         },
         {
@@ -307,9 +307,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Feast → \"phít\" → bữa tiệc lớn"
         ,
           examples: [
-            {"en":"The feast had many delicious dishes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate feast every year with family.","vi":"Chúng tôi tổ chức Bữa tiệc lớn hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy feast to you and your family!","vi":"Chúc bạn và gia đình Bữa tiệc lớn vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Grandma cooked a big feast for the reunion.","vi":"Bà nấu một bữa tiệc lớn cho ngày sum họp.","context":"Gia đình"},
+            {"en":"Everyone sat down to enjoy the holiday feast.","vi":"Mọi người ngồi xuống thưởng thức bữa tiệc lớn ngày lễ.","context":"Ngày lễ"},
+            {"en":"The village shared a feast after the harvest.","vi":"Cả làng chung vui bữa tiệc lớn sau vụ gặt.","context":"Làng quê"}
           ]
         },
         {
@@ -323,9 +323,9 @@ export const HOLIDAYS_TOPIC = {
           related: "traditional, traditionally. ↔️ modern"
         ,
           examples: [
-            {"en":"It is a family tradition to eat together.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate tradition every year with family.","vi":"Chúng tôi tổ chức Truyền thống hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy tradition to you and your family!","vi":"Chúc bạn và gia đình Truyền thống vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Wrapping square cakes is an old family tradition.","vi":"Gói bánh chưng là truyền thống lâu đời của gia đình.","context":"Gia đình"},
+            {"en":"Every region has its own spring tradition.","vi":"Mỗi vùng có truyền thống mùa xuân riêng.","context":"Văn hóa"},
+            {"en":"We keep the tradition of visiting Grandma first.","vi":"Chúng tôi giữ truyền thống đến thăm bà trước tiên.","context":"Ngày Tết"}
           ]
         },
         {
@@ -337,9 +337,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Wish → \"uish\" → điều ước. Make a wish! ⭐"
         ,
           examples: [
-            {"en":"Make a wish before blowing the candles.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate wish every year with family.","vi":"Chúng tôi tổ chức Lời chúc / Ước nguyện hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy wish to you and your family!","vi":"Chúc bạn và gia đình Lời chúc / Ước nguyện vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Make a wish before blowing out the candles.","vi":"Hãy ước một điều trước khi thổi nến.","context":"Sinh nhật"},
+            {"en":"We sent warm wishes to our uncle abroad.","vi":"Chúng tôi gửi lời chúc ấm áp tới bác ở nước ngoài.","context":"Thư từ"},
+            {"en":"Her biggest wish is to see snow once.","vi":"Ước nguyện lớn nhất của cô bé là thấy tuyết một lần.","context":"Ước mơ"}
           ]
         },
         {
@@ -352,9 +352,9 @@ export const HOLIDAYS_TOPIC = {
           related: "surprising, surprisingly, surprise party"
         ,
           examples: [
-            {"en":"They planned a surprise party for her.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate surprise every year with family.","vi":"Chúng tôi tổ chức Bất ngờ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy surprise to you and your family!","vi":"Chúc bạn và gia đình Bất ngờ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The birthday dinner was a total surprise.","vi":"Bữa tối sinh nhật là một bất ngờ trọn vẹn.","context":"Sinh nhật"},
+            {"en":"What a nice surprise to meet you here.","vi":"Gặp bạn ở đây thật bất ngờ.","context":"Gặp bạn"},
+            {"en":"Do not tell Lan; keep the gift a surprise.","vi":"Đừng nói với Lan, giữ món quà làm điều bất ngờ.","context":"Ở nhà"}
           ]
         },
         {
@@ -367,9 +367,9 @@ export const HOLIDAYS_TOPIC = {
           related: "gift (đồng nghĩa), presentation, presenter"
         ,
           examples: [
-            {"en":"He opened his birthday present.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate present every year with family.","vi":"Chúng tôi tổ chức Quà tặng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy present to you and your family!","vi":"Chúc bạn và gia đình Quà tặng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She wrapped the present in red paper.","vi":"Cô ấy gói quà tặng bằng giấy màu đỏ.","context":"Quà tặng"},
+            {"en":"I opened my uncle's present right away.","vi":"Tôi mở quà tặng của chú ngay lập tức.","context":"Sinh nhật"},
+            {"en":"He bought a small present for his sister.","vi":"Cậu ấy mua một món quà tặng nhỏ cho em gái.","context":"Mua sắm"}
           ]
         },
         {
@@ -381,9 +381,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Balloon → \"bơ-lun\" → bóng bay 🎈"
         ,
           examples: [
-            {"en":"The room was full of colorful balloons.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate balloon every year with family.","vi":"Chúng tôi tổ chức Bóng bay hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy balloon to you and your family!","vi":"Chúc bạn và gia đình Bóng bay vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We hung ten colorful balloons by the door.","vi":"Chúng tôi treo mười quả bóng bay nhiều màu cạnh cửa.","context":"Tiệc tùng"},
+            {"en":"One yellow balloon floated up into the sky.","vi":"Một quả bóng bay màu vàng bay lên trời.","context":"Công viên"},
+            {"en":"Do not blow the balloon up too big.","vi":"Đừng thổi quả bóng bay quá to.","context":"Ở nhà"}
           ]
         },
         {
@@ -395,9 +395,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Confetti → \"cơn-phé-ti\" → hoa giấy (gốc Ý)"
         ,
           examples: [
-            {"en":"Throw confetti in the air!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate confetti every year with family.","vi":"Chúng tôi tổ chức Hoa giấy hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy confetti to you and your family!","vi":"Chúc bạn và gia đình Hoa giấy vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Bright confetti fell over the winning team.","vi":"Hoa giấy rực rỡ rơi xuống đội chiến thắng.","context":"Sự kiện"},
+            {"en":"We swept paper confetti off the floor.","vi":"Chúng tôi quét hoa giấy trên sàn nhà.","context":"Dọn dẹp"},
+            {"en":"Kids threw pink confetti at the parade.","vi":"Trẻ em tung hoa giấy màu hồng trong buổi diễu hành.","context":"Lễ hội"}
           ]
         }
       ]
@@ -416,9 +416,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💒"
         ,
           examples: [
-            {"en":"Wedding anniversary.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate anniversary every year with family.","vi":"Chúng tôi tổ chức Kỷ niệm hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy anniversary to you and your family!","vi":"Chúc bạn và gia đình Kỷ niệm vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"My parents celebrated their twentieth wedding anniversary.","vi":"Bố mẹ tôi kỷ niệm hai mươi năm ngày cưới.","context":"Gia đình"},
+            {"en":"Our school held a party for its fiftieth anniversary.","vi":"Trường chúng tôi tổ chức tiệc kỷ niệm năm mươi năm.","context":"Ở trường"},
+            {"en":"He bought roses for their anniversary dinner.","vi":"Anh ấy mua hoa hồng cho bữa tối kỷ niệm.","context":"Quà tặng"}
           ]
         },
         {
@@ -429,9 +429,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💒"
         ,
           examples: [
-            {"en":"A wedding ceremony.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate wedding every year with family.","vi":"Chúng tôi tổ chức Đám cưới hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy wedding to you and your family!","vi":"Chúc bạn và gia đình Đám cưới vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"My cousin invited us to her wedding in May.","vi":"Chị họ mời chúng tôi dự đám cưới vào tháng Năm.","context":"Gia đình"},
+            {"en":"The bride wore a red dress at the wedding.","vi":"Cô dâu mặc áo dài đỏ trong đám cưới.","context":"Đám cưới"},
+            {"en":"We took many family photos at the wedding.","vi":"Chúng tôi chụp nhiều ảnh gia đình ở đám cưới.","context":"Kỷ niệm"}
           ]
         },
         {
@@ -442,9 +442,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🕯️"
         ,
           examples: [
-            {"en":"Attend a funeral.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate funeral every year with family.","vi":"Chúng tôi tổ chức Đám tang hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy funeral to you and your family!","vi":"Chúc bạn và gia đình Đám tang vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Neighbors came to the old man's funeral.","vi":"Hàng xóm đến dự đám tang của ông cụ.","context":"Khu phố"},
+            {"en":"People wear black or white at a funeral.","vi":"Mọi người mặc đồ đen hoặc trắng khi dự đám tang.","context":"Phong tục"},
+            {"en":"We brought white flowers to the funeral.","vi":"Chúng tôi mang hoa trắng đến đám tang.","context":"Chia buồn"}
           ]
         },
         {
@@ -455,9 +455,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎭"
         ,
           examples: [
-            {"en":"Rio carnival.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate carnival every year with family.","vi":"Chúng tôi tổ chức Lễ hội hóa trang hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy carnival to you and your family!","vi":"Chúc bạn và gia đình Lễ hội hóa trang vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"People wore bright masks at the street carnival.","vi":"Mọi người đeo mặt nạ sặc sỡ ở lễ hội hóa trang đường phố.","context":"Lễ hội"},
+            {"en":"Our town has a fun carnival every summer.","vi":"Thị trấn chúng tôi có lễ hội hóa trang vui mỗi mùa hè.","context":"Mùa hè"},
+            {"en":"Loud drums played throughout the carnival.","vi":"Tiếng trống lớn vang lên suốt lễ hội hóa trang.","context":"Âm nhạc"}
           ]
         },
         {
@@ -468,9 +468,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"A big celebration.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate celebration every year with family.","vi":"Chúng tôi tổ chức Lễ kỷ niệm hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy celebration to you and your family!","vi":"Chúc bạn và gia đình Lễ kỷ niệm vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The whole neighborhood joined the street celebration.","vi":"Cả khu phố tham gia lễ kỷ niệm ngoài đường.","context":"Khu phố"},
+            {"en":"We had a small celebration after the show.","vi":"Chúng tôi có một buổi liên hoan nhỏ sau buổi diễn.","context":"Ở trường"},
+            {"en":"Music and food filled the family celebration.","vi":"Âm nhạc và đồ ăn ngập tràn lễ kỷ niệm gia đình.","context":"Gia đình"}
           ]
         },
         {
@@ -481,9 +481,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎀"
         ,
           examples: [
-            {"en":"Opening ceremony.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate ceremony every year with family.","vi":"Chúng tôi tổ chức Nghi lễ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy ceremony to you and your family!","vi":"Chúc bạn và gia đình Nghi lễ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our school opening ceremony starts at seven.","vi":"Nghi lễ khai giảng ở trường bắt đầu lúc bảy giờ.","context":"Ở trường"},
+            {"en":"Guests sat quietly during the wedding ceremony.","vi":"Khách ngồi yên lặng trong nghi lễ cưới.","context":"Đám cưới"},
+            {"en":"The flag ceremony happens every Monday morning.","vi":"Nghi lễ chào cờ diễn ra mỗi sáng thứ Hai.","context":"Lớp học"}
           ]
         },
         {
@@ -494,9 +494,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"Birthday party.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate party every year with family.","vi":"Chúng tôi tổ chức Tiệc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy party to you and your family!","vi":"Chúc bạn và gia đình Tiệc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Are you coming to Minh's birthday party?","vi":"Bạn có đến dự tiệc sinh nhật của Minh không?","context":"Gặp bạn"},
+            {"en":"We cleaned the yard before the party.","vi":"Chúng tôi dọn sân trước buổi tiệc.","context":"Ở nhà"},
+            {"en":"Everyone stayed until the party ended at nine.","vi":"Mọi người ở lại cho đến khi buổi tiệc kết thúc lúc chín giờ.","context":"Buổi tối"}
           ]
         },
         {
@@ -507,9 +507,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🏖️"
         ,
           examples: [
-            {"en":"Beach vacation.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate vacation every year with family.","vi":"Chúng tôi tổ chức Kỳ nghỉ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy vacation to you and your family!","vi":"Chúc bạn và gia đình Kỳ nghỉ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We plan a beach vacation next July.","vi":"Tháng Bảy tới chúng tôi lên kế hoạch kỳ nghỉ ở biển.","context":"Du lịch"},
+            {"en":"She took a one-week vacation from work.","vi":"Cô ấy xin nghỉ phép một tuần.","context":"Đi làm"},
+            {"en":"Our kids love the long summer vacation.","vi":"Các con chúng tôi thích kỳ nghỉ hè dài.","context":"Gia đình"}
           ]
         },
         {
@@ -520,9 +520,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "✈️"
         ,
           examples: [
-            {"en":"A weekend trip.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate trip every year with family.","vi":"Chúng tôi tổ chức Chuyến đi hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy trip to you and your family!","vi":"Chúc bạn và gia đình Chuyến đi vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our class took a day trip to the museum.","vi":"Lớp chúng tôi có chuyến đi một ngày tới bảo tàng.","context":"Ở trường"},
+            {"en":"Pack a light jacket for the mountain trip.","vi":"Mang theo áo khoác nhẹ cho chuyến đi núi.","context":"Chuẩn bị"},
+            {"en":"The train trip to Hue took four hours.","vi":"Chuyến đi tàu tới Huế mất bốn tiếng.","context":"Nhà ga"}
           ]
         },
         {
@@ -533,9 +533,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🚌"
         ,
           examples: [
-            {"en":"City tour.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate tour every year with family.","vi":"Chúng tôi tổ chức Tour du lịch hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy tour to you and your family!","vi":"Chúc bạn và gia đình Tour du lịch vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We booked a boat tour around the bay.","vi":"Chúng tôi đặt một tour du lịch bằng thuyền quanh vịnh.","context":"Du lịch"},
+            {"en":"The guide led our tour through the old town.","vi":"Hướng dẫn viên dẫn đoàn du lịch đi qua phố cổ.","context":"Tham quan"},
+            {"en":"A walking tour is a great way to see Hanoi.","vi":"Một tour du lịch đi bộ là cách hay để ngắm Hà Nội.","context":"Thành phố"}
           ]
         },
         {
@@ -546,9 +546,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎁"
         ,
           examples: [
-            {"en":"Christmas gift.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate gift every year with family.","vi":"Chúng tôi tổ chức Quà hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy gift to you and your family!","vi":"Chúc bạn và gia đình Quà vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Thank you for the lovely book gift.","vi":"Cảm ơn bạn vì món quà là cuốn sách đẹp.","context":"Cảm ơn"},
+            {"en":"We picked a small gift for our host.","vi":"Chúng tôi chọn một món quà nhỏ cho chủ nhà.","context":"Mua sắm"},
+            {"en":"The shop wraps every gift for free.","vi":"Cửa hàng gói miễn phí mọi món quà.","context":"Cửa hàng"}
           ]
         },
         {
@@ -559,9 +559,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💌"
         ,
           examples: [
-            {"en":"Send invitations.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate invitation every year with family.","vi":"Chúng tôi tổ chức Thiệp mời hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy invitation to you and your family!","vi":"Chúc bạn và gia đình Thiệp mời vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She sent ten invitations for her wedding.","vi":"Cô ấy gửi mười tấm thiệp mời cho đám cưới.","context":"Đám cưới"},
+            {"en":"Thank you for the dinner invitation tonight.","vi":"Cảm ơn lời mời ăn tối nay.","context":"Gặp bạn"},
+            {"en":"The time and address are on the invitation.","vi":"Giờ và địa chỉ đều ghi trên thiệp mời.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -572,9 +572,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎂"
         ,
           examples: [
-            {"en":"Birthday cake.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate cake every year with family.","vi":"Chúng tôi tổ chức Bánh kem hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy cake to you and your family!","vi":"Chúc bạn và gia đình Bánh kem vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We cut the chocolate cake after singing.","vi":"Chúng tôi cắt bánh kem sô-cô-la sau khi hát.","context":"Sinh nhật"},
+            {"en":"Mom ordered a round cake from the bakery.","vi":"Mẹ đặt một chiếc bánh kem tròn ở tiệm bánh.","context":"Tiệm bánh"},
+            {"en":"Would you like another slice of cake?","vi":"Bạn có muốn thêm một miếng bánh kem không?","context":"Tiệc tùng"}
           ]
         },
         {
@@ -585,9 +585,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💥"
         ,
           examples: [
-            {"en":"Loud firecrackers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate firecracker every year with family.","vi":"Chúng tôi tổ chức Pháo nổ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy firecracker to you and your family!","vi":"Chúc bạn và gia đình Pháo nổ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Old films show red firecrackers during Tet.","vi":"Phim cũ cho thấy pháo nổ đỏ trong dịp Tết.","context":"Xem phim"},
+            {"en":"Loud firecrackers can scare small children.","vi":"Pháo nổ to có thể làm trẻ nhỏ giật mình.","context":"An toàn"},
+            {"en":"Firecrackers are not allowed on city streets.","vi":"Pháo nổ không được phép đốt trên đường phố.","context":"Quy định"}
           ]
         },
         {
@@ -598,9 +598,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎀"
         ,
           examples: [
-            {"en":"Christmas decorations.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate decoration every year with family.","vi":"Chúng tôi tổ chức Đồ trang trí hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy decoration to you and your family!","vi":"Chúc bạn và gia đình Đồ trang trí vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We put away the holiday decorations in boxes.","vi":"Chúng tôi cất đồ trang trí ngày lễ vào thùng.","context":"Ở nhà"},
+            {"en":"Paper stars are cheap classroom decorations.","vi":"Ngôi sao giấy là đồ trang trí lớp học rẻ tiền.","context":"Ở trường"},
+            {"en":"That market street sells bright red decorations.","vi":"Con phố chợ đó bán đồ trang trí màu đỏ tươi.","context":"Đi chợ"}
           ]
         },
         {
@@ -611,9 +611,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Tree ornaments.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate ornament every year with family.","vi":"Chúng tôi tổ chức Đồ trang trí hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy ornament to you and your family!","vi":"Chúc bạn và gia đình Đồ trang trí vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She hung a glass ornament on the tree.","vi":"Cô ấy treo một món đồ trang trí bằng thủy tinh lên cây.","context":"Ở nhà"},
+            {"en":"Be careful; that round ornament breaks easily.","vi":"Cẩn thận, món đồ trang trí tròn đó dễ vỡ.","context":"Trang trí"},
+            {"en":"The kids painted wooden ornaments in art class.","vi":"Trẻ em vẽ lên đồ trang trí bằng gỗ trong giờ mỹ thuật.","context":"Ở lớp"}
           ]
         },
         {
@@ -624,9 +624,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Decorate the tree.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate christmas tree every year with family.","vi":"Chúng tôi tổ chức Cây thông Noel hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy christmas tree to you and your family!","vi":"Chúc bạn và gia đình Cây thông Noel vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The mall put up a tall Christmas tree.","vi":"Trung tâm thương mại dựng một cây thông Noel cao.","context":"Thành phố"},
+            {"en":"We placed gifts under the Christmas tree.","vi":"Chúng tôi đặt quà dưới gốc cây thông Noel.","context":"Ở nhà"},
+            {"en":"Little yellow lights glow on the Christmas tree.","vi":"Đèn vàng nhỏ sáng trên cây thông Noel.","context":"Buổi tối"}
           ]
         },
         {
@@ -637,9 +637,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎅"
         ,
           examples: [
-            {"en":"Santa gives gifts.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate santa claus every year with family.","vi":"Chúng tôi tổ chức Ông già Noel hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy santa claus to you and your family!","vi":"Chúc bạn và gia đình Ông già Noel vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Kids write wish letters to Santa Claus.","vi":"Trẻ em viết thư ước gửi cho ông già Noel.","context":"Trẻ em"},
+            {"en":"Santa Claus wears a red coat and white beard.","vi":"Ông già Noel mặc áo khoác đỏ và có bộ râu trắng.","context":"Truyện kể"},
+            {"en":"A man dressed as Santa Claus gave out candy.","vi":"Một người hóa trang thành ông già Noel phát kẹo.","context":"Sự kiện"}
           ]
         },
         {
@@ -650,9 +650,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🦌"
         ,
           examples: [
-            {"en":"Nine reindeer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate reindeer every year with family.","vi":"Chúng tôi tổ chức Tuần lộc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy reindeer to you and your family!","vi":"Chúc bạn và gia đình Tuần lộc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Stories say reindeer pull the winter sleigh.","vi":"Truyện kể rằng tuần lộc kéo cỗ xe mùa đông.","context":"Truyện kể"},
+            {"en":"The boy drew a brown reindeer with big antlers.","vi":"Cậu bé vẽ một chú tuần lộc màu nâu có sừng to.","context":"Ở lớp"},
+            {"en":"Reindeer live in cold northern lands.","vi":"Tuần lộc sống ở vùng đất lạnh phương Bắc.","context":"Thế giới"}
           ]
         },
         {
@@ -663,9 +663,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "⛄"
         ,
           examples: [
-            {"en":"Build a snowman.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate snowman every year with family.","vi":"Chúng tôi tổ chức Người tuyết hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy snowman to you and your family!","vi":"Chúc bạn và gia đình Người tuyết vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The kids built a snowman in the yard.","vi":"Lũ trẻ đắp một người tuyết ngoài sân.","context":"Mùa đông"},
+            {"en":"She put a carrot nose on the snowman.","vi":"Cô bé gắn củ cà rốt làm mũi cho người tuyết.","context":"Chơi đùa"},
+            {"en":"Warm sun melted the snowman by noon.","vi":"Nắng ấm làm người tuyết tan vào buổi trưa.","context":"Thời tiết"}
           ]
         },
         {
@@ -676,9 +676,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧝"
         ,
           examples: [
-            {"en":"Santa's elf.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate elf every year with family.","vi":"Chúng tôi tổ chức Yêu tinh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy elf to you and your family!","vi":"Chúc bạn và gia đình Yêu tinh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The storybook tells of a helpful little elf.","vi":"Cuốn truyện kể về một chú yêu tinh nhỏ hay giúp đỡ.","context":"Đọc sách"},
+            {"en":"My nephew wore green elf ears to the party.","vi":"Cháu trai tôi đeo tai yêu tinh màu xanh đi tiệc.","context":"Tiệc tùng"},
+            {"en":"In the movie, elves wrap toys all night.","vi":"Trong phim, các yêu tinh gói đồ chơi suốt đêm.","context":"Xem phim"}
           ]
         },
         {
@@ -689,9 +689,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Kiss under the mistletoe.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate mistletoe every year with family.","vi":"Chúng tôi tổ chức Cây tầm gửi hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy mistletoe to you and your family!","vi":"Chúc bạn và gia đình Cây tầm gửi vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"They hung green mistletoe above the doorway.","vi":"Họ treo cành cây tầm gửi xanh phía trên cửa.","context":"Ở nhà"},
+            {"en":"Mistletoe has small white berries in winter.","vi":"Cây tầm gửi có những quả nhỏ màu trắng vào mùa đông.","context":"Thiên nhiên"},
+            {"en":"The shop sold mistletoe next to pine branches.","vi":"Cửa hàng bán cây tầm gửi cạnh những cành thông.","context":"Chợ hoa"}
           ]
         },
         {
@@ -702,9 +702,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧦"
         ,
           examples: [
-            {"en":"Christmas stocking.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate stocking every year with family.","vi":"Chúng tôi tổ chức Tất treo Noel hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy stocking to you and your family!","vi":"Chúc bạn và gia đình Tất treo Noel vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Each child hung a red stocking by the wall.","vi":"Mỗi đứa trẻ treo một chiếc tất Noel màu đỏ lên tường.","context":"Ở nhà"},
+            {"en":"Mom filled the stocking with oranges and candy.","vi":"Mẹ bỏ cam và kẹo đầy chiếc tất Noel.","context":"Gia đình"},
+            {"en":"He checked his stocking early in the morning.","vi":"Cậu bé kiểm tra chiếc tất Noel từ sáng sớm.","context":"Buổi sáng"}
           ]
         },
         {
@@ -715,9 +715,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🦃"
         ,
           examples: [
-            {"en":"Thanksgiving turkey.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate turkey every year with family.","vi":"Chúng tôi tổ chức Gà tây hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy turkey to you and your family!","vi":"Chúc bạn và gia đình Gà tây vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"They roasted a large turkey for the family meal.","vi":"Họ quay một con gà tây lớn cho bữa ăn gia đình.","context":"Nấu ăn"},
+            {"en":"Leftover turkey makes good sandwiches for lunch.","vi":"Thịt gà tây còn lại làm bánh mì kẹp buổi trưa ngon.","context":"Bữa trưa"},
+            {"en":"A turkey is much bigger than a chicken.","vi":"Gà tây to hơn gà thường nhiều.","context":"Động vật"}
           ]
         },
         {
@@ -728,9 +728,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎃"
         ,
           examples: [
-            {"en":"Halloween pumpkin.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate pumpkin every year with family.","vi":"Chúng tôi tổ chức Bí ngô hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy pumpkin to you and your family!","vi":"Chúc bạn và gia đình Bí ngô vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Mom bought a round orange pumpkin at the market.","vi":"Mẹ mua một quả bí ngô tròn màu cam ở chợ.","context":"Đi chợ"},
+            {"en":"We made warm pumpkin soup for dinner.","vi":"Chúng tôi nấu canh bí ngô ấm cho bữa tối.","context":"Nấu ăn"},
+            {"en":"Kids carved a funny face on the pumpkin.","vi":"Trẻ em khắc khuôn mặt vui nhộn lên quả bí ngô.","context":"Thủ công"}
           ]
         },
         {
@@ -741,9 +741,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎭"
         ,
           examples: [
-            {"en":"Scary mask.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate mask every year with family.","vi":"Chúng tôi tổ chức Mặt nạ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy mask to you and your family!","vi":"Chúc bạn và gia đình Mặt nạ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She painted a cat mask for the school play.","vi":"Cô bé vẽ một chiếc mặt nạ mèo cho vở kịch ở trường.","context":"Ở trường"},
+            {"en":"The street stall sells paper masks for kids.","vi":"Quầy hàng ngoài phố bán mặt nạ giấy cho trẻ em.","context":"Hội chợ"},
+            {"en":"He took off his mask so we knew him.","vi":"Cậu ấy tháo mặt nạ ra để chúng tôi nhận ra.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -754,9 +754,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "👻"
         ,
           examples: [
-            {"en":"A white ghost.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate ghost every year with family.","vi":"Chúng tôi tổ chức Ma hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy ghost to you and your family!","vi":"Chúc bạn và gia đình Ma vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The child drew a white ghost on paper.","vi":"Đứa trẻ vẽ một con ma trắng lên giấy.","context":"Vẽ tranh"},
+            {"en":"Grandpa told a funny ghost story at night.","vi":"Ông nội kể một chuyện ma vui vào buổi tối.","context":"Gia đình"},
+            {"en":"I do not believe that ghosts are real.","vi":"Tôi không tin ma có thật.","context":"Trò chuyện"}
           ]
         },
         {
@@ -767,9 +767,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧙"
         ,
           examples: [
-            {"en":"A Halloween witch.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate witch every year with family.","vi":"Chúng tôi tổ chức Phù thủy hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy witch to you and your family!","vi":"Chúc bạn và gia đình Phù thủy vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"In the fairy tale, the witch wore a black hat.","vi":"Trong truyện cổ tích, bà phù thủy đội mũ đen.","context":"Đọc sách"},
+            {"en":"Lan dressed as a friendly witch for the party.","vi":"Lan hóa trang thành phù thủy thân thiện đi tiệc.","context":"Tiệc tùng"},
+            {"en":"The cartoon witch flew on a wooden broom.","vi":"Phù thủy trong phim hoạt hình bay trên cây chổi gỗ.","context":"Xem phim"}
           ]
         },
         {
@@ -780,9 +780,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧛"
         ,
           examples: [
-            {"en":"Vampire costume.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate vampire every year with family.","vi":"Chúng tôi tổ chức Ma cà rồng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy vampire to you and your family!","vi":"Chúc bạn và gia đình Ma cà rồng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The movie is about a quiet vampire in Europe.","vi":"Bộ phim kể về một ma cà rồng ít nói ở châu Âu.","context":"Xem phim"},
+            {"en":"He wore plastic teeth for his vampire look.","vi":"Cậu ấy đeo răng nhựa để hóa trang ma cà rồng.","context":"Hóa trang"},
+            {"en":"Stories say vampires only go out at night.","vi":"Truyện kể rằng ma cà rồng chỉ ra ngoài vào ban đêm.","context":"Đọc sách"}
           ]
         },
         {
@@ -793,9 +793,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧟"
         ,
           examples: [
-            {"en":"Zombie night.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate zombie every year with family.","vi":"Chúng tôi tổ chức Xác sống hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy zombie to you and your family!","vi":"Chúc bạn và gia đình Xác sống vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"My brother likes playing zombie video games.","vi":"Em trai tôi thích chơi trò chơi điện tử về xác sống.","context":"Giải trí"},
+            {"en":"The zombie walked slowly across the movie screen.","vi":"Xác sống bước đi chậm chạp trên màn ảnh.","context":"Xem phim"},
+            {"en":"He painted his face gray like a zombie.","vi":"Cậu ấy tô mặt màu xám giống xác sống.","context":"Hóa trang"}
           ]
         },
         {
@@ -806,9 +806,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🍬"
         ,
           examples: [
-            {"en":"Trick or treat!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate trick or treat every year with family.","vi":"Chúng tôi tổ chức Cho kẹo hay bị ghẹo hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy trick or treat to you and your family!","vi":"Chúc bạn và gia đình Cho kẹo hay bị ghẹo vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Kids shouted trick or treat at the front door.","vi":"Trẻ em gọi cho kẹo hay bị ghẹo trước cửa nhà.","context":"Khu phố"},
+            {"en":"We keep candy ready for trick or treat.","vi":"Chúng tôi để sẵn kẹo đón trò cho kẹo hay bị ghẹo.","context":"Ở nhà"},
+            {"en":"Children walk with parents during trick or treat.","vi":"Trẻ em đi cùng bố mẹ khi chơi cho kẹo hay bị ghẹo.","context":"An toàn"}
           ]
         },
         {
@@ -819,9 +819,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🍬"
         ,
           examples: [
-            {"en":"Halloween candy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate candy every year with family.","vi":"Chúng tôi tổ chức Kẹo hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy candy to you and your family!","vi":"Chúc bạn và gia đình Kẹo vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Do not eat too much candy before dinner.","vi":"Đừng ăn quá nhiều kẹo trước bữa tối.","context":"Ở nhà"},
+            {"en":"Grandma always keeps mint candy in her pocket.","vi":"Bà luôn để kẹo bạc hà trong túi áo.","context":"Gia đình"},
+            {"en":"The children shared a bag of fruit candy.","vi":"Lũ trẻ chia nhau một túi kẹo trái cây.","context":"Ở trường"}
           ]
         },
         {
@@ -832,9 +832,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🐰"
         ,
           examples: [
-            {"en":"Easter bunny.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate bunny every year with family.","vi":"Chúng tôi tổ chức Thỏ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy bunny to you and your family!","vi":"Chúc bạn và gia đình Thỏ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"My little sister sleeps with a soft bunny.","vi":"Em gái tôi ngủ cùng một chú thỏ bông mềm.","context":"Phòng ngủ"},
+            {"en":"The white bunny ate fresh carrots in the yard.","vi":"Chú thỏ trắng ăn cà rốt tươi ngoài sân.","context":"Thú cưng"},
+            {"en":"She drew a cute bunny on the spring card.","vi":"Cô bé vẽ một chú thỏ dễ thương lên tấm thiệp xuân.","context":"Vẽ tranh"}
           ]
         },
         {
@@ -845,9 +845,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🥚"
         ,
           examples: [
-            {"en":"Easter egg.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate egg every year with family.","vi":"Chúng tôi tổ chức Trứng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy egg to you and your family!","vi":"Chúc bạn và gia đình Trứng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Kids painted bright flowers on hard eggs.","vi":"Trẻ em vẽ hoa sặc sỡ lên những quả trứng luộc.","context":"Thủ công"},
+            {"en":"We hid ten plastic eggs in the garden.","vi":"Chúng tôi giấu mười quả trứng nhựa ngoài vườn.","context":"Chơi đùa"},
+            {"en":"Mom boiled six eggs for our picnic.","vi":"Mẹ luộc sáu quả trứng cho buổi dã ngoại.","context":"Dã ngoại"}
           ]
         },
         {
@@ -858,9 +858,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🍫"
         ,
           examples: [
-            {"en":"Chocolate eggs.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate chocolate egg every year with family.","vi":"Chúng tôi tổ chức Trứng sô-cô-la hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy chocolate egg to you and your family!","vi":"Chúc bạn và gia đình Trứng sô-cô-la vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She found a big chocolate egg under the bush.","vi":"Cô bé tìm thấy một quả trứng sô-cô-la lớn dưới bụi cây.","context":"Sân vườn"},
+            {"en":"The bakery puts chocolate eggs in the window.","vi":"Tiệm bánh bày trứng sô-cô-la ở tủ kính.","context":"Cửa hàng"},
+            {"en":"He shared his chocolate egg with his brother.","vi":"Cậu bé chia quả trứng sô-cô-la với em trai.","context":"Gia đình"}
           ]
         },
         {
@@ -871,9 +871,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "✝️"
         ,
           examples: [
-            {"en":"During Lent.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate lent every year with family.","vi":"Chúng tôi tổ chức Mùa chay hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy lent to you and your family!","vi":"Chúc bạn và gia đình Mùa chay vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Lent lasts for forty days in spring.","vi":"Mùa chay kéo dài bốn mươi ngày vào mùa xuân.","context":"Lịch lễ"},
+            {"en":"Some people eat simple meals during Lent.","vi":"Một số người ăn bữa cơm giản dị trong mùa chay.","context":"Phong tục"},
+            {"en":"My friend gave up sweet drinks for Lent.","vi":"Bạn tôi ngừng uống nước ngọt trong mùa chay.","context":"Trò chuyện"}
           ]
         },
         {
@@ -884,9 +884,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌙"
         ,
           examples: [
-            {"en":"Ramadan fasting.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate ramadan every year with family.","vi":"Chúng tôi tổ chức Tháng Ramadan hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy ramadan to you and your family!","vi":"Chúc bạn và gia đình Tháng Ramadan vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Ramadan is a holy month for Muslim families.","vi":"Tháng Ramadan là tháng thiêng liêng của các gia đình Hồi giáo.","context":"Văn hóa"},
+            {"en":"Families share a meal after sunset during Ramadan.","vi":"Các gia đình ăn chung sau khi mặt trời lặn trong tháng ăn chay.","context":"Gia đình"},
+            {"en":"Our neighbor gave us sweet dates during Ramadan.","vi":"Hàng xóm tặng chúng tôi chà là ngọt trong dịp tháng lễ Hồi giáo.","context":"Hàng xóm"}
           ]
         },
         {
@@ -897,9 +897,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌙"
         ,
           examples: [
-            {"en":"Eid Mubarak!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate eid every year with family.","vi":"Chúng tôi tổ chức Lễ Eid hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy eid to you and your family!","vi":"Chúc bạn và gia đình Lễ Eid vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Eid marks the joyful end of the fasting month.","vi":"Lễ Eid đánh dấu kết thúc vui vẻ của tháng ăn chay.","context":"Văn hóa"},
+            {"en":"Children wear new clothes on Eid morning.","vi":"Trẻ em mặc quần áo mới vào sáng ngày lễ Hồi giáo.","context":"Gia đình"},
+            {"en":"We wished our Muslim friends a happy Eid.","vi":"Chúng tôi chúc bạn bè Hồi giáo một ngày lễ vui vẻ.","context":"Gặp bạn"}
           ]
         },
         {
@@ -910,9 +910,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🪔"
         ,
           examples: [
-            {"en":"Diwali lights.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate diwali every year with family.","vi":"Chúng tôi tổ chức Diwali (Ấn Độ) hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy diwali to you and your family!","vi":"Chúc bạn và gia đình Diwali (Ấn Độ) vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Diwali is known as the festival of lights.","vi":"Diwali được biết đến là lễ hội ánh sáng.","context":"Thế giới"},
+            {"en":"Families light small oil lamps during Diwali.","vi":"Các gia đình thắp những ngọn đèn dầu nhỏ trong lễ hội ánh sáng Ấn Độ.","context":"Văn hóa"},
+            {"en":"My colleague brought Indian sweets for Diwali.","vi":"Đồng nghiệp mang kẹo Ấn Độ đến nhân dịp lễ hội ánh sáng.","context":"Văn phòng"}
           ]
         },
         {
@@ -923,9 +923,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🕎"
         ,
           examples: [
-            {"en":"Hanukkah candles.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate hanukkah every year with family.","vi":"Chúng tôi tổ chức Hanukkah (Do Thái) hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy hanukkah to you and your family!","vi":"Chúc bạn và gia đình Hanukkah (Do Thái) vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Hanukkah is celebrated for eight nights in winter.","vi":"Hanukkah được kỷ niệm suốt tám đêm vào mùa đông.","context":"Thế giới"},
+            {"en":"Families light one more candle each night of Hanukkah.","vi":"Các gia đình thắp thêm một cây nến mỗi đêm lễ Do Thái.","context":"Gia đình"},
+            {"en":"Kids play with a spinning top during Hanukkah.","vi":"Trẻ em chơi con quay trong dịp lễ Do Thái.","context":"Chơi đùa"}
           ]
         },
         {
@@ -936,9 +936,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧧"
         ,
           examples: [
-            {"en":"Tết holiday in Vietnam.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate tết every year with family.","vi":"Chúng tôi tổ chức Tết hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy tết to you and your family!","vi":"Chúc bạn và gia đình Tết vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Tết is the most important holiday in Vietnam.","vi":"Tết là ngày lễ quan trọng nhất ở Việt Nam.","context":"Văn hóa"},
+            {"en":"Our whole family gathers home for Tết.","vi":"Cả gia đình chúng tôi tụ họp ở nhà đón năm mới.","context":"Gia đình"},
+            {"en":"Flower markets stay open late before Tết.","vi":"Chợ hoa mở cửa muộn trước ngày đầu năm.","context":"Chợ hoa"}
           ]
         },
         {
@@ -949,9 +949,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🏮"
         ,
           examples: [
-            {"en":"Mid-Autumn lanterns.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate mid-autumn festival every year with family.","vi":"Chúng tôi tổ chức Trung thu hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy mid-autumn festival to you and your family!","vi":"Chúc bạn và gia đình Trung thu vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Mid-Autumn Festival is a fun night for kids.","vi":"Trung thu là buổi tối vui cho trẻ em.","context":"Trẻ em"},
+            {"en":"Shops sell colorful lanterns before Mid-Autumn Festival.","vi":"Cửa hàng bán đèn lồng nhiều màu trước dịp rằm tháng Tám.","context":"Mua sắm"},
+            {"en":"We watched lion dancers at the Mid-Autumn Festival.","vi":"Chúng tôi xem múa lân trong đêm hội rằm tháng Tám.","context":"Lễ hội"}
           ]
         },
         {
@@ -962,9 +962,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🥮"
         ,
           examples: [
-            {"en":"Delicious moon cakes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate moon cake every year with family.","vi":"Chúng tôi tổ chức Bánh trung thu hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy moon cake to you and your family!","vi":"Chúc bạn và gia đình Bánh trung thu vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Grandpa likes green bean moon cake with tea.","vi":"Ông nội thích ăn bánh trung thu đậu xanh cùng trà.","context":"Gia đình"},
+            {"en":"We cut one moon cake into four pieces.","vi":"Chúng tôi cắt một chiếc bánh trung thu thành bốn miếng.","context":"Ở nhà"},
+            {"en":"She gave our neighbor a box of moon cakes.","vi":"Cô ấy biếu hàng xóm một hộp bánh trung thu.","context":"Hàng xóm"}
           ]
         },
         {
@@ -975,9 +975,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🏮"
         ,
           examples: [
-            {"en":"Colorful lanterns.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate lantern every year with family.","vi":"Chúng tôi tổ chức Đèn lồng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy lantern to you and your family!","vi":"Chúc bạn và gia đình Đèn lồng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Red lanterns hang along the old town street.","vi":"Đèn lồng đỏ treo dọc con phố cổ.","context":"Du lịch"},
+            {"en":"My son made a star lantern at school.","vi":"Con trai tôi làm một chiếc đèn lồng ngôi sao ở trường.","context":"Ở trường"},
+            {"en":"We turned on the paper lantern at sunset.","vi":"Chúng tôi bật đèn lồng giấy khi mặt trời lặn.","context":"Buổi tối"}
           ]
         },
         {
@@ -988,9 +988,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧧"
         ,
           examples: [
-            {"en":"Give red envelopes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate red envelope every year with family.","vi":"Chúng tôi tổ chức Lì xì hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy red envelope to you and your family!","vi":"Chúc bạn và gia đình Lì xì vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Grandparents give children a red envelope on Tet.","vi":"Ông bà tặng trẻ em một phong bao lì xì dịp Tết.","context":"Gia đình"},
+            {"en":"She put crisp new bills inside each red envelope.","vi":"Cô ấy bỏ những tờ tiền mới vào từng phong bao lì xì.","context":"Chuẩn bị"},
+            {"en":"Kids say thank you when getting a red envelope.","vi":"Trẻ em nói cảm ơn khi nhận lì xì.","context":"Lịch sự"}
           ]
         },
         {
@@ -1001,9 +1001,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💴"
         ,
           examples: [
-            {"en":"Kids love lucky money.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate lucky money every year with family.","vi":"Chúng tôi tổ chức Tiền may mắn hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy lucky money to you and your family!","vi":"Chúc bạn và gia đình Tiền may mắn vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"He saved his lucky money to buy books.","vi":"Cậu bé cất tiền may mắn để mua sách.","context":"Tiết kiệm"},
+            {"en":"Adults give lucky money to wish kids well.","vi":"Người lớn tặng tiền may mắn để chúc trẻ em điều tốt lành.","context":"Phong tục"},
+            {"en":"My daughter counted her lucky money after Tet.","vi":"Con gái tôi đếm tiền may mắn sau dịp Tết.","context":"Ở nhà"}
           ]
         },
         {
@@ -1014,9 +1014,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🐉"
         ,
           examples: [
-            {"en":"Watch the dragon dance.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate dragon dance every year with family.","vi":"Chúng tôi tổ chức Múa rồng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy dragon dance to you and your family!","vi":"Chúc bạn và gia đình Múa rồng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The long dragon dance moved down the road.","vi":"Đoàn múa rồng dài đi dọc con đường.","context":"Đường phố"},
+            {"en":"Ten dancers carried poles for the dragon dance.","vi":"Mười người múa cầm sào cho màn múa rồng.","context":"Lễ hội"},
+            {"en":"Loud drums beat during the dragon dance.","vi":"Tiếng trống lớn vang lên trong màn múa rồng.","context":"Sự kiện"}
           ]
         },
         {
@@ -1027,9 +1027,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🦁"
         ,
           examples: [
-            {"en":"Lunar lion dance.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate lion dance every year with family.","vi":"Chúng tôi tổ chức Múa lân hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy lion dance to you and your family!","vi":"Chúc bạn và gia đình Múa lân vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"A bright red lion dance opened the new shop.","vi":"Màn múa lân màu đỏ tươi khai trương cửa hàng mới.","context":"Cửa hàng"},
+            {"en":"Kids clapped loudly at the school lion dance.","vi":"Trẻ em vỗ tay lớn khi xem múa lân ở trường.","context":"Ở trường"},
+            {"en":"The lion dance jumped up to catch lettuce.","vi":"Đoàn múa lân nhảy lên để lấy rau xà lách.","context":"Lễ hội"}
           ]
         },
         {
@@ -1040,9 +1040,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌷"
         ,
           examples: [
-            {"en":"Celebrate Mother's Day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate mother's day every year with family.","vi":"Chúng tôi tổ chức Ngày của mẹ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy mother's day to you and your family!","vi":"Chúc bạn và gia đình Ngày của mẹ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Mother's Day is on the second Sunday of May.","vi":"Ngày của mẹ rơi vào Chủ nhật thứ hai của tháng Năm.","context":"Lịch lễ"},
+            {"en":"We cooked breakfast for Mom on Mother's Day.","vi":"Chúng tôi nấu bữa sáng cho mẹ vào ngày tri ân mẹ.","context":"Gia đình"},
+            {"en":"I called my mom early on Mother's Day.","vi":"Tôi gọi điện cho mẹ từ sớm vào dịp tri ân mẹ.","context":"Điện thoại"}
           ]
         },
         {
@@ -1053,9 +1053,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "👔"
         ,
           examples: [
-            {"en":"Father's Day gift.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate father's day every year with family.","vi":"Chúng tôi tổ chức Ngày của cha hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy father's day to you and your family!","vi":"Chúc bạn và gia đình Ngày của cha vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Father's Day is in June every year.","vi":"Ngày của cha diễn ra vào tháng Sáu hằng năm.","context":"Lịch lễ"},
+            {"en":"My sister bought a shirt for Father's Day.","vi":"Chị tôi mua một chiếc áo sơ mi nhân dịp tri ân cha.","context":"Mua sắm"},
+            {"en":"We had a family dinner for Father's Day.","vi":"Chúng tôi ăn tối gia đình mừng dịp tri ân cha.","context":"Gia đình"}
           ]
         },
         {
@@ -1066,9 +1066,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌷"
         ,
           examples: [
-            {"en":"Teacher's Day flowers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate teacher's day every year with family.","vi":"Chúng tôi tổ chức Ngày Nhà giáo hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy teacher's day to you and your family!","vi":"Chúc bạn và gia đình Ngày Nhà giáo vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Teacher's Day in Vietnam is on November twentieth.","vi":"Ngày Nhà giáo ở Việt Nam là hai mươi tháng Mười một.","context":"Ở trường"},
+            {"en":"Students bring flowers to class on Teacher's Day.","vi":"Học sinh mang hoa đến lớp vào dịp tri ân thầy cô.","context":"Lớp học"},
+            {"en":"We visited our old teachers on Teacher's Day.","vi":"Chúng tôi đến thăm thầy cô cũ vào dịp tri ân thầy cô.","context":"Kỷ niệm"}
           ]
         },
         {
@@ -1079,9 +1079,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌷"
         ,
           examples: [
-            {"en":"Women's Day March 8.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate women's day every year with family.","vi":"Chúng tôi tổ chức Ngày Quốc tế Phụ nữ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy women's day to you and your family!","vi":"Chúc bạn và gia đình Ngày Quốc tế Phụ nữ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Women's Day is celebrated on March eighth.","vi":"Ngày Quốc tế Phụ nữ được kỷ niệm vào mùng Tám tháng Ba.","context":"Lịch lễ"},
+            {"en":"Our office bought flowers for Women's Day.","vi":"Văn phòng chúng tôi mua hoa nhân dịp mùng Tám tháng Ba.","context":"Văn phòng"},
+            {"en":"Dad cooked dinner for Mom on Women's Day.","vi":"Bố nấu bữa tối cho mẹ vào dịp mùng Tám tháng Ba.","context":"Gia đình"}
           ]
         },
         {
@@ -1092,9 +1092,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎈"
         ,
           examples: [
-            {"en":"Children's Day fun.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate children's day every year with family.","vi":"Chúng tôi tổ chức Ngày Quốc tế Thiếu nhi hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy children's day to you and your family!","vi":"Chúc bạn và gia đình Ngày Quốc tế Thiếu nhi vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Children's Day is on June first.","vi":"Ngày Quốc tế Thiếu nhi là mùng Một tháng Sáu.","context":"Lịch lễ"},
+            {"en":"The park held free games for Children's Day.","vi":"Công viên tổ chức trò chơi miễn phí dịp mùng Một tháng Sáu.","context":"Công viên"},
+            {"en":"Our neighborhood gave gifts to kids on Children's Day.","vi":"Khu phố tặng quà cho trẻ em dịp mùng Một tháng Sáu.","context":"Khu phố"}
           ]
         },
         {
@@ -1105,9 +1105,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🛠️"
         ,
           examples: [
-            {"en":"Labor Day parade.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate labor day every year with family.","vi":"Chúng tôi tổ chức Ngày Quốc tế Lao động hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy labor day to you and your family!","vi":"Chúc bạn và gia đình Ngày Quốc tế Lao động vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Labor Day is a national day off in May.","vi":"Ngày Quốc tế Lao động là ngày nghỉ lễ toàn quốc tháng Năm.","context":"Lịch lễ"},
+            {"en":"Many families travel during the Labor Day break.","vi":"Nhiều gia đình đi du lịch vào kỳ nghỉ đầu tháng Năm.","context":"Du lịch"},
+            {"en":"Factories and schools close on Labor Day.","vi":"Nhà máy và trường học đóng cửa vào dịp mùng Một tháng Năm.","context":"Đi làm"}
           ]
         },
         {
@@ -1118,9 +1118,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎖️"
         ,
           examples: [
-            {"en":"Memorial Day ceremony.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate memorial day every year with family.","vi":"Chúng tôi tổ chức Ngày Tưởng niệm hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy memorial day to you and your family!","vi":"Chúc bạn và gia đình Ngày Tưởng niệm vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Memorial Day honors soldiers who died for their country.","vi":"Ngày Tưởng niệm tôn vinh những người lính đã hy sinh vì đất nước.","context":"Lịch sử"},
+            {"en":"People lay flowers at graves on Memorial Day.","vi":"Mọi người đặt hoa tại nghĩa trang vào dịp tưởng niệm.","context":"Phong tục"},
+            {"en":"Schools in America close on Memorial Day.","vi":"Trường học ở Mỹ đóng cửa vào dịp tưởng niệm cuối tháng Năm.","context":"Thế giới"}
           ]
         },
         {
@@ -1131,9 +1131,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎖️"
         ,
           examples: [
-            {"en":"Honor veterans.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate veterans day every year with family.","vi":"Chúng tôi tổ chức Ngày Cựu chiến binh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy veterans day to you and your family!","vi":"Chúc bạn và gia đình Ngày Cựu chiến binh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Veterans Day is on November eleventh.","vi":"Ngày Cựu chiến binh rơi vào ngày mười một tháng Mười một.","context":"Lịch lễ"},
+            {"en":"Towns hold parades to thank soldiers on Veterans Day.","vi":"Các thị trấn tổ chức diễu hành cảm ơn quân nhân dịp này.","context":"Lễ hội"},
+            {"en":"Students write thank-you notes for Veterans Day.","vi":"Học sinh viết thư cảm ơn nhân dịp tri ân cựu quân nhân.","context":"Ở trường"}
           ]
         },
         {
@@ -1144,9 +1144,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "✝️"
         ,
           examples: [
-            {"en":"Good Friday service.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate good friday every year with family.","vi":"Chúng tôi tổ chức Thứ Sáu Tốt Lành hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy good friday to you and your family!","vi":"Chúc bạn và gia đình Thứ Sáu Tốt Lành vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Good Friday comes two days before Easter.","vi":"Thứ Sáu Tốt Lành diễn ra hai ngày trước lễ Phục sinh.","context":"Lịch lễ"},
+            {"en":"Many churches hold quiet services on Good Friday.","vi":"Nhiều nhà thờ tổ chức buổi lễ trang nghiêm vào thứ Sáu tuần thánh.","context":"Nhà thờ"},
+            {"en":"Banks stay closed in some countries on Good Friday.","vi":"Ngân hàng đóng cửa ở một số nước vào ngày lễ này.","context":"Thế giới"}
           ]
         },
         {
@@ -1157,9 +1157,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📦"
         ,
           examples: [
-            {"en":"Boxing Day sale.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate boxing day every year with family.","vi":"Chúng tôi tổ chức Ngày sau Noel hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy boxing day to you and your family!","vi":"Chúc bạn và gia đình Ngày sau Noel vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Boxing Day is on December twenty-sixth.","vi":"Ngày sau Noel là ngày hai mươi sáu tháng Mười hai.","context":"Lịch lễ"},
+            {"en":"Shops offer big sales on Boxing Day.","vi":"Cửa hàng giảm giá lớn vào ngày hai mươi sáu tháng Mười hai.","context":"Mua sắm"},
+            {"en":"Football leagues play matches on Boxing Day.","vi":"Các giải bóng đá thi đấu vào ngày hai mươi sáu tháng Mười hai.","context":"Thể thao"}
           ]
         },
         {
@@ -1170,9 +1170,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🤡"
         ,
           examples: [
-            {"en":"April Fools' prank.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate april fools every year with family.","vi":"Chúng tôi tổ chức Cá tháng Tư hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy april fools to you and your family!","vi":"Chúc bạn và gia đình Cá tháng Tư vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"April Fools is a day for light jokes.","vi":"Cá tháng Tư là ngày dành cho những trò đùa nhẹ.","context":"Văn hóa"},
+            {"en":"My friend played a funny April Fools trick.","vi":"Bạn tôi bày một trò đùa vui vào mùng Một tháng Tư.","context":"Gặp bạn"},
+            {"en":"Do not believe strange news on April Fools.","vi":"Đừng tin những tin lạ vào mùng Một tháng Tư.","context":"Tin tức"}
           ]
         },
         {
@@ -1183,9 +1183,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "☘️"
         ,
           examples: [
-            {"en":"St. Patrick's parade.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate st. patrick's day every year with family.","vi":"Chúng tôi tổ chức Ngày Thánh Patrick hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy st. patrick's day to you and your family!","vi":"Chúc bạn và gia đình Ngày Thánh Patrick vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"St. Patrick's Day is on March seventeenth.","vi":"Ngày Thánh Patrick diễn ra vào ngày mười bảy tháng Ba.","context":"Thế giới"},
+            {"en":"People wear green clothes on St. Patrick's Day.","vi":"Mọi người mặc quần áo màu xanh lá vào dịp lễ Ireland này.","context":"Trang phục"},
+            {"en":"Ireland holds lively parades for St. Patrick's Day.","vi":"Ireland tổ chức diễu hành sôi động vào dịp lễ tháng Ba.","context":"Lễ hội"}
           ]
         },
         {
@@ -1196,9 +1196,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌍"
         ,
           examples: [
-            {"en":"Celebrate Earth Day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate earth day every year with family.","vi":"Chúng tôi tổ chức Ngày Trái đất hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy earth day to you and your family!","vi":"Chúc bạn và gia đình Ngày Trái đất vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Earth Day is on April twenty-second.","vi":"Ngày Trái đất diễn ra vào ngày hai mươi hai tháng Tư.","context":"Lịch lễ"},
+            {"en":"Our class planted ten trees for Earth Day.","vi":"Lớp chúng tôi trồng mười cây xanh nhân dịp bảo vệ môi trường.","context":"Ở trường"},
+            {"en":"Neighbors picked up park trash on Earth Day.","vi":"Hàng xóm nhặt rác công viên nhân dịp bảo vệ hành tinh.","context":"Cộng đồng"}
           ]
         },
         {
@@ -1209,9 +1209,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎓"
         ,
           examples: [
-            {"en":"Graduation day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate graduation every year with family.","vi":"Chúng tôi tổ chức Lễ tốt nghiệp hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy graduation to you and your family!","vi":"Chúc bạn và gia đình Lễ tốt nghiệp vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our whole family came to my sister's graduation.","vi":"Cả gia đình chúng tôi đến dự lễ tốt nghiệp của chị gái.","context":"Gia đình"},
+            {"en":"She wore a black cap at graduation.","vi":"Cô ấy đội mũ đen trong lễ tốt nghiệp.","context":"Đại học"},
+            {"en":"We took photos with teachers after graduation.","vi":"Chúng tôi chụp ảnh cùng thầy cô sau lễ tốt nghiệp.","context":"Kỷ niệm"}
           ]
         },
         {
@@ -1222,9 +1222,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💃"
         ,
           examples: [
-            {"en":"High school prom.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate prom every year with family.","vi":"Chúng tôi tổ chức Tiệc prom hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy prom to you and your family!","vi":"Chúc bạn và gia đình Tiệc prom vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"High school seniors dance together at prom.","vi":"Học sinh cuối cấp khiêu vũ cùng nhau ở tiệc prom.","context":"Ở trường"},
+            {"en":"She bought a blue dress for prom night.","vi":"Cô ấy mua chiếc váy xanh cho đêm tiệc cuối cấp.","context":"Mua sắm"},
+            {"en":"They decorated the school gym for prom.","vi":"Họ trang trí phòng thể chất trường cho buổi tiệc prom.","context":"Chuẩn bị"}
           ]
         },
         {
@@ -1235,9 +1235,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "👨‍👩‍👧"
         ,
           examples: [
-            {"en":"Family reunion.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate reunion every year with family.","vi":"Chúng tôi tổ chức Họp lớp / mặt hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy reunion to you and your family!","vi":"Chúc bạn và gia đình Họp lớp / mặt vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We held a high school reunion last Sunday.","vi":"Chủ nhật trước chúng tôi tổ chức họp lớp cấp ba.","context":"Họp lớp"},
+            {"en":"Tet is a time for family reunion.","vi":"Tết là dịp sum họp gia đình.","context":"Gia đình"},
+            {"en":"Thirty old classmates came to the reunion.","vi":"Ba mươi bạn cũ đã đến dự buổi họp mặt.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1248,9 +1248,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "👶"
         ,
           examples: [
-            {"en":"Baby shower gifts.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate baby shower every year with family.","vi":"Chúng tôi tổ chức Tiệc đón bé hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy baby shower to you and your family!","vi":"Chúc bạn và gia đình Tiệc đón bé vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Friends hosted a baby shower for Lan.","vi":"Bạn bè tổ chức tiệc đón bé cho Lan.","context":"Gặp bạn"},
+            {"en":"We brought tiny socks to the baby shower.","vi":"Chúng tôi mang tất nhỏ đến buổi tiệc đón bé.","context":"Quà tặng"},
+            {"en":"The baby shower had a pink cake.","vi":"Buổi tiệc đón bé có một chiếc bánh màu hồng.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -1261,9 +1261,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"Wild bachelor party.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate bachelor party every year with family.","vi":"Chúng tôi tổ chức Tiệc độc thân nam hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy bachelor party to you and your family!","vi":"Chúc bạn và gia đình Tiệc độc thân nam vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"His friends planned a dinner for his bachelor party.","vi":"Bạn bè tổ chức bữa tối cho tiệc độc thân nam của anh ấy.","context":"Gặp bạn"},
+            {"en":"The groom had a fun bachelor party on Friday.","vi":"Chú rể có buổi tiệc độc thân nam vui vẻ tối thứ Sáu.","context":"Đám cưới"},
+            {"en":"Six close friends went to the bachelor party.","vi":"Sáu người bạn thân dự buổi tiệc chia tay đời độc thân.","context":"Tụ họp"}
           ]
         },
         {
@@ -1274,9 +1274,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🏠"
         ,
           examples: [
-            {"en":"Housewarming party.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate housewarming every year with family.","vi":"Chúng tôi tổ chức Tân gia hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy housewarming to you and your family!","vi":"Chúc bạn và gia đình Tân gia vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We invited our neighbors to a housewarming dinner.","vi":"Chúng tôi mời hàng xóm ăn tối mừng tân gia.","context":"Nhà mới"},
+            {"en":"She brought a potted plant to the housewarming.","vi":"Cô ấy mang một chậu cây đến buổi tiệc tân gia.","context":"Quà tặng"},
+            {"en":"Thank you for coming to our housewarming.","vi":"Cảm ơn bạn đã đến dự tân gia của chúng tôi.","context":"Đón khách"}
           ]
         },
         {
@@ -1287,9 +1287,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🍽️"
         ,
           examples: [
-            {"en":"Wedding banquet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate banquet every year with family.","vi":"Chúng tôi tổ chức Tiệc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy banquet to you and your family!","vi":"Chúc bạn và gia đình Tiệc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The hotel served a wedding banquet for two hundred.","vi":"Khách sạn phục vụ bữa tiệc cưới cho hai trăm khách.","context":"Đám cưới"},
+            {"en":"Guests wore neat clothes to the evening banquet.","vi":"Khách mặc trang phục gọn gàng dự tiệc tối.","context":"Sự kiện"},
+            {"en":"The school held a banquet for winning athletes.","vi":"Nhà trường tổ chức tiệc mừng các vận động viên chiến thắng.","context":"Ở trường"}
           ]
         },
         {
@@ -1300,9 +1300,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🍖"
         ,
           examples: [
-            {"en":"Backyard BBQ.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate bbq every year with family.","vi":"Chúng tôi tổ chức Nướng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy bbq to you and your family!","vi":"Chúc bạn và gia đình Nướng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We had a family BBQ in the backyard.","vi":"Chúng tôi tổ chức tiệc nướng gia đình ngoài sân sau.","context":"Ở nhà"},
+            {"en":"Dad grilled corn and chicken at the BBQ.","vi":"Bố nướng ngô và thịt gà trong buổi tiệc nướng.","context":"Cuối tuần"},
+            {"en":"Friends brought cold drinks to our beach BBQ.","vi":"Bạn bè mang nước mát đến buổi nướng ngoài biển.","context":"Bãi biển"}
           ]
         },
         {
@@ -1313,9 +1313,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧺"
         ,
           examples: [
-            {"en":"Family picnic.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate picnic every year with family.","vi":"Chúng tôi tổ chức Dã ngoại hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy picnic to you and your family!","vi":"Chúc bạn và gia đình Dã ngoại vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We packed sandwiches for a park picnic.","vi":"Chúng tôi chuẩn bị bánh mì kẹp cho buổi dã ngoại công viên.","context":"Công viên"},
+            {"en":"Spread the blanket under that tree for our picnic.","vi":"Trải tấm thảm dưới gốc cây kia để dã ngoại.","context":"Ngoài trời"},
+            {"en":"Rain made us cancel Sunday's picnic.","vi":"Trời mưa làm chúng tôi hủy buổi dã ngoại Chủ nhật.","context":"Thời tiết"}
           ]
         },
         {
@@ -1326,9 +1326,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎤"
         ,
           examples: [
-            {"en":"Rock concert.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate concert every year with family.","vi":"Chúng tôi tổ chức Buổi hòa nhạc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy concert to you and your family!","vi":"Chúc bạn và gia đình Buổi hòa nhạc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We bought two tickets for Saturday's concert.","vi":"Chúng tôi mua hai vé cho buổi hòa nhạc thứ Bảy.","context":"Âm nhạc"},
+            {"en":"The outdoor concert started at seven.","vi":"Buổi hòa nhạc ngoài trời bắt đầu lúc bảy giờ.","context":"Buổi tối"},
+            {"en":"Everyone clapped loudly after the school concert.","vi":"Mọi người vỗ tay lớn sau buổi hòa nhạc ở trường.","context":"Ở trường"}
           ]
         },
         {
@@ -1339,9 +1339,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎪"
         ,
           examples: [
-            {"en":"Magic show.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate show every year with family.","vi":"Chúng tôi tổ chức Chương trình hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy show to you and your family!","vi":"Chúc bạn và gia đình Chương trình vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our kids loved the water puppet show.","vi":"Các con chúng tôi thích chương trình múa rối nước.","context":"Giải trí"},
+            {"en":"The magic show begins in ten minutes.","vi":"Chương trình ảo thuật bắt đầu sau mười phút nữa.","context":"Sự kiện"},
+            {"en":"We watched a cooking show on Sunday.","vi":"Chủ nhật chúng tôi xem một chương trình nấu ăn.","context":"Ở nhà"}
           ]
         },
         {
@@ -1352,9 +1352,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📚"
         ,
           examples: [
-            {"en":"Book fair.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate fair every year with family.","vi":"Chúng tôi tổ chức Hội chợ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy fair to you and your family!","vi":"Chúc bạn và gia đình Hội chợ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The spring book fair opens this Friday.","vi":"Hội chợ sách mùa xuân mở cửa thứ Sáu này.","context":"Đọc sách"},
+            {"en":"We bought local honey at the town fair.","vi":"Chúng tôi mua mật ong địa phương ở hội chợ thị trấn.","context":"Mua sắm"},
+            {"en":"Our class ran a food stall at the fair.","vi":"Lớp chúng tôi mở một gian hàng đồ ăn ở hội chợ.","context":"Ở trường"}
           ]
         },
         {
@@ -1365,9 +1365,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎨"
         ,
           examples: [
-            {"en":"Art exhibition.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate exhibition every year with family.","vi":"Chúng tôi tổ chức Triển lãm hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy exhibition to you and your family!","vi":"Chúc bạn và gia đình Triển lãm vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We visited a photo exhibition at the museum.","vi":"Chúng tôi đi xem triển lãm ảnh ở bảo tàng.","context":"Bảo tàng"},
+            {"en":"The art exhibition stays open until Sunday.","vi":"Triển lãm tranh mở cửa đến Chủ nhật.","context":"Nghệ thuật"},
+            {"en":"Her painting hung in the school exhibition.","vi":"Bức tranh của cô bé được treo ở triển lãm trường.","context":"Ở trường"}
           ]
         },
         {
@@ -1378,9 +1378,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "👨‍👩‍👧‍👦"
         ,
           examples: [
-            {"en":"Family gathering.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate gathering every year with family.","vi":"Chúng tôi tổ chức Buổi tụ họp hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy gathering to you and your family!","vi":"Chúc bạn và gia đình Buổi tụ họp vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We held a quiet family gathering on Sunday.","vi":"Chủ nhật chúng tôi có buổi tụ họp gia đình ấm cúng.","context":"Gia đình"},
+            {"en":"The holiday gathering lasted until ten.","vi":"Buổi tụ họp ngày lễ kéo dài đến mười giờ.","context":"Buổi tối"},
+            {"en":"Our club has a monthly gathering at this café.","vi":"Câu lạc bộ của chúng tôi có buổi tụ họp hằng tháng ở quán này.","context":"Quán cà phê"}
           ]
         },
         {
@@ -1391,9 +1391,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"Friends get-together.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate get-together every year with family.","vi":"Chúng tôi tổ chức Gặp gỡ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy get-together to you and your family!","vi":"Chúc bạn và gia đình Gặp gỡ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Let's plan a small get-together next week.","vi":"Tuần sau hãy lên lịch một buổi gặp gỡ nhỏ.","context":"Gặp bạn"},
+            {"en":"Old teammates met for a Friday get-together.","vi":"Đồng đội cũ gặp gỡ nhau vào tối thứ Sáu.","context":"Thể thao"},
+            {"en":"Everyone brought fruit to the office get-together.","vi":"Mọi người mang trái cây tới buổi gặp gỡ ở văn phòng.","context":"Văn phòng"}
           ]
         },
         {
@@ -1404,9 +1404,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "⏰"
         ,
           examples: [
-            {"en":"New Year countdown.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate countdown every year with family.","vi":"Chúng tôi tổ chức Đếm ngược hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy countdown to you and your family!","vi":"Chúc bạn và gia đình Đếm ngược vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The crowd joined the ten-second countdown.","vi":"Đám đông cùng tham gia đếm ngược mười giây.","context":"Giao thừa"},
+            {"en":"We watched the New Year countdown on TV.","vi":"Chúng tôi xem đếm ngược năm mới trên TV.","context":"Ở nhà"},
+            {"en":"The countdown ended with loud cheers.","vi":"Màn đếm ngược kết thúc trong tiếng reo hò lớn.","context":"Lễ hội"}
           ]
         },
         {
@@ -1417,9 +1417,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🕛"
         ,
           examples: [
-            {"en":"Midnight celebration.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate midnight every year with family.","vi":"Chúng tôi tổ chức Nửa đêm hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy midnight to you and your family!","vi":"Chúc bạn và gia đình Nửa đêm vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Fireworks started right at midnight.","vi":"Pháo hoa bắt đầu đúng lúc nửa đêm.","context":"Giao thừa"},
+            {"en":"The last train leaves before midnight.","vi":"Chuyến tàu cuối rời ga trước nửa đêm.","context":"Nhà ga"},
+            {"en":"Try not to stay up past midnight.","vi":"Cố gắng đừng thức quá nửa đêm.","context":"Giấc ngủ"}
           ]
         },
         {
@@ -1430,9 +1430,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌄"
         ,
           examples: [
-            {"en":"Easter dawn service.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate dawn every year with family.","vi":"Chúng tôi tổ chức Bình minh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy dawn to you and your family!","vi":"Chúc bạn và gia đình Bình minh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Fishermen left the beach before dawn.","vi":"Ngư dân rời bãi biển trước bình minh.","context":"Biển cả"},
+            {"en":"We woke up at dawn to catch the bus.","vi":"Chúng tôi thức dậy lúc bình minh để kịp xe buýt.","context":"Du lịch"},
+            {"en":"Birds start singing outside at dawn.","vi":"Chim bắt đầu hót ngoài trời lúc bình minh.","context":"Buổi sáng"}
           ]
         },
         {
@@ -1443,9 +1443,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎎"
         ,
           examples: [
-            {"en":"Local customs.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate custom every year with family.","vi":"Chúng tôi tổ chức Phong tục hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy custom to you and your family!","vi":"Chúc bạn và gia đình Phong tục vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Taking off shoes indoors is a local custom.","vi":"Cởi giày khi vào nhà là phong tục địa phương.","context":"Ở nhà"},
+            {"en":"Giving lucky money is a spring custom here.","vi":"Mừng tuổi là phong tục mùa xuân ở đây.","context":"Ngày Tết"},
+            {"en":"Travelers should respect each country's customs.","vi":"Du khách nên tôn trọng phong tục của mỗi quốc gia.","context":"Du lịch"}
           ]
         },
         {
@@ -1456,9 +1456,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "⛪"
         ,
           examples: [
-            {"en":"Religious holiday.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate religious every year with family.","vi":"Chúng tôi tổ chức Tôn giáo hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy religious to you and your family!","vi":"Chúc bạn và gia đình Tôn giáo vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Tet has both family and religious traditions.","vi":"Tết có cả truyền thống gia đình lẫn tôn giáo.","context":"Văn hóa"},
+            {"en":"Many religious holidays happen in spring.","vi":"Nhiều ngày lễ tôn giáo diễn ra vào mùa xuân.","context":"Lịch lễ"},
+            {"en":"Visitors dress neatly at religious sites.","vi":"Du khách ăn mặc gọn gàng tại các điểm tôn giáo.","context":"Du lịch"}
           ]
         },
         {
@@ -1469,9 +1469,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"Secular celebration.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate secular every year with family.","vi":"Chúng tôi tổ chức Thế tục hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy secular to you and your family!","vi":"Chúc bạn và gia đình Thế tục vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"New Year's Day is a secular public holiday.","vi":"Ngày đầu năm là một ngày nghỉ lễ thế tục.","context":"Lịch lễ"},
+            {"en":"The town held a secular music festival.","vi":"Thị trấn tổ chức một lễ hội âm nhạc thế tục.","context":"Lễ hội"},
+            {"en":"Both religious and secular holidays bring people together.","vi":"Cả ngày lễ tôn giáo lẫn thế tục đều gắn kết mọi người.","context":"Cộng đồng"}
           ]
         },
         {
@@ -1482,9 +1482,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📅"
         ,
           examples: [
-            {"en":"Monday is a public holiday.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate public holiday every year with family.","vi":"Chúng tôi tổ chức Ngày nghỉ lễ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy public holiday to you and your family!","vi":"Chúc bạn và gia đình Ngày nghỉ lễ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Banks close on every public holiday.","vi":"Ngân hàng đóng cửa vào mọi ngày nghỉ lễ.","context":"Đi làm"},
+            {"en":"Next Monday is a public holiday for everyone.","vi":"Thứ Hai tới là ngày nghỉ lễ cho mọi người.","context":"Lịch lễ"},
+            {"en":"Buses run less often on a public holiday.","vi":"Xe buýt chạy ít chuyến hơn vào ngày nghỉ lễ.","context":"Giao thông"}
           ]
         },
         {
@@ -1495,9 +1495,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "😴"
         ,
           examples: [
-            {"en":"Take a day off.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate day off every year with family.","vi":"Chúng tôi tổ chức Ngày nghỉ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy day off to you and your family!","vi":"Chúc bạn và gia đình Ngày nghỉ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"I have a day off this Wednesday.","vi":"Thứ Tư này tôi có một ngày nghỉ.","context":"Đi làm"},
+            {"en":"She spent her day off reading at home.","vi":"Cô ấy dành ngày nghỉ để đọc sách ở nhà.","context":"Ở nhà"},
+            {"en":"We cleaned the garden on Dad's day off.","vi":"Chúng tôi dọn vườn vào ngày nghỉ của bố.","context":"Gia đình"}
           ]
         },
         {
@@ -1508,9 +1508,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌞"
         ,
           examples: [
-            {"en":"Happy weekend!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate weekend every year with family.","vi":"Chúng tôi tổ chức Cuối tuần hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy weekend to you and your family!","vi":"Chúc bạn và gia đình Cuối tuần vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"What are you doing this weekend?","vi":"Cuối tuần này bạn làm gì?","context":"Trò chuyện"},
+            {"en":"We visit our grandparents every weekend.","vi":"Chúng tôi thăm ông bà mỗi cuối tuần.","context":"Gia đình"},
+            {"en":"The lake road gets busy on the weekend.","vi":"Đường ven hồ đông đúc vào cuối tuần.","context":"Đi chơi"}
           ]
         },
         {
@@ -1521,9 +1521,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎊"
         ,
           examples: [
-            {"en":"Silver jubilee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate jubilee every year with family.","vi":"Chúng tôi tổ chức Lễ kỷ niệm lớn hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy jubilee to you and your family!","vi":"Chúc bạn và gia đình Lễ kỷ niệm lớn vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The city celebrated its fifty-year jubilee.","vi":"Thành phố tổ chức lễ kỷ niệm lớn năm mươi năm.","context":"Thành phố"},
+            {"en":"Old students returned for the school jubilee.","vi":"Cựu học sinh trở về dự lễ kỷ niệm lớn của trường.","context":"Ở trường"},
+            {"en":"Flags decorated the square during the jubilee.","vi":"Cờ trang trí khắp quảng trường trong lễ kỷ niệm lớn.","context":"Lễ hội"}
           ]
         },
         {
@@ -1534,9 +1534,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🔥"
         ,
           examples: [
-            {"en":"Bonfire night.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate bonfire every year with family.","vi":"Chúng tôi tổ chức Lửa trại hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy bonfire to you and your family!","vi":"Chúc bạn và gia đình Lửa trại vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We sat around the bonfire singing songs.","vi":"Chúng tôi ngồi quanh lửa trại hát ca.","context":"Cắm trại"},
+            {"en":"Campers roasted sweet potatoes in the bonfire.","vi":"Người cắm trại nướng khoai lang bên lửa trại.","context":"Dã ngoại"},
+            {"en":"Pour water on the bonfire before leaving.","vi":"Đổ nước dập lửa trại trước khi rời đi.","context":"An toàn"}
           ]
         },
         {
@@ -1547,9 +1547,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📅"
         ,
           examples: [
-            {"en":"Advent calendar.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate advent every year with family.","vi":"Chúng tôi tổ chức Mùa Vọng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy advent to you and your family!","vi":"Chúc bạn và gia đình Mùa Vọng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Advent begins four Sundays before Christmas.","vi":"Mùa Vọng bắt đầu bốn tuần trước Giáng sinh.","context":"Lịch lễ"},
+            {"en":"Kids open one paper window daily in Advent.","vi":"Trẻ em mở một ô lịch giấy mỗi ngày trong mùa lễ chờ Noel.","context":"Trẻ em"},
+            {"en":"Churches light four candles during Advent.","vi":"Nhà thờ thắp bốn cây nến trong bốn tuần trước Noel.","context":"Nhà thờ"}
           ]
         },
         {
@@ -1560,9 +1560,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌙"
         ,
           examples: [
-            {"en":"Christmas Eve.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate eve every year with family.","vi":"Chúng tôi tổ chức Đêm trước hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy eve to you and your family!","vi":"Chúc bạn và gia đình Đêm trước vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We stayed awake on New Year's eve.","vi":"Chúng tôi thức khuya vào đêm trước năm mới.","context":"Gia đình"},
+            {"en":"Shops close early on the holiday eve.","vi":"Cửa hàng đóng cửa sớm vào đêm trước ngày lễ.","context":"Mua sắm"},
+            {"en":"Our street smelled of cakes on Tet eve.","vi":"Phố chúng tôi thơm mùi bánh vào đêm trước Tết.","context":"Khu phố"}
           ]
         },
         {
@@ -1573,9 +1573,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Holiday season.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate season every year with family.","vi":"Chúng tôi tổ chức Mùa / mùa lễ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy season to you and your family!","vi":"Chúc bạn và gia đình Mùa / mùa lễ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"December is a busy shopping season.","vi":"Tháng Mười hai là mùa lễ mua sắm bận rộn.","context":"Mua sắm"},
+            {"en":"Hotels fill up during the festival season.","vi":"Khách sạn kín phòng trong mùa lễ hội.","context":"Du lịch"},
+            {"en":"Spring is my favorite season of the year.","vi":"Mùa xuân là mùa yêu thích của tôi trong năm.","context":"Thời tiết"}
           ]
         },
         {
@@ -1586,9 +1586,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💌"
         ,
           examples: [
-            {"en":"Season's greetings.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate greeting every year with family.","vi":"Chúng tôi tổ chức Lời chúc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy greeting to you and your family!","vi":"Chúc bạn và gia đình Lời chúc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She sent a warm New Year greeting.","vi":"Cô ấy gửi một lời chúc năm mới ấm áp.","context":"Thư từ"},
+            {"en":"Kids learn polite Tet greetings for elders.","vi":"Trẻ em học lời chúc Tết lễ phép cho người lớn.","context":"Gia đình"},
+            {"en":"He opened the card and read our greeting.","vi":"Anh ấy mở thiệp và đọc lời chúc của chúng tôi.","context":"Sinh nhật"}
           ]
         },
         {
@@ -1599,9 +1599,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🙏"
         ,
           examples: [
-            {"en":"Receive blessings.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate blessing every year with family.","vi":"Chúng tôi tổ chức Lời chúc phúc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy blessing to you and your family!","vi":"Chúc bạn và gia đình Lời chúc phúc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Grandparents give children blessings on Tet.","vi":"Ông bà trao lời chúc phúc cho con cháu dịp Tết.","context":"Gia đình"},
+            {"en":"We asked our parents for their wedding blessing.","vi":"Chúng tôi xin bố mẹ lời chúc phúc cho đám cưới.","context":"Đám cưới"},
+            {"en":"Good health is a great blessing in life.","vi":"Sức khỏe tốt là một điều chúc phúc lớn trong đời.","context":"Suy ngẫm"}
           ]
         },
         {
@@ -1612,9 +1612,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🙏"
         ,
           examples: [
-            {"en":"Silent prayer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate prayer every year with family.","vi":"Chúng tôi tổ chức Lời cầu nguyện hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy prayer to you and your family!","vi":"Chúc bạn và gia đình Lời cầu nguyện vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"She said a quiet prayer for her family.","vi":"Bà đọc một lời cầu nguyện lặng lẽ cho gia đình.","context":"Gia đình"},
+            {"en":"People light incense and say a prayer.","vi":"Mọi người thắp hương và nói lời cầu nguyện.","context":"Phong tục"},
+            {"en":"Morning prayer starts at six at the church.","vi":"Buổi cầu nguyện sáng bắt đầu lúc sáu giờ ở nhà thờ.","context":"Nhà thờ"}
           ]
         },
         {
@@ -1625,9 +1625,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎶"
         ,
           examples: [
-            {"en":"Christmas hymn.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate hymn every year with family.","vi":"Chúng tôi tổ chức Thánh ca hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy hymn to you and your family!","vi":"Chúc bạn và gia đình Thánh ca vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The choir sang a peaceful hymn on Sunday.","vi":"Đội hát thể hiện một bài thánh ca êm dịu ngày Chủ nhật.","context":"Nhà thờ"},
+            {"en":"Grandma knows every word of that old hymn.","vi":"Bà thuộc từng chữ của bài thánh ca cũ đó.","context":"Gia đình"},
+            {"en":"Soft organ music played with the hymn.","vi":"Tiếng đàn vang nhẹ cùng bài thánh ca.","context":"Âm nhạc"}
           ]
         },
         {
@@ -1638,9 +1638,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Sing carols.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate carol every year with family.","vi":"Chúng tôi tổ chức Bài ca Noel hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy carol to you and your family!","vi":"Chúc bạn và gia đình Bài ca Noel vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Students sang winter carols in the hall.","vi":"Học sinh hát bài ca Noel trong hội trường.","context":"Ở trường"},
+            {"en":"The café played cheerful carols all December.","vi":"Quán cà phê mở bài ca Noel vui vẻ suốt tháng Mười hai.","context":"Quán cà phê"},
+            {"en":"We learned a new English carol in class.","vi":"Chúng tôi học một bài ca Noel tiếng Anh mới trên lớp.","context":"Lớp học"}
           ]
         },
         {
@@ -1651,9 +1651,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Christmas wreath.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate wreath every year with family.","vi":"Chúng tôi tổ chức Vòng hoa hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy wreath to you and your family!","vi":"Chúc bạn và gia đình Vòng hoa vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Mom hung a green wreath on the front door.","vi":"Mẹ treo một vòng hoa xanh lên cửa trước.","context":"Ở nhà"},
+            {"en":"The wreath had red ribbons and pine cones.","vi":"Vòng hoa có ruy băng đỏ và quả thông.","context":"Trang trí"},
+            {"en":"They placed a white wreath at the memorial.","vi":"Họ đặt một vòng hoa trắng tại đài tưởng niệm.","context":"Nghi lễ"}
           ]
         },
         {
@@ -1664,9 +1664,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌸"
         ,
           examples: [
-            {"en":"Flower garland.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate garland every year with family.","vi":"Chúng tôi tổ chức Dây hoa hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy garland to you and your family!","vi":"Chúc bạn và gia đình Dây hoa vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We hung a paper garland across the room.","vi":"Chúng tôi treo dây hoa giấy ngang căn phòng.","context":"Trang trí"},
+            {"en":"Fresh yellow garlands decorated the temple gate.","vi":"Những dây hoa tươi màu vàng trang trí cổng chùa.","context":"Lễ hội"},
+            {"en":"Kids made a flower garland in art class.","vi":"Trẻ em làm dây hoa trong giờ mỹ thuật.","context":"Ở lớp"}
           ]
         },
         {
@@ -1677,9 +1677,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🥂"
         ,
           examples: [
-            {"en":"Cheers everyone!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate cheers every year with family.","vi":"Chúng tôi tổ chức Cạn ly hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy cheers to you and your family!","vi":"Chúc bạn và gia đình Cạn ly vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Everyone shouted cheers and tapped their glasses.","vi":"Mọi người hô cạn ly và chạm cốc.","context":"Tiệc tùng"},
+            {"en":"Cheers to our grandfather's good health.","vi":"Cạn ly chúc sức khỏe ông nội.","context":"Gia đình"},
+            {"en":"We raised our juice cups and said cheers.","vi":"Chúng tôi nâng cốc nước trái cây và nói cạn ly.","context":"Sinh nhật"}
           ]
         },
         {
@@ -1690,9 +1690,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🥂"
         ,
           examples: [
-            {"en":"Raise a toast.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate toast every year with family.","vi":"Chúng tôi tổ chức Nâng ly hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy toast to you and your family!","vi":"Chúc bạn và gia đình Nâng ly vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Dad made a short toast at the wedding.","vi":"Bố nâng ly phát biểu ngắn trong đám cưới.","context":"Đám cưới"},
+            {"en":"Let's raise our glasses for a birthday toast.","vi":"Hãy nâng ly chúc mừng sinh nhật.","context":"Sinh nhật"},
+            {"en":"Everyone smiled during the New Year toast.","vi":"Mọi người mỉm cười trong lúc nâng ly chúc năm mới.","context":"Giao thừa"}
           ]
         },
         {
@@ -1703,9 +1703,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "😊"
         ,
           examples: [
-            {"en":"Joyful day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate joyful every year with family.","vi":"Chúng tôi tổ chức Vui vẻ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy joyful to you and your family!","vi":"Chúc bạn và gia đình Vui vẻ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Joyful music filled the whole town square.","vi":"Âm nhạc vui vẻ vang khắp quảng trường thị trấn.","context":"Lễ hội"},
+            {"en":"The wedding was a joyful day for both families.","vi":"Đám cưới là ngày vui vẻ của cả hai gia đình.","context":"Đám cưới"},
+            {"en":"Children's joyful voices echoed in the yard.","vi":"Tiếng trẻ em vui vẻ vang lên ngoài sân.","context":"Ở trường"}
           ]
         },
         {
@@ -1716,9 +1716,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"Festive mood.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate festive every year with family.","vi":"Chúng tôi tổ chức Tưng bừng hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy festive to you and your family!","vi":"Chúc bạn và gia đình Tưng bừng vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Red lanterns gave the street a festive look.","vi":"Đèn lồng đỏ làm con phố trông tưng bừng.","context":"Đường phố"},
+            {"en":"The market feels festive the week before Tet.","vi":"Khu chợ thật tưng bừng vào tuần trước Tết.","context":"Đi chợ"},
+            {"en":"She wore a bright festive dress to the dinner.","vi":"Cô ấy mặc chiếc váy tưng bừng đi ăn tối.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -1729,9 +1729,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Merry Christmas.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate merry every year with family.","vi":"Chúng tôi tổ chức Vui vẻ hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy merry to you and your family!","vi":"Chúc bạn và gia đình Vui vẻ vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"We wished our neighbors a merry holiday.","vi":"Chúng tôi chúc hàng xóm một kỳ nghỉ vui vẻ.","context":"Hàng xóm"},
+            {"en":"A merry song played on the radio.","vi":"Một bài hát vui vẻ vang lên trên đài.","context":"Ở nhà"},
+            {"en":"Everyone was in a merry mood at dinner.","vi":"Mọi người đều có tâm trạng vui vẻ trong bữa tối.","context":"Gia đình"}
           ]
         },
         {
@@ -1742,9 +1742,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "😄"
         ,
           examples: [
-            {"en":"Cheerful kids.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate cheerful every year with family.","vi":"Chúng tôi tổ chức Tươi vui hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy cheerful to you and your family!","vi":"Chúc bạn và gia đình Tươi vui vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Her cheerful smile welcomed every party guest.","vi":"Nụ cười tươi vui của cô ấy chào đón từng vị khách.","context":"Đón khách"},
+            {"en":"Yellow flowers make the dining table look cheerful.","vi":"Hoa vàng làm bàn ăn trông tươi vui.","context":"Ở nhà"},
+            {"en":"The kids sang a cheerful spring song.","vi":"Lũ trẻ hát một bài ca mùa xuân tươi vui.","context":"Ở trường"}
           ]
         },
         {
@@ -1755,9 +1755,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"New Year's Eve party.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate new year's eve every year with family.","vi":"Chúng tôi tổ chức Đêm giao thừa hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy new year's eve to you and your family!","vi":"Chúc bạn và gia đình Đêm giao thừa vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"New Year's Eve is on December thirty-first.","vi":"Đêm giao thừa dương lịch là ngày ba mươi mốt tháng Mười hai.","context":"Lịch lễ"},
+            {"en":"We eat a late dinner on New Year's Eve.","vi":"Chúng tôi ăn tối muộn vào đêm đón năm mới.","context":"Gia đình"},
+            {"en":"Downtown streets stay packed on New Year's Eve.","vi":"Phố trung tâm đông kín người vào tối đón năm mới.","context":"Thành phố"}
           ]
         },
         {
@@ -1768,9 +1768,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📅"
         ,
           examples: [
-            {"en":"New Year's Day resolutions.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate new year's day every year with family.","vi":"Chúng tôi tổ chức Ngày đầu năm hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy new year's day to you and your family!","vi":"Chúc bạn và gia đình Ngày đầu năm vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"New Year's Day is on January first.","vi":"Ngày đầu năm là mùng Một tháng Một.","context":"Lịch lễ"},
+            {"en":"Most shops open late on New Year's Day.","vi":"Hầu hết cửa hàng mở cửa muộn vào mùng Một đầu năm.","context":"Mua sắm"},
+            {"en":"Our family takes a walk on New Year's Day.","vi":"Gia đình chúng tôi đi dạo vào sáng mùng Một.","context":"Gia đình"}
           ]
         },
         {
@@ -1781,9 +1781,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Christmas Eve dinner.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate christmas eve every year with family.","vi":"Chúng tôi tổ chức Đêm Giáng Sinh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy christmas eve to you and your family!","vi":"Chúc bạn và gia đình Đêm Giáng Sinh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Christmas Eve is the night of December twenty-fourth.","vi":"Đêm Giáng Sinh là tối hai mươi bốn tháng Mười hai.","context":"Lịch lễ"},
+            {"en":"Many families go to church on Christmas Eve.","vi":"Nhiều gia đình đi nhà thờ vào tối hai mươi bốn tháng Mười hai.","context":"Nhà thờ"},
+            {"en":"Kids hang their stockings on Christmas Eve.","vi":"Trẻ em treo tất Noel vào tối trước lễ.","context":"Ở nhà"}
           ]
         },
         {
@@ -1794,9 +1794,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎁"
         ,
           examples: [
-            {"en":"Christmas Day presents.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate christmas day every year with family.","vi":"Chúng tôi tổ chức Ngày Giáng Sinh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy christmas day to you and your family!","vi":"Chúc bạn và gia đình Ngày Giáng Sinh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Christmas Day is a quiet holiday for families.","vi":"Ngày Giáng Sinh là kỳ nghỉ yên bình của các gia đình.","context":"Gia đình"},
+            {"en":"They open gifts together on Christmas Day.","vi":"Họ mở quà cùng nhau vào ngày hai mươi lăm tháng Mười hai.","context":"Ở nhà"},
+            {"en":"Post offices close on Christmas Day.","vi":"Bưu điện đóng cửa vào ngày hai mươi lăm tháng Mười hai.","context":"Thế giới"}
           ]
         },
         {
@@ -1807,9 +1807,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Palm Sunday service.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate palm sunday every year with family.","vi":"Chúng tôi tổ chức Chủ nhật Lễ Lá hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy palm sunday to you and your family!","vi":"Chúc bạn và gia đình Chủ nhật Lễ Lá vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Palm Sunday comes one week before Easter.","vi":"Chủ nhật Lễ Lá diễn ra một tuần trước Phục sinh.","context":"Lịch lễ"},
+            {"en":"People carry green branches on Palm Sunday.","vi":"Mọi người cầm cành lá xanh vào ngày lễ này.","context":"Nhà thờ"},
+            {"en":"Our church sang special songs on Palm Sunday.","vi":"Nhà thờ chúng tôi hát những bài riêng vào dịp lễ lá.","context":"Âm nhạc"}
           ]
         },
         {
@@ -1820,9 +1820,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🐰"
         ,
           examples: [
-            {"en":"Easter Monday off.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate easter monday every year with family.","vi":"Chúng tôi tổ chức Thứ Hai Phục sinh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy easter monday to you and your family!","vi":"Chúc bạn và gia đình Thứ Hai Phục sinh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Easter Monday is a holiday in many European countries.","vi":"Thứ Hai Phục sinh là ngày nghỉ ở nhiều nước châu Âu.","context":"Thế giới"},
+            {"en":"Families visit parks on Easter Monday.","vi":"Các gia đình đi công viên vào ngày thứ Hai sau Phục sinh.","context":"Công viên"},
+            {"en":"Schools stay closed on Easter Monday.","vi":"Trường học vẫn đóng cửa vào thứ Hai sau lễ Phục sinh.","context":"Ở trường"}
           ]
         },
         {
@@ -1833,9 +1833,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🛍️"
         ,
           examples: [
-            {"en":"Black Friday sale.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate black friday every year with family.","vi":"Chúng tôi tổ chức Ngày Black Friday hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy black friday to you and your family!","vi":"Chúc bạn và gia đình Ngày Black Friday vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Black Friday brings big discounts at many stores.","vi":"Ngày Black Friday mang lại giảm giá lớn ở nhiều cửa hàng.","context":"Mua sắm"},
+            {"en":"People line up early on Black Friday.","vi":"Mọi người xếp hàng sớm vào thứ Sáu giảm giá cuối tháng Mười một.","context":"Cửa hàng"},
+            {"en":"I bought winter shoes during Black Friday.","vi":"Tôi mua giày mùa đông trong đợt giảm giá cuối tháng Mười một.","context":"Quần áo"}
           ]
         },
         {
@@ -1846,9 +1846,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💻"
         ,
           examples: [
-            {"en":"Cyber Monday deals.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate cyber monday every year with family.","vi":"Chúng tôi tổ chức Cyber Monday hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy cyber monday to you and your family!","vi":"Chúc bạn và gia đình Cyber Monday vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Cyber Monday focuses on online shopping deals.","vi":"Cyber Monday tập trung vào khuyến mãi mua sắm trực tuyến.","context":"Mua sắm"},
+            {"en":"He ordered a new keyboard on Cyber Monday.","vi":"Anh ấy đặt mua bàn phím mới vào thứ Hai giảm giá trực tuyến.","context":"Công nghệ"},
+            {"en":"Delivery drivers stay busy after Cyber Monday.","vi":"Người giao hàng bận rộn sau ngày thứ Hai giảm giá trực tuyến.","context":"Giao hàng"}
           ]
         },
         {
@@ -1859,9 +1859,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💝"
         ,
           examples: [
-            {"en":"Giving Tuesday charity.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate giving tuesday every year with family.","vi":"Chúng tôi tổ chức Ngày cho đi hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy giving tuesday to you and your family!","vi":"Chúc bạn và gia đình Ngày cho đi vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Giving Tuesday encourages people to help others.","vi":"Ngày cho đi khuyến khích mọi người giúp đỡ người khác.","context":"Cộng đồng"},
+            {"en":"Our school collected warm coats for Giving Tuesday.","vi":"Trường chúng tôi quyên góp áo ấm cho ngày thiện nguyện thứ Ba.","context":"Ở trường"},
+            {"en":"She donated books to a library on Giving Tuesday.","vi":"Cô ấy tặng sách cho thư viện vào ngày thiện nguyện.","context":"Thư viện"}
           ]
         },
         {
@@ -1872,9 +1872,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎖️"
         ,
           examples: [
-            {"en":"Honor veterans.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate veterans every year with family.","vi":"Chúng tôi tổ chức Cựu chiến binh hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy veterans to you and your family!","vi":"Chúc bạn và gia đình Cựu chiến binh vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our town thanked local veterans with flowers.","vi":"Thị trấn chúng tôi tặng hoa cảm ơn các cựu chiến binh địa phương.","context":"Cộng đồng"},
+            {"en":"Grandpa met old army veterans on Sunday.","vi":"Chủ nhật ông nội gặp lại các cựu chiến binh cũ.","context":"Gia đình"},
+            {"en":"Veterans shared war stories with our class.","vi":"Các cựu chiến binh kể chuyện chiến tranh cho lớp tôi nghe.","context":"Ở trường"}
           ]
         },
         {
@@ -1885,9 +1885,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🇺🇸"
         ,
           examples: [
-            {"en":"Presidents Day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate presidents day every year with family.","vi":"Chúng tôi tổ chức Ngày Tổng thống hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy presidents day to you and your family!","vi":"Chúc bạn và gia đình Ngày Tổng thống vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Presidents Day is an American holiday in February.","vi":"Ngày Tổng thống là ngày lễ ở Mỹ vào tháng Hai.","context":"Thế giới"},
+            {"en":"Government offices close on Presidents Day.","vi":"Cơ quan nhà nước đóng cửa vào dịp lễ tháng Hai ở Mỹ.","context":"Lịch lễ"},
+            {"en":"Students learn about past leaders before Presidents Day.","vi":"Học sinh học về các lãnh đạo cũ trước dịp lễ này.","context":"Ở trường"}
           ]
         },
         {
@@ -1898,9 +1898,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "⛵"
         ,
           examples: [
-            {"en":"Columbus Day parade.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate columbus day every year with family.","vi":"Chúng tôi tổ chức Ngày Columbus hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy columbus day to you and your family!","vi":"Chúc bạn và gia đình Ngày Columbus vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Columbus Day falls on the second Monday of October.","vi":"Ngày Columbus rơi vào thứ Hai thứ hai của tháng Mười.","context":"Lịch lễ"},
+            {"en":"Some cities hold parades on Columbus Day.","vi":"Một số thành phố tổ chức diễu hành vào ngày lễ tháng Mười này.","context":"Thế giới"},
+            {"en":"Banks close in many states on Columbus Day.","vi":"Ngân hàng đóng cửa ở nhiều bang vào dịp lễ này.","context":"Đi làm"}
           ]
         },
         {
@@ -1911,9 +1911,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🐿️"
         ,
           examples: [
-            {"en":"Groundhog Day prediction.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate groundhog day every year with family.","vi":"Chúng tôi tổ chức Ngày Con Mặt Trời hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy groundhog day to you and your family!","vi":"Chúc bạn và gia đình Ngày Con Mặt Trời vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Groundhog Day is on February second.","vi":"Ngày Con Mặt Trời diễn ra vào mùng Hai tháng Hai.","context":"Thế giới"},
+            {"en":"People watch a small animal on Groundhog Day.","vi":"Mọi người xem một con vật nhỏ đoán thời tiết vào mùng Hai tháng Hai.","context":"Văn hóa"},
+            {"en":"The news reports winter weather on Groundhog Day.","vi":"Bản tin đưa dự báo mùa đông vào dịp mùng Hai tháng Hai.","context":"Thời tiết"}
           ]
         },
         {
@@ -1924,9 +1924,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🤡"
         ,
           examples: [
-            {"en":"April Fools' Day jokes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate april fools' day every year with family.","vi":"Chúng tôi tổ chức Cá Tháng Tư hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy april fools' day to you and your family!","vi":"Chúc bạn và gia đình Cá Tháng Tư vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"April Fools' Day falls on April first.","vi":"Cá Tháng Tư rơi vào mùng Một tháng Tư.","context":"Lịch lễ"},
+            {"en":"Classmates told harmless jokes on April Fools' Day.","vi":"Bạn cùng lớp kể chuyện đùa vô hại vào ngày nói dối.","context":"Ở lớp"},
+            {"en":"Check the date before believing news on April Fools' Day.","vi":"Xem lại ngày trước khi tin tin lạ vào mùng Một tháng Tư.","context":"Tin tức"}
           ]
         },
         {
@@ -1937,9 +1937,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌳"
         ,
           examples: [
-            {"en":"Arbor Day planting.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate arbor day every year with family.","vi":"Chúng tôi tổ chức Ngày Trồng Cây hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy arbor day to you and your family!","vi":"Chúc bạn và gia đình Ngày Trồng Cây vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Arbor Day is a day for planting trees.","vi":"Ngày Trồng Cây là ngày dành cho việc trồng cây xanh.","context":"Môi trường"},
+            {"en":"Students planted young trees for Arbor Day.","vi":"Học sinh trồng cây non nhân dịp trồng cây mùa xuân.","context":"Ở trường"},
+            {"en":"Our town park got twenty new trees on Arbor Day.","vi":"Công viên thị trấn có thêm hai mươi cây mới vào dịp trồng cây.","context":"Công viên"}
           ]
         },
         {
@@ -1950,9 +1950,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📚"
         ,
           examples: [
-            {"en":"World Book Day event.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate world book day every year with family.","vi":"Chúng tôi tổ chức Ngày Sách Thế giới hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy world book day to you and your family!","vi":"Chúc bạn và gia đình Ngày Sách Thế giới vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"World Book Day celebrates reading on April twenty-third.","vi":"Ngày Sách Thế giới tôn vinh việc đọc vào hai mươi ba tháng Tư.","context":"Đọc sách"},
+            {"en":"Our school held a book swap for World Book Day.","vi":"Trường chúng tôi tổ chức đổi sách nhân dịp lễ hội sách.","context":"Ở trường"},
+            {"en":"Bookshops offer discounts during World Book Day.","vi":"Hiệu sách giảm giá trong dịp tôn vinh sách.","context":"Nhà sách"}
           ]
         },
         {
@@ -1963,9 +1963,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🏥"
         ,
           examples: [
-            {"en":"World Health Day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate world health day every year with family.","vi":"Chúng tôi tổ chức Ngày Sức khỏe Thế giới hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy world health day to you and your family!","vi":"Chúc bạn và gia đình Ngày Sức khỏe Thế giới vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"World Health Day is on April seventh.","vi":"Ngày Sức khỏe Thế giới diễn ra vào mùng Bảy tháng Tư.","context":"Sức khỏe"},
+            {"en":"Clinics offer free checkups on World Health Day.","vi":"Phòng khám khám miễn phí vào dịp mùng Bảy tháng Tư.","context":"Y tế"},
+            {"en":"Our class talked about clean water for World Health Day.","vi":"Lớp chúng tôi nói về nước sạch nhân dịp mùng Bảy tháng Tư.","context":"Ở lớp"}
           ]
         },
         {
@@ -1976,9 +1976,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌐"
         ,
           examples: [
-            {"en":"UN Day celebration.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate un day every year with family.","vi":"Chúng tôi tổ chức Ngày Liên Hợp Quốc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy un day to you and your family!","vi":"Chúc bạn và gia đình Ngày Liên Hợp Quốc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"UN Day is celebrated on October twenty-fourth.","vi":"Ngày Liên Hợp Quốc được kỷ niệm vào hai mươi bốn tháng Mười.","context":"Thế giới"},
+            {"en":"Students drew world flags for UN Day.","vi":"Học sinh vẽ cờ các nước nhân dịp hai mươi bốn tháng Mười.","context":"Ở trường"},
+            {"en":"The event promoted peace on UN Day.","vi":"Sự kiện đề cao hòa bình vào dịp hai mươi bốn tháng Mười.","context":"Sự kiện"}
           ]
         },
         {
@@ -1989,9 +1989,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🧑"
         ,
           examples: [
-            {"en":"Party host.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate host every year with family.","vi":"Chúng tôi tổ chức Người tổ chức hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy host to you and your family!","vi":"Chúc bạn và gia đình Người tổ chức vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our host greeted everyone at the front gate.","vi":"Người tổ chức chào đón mọi người ngay cổng trước.","context":"Đón khách"},
+            {"en":"Thank the host before you leave the party.","vi":"Cảm ơn người tổ chức trước khi bạn rời tiệc.","context":"Lịch sự"},
+            {"en":"Minh was a warm host for our class dinner.","vi":"Minh là người tổ chức chu đáo cho bữa tối của lớp.","context":"Gặp bạn"}
           ]
         },
         {
@@ -2002,9 +2002,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "👤"
         ,
           examples: [
-            {"en":"Special guest.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate guest every year with family.","vi":"Chúng tôi tổ chức Khách mời hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy guest to you and your family!","vi":"Chúc bạn và gia đình Khách mời vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Thirty guests came to my grandmother's birthday.","vi":"Ba mươi khách mời đến dự sinh nhật bà tôi.","context":"Gia đình"},
+            {"en":"Mom made tea for our evening guests.","vi":"Mẹ pha trà cho khách mời buổi tối.","context":"Ở nhà"},
+            {"en":"Every guest signed the wedding book.","vi":"Mỗi khách mời đều ký vào sổ cưới.","context":"Đám cưới"}
           ]
         },
         {
@@ -2015,9 +2015,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📨"
         ,
           examples: [
-            {"en":"RSVP by Friday.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate rsvp every year with family.","vi":"Chúng tôi tổ chức Xin vui lòng trả lời hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy rsvp to you and your family!","vi":"Chúc bạn và gia đình Xin vui lòng trả lời vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Please RSVP by Friday so we know how many come.","vi":"Xin vui lòng trả lời trước thứ Sáu để chúng tôi biết số người dự.","context":"Tiệc tùng"},
+            {"en":"Her phone number is next to RSVP on the card.","vi":"Số điện thoại cô ấy ghi cạnh mục xác nhận dự tiệc trên thiệp.","context":"Thiệp mời"},
+            {"en":"I sent an RSVP right after getting the invite.","vi":"Tôi gửi phản hồi dự tiệc ngay sau khi nhận thiệp mời.","context":"Lịch sự"}
           ]
         },
         {
@@ -2028,9 +2028,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎭"
         ,
           examples: [
-            {"en":"Costume party fun.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate costume party every year with family.","vi":"Chúng tôi tổ chức Tiệc hóa trang hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy costume party to you and your family!","vi":"Chúc bạn và gia đình Tiệc hóa trang vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Our club held a fun costume party on Friday.","vi":"Câu lạc bộ tổ chức tiệc hóa trang vui vào tối thứ Sáu.","context":"Câu lạc bộ"},
+            {"en":"He went to the costume party as a pirate.","vi":"Cậu ấy đi tiệc hóa trang trong vai cướp biển.","context":"Tiệc tùng"},
+            {"en":"Everyone voted for the best outfit at the costume party.","vi":"Mọi người bình chọn bộ đồ đẹp nhất ở tiệc hóa trang.","context":"Sự kiện"}
           ]
         },
         {
@@ -2041,9 +2041,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🍱"
         ,
           examples: [
-            {"en":"Bring a dish to potluck.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate potluck every year with family.","vi":"Chúng tôi tổ chức Tiệc góp món hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy potluck to you and your family!","vi":"Chúc bạn và gia đình Tiệc góp món vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"Everyone brings one homemade dish to a potluck.","vi":"Mỗi người mang một món tự nấu đến tiệc góp món.","context":"Tiệc tùng"},
+            {"en":"I made spring rolls for our office potluck.","vi":"Tôi làm nem rán cho buổi tiệc góp món ở văn phòng.","context":"Văn phòng"},
+            {"en":"Our neighbors enjoy a Sunday potluck each month.","vi":"Hàng xóm chúng tôi có buổi tiệc góp món Chủ nhật mỗi tháng.","context":"Hàng xóm"}
           ]
         },
         {
@@ -2054,9 +2054,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🥂"
         ,
           examples: [
-            {"en":"Charity gala.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate gala every year with family.","vi":"Chúng tôi tổ chức Đại tiệc hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy gala to you and your family!","vi":"Chúc bạn và gia đình Đại tiệc vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The city held a music gala to raise funds.","vi":"Thành phố tổ chức đại tiệc âm nhạc để gây quỹ.","context":"Cộng đồng"},
+            {"en":"Guests wore neat suits and dresses to the gala.","vi":"Khách mặc vest và váy lịch sự dự đại tiệc.","context":"Sự kiện"},
+            {"en":"Our school's year-end gala had ten dance acts.","vi":"Đại tiệc cuối năm của trường có mười tiết mục múa.","context":"Ở trường"}
           ]
         },
         {
@@ -2067,9 +2067,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "💃"
         ,
           examples: [
-            {"en":"Grand ball.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate ball every year with family.","vi":"Chúng tôi tổ chức Vũ hội hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy ball to you and your family!","vi":"Chúc bạn và gia đình Vũ hội vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"The palace hosted a grand winter ball.","vi":"Cung điện tổ chức một buổi vũ hội mùa đông lớn.","context":"Truyện kể"},
+            {"en":"She wore a long white dress to the ball.","vi":"Cô ấy mặc chiếc váy trắng dài đến dự vũ hội.","context":"Sự kiện"},
+            {"en":"Music played all night at the spring ball.","vi":"Âm nhạc vang lên suốt đêm ở buổi vũ hội mùa xuân.","context":"Âm nhạc"}
           ]
         },
         {
@@ -2080,9 +2080,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎊"
         ,
           examples: [
-            {"en":"Birthday bash.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We celebrate bash every year with family.","vi":"Chúng tôi tổ chức Tiệc sôi động hàng năm cùng gia đình.","context":"🎉 Lễ hội"},
-            {"en":"Happy bash to you and your family!","vi":"Chúc bạn và gia đình Tiệc sôi động vui vẻ!","context":"🎊 Chúc mừng"}
+            {"en":"They threw a big birthday bash for Grandpa.","vi":"Họ tổ chức một bữa tiệc sôi động mừng sinh nhật ông.","context":"Gia đình"},
+            {"en":"Our street had a lively New Year bash.","vi":"Phố chúng tôi có một bữa tiệc sôi động đón năm mới.","context":"Khu phố"},
+            {"en":"Thanks for inviting us to your summer bash.","vi":"Cảm ơn đã mời chúng tôi đến bữa tiệc sôi động mùa hè.","context":"Gặp bạn"}
           ]
         }
       ]
