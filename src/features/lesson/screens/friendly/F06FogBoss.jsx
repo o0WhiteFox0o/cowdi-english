@@ -9,10 +9,9 @@ import { getWordId } from '../../../vocab/wordProgress';
 import { REGIONS } from '../../../../../shared/regions';
 import { getScreenTitle } from '../../../../../shared/screen-scenarios';
 import { bossFogLevel } from '../../../../../shared/story-season2';
+import { GENERIC_BOSS_LINES } from '../../../../../shared/story-defaults';
 import { resolveLessonStory } from '../../story/resolveStory';
-import { bossItems } from '../items';
-import { createRng } from '../seededRandom';
-import { applyBossDamage, evaluateBossOutcome } from './friendlyLogic';
+import { applyBossDamage, evaluateBossOutcome, buildBossQuestions } from './friendlyLogic';
 import FriendlyFrame from './FriendlyFrame';
 import FogBossSvg from './FogBossSvg';
 import F03CatchWord from './F03CatchWord';
@@ -38,34 +37,8 @@ function hpBarColor(hp) {
   return '#EF4444';
 }
 
-function buildGuestQuizQuestions(guestWords = [], vocabPool = [], rng) {
-  const out = [];
-  const allMeanings = [...new Set([...vocabPool, ...guestWords].map((w) => w?.meaning).filter(Boolean))];
-  for (const g of guestWords.slice(0, 2)) {
-    if (!g?.word || !g?.meaning) continue;
-    const wrong = allMeanings.filter((m) => m !== g.meaning);
-    if (wrong.length < 3) continue;
-    const picks = [];
-    const pool = [...wrong];
-    while (picks.length < 3 && pool.length > 0) {
-      const idx = Math.floor(rng() * pool.length);
-      picks.push(pool.splice(idx, 1)[0]);
-    }
-    const opts = [g.meaning, ...picks];
-    for (let i = opts.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      [opts[i], opts[j]] = [opts[j], opts[i]];
-    }
-    out.push({
-      question: `“${g.word}” có nghĩa là gì?`,
-      options: opts,
-      correct: opts.indexOf(g.meaning),
-      explanation: `${g.word} = ${g.meaning}`,
-      targetWords: [getWordId(g)],
-      isGuest: true,
-    });
-  }
-  return out;
+function fillBossToken(str, bossName) {
+  return String(str || '').replace(/\{boss\}/g, bossName || 'Boss Sương');
 }
 
 /**
@@ -131,23 +104,19 @@ export default function F06FogBoss({
   const passRate = rules?.lessonPassRate ?? 0.7;
 
   const startTimeRef = useRef(Date.now());
+  const advancingRef = useRef(false);
   const [attemptSeed, setAttemptSeed] = useState(seed);
 
-  const questions = useMemo(() => {
-    const rng = createRng(attemptSeed + 606);
-    const base = (Array.isArray(items) && items.length > 0 ? items : bossItems(lesson)).slice(0, 10);
-    const guestQs = buildGuestQuizQuestions(extra.guestWords || [], lesson?.vocabulary || [], rng);
-    const combined = [
-      ...base.map((q, i) => ({ ...q, _key: `b-${i}`, isGuest: false })),
-      ...guestQs.map((q, i) => ({ ...q, _key: `g-${i}`, isGuest: true })),
-    ];
-    if (guestQs.length > 0 && combined.length > 4) {
-      const moved = combined.splice(base.length, guestQs.length);
-      combined.splice(Math.min(3, combined.length), 0, moved[0]);
-      if (moved[1]) combined.splice(Math.min(7, combined.length), 0, moved[1]);
-    }
-    return combined;
-  }, [items, lesson, extra.guestWords, attemptSeed]);
+  // A2: Chốt bộ câu hỏi bất biến cho mỗi lượt đánh (chỉ tạo lại khi người học chủ động bấm "Đánh lại")
+  const [questions, setQuestions] = useState(() =>
+    buildBossQuestions({
+      items,
+      lesson,
+      guestWords: extra.guestWords,
+      seed,
+      isRetry: false,
+    }),
+  );
 
   const lessonTotal = useMemo(() => questions.filter((q) => !q.isGuest).length, [questions]);
   const [qIdx, setQIdx] = useState(0);
@@ -167,7 +136,7 @@ export default function F06FogBoss({
   const [battleEnd, setBattleEnd] = useState(null);
   const [reviewWrongMode, setReviewWrongMode] = useState(false);
   const [petText, setPetText] = useState(
-    storyBoss?.lines?.enter?.vi || `Boss Sương ${regionName} xuất hiện! Trả lời đúng để giải sương nhé!`,
+    storyBoss?.lines?.enter?.vi || `Boss Sương ${regionName} đã xuất hiện. Bạn hãy chọn đáp án đúng để làm tan sương.`,
   );
   const [petTone, setPetTone] = useState('neutral');
 
@@ -178,6 +147,11 @@ export default function F06FogBoss({
     : Math.max(0.15, Math.min(0.85, baseFogOpacity * (0.35 + (bossHp / 100) * 0.65)));
 
   useEffect(() => () => clearTimeout(animTimerRef.current), []);
+
+  // A5: Mở lại khoá chuyển câu sau khi qIdx hoặc trạng thái kết thúc đã cập nhật
+  useEffect(() => {
+    advancingRef.current = false;
+  }, [qIdx, battleEnd]);
 
   useEffect(() => {
     dispatch('battle_start', { lessonId: lesson?.id, region });
@@ -210,8 +184,8 @@ export default function F06FogBoss({
       setPetText(
         storyBoss?.lines?.retreat?.vi ||
         (outcome.perfect
-          ? `Trọn điểm! Boss Sương ${regionName} đã tan biến hoàn toàn!`
-          : `Đạt rồi! Boss Sương ${regionName} phải bỏ chạy rồi!`)
+          ? `Sương quanh ${regionName} đã tan hết.`
+          : `Boss Sương ${regionName} đã lùi lại. Sương mỏng đi nhiều.`)
       );
       dispatch('battle_win', { lessonId: lesson?.id, perfect: outcome.perfect });
       setTimeout(() => {
@@ -232,13 +206,15 @@ export default function F06FogBoss({
       setPetTone('hint');
       setPetText(
         storyBoss?.lines?.fail?.vi ||
-        `Sương vẫn còn dày (cần ≥${Math.round(passRate * 100)}%). Ôn các từ vừa sai rồi đánh lại nha!`
+        fillBossToken(GENERIC_BOSS_LINES.fail?.vi, storyBoss?.name || `Boss Sương ${regionName}`)
       );
       dispatch('battle_lose', { lessonId: lesson?.id });
     }
   }, [lessonTotal, passRate, regionName, storyBoss, dispatch, lesson?.id, onDone]);
 
   const advanceNext = useCallback((nextLessonCorrect, nextGuestTotal, nextGuestCorrect, nextWrongAnswers) => {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
     if (qIdx + 1 < questions.length) {
       setQIdx((i) => i + 1);
     } else {
@@ -293,16 +269,15 @@ export default function F06FogBoss({
         }, 620);
       }, 280);
 
-      const hitLines = storyBoss?.lines?.hit;
-      const storyHitText = Array.isArray(hitLines) && hitLines.length > 0
-        ? hitLines[hitIdxRef.current++ % hitLines.length]?.vi
-        : null;
-
-      setPetText(
-        isCrit
-          ? (storyHitText || `⚡ Combo ${nextCombo}! Đòn chí mạng đánh tan một mảng sương lớn!`)
-          : (storyHitText || 'Chính xác! Pet vừa tung đòn đẩy lùi sương mù!')
+      const hitPool = Array.isArray(storyBoss?.lines?.hit) && storyBoss.lines.hit.length > 0
+        ? storyBoss.lines.hit
+        : GENERIC_BOSS_LINES.hit;
+      const storyHitText = fillBossToken(
+        hitPool[hitIdxRef.current++ % hitPool.length]?.vi,
+        storyBoss?.name || `Boss Sương ${regionName}`,
       );
+
+      setPetText(storyHitText);
       setPetTone('good');
       dispatch('battle_hit', { combo: nextCombo });
       onEvent?.('item_correct', {
@@ -334,11 +309,14 @@ export default function F06FogBoss({
 
       setPetTone('hint');
       const correctTxt = current.options?.[current.correct] || '';
-      const wrongLines = storyBoss?.lines?.wrong;
-      const storyWrongText = Array.isArray(wrongLines) && wrongLines.length > 0
-        ? wrongLines[wrongIdxRef.current++ % wrongLines.length]?.vi
-        : null;
-      setPetText(storyWrongText || `Boss phản công rồi! Đáp án đúng là “${correctTxt}”. Chạm Câu tiếp để phản công!`);
+      const wrongPool = Array.isArray(storyBoss?.lines?.wrong) && storyBoss.lines.wrong.length > 0
+        ? storyBoss.lines.wrong
+        : GENERIC_BOSS_LINES.wrong;
+      const storyWrongText = fillBossToken(
+        wrongPool[wrongIdxRef.current++ % wrongPool.length]?.vi,
+        storyBoss?.name || `Boss Sương ${regionName}`,
+      );
+      setPetText(storyWrongText);
       nextWrongAnswers = [
         ...wrongAnswers,
         {
@@ -365,7 +343,18 @@ export default function F06FogBoss({
 
   const resetBattle = () => {
     clearTimeout(animTimerRef.current);
-    setAttemptSeed((s) => s + 17);
+    const nextSeed = attemptSeed + 17;
+    advancingRef.current = false;
+    setAttemptSeed(nextSeed);
+    setQuestions(
+      buildBossQuestions({
+        items,
+        lesson,
+        guestWords: extra.guestWords,
+        seed: nextSeed,
+        isRetry: true,
+      }),
+    );
     setQIdx(0);
     setPicked(null);
     setPetHp(100);
@@ -383,7 +372,7 @@ export default function F06FogBoss({
     setBattleEnd(null);
     setReviewWrongMode(false);
     setPetTone('neutral');
-    setPetText(storyBoss ? `Tái đấu Legendary ${storyBoss.name}! Cố lên nha!` : `Tái đấu Boss Sương ${regionName}! Cố lên nha!`);
+    setPetText(storyBoss ? `Đánh lại với ${storyBoss.name}.` : `Đánh lại với Boss Sương ${regionName}.`);
   };
 
   if (reviewWrongMode) {
@@ -408,7 +397,7 @@ export default function F06FogBoss({
   return (
     <FriendlyFrame
       skill="boss"
-      title={storyBoss ? `Boss: Legendary ${storyBoss.name}` : getScreenTitle('F-06', region, `Boss ${regionName}`)}
+      title={storyBoss ? `Boss: ${storyBoss.name}` : getScreenTitle('F-06', region, `Boss ${regionName}`)}
       code="F-06"
       counter={`${Math.min(qIdx + 1, questions.length)}/${questions.length}`}
       extraRight={combo >= 2 ? <span className="ff-combo-chip">🔥 Combo x{combo}</span> : null}
@@ -596,22 +585,22 @@ export default function F06FogBoss({
         </>
       )}
 
-      {/* Popup phản hồi khi trả lời sai */}
+      {/* Popup phản hồi khi trả lời sai — B2: chỉ một giọng đưa thông tin đáp án */}
       <ScreenActionModal
         open={Boolean(current && !battleEnd && picked !== null && picked !== current.correct)}
-        title="Boss phản công rồi!"
+        title="Đáp án đúng"
         tone="warning"
         primaryLabel={qIdx + 1 < questions.length ? 'Câu tiếp →' : 'Xem kết quả →'}
         onPrimary={() => advanceNext(lessonCorrect, guestTotal, guestCorrect, wrongAnswers)}
       >
-        <div>Đáp án đúng: <strong>{current?.options?.[current?.correct]}</strong></div>
+        <div><strong>{current?.options?.[current?.correct]}</strong></div>
         {current?.explanation && <div className="small text-muted mt-1">{current.explanation}</div>}
       </ScreenActionModal>
 
       {/* Popup khi chưa đạt ngưỡng Boss */}
       <ScreenActionModal
         open={Boolean(battleEnd && !battleEnd.passed)}
-        title="Chưa giải được hết sương!"
+        title="Chưa giải được hết sương"
         tone="warning"
         primaryLabel="⚔️ Đánh lại"
         onPrimary={resetBattle}
@@ -630,7 +619,7 @@ export default function F06FogBoss({
           durationMs: Date.now() - startTimeRef.current,
         })}
       >
-        Bạn đúng <strong>{lessonCorrect}/{lessonTotal}</strong> câu chính (cần ≥{Math.round(passRate * 100)}%). Hãy ôn nhanh các từ sai rồi phản công nhé!
+        Bạn đúng <strong>{lessonCorrect}/{lessonTotal}</strong> câu chính (cần ≥{Math.round(passRate * 100)}%). Bạn hãy ôn lại các từ sai rồi đánh lại.
       </ScreenActionModal>
     </FriendlyFrame>
   );

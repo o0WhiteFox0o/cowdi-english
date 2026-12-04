@@ -14,7 +14,10 @@
     "build:prod": "vite build --config vite.config.prod.js --mode production",
     "preview": "vite preview",
     "pwa:icons": "node scripts/generate-pwa-icons.mjs",
-    "test": "node --test \"shared/*.test.js\" \"server/tests/*.test.mjs\" \"server/routes/*.test.js\" \"src/data/quiz/*.test.js\" \"src/features/placement/*.test.js\" \"src/pet-rig/*.test.mjs\" \"src/pet-director/*.test.mjs\" \"src/features/vocab/*.test.js\" \"src/utils/*.test.js\" \"src/features/lesson/screens/*.test.mjs\"",
+    "ext:dict-pack": "node scripts/build-dict-pack.mjs",
+    "ext:build": "node scripts/build-extension.mjs",
+    "ext:store": "node scripts/build-extension.mjs --store",
+    "test": "node --test \"shared/*.test.js\" \"server/tests/*.test.mjs\" \"server/routes/*.test.js\" \"src/data/quiz/*.test.js\" \"src/features/placement/*.test.js\" \"src/pet-rig/*.test.mjs\" \"src/pet-director/*.test.mjs\" \"src/features/vocab/*.test.js\" \"src/utils/*.test.js\" \"src/audio/*.test.js\" \"src/features/lesson/screens/*.test.mjs\" \"extension/tests/*.test.mjs\"",
     "docs:changelog": "node scripts/docs/gen-feature-changelog.mjs",
     "docs:update": "node scripts/docs/gen-folder-index.mjs && node scripts/docs/gen-feature-changelog.mjs"
   },

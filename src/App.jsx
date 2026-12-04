@@ -41,6 +41,7 @@ const GachaPage           = lazy(() => import('./features/gacha/GachaPage'));
 const FriendsPage         = lazy(() => import('./pages/FriendsPage'));
 const FriendPetPage       = lazy(() => import('./pages/FriendPetPage'));
 const TypingPage          = lazy(() => import('./pages/TypingPage'));
+const PrivacyPage         = lazy(() => import('./pages/PrivacyPage'));
 const PlacementTest       = lazy(() => import('./features/placement/PlacementTest'));
 
 function PageFallback() {
@@ -137,6 +138,7 @@ export default function App() {
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/friends/:userId" element={<FriendPetPage />} />
             <Route path="/auth-callback" element={<AuthCallbackPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/i/:code" element={<InvitePage />} />
             <Route path="*" element={<LearningPathPage />} />
           </Routes>

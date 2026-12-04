@@ -12,6 +12,7 @@
 
 | Ngày | Người | Mốc / thay đổi chính | Tài liệu / commit |
 |---|---|---|---|
+| 2026-11-30 | Sonny + Antigravity | Ban hành ERD v3.1 (Review, 12 chức năng × 4 bản, 51 trang) thay ERD v2.2; lưu trữ v2.2 vào `_archive/superseded/`; bổ sung `DEC-10..16` và `RK-013..16` | [ERD-COWDI-v3.1](../../04-design/ERD-COWDI-v3.1.md) · [PROMPT](../../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) |
 | 2026-11-28 | Sonny | Đóng gói lại `deploy.zip` nhiều lần trong ngày cho StageIntro, mobile speech, học tiếp màn dở | `06c4b4e`, `b30cac7`, `e9f6e7c` |
 | 2026-11-27 | Trần Trọng Phúc | Tương thích MySQL 5.5/5.6 cho `arena_profiles`; PWA fallback `index.html` | `f24d43b`, `d5ed60e` |
 | 2026-11-24 | Sonny | Migration Kinh tế v2 chạy trên production; vá MySQL < 5.6.5 (RK-005); `deploy.ps1` chuẩn POSIX | `e3f3c36`, [GDE-DEPLOY-PRODUCTION](../../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) |
@@ -23,11 +24,19 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **22** · Từ **2026-03-15** đến **2026-11-29** · Người đóng góp: Sonny (19), Trần Trọng Phúc (3)
+> Số commit: **30** · Từ **2026-03-15** đến **2026-12-03** · Người đóng góp: Sonny (26), Trần Trọng Phúc (4)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-03 | Sonny | Sửa lỗi | ship scripts/verify-deploy.mjs in deploy.zip and run it from site root | `1b7514d` |
+| 2026-12-03 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with unified speak() (PR-A0 + PR-A2a) | `d52e12c` |
+| 2026-12-03 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Boss fix & STD-STORY-VOICE v2.0 | `1f51672` |
+| 2026-12-01 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Cowdi Dict sync & privacy page | `0cc111f` |
+| 2026-11-30 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with Gacha pity/10-pull, Arena Socket.IO & Story/NPC | `ddc5b55` |
+| 2026-11-30 | Sonny | Tài liệu | ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | `a13528f` |
+| 2026-11-30 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for story voice v1.1 + npc_cast | `5664dfc` |
 | 2026-11-29 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for invite starter fix | `2a0971b` |
+| 2026-11-29 | Trần Trọng Phúc | Sửa lỗi | handle disconnect/unauthorized toast, add useRealtimeDegraded & socket.io deploy check | `dc61daa` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip for beginner screens fix | `71ec345` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with session resume, map/summary UI fixes & art prompt docs | `e9f6e7c` |
 | 2026-11-28 | Sonny | Bảo trì | rebuild dist-prod & deploy.zip with mobile speech/reading fix | `b30cac7` |

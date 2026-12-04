@@ -60,26 +60,26 @@ export const SHORT_NAME = {
   'F-09': 'Xếp ghe',   'F-10': 'Trò chuyện', 'F-11': 'Đúng/Sai',
 };
 
-/** 1 dòng luật chơi cố định theo mã màn cho ScreenIntro (STD 4.1) */
+/** 1 dòng luật chơi cố định theo mã màn cho ScreenIntro (STD 4.1 · STD-STORY-VOICE v2.0) */
 export const SCREEN_PLAY_RULES = {
-  'T-01': 'Nghe và xem từng từ mới của bài học nhé!',
-  'T-02': 'Nghe phát âm, đoán nghĩa rồi lật thẻ kiểm tra.',
-  'T-04': 'Đọc kỹ đoạn văn rồi trả lời câu hỏi hiểu bài.',
-  'T-05': 'Nghe câu tiếng Anh rồi chọn nghĩa tiếng Việt đúng.',
-  'T-06': 'Nghe câu mẫu rồi đọc to theo để luyện phát âm.',
-  'T-07': 'Trả lời các câu hỏi tổng hợp để chinh phục ải này!',
-  'T-08': 'Sắp xếp hoặc gõ lại câu tiếng Anh đúng theo nghĩa tiếng Việt.',
-  'F-01': 'Xem và nghe lần lượt từng từ mới; chạm thẻ để dừng hoặc giữ loa nghe chậm.',
-  'F-02': 'Nghe từ và chạm từng chữ cái ghép đúng chính tả.',
-  'F-03': 'Nghe phát âm rồi chọn đúng từ tiếng Anh tương ứng.',
-  'F-04': 'Nghe câu mẫu, đếm 3-2-1 rồi đọc to theo để đưa pet qua chướng ngại.',
-  'F-05': 'Nghe từ khoá rồi chạm đúng ô sương ẩn trong đoạn văn để giải sương.',
-  'F-06': 'Trả lời đúng các câu hỏi tổng hợp để đẩy lùi Boss Sương Mù!',
-  'F-07': 'Nghe khách đặt hàng rồi chọn đúng giỏ có đủ món và số lượng.',
-  'F-08': 'Lật hai thẻ để ghép đúng từ tiếng Anh với nghĩa tiếng Việt.',
-  'F-09': 'Chạm từng thẻ từ xếp đúng thứ tự để hoàn thành câu tiếng Anh.',
-  'F-10': 'Nghe câu hỏi của nhân vật rồi nói (hoặc chạm) câu trả lời phù hợp.',
-  'F-11': 'Đọc câu trên thẻ rồi chọn Đúng hoặc Sai (hoặc vuốt thẻ trái/phải).',
+  'T-01': 'Bạn hãy nghe và xem kỹ từng từ mới của bài học.',
+  'T-02': 'Bạn hãy nghe phát âm, đoán nghĩa rồi lật thẻ kiểm tra.',
+  'T-04': 'Bạn hãy đọc kỹ đoạn văn rồi trả lời câu hỏi hiểu bài.',
+  'T-05': 'Bạn hãy nghe câu tiếng Anh rồi chọn nghĩa tiếng Việt đúng.',
+  'T-06': 'Bạn hãy nghe câu mẫu rồi đọc rõ từng từ theo mẫu.',
+  'T-07': 'Bạn hãy trả lời các câu hỏi tổng hợp của bài học.',
+  'T-08': 'Bạn hãy sắp xếp hoặc viết lại câu tiếng Anh đúng nghĩa.',
+  'F-01': 'Bạn hãy xem và nghe lần lượt từng thẻ từ mới.',
+  'F-02': 'Bạn hãy nghe từ và chạm từng chữ cái ghép đúng chính tả.',
+  'F-03': 'Bạn hãy nghe phát âm rồi chọn đúng từ tiếng Anh.',
+  'F-04': 'Bạn hãy nghe câu mẫu rồi đọc rõ theo nhịp đếm.',
+  'F-05': 'Bạn hãy nghe từ khoá rồi chạm đúng ô sương trong đoạn văn.',
+  'F-06': 'Bạn hãy trả lời đúng các câu hỏi để đẩy lùi màn sương.',
+  'F-07': 'Bạn hãy nghe khách đặt hàng rồi chọn giỏ đúng số lượng.',
+  'F-08': 'Bạn hãy lật hai thẻ để ghép đúng từ với nghĩa tiếng Việt.',
+  'F-09': 'Bạn hãy chạm từng thẻ từ theo đúng thứ tự của câu.',
+  'F-10': 'Bạn hãy nghe câu hỏi của nhân vật rồi nói câu trả lời.',
+  'F-11': 'Bạn hãy đọc câu trên thẻ rồi chọn Đúng hoặc Sai.',
 };
 
 export const SCREEN_SYSTEM_FF_KEY = 'cowdi_ff_screenSystemV1';

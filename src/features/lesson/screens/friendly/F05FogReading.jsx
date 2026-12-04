@@ -60,6 +60,14 @@ export default function F05FogReading({
   const [qIdx, setQIdx] = useState(0);
   const [qPicked, setQPicked] = useState(null);
   const [qFirstTryOk, setQFirstTryOk] = useState(0);
+  const advancingQRef = useRef(false);
+  const qTimerRef = useRef(null);
+
+  useEffect(() => {
+    advancingQRef.current = false;
+  }, [qIdx, stage]);
+
+  useEffect(() => () => clearTimeout(qTimerRef.current), []);
   const [petText, setPetText] = useState('Nghe từ khóa rồi chạm đúng ô sương ẩn trong đoạn văn nhé!');
   const [petTone, setPetTone] = useState('neutral');
 
@@ -167,7 +175,10 @@ export default function F05FogReading({
       setPetTone('good');
       setPetText('Chính xác! Con hiểu rất rõ đoạn văn này!');
       onEvent?.('item_correct', { itemId: `f05-q-${qIdx}`, wordIds: [], skill: 'read' });
-      setTimeout(() => {
+      clearTimeout(qTimerRef.current);
+      qTimerRef.current = setTimeout(() => {
+        if (advancingQRef.current) return;
+        advancingQRef.current = true;
         if (qIdx + 1 < questions.length) {
           setQIdx((i) => i + 1);
           setQPicked(null);
@@ -312,6 +323,8 @@ export default function F05FogReading({
         tone="warning"
         primaryLabel={qIdx + 1 < questions.length ? 'Câu tiếp →' : 'Hoàn thành màn →'}
         onPrimary={() => {
+          if (advancingQRef.current) return;
+          advancingQRef.current = true;
           if (qIdx + 1 < questions.length) {
             setQIdx((i) => i + 1);
             setQPicked(null);

@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (PO) |
-| Cập nhật gần nhất | 2026-12-04 · Trần Trọng Phúc + Antigravity — bổ sung `PROC-ARENA-CHALLENGE-BOARD-v1.0.md` & `PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md` (Đấu trường 3 đối thủ OMG3Q & Đánh Boss mốc sát thương) |
+| Cập nhật gần nhất | 2026-12-04 · Trần Trọng Phúc + Antigravity — bổ sung `PROC-ARENA-CHALLENGE-BOARD-v1.0.md`, `PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md`, `RULE-ARENA-PET-v1.0.md` & gộp gói Âm thanh `WS-12` từ `origin/main` |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) |
 
 > - Mỗi file tài liệu = 1 dòng. Tạo / đổi tên / đổi phiên bản / đổi trạng thái → **sửa dòng tương ứng trong cùng commit**.
@@ -75,8 +75,9 @@
 | Loại | Tài liệu | File | Chức năng | Ver | Trạng thái | Tên cũ |
 |---|---|---|---|---|---|---|
 | SDD | Thiết kế toàn hệ thống (bản Word) | [SDD-COWDI-v1.0.docx](../04-design/SDD-COWDI-v1.0.docx) | COWDI | 1.0 | Approved | Cowdi_SDD_v1.0.docx |
-| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](../04-design/ERD-COWDI-v1.0.md) · [Excel](../04-design/Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Superseded bởi ERD v2.2 | — |
-| ERD | **Sơ đồ cơ sở dữ liệu v2.2 (12 trang, thêm bảng `npc_cast` ở trang 3 & 9)** | [ERD-COWDI-v2.2.drawio](../04-design/ERD-COWDI-v2.2.drawio) | OPS, STORY | 2.2 | Approved | (mới 2026-11-29) |
+| ERD | Thiết kế cơ sở dữ liệu (bảng & quan hệ) | [ERD-COWDI-v1.0.md](../04-design/ERD-COWDI-v1.0.md) · [Excel](../04-design/Cowdi_English_Physical_ERD_v1.0.xlsx) | OPS | 1.0 | Superseded bởi ERD v3.1 | — |
+| ERD | **Thiết kế cơ sở dữ liệu toàn hệ thống v3.1 (bản chữ: 12 chức năng × 4 bản, 34 bảng, lỗ hổng H1–H7, lộ trình M0–M4)** | [ERD-COWDI-v3.1.md](../04-design/ERD-COWDI-v3.1.md) | OPS | 3.1 | Review | — |
+| ERD | **Sơ đồ cơ sở dữ liệu toàn hệ thống v3.1 (bản vẽ draw.io 51 trang: 12 chức năng × 4 bản)** | [ERD-COWDI-v3.1.drawio](../04-design/ERD-COWDI-v3.1.drawio) | OPS | 3.1 | Review | (thay ERD v2.2) |
 | WRD | Sơ đồ trang web & phân hệ | [WRD-COWDI-v1.0.md](../04-design/WRD-COWDI-v1.0.md) | PLATFORM | 1.0 | Approved | WEB-RELATIONSHIP-DIAGRAM-v1.0.md |
 | SDD | **Kinh tế & Chiến đấu v2.1 — nguồn sự thật hiện hành** | [SDD-ECONOMY-BATTLE-v2.1.md](../04-design/SDD-ECONOMY-BATTLE-v2.1.md) | ECONOMY, ARENA | 2.1 | Approved | ECONOMY-BATTLE-V2-IMPLEMENTATION.md |
 | SDD | Đặc tả chiến đấu pet v2 (bản Word gốc) | [SDD-PET-BATTLE-SPEC-v2.0.docx](../04-design/SDD-PET-BATTLE-SPEC-v2.0.docx) | ARENA | 2.0 | Superseded bởi v2.1 khi mâu thuẫn | Dac-ta-chien-dau-pet-Cowdi-v2.docx |
@@ -103,6 +104,7 @@
 | SDD | Duel kiểu Pokémon bản đầu | [SDD-DUEL-BATTLE-v1.0.md](../04-design/SDD-DUEL-BATTLE-v1.0.md) | ARENA | 1.0 | Superseded một phần (công thức trận) | DUEL-BATTLE-DESIGN.md |
 | SDD | Gửi trứng pet cho bạn (Invite) | [SDD-INVITE-v1.0.md](../04-design/SDD-INVITE-v1.0.md) | FRIENDS | 1.0 | Approved | INVITE-FEATURE-DESIGN.md |
 | SDD | Chia sẻ không làm phiền | [SDD-SHARE-v1.0.md](../04-design/SDD-SHARE-v1.0.md) | FRIENDS | 1.0 | Approved | SHARE-FEATURE-DESIGN.md |
+| SDD | **Tiện ích trình duyệt Cowdi Dict: dịch nhanh kiểu DDict, Mẹo nhớ Cowdi & đồng bộ Sổ từ** | [SDD-COWDI-DICT-v1.0.md](../04-design/SDD-COWDI-DICT-v1.0.md) | FLASHCARD, PLATFORM | 1.0 | Approved | — |
 
 ## 05 — Triển khai: quy chuẩn, hướng dẫn, kế hoạch (ISO/IEC/IEEE 12207 · 26514)
 
@@ -114,6 +116,7 @@
 | GDE | Triển khai & dùng PWA | [GDE-PWA-v1.0.md](../05-implementation/GDE-PWA-v1.0.md) | OPS | 1.0 | Approved | PWA-GUIDE.md |
 | GDE | **Rà soát & phát hiện lỗi hệ thống trước khi deploy** | [GDE-SYSTEM-AUDIT-BUGS-v1.0.md](../05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | PLATFORM | 1.0 | Approved | — |
 | GDE | Hệ thống từ vựng | [GDE-VOCABULARY-v1.0.md](../05-implementation/GDE-VOCABULARY-v1.0.md) | FLASHCARD | 1.0 | Approved | VOCABULARY.md |
+| GDE | **Xuất bản Cowdi Dict lên Chrome Web Store & Edge Add-ons** | [GDE-COWDI-DICT-PUBLISH-v1.0.md](../05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md) | PLATFORM, FLASHCARD | 1.0 | Approved | — |
 | GDE | **Cách dùng trang admin chỉnh động tác pet `/admin/pet-motion`** | [GDE-PET-MOTION-ADMIN.md](../05-implementation/GDE-PET-MOTION-ADMIN.md) | PET | sống | Approved | docs/HUONG-DAN-CHINH-DONG-TAC-PET.md |
 | GDE | Cấu trúc ảnh pet WebP & danh mục 22 pet | [GDE-PET-IMAGES-v1.0.md](../05-implementation/GDE-PET-IMAGES-v1.0.md) | PET, ART | 1.0 | Superseded một phần bởi STD-ART-STYLE-v1.1 | PET-IMAGE-GUIDE.md |
 | REG | Danh mục tài nguyên hình ảnh | [REG-IMAGE-CATALOG.md](../05-implementation/REG-IMAGE-CATALOG.md) | ART | sống | Approved | IMAGE_CATALOG.md |
@@ -122,10 +125,17 @@
 | RPT | Khảo sát code Bước 0 — Bạn bè | [RPT-FRIENDS-SURVEY.md](../05-implementation/RPT-FRIENDS-SURVEY.md) | FRIENDS | — | Approved | — |
 | TASK | **Kế hoạch 8 bước Bạn bè & Thưởng mời bạn** | [TASK-FRIENDS.md](../05-implementation/TASK-FRIENDS.md) | FRIENDS | 2.0 | Done (gộp `main`) | — |
 | PROMPT | **Sửa luồng mời bạn: người mới chọn Cowdi hoặc Quay pet** | [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](../05-implementation/PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | FRIENDS, GACHA, PET | 1.0 | Done (2026-11-29) | GEMINI-INVITE-STARTER-FIX.md |
+| PROMPT | **Cập nhật bộ tài liệu & quy tắc làm việc từ ERD v2.2 lên ERD v3.1** | [PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | OPS, DOCS | 1.0 | Review | (mới 2026-11-30) |
 | RPT | Khảo sát code Bước 0 — Pet Director V2 | [RPT-PET-DIRECTOR-SURVEY.md](../05-implementation/RPT-PET-DIRECTOR-SURVEY.md) | PET | — | Approved | — |
 | TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](../05-implementation/TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) | — |
 | RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](../05-implementation/RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved | — |
 | TASK | **Kế hoạch Flashcard v1.4 (PR A–C)** | [TASK-FLASHCARD-v1.4.md](../05-implementation/TASK-FLASHCARD-v1.4.md) | FLASHCARD | 1.4 | Done (gộp `main`) | — |
+| TASK | **Kế hoạch gói Âm thanh: howler.js + giọng đọc Kokoro (PR A0–A5), kết quả Bước 0, nghiệm thu N1–N15** | [audio/VOICE-PLAN.md](../05-implementation/audio/VOICE-PLAN.md) | PLATFORM, FLASHCARD | sống | In Progress (A0 + A2a code xong, chờ UAT N15) | (mới 2026-12-03) |
+| PROMPT | Giao AI: howler.js + giọng đọc dựng sẵn Kokoro (spec gốc) | [audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md](../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md) | PLATFORM, FLASHCARD | 1.0 | Approved (bổ sung bởi Addendum v1.1) | (mới 2026-12-03) |
+| PROMPT | Bổ sung v1.1: trả lời Bước 0, thứ tự PR chốt, iOS/SW/`voice_miss`, N13–N15 | [audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md](../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md) | PLATFORM, FLASHCARD | 1.1 | Approved | (mới 2026-12-03) |
+| STD | **Audio Design Bible: 5 trụ cột, kiến trúc 4 bus, leitmotif pet, Fog Filter, bản đồ âm thanh, prompt Lyria** | [audio/specs/AUDIO-DESIGN-BIBLE.md](../05-implementation/audio/specs/AUDIO-DESIGN-BIBLE.md) | PLATFORM, PET, STORY | 1.0 | Approved | claude/AUDIO-DESIGN-BIBLE.md (chép vào repo 2026-12-03) |
+| PROMPT | Giao AI: chọn và tích hợp SFX + ambience từ thư viện có giấy phép | [audio/specs/GEMINI-SFX-INTEGRATION.md](../05-implementation/audio/specs/GEMINI-SFX-INTEGRATION.md) | PLATFORM | 1.0 | Approved (chưa làm) | claude/GEMINI-SFX-INTEGRATION.md (chép vào repo 2026-12-03) |
+| PROMPT | Giao AI: Safe Release — khoá tính năng PvP cho staff, ẩn tên thật, sửa SEO (A0 âm thanh dùng §2.1 + §3.1) | [audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md](../05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md) | ARENA, PLATFORM | 1.0 | Approved (§2.1 + §3.1 đã làm; phần còn lại chưa làm) | claude/GEMINI-SAFE-RELEASE-STAFF-GATE.md (chép vào repo 2026-12-03) |
 | RPT | Khảo sát code Bước 0 — Hệ thống Màn học | [RPT-SCREEN-SYSTEM-SURVEY.md](../05-implementation/RPT-SCREEN-SYSTEM-SURVEY.md) | SCREEN | — | Approved | — |
 | TASK | **Kế hoạch Hệ thống Màn học 4 đợt (`WS-11`)** | [TASK-SCREEN-SYSTEM.md](../05-implementation/TASK-SCREEN-SYSTEM.md) | SCREEN | 1.2 | In Progress (Đợt 1–4b xong; 4c chờ 2 tuần chạy thật) | — |
 | PROMPT | **Gói giao việc Màn học cho AI: README + Đợt 1–4 + Phụ lục Đợt 3** | [screen-system/README.md](../05-implementation/screen-system/README.md) · [P1](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) · [P2](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) · [P3](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) · [P3-Phụ lục](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) · [P4](../05-implementation/screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | SCREEN | 1.3 | Approved | GEMINI-SCREEN-SYSTEM-PHASE1..4.md, GEMINI-PHASE3-ADDENDUM.md |
@@ -145,7 +155,8 @@
 | STD | **Chuẩn nội dung bài học 3 cấp** | [content/STD-LESSON-CONTENT-v1.0.md](../05-implementation/content/STD-LESSON-CONTENT-v1.0.md) | LESSON | 1.0 | Approved | — |
 | STD | **Chuẩn chất lượng câu hỏi trắc nghiệm** (5 luật cứng, 14 mã kiểm tra) | [content/STD-QUESTION-QUALITY-v1.0.md](../05-implementation/content/STD-QUESTION-QUALITY-v1.0.md) | QUESTION | 1.0 | Approved | — |
 | STD | Chuẩn văn phong lời dẫn & hội thoại Mở ải (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](../05-implementation/content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved (bổ sung bởi STD-STORY-VOICE v1.1) | 04-design/HUONG-DAN-VAN-PHONG-LOI-DAN.md (đăng ký bổ sung 2026-11-28) |
-| STD | **Chuẩn giọng văn câu dẫn truyện Mùa 2 (V1–V9) & mô hình dàn NPC quản lý động (`npc_cast`)** | [content/STD-STORY-VOICE-v1.1.md](../05-implementation/content/STD-STORY-VOICE-v1.1.md) | STORY | 1.1 | Approved | (mới 2026-11-29) |
+| STD | Chuẩn giọng văn câu dẫn truyện v1.1 & mô hình dàn NPC quản lý động (`npc_cast`) | [content/STD-STORY-VOICE-v1.1.md](../05-implementation/content/STD-STORY-VOICE-v1.1.md) | STORY | 1.1 | Superseded bởi v2.0 (giữ mục 4 NPC) | (2026-11-29) |
+| STD | **Chuẩn giọng văn sách giáo khoa tiểu học cho lời dẫn truyện (`STD-STORY-VOICE v2.0`)** | [content/STD-STORY-VOICE-v2.0.md](../05-implementation/content/STD-STORY-VOICE-v2.0.md) | STORY | 2.0 | Approved | (mới 2026-12-03) |
 | PROMPT | Giao AI rà soát câu hỏi | [content/PROMPT-QUESTION-QA.md](../05-implementation/content/PROMPT-QUESTION-QA.md) | QUESTION | 1.0 | Approved | GEMINI-QUESTION-QA.md |
 | PROMPT | Giao AI soạn / nâng cấp bài học | [content/PROMPT-LESSON-CONTENT.md](../05-implementation/content/PROMPT-LESSON-CONTENT.md) | LESSON | sống | Approved | PROMPT-GEMINI-CONTENT.md |
 | GDE | Đối chiếu bài v2 với UI hiện tại & 10 việc sửa UI `U1–U10` | [content/GDE-LESSON-UI-MAPPING.md](../05-implementation/content/GDE-LESSON-UI-MAPPING.md) | LESSON | sống | Approved | MAP-CURRENT-UI.md |
@@ -195,6 +206,7 @@
 | Tài liệu | File | Trạng thái | Ghi chú |
 |---|---|---|---|
 | Quy tắc tài liệu v1.1 | [superseded/DOCP-COWDI-v1.1.md](../_archive/superseded/DOCP-COWDI-v1.1.md) | Superseded | Thay bằng DOCP-COWDI-v2.0 (2026-11-28) |
+| Sơ đồ cơ sở dữ liệu v2.2 (12 trang) | [superseded/ERD-COWDI-v2.2.drawio](../_archive/superseded/ERD-COWDI-v2.2.drawio) | Superseded bởi ERD v3.1 | Thay bằng ERD-COWDI-v3.1 (2026-11-30) |
 | SCMP v0.1 (khung rỗng) | [superseded/SCMP-COWDI-v0.1.md](../_archive/superseded/SCMP-COWDI-v0.1.md) | Superseded | Thay bằng SCMP-COWDI-v1.0 |
 | STP v0.1 (khung rỗng) | [superseded/STP-COWDI-v0.1.md](../_archive/superseded/STP-COWDI-v0.1.md) | Superseded | Thay bằng STP-COWDI-v1.0 |
 | Kinh tế & Chiến đấu v2.0 | [obsolete/SDD-ECONOMY-BATTLE-v2.0.md](../_archive/obsolete/SDD-ECONOMY-BATTLE-v2.0.md) | Obsolete | Thay bằng v2.1 |

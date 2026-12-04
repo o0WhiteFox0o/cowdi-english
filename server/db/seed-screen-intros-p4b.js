@@ -1,7 +1,8 @@
 /**
- * 36 câu dẫn bản nháp (status = 'draft') cho Hệ thống Màn học Đợt 4b.
+ * 36 câu dẫn bản nháp (status = 'draft') cho Hệ thống Màn học Đợt 4b (STD-STORY-VOICE v2.0).
  * 3 mã mới (F-07, F-10, F-11) × 3 vùng (BD, TG, VS) × 4 câu = 36 dòng.
- * Tuân thủ chặt REGION_BRIEF, HUMAN_CAST, ≤ 25 chữ tiếng Việt, không nhắc Gem/tiền, không đổ lỗi.
+ * Giọng sách giáo khoa tiểu học thập niên 1990: ngôi thứ ba, mỗi câu ≤ 15 chữ,
+ * cả lời dẫn ≤ 25 chữ, câu cuối bắt đầu bằng "Bạn hãy ", không từ đệm, không dấu "!".
  */
 
 export const P4B_INTRO_CODES = ['F-07', 'F-10', 'F-11'];
@@ -10,64 +11,64 @@ export const P4B_INTRO_REGIONS = ['BD', 'TG', 'VS'];
 const RAW_P4B_INTROS = {
   'F-07': {
     BD: [
-      'Trên Bến Đò Ông Tư có ghe hàng đang đậu kìa! Con nghe khách đặt rồi chọn đúng giỏ giao nha!',
-      'Khách bên bờ sông đang gọi đặt hàng mang sang Cù Lao. Con nghe kỹ số lượng rồi chọn giỏ nhé!',
-      'Sương sớm trên sông đã dịu rồi! Con nghe đơn hàng của khách và chọn giỏ chuẩn cùng Cowdi nha!',
-      'Ông Tư cổ vũ con giao đủ sáu đơn hàng thật nhanh trên bến gỗ. Giữ nút loa để nghe chậm nhé!',
+      'Một chiếc ghe hàng vừa cập sát bến gỗ đầu làng. Bạn hãy nghe khách dặn và chọn đúng giỏ.',
+      'Khách đi đò nhờ chọn mấy món quà quê mang sang cù lao. Bạn hãy nghe kỹ số lượng từng món.',
+      'Buổi sớm trên bến sông, tiếng gọi hàng vang lên rộn rã. Bạn hãy nghe đơn hàng và chọn giỏ.',
+      '{ong_tu} phụ xếp các giỏ trái cây gọn gàng trên mũi đò. Bạn hãy nghe rõ tên món và số đếm.',
     ],
     TG: [
-      'Dưới chân Tháp Gió có phiên chợ nhỏ thật vui! Con nghe kỹ đơn hàng rồi chọn đúng giỏ nhé!',
-      'Mimi đứng đếm giúp con số lượng từng món trên cánh đồng Tháp Gió. Nghe thật rõ rồi chọn nha!',
-      'Owlbert nhắc con chú ý cả tên món và số lượng nhé! Cùng Cowdi giao chuẩn từng giỏ hàng nào!',
-      'Storm mang đơn hàng theo làn gió Tháp Gió tới rồi! Con lắng nghe rồi chọn giỏ thật nhanh nha!',
+      'Dưới chân Tháp Gió có mở một quầy nông sản nhỏ buổi sáng. Bạn hãy nghe khách đặt và chọn giỏ.',
+      'Mimi xếp bốn chiếc giỏ mây ngay ngắn trên mặt bàn gỗ. Bạn hãy nghe số lượng rồi chọn đúng giỏ.',
+      'Owlbert cẩn thận kiểm lại từng món đồ trong phiếu đặt hàng. Bạn hãy nghe kỹ tên món và số lượng.',
+      'Làn gió mát mang theo lời gọi món của khách qua sân tháp. Bạn hãy nghe rõ và chọn giỏ hàng.',
     ],
     VS: [
-      'Giữa Vườn Sữa xanh mát, khách đang gọi đặt từng giỏ hàng kìa! Con nghe rõ rồi chọn đúng nhé!',
-      'Bamboo chuẩn bị sẵn bốn giỏ hàng bên rừng trúc Vườn Sữa. Nghe thật kỹ số lượng cùng bò nha!',
-      'Đàn gà ở Vườn Sữa đứng xem con chọn giỏ hàng đấy! Nghe số đếm rồi chạm đúng giỏ nhé!',
-      'Cowdi và Bamboo Spirit cổ vũ con hoàn thành đủ sáu lượt nghe đếm số lượng tại Vườn Sữa nha!',
+      'Trong sân Vườn Sữa, các giỏ quà nông trại đã bày sẵn sàng. Bạn hãy nghe khách đặt rồi chọn giỏ.',
+      'Bamboo đặt bốn giỏ tre cạnh lối đi rợp bóng trúc xanh. Bạn hãy nghe kỹ số đếm của từng món.',
+      '{lan} đang phụ thu xếp nông sản sạch cho buổi chợ sáng. Bạn hãy nghe đơn hàng để lấy đúng giỏ.',
+      'Nắng lên ấm áp khắp khoảng sân gạch trước hiên Vườn Sữa. Bạn hãy nghe rõ lời dặn và chọn giỏ.',
     ],
   },
 
   'F-10': {
     BD: [
-      'Ông Tư đang ngồi chờ trò chuyện cùng con trên bến gỗ Bến Đò! Nghe câu hỏi rồi đáp lại nhé!',
-      'Chiếc đò ngang sang Cù Lao êm ả lắm, rất hợp luyện hội thoại tiếng Anh cùng ông Tư và bò nha!',
-      'Sương sớm trên mặt sông làm cuộc trò chuyện thêm ấm áp. Con nghe kỹ câu hỏi rồi tự tin đáp nhé!',
-      'Mỗi câu trả lời rõ ràng giúp ông Tư hiểu tiếng Anh hơn đấy! Cùng Cowdi trò chuyện thật vui nha!',
+      '{ong_tu} ngồi bên bến gỗ trò chuyện thân mật cùng khách qua đò. Bạn hãy nghe và trả lời câu hỏi.',
+      'Chiếc đò ngang trôi êm ả giữa dòng nước sông hiền hoà. Bạn hãy trả lời câu hỏi bằng tiếng Anh.',
+      'Trên bến sông buổi sáng, mọi người gặp nhau đều hỏi thăm lễ phép. Bạn hãy nói câu trả lời phù hợp.',
+      '{tom} đứng bên cầu tàu ôn lại mẫu hội thoại ngắn cùng học sinh. Bạn hãy trả lời {tom.title} thật rõ ràng.',
     ],
     TG: [
-      'Dưới bóng cánh quạt Tháp Gió, cùng bò luyện đối đáp tiếng Anh thật tự nhiên qua từng câu hỏi nhé!',
-      'Mimi và Owlbert đang lắng nghe màn hội thoại của con tại Tháp Gió đấy! Tự tin trả lời to rõ nha!',
-      'Gió lộng trên cánh đồng Tháp Gió mang theo câu hỏi mới. Con nghe kỹ rồi đáp theo gợi ý cùng bò nhé!',
-      'Storm cổ vũ con nói trọn vẹn câu trả lời tại Tháp Gió. Bấm nghe lại câu hỏi nếu con cần nha!',
+      'Dưới bóng cánh quạt Tháp Gió, cả nhóm cùng luyện đối đáp ngắn. Bạn hãy nghe và trả lời câu hỏi.',
+      'Mimi và Owlbert đặt câu hỏi ôn bài dưới hiên tháp đá. Bạn hãy nói câu trả lời thật rõ ràng.',
+      'Gió chiều thổi nhẹ qua dãy ghế gỗ ngoài sân Tháp Gió. Bạn hãy trả lời từng câu hỏi tiếng Anh.',
+      '{khoa} ghé thăm câu lạc bộ và bắt chuyện bằng câu hỏi quen thuộc. Bạn hãy trả lời {khoa.title} theo gợi ý.',
     ],
     VS: [
-      'Giữa Vườn Sữa yên bình, cùng Cowdi trò chuyện tiếng Anh thật tự tin qua từng lượt hỏi đáp nhé!',
-      'Bên rừng trúc Vườn Sữa, Bamboo chăm chú nghe con trả lời từng câu hỏi tiếng Anh đấy! Bắt đầu nha!',
-      'Đàn gà ở Vườn Sữa đang trật tự nghe con tập hội thoại rồi! Nói to, rõ theo gợi ý cùng bò nhé!',
-      'Bamboo Spirit gửi tặng con những câu giao tiếp gần gũi tại Vườn Sữa. Nghe câu hỏi rồi đáp ngay nha!',
+      'Giữa Vườn Sữa yên bình, Bamboo mở đầu buổi trò chuyện buổi sáng. Bạn hãy nghe và trả lời câu hỏi.',
+      'Bên rặng trúc xanh, {lan} và {minh} đang tập hỏi đáp theo cặp. Bạn hãy nói câu trả lời phù hợp.',
+      'Trước hiên nhà mái đỏ, không khí buổi học nhóm thật ấm cúng. Bạn hãy trả lời từng câu bằng tiếng Anh.',
+      'Bé {mai} mỉm cười đặt một câu hỏi nhỏ về bài học hôm nay. Bạn hãy trả lời {mai} thật lễ phép.',
     ],
   },
 
   'F-11': {
     BD: [
-      'Trên bến gỗ Bến Đò Ông Tư có xấp thẻ Đúng hay Sai kìa! Con đọc kỹ câu rồi chọn nhanh nhé!',
-      'Ông Tư nhờ con kiểm tra xem mấy câu tiếng Anh này đúng hay sai trước khi đò sang Cù Lao nha!',
-      'Chạm vào câu để nghe đọc giữa tiếng sóng sông Bến Đò, rồi vuốt trái hoặc phải thật gọn gàng nhé!',
-      'Sương sớm Bến Đò sẽ tan nhanh khi con phân biệt chuẩn từng thẻ Đúng hay Sai cùng Cowdi nha!',
+      'Trên bàn gỗ ở bến đò có đặt một xấp thẻ câu ngắn. Bạn hãy đọc kỹ rồi chọn Đúng hoặc Sai.',
+      '{ong_tu} nhờ kiểm tra lại mấy dòng ghi chú trước giờ xuất bến. Bạn hãy đọc từng câu trên thẻ.',
+      'Gió sông thổi mát qua mái hiên nhà chờ bên Bến Đò. Bạn hãy đọc cẩn thận để phân biệt đúng sai.',
+      '{lan} cầm xấp thẻ ôn tập ngồi đợi chuyến đò sang cù lao. Bạn hãy cùng {lan} đọc và kiểm tra câu.',
     ],
     TG: [
-      'Gió Tháp Gió thổi tới xấp thẻ Đúng hay Sai mới tinh! Con đọc cẩn thận rồi chọn đáp án nhé!',
-      'Owlbert kiểm tra xem con nhận ra câu nào đúng, câu nào sai tại Tháp Gió đấy! Chạm hoặc vuốt thẻ nha!',
-      'Mimi đứng cổ vũ con dưới chân Tháp Gió. Đọc kỹ nghĩa từng câu rồi bấm nút Đúng hay Sai nhé!',
-      'Storm bảo chỉ cần đọc kỹ từng chữ là vượt gọn màn Đúng hay Sai ở Tháp Gió. Thử cùng bò nha!',
+      'Owlbert đặt xấp thẻ kiểm tra kiến thức ngay dưới chân Tháp Gió. Bạn hãy đọc câu rồi chọn đáp án.',
+      'Mimi lật từng tấm thẻ nhỏ in sẵn một câu tiếng Anh ngắn. Bạn hãy đọc kỹ nghĩa của từng câu.',
+      'Trên sân gạch Tháp Gió, buổi ôn bài diễn ra rất trật tự. Bạn hãy đọc và nhận biết câu đúng sai.',
+      'Storm mang tới những tấm thẻ tổng hợp từ vựng vừa học xong. Bạn hãy đọc kỹ từng chữ trên thẻ.',
     ],
     VS: [
-      'Giữa Vườn Sữa xanh mát, cùng Cowdi đọc từng tấm thẻ và phân biệt thật chuẩn Đúng hay Sai nhé!',
-      'Bamboo đặt sẵn bộ thẻ Đúng hay Sai bên rừng trúc Vườn Sữa. Con vuốt trái là Sai, phải là Đúng nha!',
-      'Đàn gà ở Vườn Sữa tò mò xem con chọn đúng hết không kìa! Chạm vào câu để nghe phát âm nhé!',
-      'Bamboo Spirit sẵn sàng giải thích ngay nếu con chọn nhầm tại Vườn Sữa. Đọc kỹ rồi trả lời cùng bò nha!',
+      'Dưới bóng mát Vườn Sữa, xấp thẻ câu hỏi đã xếp ngay ngắn. Bạn hãy đọc từng thẻ để chọn đáp án.',
+      'Bamboo đặt bộ thẻ Đúng Sai lên chiếc chõng tre bên vườn trúc. Bạn hãy đọc kỹ câu tiếng Anh.',
+      '{minh} đang rà lại từng câu nhận định trong phiếu bài tập nhỏ. Bạn hãy cùng {minh} đọc và chọn đúng sai.',
+      'Buổi chiều ở Vườn Sữa nắng dịu và yên ả khắp lối vườn. Bạn hãy đọc kỹ từng câu rồi trả lời.',
     ],
   },
 };

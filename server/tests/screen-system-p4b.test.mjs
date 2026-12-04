@@ -18,6 +18,8 @@ import {
 import { validateLesson } from '../../src/data/lessons/schema.js';
 import { ALL_LESSONS } from '../../src/data/lessons/index.js';
 import { P4B_SEED_INTROS, P4B_INTRO_CODES, P4B_INTRO_REGIONS } from '../db/seed-screen-intros-p4b.js';
+import { S1_SEED_INTROS } from '../db/seed-screen-intros-s1.js';
+import { migrateScreenIntrosToV2 } from '../utils/screen-config-manager.js';
 import { getScreenTitle } from '../../shared/screen-scenarios.js';
 
 // ── Q4: F-07 4 giỏ luôn khác nhau, đúng 1 giỏ đúng + 20 danh từ số nhiều ────
@@ -214,4 +216,51 @@ test('Đợt 4b: 12 bài int-u1..u3 chạy được F-10 & F-11, ≥6 bài chạ
     assert.ok(words <= 25, `${row.id} vượt 25 chữ (${words} chữ)`);
     assert.doesNotMatch(row.textVi, banned, `${row.id} chứa từ cấm`);
   }
+});
+
+test('migrateScreenIntrosToV2: đồng bộ đủ 284 câu (kèm 56 câu S1 RM/RT), cập nhật draft gốc nhưng giữ nguyên câu Admin đã duyệt/sửa', async () => {
+  assert.equal(S1_SEED_INTROS.length, 56);
+  const store = new Map([
+    // Dòng draft gốc chưa có updated_by → phải được nâng cấp lên nội dung v2.0
+    ['DN-OPEN-BD-01', { id: 'DN-OPEN-BD-01', screen_code: 'OPEN', region: 'BD', text_vi: 'Câu cũ có nhé!', status: 'draft', updated_by: null }],
+    // Dòng đã được Admin sửa tay (updated_by = 1) → KHÔNG bị ghi đè
+    ['DN-OPEN-BD-02', { id: 'DN-OPEN-BD-02', screen_code: 'OPEN', region: 'BD', text_vi: 'Câu riêng Admin biên tập.', status: 'draft', updated_by: 1 }],
+    // Dòng đã approved → KHÔNG bị ghi đè
+    ['DN-OPEN-BD-03', { id: 'DN-OPEN-BD-03', screen_code: 'OPEN', region: 'BD', text_vi: 'Câu đã duyệt trên server.', status: 'approved', updated_by: null }],
+  ]);
+
+  const execSql = async (sql, params = []) => {
+    const q = sql.replace(/\s+/g, ' ').trim();
+    if (/^CREATE TABLE/i.test(q)) return [{ affectedRows: 0 }];
+    if (/^INSERT IGNORE INTO screen_config/i.test(q)) return [{ affectedRows: 1 }];
+    if (/^INSERT IGNORE INTO screen_weights/i.test(q)) return [{ affectedRows: 1 }];
+    if (/^INSERT IGNORE INTO screen_intro/i.test(q)) {
+      const [id, screen_code, region, text_vi] = params;
+      if (!store.has(id)) {
+        store.set(id, { id, screen_code, region, text_vi, status: 'draft', updated_by: null });
+        return [{ affectedRows: 1 }];
+      }
+      return [{ affectedRows: 0 }];
+    }
+    if (/^UPDATE screen_intro SET text_vi = \?/i.test(q)) {
+      const [nextText, id, checkDiff] = params;
+      const row = store.get(id);
+      if (row && row.status === 'draft' && row.updated_by == null && row.text_vi !== checkDiff) {
+        row.text_vi = nextText;
+        return [{ affectedRows: 1 }];
+      }
+      return [{ affectedRows: 0 }];
+    }
+    throw new Error(`Unexpected SQL: ${q}`);
+  };
+
+  const mockPool = { query: execSql, execute: execSql };
+  const res = await migrateScreenIntrosToV2(mockPool);
+
+  assert.equal(res.totalSeeded, 284);
+  assert.equal(res.updatedDrafts, 1);
+  assert.equal(store.size, 284);
+  assert.doesNotMatch(store.get('DN-OPEN-BD-01').text_vi, /nhé!/);
+  assert.equal(store.get('DN-OPEN-BD-02').text_vi, 'Câu riêng Admin biên tập.');
+  assert.equal(store.get('DN-OPEN-BD-03').text_vi, 'Câu đã duyệt trên server.');
 });

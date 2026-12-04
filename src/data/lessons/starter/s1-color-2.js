@@ -28,13 +28,18 @@ export const S1_COLOR_2_LESSON = {
     sceneBrief: 'Cowdi đội mũ họa sĩ bên cạnh 5 hộp sơn màu đen, trắng, nâu, tím, xám trong phòng vẽ sáng sủa, không có chữ.',
   },
 
+  story: {
+    intro_vi: '{lan} mang hộp bút màu ra vẽ cảnh rẫy hoa. Bạn hãy học thêm những màu sắc mới.',
+    dialogue: { speaker_id: 'lan', text_en: 'What color is the cloud?' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng màu.',
-    match:     'Kéo chữ vào đúng màu.',
-    pattern:   'Chọn màu để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào màu để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng màu.',
+    match:     'Bạn hãy ghép chữ vào đúng màu.',
+    pattern:   'Bạn hãy chọn màu điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Chơi trò tìm nhanh trong phòng: bố mẹ nói "Find something white!" để con chạy đi chạm vào đồ vật màu trắng.',

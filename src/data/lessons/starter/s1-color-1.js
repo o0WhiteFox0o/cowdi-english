@@ -29,13 +29,18 @@ export const S1_COLOR_1_LESSON = {
     sceneBrief: 'Cowdi cầm cọ vẽ đứng cạnh 6 quả bóng bay 6 màu đỏ, xanh dương, vàng, xanh lá, cam, hồng trên nền sáng, không có chữ.',
   },
 
+  story: {
+    intro_vi: 'Sáng nay Rẫy Mầm nở đầy hoa tươi đủ sắc màu. Bạn hãy cùng Paddy gọi tên từng màu.',
+    dialogue: { speaker_id: 'paddy', text_en: 'Look at the bright colors.' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng màu.',
-    match:     'Kéo chữ vào đúng màu.',
-    pattern:   'Chọn màu để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào màu để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng màu.',
+    match:     'Bạn hãy ghép chữ vào đúng màu.',
+    pattern:   'Bạn hãy chọn màu điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Chỉ vào đồ chơi hoặc trái cây trong nhà rồi hỏi con "What color is it?" để con đáp bằng tiếng Anh.',

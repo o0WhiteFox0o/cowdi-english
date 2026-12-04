@@ -23,13 +23,18 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **26** · Từ **2026-05-16** đến **2026-11-29** · Người đóng góp: Sonny (17), Trần Trọng Phúc (9)
+> Số commit: **31** · Từ **2026-05-16** đến **2026-11-30** · Người đóng góp: Sonny (19), Trần Trọng Phúc (12)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-30 | Sonny | Tài liệu | sync folder indexes and changelogs after ERD v3.1 | `fda8531` |
+| 2026-11-29 | Trần Trọng Phúc | Tài liệu | record D26, D27 and mark GD6 done in TASK.md | `d1e1e16` |
+| 2026-11-29 | Sonny | Tài liệu | sync changelogs | `f279c97` |
 | 2026-11-29 | Sonny | Tài liệu | add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | `c1b2be3` |
 | 2026-11-28 | Sonny | — | upload document | `9280e97` |
 | 2026-11-28 | Sonny | — | bổ sung documents | `534e0b0` |
+| 2026-11-28 | Trần Trọng Phúc | Kiểm thử | add 10 P0 security tests, migration runner, and update TASK.md | `83c47eb` |
+| 2026-11-28 | Trần Trọng Phúc | Tài liệu | record P0 arena decisions D18-D21 and GĐ5b tasks | `b8ca28d` |
 | 2026-11-27 | Trần Trọng Phúc | Tài liệu | add logic & infinite sync loop debugging section to GDE-SYSTEM-AUDIT-BUGS-v1.0 | `067cc7e` |
 | 2026-11-27 | Trần Trọng Phúc | Tài liệu | add system bug audit & pre-deploy checklist guide (GDE-SYSTEM-AUDIT-BUGS-v1.0) | `f011c9c` |
 | 2026-11-26 | Sonny | Tài liệu | sync README, RTM, LOG-PROGRESS, REG-DOCUMENTS and content QA guides with main | `4a95c4c` |

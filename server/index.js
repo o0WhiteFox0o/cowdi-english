@@ -20,6 +20,7 @@ import arenaRouter from './routes/arena.js';
 import minigameRouter from './routes/minigame.js';
 import gachaRouter from './routes/gacha.js';
 import starterRouter from './routes/starter.js';
+import dictSyncRouter, { ensureSavedWordsSchema } from './routes/dictSync.js';
 import { ensureInviteClaimsSchema } from './utils/invite-claims.js';
 import { createScreensRouter } from './routes/screens.js';
 import { createNpcCastRouter } from './routes/npcCast.js';
@@ -46,9 +47,24 @@ app.set('trust proxy', 1);
 // ── Security headers (Luật 9 — STD-v1.2) ─────────────────────────────────────
 app.use(securityHeaders());
 
-// ── CORS: chỉ cho phép frontend domain ──────────────────────────────────────
+// ── CORS: cho phép frontend domain + tiện ích trình duyệt Cowdi Dict ────────
+const allowedFrontend = process.env.FRONTEND_URL || 'http://localhost:5173';
+const allowedExtIds = (process.env.ALLOWED_EXTENSION_IDS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 app.use(cors({
-  origin:      process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin(origin, callback) {
+    if (!origin || origin === allowedFrontend) {
+      return callback(null, true);
+    }
+    if (/^chrome-extension:\/\/[a-p]{32}$/.test(origin)) {
+      if (allowedExtIds.length === 0 || allowedExtIds.includes(origin.slice('chrome-extension://'.length))) {
+        return callback(null, true);
+      }
+    }
+    return callback(null, false);
+  },
   credentials: true,
 }));
 
@@ -107,6 +123,7 @@ app.use('/api/arena', (req, res, next) => {
 app.use('/api/minigame', minigameRouter);
 app.use('/api/gacha', gachaRouter);
 app.use('/api/starter', starterRouter);
+app.use('/api/dict', dictSyncRouter);
 app.use('/api',  apiRouter);
 
 // ── Health check công khai rút gọn (Luật 9 — không lộ uptime/rss/realtime) ───
@@ -176,6 +193,12 @@ async function start() {
       console.log('✅ arena_matches schema sẵn sàng');
     } catch (err) {
       console.warn('⚠️  ensureArenaMatchSchema:', err.message);
+    }
+    try {
+      await ensureSavedWordsSchema(pool);
+      console.log('✅ user_saved_words schema sẵn sàng');
+    } catch (err) {
+      console.warn('⚠️  ensureSavedWordsSchema:', err.message);
     }
     await refundOrphanedFriendRoomTickets();
     const httpServer = http.createServer(app);

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { canSpeak, speakQuiet, stopSpeaking } from '../../audio/speak';
 import { PET_REGISTRY } from '../../data/pets';
 import { CLIPS } from '../../../shared/pet-motion.js';
 import { getClipLabelVi } from '../../../shared/pet-motion-labels.js';
@@ -192,13 +193,7 @@ export default function StudyPreviewTab({
       clearInterval(voiceTimerRef.current);
       clearTimeout(evolveSyncRef.current);
       clearTimeout(nextQuestionTimerRef.current);
-      if (typeof window !== 'undefined' && window.speechSynthesis) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {
-          // bỏ qua
-        }
-      }
+      stopSpeaking();
     };
   }, [revokeDraftBlobs]);
 
@@ -475,17 +470,11 @@ export default function StudyPreviewTab({
     micRafRef.current = requestAnimationFrame(tick);
   };
 
-  // Pet đọc mẫu -> pet_speak_start + setVoiceLevel + speechSynthesis -> pet_speak_end
+  // Pet đọc mẫu -> pet_speak_start + setVoiceLevel + speak() -> pet_speak_end
   const stopVoiceSample = useCallback(() => {
     clearInterval(voiceTimerRef.current);
     voiceTimerRef.current = null;
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // bỏ qua
-      }
-    }
+    stopSpeaking();
     setSpeakingSample((wasSpeaking) => {
       if (wasSpeaking) {
         petRef.current?.setVoiceLevel(0);
@@ -523,20 +512,11 @@ export default function StudyPreviewTab({
       });
     };
 
-    if (typeof window !== 'undefined' && window.speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(spokenText);
-        utter.lang = 'en-US';
-        utter.rate = 0.92;
-        utter.onend = finish;
-        utter.onerror = finish;
-        window.speechSynthesis.speak(utter);
-        return;
-      } catch {
-        // rơi xuống timer dự phòng bên dưới
-      }
+    if (canSpeak('en')) {
+      speakQuiet(spokenText, { lang: 'en', rate: 0.92, onEnd: finish });
+      return;
     }
+    // Máy không đọc được → timer dự phòng
     setTimeout(finish, 2600);
   };
 

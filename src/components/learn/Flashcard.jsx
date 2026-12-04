@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Emoji from '../Emoji';
 import { speakWord, stopSpeaking, hasVietnameseVoice } from '../../utils/speech';
+import { onVoicesChanged } from '../../audio/speak';
 import { resolveWordImage } from '../../utils/imageOverrides';
 import { useAutoSpeak, readAutoSpeak, writeAutoSpeak } from './useAutoSpeak';
 import './flashcard.css';
@@ -68,16 +69,7 @@ export default function Flashcard({
   // Cập nhật trạng thái giọng vi-VN khi trình duyệt nạp danh sách voices bất đồng bộ (U-11)
   useEffect(() => {
     setViVoiceReady(hasVietnameseVoice());
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
-    const onVoicesChanged = () => setViVoiceReady(hasVietnameseVoice());
-    try {
-      window.speechSynthesis.addEventListener?.('voiceschanged', onVoicesChanged);
-    } catch { /* bỏ qua */ }
-    return () => {
-      try {
-        window.speechSynthesis.removeEventListener?.('voiceschanged', onVoicesChanged);
-      } catch { /* bỏ qua */ }
-    };
+    return onVoicesChanged(() => setViVoiceReady(hasVietnameseVoice()));
   }, []);
 
   // F1: Tự đọc khi chuyển thẻ (sau 300ms, 1 lần, không đọc khi lật thẻ)

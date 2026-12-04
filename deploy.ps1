@@ -56,6 +56,8 @@ if (Test-Path "$root\scripts\package.json") {
 Get-ChildItem -Path "$root\scripts\run-*.js" -File -ErrorAction SilentlyContinue | ForEach-Object {
   Copy-Item $_.FullName -Destination $deployScriptsDir
 }
+# verify-deploy.mjs: buoc [5] huong dan ben duoi yeu cau chay tren server
+Copy-Item "$root\scripts\verify-deploy.mjs" -Destination $deployScriptsDir
 
 # 5. Copy nginx config for reference
 Copy-Item "$root\nginx-spa.conf" -Destination "$deployDir\nginx-spa.conf"
@@ -125,7 +127,7 @@ Write-Host "1. Upload deploy.zip to /www/wwwroot/cowdi.net/ via aaPanel File Man
 Write-Host "2. Unzip (Overwrite) into /www/wwwroot/cowdi.net/ then delete deploy.zip"
 Write-Host "3. Ensure Nginx has 'location ^~ /socket.io/' & 'location ^~ /api/' per nginx-spa.conf"
 Write-Host "4. Run on server: cd server && npm install --omit=dev"
-Write-Host "5. Run: node scripts/verify-deploy.mjs (thay OK roi moi buoc tiep theo!)"
+Write-Host "5. Run: cd .. && node scripts/verify-deploy.mjs (chay o thu muc goc cowdi.net, thay OK roi moi buoc tiep theo!)"
 Write-Host "6. Restart Node project in aaPanel (or SSH: pm2 restart all)"
 Write-Host "7. Check https://cowdi.net (press Ctrl+Shift+R)"
 Write-Host ""

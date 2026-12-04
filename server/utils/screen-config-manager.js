@@ -6,6 +6,7 @@
 import { P3_SEED_INTROS } from '../db/seed-screen-intros-p3.js';
 import { P4A_SEED_INTROS } from '../db/seed-screen-intros-p4a.js';
 import { P4B_SEED_INTROS } from '../db/seed-screen-intros-p4b.js';
+import { S1_SEED_INTROS } from '../db/seed-screen-intros-s1.js';
 
 export const VALID_STATUSES = ['on', 'test', 'off', 'todo', 'retired'];
 export const VALID_GROUPS = ['beginner', 'intermediate', 'exam'];
@@ -804,6 +805,49 @@ export async function seedP4bScreenIntros(pool) {
     );
   }
   return { total: P4B_SEED_INTROS.length };
+}
+
+export async function seedS1ScreenIntros(pool) {
+  await ensureScreenSystemTables(pool);
+  for (const row of S1_SEED_INTROS) {
+    await pool.execute(
+      `INSERT IGNORE INTO screen_intro (id, screen_code, region, text_vi, audio_url, status, updated_at)
+       VALUES (?, ?, ?, ?, NULL, 'draft', NOW())`,
+      [row.id, row.screenCode, row.region, row.textVi],
+    );
+  }
+  return { total: S1_SEED_INTROS.length };
+}
+
+/**
+ * Nâng cấp kho screen_intro sang giọng sách giáo khoa STD-STORY-VOICE v2.0 (idempotent, MySQL 5.5/5.6+):
+ * - Thêm đủ các câu còn thiếu (P3 156 + P4a 36 + P4b 36 + S1 RM/RT 56 = 284 câu).
+ * - Chỉ cập nhật text_vi cho dòng vẫn ở 'draft' và updated_by IS NULL (không ghi đè câu Admin đã sửa/duyệt).
+ */
+export async function migrateScreenIntrosToV2(pool) {
+  await ensureScreenSystemTables(pool);
+  const allRows = [
+    ...P3_SEED_INTROS,
+    ...P4A_SEED_INTROS,
+    ...P4B_SEED_INTROS,
+    ...S1_SEED_INTROS,
+  ];
+  let updatedDrafts = 0;
+  for (const row of allRows) {
+    await pool.execute(
+      `INSERT IGNORE INTO screen_intro (id, screen_code, region, text_vi, audio_url, status, updated_at)
+       VALUES (?, ?, ?, ?, NULL, 'draft', NOW())`,
+      [row.id, row.screenCode, row.region, row.textVi],
+    );
+    const [res] = await pool.execute(
+      `UPDATE screen_intro
+          SET text_vi = ?, updated_at = NOW()
+        WHERE id = ? AND status = 'draft' AND updated_by IS NULL AND text_vi <> ?`,
+      [row.textVi, row.id, row.textVi],
+    );
+    updatedDrafts += Number(res?.affectedRows) || 0;
+  }
+  return { totalSeeded: allRows.length, updatedDrafts };
 }
 
 /**

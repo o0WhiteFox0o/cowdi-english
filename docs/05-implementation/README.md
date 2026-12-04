@@ -16,6 +16,7 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | GDE | Triển khai & dùng PWA | [GDE-PWA-v1.0.md](GDE-PWA-v1.0.md) | OPS | 1.0 | Approved |
 | GDE | **Rà soát & phát hiện lỗi hệ thống trước khi deploy** | [GDE-SYSTEM-AUDIT-BUGS-v1.0.md](GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | PLATFORM | 1.0 | Approved |
 | GDE | Hệ thống từ vựng | [GDE-VOCABULARY-v1.0.md](GDE-VOCABULARY-v1.0.md) | FLASHCARD | 1.0 | Approved |
+| GDE | **Xuất bản Cowdi Dict lên Chrome Web Store & Edge Add-ons** | [GDE-COWDI-DICT-PUBLISH-v1.0.md](GDE-COWDI-DICT-PUBLISH-v1.0.md) | PLATFORM, FLASHCARD | 1.0 | Approved |
 | GDE | **Cách dùng trang admin chỉnh động tác pet `/admin/pet-motion`** | [GDE-PET-MOTION-ADMIN.md](GDE-PET-MOTION-ADMIN.md) | PET | sống | Approved |
 | GDE | Cấu trúc ảnh pet WebP & danh mục 22 pet | [GDE-PET-IMAGES-v1.0.md](GDE-PET-IMAGES-v1.0.md) | PET, ART | 1.0 | Superseded một phần bởi STD-ART-STYLE-v1.1 |
 | REG | Danh mục tài nguyên hình ảnh | [REG-IMAGE-CATALOG.md](REG-IMAGE-CATALOG.md) | ART | sống | Approved |
@@ -24,15 +25,23 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | RPT | Khảo sát code Bước 0 — Bạn bè | [RPT-FRIENDS-SURVEY.md](RPT-FRIENDS-SURVEY.md) | FRIENDS | — | Approved |
 | TASK | **Kế hoạch 8 bước Bạn bè & Thưởng mời bạn** | [TASK-FRIENDS.md](TASK-FRIENDS.md) | FRIENDS | 2.0 | Done (gộp `main`) |
 | PROMPT | **Sửa luồng mời bạn: người mới chọn Cowdi hoặc Quay pet** | [PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md](PROMPT-FRIENDS-INVITE-STARTER-FIX-v1.0.md) | FRIENDS, GACHA, PET | 1.0 | Done (2026-11-29) |
+| PROMPT | **Cập nhật bộ tài liệu & quy tắc làm việc từ ERD v2.2 lên ERD v3.1** | [PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | OPS, DOCS | 1.0 | Review |
 | RPT | Khảo sát code Bước 0 — Pet Director V2 | [RPT-PET-DIRECTOR-SURVEY.md](RPT-PET-DIRECTOR-SURVEY.md) | PET | — | Approved |
 | TASK | **Kế hoạch Pet Director V2 (Gói A–E)** | [TASK-PET-DIRECTOR.md](TASK-PET-DIRECTOR.md) | PET | 1.1 | Done (gộp `main`) |
 | RPT | Khảo sát code Bước 0 — Flashcard v1.4 | [RPT-FLASHCARD-SURVEY.md](RPT-FLASHCARD-SURVEY.md) | FLASHCARD | — | Approved |
 | TASK | **Kế hoạch Flashcard v1.4 (PR A–C)** | [TASK-FLASHCARD-v1.4.md](TASK-FLASHCARD-v1.4.md) | FLASHCARD | 1.4 | Done (gộp `main`) |
+| TASK | **Kế hoạch gói Âm thanh: howler.js + giọng đọc Kokoro (PR A0–A5), kết quả Bước 0, nghiệm thu N1–N15** | [audio/VOICE-PLAN.md](audio/VOICE-PLAN.md) | PLATFORM, FLASHCARD | sống | In Progress (A0 + A2a code xong, chờ UAT N15) |
+| PROMPT | Giao AI: howler.js + giọng đọc dựng sẵn Kokoro (spec gốc) | [audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md](audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md) | PLATFORM, FLASHCARD | 1.0 | Approved (bổ sung bởi Addendum v1.1) |
+| PROMPT | Bổ sung v1.1: trả lời Bước 0, thứ tự PR chốt, iOS/SW/`voice_miss`, N13–N15 | [audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md](audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md) | PLATFORM, FLASHCARD | 1.1 | Approved |
+| STD | **Audio Design Bible: 5 trụ cột, kiến trúc 4 bus, leitmotif pet, Fog Filter, bản đồ âm thanh, prompt Lyria** | [audio/specs/AUDIO-DESIGN-BIBLE.md](audio/specs/AUDIO-DESIGN-BIBLE.md) | PLATFORM, PET, STORY | 1.0 | Approved |
+| PROMPT | Giao AI: chọn và tích hợp SFX + ambience từ thư viện có giấy phép | [audio/specs/GEMINI-SFX-INTEGRATION.md](audio/specs/GEMINI-SFX-INTEGRATION.md) | PLATFORM | 1.0 | Approved (chưa làm) |
+| PROMPT | Giao AI: Safe Release — khoá tính năng PvP cho staff, ẩn tên thật, sửa SEO (A0 âm thanh dùng §2.1 + §3.1) | [audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md](audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md) | ARENA, PLATFORM | 1.0 | Approved (§2.1 + §3.1 đã làm; phần còn lại chưa làm) |
 | RPT | Khảo sát code Bước 0 — Hệ thống Màn học | [RPT-SCREEN-SYSTEM-SURVEY.md](RPT-SCREEN-SYSTEM-SURVEY.md) | SCREEN | — | Approved |
 | TASK | **Kế hoạch Hệ thống Màn học 4 đợt (`WS-11`)** | [TASK-SCREEN-SYSTEM.md](TASK-SCREEN-SYSTEM.md) | SCREEN | 1.2 | In Progress (Đợt 1–4b xong; 4c chờ 2 tuần chạy thật) |
 | PROMPT | **Gói giao việc Màn học cho AI: README + Đợt 1–4 + Phụ lục Đợt 3** | [screen-system/README.md](screen-system/README.md) · [P1](screen-system/PROMPT-SCREEN-SYSTEM-PHASE1.md) · [P2](screen-system/PROMPT-SCREEN-SYSTEM-PHASE2.md) · [P3](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3.md) · [P3-Phụ lục](screen-system/PROMPT-SCREEN-SYSTEM-PHASE3-ADDENDUM.md) · [P4](screen-system/PROMPT-SCREEN-SYSTEM-PHASE4.md) | SCREEN | 1.3 | Approved |
 | PROMPT | Gói giao việc cho AI: Kịch bản Mùa 2 | [screen-system/PROMPT-STORY-S2-INTRO.md](screen-system/PROMPT-STORY-S2-INTRO.md) | STORY | 1.0 | Approved |
 | PROMPT | Gói giao việc cho AI: Story dự phòng khi bài chưa có story | [screen-system/PROMPT-STORY-FALLBACK.md](screen-system/PROMPT-STORY-FALLBACK.md) | STORY | 1.0 | Approved |
+| PROMPT | **Gói giao việc cho AI: Áp bản vá Giọng văn Mùa 2 v1.1 + Dàn NPC động (`npc_cast`)** | [screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md](screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md) | STORY | 1.0 | Approved |
 | TASK | **Kế hoạch Kịch bản dẫn nhập Mùa 2** | [TASK-STORY-INTRO-S2.md](TASK-STORY-INTRO-S2.md) | STORY | 1.0 | In Progress (code Bước 0–5 xong, chờ UAT & ảnh) |
 | STD | **Chuẩn mỹ thuật toàn dự án (Art Bible v1.1 + Art Kit)** | [art/STD-ART-STYLE-v1.1.md](art/STD-ART-STYLE-v1.1.md) · [art/README](art/README.md) · [art-spec.json](art/art-spec.json) | ART | 1.1 | Approved |
 | GDE | Cách dùng bộ chuẩn mỹ thuật & Art Kit | [art/GDE-ART-WORKFLOW-v1.1.md](art/GDE-ART-WORKFLOW-v1.1.md) | ART | 1.1 | Approved |
@@ -43,7 +52,9 @@ Hướng dẫn cài đặt, build, PWA, tài nguyên hình ảnh, nội dung t�
 | GDE | Hướng dẫn tạo ảnh AI cho Flashcard | [art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md](art/GDE-ART-FLASHCARD-AI-IMAGES-v1.0.md) | ART, FLASHCARD | 1.0 | Approved |
 | STD | **Chuẩn nội dung bài học 3 cấp** | [content/STD-LESSON-CONTENT-v1.0.md](content/STD-LESSON-CONTENT-v1.0.md) | LESSON | 1.0 | Approved |
 | STD | **Chuẩn chất lượng câu hỏi trắc nghiệm** (5 luật cứng, 14 mã kiểm tra) | [content/STD-QUESTION-QUALITY-v1.0.md](content/STD-QUESTION-QUALITY-v1.0.md) | QUESTION | 1.0 | Approved |
-| STD | **Chuẩn văn phong lời dẫn & hội thoại Mở ải** (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved |
+| STD | Chuẩn văn phong lời dẫn & hội thoại Mở ải (`lesson.story`) | [content/STD-STORY-WRITING-STYLE-v1.0.md](content/STD-STORY-WRITING-STYLE-v1.0.md) | STORY | 1.0 | Approved (bổ sung bởi STD-STORY-VOICE v1.1) |
+| STD | Chuẩn giọng văn câu dẫn truyện v1.1 & mô hình dàn NPC quản lý động (`npc_cast`) | [content/STD-STORY-VOICE-v1.1.md](content/STD-STORY-VOICE-v1.1.md) | STORY | 1.1 | Superseded bởi v2.0 (giữ mục 4 NPC) |
+| STD | **Chuẩn giọng văn sách giáo khoa tiểu học cho lời dẫn truyện (`STD-STORY-VOICE v2.0`)** | [content/STD-STORY-VOICE-v2.0.md](content/STD-STORY-VOICE-v2.0.md) | STORY | 2.0 | Approved |
 | PROMPT | Giao AI rà soát câu hỏi | [content/PROMPT-QUESTION-QA.md](content/PROMPT-QUESTION-QA.md) | QUESTION | 1.0 | Approved |
 | PROMPT | Giao AI soạn / nâng cấp bài học | [content/PROMPT-LESSON-CONTENT.md](content/PROMPT-LESSON-CONTENT.md) | LESSON | sống | Approved |
 | GDE | Đối chiếu bài v2 với UI hiện tại & 10 việc sửa UI `U1–U10` | [content/GDE-LESSON-UI-MAPPING.md](content/GDE-LESSON-UI-MAPPING.md) | LESSON | sống | Approved |

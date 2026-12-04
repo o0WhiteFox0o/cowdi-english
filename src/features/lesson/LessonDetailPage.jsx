@@ -50,6 +50,8 @@ import {
   scorePronunciation,
   getScoreLabel,
 } from '../../utils/speech';
+import { speakQuiet, stopSpeaking, canSpeak } from '../../audio/speak';
+import { voiceText } from '../../../shared/voice-text';
 
 /* ── Tiny helpers ────────────────────────────────── */
 
@@ -434,7 +436,7 @@ export default function LessonDetailPage() {
       return;
     }
     // Stop any ongoing TTS
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    stopSpeaking();
 
     setTranscript('');
     setSpeakResult(null);
@@ -529,75 +531,22 @@ export default function LessonDetailPage() {
     : (rules.pronPassRate?.speaking || 60);
 
   const speakWord = useCallback((text, rate = defaultTtsRate, opts = {}) => {
-    if (!('speechSynthesis' in window) || !text) return Promise.resolve();
-    return new Promise((resolve) => {
-      const done = () => {
-        petRef.current?.setVoiceLevel(0);
-        dispatch('pet_speak_end');
-        resolve();
-      };
-      try {
-        speechSynthesis.cancel();
-        // Làm sạch: bỏ chú thích trong ngoặc, đổi ___ và / thành dấu phẩy
-        const cleaned = String(text)
-          .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-          .replace(/_+/g, ', ')
-          .replace(/\//g, ', ')
-          .replace(/\s+/g, ' ')
-          .trim();
-        if (!cleaned) { resolve(); return; }
-
+    // PR-A2a: logic đọc (làm sạch, tách đoạn Anh/Việt) chuyển vào src/audio/speak.js — không đổi hành vi.
+    if (!canSpeak('en') || !text || !voiceText(text)) return Promise.resolve();
+    return speakQuiet(text, {
+      // Không chỉ định lang → tự tách đoạn tiếng Anh ↔ tiếng Việt
+      lang: opts.lang || 'auto',
+      rate,
+      eagerStart: true,
+      onStart: () => {
         dispatch('pet_speak_start');
         petRef.current?.setVoiceLevel(0.7);
-
-        // Nếu caller chỉ định lang → dùng luôn (1 utterance)
-        if (opts.lang) {
-          const u = new SpeechSynthesisUtterance(cleaned);
-          u.lang = opts.lang;
-          u.rate = rate;
-          u.onend = done;
-          u.onerror = done;
-          speechSynthesis.speak(u);
-          return;
-        }
-
-        // Tự động tách đoạn theo ngôn ngữ: tiếng Anh ↔ tiếng Việt
-        const VN_RE = /[ăâđêôơưĂÂĐÊÔƠƯáàảãạÁÀẢÃẠắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/;
-        // Tách theo cụm trong ngoặc kép "..." '...' hoặc theo dấu câu, giữ lại delimiter
-        const parts = cleaned
-          .split(/(["“”][^"“”]*["“”]|['‘’][^'‘’]*['‘’]|[.!?,;:—–]+\s*)/g)
-          .filter((p) => p && p.length > 0);
-        // Gom đoạn liền cùng ngôn ngữ
-        const segs = [];
-        for (const p of parts) {
-          const lang = VN_RE.test(p) ? 'vi-VN' : 'en-US';
-          if (segs.length && segs[segs.length - 1].lang === lang) {
-            segs[segs.length - 1].text += p;
-          } else {
-            segs.push({ lang, text: p });
-          }
-        }
-        // Lọc đoạn rỗng / chỉ có dấu câu / khoảng trắng
-        const queue = segs
-          .map((s) => ({ ...s, text: s.text.trim() }))
-          .filter((s) => s.text && /[\p{L}\p{N}]/u.test(s.text));
-        if (queue.length === 0) { done(); return; }
-
-        const speakNext = (i) => {
-          if (i >= queue.length) { done(); return; }
-          const { lang, text: t } = queue[i];
-          const u = new SpeechSynthesisUtterance(t);
-          u.lang = lang;
-          u.rate = rate;
-          u.onend = () => speakNext(i + 1);
-          u.onerror = () => speakNext(i + 1);
-          speechSynthesis.speak(u);
-        };
-        speakNext(0);
-      } catch {
-        done();
-      }
-    });
+      },
+      onEnd: () => {
+        petRef.current?.setVoiceLevel(0);
+        dispatch('pet_speak_end');
+      },
+    }).then(() => undefined);
   }, []);
 
   const speakSlow = useCallback((text) => speakWord(text, 0.55), [speakWord]);
@@ -737,9 +686,30 @@ export default function LessonDetailPage() {
     }, 250);
     return () => {
       clearTimeout(t);
-      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      stopSpeaking();
     };
   }, [lesson, access.locked, quizMode, qIndex, finished, quiz, speakWord, defaultTtsRate]);
+
+  // A1: Memo hoá bài picture & probeMix TRƯỚC mọi lệnh return sớm; đọc lastMix qua ref để không tạo lại lesson giữa màn
+  const lastMixRef = useRef(userData?.lastMix || {});
+  lastMixRef.current = userData?.lastMix || {};
+
+  const adaptedPictureLesson = useMemo(
+    () => (lesson?.format === 'picture' ? pictureToScreenLesson(lesson) : null),
+    [lesson],
+  );
+
+  const pictureProbeMix = useMemo(() => {
+    if (!adaptedPictureLesson) return null;
+    return mixLesson({
+      lesson: adaptedPictureLesson,
+      group: 'beginner',
+      lastMix: lastMixRef.current,
+      config: screenConfig,
+      isTester: isScreenTester,
+      seed: hashString(`stage:${adaptedPictureLesson.id}`),
+    });
+  }, [adaptedPictureLesson, screenConfig, isScreenTester]);
 
   if (!lesson) {
     return (
@@ -2234,18 +2204,9 @@ export default function LessonDetailPage() {
 
   if (isScreenSystemEnabled()) {
     if (lesson.format === 'picture') {
-      const adapted = pictureToScreenLesson(lesson);
-      const probeMix = mixLesson({
-        lesson: adapted,
-        group: 'beginner',
-        lastMix: userData?.lastMix || {},
-        config: screenConfig,
-        isTester: isScreenTester,
-        seed: hashString(`stage:${lesson.id}`),
-      });
-      if (canUseMixedScreensForPicture(probeMix)) {
+      if (adaptedPictureLesson && canUseMixedScreensForPicture(pictureProbeMix)) {
         useScreenSystem = true;
-        screenHostLesson = adapted;
+        screenHostLesson = adaptedPictureLesson;
         screenHostGroup = 'beginner';
       }
     } else if (group.id !== 'beginner') {

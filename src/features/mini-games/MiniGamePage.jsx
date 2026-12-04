@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { speakQuiet } from '../../audio/speak';
 import { useSEO } from '../../hooks/useSEO';
 import { SEO_CONFIGS } from '../../data/seo-config';
 import { LESSONS, getGroup, getGroupOfPath } from '../../data/lessons';
@@ -179,19 +180,8 @@ function shuffle(arr) {
 
 // ── Shared TTS helper ───────────────────────────────────────────────────────
 function speakText(text, rate = 0.9) {
-  if (!('speechSynthesis' in window) || !text) return;
-  speechSynthesis.cancel();
-  const clean = String(text)
-    .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-    .replace(/_+/g, ', ')
-    .replace(/\//g, ', ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!clean) return;
-  const u = new SpeechSynthesisUtterance(clean);
-  u.lang = 'en-US';
-  u.rate = rate;
-  speechSynthesis.speak(u);
+  if (!text) return;
+  speakQuiet(text, { lang: 'en', rate, scope: 'shared-minigame' });
 }
 
 function SpeakBtn({ text, rate = 0.9, size = 'sm', label = <Icon name="sound" size={16} /> }) {
@@ -1388,20 +1378,7 @@ function SpellingBeeGame({ onCorrect, onWrong }) {
   useEffect(() => { generateRound(); }, []);
 
   const speakWord = useCallback((text, rate = 0.75) => {
-    if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
-      const clean = String(text || '')
-        .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-        .replace(/_+/g, ', ')
-        .replace(/\//g, ', ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!clean) return;
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-US';
-      u.rate = rate;
-      speechSynthesis.speak(u);
-    }
+    speakQuiet(text, { lang: 'en', rate, scope: 'shared-minigame' });
   }, []);
 
   useEffect(() => {

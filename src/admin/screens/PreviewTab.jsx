@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { SCREENS, getScreen } from '../../features/lesson/screens/registry';
 import { listenItems, speakItems, writeItems, bossItems } from '../../features/lesson/screens/items';
+import { createRng } from '../../features/lesson/screens/seededRandom';
 import { getGroup } from '../../data/lessons';
 import { findPathForLesson } from '../../data/path';
 import { getUnitRegion } from '../../../shared/regions';
@@ -12,11 +13,11 @@ const FRAMES = [
   { id: 'lg', label: '800 × 1280', w: 800, h: 820 },
 ];
 
-function itemsFor(slot, lesson) {
+function itemsFor(slot, lesson, seed = 42) {
   if (slot === 'listen') return listenItems(lesson);
   if (slot === 'speak')  return speakItems(lesson);
   if (slot === 'write')  return writeItems(lesson, 4);
-  if (slot === 'boss')   return bossItems(lesson);
+  if (slot === 'boss')   return bossItems(lesson, createRng(Number(seed) || 42));
   return [];
 }
 
@@ -41,8 +42,8 @@ export default function PreviewTab({
     [selectedLesson, screenDef],
   );
   const singleItems = useMemo(
-    () => (selectedLesson && screenDef ? itemsFor(screenDef.slot, selectedLesson) : []),
-    [selectedLesson, screenDef],
+    () => (selectedLesson && screenDef ? itemsFor(screenDef.slot, selectedLesson, seed) : []),
+    [selectedLesson, screenDef, seed],
   );
   const previewPathInfo = useMemo(
     () => (selectedLesson?.id ? findPathForLesson(selectedLesson.id) : null),

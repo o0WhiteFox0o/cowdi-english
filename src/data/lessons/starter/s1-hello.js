@@ -29,13 +29,18 @@ export const S1_HELLO_LESSON = {
     sceneBrief: 'Cowdi vẫy tay chào bạn nhỏ trước cổng nhà nắng đẹp, nền sáng, không có chữ.',
   },
 
+  story: {
+    intro_vi: 'Sáng sớm ở Vườn Sữa, bé {mai} gặp Bamboo đầu ngõ. Bạn hãy học lời chào hỏi lễ phép.',
+    dialogue: { speaker_id: 'bamboo', text_en: 'Hello! Nice to meet you.' },
+  },
+
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng hình.',
-    match:     'Kéo chữ vào đúng hình.',
-    pattern:   'Chọn hình để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào hình để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng hình.',
+    match:     'Bạn hãy ghép chữ vào đúng hình.',
+    pattern:   'Bạn hãy chọn hình điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   parentTip: 'Mỗi sáng thức dậy và trước khi đi học, vẫy tay nói "Hello!" và "Bye!" cùng con để tạo thói quen.',

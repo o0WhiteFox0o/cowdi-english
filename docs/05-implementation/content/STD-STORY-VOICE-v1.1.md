@@ -1,9 +1,7 @@
-# STD-STORY-VOICE v1.1 — Giọng văn câu dẫn truyện & dàn nhân vật NPC
+# STD-STORY-VOICE v1.1 — ĐÃ THAY THẾ BỞI v2.0 (chỉ còn hiệu lực mục 4: Dàn nhân vật NPC)
 
-> 29/11/2026 · v1.1 thay v1.0 theo góp ý của Sonny:
-> (1) mỗi câu dẫn cần **ngữ cảnh + yêu cầu rõ ràng**; (2) thầy Tom đổi thành **thầy Sơn**;
-> (3) NPC là thành viên trong nhóm, **quản lý động như Pet**.
-> Áp cho: `shared/story-season2.js`, `shared/story-defaults.js`, kho `screen_intro`, mọi câu dẫn sau này.
+> **03/12/2026:** Luật giọng văn (V1–V9) và bảng câu dẫn `int-u1` trong tài liệu này đã được thay bằng [STD-STORY-VOICE-v2.0.md](STD-STORY-VOICE-v2.0.md) (giọng sách giáo khoa tiểu học, lời giao việc `"Bạn hãy…"`, không từ đệm, không dấu `"!"` trong lời dẫn). Khi hai tài liệu mâu thuẫn, **theo v2.0**.
+> Còn hiệu lực tại đây: **Mục 4 (Dàn nhân vật NPC quản lý động, token `{tom}`…)** và lưu ý `"Mr. Son"`.
 
 ## 1. Vì sao lời cũ lủng củng
 

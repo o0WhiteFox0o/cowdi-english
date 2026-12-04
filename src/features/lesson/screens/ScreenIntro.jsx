@@ -24,7 +24,7 @@ export default function ScreenIntro({
 }) {
   const slotMeta = SLOT_META[screen?.slot] || SLOT_META.intro;
   const displayTitle = getScreenTitle(screen?.code, region, screenMeta?.name || slotMeta.label);
-  const playRule = SCREEN_PLAY_RULES[screen?.code] || 'Hoàn thành các lượt học trong màn này nhé!';
+  const playRule = SCREEN_PLAY_RULES[screen?.code] || 'Bạn hãy hoàn thành các lượt học trong màn này.';
   const viText = intro?.vi || petLine || '';
   const enText = intro?.en || '';
   const durationMs = group === 'beginner' ? 3000 : (enText ? 2200 : 1500);

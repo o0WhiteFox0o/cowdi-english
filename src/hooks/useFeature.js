@@ -10,6 +10,7 @@ export function useFeature(feature) {
   if (!user) return false;
   return canUseFeature(feature, {
     ...user,
+    isAdmin: Boolean(isAdmin || Number(user.is_admin) === 1),
     is_admin: (isAdmin || Number(user.is_admin) === 1) ? 1 : 0,
   });
 }

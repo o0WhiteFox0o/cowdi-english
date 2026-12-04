@@ -6,6 +6,7 @@
 // - Bước 6 "Thử thách": dùng chung PictureQuestionCard + guard STD 5.3
 // ════════════════════════════════════════════════════════════════
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { canSpeak, hasVoice, onVoicesChanged } from '../../audio/speak';
 import { useNavigate } from 'react-router-dom';
 import Icon from '../../components/Icon';
 import Emoji from '../../components/Emoji';
@@ -30,12 +31,12 @@ const ALL_PIC_STEPS = [
 ];
 
 const DEFAULT_INSTRUCTIONS = {
-  look:      'Chạm vào hình để nghe nhé!',
-  listen:    'Nghe và chọn đúng hình.',
-  match:     'Chọn chữ rồi chạm đúng hình.',
-  pattern:   'Chọn từ đúng với hình nhé!',
-  repeat:    'Nói theo Cowdi nào!',
-  challenge: 'Thử thách: đúng 4 câu là qua!',
+  look:      'Bạn hãy chạm vào hình để nghe.',
+  listen:    'Bạn hãy nghe và chọn đúng hình.',
+  match:     'Bạn hãy chọn chữ rồi chạm đúng hình.',
+  pattern:   'Bạn hãy chọn từ đúng với hình.',
+  repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+  challenge: 'Bạn hãy trả lời đúng bốn câu.',
 };
 
 export default function PictureLesson({
@@ -104,14 +105,9 @@ export default function PictureLesson({
 
   const [hasViVoice, setHasViVoice] = useState(false);
   useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
-    const check = () => {
-      const voices = window.speechSynthesis.getVoices() || [];
-      setHasViVoice(voices.some((v) => /vi/i.test(v.lang)));
-    };
+    const check = () => setHasViVoice(hasVoice('vi'));
     check();
-    window.speechSynthesis.onvoiceschanged = check;
-    return () => { window.speechSynthesis.onvoiceschanged = null; };
+    return onVoicesChanged(check);
   }, []);
 
   const playAudioOrSpeak = useCallback((wordOrObj) => {
@@ -143,7 +139,7 @@ export default function PictureLesson({
   useEffect(() => {
     if (step.key !== 'listen') return;
     const qs = generatePictureChallenge(words, null, 6, { onlyKind: 'listen-pick-image', optionCount: 3 });
-    const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    const ttsAvailable = canSpeak('en', lesson?.id);
     const checked = filterAndReplaceInvalidQuestions(qs, [], { ttsAvailable, context: `picture-listen:${lesson?.id}` });
     setListenTurns(checked.questions);
     setListenIdx(0);
@@ -249,7 +245,7 @@ export default function PictureLesson({
   const beginnerRules = useMemo(() => getGroup('beginner')?.rules, []);
 
   const startChallenge = useCallback(() => {
-    const ttsAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    const ttsAvailable = canSpeak('en', lesson?.id);
     const raw = generatePictureChallenge(words, pattern, 6, { optionCount: 3, allowListening: ttsAvailable });
     const extra = generatePictureChallenge(words, pattern, 12, { optionCount: 3, allowListening: ttsAvailable });
     const checked = filterAndReplaceInvalidQuestions(raw, extra, { ttsAvailable, context: `picture-challenge:${lesson?.id}` });

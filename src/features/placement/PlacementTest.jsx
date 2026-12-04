@@ -11,6 +11,7 @@ import { useUser } from '../../hooks/useUser';
 import { usePet } from '../../hooks/usePet';
 import { PetAvatar } from '../../pet-rig/PetAvatar';
 import { speakWord, stopSpeaking } from '../../utils/speech';
+import { canSpeak } from '../../audio/speak';
 import { resolveWordImage } from '../../utils/imageOverrides';
 import {
   buildPlacementTierQuestions,
@@ -31,7 +32,7 @@ const TIERS = [
 ];
 
 function hasSpeechSupport() {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  return canSpeak('en');
 }
 
 export default function PlacementTest({ isNewUserOnboarding = false, onSkip }) {

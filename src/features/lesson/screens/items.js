@@ -186,11 +186,11 @@ export function writeItems(lesson, limit = 4) {
   return limit > 0 ? combined.slice(0, limit) : combined;
 }
 
-/** Nguồn câu hỏi Boss (T-07 / F-06): dùng generateQuizFromLesson có sẵn. */
-export function bossItems(lesson) {
+/** Nguồn câu hỏi Boss (T-07 / F-06): dùng generateQuizFromLesson có sẵn (hỗ trợ rng có seed). */
+export function bossItems(lesson, rng) {
   if (!lesson) return [];
   try {
-    const qs = generateQuizFromLesson(lesson);
+    const qs = generateQuizFromLesson(lesson, rng ? { rng } : undefined);
     if (Array.isArray(qs) && qs.length > 0) return qs;
   } catch { /* fallback */ }
   return Array.isArray(lesson.quiz) ? lesson.quiz : [];

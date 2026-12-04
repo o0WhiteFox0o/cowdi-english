@@ -38,6 +38,11 @@ export default function T05Listen({ lesson, items = [], rules, onEvent, onDone, 
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState(null);
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
+  const advancingRef = useRef(false);
+
+  useEffect(() => {
+    advancingRef.current = false;
+  }, [idx]);
 
   const q = questions[idx];
 
@@ -88,6 +93,8 @@ export default function T05Listen({ lesson, items = [], rules, onEvent, onDone, 
   };
 
   const handleNext = () => {
+    if (picked === null || advancingRef.current) return;
+    advancingRef.current = true;
     stopSpeaking();
     if (idx + 1 < questions.length) {
       setIdx((i) => i + 1);

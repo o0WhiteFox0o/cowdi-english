@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 (record) + IEEE 828 (configuration item) |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (Product Owner) |
-| Cập nhật gần nhất | 2026-12-03 · Trần Trọng Phúc + Antigravity — cập nhật hồ sơ `FT-10 ARENA` & `FT-12 FRIENDS` bổ sung tài liệu Bản sao số bạn bè |
+| Cập nhật gần nhất | 2026-12-04 · Trần Trọng Phúc + Antigravity — cập nhật hồ sơ `FT-10 ARENA` & `FT-12 FRIENDS` (Bản sao số & Boss) và gộp `FT-14 OPS` ERD v3.1 |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) §3 (mã chức năng) và §7 (nhật ký) |
 
 > **Dùng file này khi:** muốn biết một chức năng gồm những tài liệu nào, ai phụ trách, đang ở trạng thái gì, và đã phát triển ra sao.
@@ -124,7 +124,7 @@
 ### FT-14 · OPS — Build, cơ sở dữ liệu, deploy & PWA
 - **Là gì:** build Vite, PWA, MySQL 5.6+ (luật RK-005), đóng gói `deploy.zip`, deploy aaPanel, push notification.
 - **Code chính:** `vite.config*.js`, `deploy.ps1`, `nginx-spa.conf`, `server/db/`, `scripts/run-*-migration.js`.
-- **Tài liệu:** Cấu hình & phát hành [SCMP-COWDI-v1.0](../01-project-management/SCMP-COWDI-v1.0.md) · Cài đặt [GDE-SETUP-v1.0](../05-implementation/GDE-SETUP-v1.0.md) · Build [GDE-BUILD-v1.0](../05-implementation/GDE-BUILD-v1.0.md) · PWA [GDE-PWA-v1.0](../05-implementation/GDE-PWA-v1.0.md) · Deploy [GDE-DEPLOY-PRODUCTION-v1.0](../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md), [GDE-DEPLOY-PUSH-v1.0](../07-deployment-operations/GDE-DEPLOY-PUSH-v1.0.md) · Dữ liệu [ERD-COWDI-v2.2.drawio](../04-design/ERD-COWDI-v2.2.drawio) (thay [v1.0](../04-design/ERD-COWDI-v1.0.md)) · Kiểm thử [STP-COWDI-v1.0](../06-verification-validation/STP-COWDI-v1.0.md) · Bảo mật [RPT-SECURITY-2026-09](../03-architecture/RPT-SECURITY-2026-09.md)
+- **Tài liệu:** Cấu hình & phát hành [SCMP-COWDI-v1.0](../01-project-management/SCMP-COWDI-v1.0.md) · Cài đặt [GDE-SETUP-v1.0](../05-implementation/GDE-SETUP-v1.0.md) · Build [GDE-BUILD-v1.0](../05-implementation/GDE-BUILD-v1.0.md) · PWA [GDE-PWA-v1.0](../05-implementation/GDE-PWA-v1.0.md) · Deploy [GDE-DEPLOY-PRODUCTION-v1.0](../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md), [GDE-DEPLOY-PUSH-v1.0](../07-deployment-operations/GDE-DEPLOY-PUSH-v1.0.md) · Dữ liệu [ERD-COWDI-v3.1](../04-design/ERD-COWDI-v3.1.md) · [draw.io](../04-design/ERD-COWDI-v3.1.drawio) (Review) · [PROMPT nâng cấp v3.1](../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) · Kiểm thử [STP-COWDI-v1.0](../06-verification-validation/STP-COWDI-v1.0.md) · Bảo mật [RPT-SECURITY-2026-09](../03-architecture/RPT-SECURITY-2026-09.md)
 
 <a id="ft-15"></a>
 ### FT-15 · DOCS — Tài liệu & quản trị dự án

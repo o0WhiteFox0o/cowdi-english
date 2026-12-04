@@ -64,9 +64,11 @@ function getSlotIntroRaw(lesson, slot, region = null, opts = {}) {
     }
   }
 
-  // 3. Fallback chung theo mã màn × vùng
+  // 3. Fallback chung theo mã màn × vùng (STD-STORY-VOICE v2.0)
   const title = code ? getScreenTitle(code, region, '') : '';
-  const generic = (code && SCREEN_PLAY_RULES[code]) || (title ? `Cùng vượt qua màn ${title} nha!` : 'Cùng vượt qua màn này nhé!');
+  const generic =
+    (code && SCREEN_PLAY_RULES[code]) ||
+    (title ? `Bạn hãy hoàn thành màn ${title}.` : 'Bạn hãy hoàn thành màn học này.');
   return {
     source: 'fallback',
     vi: generic,

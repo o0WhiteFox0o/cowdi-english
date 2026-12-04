@@ -23,12 +23,25 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **13** · Từ **2026-04-20** đến **2026-11-28** · Người đóng góp: Sonny (7), Trần Trọng Phúc (6)
+> Số commit: **26** · Từ **2026-04-20** đến **2026-11-30** · Người đóng góp: Trần Trọng Phúc (19), Sonny (7)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-11-30 | Trần Trọng Phúc | Sửa lỗi | handle realtime room leave/away/forfeit sync + add Boss & Arena design review docs | `aa2f6b7` |
+| 2026-11-29 | Trần Trọng Phúc | Sửa lỗi | auto-ensure arena_matches.client_request_id schema on startup and match start | `4609e2d` |
+| 2026-11-29 | Trần Trọng Phúc | Tính năng | socket.io buoc 1-5 + hotfix ket noi | `68cb2ef` |
+| 2026-11-29 | Trần Trọng Phúc | Tài liệu | step 7 record D25, update PROC-ARENA-MATCHMAKING & complete TASK.md | `59359fc` |
 | 2026-11-28 | Sonny | revert | restore F06FogBoss & arena.css from main and rebuild deploy.zip | `0187025` |
 | 2026-11-28 | Sonny | Tính năng | fix duel quiz audio/labels, add pet facing confirmation & upgrade admin portal | `e0b6b5e` |
+| 2026-11-28 | Trần Trọng Phúc | Tính năng | finalize P0 config, +2 milk/correct + win bonus, and daily limit | `9c4e7a0` |
+| 2026-11-28 | Trần Trọng Phúc | Sửa lỗi | allow repeated local matchmaking between 2 test accounts via ENFORCE_DAILY_OPPONENT_LIMIT flag | `ace2a86` |
+| 2026-11-28 | Trần Trọng Phúc | Sửa lỗi | use strict ENFORCE_TICKETS === true check when ticket limit is disabled | `8fbaf5c` |
+| 2026-11-28 | Trần Trọng Phúc | Tính năng | scale bot accuracy by player tier on server (P0-7) | `09a5ba2` |
+| 2026-11-28 | Trần Trọng Phúc | Sửa lỗi | lock arena_profiles row in transaction and use relative updates (P0-6) | `9aaf78c` |
+| 2026-11-28 | Trần Trọng Phúc | Tính năng | route rewards through server practice match with 120 milk/day cap (P0-5) | `f64565a` |
+| 2026-11-28 | Trần Trọng Phúc | Sửa lỗi | grade friend-room answers on server (P0-4) | `1e3ae60` |
+| 2026-11-28 | Trần Trọng Phúc | Sửa lỗi | drive arena UI strictly from server responses and unify 3s crit config (P0-3) | `279251c` |
+| 2026-11-28 | Trần Trọng Phúc | Tính năng | add server-managed match lifecycle (start/answer/finish) and timeout job (P0-2) | `6731870` |
 | 2026-11-27 | Trần Trọng Phúc | Tính năng | optimize mobile 1-screen combat & result UI, show pet skill HUD above HP | `371bcdc` |
 | 2026-11-27 | Trần Trọng Phúc | Tính năng | implement PvP matchmaking, live friend room, 1:2 rewards, docs and TASK | `6160ec6` |
 | 2026-11-26 | Trần Trọng Phúc | Sửa lỗi | auto-create arena tables if missing and calculate 50% LP for AI practice | `adc1d43` |

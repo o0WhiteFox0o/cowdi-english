@@ -157,31 +157,20 @@ export function getScoreLabel(score) {
    SDD-FLASHCARD-AUDIO-UX v1.4 (F1, F2)
    ══════════════════════════════════════════════ */
 
-export function cleanSpeechText(text) {
-  return String(text || '')
-    .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-    .replace(/_+/g, ', ')
-    .replace(/\//g, ', ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+// GEMINI-VOICE-HOWLER-KOKORO PR-A2a: phần đọc chuyển vào src/audio/speak.js.
+// Các hàm dưới đây là lớp bọc giữ nguyên chữ ký cũ (useAutoSpeak, Flashcard, PlacementTest… không phải sửa).
+import { speak, stopSpeaking as audioStop, hasVoice } from '../audio/speak.js';
+
+// cleanSpeechText chuyển sang shared/voice-text.js (Addendum v1.1 §3.2) — re-export để không vỡ import cũ.
+export { cleanSpeechText } from '../../shared/voice-text.js';
 
 export function stopSpeaking() {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-  } catch { /* bỏ qua */ }
+  audioStop();
 }
 
 /** Kiểm tra trình duyệt có giọng đọc tiếng Việt (vi / vi-VN) hay không. */
 export function hasVietnameseVoice() {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
-  try {
-    const voices = window.speechSynthesis.getVoices() || [];
-    return voices.some((v) => v?.lang && v.lang.toLowerCase().startsWith('vi'));
-  } catch {
-    return false;
-  }
+  return hasVoice('vi');
 }
 
 /**
@@ -225,75 +214,11 @@ export function speakWord(text, rateOrOpts = {}, extraOpts = {}) {
   const opts = typeof rateOrOpts === 'number'
     ? { rate: rateOrOpts, ...extraOpts }
     : { ...(rateOrOpts || {}), ...extraOpts };
-  const { rate = 0.85, lang = 'en-US', onStart, onEnd, timeoutMs } = opts;
-
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-    return Promise.reject(new Error('speechSynthesis-unavailable'));
-  }
-  const clean = cleanSpeechText(text);
-  if (!clean) {
-    onEnd?.();
-    return Promise.resolve();
-  }
-
-  return new Promise((resolve, reject) => {
-    let settled = false;
-    let started = false;
-    let maxTimer = null;
-    let startWatchdog = null;
-
-    const clearTimers = () => {
-      if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
-      if (startWatchdog) { clearTimeout(startWatchdog); startWatchdog = null; }
-    };
-
-    const finish = (err) => {
-      if (settled) return;
-      settled = true;
-      clearTimers();
-      onEnd?.();
-      if (err) reject(err);
-      else resolve();
-    };
-
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = lang;
-      u.rate = rate;
-      u.onstart = () => {
-        started = true;
-        if (startWatchdog) { clearTimeout(startWatchdog); startWatchdog = null; }
-        onStart?.();
-      };
-      u.onend = () => finish(null);
-      u.onerror = (e) => {
-        const code = e?.error || 'speech-error';
-        // 'canceled' / 'interrupted' xảy ra khi người dùng chuyển thẻ hoặc bấm đọc lại → không coi là lỗi chặn
-        if (code === 'canceled' || code === 'interrupted') {
-          finish(null);
-        } else {
-          finish(new Error(code));
-        }
-      };
-
-      // Watchdog cho điện thoại (iOS Safari / Android Chrome):
-      // Nếu trình duyệt chặn ngầm hoặc không bắn onend/onerror → tự thoát thay vì treo vĩnh viễn.
-      const safeRate = Math.max(0.4, Number(rate) || 0.85);
-      const hardTimeout = Number.isFinite(timeoutMs)
-        ? Math.max(500, timeoutMs)
-        : Math.min(18000, Math.max(4500, Math.round((clean.length * 160) / safeRate) + 2500));
-      maxTimer = setTimeout(() => finish(null), hardTimeout);
-      startWatchdog = setTimeout(() => {
-        if (!started && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
-          finish(null);
-        }
-      }, 2400);
-
-      onStart?.();
-      window.speechSynthesis.speak(u);
-    } catch (err) {
-      finish(err);
-    }
-  });
+  const { rate = 0.85, lang = 'en-US', onStart, onEnd, timeoutMs, scope } = opts;
+  // Giữ hợp đồng cũ: onStart sớm + timeout canh chừng, reject khi bị chặn, resolve undefined.
+  return speak(text, {
+    lang, rate, onStart, onEnd, timeoutMs, scope,
+    eagerStart: true,
+    watchdog: true,
+  }).then(() => undefined);
 }

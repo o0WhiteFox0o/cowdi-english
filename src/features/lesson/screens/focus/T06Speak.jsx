@@ -32,6 +32,11 @@ export default function T06Speak({ items = [], rules, onEvent, onDone, play }) {
   const [recError, setRecError] = useState('');
   const [firstTryCorrect, setFirstTryCorrect] = useState(0);
   const attemptedRef = useRef(new Set());
+  const advancingRef = useRef(false);
+
+  useEffect(() => {
+    advancingRef.current = false;
+  }, [idx]);
 
   const current = sentences[idx];
 
@@ -164,6 +169,8 @@ export default function T06Speak({ items = [], rules, onEvent, onDone, play }) {
   };
 
   const handleNext = () => {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
     stopSpeaking();
     stopRecording();
     if (idx + 1 < sentences.length) {

@@ -1,13 +1,15 @@
 // ============================================================
 // Cowdi English — Cờ tính năng dùng chung client & server
 // Mặc định fail-closed: mọi cờ không khai báo hoặc đang bật khóa
-// chỉ mở cho nhân viên (is_admin === 1).
+// chỉ mở cho nhân viên (is_admin === 1 / isAdmin === true).
 // ============================================================
 
 export const STAFF_ONLY_FEATURES = Object.freeze({
   // Chỉ ẩn đấu người với người thật (real-time PvP & thách đấu bạn bè trực tiếp).
-  // Đấu trường solo (Bảng 3 đối thủ / Đánh Boss / Bản sao số bạn bè) và Mini Games giữ nguyên.
+  // Đấu trường solo (Bảng 3 đối thủ Bản sao số / Đánh Boss / Bản sao số bạn bè) và Mini Games giữ nguyên.
   pvp: true,
+  // Giọng Kokoro (WS-12): staff nghe trước; đổi false để mở cho mọi người.
+  voice_files: true,
 });
 
 // Ẩn hoàn toàn nút & khối Ghép cặp 15s trên UI /duel (không xoá code/route/socket matchmaking cũ)
@@ -22,5 +24,5 @@ export function canUseFeature(feature, user) {
     return false;
   }
   if (!STAFF_ONLY_FEATURES[feature]) return true;
-  return Boolean(user && Number(user.is_admin) === 1);
+  return Boolean(user && (Number(user.is_admin) === 1 || user.isAdmin === true));
 }

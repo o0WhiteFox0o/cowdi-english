@@ -28,7 +28,8 @@ import { mulberry32 } from '../../src/features/lesson/screens/seededRandom.js';
 import { ALL_LESSONS } from '../../src/data/lessons/index.js';
 import { validateLesson } from '../../src/data/lessons/schema.js';
 import { REGIONS, getUnitRegion } from '../../shared/regions.js';
-import { isValidNpc } from '../../shared/human-cast.js';
+import { isValidNpc, fillCast } from '../../shared/human-cast.js';
+import { SEASON2_LESSONS } from '../../shared/story-season2.js';
 import { emptyProgress, applyEncounter } from '../../src/features/vocab/wordProgress.js';
 
 // ── P1: Hàng đợi item màn Thân thiện — sai quay lại sau 2–4 slot, tối đa 1 lần ──
@@ -283,7 +284,7 @@ test('Seed 156 câu dẫn draft + 12 bài int-u1..u3 có story hợp lệ theo S
   // Đảm bảo không trùng ID
   assert.equal(new Set(P3_SEED_INTROS.map((r) => r.id)).size, 156);
 
-  // 12 bài int-u1..u3 đều có story.npc hợp lệ theo vùng và introVi ≤ 30 chữ
+  // 12 bài int-u1..u3: kịch bản Mùa 2 nằm ở SEASON2_LESSONS (không nhúng story: trong file bài — test S9)
   const target12 = [
     ['greetings', 'int-u1'], ['family', 'int-u1'], ['colors', 'int-u1'], ['numbers', 'int-u1'],
     ['school', 'int-u2'], ['weather', 'int-u2'], ['jobs', 'int-u2'], ['body', 'int-u2'],
@@ -292,14 +293,15 @@ test('Seed 156 câu dẫn draft + 12 bài int-u1..u3 có story hợp lệ theo S
   for (const [lid, uid] of target12) {
     const lesson = ALL_LESSONS.find((l) => l.id === lid);
     assert.ok(lesson, `Thiếu bài ${lid}`);
-    assert.ok(lesson.story, `Bài ${lid} thiếu story`);
+    const s2 = SEASON2_LESSONS[lid];
+    assert.ok(s2, `Bài ${lid} thiếu kịch bản trong SEASON2_LESSONS`);
     const reg = getUnitRegion(uid);
-    const speakerId = lesson.story.dialogue?.speaker_id || lesson.story.npc;
-    const introVi = lesson.story.intro_vi ?? lesson.story.introVi;
+    const speakerId = s2.dialogue?.speaker_id;
     assert.equal(isValidNpc(speakerId, reg, REGIONS), true, `NPC ${speakerId} không hợp lệ ở vùng ${reg}`);
-    assert.ok(lesson.story.dialogue?.text_en, `Bài ${lid} thiếu dialogue.text_en`);
+    assert.ok(s2.dialogue?.text_en, `Bài ${lid} thiếu dialogue.text_en`);
+    const introVi = fillCast(s2.intro_vi || '');
     const wc = introVi.trim().split(/\s+/).length;
-    assert.ok(wc <= 30, `story.intro_vi bài ${lid} dài ${wc} chữ (> 30)`);
+    assert.ok(wc <= 30, `SEASON2_LESSONS[${lid}].intro_vi dài ${wc} chữ (> 30)`);
     const vRes = validateLesson(lesson);
     assert.equal(vRes.errors.length, 0, `Bài ${lid} lỗi schema: ${vRes.errors.join('; ')}`);
   }

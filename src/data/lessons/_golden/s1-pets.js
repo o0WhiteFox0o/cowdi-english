@@ -42,14 +42,14 @@ export const S1_PETS_LESSON = {
     sceneBrief: 'Cowdi đứng giữa phòng khách, quanh là 6 con vật của bài, mỗi con một ô rõ ràng, nền sáng, không có chữ.',
   },
 
-  // Lời hướng dẫn tiếng Việt cho từng bước (≤8 chữ, có nút loa đọc).
+  // Lời hướng dẫn tiếng Việt cho từng bước (≤8 chữ, giọng SGK v2.0).
   instructionsVi: {
-    look:      'Chạm vào hình để nghe nhé!',
-    listen:    'Nghe và chọn đúng hình.',
-    match:     'Kéo chữ vào đúng hình.',
-    pattern:   'Chọn hình để hoàn thành câu.',
-    repeat:    'Nói theo Cowdi nào!',
-    challenge: 'Thử thách: đúng 4 câu là qua!',
+    look:      'Bạn hãy chạm vào hình để nghe.',
+    listen:    'Bạn hãy nghe và chọn đúng hình.',
+    match:     'Bạn hãy ghép chữ vào đúng hình.',
+    pattern:   'Bạn hãy chọn hình điền vào câu.',
+    repeat:    'Bạn hãy nghe mẫu rồi nói theo.',
+    challenge: 'Bạn hãy trả lời đúng bốn câu.',
   },
 
   // Gợi ý cho phụ huynh, hiện ở cuối bài (tuỳ chọn).

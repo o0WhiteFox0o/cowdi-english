@@ -11,6 +11,7 @@ import { useSound } from '../hooks/useSound';
 import Icon from '../components/Icon';
 import Emoji from '../components/Emoji';
 import { SpeechRecognitionAPI, scorePronunciation, getScoreLabel } from '../utils/speech';
+import { speakQuiet, stopSpeaking } from '../audio/speak';
 import { resolveImage, resolveTitle } from '../utils/imageOverrides';
 import { getGroup, getGroupOfPath } from '../data/config/groups';
 import Flashcard from '../components/learn/Flashcard';
@@ -468,21 +469,8 @@ export default function VocabularyPage() {
   }, [getSubtopicProgress]);
 
   const speakWord = useCallback((text, rate = 0.85) => {
-    if (!text || !('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const clean = String(text)
-        .replace(/\s*[\(\[\{][^()\[\]{}]*[\)\]\}]/g, '')
-        .replace(/_+/g, ', ')
-        .replace(/\//g, ', ')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!clean) return;
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = 'en-US';
-      u.rate = rate;
-      speechSynthesis.speak(u);
-    } catch {}
+    if (!text) return;
+    speakQuiet(text, { lang: 'en', rate });
   }, []);
 
   const speakSlow = useCallback((text) => speakWord(text, 0.55), [speakWord]);
@@ -492,7 +480,7 @@ export default function VocabularyPage() {
       setRecError('Trình duyệt không hỗ trợ nhận diện giọng nói. Vui lòng dùng Chrome hoặc Edge.');
       return;
     }
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    stopSpeaking();
 
     setTranscript('');
     setSpeakResult(null);

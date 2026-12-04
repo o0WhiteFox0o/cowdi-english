@@ -16,8 +16,9 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT_DIR = path.join(ROOT, 'docs/01-project-management/changelog');
 
 // ── 1. Danh mục chức năng (đồng bộ với REG-FEATURES.md) ──────────────────────
@@ -192,7 +193,7 @@ function docLastUpdates() {
 }
 
 // ── 5. Chạy ──────────────────────────────────────────────────────────────────
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const commits = readCommits();
   fs.mkdirSync(OUT_DIR, { recursive: true });

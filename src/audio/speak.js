@@ -1,0 +1,261 @@
+// src/audio/speak.js — Hàm đọc thống nhất (GEMINI-VOICE-HOWLER-KOKORO v1.0 §5 + Addendum v1.1 §3.2–3.4).
+// PR-A2a: CHỈ có nhánh speechSynthesis, không đổi hành vi so với các helper cũ.
+// PR-A2b sẽ thêm nhánh file Kokoro (Howl) khi cờ `voice_files` bật và `scope` có chỉ mục.
+//
+// Luật (N1): đây là nơi DUY NHẤT trong src/ được chạm vào speechSynthesis / SpeechSynthesisUtterance / getVoices.
+// Luật gọi: truyền NGUYÊN giá trị trường dữ liệu (word, example, audioText…). Mọi làm sạch nằm trong shared/voice-text.js.
+
+import { voiceText } from '../../shared/voice-text.js';
+
+const LANG_BCP = { en: 'en-US', vi: 'vi-VN' };
+const VN_RE = /[ăâđêôơưĂÂĐÊÔƠƯáàảãạÁÀẢÃẠắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/;
+
+let token = 0;                 // tăng mỗi lần speak/stop → hàng đợi cũ tự dừng
+let currentUtterance = null;   // giữ tham chiếu: Chrome có thể GC utterance và không bắn onend
+
+/* ── Khả năng của thiết bị ─────────────────────────────────────────── */
+
+export function ttsSupported() {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+}
+
+function synth() {
+  return window.speechSynthesis;
+}
+
+export function getVoices() {
+  if (!ttsSupported()) return [];
+  try { return synth().getVoices() || []; } catch { return []; }
+}
+
+const normLang = (l) => String(l || '').toLowerCase().replace('_', '-'); // Android có thể trả 'vi_VN'
+
+/** Máy có giọng của ngôn ngữ `lang` ('en' | 'vi' | 'en-US'…) không. */
+export function hasVoice(lang) {
+  const prefix = normLang(lang).slice(0, 2);
+  if (!prefix) return false;
+  return getVoices().some((v) => v?.lang && normLang(v.lang).startsWith(prefix));
+}
+
+/**
+ * Chọn giọng cho ngôn ngữ không phải tiếng Anh (V4/F2: tiếng Việt).
+ * @returns {SpeechSynthesisVoice|null|undefined}
+ *   giọng tìm được · null = danh sách giọng đã nạp mà KHÔNG có giọng này (không đọc, tránh giọng Tây đọc tiếng Việt)
+ *   · undefined = danh sách giọng chưa nạp (Chrome nạp bất đồng bộ) → để trình duyệt tự chọn theo lang
+ */
+export function pickVoice(bcp) {
+  const voices = getVoices();
+  if (!voices.length) return undefined;
+  const want = normLang(bcp);
+  const prefix = want.slice(0, 2);
+  return voices.find((v) => normLang(v?.lang) === want)
+    || voices.find((v) => normLang(v?.lang).startsWith(prefix))
+    || null;
+}
+
+/** Tiếng Anh giữ hành vi cũ (chỉ đặt lang). Ngôn ngữ khác: đặt giọng cụ thể. false = không đọc được. */
+function applyVoice(u, bcp) {
+  if (normLang(bcp).startsWith('en')) return true;
+  const v = pickVoice(bcp);
+  if (v === null) return false;
+  if (v) u.voice = v;
+  return true;
+}
+
+/** Đăng ký nghe trình duyệt nạp xong danh sách giọng (bất đồng bộ). Trả hàm huỷ. */
+export function onVoicesChanged(cb) {
+  if (!ttsSupported()) return () => {};
+  const s = synth();
+  try {
+    if (typeof s.addEventListener === 'function') {
+      s.addEventListener('voiceschanged', cb);
+      return () => { try { s.removeEventListener('voiceschanged', cb); } catch { /* bỏ qua */ } };
+    }
+    const prev = s.onvoiceschanged;
+    s.onvoiceschanged = cb;
+    return () => { try { if (s.onvoiceschanged === cb) s.onvoiceschanged = prev || null; } catch { /* bỏ qua */ } };
+  } catch {
+    return () => {};
+  }
+}
+
+/**
+ * Máy có đọc được không (Addendum §3.4).
+ * - 'vi': có giọng vi-VN.
+ * - 'en': có speechSynthesis (giữ đúng kiểm tra cũ `'speechSynthesis' in window`).
+ *   A2b: thêm "hoặc (cờ voice_files bật và scope có chỉ mục)".
+ */
+// eslint-disable-next-line no-unused-vars
+export function canSpeak(lang = 'en', scope) {
+  if (String(lang).toLowerCase().startsWith('vi')) return hasVoice('vi');
+  return ttsSupported();
+}
+
+/* ── Tách đoạn Anh ↔ Việt (lang: 'auto') ───────────────────────────── */
+
+/** Chuyển nguyên văn từ LessonDetailPage.speakWord (khi không chỉ định lang). */
+export function splitByLanguage(clean) {
+  const parts = String(clean || '')
+    .split(/(["“”][^"“”]*["“”]|['‘’][^'‘’]*['‘’]|[.!?,;:—–]+\s*)/g)
+    .filter((p) => p && p.length > 0);
+  const segs = [];
+  for (const p of parts) {
+    const lang = VN_RE.test(p) ? 'vi-VN' : 'en-US';
+    if (segs.length && segs[segs.length - 1].lang === lang) {
+      segs[segs.length - 1].text += p;
+    } else {
+      segs.push({ lang, text: p });
+    }
+  }
+  return segs
+    .map((s) => ({ ...s, text: s.text.trim() }))
+    .filter((s) => s.text && /[\p{L}\p{N}]/u.test(s.text));
+}
+
+/* ── Dừng / đọc ────────────────────────────────────────────────────── */
+
+export function stopSpeaking() {
+  token += 1;
+  if (!ttsSupported()) return;
+  try { synth().cancel(); } catch { /* bỏ qua */ }
+}
+
+/**
+ * Đọc văn bản. Chỉ một giọng tại một thời điểm: gọi mới → dừng bản cũ.
+ * @param {string} text  nguyên giá trị trường dữ liệu
+ * @param {object} [opts]
+ * @param {'en'|'vi'|'auto'|string} [opts.lang='en']  'auto' = tự tách đoạn Anh/Việt
+ * @param {number}   [opts.rate=0.85]
+ * @param {boolean}  [opts.slow=false]   A2b: chọn biến thể file `slow`; nhánh TTS dùng `rate` do nơi gọi truyền
+ * @param {string}   [opts.scope]        lessonId | 'shared-*' (A2b)
+ * @param {function} [opts.onStart]
+ * @param {function} [opts.onEnd]       luôn gọi đúng 1 lần khi kết thúc / bị huỷ / lỗi
+ * @param {boolean}  [opts.eagerStart=false]  gọi onStart ngay trước khi phát (iOS có thể không bắn onstart)
+ * @param {boolean}  [opts.watchdog=false]    timeout canh chừng của speakWord (SDD-FLASHCARD F1)
+ * @param {number}   [opts.timeoutMs]
+ * @returns {Promise<'file'|'tts'|'none'>}  reject khi trình duyệt chặn / lỗi phát (trừ canceled/interrupted)
+ */
+export function speak(text, opts = {}) {
+  const {
+    lang = 'en', rate = 0.85, onStart, onEnd,
+    eagerStart = false, watchdog = false, timeoutMs,
+  } = opts;
+
+  if (!ttsSupported()) return Promise.reject(new Error('speechSynthesis-unavailable'));
+  const clean = voiceText(text);
+  if (!clean) {
+    onEnd?.();
+    return Promise.resolve('none');
+  }
+  if (lang === 'auto') return speakAuto(clean, { rate, onStart, onEnd, eagerStart });
+
+  const bcp = LANG_BCP[lang] || lang;
+  // Máy không có giọng tiếng Việt → không đọc (F2), thay vì giọng Tây đọc tiếng Việt
+  if (!normLang(bcp).startsWith('en') && pickVoice(bcp) === null) {
+    onEnd?.();
+    return Promise.resolve('none');
+  }
+  token += 1;
+
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    let started = false;
+    let maxTimer = null;
+    let startWatchdog = null;
+
+    const clearTimers = () => {
+      if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
+      if (startWatchdog) { clearTimeout(startWatchdog); startWatchdog = null; }
+    };
+    const finish = (err) => {
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      onEnd?.();
+      if (err) reject(err);
+      else resolve('tts');
+    };
+
+    try {
+      synth().cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = bcp;
+      u.rate = rate;
+      applyVoice(u, bcp);
+      u.onstart = () => {
+        started = true;
+        if (startWatchdog) { clearTimeout(startWatchdog); startWatchdog = null; }
+        onStart?.();
+      };
+      u.onend = () => finish(null);
+      u.onerror = (e) => {
+        const code = e?.error || 'speech-error';
+        // 'canceled' / 'interrupted' = người dùng chuyển thẻ / bấm đọc lại → không coi là lỗi chặn
+        if (code === 'canceled' || code === 'interrupted') finish(null);
+        else finish(new Error(code));
+      };
+
+      if (watchdog) {
+        // Điện thoại có thể chặn ngầm, không bắn onend/onerror → tự thoát thay vì treo.
+        const safeRate = Math.max(0.4, Number(rate) || 0.85);
+        const hardTimeout = Number.isFinite(timeoutMs)
+          ? Math.max(500, timeoutMs)
+          : Math.min(18000, Math.max(4500, Math.round((clean.length * 160) / safeRate) + 2500));
+        maxTimer = setTimeout(() => finish(null), hardTimeout);
+        startWatchdog = setTimeout(() => {
+          if (!started && !synth().speaking && !synth().pending) finish(null);
+        }, 2400);
+      }
+
+      currentUtterance = u;
+      if (eagerStart) onStart?.();
+      synth().speak(u);
+    } catch (err) {
+      finish(err);
+    }
+  });
+}
+
+function speakAuto(clean, { rate, onStart, onEnd, eagerStart }) {
+  token += 1;
+  const my = token;
+  const queue = splitByLanguage(clean);
+  return new Promise((resolve) => {
+    let ended = false;
+    let startedOnce = false;
+    const end = () => {
+      if (ended) return;
+      ended = true;
+      onEnd?.();
+      resolve(queue.length ? 'tts' : 'none');
+    };
+    try { synth().cancel(); } catch { /* bỏ qua */ }
+    if (eagerStart) onStart?.();
+    const next = (i) => {
+      // my !== token: đã có speak/stop mới → dừng hàng đợi (trước đây cancel() vẫn đọc tiếp đoạn sau)
+      if (my !== token || i >= queue.length) { end(); return; }
+      try {
+        const { lang, text } = queue[i];
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = rate;
+        // Đoạn tiếng Việt mà máy không có giọng Việt → bỏ qua đoạn đó, đọc tiếp đoạn sau
+        if (!applyVoice(u, lang)) { next(i + 1); return; }
+        if (!startedOnce && !eagerStart) u.onstart = () => onStart?.();
+        startedOnce = true;
+        u.onend = () => next(i + 1);
+        u.onerror = () => next(i + 1);
+        currentUtterance = u;
+        synth().speak(u);
+      } catch {
+        end();
+      }
+    };
+    next(0);
+  });
+}
+
+/** Như speak() nhưng không bao giờ reject — cho các nút loa "bấm là đọc", không cần biết lỗi. */
+export function speakQuiet(text, opts) {
+  return speak(text, opts).catch(() => 'none');
+}
