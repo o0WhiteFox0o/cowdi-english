@@ -44,9 +44,12 @@ test('R4: kho câu hỏi đấu không chứa từ adult, kể cả làm đáp �
   const { getDuelQuizPool } = await import('../src/data/quiz/duel-quiz-pool.js');
   const questions = getDuelQuizPool();
   assert.ok(questions.length > 0);
-  const banned = new Set(all.filter(isAdultWord).flatMap((w) => [w.word, w.meaning]).map((x) => String(x).toLowerCase()));
+  const low = (x) => String(x).trim().toLowerCase();
+  // Nghĩa trùng với một từ "all" (vd "Khao khát" = Desire nhưng cũng = Longing, Yearn) thì được phép
+  const allMeanings = new Set(all.filter((w) => !isAdultWord(w)).map((w) => low(w.meaning)));
+  const banned = new Set(all.filter(isAdultWord).flatMap((w) => [low(w.word), ...(allMeanings.has(low(w.meaning)) ? [] : [low(w.meaning)])]));
   const strings = (v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
-  const bad = questions.filter((q) => strings(q).some((x) => banned.has(x.trim().toLowerCase())));
+  const bad = questions.filter((q) => strings(q).some((x) => banned.has(low(x))));
   assert.deepEqual(bad.slice(0, 5).map((q) => JSON.stringify(q)), []);
 });
 
