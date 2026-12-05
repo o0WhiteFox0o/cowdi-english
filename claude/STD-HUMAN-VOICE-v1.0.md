@@ -20,6 +20,7 @@
   - E15: Tên riêng (ngày lễ, địa danh) giữ đúng tên trong bản dịch, viết hoa bình thường (`Lễ Halloween`, `Ngày Chuột chũi`). Không thay bằng cụm mô tả để né V2.
   - E16: Ngày dương lịch viết `ngày 2 tháng 2`. `Mùng` chỉ dùng cho âm lịch.
   - E17: Đồ vật và thủ tục theo đúng ngữ cảnh người học (xe đạp không có giấy đăng ký, xe máy thì có). Dùng từ người bản xứ dùng (`pedestrian bridge`, không phải `walking overpass`).
+  - E18: Phân loại độ tuổi (Q6–Q7): câu ví dụ của từ phổ thông (`all`) không được nhắc tới rượu bia hay hẹn hò người lớn; câu ví dụ của từ `adult` viết trung tính, không cổ vũ uống rượu và ít nhất 1 câu mỗi từ rượu bia nhắc tới an toàn hoặc giới hạn.
 - **Làm hàng loạt:** Mỗi lô 3–4 file, tự soát 2 vòng (đọc EN như bản xứ; che EN đọc VI). Mỗi file gửi 5 từ × 3 câu bốc ngẫu nhiên (`Math.random`, in seed) + V1–V2. Ngưỡng: file nào > 1/15 câu lỗi thì làm lại cả file.
 
 ## Test tự động (`shared/story-human-voice.test.js`)

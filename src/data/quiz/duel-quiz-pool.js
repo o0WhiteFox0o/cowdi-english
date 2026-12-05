@@ -8,6 +8,7 @@
 
 import { QUIZ_BANK, LESSONS } from '../lessons.js';
 import { VOCAB_TOPICS } from '../vocab-topics.js';
+import { filterWordsShared } from '../../../shared/content-rating.js';
 
 // ── Lazy-cached pool ─────────────────────────────────────────
 let _cachedPool = null;
@@ -70,7 +71,7 @@ function buildVocabTopicsQuestions() {
   const allWords = [];
   for (const topic of VOCAB_TOPICS) {
     for (const sub of topic.subtopics || []) {
-      for (const w of sub.words || []) {
+      for (const w of filterWordsShared(sub.words || [])) {
         if (w.word && w.meaning) {
           allWords.push({
             word: w.word,

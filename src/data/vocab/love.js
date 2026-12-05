@@ -663,6 +663,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Lover",
+          rating: "adult",
           phonetic: "/ˈlʌvər/",
           meaning: "Người yêu",
           example: "Secret lover.",
@@ -780,6 +781,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Flirt",
+          rating: "adult",
           phonetic: "/flɜːrt/",
           meaning: "Tán tỉnh",
           example: "He flirts a lot.",
@@ -1144,6 +1146,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Cheat",
+          rating: "adult",
           phonetic: "/tʃiːt/",
           meaning: "Phản bội",
           example: "He cheated.",
@@ -1157,6 +1160,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Affair",
+          rating: "adult",
           phonetic: "/əˈfɛr/",
           meaning: "Ngoại tình",
           example: "A secret affair.",
@@ -1287,6 +1291,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Desire",
+          rating: "adult",
           phonetic: "/dɪˈzaɪər/",
           meaning: "Khao khát",
           example: "Heart's desire.",
@@ -1599,6 +1604,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Dating app",
+          rating: "adult",
           phonetic: "/ˈdeɪtɪŋ æp/",
           meaning: "Ứng dụng hẹn hò",
           example: "Try a dating app.",
@@ -1651,6 +1657,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Blind date",
+          rating: "adult",
           phonetic: "/blaɪnd deɪt/",
           meaning: "Hẹn mù",
           example: "A blind date.",
@@ -1729,6 +1736,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Flirty",
+          rating: "adult",
           phonetic: "/ˈflɜːrti/",
           meaning: "Tán tỉnh",
           example: "A flirty smile.",
@@ -1911,6 +1919,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Unfaithful",
+          rating: "adult",
           phonetic: "/ʌnˈfeɪθfəl/",
           meaning: "Không chung thủy",
           example: "Unfaithful spouse.",
@@ -1976,6 +1985,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Elope",
+          rating: "adult",
           phonetic: "/ɪˈloʊp/",
           meaning: "Bỏ trốn để cưới",
           example: "They eloped.",

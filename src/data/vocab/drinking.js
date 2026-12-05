@@ -7,7 +7,7 @@ export const DRINKING_TOPIC = {
   nameVi: "Đồ uống",
   icon: "🥤",
   color: "#2196F3",
-  description: "Từ vựng về đồ uống: nước, trà, cà phê, sinh tố, cocktail",
+  description: "Từ vựng về đồ uống: nước, trà, cà phê, sinh tố, sữa",
   subtopics: [
     {
       id: "drinking-hot",
@@ -841,6 +841,7 @@ export const DRINKING_TOPIC = {
       words: [
         {
           word: "Beer",
+          rating: "adult",
           phonetic: "/bɪr/",
           meaning: "Bia",
           example: "Cold beer.",
@@ -854,6 +855,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Wine",
+          rating: "adult",
           phonetic: "/waɪn/",
           meaning: "Rượu vang",
           example: "Red wine.",
@@ -862,11 +864,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"They served red wine at the wedding dinner.","vi":"Họ phục vụ rượu vang đỏ trong tiệc cưới.","context":"Đám cưới"},
             {"en":"Da Lat makes sweet local fruit wine.","vi":"Đà Lạt làm rượu vang trái cây địa phương ngọt.","context":"Du lịch"},
-            {"en":"Keep white wine chilled before opening.","vi":"Giữ rượu vang trắng mát trước khi mở.","context":"Nhà hàng"}
+            {"en":"Do not drive after drinking wine.","vi":"Đừng lái xe sau khi uống rượu vang.","context":"An toàn"}
           ]
         },
         {
           word: "Cocktail",
+          rating: "adult",
           phonetic: "/ˈkɒkteɪl/",
           meaning: "Cocktail",
           example: "A tropical cocktail.",
@@ -875,11 +878,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"She ordered a tropical fruit cocktail by the pool.","vi":"Cô ấy gọi một ly cocktail trái cây bên bể bơi.","context":"Du lịch"},
             {"en":"The bartender mixed a bright pink cocktail.","vi":"Nhân viên pha chế pha một ly cocktail màu hồng tươi.","context":"Quán bar"},
-            {"en":"That beach bar serves fresh mango cocktails.","vi":"Quán bar bãi biển đó phục vụ cocktail xoài tươi.","context":"Bãi biển"}
+            {"en":"Only adults can order a cocktail here.","vi":"Chỉ người lớn mới được gọi cocktail ở đây.","context":"Quy định"}
           ]
         },
         {
           word: "Champagne",
+          rating: "adult",
           phonetic: "/ʃæmˈpeɪn/",
           meaning: "Rượu sâm banh",
           example: "Champagne for the party.",
@@ -888,11 +892,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"They opened champagne to celebrate the New Year.","vi":"Họ mở rượu sâm banh mừng Năm mới.","context":"Giao thừa"},
             {"en":"Tiny bubbles rose inside the tall champagne glass.","vi":"Bọt nhỏ nổi lên trong ly rượu sâm banh cao.","context":"Tiệc tùng"},
-            {"en":"The couple poured champagne at the wedding.","vi":"Cô dâu chú rể rót rượu sâm banh trong đám cưới.","context":"Đám cưới"}
+            {"en":"Children drink fruit juice instead of champagne.","vi":"Trẻ em uống nước ép trái cây thay vì rượu sâm banh.","context":"Gia đình"}
           ]
         },
         {
           word: "Whiskey",
+          rating: "adult",
           phonetic: "/ˈwɪski/",
           meaning: "Rượu whiskey",
           example: "A glass of whiskey.",
@@ -901,11 +906,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"He added one big ice cube to his whiskey.","vi":"Ông ấy cho một viên đá lớn vào ly rượu whiskey.","context":"Quán bar"},
             {"en":"Whiskey is a strong brown drink.","vi":"Rượu whiskey là loại đồ uống mạnh màu nâu.","context":"Đồ uống"},
-            {"en":"Adults sip whiskey slowly in small glasses.","vi":"Người lớn nhấp rượu whiskey chậm trong ly nhỏ.","context":"Tiệc tùng"}
+            {"en":"Never drive after drinking whiskey.","vi":"Đừng bao giờ lái xe sau khi uống rượu whiskey.","context":"An toàn"}
           ]
         },
         {
           word: "Vodka",
+          rating: "adult",
           phonetic: "/ˈvɒdkə/",
           meaning: "Vodka",
           example: "Russian vodka.",
@@ -919,6 +925,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Cider",
+          rating: "adult",
           phonetic: "/ˈsaɪdər/",
           meaning: "Rượu táo",
           example: "Apple cider.",
@@ -927,7 +934,7 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Apple cider tastes crisp and slightly sweet.","vi":"Rượu táo có vị thanh và hơi ngọt.","context":"Đồ uống"},
             {"en":"Hot spiced cider warms you up in autumn.","vi":"Rượu táo nóng làm ấm người vào mùa thu.","context":"Mùa thu"},
-            {"en":"We tried cold cider at an English pub.","vi":"Chúng tôi thử rượu táo lạnh ở một quán rượu Anh.","context":"Du lịch"}
+            {"en":"Only adults over eighteen can buy cider.","vi":"Chỉ người từ mười tám tuổi trở lên mới được mua rượu táo.","context":"Quy định"}
           ]
         },
         {
@@ -1103,7 +1110,7 @@ export const DRINKING_TOPIC = {
           word: "Can",
           phonetic: "/kæn/",
           meaning: "Lon",
-          example: "A can of beer.",
+          example: "A can of green tea.",
           illustration: "🥫"
         ,
           examples: [
@@ -1233,7 +1240,7 @@ export const DRINKING_TOPIC = {
           word: "Cold",
           phonetic: "/koʊld/",
           meaning: "Lạnh",
-          example: "Cold beer.",
+          example: "Cold water.",
           illustration: "❄️"
         ,
           examples: [
@@ -1283,6 +1290,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Alcohol",
+          rating: "adult",
           phonetic: "/ˈælkəhɒl/",
           meaning: "Cồn / rượu",
           example: "No alcohol, please.",
@@ -1309,6 +1317,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Sober",
+          rating: "adult",
           phonetic: "/ˈsoʊbər/",
           meaning: "Tỉnh táo",
           example: "Stay sober.",
@@ -1322,6 +1331,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Drunk",
+          rating: "adult",
           phonetic: "/drʌŋk/",
           meaning: "Say",
           example: "He's drunk.",
@@ -1348,6 +1358,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Bartender",
+          rating: "adult",
           phonetic: "/ˈbɑːrtɛndər/",
           meaning: "Nhân viên pha chế",
           example: "Ask the bartender.",
@@ -1387,6 +1398,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Bar",
+          rating: "adult",
           phonetic: "/bɑːr/",
           meaning: "Quán bar",
           example: "Meet at the bar.",
@@ -1395,11 +1407,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"The hotel has a quiet juice bar upstairs.","vi":"Khách sạn có một quán bar nước ép yên tĩnh trên lầu.","context":"Khách sạn"},
             {"en":"They met friends at a rooftop bar.","vi":"Họ gặp bạn bè ở một quán bar trên sân thượng.","context":"Buổi tối"},
-            {"en":"Soft music played inside the jazz bar.","vi":"Nhạc nhẹ vang lên bên trong quán bar nhạc jazz.","context":"Giải trí"}
+            {"en":"Guests under eighteen cannot enter this bar.","vi":"Khách dưới mười tám tuổi không được vào quán bar này.","context":"Quy định"}
           ]
         },
         {
           word: "Pub",
+          rating: "adult",
           phonetic: "/pʌb/",
           meaning: "Quán rượu",
           example: "English pub.",
@@ -1408,7 +1421,7 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"In Britain, neighbors often meet at the local pub.","vi":"Ở Anh, hàng xóm hay gặp nhau tại quán rượu địa phương.","context":"Thế giới"},
             {"en":"That old pub serves hot pies and cider.","vi":"Quán rượu cũ đó bán bánh nướng nóng và rượu táo.","context":"Du lịch"},
-            {"en":"Friends watched the football match at a pub.","vi":"Bạn bè xem trận bóng đá ở một quán rượu.","context":"Thể thao"}
+            {"en":"Take a bus home after visiting a pub.","vi":"Đi xe buýt về nhà sau khi ghé quán rượu.","context":"An toàn"}
           ]
         },
         {
@@ -1459,7 +1472,7 @@ export const DRINKING_TOPIC = {
         ,
           examples: [
             {"en":"There is sweet white foam on my cappuccino.","vi":"Có lớp bọt trắng ngọt trên ly cappuccino của tôi.","context":"Quán cà phê"},
-            {"en":"Cold beer forms thick foam when poured fast.","vi":"Bia lạnh tạo lớp bọt dày khi rót nhanh.","context":"Quán ăn"},
+            {"en":"Fresh milk forms thick foam when steamed.","vi":"Sữa tươi tạo lớp bọt dày khi đánh nóng.","context":"Quán cà phê"},
             {"en":"She wiped milk foam off her lip.","vi":"Cô ấy lau bọt sữa trên môi.","context":"Gặp bạn"}
           ]
         },
@@ -1543,6 +1556,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Aperitif",
+          rating: "adult",
           phonetic: "/əˌpɛrəˈtiːf/",
           meaning: "Rượu khai vị",
           example: "Have an aperitif.",
@@ -1551,11 +1565,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Guests sipped a light aperitif before dinner.","vi":"Khách nhấp một ly rượu khai vị nhẹ trước bữa tối.","context":"Nhà hàng"},
             {"en":"An aperitif helps open your appetite.","vi":"Rượu khai vị giúp kích thích cảm giác thèm ăn.","context":"Tiệc tùng"},
-            {"en":"The host offered a small glass of aperitif.","vi":"Chủ nhà mời một ly rượu khai vị nhỏ.","context":"Đón khách"}
+            {"en":"Drivers choose water instead of an aperitif.","vi":"Người lái xe chọn nước lọc thay vì rượu khai vị.","context":"An toàn"}
           ]
         },
         {
           word: "Liquor",
+          rating: "adult",
           phonetic: "/ˈlɪkər/",
           meaning: "Rượu mạnh",
           example: "Liquor store.",
@@ -1569,6 +1584,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Rum",
+          rating: "adult",
           phonetic: "/rʌm/",
           meaning: "Rum",
           example: "Caribbean rum.",
@@ -1577,11 +1593,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Rum is made from sweet sugarcane.","vi":"Rum được làm từ cây mía ngọt.","context":"Kiến thức"},
             {"en":"Bakers add a few drops of rum to fruit cake.","vi":"Thợ bánh cho vài giọt rum vào bánh trái cây.","context":"Làm bánh"},
-            {"en":"That island cocktail mixes rum and pineapple juice.","vi":"Ly cocktail đảo đó pha rum với nước dứa.","context":"Quán bar"}
+            {"en":"Never drink rum before driving.","vi":"Đừng bao giờ uống rum trước khi lái xe.","context":"An toàn"}
           ]
         },
         {
           word: "Gin",
+          rating: "adult",
           phonetic: "/dʒɪn/",
           meaning: "Rượu gin",
           example: "Gin and tonic.",
@@ -1590,11 +1607,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Gin and tonic is served with fresh lime.","vi":"Rượu gin pha nước tonic được uống kèm chanh xanh tươi.","context":"Quán bar"},
             {"en":"Gin has a light smell of herbs and berries.","vi":"Rượu gin có mùi nhẹ của thảo mộc và quả mọng.","context":"Đồ uống"},
-            {"en":"Pour cold gin over plenty of ice.","vi":"Rót rượu gin lạnh lên nhiều đá.","context":"Pha chế"}
+            {"en":"Too much gin is harmful to your health.","vi":"Uống quá nhiều rượu gin có hại cho sức khỏe.","context":"Sức khỏe"}
           ]
         },
         {
           word: "Tequila",
+          rating: "adult",
           phonetic: "/təˈkiːlə/",
           meaning: "Tequila",
           example: "Mexican tequila.",
@@ -1603,11 +1621,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Tequila is a famous drink from Mexico.","vi":"Tequila là loại rượu nổi tiếng của Mexico.","context":"Thế giới"},
             {"en":"People often drink tequila with salt and lime.","vi":"Mọi người thường uống tequila kèm muối và chanh xanh.","context":"Quán bar"},
-            {"en":"The bartender poured a small measure of tequila.","vi":"Nhân viên pha chế rót một lượng nhỏ tequila.","context":"Pha chế"}
+            {"en":"Never drive home after drinking tequila.","vi":"Đừng bao giờ tự lái xe về sau khi uống tequila.","context":"An toàn"}
           ]
         },
         {
           word: "Sake",
+          rating: "adult",
           phonetic: "/ˈsɑːki/",
           meaning: "Rượu sake",
           example: "Japanese sake.",
@@ -1616,11 +1635,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Sake is a traditional Japanese rice wine.","vi":"Rượu sake là loại rượu gạo truyền thống của Nhật Bản.","context":"Văn hóa"},
             {"en":"You can drink sake warm or chilled.","vi":"Bạn có thể uống rượu sake ấm hoặc lạnh.","context":"Nhà hàng"},
-            {"en":"They poured sake into tiny ceramic cups.","vi":"Họ rót rượu sake vào những chén sứ nhỏ.","context":"Du lịch"}
+            {"en":"Drink water between small cups of sake.","vi":"Uống xen kẽ nước lọc giữa các chén rượu sake nhỏ.","context":"Sức khỏe"}
           ]
         },
         {
           word: "Soju",
+          rating: "adult",
           phonetic: "/ˈsoʊdʒuː/",
           meaning: "Rượu soju",
           example: "Korean soju.",
@@ -1629,11 +1649,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Soju comes in small green glass bottles.","vi":"Rượu soju đóng trong những chai thủy tinh nhỏ màu xanh lá.","context":"Quán ăn"},
             {"en":"Korean barbecue is often paired with cold soju.","vi":"Thịt nướng Hàn Quốc hay ăn kèm rượu soju lạnh.","context":"Nhà hàng"},
-            {"en":"Pour soju politely with both hands in Korea.","vi":"Ở Hàn Quốc, hãy rót rượu soju lễ phép bằng hai tay.","context":"Văn hóa"}
+            {"en":"Take a taxi home after drinking soju.","vi":"Gọi taxi về nhà sau khi uống rượu soju.","context":"An toàn"}
           ]
         },
         {
           word: "Beer garden",
+          rating: "adult",
           phonetic: "/bɪr ˈɡɑːrdn/",
           meaning: "Vườn bia",
           example: "German beer garden.",
@@ -1642,11 +1663,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Friends met at an outdoor beer garden on Friday.","vi":"Tối thứ Sáu bạn bè gặp nhau ở vườn bia ngoài trời.","context":"Cuối tuần"},
             {"en":"Long wooden tables fill the summer beer garden.","vi":"Những chiếc bàn gỗ dài kín chỗ trong vườn bia mùa hè.","context":"Quán ăn"},
-            {"en":"That beer garden has live music every weekend.","vi":"Vườn bia đó có nhạc sống mỗi cuối tuần.","context":"Giải trí"}
+            {"en":"Book a taxi when leaving the beer garden.","vi":"Đặt taxi khi rời vườn bia.","context":"An toàn"}
           ]
         },
         {
           word: "Draft beer",
+          rating: "adult",
           phonetic: "/dræft bɪr/",
           meaning: "Bia tươi",
           example: "Fresh draft beer.",
@@ -1655,11 +1677,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Hanoi is famous for fresh cold draft beer.","vi":"Hà Nội nổi tiếng với bia tươi mát lạnh.","context":"Văn hóa"},
             {"en":"Draft beer is poured straight from a large keg.","vi":"Bia tươi được rót thẳng từ thùng lớn.","context":"Quán ăn"},
-            {"en":"Dad ordered a glass of draft beer with peanuts.","vi":"Bố gọi một cốc bia tươi ăn kèm đậu phộng.","context":"Cuối tuần"}
+            {"en":"Do not ride a motorbike after draft beer.","vi":"Đừng đi xe máy sau khi uống bia tươi.","context":"An toàn"}
           ]
         },
         {
           word: "Lager",
+          rating: "adult",
           phonetic: "/ˈlɑːɡər/",
           meaning: "Bia lager",
           example: "German lager.",
@@ -1668,11 +1691,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Lager is a light golden beer served cold.","vi":"Bia lager là loại bia nhẹ màu vàng uống lạnh.","context":"Đồ uống"},
             {"en":"Most supermarket beers in summer are lagers.","vi":"Phần lớn bia siêu thị bán mùa hè là bia lager.","context":"Siêu thị"},
-            {"en":"He asked for a cold bottle of lager.","vi":"Anh ấy gọi một chai bia lager lạnh.","context":"Quán ăn"}
+            {"en":"Limit yourself to one small lager at dinner.","vi":"Chỉ uống tối đa một ly bia lager nhỏ trong bữa tối.","context":"Sức khỏe"}
           ]
         },
         {
           word: "Ale",
+          rating: "adult",
           phonetic: "/eɪl/",
           meaning: "Bia ale",
           example: "Pale ale.",
@@ -1681,11 +1705,12 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Ale usually has a richer taste than lager.","vi":"Bia ale thường có vị đậm hơn bia lager.","context":"Đồ uống"},
             {"en":"British pubs serve many kinds of local ale.","vi":"Các quán rượu Anh phục vụ nhiều loại bia ale địa phương.","context":"Du lịch"},
-            {"en":"This amber ale tastes smooth and slightly fruity.","vi":"Loại bia ale màu hổ phách này có vị êm và hơi thơm trái cây.","context":"Quán bar"}
+            {"en":"Only adults can order ale at the pub.","vi":"Chỉ người lớn mới được gọi bia ale ở quán rượu.","context":"Quy định"}
           ]
         },
         {
           word: "Stout",
+          rating: "adult",
           phonetic: "/staʊt/",
           meaning: "Bia stout",
           example: "Irish stout.",
@@ -1694,7 +1719,7 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"Stout is a dark beer with creamy foam.","vi":"Bia stout là loại bia đen có lớp bọt mịn.","context":"Đồ uống"},
             {"en":"Some stout beers taste lightly of roasted coffee.","vi":"Một số loại bia stout có vị hơi giống cà phê rang.","context":"Quán bar"},
-            {"en":"He tried a glass of Irish stout in Dublin.","vi":"Anh ấy thử một ly bia stout Ireland ở Dublin.","context":"Du lịch"}
+            {"en":"Drink water slowly alongside a glass of stout.","vi":"Uống kèm nước lọc từ từ khi dùng bia stout.","context":"Sức khỏe"}
           ]
         },
         {
@@ -1870,7 +1895,7 @@ export const DRINKING_TOPIC = {
           word: "Tumbler",
           phonetic: "/ˈtʌmblər/",
           meaning: "Ly không chân",
-          example: "Whiskey tumbler.",
+          example: "Water tumbler.",
           illustration: "🥃"
         ,
           examples: [
@@ -1881,6 +1906,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Wine glass",
+          rating: "adult",
           phonetic: "/waɪn ɡlɑːs/",
           meaning: "Ly rượu vang",
           example: "Red wine glass.",
@@ -1894,6 +1920,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Shot glass",
+          rating: "adult",
           phonetic: "/ʃɒt ɡlɑːs/",
           meaning: "Ly shot",
           example: "Small shot glass.",
@@ -1907,6 +1934,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Corkscrew",
+          rating: "adult",
           phonetic: "/ˈkɔːrkskruː/",
           meaning: "Dụng cụ mở nút chai",
           example: "Use a corkscrew.",
@@ -1922,17 +1950,18 @@ export const DRINKING_TOPIC = {
           word: "Cork",
           phonetic: "/kɔːrk/",
           meaning: "Nút bần",
-          example: "Wine cork.",
+          example: "Bottle cork.",
           illustration: "🍾"
         ,
           examples: [
             {"en":"Pull the wooden cork straight out of the bottle.","vi":"Kéo thẳng chiếc nút bần bằng gỗ ra khỏi chai.","context":"Nhà hàng"},
-            {"en":"Push the cork back in to save leftover wine.","vi":"Đóng nút bần lại để giữ phần rượu còn dư.","context":"Ở nhà"},
-            {"en":"The champagne cork popped with a loud sound.","vi":"Nút bần chai sâm banh bật ra kèm tiếng nổ lớn.","context":"Tiệc tùng"}
+            {"en":"Push the cork back into the glass bottle.","vi":"Đóng nút bần trở lại vào chai thủy tinh.","context":"Ở nhà"},
+            {"en":"Keep the olive oil bottle closed with a cork.","vi":"Đậy kín chai dầu ô-liu bằng nút bần.","context":"Ở bếp"}
           ]
         },
         {
           word: "Sommelier",
+          rating: "adult",
           phonetic: "/ˌsɒməlˈjeɪ/",
           meaning: "Chuyên gia rượu vang",
           example: "Ask the sommelier.",
@@ -1946,6 +1975,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Chug",
+          rating: "adult",
           phonetic: "/tʃʌɡ/",
           meaning: "Uống cạn",
           example: "Chug the soda.",
@@ -1974,7 +2004,7 @@ export const DRINKING_TOPIC = {
           word: "Taste",
           phonetic: "/teɪst/",
           meaning: "Nếm",
-          example: "Taste the wine.",
+          example: "Taste the tea.",
           illustration: "👅"
         ,
           examples: [
@@ -2031,7 +2061,7 @@ export const DRINKING_TOPIC = {
         ,
           examples: [
             {"en":"Shake the juice carton well before opening.","vi":"Lắc đều hộp nước ép trước khi mở.","context":"Ở nhà"},
-            {"en":"The bartender shook ice and fruit together.","vi":"Nhân viên pha chế lắc đá và nước trái cây cùng nhau.","context":"Pha chế"},
+            {"en":"She shook cold milk and cocoa together.","vi":"Cô ấy lắc sữa lạnh và ca-cao cùng nhau.","context":"Ở bếp"},
             {"en":"Shake the milk tea cup so sugar spreads.","vi":"Lắc ly trà sữa để đường tan đều.","context":"Quán nước"}
           ]
         },
@@ -2076,6 +2106,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Happy hour",
+          rating: "adult",
           phonetic: "/ˈhæpi ˈaʊər/",
           meaning: "Giờ giảm giá đồ uống",
           example: "Happy hour specials.",
@@ -2089,6 +2120,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Nightcap",
+          rating: "adult",
           phonetic: "/ˈnaɪtkæp/",
           meaning: "Đồ uống trước khi ngủ",
           example: "A last nightcap.",
@@ -2102,6 +2134,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Hangover",
+          rating: "adult",
           phonetic: "/ˈhæŋoʊvər/",
           meaning: "Nôn nao (sau uống)",
           example: "A bad hangover.",
@@ -2143,25 +2176,25 @@ export const DRINKING_TOPIC = {
           word: "Hard",
           phonetic: "/hɑːrd/",
           meaning: "Mạnh (rượu)",
-          example: "Hard liquor.",
+          example: "Hard water.",
           illustration: "🥃"
         ,
           examples: [
             {"en":"Hard drinks are not served to young guests.","vi":"Đồ uống có rượu mạnh không phục vụ cho khách nhỏ tuổi.","context":"Nhà hàng"},
-            {"en":"He prefers light beer over hard liquor.","vi":"Anh ấy thích bia nhẹ hơn rượu mạnh.","context":"Tiệc tùng"},
-            {"en":"Avoid hard alcohol on an empty stomach.","vi":"Tránh uống rượu mạnh khi bụng đói.","context":"An toàn"}
+            {"en":"Hard water can leave white marks in kettles.","vi":"Nước cứng có thể để lại cặn trắng trong ấm đun.","context":"Ở bếp"},
+            {"en":"Hard ice cubes melt slowly in summer drinks.","vi":"Đá viên cứng tan chậm trong đồ uống mùa hè.","context":"Mùa hè"}
           ]
         },
         {
           word: "Light",
           phonetic: "/laɪt/",
           meaning: "Nhẹ",
-          example: "Light beer.",
+          example: "Light tea.",
           illustration: "🍺"
         ,
           examples: [
             {"en":"I want a light iced tea after dinner.","vi":"Tôi muốn một ly trà đá nhẹ sau bữa tối.","context":"Bữa tối"},
-            {"en":"This light beer has less alcohol.","vi":"Loại bia nhẹ này có ít cồn hơn.","context":"Đồ uống"},
+            {"en":"This light tea has a mild taste.","vi":"Loại trà nhẹ này có vị dịu.","context":"Đồ uống"},
             {"en":"She brewed light jasmine tea for guests.","vi":"Cô ấy pha trà hoa nhài nhẹ mời khách.","context":"Đón khách"}
           ]
         },
@@ -2175,7 +2208,7 @@ export const DRINKING_TOPIC = {
           examples: [
             {"en":"He enjoys a cup of dark roast coffee.","vi":"Anh ấy thích một tách cà phê rang đậm.","context":"Quán cà phê"},
             {"en":"This dark tea smells warm and earthy.","vi":"Loại trà đậm này có mùi thơm ấm.","context":"Quán trà"},
-            {"en":"Stout is a thick, dark beer.","vi":"Stout là loại bia sánh và đậm.","context":"Đồ uống"}
+            {"en":"Dark cocoa tastes rich in hot milk.","vi":"Ca-cao đậm có vị thơm béo khi pha sữa nóng.","context":"Đồ uống"}
           ]
         }
       ]

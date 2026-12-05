@@ -869,6 +869,7 @@ export const PUBLIC_PLACES_TOPIC = {
         },
         {
           word: "Bar",
+          rating: "adult",
           phonetic: "/bɑːr/",
           meaning: "Quán bar",
           example: "Sports bar.",
@@ -882,6 +883,7 @@ export const PUBLIC_PLACES_TOPIC = {
         },
         {
           word: "Pub",
+          rating: "adult",
           phonetic: "/pʌb/",
           meaning: "Quán rượu",
           example: "English pub.",
