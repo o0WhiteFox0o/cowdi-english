@@ -18,8 +18,8 @@ const SLOTS = ['intro', 'listen', 'read', 'write', 'speak', 'boss'];
 const FUNCTIONAL = /Bạn hãy nhớ đáp án và làm tiếp câu sau\.|Bạn hãy ôn lại rồi quay lại sau\./g;
 const narr = (t) => String(t).replace(FUNCTIONAL, '').trim();
 
-// Danh sách file vocab đã viết lại theo E1–E14 (bỏ lọc khi xong toàn bộ 14 file)
-const COMPLETED_VOCAB_FILES = new Set(['human.js', 'sports.js', 'holidays.js', 'transportation.js', 'eating.js']);
+// Danh sách file vocab đã viết lại theo E1–E17 (bỏ lọc khi xong toàn bộ 14 file)
+const COMPLETED_VOCAB_FILES = new Set(['human.js', 'sports.js', 'holidays.js', 'transportation.js', 'eating.js', 'drinking.js', 'house.js']);
 
 // Gom toàn bộ lời dẫn Mùa 2
 const lessons = Object.entries(SEASON2_LESSONS);
@@ -104,7 +104,10 @@ test('V1–V2: câu ví dụ từ vựng không sinh theo khuôn (các file đã
       for (const [, en, vi] of body.matchAll(/"en":"([^"]*)","vi":"([^"]*)"/g)) {
         const k = en.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig'), 'X');
         skel.set(k, (skel.get(k) || 0) + 1);
-        if (meaning && /^\p{Lu}/u.test(meaning) && vi.indexOf(meaning) > 0) caps.push(`${f}: ${vi}`);
+        // Danh từ riêng (Halloween, Columbus Day) được viết hoa: nhận biết khi câu tiếng Anh
+        // cũng viết hoa từ chính ở giữa câu. Chỉ bắt lỗi với danh từ chung ("một Gối mới").
+        const properInEn = en.indexOf(w) > 0;
+        if (meaning && !properInEn && /^\p{Lu}/u.test(meaning) && vi.indexOf(meaning) > 0) caps.push(`${f}: ${vi}`);
       }
     }
   }

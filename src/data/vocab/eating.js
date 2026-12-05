@@ -309,7 +309,7 @@ export const EATING_TOPIC = {
         ,
           examples: [
             {"en":"Crunchy green guava is a popular street snack.","vi":"Ổi xanh giòn là món ăn vặt quen thuộc ngoài phố.","context":"Đường phố"},
-            {"en":"Pink guava tastes softer and sweeter than green.","vi":"Ổi ruột hồng mềm và ngọt hơn ổi xanh.","context":"Đi chợ"},
+            {"en":"Pink guava tastes softer and sweeter than green ones.","vi":"Ổi ruột hồng mềm và ngọt hơn ổi xanh.","context":"Đi chợ"},
             {"en":"Wash the guava well before slicing it.","vi":"Rửa sạch quả ổi trước khi bổ.","context":"Ở bếp"}
           ]
         }
@@ -2041,7 +2041,7 @@ export const EATING_TOPIC = {
         ,
           examples: [
             {"en":"Pour warm tomato sauce over the noodles.","vi":"Rưới nước sốt cà chua ấm lên mì.","context":"Nấu ăn"},
-            {"en":"This shop makes a special peanut dipping sauce.","vi":"Quán này pha loại nước sốt đậu phộng chấm riêng.","context":"Quán ăn"},
+            {"en":"This shop makes a special peanut dipping sauce.","vi":"Quán này có nước chấm đậu phộng rất riêng.","context":"Quán ăn"},
             {"en":"Could I have extra chili sauce on the side?","vi":"Cho tôi thêm tương ớt để riêng được không?","context":"Đặt món"}
           ]
         },

@@ -15,8 +15,12 @@
   - E10: Chủ ngữ và đại từ trong câu nhất quán.
   - E11: Bảng soát gửi Sonny hiện đủ 3 câu của mỗi từ kèm kết quả test V1–V2.
   - E12: Đổi tình huống, không đổi nghĩa; từ nhiều nghĩa chỉ dùng nghĩa ghi trong trường `meaning`.
-  - E13: Câu tiếng Anh đúng ngữ pháp, đúng logic và tự nhiên như người bản xứ nói.
-  - E14: Che tiếng Anh, chỉ đọc tiếng Việt phải tự nhiên hoàn toàn: không dịch theo cấu trúc tiếng Anh (`quá … để …`), không lặp chữ (`môn mười môn`), không chồng cụm giới từ.
+  - E13: Bản dịch theo cách người Việt nói, không giữ cấu trúc tiếng Anh (`quá … để …`), không lặp chữ (`môn mười môn`).
+  - E14: Câu đúng logic đời thực, mỗi câu tiếng Anh hoàn chỉnh, đúng ngữ pháp.
+  - E15: Tên riêng (ngày lễ, địa danh) giữ đúng tên trong bản dịch, viết hoa bình thường (`Lễ Halloween`, `Ngày Chuột chũi`). Không thay bằng cụm mô tả để né V2.
+  - E16: Ngày dương lịch viết `ngày 2 tháng 2`. `Mùng` chỉ dùng cho âm lịch.
+  - E17: Đồ vật và thủ tục theo đúng ngữ cảnh người học (xe đạp không có giấy đăng ký, xe máy thì có). Dùng từ người bản xứ dùng (`pedestrian bridge`, không phải `walking overpass`).
+- **Làm hàng loạt:** Mỗi lô 3–4 file, tự soát 2 vòng (đọc EN như bản xứ; che EN đọc VI). Mỗi file gửi 5 từ × 3 câu bốc ngẫu nhiên (`Math.random`, in seed) + V1–V2. Ngưỡng: file nào > 1/15 câu lỗi thì làm lại cả file.
 
 ## Test tự động (`shared/story-human-voice.test.js`)
 - S18, S19, S22: đánh `{ todo: true }` cho Mùa 2 đã duyệt trong giai đoạn chuyển tiếp; bắt buộc PASS với nội dung mới.

@@ -26,9 +26,9 @@ export const DRINKING_TOPIC = {
           related: "teapot, teacup, tea bag, green tea, herbal tea"
         ,
           examples: [
-            {"en":"I drink green tea every morning.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of tea?","vi":"Bạn có muốn một ly Trà không?","context":"🥤 Mời uống"},
-            {"en":"I drink tea every morning.","vi":"Tôi uống Trà mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Grandpa drinks hot tea every morning.","vi":"Mỗi sáng ông nội đều uống trà nóng.","context":"Buổi sáng"},
+            {"en":"Mom poured fresh tea for our guests.","vi":"Mẹ rót trà mới pha mời khách.","context":"Đón khách"},
+            {"en":"Would you like a cup of lotus tea?","vi":"Bạn có muốn một tách trà sen không?","context":"Ở nhà"}
           ]
         },
         {
@@ -42,9 +42,9 @@ export const DRINKING_TOPIC = {
           related: "coffeehouse, coffee bean, coffee break"
         ,
           examples: [
-            {"en":"Vietnamese coffee is very strong.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of coffee?","vi":"Bạn có muốn một ly Cà phê không?","context":"🥤 Mời uống"},
-            {"en":"I drink coffee every morning.","vi":"Tôi uống Cà phê mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Dad makes black coffee before going to work.","vi":"Bố pha cà phê đen trước khi đi làm.","context":"Đi làm"},
+            {"en":"Let's meet for coffee this Saturday.","vi":"Thứ Bảy này gặp nhau uống cà phê đi.","context":"Gặp bạn"},
+            {"en":"Drinking coffee late keeps me awake.","vi":"Uống cà phê muộn làm tôi khó ngủ.","context":"Buổi tối"}
           ]
         },
         {
@@ -56,9 +56,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Hot (nóng) + Chocolate → sô-cô-la nóng ☕"
         ,
           examples: [
-            {"en":"Hot chocolate is perfect in winter.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of hot chocolate?","vi":"Bạn có muốn một ly Sô-cô-la nóng không?","context":"🥤 Mời uống"},
-            {"en":"I drink hot chocolate every morning.","vi":"Tôi uống Sô-cô-la nóng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Kids love hot chocolate on cold winter nights.","vi":"Trẻ em thích sô-cô-la nóng vào những tối mùa đông lạnh.","context":"Mùa đông"},
+            {"en":"She ordered hot chocolate instead of coffee.","vi":"Cô ấy gọi sô-cô-la nóng thay vì cà phê.","context":"Quán cà phê"},
+            {"en":"Blow on the hot chocolate before taking a sip.","vi":"Thổi nguội ly sô-cô-la nóng trước khi nhấp.","context":"Ở nhà"}
           ]
         },
         {
@@ -70,9 +70,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Herb (thảo mộc) + al + Tea → trà thảo mộc 🌿"
         ,
           examples: [
-            {"en":"Herbal tea helps me relax.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of herbal tea?","vi":"Bạn có muốn một ly Trà thảo mộc không?","context":"🥤 Mời uống"},
-            {"en":"I drink herbal tea every morning.","vi":"Tôi uống Trà thảo mộc mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Herbal tea helps you relax before bed.","vi":"Trà thảo mộc giúp bạn thư giãn trước khi ngủ.","context":"Buổi tối"},
+            {"en":"This herbal tea smells of dried chamomile flowers.","vi":"Loại trà thảo mộc này có mùi hoa cúc khô.","context":"Quán trà"},
+            {"en":"My aunt drinks warm herbal tea without sugar.","vi":"Dì tôi uống trà thảo mộc ấm không đường.","context":"Gia đình"}
           ]
         },
         {
@@ -84,9 +84,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Green (xanh) + Tea → trà xanh 🍵"
         ,
           examples: [
-            {"en":"Green tea has many health benefits.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of green tea?","vi":"Bạn có muốn một ly Trà xanh không?","context":"🥤 Mời uống"},
-            {"en":"I drink green tea every morning.","vi":"Tôi uống Trà xanh mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Thai Nguyen is famous for fresh green tea.","vi":"Thái Nguyên nổi tiếng với trà xanh tươi.","context":"Địa lý"},
+            {"en":"Iced green tea cools you down after lunch.","vi":"Trà xanh đá giúp giải nhiệt sau bữa trưa.","context":"Bữa trưa"},
+            {"en":"Do not use boiling water for green tea.","vi":"Đừng dùng nước quá sôi để pha trà xanh.","context":"Pha trà"}
           ]
         },
         {
@@ -98,9 +98,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Black (đen) + Tea → trà đen/hồng trà"
         ,
           examples: [
-            {"en":"English breakfast is a type of black tea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of black tea?","vi":"Bạn có muốn một ly Trà đen không?","context":"🥤 Mời uống"},
-            {"en":"I drink black tea every morning.","vi":"Tôi uống Trà đen mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Black tea tastes good with milk and honey.","vi":"Trà đen uống cùng sữa và mật ong ngon.","context":"Ở nhà"},
+            {"en":"He drinks one cup of black tea at work.","vi":"Anh ấy uống một tách trà đen ở chỗ làm.","context":"Văn phòng"},
+            {"en":"Our café uses strong black tea for milk tea.","vi":"Quán cà phê của chúng tôi dùng trà đen đậm để pha trà sữa.","context":"Quán cà phê"}
           ]
         },
         {
@@ -114,9 +114,9 @@ export const DRINKING_TOPIC = {
           related: "double espresso, espresso shot, espresso machine"
         ,
           examples: [
-            {"en":"I need a double espresso to wake up.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of espresso?","vi":"Bạn có muốn một ly Cà phê espresso không?","context":"🥤 Mời uống"},
-            {"en":"I drink espresso every morning.","vi":"Tôi uống Cà phê espresso mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"An espresso is small, dark, and strong.","vi":"Một ly cà phê espresso nhỏ, đậm màu và mạnh.","context":"Quán cà phê"},
+            {"en":"He drinks a quick espresso after lunch.","vi":"Anh ấy uống nhanh một ly cà phê espresso sau bữa trưa.","context":"Đi làm"},
+            {"en":"The machine makes fresh espresso in thirty seconds.","vi":"Chiếc máy pha cà phê espresso tươi trong ba mươi giây.","context":"Pha chế"}
           ]
         },
         {
@@ -130,9 +130,9 @@ export const DRINKING_TOPIC = {
           related: "café latte, matcha latte, vanilla latte"
         ,
           examples: [
-            {"en":"A latte has more milk than coffee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of latte?","vi":"Bạn có muốn một ly Cà phê latte không?","context":"🥤 Mời uống"},
-            {"en":"I drink latte every morning.","vi":"Tôi uống Cà phê latte mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"She ordered a warm latte with oat milk.","vi":"Cô ấy gọi một ly cà phê latte ấm với sữa yến mạch.","context":"Quán cà phê"},
+            {"en":"The barista drew a heart on my latte.","vi":"Thợ pha cà phê vẽ hình trái tim lên ly cà phê latte của tôi.","context":"Gặp bạn"},
+            {"en":"A latte has more milk than an espresso.","vi":"Cà phê latte có nhiều sữa hơn cà phê espresso.","context":"Đồ uống"}
           ]
         },
         {
@@ -145,9 +145,9 @@ export const DRINKING_TOPIC = {
           related: "iced cappuccino, dry/wet cappuccino"
         ,
           examples: [
-            {"en":"I love the foam on a cappuccino.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cappuccino?","vi":"Bạn có muốn một ly Cà phê cappuccino không?","context":"🥤 Mời uống"},
-            {"en":"I drink cappuccino every morning.","vi":"Tôi uống Cà phê cappuccino mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"A cappuccino comes with thick white milk foam.","vi":"Cà phê cappuccino có lớp bọt sữa trắng dày.","context":"Quán cà phê"},
+            {"en":"I like a hot cappuccino on rainy mornings.","vi":"Tôi thích một ly cà phê cappuccino nóng vào sáng mưa.","context":"Buổi sáng"},
+            {"en":"She sprinkled cocoa powder on her cappuccino.","vi":"Cô ấy rắc bột ca-cao lên ly cà phê cappuccino.","context":"Ở nhà"}
           ]
         },
         {
@@ -159,9 +159,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Americano → American + o → kiểu Mỹ (espresso + nước)"
         ,
           examples: [
-            {"en":"An Americano is espresso with hot water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of americano?","vi":"Bạn có muốn một ly Cà phê Americano không?","context":"🥤 Mời uống"},
-            {"en":"I drink americano every morning.","vi":"Tôi uống Cà phê Americano mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"He prefers an iced Americano without sugar.","vi":"Anh ấy thích cà phê Americano đá không đường.","context":"Quán cà phê"},
+            {"en":"An Americano is espresso mixed with hot water.","vi":"Cà phê Americano là espresso pha với nước nóng.","context":"Pha chế"},
+            {"en":"I brought an Americano to the morning meeting.","vi":"Tôi mang một ly cà phê Americano vào cuộc họp sáng.","context":"Văn phòng"}
           ]
         },
         {
@@ -173,9 +173,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Ginger (gừng) + Tea → trà gừng ấm bụng"
         ,
           examples: [
-            {"en":"Ginger tea is good for a cold.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of ginger tea?","vi":"Bạn có muốn một ly Trà gừng không?","context":"🥤 Mời uống"},
-            {"en":"I drink ginger tea every morning.","vi":"Tôi uống Trà gừng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Drink hot ginger tea when you feel cold.","vi":"Uống trà gừng nóng khi bạn thấy lạnh.","context":"Sức khỏe"},
+            {"en":"Mom adds honey to our evening ginger tea.","vi":"Mẹ thêm mật ong vào ly trà gừng buổi tối.","context":"Ở nhà"},
+            {"en":"Fresh sliced ginger makes fragrant ginger tea.","vi":"Gừng tươi thái lát pha được trà gừng thơm.","context":"Pha trà"}
           ]
         },
         {
@@ -188,9 +188,9 @@ export const DRINKING_TOPIC = {
           context: "💡 Bubble tea/Boba = trà sữa trân châu. Rất hot ở châu Á!"
         ,
           examples: [
-            {"en":"Bubble milk tea is very popular.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of milk tea?","vi":"Bạn có muốn một ly Trà sữa không?","context":"🥤 Mời uống"},
-            {"en":"I drink milk tea every morning.","vi":"Tôi uống Trà sữa mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Students love buying milk tea after school.","vi":"Học sinh thích mua trà sữa sau giờ học.","context":"Đi học"},
+            {"en":"Could I get my milk tea with less ice?","vi":"Cho tôi ly trà sữa ít đá được không?","context":"Quán nước"},
+            {"en":"We made homemade milk tea on Sunday.","vi":"Chủ nhật chúng tôi tự pha trà sữa ở nhà.","context":"Cuối tuần"}
           ]
         },
         {
@@ -202,9 +202,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Mocha → \"mô-ka\" → cà phê + sô-cô-la"
         ,
           examples: [
-            {"en":"Mocha combines coffee and chocolate.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of mocha?","vi":"Bạn có muốn một ly Cà phê mocha không?","context":"🥤 Mời uống"},
-            {"en":"I drink mocha every morning.","vi":"Tôi uống Cà phê mocha mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"A mocha mixes coffee, milk, and sweet chocolate.","vi":"Cà phê mocha kết hợp cà phê, sữa và sô-cô-la ngọt.","context":"Quán cà phê"},
+            {"en":"She tried an iced mocha for the first time.","vi":"Cô ấy thử cà phê mocha đá lần đầu tiên.","context":"Gặp bạn"},
+            {"en":"My sister likes mocha because it tastes sweet.","vi":"Em gái tôi thích cà phê mocha vì có vị ngọt.","context":"Gia đình"}
           ]
         },
         {
@@ -217,9 +217,9 @@ export const DRINKING_TOPIC = {
           context: "💡 \"Brew coffee\" = pha cà phê. \"Let it brew\" = để ngấm"
         ,
           examples: [
-            {"en":"Let the tea brew for five minutes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of brew?","vi":"Bạn có muốn một ly Pha (trà, cà phê) không?","context":"🥤 Mời uống"},
-            {"en":"I drink brew every morning.","vi":"Tôi uống Pha (trà, cà phê) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Dad likes to brew fresh coffee each morning.","vi":"Mỗi sáng bố thích tự pha cà phê tươi.","context":"Buổi sáng"},
+            {"en":"Wait three minutes while the green tea brews.","vi":"Đợi ba phút trong lúc pha trà xanh.","context":"Pha trà"},
+            {"en":"That small shop brews tea in clay pots.","vi":"Quán nhỏ đó pha trà bằng ấm đất.","context":"Quán trà"}
           ]
         },
         {
@@ -231,9 +231,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Steep → \"x-tip\" → ngâm/ủ (trà). Steep tea for 5 minutes"
         ,
           examples: [
-            {"en":"Steep the tea bag for three minutes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of steep?","vi":"Bạn có muốn một ly Ngâm (trà) không?","context":"🥤 Mời uống"},
-            {"en":"I drink steep every morning.","vi":"Tôi uống Ngâm (trà) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Let the tea bag steep for two minutes.","vi":"Ngâm túi trà trong hai phút.","context":"Pha trà"},
+            {"en":"Do not steep green tea too long.","vi":"Đừng ngâm trà xanh quá lâu.","context":"Ở bếp"},
+            {"en":"She steeped dried mint leaves in hot water.","vi":"Cô ấy ngâm lá bạc hà khô trong nước nóng.","context":"Ở nhà"}
           ]
         }
       ]
@@ -255,9 +255,9 @@ export const DRINKING_TOPIC = {
           related: "waterfall, waterproof, underwater, watermelon"
         ,
           examples: [
-            {"en":"Drink plenty of water every day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of water?","vi":"Bạn có muốn một ly Nước không?","context":"🥤 Mời uống"},
-            {"en":"I drink water every morning.","vi":"Tôi uống Nước mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Drink plenty of clean water every day.","vi":"Uống nhiều nước sạch mỗi ngày.","context":"Sức khỏe"},
+            {"en":"Could I have a glass of cold water?","vi":"Cho tôi một ly nước lạnh được không?","context":"Nhà hàng"},
+            {"en":"Always pack a bottle of water for class.","vi":"Luôn mang theo một chai nước khi đi học.","context":"Đi học"}
           ]
         },
         {
@@ -269,9 +269,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Ice → \"ai-x\" → đá. Iced coffee = cà phê đá. Ice cream = kem"
         ,
           examples: [
-            {"en":"Add some ice to my drink, please.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of ice?","vi":"Bạn có muốn một ly Đá không?","context":"🥤 Mời uống"},
-            {"en":"I drink ice every morning.","vi":"Tôi uống Đá mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Put three cubes of ice into the glass.","vi":"Cho ba viên đá vào ly.","context":"Ở nhà"},
+            {"en":"I prefer orange juice with no ice.","vi":"Tôi thích nước cam không đá.","context":"Quán nước"},
+            {"en":"The ice melted quickly in the summer heat.","vi":"Đá tan nhanh trong cái nắng mùa hè.","context":"Mùa hè"}
           ]
         },
         {
@@ -284,9 +284,9 @@ export const DRINKING_TOPIC = {
           context: "💡 \"Orange juice\" (nước cam), \"Apple juice\" (nước táo). Tính từ: \"juicy\" = mọng nước"
         ,
           examples: [
-            {"en":"Orange juice is rich in vitamin C.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of juice?","vi":"Bạn có muốn một ly Nước ép không?","context":"🥤 Mời uống"},
-            {"en":"I drink juice every morning.","vi":"Tôi uống Nước ép mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Fresh fruit juice tastes better than canned drinks.","vi":"Nước ép trái cây tươi ngon hơn đồ uống đóng lon.","context":"Dinh dưỡng"},
+            {"en":"We bought carrot juice at the corner stall.","vi":"Chúng tôi mua nước ép cà rốt ở quán góc phố.","context":"Đường phố"},
+            {"en":"Pour the cold juice into four small cups.","vi":"Rót nước ép lạnh ra bốn cốc nhỏ.","context":"Ở nhà"}
           ]
         },
         {
@@ -298,9 +298,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Lemon + ade → nước chanh 🍋"
         ,
           examples: [
-            {"en":"Fresh lemonade is refreshing in summer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of lemonade?","vi":"Bạn có muốn một ly Nước chanh không?","context":"🥤 Mời uống"},
-            {"en":"I drink lemonade every morning.","vi":"Tôi uống Nước chanh mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Cold lemonade tastes great on hot afternoons.","vi":"Nước chanh lạnh uống ngon vào buổi chiều nóng.","context":"Mùa hè"},
+            {"en":"Mom made fresh lemonade with honey and ice.","vi":"Mẹ pha nước chanh tươi với mật ong và đá.","context":"Ở nhà"},
+            {"en":"He ordered a tall glass of lemonade.","vi":"Anh ấy gọi một ly nước chanh lớn.","context":"Quán nước"}
           ]
         },
         {
@@ -314,9 +314,9 @@ export const DRINKING_TOPIC = {
           related: "fruit smoothie, green smoothie, smoothie bowl"
         ,
           examples: [
-            {"en":"I made a banana smoothie.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of smoothie?","vi":"Bạn có muốn một ly Sinh tố không?","context":"🥤 Mời uống"},
-            {"en":"I drink smoothie every morning.","vi":"Tôi uống Sinh tố mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"I blend a banana smoothie for breakfast.","vi":"Tôi xay một ly sinh tố chuối cho bữa sáng.","context":"Bữa sáng"},
+            {"en":"She bought a mango smoothie near her office.","vi":"Cô ấy mua một ly sinh tố xoài gần văn phòng.","context":"Đi làm"},
+            {"en":"This berry smoothie tastes cold and thick.","vi":"Ly sinh tố dâu này mát lạnh và sánh.","context":"Quán nước"}
           ]
         },
         {
@@ -328,9 +328,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Milk (sữa) + Shake (lắc) → sữa lắc"
         ,
           examples: [
-            {"en":"Chocolate milkshake is my favorite.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of milkshake?","vi":"Bạn có muốn một ly Sữa lắc không?","context":"🥤 Mời uống"},
-            {"en":"I drink milkshake every morning.","vi":"Tôi uống Sữa lắc mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Kids love strawberry milkshakes on weekends.","vi":"Trẻ em thích sữa lắc dâu tây vào cuối tuần.","context":"Cuối tuần"},
+            {"en":"He shared a chocolate milkshake with his sister.","vi":"Cậu ấy uống chung ly sữa lắc sô-cô-la với em gái.","context":"Quán kem"},
+            {"en":"A milkshake mixes cold milk and ice cream.","vi":"Sữa lắc kết hợp sữa lạnh và kem.","context":"Đồ uống"}
           ]
         },
         {
@@ -342,9 +342,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Soda → nước ngọt có ga"
         ,
           examples: [
-            {"en":"Too much soda is bad for your teeth.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of soda?","vi":"Bạn có muốn một ly Nước ngọt có ga không?","context":"🥤 Mời uống"},
-            {"en":"I drink soda every morning.","vi":"Tôi uống Nước ngọt có ga mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Try not to drink soda every day.","vi":"Cố gắng đừng uống nước ngọt có ga mỗi ngày.","context":"Sức khỏe"},
+            {"en":"We brought cold cans of soda to the picnic.","vi":"Chúng tôi mang lon nước ngọt có ga lạnh đi dã ngoại.","context":"Dã ngoại"},
+            {"en":"Lemon soda tastes fizzy and cool.","vi":"Nước ngọt có ga vị chanh có ga và mát.","context":"Quán nước"}
           ]
         },
         {
@@ -356,9 +356,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Spark (tia lửa) + ling → nước có ga, sủi tăm"
         ,
           examples: [
-            {"en":"I prefer sparkling water to still water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sparkling water?","vi":"Bạn có muốn một ly Nước có ga không?","context":"🥤 Mời uống"},
-            {"en":"I drink sparkling water every morning.","vi":"Tôi uống Nước có ga mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"She prefers sparkling water with a lime slice.","vi":"Cô ấy thích nước có ga kèm một lát chanh xanh.","context":"Nhà hàng"},
+            {"en":"Sparkling water has tiny bubbles and no sugar.","vi":"Nước có ga có bọt nhỏ và không đường.","context":"Đồ uống"},
+            {"en":"The waiter asked for still or sparkling water.","vi":"Người phục vụ hỏi dùng nước lọc hay nước có ga.","context":"Đặt món"}
           ]
         },
         {
@@ -370,9 +370,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Ice + d + Tea → trà đá"
         ,
           examples: [
-            {"en":"Iced tea is popular in Vietnam.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of iced tea?","vi":"Bạn có muốn một ly Trà đá không?","context":"🥤 Mời uống"},
-            {"en":"I drink iced tea every morning.","vi":"Tôi uống Trà đá mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Sidewalk stalls sell cheap iced tea everywhere.","vi":"Quán vỉa hè bán trà đá rẻ khắp nơi.","context":"Đường phố"},
+            {"en":"They serve free iced tea with lunch.","vi":"Họ phục vụ trà đá miễn phí kèm bữa trưa.","context":"Quán ăn"},
+            {"en":"A glass of iced tea helps after walking.","vi":"Một ly trà đá giải khát tốt sau khi đi bộ.","context":"Mùa hè"}
           ]
         },
         {
@@ -384,9 +384,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Ice + d + Coffee → cà phê đá"
         ,
           examples: [
-            {"en":"Vietnamese iced coffee is very sweet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of iced coffee?","vi":"Bạn có muốn một ly Cà phê đá không?","context":"🥤 Mời uống"},
-            {"en":"I drink iced coffee every morning.","vi":"Tôi uống Cà phê đá mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Vietnamese iced coffee with milk is world famous.","vi":"Cà phê đá sữa Việt Nam nổi tiếng thế giới.","context":"Văn hóa"},
+            {"en":"Dad orders iced coffee every Sunday morning.","vi":"Sáng Chủ nhật nào bố cũng gọi cà phê đá.","context":"Quán cà phê"},
+            {"en":"Stir the iced coffee well before drinking.","vi":"Khuấy đều cà phê đá trước khi uống.","context":"Đời thường"}
           ]
         },
         {
@@ -398,9 +398,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Coconut (dừa) + Water → nước dừa tươi 🥥"
         ,
           examples: [
-            {"en":"Coconut water is naturally sweet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of coconut water?","vi":"Bạn có muốn một ly Nước dừa không?","context":"🥤 Mời uống"},
-            {"en":"I drink coconut water every morning.","vi":"Tôi uống Nước dừa mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Cold coconut water tastes naturally sweet.","vi":"Nước dừa mát có vị ngọt tự nhiên.","context":"Đồ uống"},
+            {"en":"We drank fresh coconut water after swimming.","vi":"Chúng tôi uống nước dừa tươi sau khi bơi.","context":"Bãi biển"},
+            {"en":"The seller opened the shell for coconut water.","vi":"Người bán chặt vỏ để lấy nước dừa.","context":"Đi chợ"}
           ]
         },
         {
@@ -412,9 +412,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Sugarcane (mía) + Juice → nước mía 🇻🇳"
         ,
           examples: [
-            {"en":"Sugarcane juice is a popular street drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sugarcane juice?","vi":"Bạn có muốn một ly Nước mía không?","context":"🥤 Mời uống"},
-            {"en":"I drink sugarcane juice every morning.","vi":"Tôi uống Nước mía mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Fresh sugarcane juice with kumquat tastes cool.","vi":"Nước mía tươi thêm quất uống mát.","context":"Đường phố"},
+            {"en":"We stopped for sugarcane juice after biking.","vi":"Chúng tôi dừng uống nước mía sau khi đạp xe.","context":"Thể thao"},
+            {"en":"A cup of sugarcane juice costs ten thousand dong.","vi":"Một ly nước mía giá mười nghìn đồng.","context":"Quán nước"}
           ]
         },
         {
@@ -426,9 +426,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Mineral (khoáng) + Water → nước khoáng"
         ,
           examples: [
-            {"en":"Buy a bottle of mineral water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of mineral water?","vi":"Bạn có muốn một ly Nước khoáng không?","context":"🥤 Mời uống"},
-            {"en":"I drink mineral water every morning.","vi":"Tôi uống Nước khoáng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"We keep a box of mineral water at home.","vi":"Chúng tôi để một thùng nước khoáng ở nhà.","context":"Ở nhà"},
+            {"en":"He bought cold mineral water at the station.","vi":"Anh ấy mua nước khoáng lạnh ở nhà ga.","context":"Đi lại"},
+            {"en":"Mineral water comes from natural underground springs.","vi":"Nước khoáng lấy từ các nguồn suối ngầm tự nhiên.","context":"Kiến thức"}
           ]
         },
         {
@@ -441,9 +441,9 @@ export const DRINKING_TOPIC = {
           context: "💡 \"Paper straw\" = ống hút giấy (thay thế plastic straw). The last straw = giọt nước tràn ly"
         ,
           examples: [
-            {"en":"Drink your smoothie with a straw.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of straw?","vi":"Bạn có muốn một ly Ống hút không?","context":"🥤 Mời uống"},
-            {"en":"I drink straw every morning.","vi":"Tôi uống Ống hút mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Please use a paper straw instead of plastic.","vi":"Xin dùng ống hút giấy thay vì ống hút nhựa.","context":"Môi trường"},
+            {"en":"The little boy drank milk through a straw.","vi":"Cậu bé uống sữa bằng ống hút.","context":"Ở nhà"},
+            {"en":"This wide straw is for bubble tea pearls.","vi":"Chiếc ống hút to này dùng cho trân châu trà sữa.","context":"Quán nước"}
           ]
         },
         {
@@ -455,9 +455,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Re (lại) + Fresh + ing → làm tươi mát lại"
         ,
           examples: [
-            {"en":"This drink is so refreshing!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of refreshing?","vi":"Bạn có muốn một ly Giải khát không?","context":"🥤 Mời uống"},
-            {"en":"I drink refreshing every morning.","vi":"Tôi uống Giải khát mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Cold watermelon juice feels refreshing in July.","vi":"Nước ép dưa hấu lạnh uống giải khát vào tháng 7.","context":"Mùa hè"},
+            {"en":"Mint leaves make iced tea extra refreshing.","vi":"Lá bạc hà làm trà đá thêm giải khát.","context":"Đồ uống"},
+            {"en":"Nothing is more refreshing than plain cold water.","vi":"Không gì giải khát bằng nước lọc mát.","context":"Thể thao"}
           ]
         }
       ]
@@ -478,9 +478,9 @@ export const DRINKING_TOPIC = {
           related: "milky, milkshake, milk tea, almond milk"
         ,
           examples: [
-            {"en":"Children need to drink milk every day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of milk?","vi":"Bạn có muốn một ly Sữa không?","context":"🥤 Mời uống"},
-            {"en":"I drink milk every morning.","vi":"Tôi uống Sữa mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Children drink warm milk before bedtime.","vi":"Trẻ em uống sữa ấm trước giờ ngủ.","context":"Buổi tối"},
+            {"en":"Keep fresh milk inside the fridge.","vi":"Cất sữa tươi trong tủ lạnh.","context":"Ở bếp"},
+            {"en":"We bought two cartons of milk today.","vi":"Hôm nay chúng tôi mua hai hộp sữa.","context":"Siêu thị"}
           ]
         },
         {
@@ -493,9 +493,9 @@ export const DRINKING_TOPIC = {
           related: "Greek yogurt, frozen yogurt (froyo), yogurt parfait"
         ,
           examples: [
-            {"en":"Yogurt is good for digestion.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of yogurt?","vi":"Bạn có muốn một ly Sữa chua không?","context":"🥤 Mời uống"},
-            {"en":"I drink yogurt every morning.","vi":"Tôi uống Sữa chua mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Cold white yogurt tastes good with fresh fruit.","vi":"Sữa chua trắng lạnh ăn ngon cùng trái cây tươi.","context":"Ăn vặt"},
+            {"en":"Mom makes homemade yogurt in small glass jars.","vi":"Mẹ tự làm sữa chua trong những hũ thủy tinh nhỏ.","context":"Ở nhà"},
+            {"en":"Eating yogurt after lunch helps your stomach.","vi":"Ăn sữa chua sau bữa trưa tốt cho bụng.","context":"Dinh dưỡng"}
           ]
         },
         {
@@ -507,9 +507,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Soy (đậu nành) + Milk → sữa đậu nành"
         ,
           examples: [
-            {"en":"Soy milk is a dairy-free option.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of soy milk?","vi":"Bạn có muốn một ly Sữa đậu nành không?","context":"🥤 Mời uống"},
-            {"en":"I drink soy milk every morning.","vi":"Tôi uống Sữa đậu nành mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Warm soy milk is a popular morning drink.","vi":"Sữa đậu nành nóng là đồ uống buổi sáng quen thuộc.","context":"Bữa sáng"},
+            {"en":"Grandma sells fresh soy milk near the school.","vi":"Bà bán sữa đậu nành tươi gần trường học.","context":"Đường phố"},
+            {"en":"I drink unsweetened soy milk with breakfast.","vi":"Tôi uống sữa đậu nành không đường vào bữa sáng.","context":"Ở nhà"}
           ]
         },
         {
@@ -521,9 +521,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Almond (hạnh nhân) + Milk → sữa hạnh nhân"
         ,
           examples: [
-            {"en":"Almond milk is low in calories.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of almond milk?","vi":"Bạn có muốn một ly Sữa hạnh nhân không?","context":"🥤 Mời uống"},
-            {"en":"I drink almond milk every morning.","vi":"Tôi uống Sữa hạnh nhân mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"She puts almond milk in her morning coffee.","vi":"Cô ấy cho sữa hạnh nhân vào cà phê sáng.","context":"Buổi sáng"},
+            {"en":"Almond milk is a good plant-based drink.","vi":"Sữa hạnh nhân là loại đồ uống thực vật tốt.","context":"Dinh dưỡng"},
+            {"en":"Shake the carton of almond milk before pouring.","vi":"Lắc hộp sữa hạnh nhân trước khi rót.","context":"Ở bếp"}
           ]
         },
         {
@@ -535,9 +535,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Condensed (cô đặc) + Milk → sữa đặc"
         ,
           examples: [
-            {"en":"Vietnamese coffee uses condensed milk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of condensed milk?","vi":"Bạn có muốn một ly Sữa đặc không?","context":"🥤 Mời uống"},
-            {"en":"I drink condensed milk every morning.","vi":"Tôi uống Sữa đặc mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Vietnamese coffee uses sweet condensed milk.","vi":"Cà phê Việt Nam dùng sữa đặc ngọt.","context":"Quán cà phê"},
+            {"en":"Dip warm bread into a bowl of condensed milk.","vi":"Chấm bánh mì ấm vào bát sữa đặc.","context":"Bữa sáng"},
+            {"en":"Close the can of condensed milk tightly.","vi":"Đậy kín lon sữa đặc lại.","context":"Ở bếp"}
           ]
         },
         {
@@ -550,9 +550,9 @@ export const DRINKING_TOPIC = {
           related: "ice cream, cream cheese, whipped cream, sour cream"
         ,
           examples: [
-            {"en":"Add cream to the coffee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cream?","vi":"Bạn có muốn một ly Kem / Váng sữa không?","context":"🥤 Mời uống"},
-            {"en":"I drink cream every morning.","vi":"Tôi uống Kem / Váng sữa mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Do you want sugar or cream in your coffee?","vi":"Bạn có muốn thêm đường hay kem vào cà phê không?","context":"Quán cà phê"},
+            {"en":"Fresh cream makes hot soup taste smooth.","vi":"Kem tươi làm món súp nóng thêm béo mịn.","context":"Nấu ăn"},
+            {"en":"Pour a little cream over the strawberries.","vi":"Rưới một ít kem lên những quả dâu tây.","context":"Tráng miệng"}
           ]
         },
         {
@@ -564,9 +564,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Whip (đánh) + ped + Cream → kem tươi đánh bông"
         ,
           examples: [
-            {"en":"Top the cake with whipped cream.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of whipped cream?","vi":"Bạn có muốn một ly Kem tươi không?","context":"🥤 Mời uống"},
-            {"en":"I drink whipped cream every morning.","vi":"Tôi uống Kem tươi mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"The café put whipped cream on my hot chocolate.","vi":"Quán cà phê xịt kem tươi lên ly sô-cô-la nóng của tôi.","context":"Quán cà phê"},
+            {"en":"She decorated the cake with white whipped cream.","vi":"Cô ấy trang trí bánh bằng kem tươi trắng.","context":"Làm bánh"},
+            {"en":"Whipped cream melts fast on hot drinks.","vi":"Kem tươi tan nhanh trên đồ uống nóng.","context":"Đồ uống"}
           ]
         },
         {
@@ -578,9 +578,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Chocolate + Milk → sữa sô-cô-la"
         ,
           examples: [
-            {"en":"Kids love chocolate milk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of chocolate milk?","vi":"Bạn có muốn một ly Sữa sô-cô-la không?","context":"🥤 Mời uống"},
-            {"en":"I drink chocolate milk every morning.","vi":"Tôi uống Sữa sô-cô-la mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"My nephew packs chocolate milk for school break.","vi":"Cháu trai tôi mang sữa sô-cô-la cho giờ ra chơi.","context":"Đi học"},
+            {"en":"Stir cocoa into cold milk for chocolate milk.","vi":"Khuấy ca-cao vào sữa lạnh để làm sữa sô-cô-la.","context":"Ở nhà"},
+            {"en":"She bought a small box of chocolate milk.","vi":"Cô bé mua một hộp sữa sô-cô-la nhỏ.","context":"Cửa hàng"}
           ]
         },
         {
@@ -592,9 +592,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Oat (yến mạch) + Milk → sữa yến mạch"
         ,
           examples: [
-            {"en":"Oat milk is creamy and sweet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of oat milk?","vi":"Bạn có muốn một ly Sữa yến mạch không?","context":"🥤 Mời uống"},
-            {"en":"I drink oat milk every morning.","vi":"Tôi uống Sữa yến mạch mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Oat milk tastes smooth and slightly sweet.","vi":"Sữa yến mạch có vị mịn và hơi ngọt.","context":"Đồ uống"},
+            {"en":"Many cafés now serve lattes with oat milk.","vi":"Nhiều quán cà phê nay phục vụ latte bằng sữa yến mạch.","context":"Quán cà phê"},
+            {"en":"He drinks cold oat milk after morning runs.","vi":"Anh ấy uống sữa yến mạch lạnh sau khi chạy sáng.","context":"Thể thao"}
           ]
         },
         {
@@ -606,9 +606,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Butter (bơ) + Milk → sữa bơ (lên men)"
         ,
           examples: [
-            {"en":"Buttermilk is used in pancakes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of buttermilk?","vi":"Bạn có muốn một ly Sữa bơ không?","context":"🥤 Mời uống"},
-            {"en":"I drink buttermilk every morning.","vi":"Tôi uống Sữa bơ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Mom uses buttermilk to make soft pancakes.","vi":"Mẹ dùng sữa bơ để làm bánh kếp mềm.","context":"Làm bánh"},
+            {"en":"Buttermilk tastes mildly sour and creamy.","vi":"Sữa bơ có vị chua nhẹ và béo.","context":"Ở bếp"},
+            {"en":"Keep fresh buttermilk cold in the fridge.","vi":"Giữ sữa bơ tươi lạnh trong tủ lạnh.","context":"Bảo quản"}
           ]
         }
       ]
@@ -628,9 +628,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Drink → \"đrin-k\" → uống. Drink/Drank/Drunk (bất quy tắc)"
         ,
           examples: [
-            {"en":"Drink water when you are thirsty.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of drink?","vi":"Bạn có muốn một ly Uống không?","context":"🥤 Mời uống"},
-            {"en":"I drink drink every morning.","vi":"Tôi uống Uống mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Remember to drink water during long meetings.","vi":"Nhớ uống nước trong những cuộc họp dài.","context":"Đi làm"},
+            {"en":"What would you like to drink with dinner?","vi":"Bạn muốn uống gì trong bữa tối?","context":"Nhà hàng"},
+            {"en":"Cats drink clean water from a shallow bowl.","vi":"Mèo uống nước sạch từ chiếc bát nông.","context":"Thú cưng"}
           ]
         },
         {
@@ -642,9 +642,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Sip → \"xíp\" → nhấp/nhâm nhi. Take a sip = nhấp một ngụm"
         ,
           examples: [
-            {"en":"She sipped her hot tea slowly.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sip?","vi":"Bạn có muốn một ly Nhấp / Uống từng ngụm không?","context":"🥤 Mời uống"},
-            {"en":"I drink sip every morning.","vi":"Tôi uống Nhấp / Uống từng ngụm mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Take a small sip; the tea is hot.","vi":"Nhấp một ngụm nhỏ thôi, trà còn nóng.","context":"Ở nhà"},
+            {"en":"She sipped her coffee slowly while reading.","vi":"Cô ấy nhấp cà phê từ từ khi đọc sách.","context":"Quán cà phê"},
+            {"en":"He took one sip and smiled.","vi":"Anh ấy nhấp một ngụm rồi mỉm cười.","context":"Gặp bạn"}
           ]
         },
         {
@@ -656,9 +656,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Gulp → \"gớp\" → nuốt ừng ực. Gulp it down!"
         ,
           examples: [
-            {"en":"He gulped down the water quickly.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of gulp?","vi":"Bạn có muốn một ly Uống ừng ực không?","context":"🥤 Mời uống"},
-            {"en":"I drink gulp every morning.","vi":"Tôi uống Uống ừng ực mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Do not gulp cold water right after running.","vi":"Đừng uống ừng ực nước lạnh ngay sau khi chạy.","context":"Thể thao"},
+            {"en":"He gulped down his juice before the bus came.","vi":"Cậu ấy uống ừng ực ly nước ép trước khi xe buýt tới.","context":"Buổi sáng"},
+            {"en":"The thirsty boy drank in big gulps.","vi":"Cậu bé khát nước uống từng ngụm lớn.","context":"Ở nhà"}
           ]
         },
         {
@@ -670,9 +670,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Pour → \"po\" → rót. Pour water = rót nước"
         ,
           examples: [
-            {"en":"Pour the juice into a glass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of pour?","vi":"Bạn có muốn một ly Rót không?","context":"🥤 Mời uống"},
-            {"en":"I drink pour every morning.","vi":"Tôi uống Rót mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Pour the hot tea carefully into each cup.","vi":"Rót trà nóng cẩn thận vào từng tách.","context":"Đón khách"},
+            {"en":"Could you pour me a glass of water?","vi":"Bạn rót giúp tôi một ly nước được không?","context":"Bữa cơm"},
+            {"en":"Do not pour the milk too fast.","vi":"Đừng rót sữa quá nhanh.","context":"Ở bếp"}
           ]
         },
         {
@@ -684,9 +684,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Fill → \"phin\" → đổ đầy. Fill up = đổ đầy"
         ,
           examples: [
-            {"en":"Fill the glass with water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of fill?","vi":"Bạn có muốn một ly Đổ đầy không?","context":"🥤 Mời uống"},
-            {"en":"I drink fill every morning.","vi":"Tôi uống Đổ đầy mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Fill your water bottle before leaving home.","vi":"Đổ đầy bình nước trước khi rời nhà.","context":"Đi học"},
+            {"en":"The waiter came over to fill our glasses.","vi":"Người phục vụ đến rót đầy ly cho chúng tôi.","context":"Nhà hàng"},
+            {"en":"Fill the kettle with clean tap water.","vi":"Đổ đầy ấm đun bằng nước sạch.","context":"Ở bếp"}
           ]
         },
         {
@@ -698,9 +698,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Swallow → \"x-oua-lô\" → nuốt. Cũng = chim én"
         ,
           examples: [
-            {"en":"Swallow the medicine with water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of swallow?","vi":"Bạn có muốn một ly Nuốt không?","context":"🥤 Mời uống"},
-            {"en":"I drink swallow every morning.","vi":"Tôi uống Nuốt mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Take a sip of water to swallow your pill.","vi":"Uống một ngụm nước để nuốt viên thuốc.","context":"Sức khỏe"},
+            {"en":"Warm tea feels easy to swallow.","vi":"Trà ấm dễ nuốt.","context":"Ở nhà"},
+            {"en":"Chew the ice pearls before you swallow them.","vi":"Nhai trân châu trước khi nuốt.","context":"Quán nước"}
           ]
         },
         {
@@ -712,9 +712,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Thirst + y → khát nước. I'm thirsty = tôi khát"
         ,
           examples: [
-            {"en":"I am so thirsty after running.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of thirsty?","vi":"Bạn có muốn một ly Khát không?","context":"🥤 Mời uống"},
-            {"en":"I drink thirsty every morning.","vi":"Tôi uống Khát mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"I feel thirsty after walking in the sun.","vi":"Tôi thấy khát sau khi đi bộ ngoài nắng.","context":"Ngoài trời"},
+            {"en":"Are you thirsty after the football game?","vi":"Bạn có khát sau trận bóng đá không?","context":"Thể thao"},
+            {"en":"Bring extra water so nobody gets thirsty.","vi":"Mang thêm nước để không ai bị khát.","context":"Dã ngoại"}
           ]
         },
         {
@@ -727,9 +727,9 @@ export const DRINKING_TOPIC = {
           related: "toaster, toasty, French toast"
         ,
           examples: [
-            {"en":"Let's toast to our success!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of toast?","vi":"Bạn có muốn một ly Chúc mừng (nâng ly) không?","context":"🥤 Mời uống"},
-            {"en":"I drink toast every morning.","vi":"Tôi uống Chúc mừng (nâng ly) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Let's raise our cups to toast Grandpa.","vi":"Hãy nâng ly chúc mừng ông nội.","context":"Gia đình"},
+            {"en":"Friends toasted Lan's new job at dinner.","vi":"Bạn bè nâng ly chúc mừng công việc mới của Lan.","context":"Gặp bạn"},
+            {"en":"Everyone stood up for the wedding toast.","vi":"Mọi người đứng dậy nâng ly chúc mừng đám cưới.","context":"Đám cưới"}
           ]
         },
         {
@@ -741,9 +741,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Cup → \"cắp\" → tách. A cup of coffee ☕"
         ,
           examples: [
-            {"en":"Would you like a cup of coffee?","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cup?","vi":"Bạn có muốn một ly Cốc / Tách không?","context":"🥤 Mời uống"},
-            {"en":"I drink cup every morning.","vi":"Tôi uống Cốc / Tách mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Put the clean tea cups on the tray.","vi":"Đặt những tách trà sạch lên khay.","context":"Đón khách"},
+            {"en":"I drink one cup of coffee each morning.","vi":"Mỗi sáng tôi uống một cốc cà phê.","context":"Buổi sáng"},
+            {"en":"Wash your plastic cup after class.","vi":"Rửa chiếc cốc nhựa của bạn sau giờ học.","context":"Ở trường"}
           ]
         },
         {
@@ -755,9 +755,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Glass → \"glát\" → cốc/ly. Cũng = kính/thủy tinh"
         ,
           examples: [
-            {"en":"She drank a glass of water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of glass?","vi":"Bạn có muốn một ly Ly / Cốc thủy tinh không?","context":"🥤 Mời uống"},
-            {"en":"I drink glass every morning.","vi":"Tôi uống Ly / Cốc thủy tinh mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Careful; that thin water glass breaks easily.","vi":"Cẩn thận, chiếc ly thủy tinh mỏng đó dễ vỡ.","context":"Ở nhà"},
+            {"en":"She filled a tall glass with cold milk.","vi":"Cô ấy rót đầy một ly cao sữa lạnh.","context":"Bữa sáng"},
+            {"en":"Bring two clean glasses for our guests.","vi":"Mang hai chiếc ly sạch ra cho khách.","context":"Đón khách"}
           ]
         },
         {
@@ -769,9 +769,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Bottle → \"bót-tồ\" → chai. Water bottle = bình nước"
         ,
           examples: [
-            {"en":"Buy a bottle of water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of bottle?","vi":"Bạn có muốn một ly Chai không?","context":"🥤 Mời uống"},
-            {"en":"I drink bottle every morning.","vi":"Tôi uống Chai mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Carry a reusable water bottle to work.","vi":"Mang theo chai nước dùng lại nhiều lần khi đi làm.","context":"Đi làm"},
+            {"en":"Twist the cap tightly on the juice bottle.","vi":"Vặn chặt nắp chai nước ép.","context":"Ở bếp"},
+            {"en":"We recycle empty glass bottles every week.","vi":"Mỗi tuần chúng tôi tái chế chai thủy tinh rỗng.","context":"Môi trường"}
           ]
         },
         {
@@ -783,9 +783,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Mug → \"mắc\" → cốc lớn có tay cầm (café, trà)"
         ,
           examples: [
-            {"en":"He drinks coffee from a big mug.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of mug?","vi":"Bạn có muốn một ly Cốc lớn (có quai) không?","context":"🥤 Mời uống"},
-            {"en":"I drink mug every morning.","vi":"Tôi uống Cốc lớn (có quai) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"He drinks hot tea from a blue mug.","vi":"Anh ấy uống trà nóng bằng chiếc cốc có quai màu xanh.","context":"Văn phòng"},
+            {"en":"My sister gave me a ceramic mug.","vi":"Chị gái tặng tôi một chiếc cốc sứ có quai.","context":"Quà tặng"},
+            {"en":"Rinse your coffee mug before leaving the desk.","vi":"Tráng cốc cà phê trước khi rời bàn làm việc.","context":"Đi làm"}
           ]
         },
         {
@@ -797,9 +797,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Tea (trà) + Pot (bình) → ấm trà"
         ,
           examples: [
-            {"en":"The teapot is full of hot tea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of teapot?","vi":"Bạn có muốn một ly Ấm trà không?","context":"🥤 Mời uống"},
-            {"en":"I drink teapot every morning.","vi":"Tôi uống Ấm trà mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Grandpa poured green tea from a clay teapot.","vi":"Ông nội rót trà xanh từ chiếc ấm trà bằng đất.","context":"Gia đình"},
+            {"en":"Hold the teapot lid while pouring.","vi":"Giữ nắp ấm trà khi rót.","context":"Pha trà"},
+            {"en":"Wash the teapot with warm water only.","vi":"Chỉ rửa ấm trà bằng nước ấm.","context":"Ở bếp"}
           ]
         },
         {
@@ -811,9 +811,9 @@ export const DRINKING_TOPIC = {
           memoryTip: "Pitcher → \"pít-chơ\" → bình rót nước lớn"
         ,
           examples: [
-            {"en":"Fill the pitcher with lemonade.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of pitcher?","vi":"Bạn có muốn một ly Bình nước không?","context":"🥤 Mời uống"},
-            {"en":"I drink pitcher every morning.","vi":"Tôi uống Bình nước mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Put a pitcher of cold water on the table.","vi":"Đặt một bình nước lạnh lên bàn ăn.","context":"Bữa cơm"},
+            {"en":"Mom filled the glass pitcher with lemonade.","vi":"Mẹ rót đầy bình nước thủy tinh bằng nước chanh.","context":"Ở nhà"},
+            {"en":"The waiter brought a fresh pitcher of iced tea.","vi":"Người phục vụ mang ra một bình trà đá mới.","context":"Nhà hàng"}
           ]
         },
         {
@@ -826,9 +826,9 @@ export const DRINKING_TOPIC = {
           context: "💡 Formal: dùng trong menu nhà hàng. \"Food and beverages\""
         ,
           examples: [
-            {"en":"What beverage would you like?","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of beverage?","vi":"Bạn có muốn một ly Thức uống (trang trọng) không?","context":"🥤 Mời uống"},
-            {"en":"I drink beverage every morning.","vi":"Tôi uống Thức uống (trang trọng) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"The flight attendant offered a free cold beverage.","vi":"Tiếp viên hàng không mời thức uống lạnh miễn phí.","context":"Chuyến bay"},
+            {"en":"Our menu lists hot and cold beverages.","vi":"Thực đơn liệt kê các thức uống nóng và lạnh.","context":"Nhà hàng"},
+            {"en":"No food or beverage is allowed inside.","vi":"Không được mang đồ ăn hoặc thức uống vào bên trong.","context":"Thư viện"}
           ]
         }
       ]
@@ -847,9 +847,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Cold beer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of beer?","vi":"Bạn có muốn một ly Bia không?","context":"🥤 Mời uống"},
-            {"en":"I drink beer every morning.","vi":"Tôi uống Bia mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Adults drank cold beer at the dinner.","vi":"Người lớn uống bia lạnh trong bữa tối.","context":"Tiệc tùng"},
+            {"en":"Never drive a motorbike after drinking beer.","vi":"Đừng bao giờ lái xe máy sau khi uống bia.","context":"An toàn"},
+            {"en":"My uncle prefers light beer with grilled squid.","vi":"Chú tôi thích bia nhẹ ăn kèm mực nướng.","context":"Quán ăn"}
           ]
         },
         {
@@ -860,9 +860,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍷"
         ,
           examples: [
-            {"en":"Red wine.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of wine?","vi":"Bạn có muốn một ly Rượu vang không?","context":"🥤 Mời uống"},
-            {"en":"I drink wine every morning.","vi":"Tôi uống Rượu vang mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"They served red wine at the wedding dinner.","vi":"Họ phục vụ rượu vang đỏ trong tiệc cưới.","context":"Đám cưới"},
+            {"en":"Da Lat makes sweet local fruit wine.","vi":"Đà Lạt làm rượu vang trái cây địa phương ngọt.","context":"Du lịch"},
+            {"en":"Keep white wine chilled before opening.","vi":"Giữ rượu vang trắng mát trước khi mở.","context":"Nhà hàng"}
           ]
         },
         {
@@ -873,9 +873,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍹"
         ,
           examples: [
-            {"en":"A tropical cocktail.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cocktail?","vi":"Bạn có muốn một ly Cocktail không?","context":"🥤 Mời uống"},
-            {"en":"I drink cocktail every morning.","vi":"Tôi uống Cocktail mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"She ordered a tropical fruit cocktail by the pool.","vi":"Cô ấy gọi một ly cocktail trái cây bên bể bơi.","context":"Du lịch"},
+            {"en":"The bartender mixed a bright pink cocktail.","vi":"Nhân viên pha chế pha một ly cocktail màu hồng tươi.","context":"Quán bar"},
+            {"en":"That beach bar serves fresh mango cocktails.","vi":"Quán bar bãi biển đó phục vụ cocktail xoài tươi.","context":"Bãi biển"}
           ]
         },
         {
@@ -886,9 +886,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍾"
         ,
           examples: [
-            {"en":"Champagne for the party.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of champagne?","vi":"Bạn có muốn một ly Rượu sâm banh không?","context":"🥤 Mời uống"},
-            {"en":"I drink champagne every morning.","vi":"Tôi uống Rượu sâm banh mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"They opened champagne to celebrate the New Year.","vi":"Họ mở rượu sâm banh mừng Năm mới.","context":"Giao thừa"},
+            {"en":"Tiny bubbles rose inside the tall champagne glass.","vi":"Bọt nhỏ nổi lên trong ly rượu sâm banh cao.","context":"Tiệc tùng"},
+            {"en":"The couple poured champagne at the wedding.","vi":"Cô dâu chú rể rót rượu sâm banh trong đám cưới.","context":"Đám cưới"}
           ]
         },
         {
@@ -899,9 +899,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥃"
         ,
           examples: [
-            {"en":"A glass of whiskey.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of whiskey?","vi":"Bạn có muốn một ly Rượu whiskey không?","context":"🥤 Mời uống"},
-            {"en":"I drink whiskey every morning.","vi":"Tôi uống Rượu whiskey mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"He added one big ice cube to his whiskey.","vi":"Ông ấy cho một viên đá lớn vào ly rượu whiskey.","context":"Quán bar"},
+            {"en":"Whiskey is a strong brown drink.","vi":"Rượu whiskey là loại đồ uống mạnh màu nâu.","context":"Đồ uống"},
+            {"en":"Adults sip whiskey slowly in small glasses.","vi":"Người lớn nhấp rượu whiskey chậm trong ly nhỏ.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -912,9 +912,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥃"
         ,
           examples: [
-            {"en":"Russian vodka.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of vodka?","vi":"Bạn có muốn một ly Vodka không?","context":"🥤 Mời uống"},
-            {"en":"I drink vodka every morning.","vi":"Tôi uống Vodka mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Vodka is a clear strong drink.","vi":"Vodka là loại rượu mạnh trong suốt.","context":"Đồ uống"},
+            {"en":"Bartenders mix vodka with orange juice.","vi":"Nhân viên pha chế pha vodka với nước cam.","context":"Quán bar"},
+            {"en":"Keep the vodka bottle high out of kids' reach.","vi":"Để chai vodka trên cao ngoài tầm tay trẻ em.","context":"An toàn"}
           ]
         },
         {
@@ -925,9 +925,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍎"
         ,
           examples: [
-            {"en":"Apple cider.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cider?","vi":"Bạn có muốn một ly Rượu táo không?","context":"🥤 Mời uống"},
-            {"en":"I drink cider every morning.","vi":"Tôi uống Rượu táo mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Apple cider tastes crisp and slightly sweet.","vi":"Rượu táo có vị thanh và hơi ngọt.","context":"Đồ uống"},
+            {"en":"Hot spiced cider warms you up in autumn.","vi":"Rượu táo nóng làm ấm người vào mùa thu.","context":"Mùa thu"},
+            {"en":"We tried cold cider at an English pub.","vi":"Chúng tôi thử rượu táo lạnh ở một quán rượu Anh.","context":"Du lịch"}
           ]
         },
         {
@@ -938,9 +938,9 @@ export const DRINKING_TOPIC = {
           illustration: "🧋"
         ,
           examples: [
-            {"en":"Taiwanese bubble tea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of bubble tea?","vi":"Bạn có muốn một ly Trà sữa trân châu không?","context":"🥤 Mời uống"},
-            {"en":"I drink bubble tea every morning.","vi":"Tôi uống Trà sữa trân châu mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Bubble tea has chewy black pearls at the bottom.","vi":"Trà sữa trân châu có hạt trân châu đen dai ở đáy.","context":"Quán nước"},
+            {"en":"Lan treats her friends to bubble tea on Fridays.","vi":"Thứ Sáu Lan hay mời bạn bè uống trà sữa trân châu.","context":"Gặp bạn"},
+            {"en":"I ordered brown sugar bubble tea with half sugar.","vi":"Tôi gọi trà sữa trân châu đường đen nửa đường.","context":"Đặt món"}
           ]
         },
         {
@@ -951,9 +951,9 @@ export const DRINKING_TOPIC = {
           illustration: "🚰"
         ,
           examples: [
-            {"en":"Drink tap water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of tap water?","vi":"Bạn có muốn một ly Nước máy không?","context":"🥤 Mời uống"},
-            {"en":"I drink tap water every morning.","vi":"Tôi uống Nước máy mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Boil tap water before drinking it at home.","vi":"Đun sôi nước máy trước khi uống ở nhà.","context":"An toàn"},
+            {"en":"Use tap water to wash fresh vegetables.","vi":"Dùng nước máy để rửa rau tươi.","context":"Ở bếp"},
+            {"en":"Turn off the tap water while brushing your teeth.","vi":"Tắt nước máy trong lúc đánh răng.","context":"Tiết kiệm"}
           ]
         },
         {
@@ -964,9 +964,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍊"
         ,
           examples: [
-            {"en":"Fresh orange juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of orange juice?","vi":"Bạn có muốn một ly Nước cam không?","context":"🥤 Mời uống"},
-            {"en":"I drink orange juice every morning.","vi":"Tôi uống Nước cam mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Fresh orange juice is rich in vitamin C.","vi":"Nước cam tươi giàu vitamin C.","context":"Dinh dưỡng"},
+            {"en":"I drink orange juice every Sunday morning.","vi":"Sáng Chủ nhật nào tôi cũng uống nước cam.","context":"Bữa sáng"},
+            {"en":"Shake the bottle of orange juice first.","vi":"Lắc chai nước cam trước khi rót.","context":"Ở nhà"}
           ]
         },
         {
@@ -977,9 +977,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍏"
         ,
           examples: [
-            {"en":"Kids love apple juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of apple juice?","vi":"Bạn có muốn một ly Nước táo không?","context":"🥤 Mời uống"},
-            {"en":"I drink apple juice every morning.","vi":"Tôi uống Nước táo mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"My little brother prefers sweet apple juice.","vi":"Em trai tôi thích nước táo ngọt hơn.","context":"Gia đình"},
+            {"en":"Cold apple juice tastes light after lunch.","vi":"Nước táo lạnh uống nhẹ sau bữa trưa.","context":"Bữa trưa"},
+            {"en":"She packed two boxes of apple juice.","vi":"Mẹ bỏ hai hộp nước táo vào túi.","context":"Dã ngoại"}
           ]
         },
         {
@@ -990,9 +990,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍇"
         ,
           examples: [
-            {"en":"Purple grape juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of grape juice?","vi":"Bạn có muốn một ly Nước nho không?","context":"🥤 Mời uống"},
-            {"en":"I drink grape juice every morning.","vi":"Tôi uống Nước nho mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Purple grape juice can stain white shirts.","vi":"Nước nho tím có thể làm bẩn áo trắng.","context":"Ở nhà"},
+            {"en":"Kids drank chilled grape juice at the party.","vi":"Trẻ em uống nước nho ướp lạnh trong bữa tiệc.","context":"Sinh nhật"},
+            {"en":"This store sells pure unsweetened grape juice.","vi":"Cửa hàng này bán nước nho nguyên chất không đường.","context":"Siêu thị"}
           ]
         },
         {
@@ -1003,9 +1003,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍍"
         ,
           examples: [
-            {"en":"Tropical pineapple juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of pineapple juice?","vi":"Bạn có muốn một ly Nước dứa không?","context":"🥤 Mời uống"},
-            {"en":"I drink pineapple juice every morning.","vi":"Tôi uống Nước dứa mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Iced pineapple juice tastes sweet and tangy.","vi":"Nước dứa đá có vị ngọt và hơi chua.","context":"Quán nước"},
+            {"en":"We drank fresh pineapple juice on the boat.","vi":"Chúng tôi uống nước dứa tươi trên thuyền.","context":"Du lịch"},
+            {"en":"Add mint leaves to cold pineapple juice.","vi":"Thêm lá bạc hà vào ly nước dứa lạnh.","context":"Mùa hè"}
           ]
         },
         {
@@ -1016,9 +1016,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥭"
         ,
           examples: [
-            {"en":"Sweet mango juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of mango juice?","vi":"Bạn có muốn một ly Nước xoài không?","context":"🥤 Mời uống"},
-            {"en":"I drink mango juice every morning.","vi":"Tôi uống Nước xoài mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Thick yellow mango juice is my favorite.","vi":"Nước xoài vàng sánh là món tôi thích nhất.","context":"Quán nước"},
+            {"en":"Ripe mangoes make naturally sweet mango juice.","vi":"Xoài chín làm được nước xoài ngọt tự nhiên.","context":"Ở bếp"},
+            {"en":"He bought cold mango juice at the beach.","vi":"Cậu ấy mua nước xoài lạnh ở bãi biển.","context":"Bãi biển"}
           ]
         },
         {
@@ -1029,9 +1029,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"Vietnamese sugar cane juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sugar cane juice?","vi":"Bạn có muốn một ly Nước mía không?","context":"🥤 Mời uống"},
-            {"en":"I drink sugar cane juice every morning.","vi":"Tôi uống Nước mía mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Street vendors press fresh sugar cane juice daily.","vi":"Người bán ngoài phố ép nước mía tươi mỗi ngày.","context":"Đường phố"},
+            {"en":"Add ice to cool down sugar cane juice.","vi":"Thêm đá để làm mát nước mía.","context":"Mùa hè"},
+            {"en":"We shared two cups of sugar cane juice.","vi":"Chúng tôi uống hai ly nước mía.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1042,9 +1042,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥛"
         ,
           examples: [
-            {"en":"A yogurt drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of yogurt drink?","vi":"Bạn có muốn một ly Sữa chua uống không?","context":"🥤 Mời uống"},
-            {"en":"I drink yogurt drink every morning.","vi":"Tôi uống Sữa chua uống mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Kids love small bottles of yogurt drink.","vi":"Trẻ em thích những chai sữa chua uống nhỏ.","context":"Đi học"},
+            {"en":"Keep yogurt drink chilled in the fridge.","vi":"Để sữa chua uống lạnh trong tủ lạnh.","context":"Ở nhà"},
+            {"en":"I have one yogurt drink after dinner.","vi":"Tôi uống một chai sữa chua uống sau bữa tối.","context":"Bữa tối"}
           ]
         },
         {
@@ -1055,9 +1055,9 @@ export const DRINKING_TOPIC = {
           illustration: "⚡"
         ,
           examples: [
-            {"en":"Drink too much energy drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of energy drink?","vi":"Bạn có muốn một ly Nước tăng lực không?","context":"🥤 Mời uống"},
-            {"en":"I drink energy drink every morning.","vi":"Tôi uống Nước tăng lực mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"An energy drink contains lots of sugar and caffeine.","vi":"Nước tăng lực chứa nhiều đường và caffein.","context":"Sức khỏe"},
+            {"en":"Children should not drink energy drinks.","vi":"Trẻ em không nên uống nước tăng lực.","context":"An toàn"},
+            {"en":"Water is healthier than an energy drink.","vi":"Nước lọc tốt cho sức khỏe hơn nước tăng lực.","context":"Dinh dưỡng"}
           ]
         },
         {
@@ -1068,9 +1068,9 @@ export const DRINKING_TOPIC = {
           illustration: "🏃"
         ,
           examples: [
-            {"en":"Isotonic sports drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sports drink?","vi":"Bạn có muốn một ly Đồ uống thể thao không?","context":"🥤 Mời uống"},
-            {"en":"I drink sports drink every morning.","vi":"Tôi uống Đồ uống thể thao mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Runners sip a sports drink during long races.","vi":"Người chạy nhấp đồ uống thể thao trong cuộc đua dài.","context":"Thể thao"},
+            {"en":"A cold sports drink replaces lost salt.","vi":"Đồ uống thể thao lạnh bù lại lượng muối đã mất.","context":"Phòng tập"},
+            {"en":"He packed a blue sports drink for football.","vi":"Cậu ấy mang một chai đồ uống thể thao màu xanh đi đá bóng.","context":"Sân bóng"}
           ]
         },
         {
@@ -1081,9 +1081,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"A bottle of cola.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cola?","vi":"Bạn có muốn một ly Cô-ca không?","context":"🥤 Mời uống"},
-            {"en":"I drink cola every morning.","vi":"Tôi uống Cô-ca mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"She ordered a cold cola with her burger.","vi":"Cô ấy gọi một ly cô-ca lạnh cùng bánh hamburger.","context":"Quán ăn"},
+            {"en":"Ice and lemon make cola taste fresher.","vi":"Đá và chanh làm cô-ca dễ uống hơn.","context":"Ở nhà"},
+            {"en":"Open the cola can slowly so it does not spill.","vi":"Mở lon cô-ca từ từ để không bị trào ra ngoài.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -1094,9 +1094,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"No soft drinks for kids.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of soft drink?","vi":"Bạn có muốn một ly Nước ngọt không?","context":"🥤 Mời uống"},
-            {"en":"I drink soft drink every morning.","vi":"Tôi uống Nước ngọt mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"The café offers tea, juice, and soft drinks.","vi":"Quán cà phê bán trà, nước ép và nước ngọt.","context":"Quán nước"},
+            {"en":"Too many soft drinks are bad for teeth.","vi":"Uống quá nhiều nước ngọt không tốt cho răng.","context":"Sức khỏe"},
+            {"en":"We put ice on the soft drinks for guests.","vi":"Chúng tôi ướp đá nước ngọt để mời khách.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -1107,9 +1107,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥫"
         ,
           examples: [
-            {"en":"A can of beer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of can?","vi":"Bạn có muốn một ly Lon không?","context":"🥤 Mời uống"},
-            {"en":"I drink can every morning.","vi":"Tôi uống Lon mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Recycle your empty soda can in the blue bin.","vi":"Bỏ lon nước ngọt rỗng vào thùng tái chế màu xanh.","context":"Môi trường"},
+            {"en":"He pulled open a cold can of green tea.","vi":"Anh ấy bật mở một lon trà xanh lạnh.","context":"Đi làm"},
+            {"en":"Buy a six-can pack for the family trip.","vi":"Mua một lốc sáu lon cho chuyến đi gia đình.","context":"Siêu thị"}
           ]
         },
         {
@@ -1120,9 +1120,9 @@ export const DRINKING_TOPIC = {
           illustration: "🫖"
         ,
           examples: [
-            {"en":"Boil the kettle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of kettle?","vi":"Bạn có muốn một ly Ấm đun không?","context":"🥤 Mời uống"},
-            {"en":"I drink kettle every morning.","vi":"Tôi uống Ấm đun mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Plug in the electric kettle to boil water.","vi":"Cắm ấm đun điện để đun sôi nước.","context":"Ở bếp"},
+            {"en":"The metal kettle whistles when water boils.","vi":"Chiếc ấm đun bằng kim loại kêu khi nước sôi.","context":"Ở nhà"},
+            {"en":"Be careful; the kettle handle gets hot.","vi":"Cẩn thận, quai ấm đun bị nóng.","context":"An toàn"}
           ]
         },
         {
@@ -1133,9 +1133,9 @@ export const DRINKING_TOPIC = {
           illustration: "🔌"
         ,
           examples: [
-            {"en":"Use the blender.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of blender?","vi":"Bạn có muốn một ly Máy xay không?","context":"🥤 Mời uống"},
-            {"en":"I drink blender every morning.","vi":"Tôi uống Máy xay mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Put ice and mango inside the blender.","vi":"Cho đá và xoài vào trong máy xay.","context":"Ở bếp"},
+            {"en":"Close the blender lid firmly before turning it on.","vi":"Đậy chặt nắp máy xay trước khi bật.","context":"An toàn"},
+            {"en":"Wash the blender jar right after making smoothies.","vi":"Rửa cối máy xay ngay sau khi làm sinh tố.","context":"Dọn dẹp"}
           ]
         },
         {
@@ -1146,9 +1146,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥂"
         ,
           examples: [
-            {"en":"Serve cold drinks.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of serve?","vi":"Bạn có muốn một ly Phục vụ không?","context":"🥤 Mời uống"},
-            {"en":"I drink serve every morning.","vi":"Tôi uống Phục vụ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"We serve warm lotus tea to every visitor.","vi":"Chúng tôi phục vụ trà sen ấm cho mọi vị khách.","context":"Đón khách"},
+            {"en":"Serve iced coffee with a long spoon.","vi":"Phục vụ cà phê đá kèm một chiếc thìa dài.","context":"Quán cà phê"},
+            {"en":"This shop serves fresh fruit juice all day.","vi":"Quán này phục vụ nước ép trái cây tươi cả ngày.","context":"Quán nước"}
           ]
         },
         {
@@ -1159,9 +1159,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥂"
         ,
           examples: [
-            {"en":"Cheers, everyone!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cheers?","vi":"Bạn có muốn một ly Cạn ly! không?","context":"🥤 Mời uống"},
-            {"en":"I drink cheers every morning.","vi":"Tôi uống Cạn ly! mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Raise your glasses and say cheers together.","vi":"Nâng ly và cùng nói cạn ly nào.","context":"Tiệc tùng"},
+            {"en":"Cheers to a healthy and happy year.","vi":"Cạn ly chúc một năm khỏe mạnh và vui vẻ.","context":"Giao thừa"},
+            {"en":"Everyone smiled and called out cheers.","vi":"Mọi người mỉm cười và hô cạn ly.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1172,9 +1172,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"Free refill.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of refill?","vi":"Bạn có muốn một ly Đổ đầy lại không?","context":"🥤 Mời uống"},
-            {"en":"I drink refill every morning.","vi":"Tôi uống Đổ đầy lại mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"You can refill your water bottle at the airport.","vi":"Bạn có thể đổ đầy lại bình nước ở sân bay.","context":"Sân bay"},
+            {"en":"May I get a free refill of iced tea?","vi":"Cho tôi rót thêm trà đá miễn phí được không?","context":"Quán ăn"},
+            {"en":"Please refill the ice tray when it is empty.","vi":"Xin đổ đầy lại khay đá khi hết đá.","context":"Ở nhà"}
           ]
         },
         {
@@ -1185,9 +1185,9 @@ export const DRINKING_TOPIC = {
           illustration: "⚡"
         ,
           examples: [
-            {"en":"Coffee has caffeine.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of caffeine?","vi":"Bạn có muốn một ly Caffein không?","context":"🥤 Mời uống"},
-            {"en":"I drink caffeine every morning.","vi":"Tôi uống Caffein mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Coffee and black tea both contain caffeine.","vi":"Cà phê và trà đen đều chứa caffein.","context":"Kiến thức"},
+            {"en":"Too much caffeine makes it hard to sleep.","vi":"Quá nhiều caffein làm bạn khó ngủ.","context":"Sức khỏe"},
+            {"en":"I avoid caffeine after four in the afternoon.","vi":"Tôi tránh dùng caffein sau bốn giờ chiều.","context":"Đời thường"}
           ]
         },
         {
@@ -1198,9 +1198,9 @@ export const DRINKING_TOPIC = {
           illustration: "☕"
         ,
           examples: [
-            {"en":"Decaf coffee, please.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of decaf?","vi":"Bạn có muốn một ly Không caffein không?","context":"🥤 Mời uống"},
-            {"en":"I drink decaf every morning.","vi":"Tôi uống Không caffein mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"She drinks decaf coffee in the evening.","vi":"Cô ấy uống cà phê không caffein vào buổi tối.","context":"Quán cà phê"},
+            {"en":"Does this café offer decaf tea?","vi":"Quán cà phê này có trà không caffein không?","context":"Đặt món"},
+            {"en":"Grandpa switched to decaf for better sleep.","vi":"Ông nội chuyển sang cà phê không caffein để ngủ ngon hơn.","context":"Gia đình"}
           ]
         },
         {
@@ -1211,9 +1211,9 @@ export const DRINKING_TOPIC = {
           illustration: "🧂"
         ,
           examples: [
-            {"en":"No sugar for me.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sugar?","vi":"Bạn có muốn một ly Đường không?","context":"🥤 Mời uống"},
-            {"en":"I drink sugar every morning.","vi":"Tôi uống Đường mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"How many spoons of sugar do you want?","vi":"Bạn muốn mấy thìa đường?","context":"Quán cà phê"},
+            {"en":"I ordered iced tea with fifty percent sugar.","vi":"Tôi gọi trà đá năm mươi phần trăm đường.","context":"Đặt món"},
+            {"en":"Stir the lemonade until the sugar melts.","vi":"Khuấy nước chanh cho đến khi đường tan.","context":"Ở nhà"}
           ]
         },
         {
@@ -1224,9 +1224,9 @@ export const DRINKING_TOPIC = {
           illustration: "🔥"
         ,
           examples: [
-            {"en":"Hot tea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of hot?","vi":"Bạn có muốn một ly Nóng không?","context":"🥤 Mời uống"},
-            {"en":"I drink hot every morning.","vi":"Tôi uống Nóng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Careful; this mug of tea is hot.","vi":"Cẩn thận, cốc trà này đang nóng.","context":"Ở nhà"},
+            {"en":"I prefer hot coffee on chilly mornings.","vi":"Tôi thích cà phê nóng vào những sáng se lạnh.","context":"Buổi sáng"},
+            {"en":"Hot ginger water soothes a sore throat.","vi":"Nước gừng nóng làm dịu cổ họng đau.","context":"Sức khỏe"}
           ]
         },
         {
@@ -1237,9 +1237,9 @@ export const DRINKING_TOPIC = {
           illustration: "❄️"
         ,
           examples: [
-            {"en":"Cold beer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cold?","vi":"Bạn có muốn một ly Lạnh không?","context":"🥤 Mời uống"},
-            {"en":"I drink cold every morning.","vi":"Tôi uống Lạnh mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Bring a cold bottle of water from the fridge.","vi":"Lấy một chai nước lạnh từ tủ lạnh ra.","context":"Ở nhà"},
+            {"en":"Cold juice feels great after cycling.","vi":"Nước ép lạnh uống thích sau khi đạp xe.","context":"Thể thao"},
+            {"en":"Do not drink overly cold water when sick.","vi":"Đừng uống nước quá lạnh khi đang ốm.","context":"Sức khỏe"}
           ]
         },
         {
@@ -1250,9 +1250,9 @@ export const DRINKING_TOPIC = {
           illustration: "♨️"
         ,
           examples: [
-            {"en":"Warm milk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of warm?","vi":"Bạn có muốn một ly Ấm không?","context":"🥤 Mời uống"},
-            {"en":"I drink warm every morning.","vi":"Tôi uống Ấm mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Drink a glass of warm water after waking up.","vi":"Uống một ly nước ấm sau khi thức dậy.","context":"Buổi sáng"},
+            {"en":"Mom gave me warm milk before bed.","vi":"Mẹ đưa cho tôi ly sữa ấm trước khi ngủ.","context":"Buổi tối"},
+            {"en":"Warm herbal tea helps you feel calm.","vi":"Trà thảo mộc ấm giúp bạn thấy bình tĩnh.","context":"Thư giãn"}
           ]
         },
         {
@@ -1263,9 +1263,9 @@ export const DRINKING_TOPIC = {
           illustration: "🧊"
         ,
           examples: [
-            {"en":"Iced coffee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of iced?","vi":"Bạn có muốn một ly Đá (lạnh) không?","context":"🥤 Mời uống"},
-            {"en":"I drink iced every morning.","vi":"Tôi uống Đá (lạnh) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"He ordered an iced latte at the counter.","vi":"Anh ấy gọi một ly latte đá ở quầy.","context":"Quán cà phê"},
+            {"en":"Iced peach tea is popular in summer.","vi":"Trà đào đá được ưa chuộng vào mùa hè.","context":"Mùa hè"},
+            {"en":"I prefer iced drinks over hot ones.","vi":"Tôi thích đồ uống đá hơn đồ uống nóng.","context":"Đặt món"}
           ]
         },
         {
@@ -1276,9 +1276,9 @@ export const DRINKING_TOPIC = {
           illustration: "🌱"
         ,
           examples: [
-            {"en":"Fresh juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of fresh?","vi":"Bạn có muốn một ly Tươi không?","context":"🥤 Mời uống"},
-            {"en":"I drink fresh every morning.","vi":"Tôi uống Tươi mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"We squeezed fresh orange juice for breakfast.","vi":"Chúng tôi vắt nước cam tươi cho bữa sáng.","context":"Bữa sáng"},
+            {"en":"Fresh coconut water tastes sweet right from the nut.","vi":"Nước dừa tươi uống ngọt ngay từ quả.","context":"Du lịch"},
+            {"en":"The café grinds fresh coffee beans every morning.","vi":"Quán cà phê xay hạt cà phê tươi mỗi sáng.","context":"Quán cà phê"}
           ]
         },
         {
@@ -1289,9 +1289,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍸"
         ,
           examples: [
-            {"en":"No alcohol, please.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of alcohol?","vi":"Bạn có muốn một ly Cồn / rượu không?","context":"🥤 Mời uống"},
-            {"en":"I drink alcohol every morning.","vi":"Tôi uống Cồn / rượu mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Do not drive after drinking alcohol.","vi":"Đừng lái xe sau khi uống rượu có cồn.","context":"An toàn"},
+            {"en":"Fruit juice contains zero alcohol.","vi":"Nước ép trái cây không chứa cồn.","context":"Đồ uống"},
+            {"en":"Young teenagers cannot buy alcohol here.","vi":"Thiếu niên không được mua đồ uống có cồn ở đây.","context":"Luật lệ"}
           ]
         },
         {
@@ -1302,9 +1302,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"Non-alcoholic drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of non-alcoholic?","vi":"Bạn có muốn một ly Không cồn không?","context":"🥤 Mời uống"},
-            {"en":"I drink non-alcoholic every morning.","vi":"Tôi uống Không cồn mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Drivers should choose non-alcoholic drinks at parties.","vi":"Người lái xe nên chọn đồ uống không cồn ở bữa tiệc.","context":"An toàn"},
+            {"en":"The menu has a whole non-alcoholic section.","vi":"Thực đơn có hẳn một mục đồ uống không cồn.","context":"Nhà hàng"},
+            {"en":"Ginger ale is a tasty non-alcoholic beverage.","vi":"Nước gừng là một thức uống không cồn ngon.","context":"Quán nước"}
           ]
         },
         {
@@ -1315,9 +1315,9 @@ export const DRINKING_TOPIC = {
           illustration: "😌"
         ,
           examples: [
-            {"en":"Stay sober.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sober?","vi":"Bạn có muốn một ly Tỉnh táo không?","context":"🥤 Mời uống"},
-            {"en":"I drink sober every morning.","vi":"Tôi uống Tỉnh táo mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Always stay sober when driving friends home.","vi":"Luôn giữ tỉnh táo khi lái xe đưa bạn về nhà.","context":"An toàn"},
+            {"en":"He drank plain water to stay sober.","vi":"Anh ấy uống nước lọc để giữ tỉnh táo.","context":"Tiệc tùng"},
+            {"en":"One sober friend drove everyone back safely.","vi":"Một người bạn tỉnh táo lái xe đưa cả nhóm về an toàn.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1328,9 +1328,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥴"
         ,
           examples: [
-            {"en":"He's drunk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of drunk?","vi":"Bạn có muốn một ly Say không?","context":"🥤 Mời uống"},
-            {"en":"I drink drunk every morning.","vi":"Tôi uống Say mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Call a taxi if someone feels drunk.","vi":"Gọi taxi nếu có ai đó bị say.","context":"An toàn"},
+            {"en":"Drinking too fast makes people get drunk quickly.","vi":"Uống quá nhanh làm người ta nhanh say.","context":"Sức khỏe"},
+            {"en":"He helped his drunk friend walk home safely.","vi":"Anh ấy dìu người bạn bị say đi bộ về nhà an toàn.","context":"Tình bạn"}
           ]
         },
         {
@@ -1341,9 +1341,9 @@ export const DRINKING_TOPIC = {
           illustration: "😊"
         ,
           examples: [
-            {"en":"Drinks cheer him up.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cheer?","vi":"Bạn có muốn một ly Vui vẻ không?","context":"🥤 Mời uống"},
-            {"en":"I drink cheer every morning.","vi":"Tôi uống Vui vẻ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"A warm cup of cocoa brings winter cheer.","vi":"Một cốc ca-cao ấm mang lại sự vui vẻ ngày đông.","context":"Mùa đông"},
+            {"en":"Friends gathered with laughter and holiday cheer.","vi":"Bạn bè tụ họp trong tiếng cười và không khí vui vẻ ngày lễ.","context":"Tiệc tùng"},
+            {"en":"Good tea and kind talk add cheer to dinner.","vi":"Trà ngon và chuyện trò thân mật làm bữa tối thêm vui vẻ.","context":"Gia đình"}
           ]
         },
         {
@@ -1354,9 +1354,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍸"
         ,
           examples: [
-            {"en":"Ask the bartender.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of bartender?","vi":"Bạn có muốn một ly Nhân viên pha chế không?","context":"🥤 Mời uống"},
-            {"en":"I drink bartender every morning.","vi":"Tôi uống Nhân viên pha chế mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"The bartender mixed a cold lime drink.","vi":"Nhân viên pha chế pha một ly nước chanh lạnh.","context":"Quán bar"},
+            {"en":"Ask the bartender for a fruit mocktail.","vi":"Hỏi nhân viên pha chế một ly cocktail trái cây không cồn.","context":"Đặt món"},
+            {"en":"Our hotel bartender knows fifty drink recipes.","vi":"Nhân viên pha chế khách sạn biết năm mươi công thức đồ uống.","context":"Khách sạn"}
           ]
         },
         {
@@ -1367,9 +1367,9 @@ export const DRINKING_TOPIC = {
           illustration: "☕"
         ,
           examples: [
-            {"en":"My favorite barista.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of barista?","vi":"Bạn có muốn một ly Thợ pha cà phê không?","context":"🥤 Mời uống"},
-            {"en":"I drink barista every morning.","vi":"Tôi uống Thợ pha cà phê mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"The barista made my latte in two minutes.","vi":"Thợ pha cà phê làm ly latte cho tôi trong hai phút.","context":"Quán cà phê"},
+            {"en":"My cousin works as a barista near college.","vi":"Em họ tôi làm thợ pha cà phê gần trường đại học.","context":"Đi làm"},
+            {"en":"A skilled barista pours smooth milk foam.","vi":"Thợ pha cà phê khéo tay rót được lớp bọt sữa mịn.","context":"Pha chế"}
           ]
         },
         {
@@ -1380,9 +1380,9 @@ export const DRINKING_TOPIC = {
           illustration: "🏠"
         ,
           examples: [
-            {"en":"A cozy café.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of café?","vi":"Bạn có muốn một ly Quán cà phê không?","context":"🥤 Mời uống"},
-            {"en":"I drink café every morning.","vi":"Tôi uống Quán cà phê mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Let's study English at that quiet café.","vi":"Học tiếng Anh ở quán cà phê yên tĩnh kia đi.","context":"Học tập"},
+            {"en":"The street café opens at six every morning.","vi":"Quán cà phê ngoài phố mở cửa lúc sáu giờ mỗi sáng.","context":"Buổi sáng"},
+            {"en":"We sat outside the café watching rain.","vi":"Chúng tôi ngồi ngoài quán cà phê ngắm mưa.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1393,9 +1393,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Meet at the bar.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of bar?","vi":"Bạn có muốn một ly Quán bar không?","context":"🥤 Mời uống"},
-            {"en":"I drink bar every morning.","vi":"Tôi uống Quán bar mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"The hotel has a quiet juice bar upstairs.","vi":"Khách sạn có một quán bar nước ép yên tĩnh trên lầu.","context":"Khách sạn"},
+            {"en":"They met friends at a rooftop bar.","vi":"Họ gặp bạn bè ở một quán bar trên sân thượng.","context":"Buổi tối"},
+            {"en":"Soft music played inside the jazz bar.","vi":"Nhạc nhẹ vang lên bên trong quán bar nhạc jazz.","context":"Giải trí"}
           ]
         },
         {
@@ -1406,9 +1406,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍻"
         ,
           examples: [
-            {"en":"English pub.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of pub?","vi":"Bạn có muốn một ly Quán rượu không?","context":"🥤 Mời uống"},
-            {"en":"I drink pub every morning.","vi":"Tôi uống Quán rượu mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"In Britain, neighbors often meet at the local pub.","vi":"Ở Anh, hàng xóm hay gặp nhau tại quán rượu địa phương.","context":"Thế giới"},
+            {"en":"That old pub serves hot pies and cider.","vi":"Quán rượu cũ đó bán bánh nướng nóng và rượu táo.","context":"Du lịch"},
+            {"en":"Friends watched the football match at a pub.","vi":"Bạn bè xem trận bóng đá ở một quán rượu.","context":"Thể thao"}
           ]
         },
         {
@@ -1419,9 +1419,9 @@ export const DRINKING_TOPIC = {
           illustration: "🏫"
         ,
           examples: [
-            {"en":"School cafeteria.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cafeteria?","vi":"Bạn có muốn một ly Căng tin không?","context":"🥤 Mời uống"},
-            {"en":"I drink cafeteria every morning.","vi":"Tôi uống Căng tin mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Students buy milk and lunch at the cafeteria.","vi":"Học sinh mua sữa và bữa trưa ở căng tin.","context":"Ở trường"},
+            {"en":"Our office cafeteria serves free green tea.","vi":"Căng tin văn phòng chúng tôi có trà xanh miễn phí.","context":"Đi làm"},
+            {"en":"Meet me in the cafeteria at twelve.","vi":"Gặp tôi ở căng tin lúc mười hai giờ.","context":"Bữa trưa"}
           ]
         },
         {
@@ -1432,9 +1432,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍵"
         ,
           examples: [
-            {"en":"Traditional teahouse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of teahouse?","vi":"Bạn có muốn một ly Quán trà không?","context":"🥤 Mời uống"},
-            {"en":"I drink teahouse every morning.","vi":"Tôi uống Quán trà mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"We visited a quiet wooden teahouse in Hue.","vi":"Chúng tôi ghé một quán trà bằng gỗ yên tĩnh ở Huế.","context":"Du lịch"},
+            {"en":"The teahouse serves jasmine tea and mung bean cakes.","vi":"Quán trà phục vụ trà hoa nhài và bánh đậu xanh.","context":"Quán trà"},
+            {"en":"Grandpa likes chatting with friends at the teahouse.","vi":"Ông nội thích trò chuyện cùng bạn ở quán trà.","context":"Gia đình"}
           ]
         },
         {
@@ -1445,9 +1445,9 @@ export const DRINKING_TOPIC = {
           illustration: "🫧"
         ,
           examples: [
-            {"en":"Bubbles in soda.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of bubble?","vi":"Bạn có muốn một ly Bong bóng không?","context":"🥤 Mời uống"},
-            {"en":"I drink bubble every morning.","vi":"Tôi uống Bong bóng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Tiny bubbles rose to the top of the soda.","vi":"Những bong bóng nhỏ nổi lên trên mặt ly nước ngọt.","context":"Đồ uống"},
+            {"en":"Kids love watching water bubbles in the kettle.","vi":"Trẻ em thích nhìn bong bóng nước sôi trong ấm.","context":"Ở bếp"},
+            {"en":"Sparkling water loses its bubbles if left open.","vi":"Nước có ga sẽ mất hết bong bóng nếu để mở nắp.","context":"Đời thường"}
           ]
         },
         {
@@ -1458,9 +1458,9 @@ export const DRINKING_TOPIC = {
           illustration: "🫧"
         ,
           examples: [
-            {"en":"Milk foam.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of foam?","vi":"Bạn có muốn một ly Bọt không?","context":"🥤 Mời uống"},
-            {"en":"I drink foam every morning.","vi":"Tôi uống Bọt mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"There is sweet white foam on my cappuccino.","vi":"Có lớp bọt trắng ngọt trên ly cappuccino của tôi.","context":"Quán cà phê"},
+            {"en":"Cold beer forms thick foam when poured fast.","vi":"Bia lạnh tạo lớp bọt dày khi rót nhanh.","context":"Quán ăn"},
+            {"en":"She wiped milk foam off her lip.","vi":"Cô ấy lau bọt sữa trên môi.","context":"Gặp bạn"}
           ]
         },
         {
@@ -1471,9 +1471,9 @@ export const DRINKING_TOPIC = {
           illustration: "😖"
         ,
           examples: [
-            {"en":"Bitter coffee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of bitter?","vi":"Bạn có muốn một ly Đắng không?","context":"🥤 Mời uống"},
-            {"en":"I drink bitter every morning.","vi":"Tôi uống Đắng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Black coffee tastes bitter without milk or sugar.","vi":"Cà phê đen có vị đắng khi không có sữa hay đường.","context":"Quán cà phê"},
+            {"en":"Steeping tea too long makes it bitter.","vi":"Ngâm trà quá lâu làm nước bị đắng.","context":"Pha trà"},
+            {"en":"Add honey if the herbal drink feels bitter.","vi":"Thêm mật ong nếu ly trà thảo mộc bị đắng.","context":"Ở nhà"}
           ]
         },
         {
@@ -1484,9 +1484,9 @@ export const DRINKING_TOPIC = {
           illustration: "👌"
         ,
           examples: [
-            {"en":"Smooth texture.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of smooth?","vi":"Bạn có muốn một ly Mượt mà không?","context":"🥤 Mời uống"},
-            {"en":"I drink smooth every morning.","vi":"Tôi uống Mượt mà mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"This iced latte tastes rich and smooth.","vi":"Ly latte đá này có vị đậm và mượt mà.","context":"Quán cà phê"},
+            {"en":"Blend the avocado until the drink is smooth.","vi":"Xay bơ cho đến khi sinh tố mịn mượt.","context":"Ở bếp"},
+            {"en":"Good green tea leaves a smooth aftertaste.","vi":"Trà xanh ngon để lại hậu vị mượt mà.","context":"Quán trà"}
           ]
         },
         {
@@ -1497,9 +1497,9 @@ export const DRINKING_TOPIC = {
           illustration: "💪"
         ,
           examples: [
-            {"en":"Strong coffee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of strong?","vi":"Bạn có muốn một ly Đậm / nồng không?","context":"🥤 Mời uống"},
-            {"en":"I drink strong every morning.","vi":"Tôi uống Đậm / nồng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Vietnamese drip coffee is dark and strong.","vi":"Cà phê phin Việt Nam đen và đậm.","context":"Quán cà phê"},
+            {"en":"Please make my tea light, not too strong.","vi":"Xin pha trà của tôi nhẹ thôi, đừng quá đậm.","context":"Đặt món"},
+            {"en":"Strong coffee helps Dad stay awake on drives.","vi":"Cà phê đậm giúp bố tỉnh táo khi lái xe.","context":"Đi xa"}
           ]
         },
         {
@@ -1510,9 +1510,9 @@ export const DRINKING_TOPIC = {
           illustration: "🌱"
         ,
           examples: [
-            {"en":"Weak tea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of weak?","vi":"Bạn có muốn một ly Nhạt / loãng không?","context":"🥤 Mời uống"},
-            {"en":"I drink weak every morning.","vi":"Tôi uống Nhạt / loãng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Too much melted ice made the coffee weak.","vi":"Đá tan nhiều quá làm ly cà phê bị loãng.","context":"Quán cà phê"},
+            {"en":"Grandma prefers weak green tea in the afternoon.","vi":"Buổi chiều bà thích uống trà xanh nhạt.","context":"Gia đình"},
+            {"en":"Add one more tea bag; this cup is weak.","vi":"Thêm một túi trà nữa, tách này nhạt quá.","context":"Ở nhà"}
           ]
         },
         {
@@ -1523,9 +1523,9 @@ export const DRINKING_TOPIC = {
           illustration: "💧"
         ,
           examples: [
-            {"en":"Quench your thirst.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of thirst?","vi":"Bạn có muốn một ly Cơn khát không?","context":"🥤 Mời uống"},
-            {"en":"I drink thirst every morning.","vi":"Tôi uống Cơn khát mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Cold coconut water quickly satisfies your thirst.","vi":"Nước dừa mát giải cơn khát nhanh.","context":"Mùa hè"},
+            {"en":"Sweet soda never really cures thirst.","vi":"Nước ngọt có ga không thực sự hết cơn khát.","context":"Sức khỏe"},
+            {"en":"He drank two glasses to calm his thirst.","vi":"Cậu ấy uống hai ly nước để dịu cơn khát.","context":"Thể thao"}
           ]
         },
         {
@@ -1536,9 +1536,9 @@ export const DRINKING_TOPIC = {
           illustration: "💧"
         ,
           examples: [
-            {"en":"Quench thirst with water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of quench?","vi":"Bạn có muốn một ly Giải (khát) không?","context":"🥤 Mời uống"},
-            {"en":"I drink quench every morning.","vi":"Tôi uống Giải (khát) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Plain water is the best way to quench thirst.","vi":"Nước lọc là cách tốt nhất để giải khát.","context":"Sức khỏe"},
+            {"en":"A tall glass of lemonade quenched my thirst.","vi":"Một ly nước chanh lớn giúp tôi giải khát.","context":"Mùa hè"},
+            {"en":"Iced tea helps quench thirst after outdoor work.","vi":"Trà đá giúp giải khát sau khi làm việc ngoài trời.","context":"Đi làm"}
           ]
         },
         {
@@ -1549,9 +1549,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍸"
         ,
           examples: [
-            {"en":"Have an aperitif.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of aperitif?","vi":"Bạn có muốn một ly Rượu khai vị không?","context":"🥤 Mời uống"},
-            {"en":"I drink aperitif every morning.","vi":"Tôi uống Rượu khai vị mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Guests sipped a light aperitif before dinner.","vi":"Khách nhấp một ly rượu khai vị nhẹ trước bữa tối.","context":"Nhà hàng"},
+            {"en":"An aperitif helps open your appetite.","vi":"Rượu khai vị giúp kích thích cảm giác thèm ăn.","context":"Tiệc tùng"},
+            {"en":"The host offered a small glass of aperitif.","vi":"Chủ nhà mời một ly rượu khai vị nhỏ.","context":"Đón khách"}
           ]
         },
         {
@@ -1562,9 +1562,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍶"
         ,
           examples: [
-            {"en":"Liquor store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of liquor?","vi":"Bạn có muốn một ly Rượu mạnh không?","context":"🥤 Mời uống"},
-            {"en":"I drink liquor every morning.","vi":"Tôi uống Rượu mạnh mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Supermarkets keep strong liquor on the top shelf.","vi":"Siêu thị để rượu mạnh trên kệ cao nhất.","context":"Siêu thị"},
+            {"en":"Do not mix different kinds of liquor.","vi":"Đừng uống trộn nhiều loại rượu mạnh.","context":"An toàn"},
+            {"en":"That store requires an ID to buy liquor.","vi":"Cửa hàng đó yêu cầu giấy tờ tùy thân khi mua rượu mạnh.","context":"Luật lệ"}
           ]
         },
         {
@@ -1575,9 +1575,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥃"
         ,
           examples: [
-            {"en":"Caribbean rum.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of rum?","vi":"Bạn có muốn một ly Rum không?","context":"🥤 Mời uống"},
-            {"en":"I drink rum every morning.","vi":"Tôi uống Rum mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Rum is made from sweet sugarcane.","vi":"Rum được làm từ cây mía ngọt.","context":"Kiến thức"},
+            {"en":"Bakers add a few drops of rum to fruit cake.","vi":"Thợ bánh cho vài giọt rum vào bánh trái cây.","context":"Làm bánh"},
+            {"en":"That island cocktail mixes rum and pineapple juice.","vi":"Ly cocktail đảo đó pha rum với nước dứa.","context":"Quán bar"}
           ]
         },
         {
@@ -1588,9 +1588,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍸"
         ,
           examples: [
-            {"en":"Gin and tonic.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of gin?","vi":"Bạn có muốn một ly Rượu gin không?","context":"🥤 Mời uống"},
-            {"en":"I drink gin every morning.","vi":"Tôi uống Rượu gin mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Gin and tonic is served with fresh lime.","vi":"Rượu gin pha nước tonic được uống kèm chanh xanh tươi.","context":"Quán bar"},
+            {"en":"Gin has a light smell of herbs and berries.","vi":"Rượu gin có mùi nhẹ của thảo mộc và quả mọng.","context":"Đồ uống"},
+            {"en":"Pour cold gin over plenty of ice.","vi":"Rót rượu gin lạnh lên nhiều đá.","context":"Pha chế"}
           ]
         },
         {
@@ -1601,9 +1601,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥃"
         ,
           examples: [
-            {"en":"Mexican tequila.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of tequila?","vi":"Bạn có muốn một ly Tequila không?","context":"🥤 Mời uống"},
-            {"en":"I drink tequila every morning.","vi":"Tôi uống Tequila mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Tequila is a famous drink from Mexico.","vi":"Tequila là loại rượu nổi tiếng của Mexico.","context":"Thế giới"},
+            {"en":"People often drink tequila with salt and lime.","vi":"Mọi người thường uống tequila kèm muối và chanh xanh.","context":"Quán bar"},
+            {"en":"The bartender poured a small measure of tequila.","vi":"Nhân viên pha chế rót một lượng nhỏ tequila.","context":"Pha chế"}
           ]
         },
         {
@@ -1614,9 +1614,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍶"
         ,
           examples: [
-            {"en":"Japanese sake.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sake?","vi":"Bạn có muốn một ly Rượu sake không?","context":"🥤 Mời uống"},
-            {"en":"I drink sake every morning.","vi":"Tôi uống Rượu sake mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Sake is a traditional Japanese rice wine.","vi":"Rượu sake là loại rượu gạo truyền thống của Nhật Bản.","context":"Văn hóa"},
+            {"en":"You can drink sake warm or chilled.","vi":"Bạn có thể uống rượu sake ấm hoặc lạnh.","context":"Nhà hàng"},
+            {"en":"They poured sake into tiny ceramic cups.","vi":"Họ rót rượu sake vào những chén sứ nhỏ.","context":"Du lịch"}
           ]
         },
         {
@@ -1627,9 +1627,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍶"
         ,
           examples: [
-            {"en":"Korean soju.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of soju?","vi":"Bạn có muốn một ly Rượu soju không?","context":"🥤 Mời uống"},
-            {"en":"I drink soju every morning.","vi":"Tôi uống Rượu soju mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Soju comes in small green glass bottles.","vi":"Rượu soju đóng trong những chai thủy tinh nhỏ màu xanh lá.","context":"Quán ăn"},
+            {"en":"Korean barbecue is often paired with cold soju.","vi":"Thịt nướng Hàn Quốc hay ăn kèm rượu soju lạnh.","context":"Nhà hàng"},
+            {"en":"Pour soju politely with both hands in Korea.","vi":"Ở Hàn Quốc, hãy rót rượu soju lễ phép bằng hai tay.","context":"Văn hóa"}
           ]
         },
         {
@@ -1640,9 +1640,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"German beer garden.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of beer garden?","vi":"Bạn có muốn một ly Vườn bia không?","context":"🥤 Mời uống"},
-            {"en":"I drink beer garden every morning.","vi":"Tôi uống Vườn bia mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Friends met at an outdoor beer garden on Friday.","vi":"Tối thứ Sáu bạn bè gặp nhau ở vườn bia ngoài trời.","context":"Cuối tuần"},
+            {"en":"Long wooden tables fill the summer beer garden.","vi":"Những chiếc bàn gỗ dài kín chỗ trong vườn bia mùa hè.","context":"Quán ăn"},
+            {"en":"That beer garden has live music every weekend.","vi":"Vườn bia đó có nhạc sống mỗi cuối tuần.","context":"Giải trí"}
           ]
         },
         {
@@ -1653,9 +1653,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Fresh draft beer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of draft beer?","vi":"Bạn có muốn một ly Bia tươi không?","context":"🥤 Mời uống"},
-            {"en":"I drink draft beer every morning.","vi":"Tôi uống Bia tươi mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Hanoi is famous for fresh cold draft beer.","vi":"Hà Nội nổi tiếng với bia tươi mát lạnh.","context":"Văn hóa"},
+            {"en":"Draft beer is poured straight from a large keg.","vi":"Bia tươi được rót thẳng từ thùng lớn.","context":"Quán ăn"},
+            {"en":"Dad ordered a glass of draft beer with peanuts.","vi":"Bố gọi một cốc bia tươi ăn kèm đậu phộng.","context":"Cuối tuần"}
           ]
         },
         {
@@ -1666,9 +1666,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"German lager.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of lager?","vi":"Bạn có muốn một ly Bia lager không?","context":"🥤 Mời uống"},
-            {"en":"I drink lager every morning.","vi":"Tôi uống Bia lager mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Lager is a light golden beer served cold.","vi":"Bia lager là loại bia nhẹ màu vàng uống lạnh.","context":"Đồ uống"},
+            {"en":"Most supermarket beers in summer are lagers.","vi":"Phần lớn bia siêu thị bán mùa hè là bia lager.","context":"Siêu thị"},
+            {"en":"He asked for a cold bottle of lager.","vi":"Anh ấy gọi một chai bia lager lạnh.","context":"Quán ăn"}
           ]
         },
         {
@@ -1679,9 +1679,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Pale ale.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of ale?","vi":"Bạn có muốn một ly Bia ale không?","context":"🥤 Mời uống"},
-            {"en":"I drink ale every morning.","vi":"Tôi uống Bia ale mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Ale usually has a richer taste than lager.","vi":"Bia ale thường có vị đậm hơn bia lager.","context":"Đồ uống"},
+            {"en":"British pubs serve many kinds of local ale.","vi":"Các quán rượu Anh phục vụ nhiều loại bia ale địa phương.","context":"Du lịch"},
+            {"en":"This amber ale tastes smooth and slightly fruity.","vi":"Loại bia ale màu hổ phách này có vị êm và hơi thơm trái cây.","context":"Quán bar"}
           ]
         },
         {
@@ -1692,9 +1692,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Irish stout.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of stout?","vi":"Bạn có muốn một ly Bia stout không?","context":"🥤 Mời uống"},
-            {"en":"I drink stout every morning.","vi":"Tôi uống Bia stout mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Stout is a dark beer with creamy foam.","vi":"Bia stout là loại bia đen có lớp bọt mịn.","context":"Đồ uống"},
+            {"en":"Some stout beers taste lightly of roasted coffee.","vi":"Một số loại bia stout có vị hơi giống cà phê rang.","context":"Quán bar"},
+            {"en":"He tried a glass of Irish stout in Dublin.","vi":"Anh ấy thử một ly bia stout Ireland ở Dublin.","context":"Du lịch"}
           ]
         },
         {
@@ -1705,9 +1705,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"Sweet root beer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of root beer?","vi":"Bạn có muốn một ly Bia rễ (không cồn) không?","context":"🥤 Mời uống"},
-            {"en":"I drink root beer every morning.","vi":"Tôi uống Bia rễ (không cồn) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Root beer is a sweet drink with no alcohol.","vi":"Bia rễ là đồ uống ngọt không có cồn.","context":"Đồ uống"},
+            {"en":"Kids enjoy root beer with vanilla ice cream.","vi":"Trẻ em thích uống bia rễ cùng kem vani.","context":"Quán kem"},
+            {"en":"Root beer tastes like sweet herbs and spices.","vi":"Bia rễ có vị thảo mộc và gia vị ngọt.","context":"Trải nghiệm"}
           ]
         },
         {
@@ -1718,9 +1718,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"A glass of ginger ale.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of ginger ale?","vi":"Bạn có muốn một ly Nước gừng không?","context":"🥤 Mời uống"},
-            {"en":"I drink ginger ale every morning.","vi":"Tôi uống Nước gừng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Cold ginger ale helps calm an upset stomach.","vi":"Nước gừng có ga lạnh giúp dịu cơn đau bụng.","context":"Sức khỏe"},
+            {"en":"She asked for ginger ale on the plane.","vi":"Cô ấy gọi nước gừng trên máy bay.","context":"Chuyến bay"},
+            {"en":"Serve ginger ale over ice with a lime wedge.","vi":"Uống nước gừng với đá và một miếng chanh xanh.","context":"Quán nước"}
           ]
         },
         {
@@ -1731,9 +1731,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍫"
         ,
           examples: [
-            {"en":"Hot cocoa.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cocoa?","vi":"Bạn có muốn một ly Ca-cao không?","context":"🥤 Mời uống"},
-            {"en":"I drink cocoa every morning.","vi":"Tôi uống Ca-cao mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Mix two spoons of cocoa into warm milk.","vi":"Pha hai thìa ca-cao vào sữa ấm.","context":"Ở bếp"},
+            {"en":"Hot cocoa smells rich on rainy evenings.","vi":"Ca-cao nóng có mùi thơm đậm vào tối mưa.","context":"Buổi tối"},
+            {"en":"Dak Lak grows good beans for Vietnamese cocoa.","vi":"Đắk Lắk trồng hạt ngon để làm ca-cao Việt Nam.","context":"Địa lý"}
           ]
         },
         {
@@ -1744,9 +1744,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍵"
         ,
           examples: [
-            {"en":"Matcha latte.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of matcha?","vi":"Bạn có muốn một ly Trà matcha không?","context":"🥤 Mời uống"},
-            {"en":"I drink matcha every morning.","vi":"Tôi uống Trà matcha mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Matcha is fine green tea powder from Japan.","vi":"Trà matcha là bột trà xanh mịn từ Nhật Bản.","context":"Văn hóa"},
+            {"en":"She loves iced matcha latte in the afternoon.","vi":"Buổi chiều cô ấy thích uống trà matcha sữa đá.","context":"Quán cà phê"},
+            {"en":"Whisk the matcha powder smoothly in warm water.","vi":"Đánh tan bột trà matcha trong nước ấm.","context":"Pha chế"}
           ]
         },
         {
@@ -1757,9 +1757,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍵"
         ,
           examples: [
-            {"en":"Indian chai.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of chai?","vi":"Bạn có muốn một ly Trà chai không?","context":"🥤 Mời uống"},
-            {"en":"I drink chai every morning.","vi":"Tôi uống Trà chai mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Chai is spiced black tea cooked with milk.","vi":"Trà chai là trà đen gia vị nấu cùng sữa.","context":"Thế giới"},
+            {"en":"A hot cup of chai smells of cinnamon.","vi":"Một tách trà chai nóng có mùi quế.","context":"Quán cà phê"},
+            {"en":"We drank sweet street chai during our India trip.","vi":"Chúng tôi uống trà chai ngọt ngoài phố khi đi Ấn Độ.","context":"Du lịch"}
           ]
         },
         {
@@ -1770,9 +1770,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍹"
         ,
           examples: [
-            {"en":"Fruity mocktail.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of mocktail?","vi":"Bạn có muốn một ly Cocktail không cồn không?","context":"🥤 Mời uống"},
-            {"en":"I drink mocktail every morning.","vi":"Tôi uống Cocktail không cồn mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"A mocktail looks festive and has zero alcohol.","vi":"Cocktail không cồn trông bắt mắt và không có cồn.","context":"Tiệc tùng"},
+            {"en":"Teenagers ordered fruit mocktails at the wedding.","vi":"Các bạn thiếu niên gọi cocktail không cồn ở đám cưới.","context":"Đám cưới"},
+            {"en":"This strawberry mint mocktail tastes cool and light.","vi":"Ly cocktail không cồn vị dâu bạc hà này mát và nhẹ.","context":"Quán nước"}
           ]
         },
         {
@@ -1783,9 +1783,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍹"
         ,
           examples: [
-            {"en":"Fruit punch.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of punch?","vi":"Bạn có muốn một ly Rượu punch không?","context":"🥤 Mời uống"},
-            {"en":"I drink punch every morning.","vi":"Tôi uống Rượu punch mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Mom made a big bowl of fruit punch.","vi":"Mẹ pha một tô lớn nước punch trái cây.","context":"Tiệc tùng"},
+            {"en":"Guests filled their cups from the punch bowl.","vi":"Khách tự múc nước từ tô rượu punch vào cốc.","context":"Sinh nhật"},
+            {"en":"Orange slices floated on top of the cold punch.","vi":"Những lát cam nổi trên mặt tô punch lạnh.","context":"Ở nhà"}
           ]
         },
         {
@@ -1796,9 +1796,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"Tonic water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of tonic?","vi":"Bạn có muốn một ly Nước tonic không?","context":"🥤 Mời uống"},
-            {"en":"I drink tonic every morning.","vi":"Tôi uống Nước tonic mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Tonic water has a clean, slightly bitter taste.","vi":"Nước tonic có vị thanh và hơi đắng.","context":"Đồ uống"},
+            {"en":"Espresso tonic is a cool summer café drink.","vi":"Cà phê espresso pha nước tonic là món mát mùa hè.","context":"Quán cà phê"},
+            {"en":"Keep bottles of tonic cold before mixing.","vi":"Giữ chai nước tonic lạnh trước khi pha.","context":"Pha chế"}
           ]
         },
         {
@@ -1809,9 +1809,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍯"
         ,
           examples: [
-            {"en":"Maple syrup.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of syrup?","vi":"Bạn có muốn một ly Siro không?","context":"🥤 Mời uống"},
-            {"en":"I drink syrup every morning.","vi":"Tôi uống Siro mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Add a little sugar syrup to iced coffee.","vi":"Thêm một ít siro đường vào cà phê đá.","context":"Quán cà phê"},
+            {"en":"Peach syrup gives iced tea a sweet smell.","vi":"Siro đào giúp trà đá có mùi thơm ngọt.","context":"Pha chế"},
+            {"en":"Store open syrup bottles in a cool cupboard.","vi":"Cất chai siro đã mở trong tủ thoáng mát.","context":"Ở bếp"}
           ]
         },
         {
@@ -1822,9 +1822,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍯"
         ,
           examples: [
-            {"en":"Honey tea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of honey?","vi":"Bạn có muốn một ly Mật ong không?","context":"🥤 Mời uống"},
-            {"en":"I drink honey every morning.","vi":"Tôi uống Mật ong mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Stir one spoon of honey into warm lemon water.","vi":"Khuấy một thìa mật ong vào nước chanh ấm.","context":"Buổi sáng"},
+            {"en":"Honey is a natural sweetener for herbal tea.","vi":"Mật ong là chất tạo ngọt tự nhiên cho trà thảo mộc.","context":"Dinh dưỡng"},
+            {"en":"Do not give honey to babies under one year.","vi":"Không cho trẻ dưới một tuổi ăn mật ong.","context":"An toàn"}
           ]
         },
         {
@@ -1835,9 +1835,9 @@ export const DRINKING_TOPIC = {
           illustration: "🟢"
         ,
           examples: [
-            {"en":"Lime juice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of lime?","vi":"Bạn có muốn một ly Chanh xanh không?","context":"🥤 Mời uống"},
-            {"en":"I drink lime every morning.","vi":"Tôi uống Chanh xanh mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Squeeze fresh lime into cold sparkling water.","vi":"Vắt chanh xanh tươi vào nước có ga lạnh.","context":"Đồ uống"},
+            {"en":"Lime and honey tea helps a dry throat.","vi":"Trà chanh xanh mật ong giúp dịu cổ họng khô.","context":"Sức khỏe"},
+            {"en":"Cut the green lime into four neat pieces.","vi":"Cắt quả chanh xanh thành bốn miếng gọn.","context":"Ở bếp"}
           ]
         },
         {
@@ -1848,9 +1848,9 @@ export const DRINKING_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Mint leaves.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of mint?","vi":"Bạn có muốn một ly Bạc hà không?","context":"🥤 Mời uống"},
-            {"en":"I drink mint every morning.","vi":"Tôi uống Bạc hà mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Fresh mint leaves make lemonade smell bright.","vi":"Lá bạc hà tươi làm nước chanh thơm mát.","context":"Đồ uống"},
+            {"en":"We grow a small pot of mint on our balcony.","vi":"Chúng tôi trồng một chậu bạc hà nhỏ ngoài ban công.","context":"Ở nhà"},
+            {"en":"Hot mint tea feels nice after a big meal.","vi":"Trà bạc hà nóng uống dễ chịu sau bữa ăn no.","context":"Bữa tối"}
           ]
         },
         {
@@ -1861,9 +1861,9 @@ export const DRINKING_TOPIC = {
           illustration: "🫗"
         ,
           examples: [
-            {"en":"A silver flask.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of flask?","vi":"Bạn có muốn một ly Bình rượu nhỏ không?","context":"🥤 Mời uống"},
-            {"en":"I drink flask every morning.","vi":"Tôi uống Bình rượu nhỏ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Dad carries hot tea in a metal flask.","vi":"Bố mang trà nóng trong chiếc bình giữ nhiệt kim loại.","context":"Đi làm"},
+            {"en":"The hiker took a small flask of warm drink.","vi":"Người leo núi mang theo một bình nhỏ đồ uống ấm.","context":"Dã ngoại"},
+            {"en":"Screw the flask cap tight so nothing leaks.","vi":"Vặn chặt nắp bình để nước không rỉ ra.","context":"Chuẩn bị"}
           ]
         },
         {
@@ -1874,9 +1874,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥃"
         ,
           examples: [
-            {"en":"Whiskey tumbler.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of tumbler?","vi":"Bạn có muốn một ly Ly không chân không?","context":"🥤 Mời uống"},
-            {"en":"I drink tumbler every morning.","vi":"Tôi uống Ly không chân mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"She drinks iced water from a stainless tumbler.","vi":"Cô ấy uống nước đá bằng chiếc ly không chân giữ nhiệt.","context":"Văn phòng"},
+            {"en":"Bring your own tumbler for a café discount.","vi":"Mang ly cá nhân của bạn để được giảm giá ở quán.","context":"Quán cà phê"},
+            {"en":"A heavy glass tumbler does not tip over easily.","vi":"Chiếc ly không chân bằng thủy tinh dày khó bị đổ.","context":"Ở nhà"}
           ]
         },
         {
@@ -1887,9 +1887,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍷"
         ,
           examples: [
-            {"en":"Red wine glass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of wine glass?","vi":"Bạn có muốn một ly Ly rượu vang không?","context":"🥤 Mời uống"},
-            {"en":"I drink wine glass every morning.","vi":"Tôi uống Ly rượu vang mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Hold the wine glass by its thin stem.","vi":"Cầm ly rượu vang ở phần chân ly mảnh.","context":"Nhà hàng"},
+            {"en":"Wash each wine glass carefully by hand.","vi":"Rửa từng chiếc ly rượu vang cẩn thận bằng tay.","context":"Ở bếp"},
+            {"en":"Waiters set two wine glasses at every seat.","vi":"Người phục vụ đặt hai ly rượu vang ở mỗi chỗ ngồi.","context":"Tiệc cưới"}
           ]
         },
         {
@@ -1900,9 +1900,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥃"
         ,
           examples: [
-            {"en":"Small shot glass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of shot glass?","vi":"Bạn có muốn một ly Ly shot không?","context":"🥤 Mời uống"},
-            {"en":"I drink shot glass every morning.","vi":"Tôi uống Ly shot mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"A shot glass holds only a small amount.","vi":"Ly shot chỉ chứa một lượng nhỏ.","context":"Quán bar"},
+            {"en":"Baristas use a shot glass to measure espresso.","vi":"Thợ pha cà phê dùng ly shot để đong espresso.","context":"Quán cà phê"},
+            {"en":"Line up three clean shot glasses on the counter.","vi":"Xếp ba chiếc ly shot sạch trên quầy.","context":"Pha chế"}
           ]
         },
         {
@@ -1913,9 +1913,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍾"
         ,
           examples: [
-            {"en":"Use a corkscrew.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of corkscrew?","vi":"Bạn có muốn một ly Dụng cụ mở nút chai không?","context":"🥤 Mời uống"},
-            {"en":"I drink corkscrew every morning.","vi":"Tôi uống Dụng cụ mở nút chai mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Use a corkscrew to open the wine bottle.","vi":"Dùng dụng cụ mở nút chai để mở chai rượu vang.","context":"Nhà hàng"},
+            {"en":"Keep the corkscrew in the kitchen drawer.","vi":"Cất dụng cụ mở nút chai trong ngăn kéo bếp.","context":"Ở bếp"},
+            {"en":"The waiter always carries a small corkscrew.","vi":"Người phục vụ luôn mang theo một dụng cụ mở nút chai nhỏ.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -1926,9 +1926,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍾"
         ,
           examples: [
-            {"en":"Wine cork.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cork?","vi":"Bạn có muốn một ly Nút bần không?","context":"🥤 Mời uống"},
-            {"en":"I drink cork every morning.","vi":"Tôi uống Nút bần mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Pull the wooden cork straight out of the bottle.","vi":"Kéo thẳng chiếc nút bần bằng gỗ ra khỏi chai.","context":"Nhà hàng"},
+            {"en":"Push the cork back in to save leftover wine.","vi":"Đóng nút bần lại để giữ phần rượu còn dư.","context":"Ở nhà"},
+            {"en":"The champagne cork popped with a loud sound.","vi":"Nút bần chai sâm banh bật ra kèm tiếng nổ lớn.","context":"Tiệc tùng"}
           ]
         },
         {
@@ -1939,9 +1939,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍷"
         ,
           examples: [
-            {"en":"Ask the sommelier.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sommelier?","vi":"Bạn có muốn một ly Chuyên gia rượu vang không?","context":"🥤 Mời uống"},
-            {"en":"I drink sommelier every morning.","vi":"Tôi uống Chuyên gia rượu vang mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"The sommelier suggested a light white wine.","vi":"Chuyên gia rượu vang gợi ý một loại rượu vang trắng nhẹ.","context":"Nhà hàng"},
+            {"en":"A sommelier pairs each dish with the right wine.","vi":"Chuyên gia rượu vang chọn loại rượu hợp từng món ăn.","context":"Nghề nghiệp"},
+            {"en":"Ask the sommelier if you are unsure what to pick.","vi":"Hỏi chuyên gia rượu vang nếu bạn chưa biết chọn loại nào.","context":"Tiệc tối"}
           ]
         },
         {
@@ -1952,9 +1952,9 @@ export const DRINKING_TOPIC = {
           illustration: "😮"
         ,
           examples: [
-            {"en":"Chug the soda.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of chug?","vi":"Bạn có muốn một ly Uống cạn không?","context":"🥤 Mời uống"},
-            {"en":"I drink chug every morning.","vi":"Tôi uống Uống cạn mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Do not chug cold milk too fast.","vi":"Đừng uống cạn ly sữa lạnh quá nhanh.","context":"Ở nhà"},
+            {"en":"He chugged a whole bottle of water after soccer.","vi":"Cậu ấy uống cạn cả chai nước sau trận bóng đá.","context":"Thể thao"},
+            {"en":"Sipping slowly feels better than chugging.","vi":"Uống từng ngụm chậm dễ chịu hơn uống cạn một hơi.","context":"Sức khỏe"}
           ]
         },
         {
@@ -1965,9 +1965,9 @@ export const DRINKING_TOPIC = {
           illustration: "😋"
         ,
           examples: [
-            {"en":"Slurp the soup.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of slurp?","vi":"Bạn có muốn một ly Uống xì xụp không?","context":"🥤 Mời uống"},
-            {"en":"I drink slurp every morning.","vi":"Tôi uống Uống xì xụp mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Try not to slurp hot soup too loudly.","vi":"Cố gắng đừng uống xì xụp canh nóng quá to.","context":"Lịch sự"},
+            {"en":"In Japan, people often slurp hot noodle broth.","vi":"Ở Nhật Bản, mọi người hay húp xì xụp nước mì nóng.","context":"Văn hóa"},
+            {"en":"The kid slurped the last drops through a straw.","vi":"Cậu bé hút xì xụp những giọt cuối qua ống hút.","context":"Quán nước"}
           ]
         },
         {
@@ -1978,9 +1978,9 @@ export const DRINKING_TOPIC = {
           illustration: "👅"
         ,
           examples: [
-            {"en":"Taste the wine.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of taste?","vi":"Bạn có muốn một ly Nếm không?","context":"🥤 Mời uống"},
-            {"en":"I drink taste every morning.","vi":"Tôi uống Nếm mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Taste the lemonade to see if it needs sugar.","vi":"Nếm nước chanh xem có cần thêm đường không.","context":"Ở bếp"},
+            {"en":"Would you like to taste this lotus tea?","vi":"Bạn có muốn nếm thử loại trà sen này không?","context":"Quán trà"},
+            {"en":"She tasted a sip of cold coconut water.","vi":"Cô ấy nếm một ngụm nước dừa mát.","context":"Du lịch"}
           ]
         },
         {
@@ -1991,9 +1991,9 @@ export const DRINKING_TOPIC = {
           illustration: "💧"
         ,
           examples: [
-            {"en":"Spill the drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of spill?","vi":"Bạn có muốn một ly Làm đổ không?","context":"🥤 Mời uống"},
-            {"en":"I drink spill every morning.","vi":"Tôi uống Làm đổ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Walk slowly so you do not spill the coffee.","vi":"Đi chậm thôi để không làm đổ cà phê.","context":"Văn phòng"},
+            {"en":"Oops, I spilled water on my notebook.","vi":"Ôi, tôi làm đổ nước lên quyển vở rồi.","context":"Ở lớp"},
+            {"en":"Wipe up the juice spill with a cloth.","vi":"Lau chỗ nước ép bị đổ bằng khăn.","context":"Ở nhà"}
           ]
         },
         {
@@ -2004,9 +2004,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥄"
         ,
           examples: [
-            {"en":"Stir the coffee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of stir?","vi":"Bạn có muốn một ly Khuấy không?","context":"🥤 Mời uống"},
-            {"en":"I drink stir every morning.","vi":"Tôi uống Khuấy mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Stir your iced coffee so the milk mixes well.","vi":"Khuấy cà phê đá để sữa hòa đều.","context":"Quán cà phê"},
+            {"en":"Use a spoon to stir honey into hot tea.","vi":"Dùng thìa khuấy mật ong vào trà nóng.","context":"Ở nhà"},
+            {"en":"Stir the cocoa gently before drinking.","vi":"Khuấy nhẹ ly ca-cao trước khi uống.","context":"Buổi sáng"}
           ]
         },
         {
@@ -2017,9 +2017,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍹"
         ,
           examples: [
-            {"en":"Mix the drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of mix?","vi":"Bạn có muốn một ly Pha không?","context":"🥤 Mời uống"},
-            {"en":"I drink mix every morning.","vi":"Tôi uống Pha mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Mix fresh orange juice with sparkling water.","vi":"Pha nước cam tươi với nước có ga.","context":"Pha chế"},
+            {"en":"She mixed cold milk and matcha powder.","vi":"Cô ấy pha sữa lạnh với bột trà matcha.","context":"Ở bếp"},
+            {"en":"He knows how to mix five fruit drinks.","vi":"Anh ấy biết cách pha năm loại nước trái cây.","context":"Quán nước"}
           ]
         },
         {
@@ -2030,9 +2030,9 @@ export const DRINKING_TOPIC = {
           illustration: "🧃"
         ,
           examples: [
-            {"en":"Shake the bottle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of shake?","vi":"Bạn có muốn một ly Lắc không?","context":"🥤 Mời uống"},
-            {"en":"I drink shake every morning.","vi":"Tôi uống Lắc mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Shake the juice carton well before opening.","vi":"Lắc đều hộp nước ép trước khi mở.","context":"Ở nhà"},
+            {"en":"The bartender shook ice and fruit together.","vi":"Nhân viên pha chế lắc đá và nước trái cây cùng nhau.","context":"Pha chế"},
+            {"en":"Shake the milk tea cup so sugar spreads.","vi":"Lắc ly trà sữa để đường tan đều.","context":"Quán nước"}
           ]
         },
         {
@@ -2043,9 +2043,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"Blend the smoothie.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of blend?","vi":"Bạn có muốn một ly Xay nhuyễn không?","context":"🥤 Mời uống"},
-            {"en":"I drink blend every morning.","vi":"Tôi uống Xay nhuyễn mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Blend mango, milk, and ice for one minute.","vi":"Xay nhuyễn xoài, sữa và đá trong một phút.","context":"Ở bếp"},
+            {"en":"She blends fresh bananas every morning.","vi":"Mỗi sáng cô ấy xay nhuyễn chuối tươi.","context":"Bữa sáng"},
+            {"en":"Blend the berries until no lumps remain.","vi":"Xay nhuyễn dâu cho đến khi không còn cặn.","context":"Pha chế"}
           ]
         },
         {
@@ -2056,9 +2056,9 @@ export const DRINKING_TOPIC = {
           illustration: "💧"
         ,
           examples: [
-            {"en":"Dilute with water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of dilute?","vi":"Bạn có muốn một ly Pha loãng không?","context":"🥤 Mời uống"},
-            {"en":"I drink dilute every morning.","vi":"Tôi uống Pha loãng mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Dilute strong fruit syrup with cold water.","vi":"Pha loãng siro trái cây đặc với nước lạnh.","context":"Ở bếp"},
+            {"en":"Melting ice will slowly dilute your drink.","vi":"Đá tan sẽ từ từ làm loãng đồ uống của bạn.","context":"Quán nước"},
+            {"en":"Parents often dilute orange juice for toddlers.","vi":"Bố mẹ thường pha loãng nước cam cho trẻ nhỏ.","context":"Gia đình"}
           ]
         },
         {
@@ -2069,9 +2069,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥂"
         ,
           examples: [
-            {"en":"Cheers, buddy!","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of cheers!?","vi":"Bạn có muốn một ly Cạn ly! không?","context":"🥤 Mời uống"},
-            {"en":"I drink cheers! every morning.","vi":"Tôi uống Cạn ly! mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Everyone tapped glasses and shouted cheers!","vi":"Mọi người chạm ly và hô cạn ly!","context":"Tiệc tùng"},
+            {"en":"Cheers! Let's enjoy this family dinner.","vi":"Cạn ly! Chúc cả nhà ăn tối ngon miệng.","context":"Gia đình"},
+            {"en":"We lifted our tea cups and said cheers!","vi":"Chúng tôi nâng tách trà và nói cạn ly!","context":"Gặp bạn"}
           ]
         },
         {
@@ -2082,9 +2082,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Happy hour specials.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of happy hour?","vi":"Bạn có muốn một ly Giờ giảm giá đồ uống không?","context":"🥤 Mời uống"},
-            {"en":"I drink happy hour every morning.","vi":"Tôi uống Giờ giảm giá đồ uống mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Drinks are half price during happy hour.","vi":"Đồ uống giảm nửa giá trong giờ giảm giá đồ uống.","context":"Quán bar"},
+            {"en":"Happy hour at this café runs from three to five.","vi":"Giờ giảm giá đồ uống ở quán này từ ba đến năm giờ.","context":"Quán cà phê"},
+            {"en":"Colleagues met after work for happy hour.","vi":"Đồng nghiệp gặp nhau sau giờ làm vào giờ giảm giá đồ uống.","context":"Đi làm"}
           ]
         },
         {
@@ -2095,9 +2095,9 @@ export const DRINKING_TOPIC = {
           illustration: "🌙"
         ,
           examples: [
-            {"en":"A last nightcap.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of nightcap?","vi":"Bạn có muốn một ly Đồ uống trước khi ngủ không?","context":"🥤 Mời uống"},
-            {"en":"I drink nightcap every morning.","vi":"Tôi uống Đồ uống trước khi ngủ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Grandpa likes warm milk as a quiet nightcap.","vi":"Ông nội thích uống sữa ấm như đồ uống trước khi ngủ.","context":"Gia đình"},
+            {"en":"She had herbal tea for her evening nightcap.","vi":"Cô ấy uống trà thảo mộc làm đồ uống trước khi ngủ.","context":"Buổi tối"},
+            {"en":"A light nightcap helps some adults unwind.","vi":"Một ly đồ uống nhẹ trước khi ngủ giúp vài người lớn thư giãn.","context":"Ở nhà"}
           ]
         },
         {
@@ -2108,9 +2108,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥴"
         ,
           examples: [
-            {"en":"A bad hangover.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of hangover?","vi":"Bạn có muốn một ly Nôn nao (sau uống) không?","context":"🥤 Mời uống"},
-            {"en":"I drink hangover every morning.","vi":"Tôi uống Nôn nao (sau uống) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Drinking water helps prevent a morning hangover.","vi":"Uống nước giúp tránh cảm giác nôn nao sáng hôm sau.","context":"Sức khỏe"},
+            {"en":"He felt tired with a bad hangover.","vi":"Anh ấy thấy mệt vì cơn nôn nao sau uống rượu.","context":"Buổi sáng"},
+            {"en":"Hot ginger soup helps calm a hangover.","vi":"Canh gừng nóng giúp dịu cơn nôn nao.","context":"Ở nhà"}
           ]
         },
         {
@@ -2121,9 +2121,9 @@ export const DRINKING_TOPIC = {
           illustration: "😌"
         ,
           examples: [
-            {"en":"Sip slowly, enjoy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of sip slowly?","vi":"Bạn có muốn một ly Nhâm nhi không?","context":"🥤 Mời uống"},
-            {"en":"I drink sip slowly every morning.","vi":"Tôi uống Nhâm nhi mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Sip slowly because the herbal tea is hot.","vi":"Nhâm nhi từ từ vì trà thảo mộc đang nóng.","context":"Quán trà"},
+            {"en":"He likes to sip slowly while reading the paper.","vi":"Ông ấy thích nhâm nhi trà trong lúc đọc báo.","context":"Buổi sáng"},
+            {"en":"Sip slowly to enjoy the coffee flavor.","vi":"Nhâm nhi từ từ để cảm nhận hương vị cà phê.","context":"Quán cà phê"}
           ]
         },
         {
@@ -2134,9 +2134,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥤"
         ,
           examples: [
-            {"en":"Soft drink.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of soft?","vi":"Bạn có muốn một ly Mềm / nhẹ không?","context":"🥤 Mời uống"},
-            {"en":"I drink soft every morning.","vi":"Tôi uống Mềm / nhẹ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"I ordered a soft drink with my lunch.","vi":"Tôi gọi một ly đồ uống nhẹ kèm bữa trưa.","context":"Quán ăn"},
+            {"en":"This green tea has a soft, gentle flavor.","vi":"Loại trà xanh này có vị nhẹ và dịu.","context":"Quán trà"},
+            {"en":"Soft milk foam sits on top of the latte.","vi":"Lớp bọt sữa mềm nằm trên mặt ly latte.","context":"Quán cà phê"}
           ]
         },
         {
@@ -2147,9 +2147,9 @@ export const DRINKING_TOPIC = {
           illustration: "🥃"
         ,
           examples: [
-            {"en":"Hard liquor.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of hard?","vi":"Bạn có muốn một ly Mạnh (rượu) không?","context":"🥤 Mời uống"},
-            {"en":"I drink hard every morning.","vi":"Tôi uống Mạnh (rượu) mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"Hard drinks are not served to young guests.","vi":"Đồ uống có rượu mạnh không phục vụ cho khách nhỏ tuổi.","context":"Nhà hàng"},
+            {"en":"He prefers light beer over hard liquor.","vi":"Anh ấy thích bia nhẹ hơn rượu mạnh.","context":"Tiệc tùng"},
+            {"en":"Avoid hard alcohol on an empty stomach.","vi":"Tránh uống rượu mạnh khi bụng đói.","context":"An toàn"}
           ]
         },
         {
@@ -2160,9 +2160,9 @@ export const DRINKING_TOPIC = {
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Light beer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of light?","vi":"Bạn có muốn một ly Nhẹ không?","context":"🥤 Mời uống"},
-            {"en":"I drink light every morning.","vi":"Tôi uống Nhẹ mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"I want a light iced tea after dinner.","vi":"Tôi muốn một ly trà đá nhẹ sau bữa tối.","context":"Bữa tối"},
+            {"en":"This light beer has less alcohol.","vi":"Loại bia nhẹ này có ít cồn hơn.","context":"Đồ uống"},
+            {"en":"She brewed light jasmine tea for guests.","vi":"Cô ấy pha trà hoa nhài nhẹ mời khách.","context":"Đón khách"}
           ]
         },
         {
@@ -2173,9 +2173,9 @@ export const DRINKING_TOPIC = {
           illustration: "☕"
         ,
           examples: [
-            {"en":"Dark coffee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Would you like a glass of dark?","vi":"Bạn có muốn một ly Đậm không?","context":"🥤 Mời uống"},
-            {"en":"I drink dark every morning.","vi":"Tôi uống Đậm mỗi sáng.","context":"☀️ Thói quen"}
+            {"en":"He enjoys a cup of dark roast coffee.","vi":"Anh ấy thích một tách cà phê rang đậm.","context":"Quán cà phê"},
+            {"en":"This dark tea smells warm and earthy.","vi":"Loại trà đậm này có mùi thơm ấm.","context":"Quán trà"},
+            {"en":"Stout is a thick, dark beer.","vi":"Stout là loại bia sánh và đậm.","context":"Đồ uống"}
           ]
         }
       ]

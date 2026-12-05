@@ -1193,7 +1193,7 @@ export const TRANSPORTATION_TOPIC = {
         ,
           examples: [
             {"en":"Press the brake gently on wet roads.","vi":"Bóp phanh nhẹ khi đi trên đường ướt.","context":"An toàn"},
-            {"en":"The mechanic fixed my squeaky bike brake.","vi":"Thợ sửa xe đã sửa chiếc phanh xe đạp kêu cót két của tôi.","context":"Sửa xe"},
+            {"en":"The shop fixed my loose bicycle brake.","vi":"Tiệm sửa xe đã sửa phanh xe đạp bị lỏng của tôi.","context":"Sửa xe"},
             {"en":"Always test your brakes before going downhill.","vi":"Luôn thử phanh trước khi xuống dốc.","context":"Đạp xe"}
           ]
         },
@@ -1349,7 +1349,7 @@ export const TRANSPORTATION_TOPIC = {
         ,
           examples: [
             {"en":"She rolled her blue suitcase into the hotel.","vi":"Cô ấy kéo chiếc vali màu xanh vào khách sạn.","context":"Khách sạn"},
-            {"en":"My suitcase feels too heavy to lift alone.","vi":"Chiếc vali của tôi nặng quá, một mình nhấc không nổi.","context":"Sân bay"},
+            {"en":"My suitcase is too heavy to lift alone.","vi":"Chiếc vali của tôi nặng quá, một mình nhấc không nổi.","context":"Sân bay"},
             {"en":"Zip the suitcase tightly before leaving home.","vi":"Kéo khóa vali thật chặt trước khi rời nhà.","context":"Ở nhà"}
           ]
         },
@@ -1608,9 +1608,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🚶"
         ,
           examples: [
-            {"en":"Drivers must yield to pedestrians at crosswalks.","vi":"Tài xế phải nhường người đi bộ tại vạch sang đường.","context":"Luật lệ"},
+            {"en":"Drivers must stop for pedestrians at crosswalks.","vi":"Tài xế phải dừng nhường người đi bộ tại vạch sang đường.","context":"Luật lệ"},
             {"en":"That old town street is for pedestrians only.","vi":"Con phố cổ đó chỉ dành cho người đi bộ.","context":"Du lịch"},
-            {"en":"A bridge helps pedestrians cross the wide road.","vi":"Cây cầu giúp người đi bộ qua con đường rộng.","context":"An toàn"}
+            {"en":"Students use the pedestrian bridge near school.","vi":"Học sinh dùng cầu vượt đi bộ gần trường.","context":"Ở trường"}
           ]
         },
         {
@@ -1649,7 +1649,7 @@ export const TRANSPORTATION_TOPIC = {
           examples: [
             {"en":"We paid a highway toll at the gate.","vi":"Chúng tôi trả phí đường cao tốc ở trạm thu phí.","context":"Đi xa"},
             {"en":"Automatic cards make paying road tolls faster.","vi":"Thẻ tự động giúp trả phí đường nhanh hơn.","context":"Giao thông"},
-            {"en":"Small bikes do not pay a bridge toll here.","vi":"Ở đây xe đạp không phải trả phí qua cầu.","context":"Đường phố"}
+            {"en":"Motorbikes do not pay a bridge toll here.","vi":"Ở đây xe máy không phải trả phí qua cầu.","context":"Đường phố"}
           ]
         },
         {
@@ -1673,8 +1673,8 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🌉"
         ,
           examples: [
-            {"en":"Cars take the overpass to skip the intersection.","vi":"Ô tô đi lên cầu vượt để tránh ngã tư.","context":"Giao thông"},
-            {"en":"Students use the walking overpass near school.","vi":"Học sinh dùng cầu vượt đi bộ gần trường.","context":"Ở trường"},
+            {"en":"Cars take the overpass to skip the busy intersection.","vi":"Ô tô đi lên cầu vượt để tránh ngã tư đông đúc.","context":"Giao thông"},
+            {"en":"Buses use the new overpass during morning rush hour.","vi":"Xe buýt đi trên cầu vượt mới vào giờ cao điểm sáng.","context":"Đi làm"},
             {"en":"Traffic flows faster under the new overpass.","vi":"Xe cộ đi nhanh hơn bên dưới cây cầu vượt mới.","context":"Thành phố"}
           ]
         },
@@ -1829,7 +1829,7 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "🧑‍🔧"
         ,
           examples: [
-            {"en":"Our local mechanic fixed my bike in ten minutes.","vi":"Thợ máy gần nhà sửa xe đạp cho tôi trong mười phút.","context":"Sửa xe"},
+            {"en":"Our local mechanic fixed my motorbike in ten minutes.","vi":"Thợ máy gần nhà sửa xe máy cho tôi trong mười phút.","context":"Sửa xe"},
             {"en":"Ask the mechanic to check the front brakes.","vi":"Nhờ thợ máy kiểm tra phanh trước.","context":"Bảo dưỡng"},
             {"en":"My uncle works as a car mechanic.","vi":"Chú tôi làm nghề thợ máy ô tô.","context":"Gia đình"}
           ]
@@ -1868,9 +1868,9 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "📄"
         ,
           examples: [
-            {"en":"Bring your bike registration when riding far.","vi":"Mang theo giấy đăng ký xe khi đi xa.","context":"Luật lệ"},
-            {"en":"He finished his new car registration today.","vi":"Hôm nay anh ấy hoàn thành đăng ký chiếc ô tô mới.","context":"Thủ tục"},
-            {"en":"Check the date on your vehicle registration.","vi":"Kiểm tra ngày trên giấy đăng ký xe.","context":"Giấy tờ"}
+            {"en":"Bring your motorbike registration when riding far.","vi":"Mang theo giấy đăng ký xe máy khi đi xa.","context":"Luật lệ"},
+            {"en":"He registered his new car today.","vi":"Hôm nay anh ấy đăng ký chiếc ô tô mới.","context":"Thủ tục"},
+            {"en":"Check the date on your car registration.","vi":"Kiểm tra ngày trên giấy đăng ký ô tô.","context":"Giấy tờ"}
           ]
         },
         {
@@ -1894,8 +1894,8 @@ export const TRANSPORTATION_TOPIC = {
           illustration: "⏱️"
         ,
           examples: [
-            {"en":"Glance at the speedometer to check your speed.","vi":"Liếc nhìn đồng hồ tốc độ để kiểm tra tốc độ.","context":"Lái xe"},
-            {"en":"My old bike speedometer stopped moving today.","vi":"Hôm nay đồng hồ tốc độ xe cũ của tôi ngừng chạy.","context":"Sửa xe"},
+            {"en":"Check the speedometer to stay under the limit.","vi":"Xem đồng hồ tốc độ để chạy đúng giới hạn.","context":"Lái xe"},
+            {"en":"My old motorbike speedometer stopped moving today.","vi":"Hôm nay đồng hồ tốc độ xe máy cũ của tôi ngừng chạy.","context":"Sửa xe"},
             {"en":"The speedometer showed sixty kilometers an hour.","vi":"Đồng hồ tốc độ chỉ sáu mươi ki-lô-mét một giờ.","context":"Đi xa"}
           ]
         },
@@ -1908,7 +1908,7 @@ export const TRANSPORTATION_TOPIC = {
         ,
           examples: [
             {"en":"The car odometer shows fifty thousand kilometers.","vi":"Đồng hồ quãng đường ô tô chỉ năm mươi nghìn ki-lô-mét.","context":"Ô tô"},
-            {"en":"Check the odometer before buying a used bike.","vi":"Xem đồng hồ quãng đường trước khi mua xe cũ.","context":"Mua sắm"},
+            {"en":"Check the odometer before buying a used motorbike.","vi":"Xem đồng hồ quãng đường trước khi mua xe máy cũ.","context":"Mua sắm"},
             {"en":"Our mechanic writes down the odometer number.","vi":"Thợ máy ghi lại số trên đồng hồ quãng đường.","context":"Bảo dưỡng"}
           ]
         },
@@ -1973,7 +1973,7 @@ export const TRANSPORTATION_TOPIC = {
         ,
           examples: [
             {"en":"Turn on the wipers when rain starts.","vi":"Bật gạt nước khi trời bắt đầu mưa.","context":"Trời mưa"},
-            {"en":"We bought new rubber blades for the wipers.","vi":"Chúng tôi mua lưỡi cao su mới cho cần gạt nước.","context":"Bảo dưỡng"},
+            {"en":"We bought new wiper blades for the car.","vi":"Chúng tôi mua lưỡi gạt nước mới cho ô tô.","context":"Bảo dưỡng"},
             {"en":"Clean wipers keep the glass clear at night.","vi":"Gạt nước sạch giữ mặt kính rõ vào ban đêm.","context":"An toàn"}
           ]
         },

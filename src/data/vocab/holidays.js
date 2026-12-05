@@ -24,9 +24,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Christ + mas → ngày của Chúa → Giáng sinh 🎄"
         ,
           examples: [
-            {"en":"Christmas comes on December twenty-fifth.","vi":"Giáng sinh đến vào ngày hai mươi lăm tháng Mười hai.","context":"Lịch lễ"},
-            {"en":"Our street hangs bright lights before Christmas.","vi":"Phố chúng tôi treo đèn sáng trước dịp lễ Noel.","context":"Khu phố"},
-            {"en":"Kids love opening gifts on Christmas morning.","vi":"Trẻ em thích mở quà vào sáng Noel.","context":"Gia đình"}
+            {"en":"Christmas is on December 25.","vi":"Giáng sinh vào ngày 25 tháng 12.","context":"Lịch lễ"},
+            {"en":"Our street hangs bright lights before Christmas.","vi":"Phố chúng tôi treo đèn sáng trước Giáng sinh.","context":"Khu phố"},
+            {"en":"Kids love opening gifts on Christmas morning.","vi":"Trẻ em thích mở quà vào sáng Giáng sinh.","context":"Gia đình"}
           ]
         },
         {
@@ -39,8 +39,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"New Year starts with family visits.","vi":"Năm mới bắt đầu bằng những chuyến thăm gia đình.","context":"Gia đình"},
-            {"en":"We clean the house before New Year.","vi":"Chúng tôi dọn nhà trước khi sang năm mới.","context":"Ở nhà"},
-            {"en":"My aunt sends cards for the New Year.","vi":"Dì tôi gửi thiệp chúc mừng năm mới.","context":"Thư từ"}
+            {"en":"We clean the house before New Year.","vi":"Chúng tôi dọn nhà trước Năm mới.","context":"Ở nhà"},
+            {"en":"My aunt sends cards for New Year.","vi":"Dì tôi gửi thiệp mừng Năm mới.","context":"Thư từ"}
           ]
         },
         {
@@ -52,9 +52,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Hallow + een → Lễ hội ma 🎃"
         ,
           examples: [
-            {"en":"Halloween is on the last night of October.","vi":"Lễ Halloween diễn ra vào đêm cuối tháng Mười.","context":"Lịch lễ"},
-            {"en":"The shop sells orange hats for Halloween.","vi":"Cửa hàng bán mũ màu cam cho dịp hóa trang tháng Mười.","context":"Mua sắm"},
-            {"en":"Our English club held a small Halloween game.","vi":"Câu lạc bộ tiếng Anh tổ chức trò chơi vui vào tối hóa trang.","context":"Ở trường"}
+            {"en":"Halloween is on October 31.","vi":"Lễ Halloween vào ngày 31 tháng 10.","context":"Lịch lễ"},
+            {"en":"The shop sells orange hats for Halloween.","vi":"Cửa hàng bán mũ màu cam cho Lễ Halloween.","context":"Mua sắm"},
+            {"en":"Our English club held a small Halloween game.","vi":"Câu lạc bộ tiếng Anh tổ chức trò chơi nhỏ vào Lễ Halloween.","context":"Ở trường"}
           ]
         },
         {
@@ -67,8 +67,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Easter falls on a Sunday in spring.","vi":"Lễ Phục sinh rơi vào một ngày Chủ nhật mùa xuân.","context":"Lịch lễ"},
-            {"en":"Children paint eggs for Easter.","vi":"Trẻ em vẽ lên trứng trong dịp Phục sinh.","context":"Hoạt động"},
-            {"en":"My friend visits her parents at Easter.","vi":"Bạn tôi về thăm bố mẹ vào dịp Phục sinh.","context":"Gia đình"}
+            {"en":"Children paint eggs for Easter.","vi":"Trẻ em vẽ lên trứng dịp Lễ Phục sinh.","context":"Hoạt động"},
+            {"en":"My friend visits her parents at Easter.","vi":"Bạn tôi về thăm bố mẹ dịp Lễ Phục sinh.","context":"Gia đình"}
           ]
         },
         {
@@ -81,9 +81,9 @@ export const HOLIDAYS_TOPIC = {
           related: "Valentine's Day, valentine card"
         ,
           examples: [
-            {"en":"Flower shops stay busy on Valentine day.","vi":"Các tiệm hoa luôn bận rộn vào ngày tình nhân.","context":"Cửa hàng"},
-            {"en":"He bought dark chocolate for Valentine day.","vi":"Anh ấy mua sô-cô-la đen cho ngày tình nhân.","context":"Quà tặng"},
-            {"en":"She wrote a short note on Valentine day.","vi":"Cô ấy viết một lời nhắn ngắn vào ngày tình nhân.","context":"Tình cảm"}
+            {"en":"Flower shops stay busy on Valentine's Day.","vi":"Các tiệm hoa bận rộn vào Lễ tình nhân.","context":"Cửa hàng"},
+            {"en":"He bought dark chocolate for Valentine's Day.","vi":"Anh ấy mua sô-cô-la đen cho Lễ tình nhân.","context":"Quà tặng"},
+            {"en":"She wrote a short note on Valentine's Day.","vi":"Cô ấy viết một lời nhắn ngắn vào Lễ tình nhân.","context":"Tình cảm"}
           ]
         },
         {
@@ -96,8 +96,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Thanksgiving is a big family holiday in America.","vi":"Lễ Tạ ơn là ngày lễ gia đình lớn ở Mỹ.","context":"Thế giới"},
-            {"en":"Families cook a big dinner for Thanksgiving.","vi":"Các gia đình nấu bữa tối thịnh soạn dịp Tạ ơn.","context":"Gia đình"},
-            {"en":"Airports get busy before Thanksgiving.","vi":"Sân bay đông đúc trước kỳ nghỉ Tạ ơn.","context":"Đi lại"}
+            {"en":"Families cook a big dinner for Thanksgiving.","vi":"Các gia đình nấu bữa tối lớn vào Lễ Tạ ơn.","context":"Gia đình"},
+            {"en":"Airports get busy before Thanksgiving.","vi":"Sân bay đông đúc trước Lễ Tạ ơn.","context":"Đi lại"}
           ]
         },
         {
@@ -123,9 +123,9 @@ export const HOLIDAYS_TOPIC = {
           memoryTip: "Independence (độc lập) + Day → Quốc khánh"
         ,
           examples: [
-            {"en":"Independence Day is on September second in Vietnam.","vi":"Ngày Quốc khánh ở Việt Nam là mùng Hai tháng Chín.","context":"Lịch lễ"},
-            {"en":"Red flags line every road on Independence Day.","vi":"Cờ đỏ treo dọc các con đường vào dịp Quốc khánh.","context":"Đường phố"},
-            {"en":"Schools close for Independence Day.","vi":"Trường học đóng cửa nghỉ Quốc khánh.","context":"Ở trường"}
+            {"en":"Independence Day in Vietnam is on September 2.","vi":"Ngày Quốc khánh ở Việt Nam là ngày 2 tháng 9.","context":"Lịch lễ"},
+            {"en":"Red flags line every road on Independence Day.","vi":"Cờ đỏ treo dọc các con đường vào Ngày Quốc khánh.","context":"Đường phố"},
+            {"en":"Schools close on Independence Day.","vi":"Trường học đóng cửa vào Ngày Quốc khánh.","context":"Ở trường"}
           ]
         },
         {
@@ -138,9 +138,9 @@ export const HOLIDAYS_TOPIC = {
           context: "💡 Tết Nguyên Đán - lễ hội lớn nhất VN, TQ, Hàn"
         ,
           examples: [
-            {"en":"Lunar New Year is the biggest holiday in Vietnam.","vi":"Tết Nguyên đán là kỳ nghỉ lớn nhất ở Việt Nam.","context":"Văn hóa"},
-            {"en":"Trains sell out fast before Lunar New Year.","vi":"Vé tàu bán hết nhanh trước dịp đón năm mới âm lịch.","context":"Nhà ga"},
-            {"en":"We buy peach flowers for Lunar New Year.","vi":"Chúng tôi mua hoa đào cho dịp năm mới âm lịch.","context":"Chợ hoa"}
+            {"en":"Lunar New Year is the biggest holiday in Vietnam.","vi":"Tết Nguyên đán là ngày lễ lớn nhất ở Việt Nam.","context":"Văn hóa"},
+            {"en":"Trains sell out fast before Lunar New Year.","vi":"Vé tàu bán hết nhanh trước Tết Nguyên đán.","context":"Nhà ga"},
+            {"en":"We buy peach flowers for Lunar New Year.","vi":"Chúng tôi mua hoa đào cho Tết Nguyên đán.","context":"Chợ hoa"}
           ]
         },
         {
@@ -153,9 +153,9 @@ export const HOLIDAYS_TOPIC = {
           context: "💡 Mid-Autumn Festival: bánh trung thu, đèn lồng, ngắm trăng"
         ,
           examples: [
-            {"en":"Mid-Autumn falls on the fifteenth of the eighth lunar month.","vi":"Tết Trung thu rơi vào ngày rằm tháng Tám âm lịch.","context":"Lịch lễ"},
-            {"en":"Kids carry star lamps during Mid-Autumn.","vi":"Trẻ em rước đèn ông sao vào dịp rằm tháng Tám.","context":"Khu phố"},
-            {"en":"Our family drinks tea together at Mid-Autumn.","vi":"Gia đình chúng tôi uống trà cùng nhau vào đêm rằm tháng Tám.","context":"Gia đình"}
+            {"en":"Mid-Autumn is on the fifteenth of the eighth lunar month.","vi":"Tết Trung thu rơi vào ngày rằm tháng 8 âm lịch.","context":"Lịch lễ"},
+            {"en":"Kids carry star lamps during Mid-Autumn.","vi":"Trẻ em rước đèn ông sao vào Tết Trung thu.","context":"Khu phố"},
+            {"en":"Our family drinks tea together at Mid-Autumn.","vi":"Gia đình chúng tôi uống trà cùng nhau dịp Tết Trung thu.","context":"Gia đình"}
           ]
         },
         {
@@ -885,8 +885,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Ramadan is a holy month for Muslim families.","vi":"Tháng Ramadan là tháng thiêng liêng của các gia đình Hồi giáo.","context":"Văn hóa"},
-            {"en":"Families share a meal after sunset during Ramadan.","vi":"Các gia đình ăn chung sau khi mặt trời lặn trong tháng ăn chay.","context":"Gia đình"},
-            {"en":"Our neighbor gave us sweet dates during Ramadan.","vi":"Hàng xóm tặng chúng tôi chà là ngọt trong dịp tháng lễ Hồi giáo.","context":"Hàng xóm"}
+            {"en":"Families share a meal after sunset during Ramadan.","vi":"Các gia đình ăn chung sau khi mặt trời lặn trong Tháng Ramadan.","context":"Gia đình"},
+            {"en":"Our neighbor gave us sweet dates during Ramadan.","vi":"Hàng xóm tặng chúng tôi chà là ngọt trong Tháng Ramadan.","context":"Hàng xóm"}
           ]
         },
         {
@@ -898,8 +898,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Eid marks the joyful end of the fasting month.","vi":"Lễ Eid đánh dấu kết thúc vui vẻ của tháng ăn chay.","context":"Văn hóa"},
-            {"en":"Children wear new clothes on Eid morning.","vi":"Trẻ em mặc quần áo mới vào sáng ngày lễ Hồi giáo.","context":"Gia đình"},
-            {"en":"We wished our Muslim friends a happy Eid.","vi":"Chúng tôi chúc bạn bè Hồi giáo một ngày lễ vui vẻ.","context":"Gặp bạn"}
+            {"en":"Children wear new clothes on Eid morning.","vi":"Trẻ em mặc quần áo mới vào sáng Lễ Eid.","context":"Gia đình"},
+            {"en":"We wished our Muslim friends a happy Eid.","vi":"Chúng tôi chúc bạn bè Hồi giáo một Lễ Eid vui vẻ.","context":"Gặp bạn"}
           ]
         },
         {
@@ -911,8 +911,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Diwali is known as the festival of lights.","vi":"Diwali được biết đến là lễ hội ánh sáng.","context":"Thế giới"},
-            {"en":"Families light small oil lamps during Diwali.","vi":"Các gia đình thắp những ngọn đèn dầu nhỏ trong lễ hội ánh sáng Ấn Độ.","context":"Văn hóa"},
-            {"en":"My colleague brought Indian sweets for Diwali.","vi":"Đồng nghiệp mang kẹo Ấn Độ đến nhân dịp lễ hội ánh sáng.","context":"Văn phòng"}
+            {"en":"Families light small oil lamps during Diwali.","vi":"Các gia đình thắp những ngọn đèn dầu nhỏ trong lễ Diwali.","context":"Văn hóa"},
+            {"en":"My colleague brought Indian sweets for Diwali.","vi":"Đồng nghiệp mang kẹo Ấn Độ đến nhân dịp Diwali.","context":"Văn phòng"}
           ]
         },
         {
@@ -923,9 +923,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🕎"
         ,
           examples: [
-            {"en":"Hanukkah is celebrated for eight nights in winter.","vi":"Hanukkah được kỷ niệm suốt tám đêm vào mùa đông.","context":"Thế giới"},
-            {"en":"Families light one more candle each night of Hanukkah.","vi":"Các gia đình thắp thêm một cây nến mỗi đêm lễ Do Thái.","context":"Gia đình"},
-            {"en":"Kids play with a spinning top during Hanukkah.","vi":"Trẻ em chơi con quay trong dịp lễ Do Thái.","context":"Chơi đùa"}
+            {"en":"Hanukkah lasts for eight nights in winter.","vi":"Hanukkah kéo dài tám đêm vào mùa đông.","context":"Thế giới"},
+            {"en":"Families light one more candle each night of Hanukkah.","vi":"Các gia đình thắp thêm một cây nến mỗi đêm Hanukkah.","context":"Gia đình"},
+            {"en":"Kids play with a spinning top during Hanukkah.","vi":"Trẻ em chơi con quay trong dịp Hanukkah.","context":"Chơi đùa"}
           ]
         },
         {
@@ -937,8 +937,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Tết is the most important holiday in Vietnam.","vi":"Tết là ngày lễ quan trọng nhất ở Việt Nam.","context":"Văn hóa"},
-            {"en":"Our whole family gathers home for Tết.","vi":"Cả gia đình chúng tôi tụ họp ở nhà đón năm mới.","context":"Gia đình"},
-            {"en":"Flower markets stay open late before Tết.","vi":"Chợ hoa mở cửa muộn trước ngày đầu năm.","context":"Chợ hoa"}
+            {"en":"Our whole family gathers at home for Tết.","vi":"Cả gia đình chúng tôi sum họp ở nhà dịp Tết.","context":"Gia đình"},
+            {"en":"Flower markets stay open late before Tết.","vi":"Chợ hoa mở cửa muộn trước Tết.","context":"Chợ hoa"}
           ]
         },
         {
@@ -950,8 +950,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Mid-Autumn Festival is a fun night for kids.","vi":"Trung thu là buổi tối vui cho trẻ em.","context":"Trẻ em"},
-            {"en":"Shops sell colorful lanterns before Mid-Autumn Festival.","vi":"Cửa hàng bán đèn lồng nhiều màu trước dịp rằm tháng Tám.","context":"Mua sắm"},
-            {"en":"We watched lion dancers at the Mid-Autumn Festival.","vi":"Chúng tôi xem múa lân trong đêm hội rằm tháng Tám.","context":"Lễ hội"}
+            {"en":"Shops sell colorful lanterns before Mid-Autumn Festival.","vi":"Cửa hàng bán đèn lồng nhiều màu trước Trung thu.","context":"Mua sắm"},
+            {"en":"We watched lion dancers at the Mid-Autumn Festival.","vi":"Chúng tôi xem múa lân trong đêm Trung thu.","context":"Lễ hội"}
           ]
         },
         {
@@ -1040,9 +1040,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌷"
         ,
           examples: [
-            {"en":"Mother's Day is on the second Sunday of May.","vi":"Ngày của mẹ rơi vào Chủ nhật thứ hai của tháng Năm.","context":"Lịch lễ"},
-            {"en":"We cooked breakfast for Mom on Mother's Day.","vi":"Chúng tôi nấu bữa sáng cho mẹ vào ngày tri ân mẹ.","context":"Gia đình"},
-            {"en":"I called my mom early on Mother's Day.","vi":"Tôi gọi điện cho mẹ từ sớm vào dịp tri ân mẹ.","context":"Điện thoại"}
+            {"en":"Mother's Day is on the second Sunday of May.","vi":"Ngày của mẹ rơi vào Chủ nhật thứ hai của tháng 5.","context":"Lịch lễ"},
+            {"en":"We cooked breakfast for Mom on Mother's Day.","vi":"Chúng tôi nấu bữa sáng cho mẹ vào Ngày của mẹ.","context":"Gia đình"},
+            {"en":"I called my mom early on Mother's Day.","vi":"Tôi gọi điện cho mẹ từ sớm vào Ngày của mẹ.","context":"Điện thoại"}
           ]
         },
         {
@@ -1053,9 +1053,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "👔"
         ,
           examples: [
-            {"en":"Father's Day is in June every year.","vi":"Ngày của cha diễn ra vào tháng Sáu hằng năm.","context":"Lịch lễ"},
-            {"en":"My sister bought a shirt for Father's Day.","vi":"Chị tôi mua một chiếc áo sơ mi nhân dịp tri ân cha.","context":"Mua sắm"},
-            {"en":"We had a family dinner for Father's Day.","vi":"Chúng tôi ăn tối gia đình mừng dịp tri ân cha.","context":"Gia đình"}
+            {"en":"Father's Day is in June every year.","vi":"Ngày của cha vào tháng 6 hằng năm.","context":"Lịch lễ"},
+            {"en":"My sister bought a shirt for Father's Day.","vi":"Chị tôi mua một chiếc áo sơ mi nhân Ngày của cha.","context":"Mua sắm"},
+            {"en":"We had a family dinner for Father's Day.","vi":"Chúng tôi ăn tối gia đình mừng Ngày của cha.","context":"Gia đình"}
           ]
         },
         {
@@ -1066,9 +1066,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌷"
         ,
           examples: [
-            {"en":"Teacher's Day in Vietnam is on November twentieth.","vi":"Ngày Nhà giáo ở Việt Nam là hai mươi tháng Mười một.","context":"Ở trường"},
-            {"en":"Students bring flowers to class on Teacher's Day.","vi":"Học sinh mang hoa đến lớp vào dịp tri ân thầy cô.","context":"Lớp học"},
-            {"en":"We visited our old teachers on Teacher's Day.","vi":"Chúng tôi đến thăm thầy cô cũ vào dịp tri ân thầy cô.","context":"Kỷ niệm"}
+            {"en":"Teacher's Day in Vietnam is on November 20.","vi":"Ngày Nhà giáo ở Việt Nam là ngày 20 tháng 11.","context":"Ở trường"},
+            {"en":"Students bring flowers to class on Teacher's Day.","vi":"Học sinh mang hoa đến lớp vào Ngày Nhà giáo.","context":"Lớp học"},
+            {"en":"We visited our old teachers on Teacher's Day.","vi":"Chúng tôi đến thăm thầy cô cũ vào Ngày Nhà giáo.","context":"Kỷ niệm"}
           ]
         },
         {
@@ -1079,9 +1079,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌷"
         ,
           examples: [
-            {"en":"Women's Day is celebrated on March eighth.","vi":"Ngày Quốc tế Phụ nữ được kỷ niệm vào mùng Tám tháng Ba.","context":"Lịch lễ"},
-            {"en":"Our office bought flowers for Women's Day.","vi":"Văn phòng chúng tôi mua hoa nhân dịp mùng Tám tháng Ba.","context":"Văn phòng"},
-            {"en":"Dad cooked dinner for Mom on Women's Day.","vi":"Bố nấu bữa tối cho mẹ vào dịp mùng Tám tháng Ba.","context":"Gia đình"}
+            {"en":"Women's Day is on March 8.","vi":"Ngày Quốc tế Phụ nữ là ngày 8 tháng 3.","context":"Lịch lễ"},
+            {"en":"Our office bought flowers for Women's Day.","vi":"Văn phòng chúng tôi mua hoa cho Ngày Quốc tế Phụ nữ.","context":"Văn phòng"},
+            {"en":"Dad cooked dinner for Mom on Women's Day.","vi":"Bố nấu bữa tối cho mẹ vào Ngày Quốc tế Phụ nữ.","context":"Gia đình"}
           ]
         },
         {
@@ -1092,9 +1092,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎈"
         ,
           examples: [
-            {"en":"Children's Day is on June first.","vi":"Ngày Quốc tế Thiếu nhi là mùng Một tháng Sáu.","context":"Lịch lễ"},
-            {"en":"The park held free games for Children's Day.","vi":"Công viên tổ chức trò chơi miễn phí dịp mùng Một tháng Sáu.","context":"Công viên"},
-            {"en":"Our neighborhood gave gifts to kids on Children's Day.","vi":"Khu phố tặng quà cho trẻ em dịp mùng Một tháng Sáu.","context":"Khu phố"}
+            {"en":"Children's Day is on June 1.","vi":"Ngày Quốc tế Thiếu nhi là ngày 1 tháng 6.","context":"Lịch lễ"},
+            {"en":"The park held free games for Children's Day.","vi":"Công viên tổ chức trò chơi miễn phí vào Ngày Quốc tế Thiếu nhi.","context":"Công viên"},
+            {"en":"Our neighborhood gave gifts to kids on Children's Day.","vi":"Khu phố tặng quà cho trẻ em vào Ngày Quốc tế Thiếu nhi.","context":"Khu phố"}
           ]
         },
         {
@@ -1105,9 +1105,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🛠️"
         ,
           examples: [
-            {"en":"Labor Day is a national day off in May.","vi":"Ngày Quốc tế Lao động là ngày nghỉ lễ toàn quốc tháng Năm.","context":"Lịch lễ"},
-            {"en":"Many families travel during the Labor Day break.","vi":"Nhiều gia đình đi du lịch vào kỳ nghỉ đầu tháng Năm.","context":"Du lịch"},
-            {"en":"Factories and schools close on Labor Day.","vi":"Nhà máy và trường học đóng cửa vào dịp mùng Một tháng Năm.","context":"Đi làm"}
+            {"en":"Labor Day is a national holiday on May 1.","vi":"Ngày Quốc tế Lao động là ngày lễ toàn quốc vào ngày 1 tháng 5.","context":"Lịch lễ"},
+            {"en":"Many families travel during the Labor Day break.","vi":"Nhiều gia đình đi du lịch vào kỳ nghỉ Ngày Quốc tế Lao động.","context":"Du lịch"},
+            {"en":"Factories and schools close on Labor Day.","vi":"Nhà máy và trường học đóng cửa vào Ngày Quốc tế Lao động.","context":"Đi làm"}
           ]
         },
         {
@@ -1119,8 +1119,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Memorial Day honors soldiers who died for their country.","vi":"Ngày Tưởng niệm tôn vinh những người lính đã hy sinh vì đất nước.","context":"Lịch sử"},
-            {"en":"People lay flowers at graves on Memorial Day.","vi":"Mọi người đặt hoa tại nghĩa trang vào dịp tưởng niệm.","context":"Phong tục"},
-            {"en":"Schools in America close on Memorial Day.","vi":"Trường học ở Mỹ đóng cửa vào dịp tưởng niệm cuối tháng Năm.","context":"Thế giới"}
+            {"en":"People lay flowers at graves on Memorial Day.","vi":"Mọi người đặt hoa tại nghĩa trang vào Ngày Tưởng niệm.","context":"Phong tục"},
+            {"en":"Schools in America close on Memorial Day.","vi":"Trường học ở Mỹ đóng cửa vào Ngày Tưởng niệm.","context":"Thế giới"}
           ]
         },
         {
@@ -1131,9 +1131,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎖️"
         ,
           examples: [
-            {"en":"Veterans Day is on November eleventh.","vi":"Ngày Cựu chiến binh rơi vào ngày mười một tháng Mười một.","context":"Lịch lễ"},
-            {"en":"Towns hold parades to thank soldiers on Veterans Day.","vi":"Các thị trấn tổ chức diễu hành cảm ơn quân nhân dịp này.","context":"Lễ hội"},
-            {"en":"Students write thank-you notes for Veterans Day.","vi":"Học sinh viết thư cảm ơn nhân dịp tri ân cựu quân nhân.","context":"Ở trường"}
+            {"en":"Veterans Day is on November 11.","vi":"Ngày Cựu chiến binh là ngày 11 tháng 11.","context":"Lịch lễ"},
+            {"en":"Towns hold parades on Veterans Day.","vi":"Các thị trấn tổ chức diễu hành vào Ngày Cựu chiến binh.","context":"Lễ hội"},
+            {"en":"Students write thank-you notes for Veterans Day.","vi":"Học sinh viết thư cảm ơn nhân Ngày Cựu chiến binh.","context":"Ở trường"}
           ]
         },
         {
@@ -1144,9 +1144,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "✝️"
         ,
           examples: [
-            {"en":"Good Friday comes two days before Easter.","vi":"Thứ Sáu Tốt Lành diễn ra hai ngày trước lễ Phục sinh.","context":"Lịch lễ"},
-            {"en":"Many churches hold quiet services on Good Friday.","vi":"Nhiều nhà thờ tổ chức buổi lễ trang nghiêm vào thứ Sáu tuần thánh.","context":"Nhà thờ"},
-            {"en":"Banks stay closed in some countries on Good Friday.","vi":"Ngân hàng đóng cửa ở một số nước vào ngày lễ này.","context":"Thế giới"}
+            {"en":"Good Friday comes two days before Easter.","vi":"Thứ Sáu Tốt Lành diễn ra hai ngày trước Lễ Phục sinh.","context":"Lịch lễ"},
+            {"en":"Many churches hold quiet services on Good Friday.","vi":"Nhiều nhà thờ tổ chức buổi lễ trang nghiêm vào Thứ Sáu Tốt Lành.","context":"Nhà thờ"},
+            {"en":"Banks close in some countries on Good Friday.","vi":"Ngân hàng đóng cửa ở một số nước vào Thứ Sáu Tốt Lành.","context":"Thế giới"}
           ]
         },
         {
@@ -1157,9 +1157,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📦"
         ,
           examples: [
-            {"en":"Boxing Day is on December twenty-sixth.","vi":"Ngày sau Noel là ngày hai mươi sáu tháng Mười hai.","context":"Lịch lễ"},
-            {"en":"Shops offer big sales on Boxing Day.","vi":"Cửa hàng giảm giá lớn vào ngày hai mươi sáu tháng Mười hai.","context":"Mua sắm"},
-            {"en":"Football leagues play matches on Boxing Day.","vi":"Các giải bóng đá thi đấu vào ngày hai mươi sáu tháng Mười hai.","context":"Thể thao"}
+            {"en":"Boxing Day is on December 26.","vi":"Ngày sau Noel là ngày 26 tháng 12.","context":"Lịch lễ"},
+            {"en":"Shops offer big sales on Boxing Day.","vi":"Cửa hàng giảm giá lớn vào Ngày sau Noel.","context":"Mua sắm"},
+            {"en":"Football leagues play matches on Boxing Day.","vi":"Các giải bóng đá thi đấu vào Ngày sau Noel.","context":"Thể thao"}
           ]
         },
         {
@@ -1171,8 +1171,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"April Fools is a day for light jokes.","vi":"Cá tháng Tư là ngày dành cho những trò đùa nhẹ.","context":"Văn hóa"},
-            {"en":"My friend played a funny April Fools trick.","vi":"Bạn tôi bày một trò đùa vui vào mùng Một tháng Tư.","context":"Gặp bạn"},
-            {"en":"Do not believe strange news on April Fools.","vi":"Đừng tin những tin lạ vào mùng Một tháng Tư.","context":"Tin tức"}
+            {"en":"My friend played a funny April Fools trick.","vi":"Bạn tôi bày một trò đùa vui vào Cá tháng Tư.","context":"Gặp bạn"},
+            {"en":"Do not believe strange news on April Fools.","vi":"Đừng tin những tin lạ vào Cá tháng Tư.","context":"Tin tức"}
           ]
         },
         {
@@ -1183,9 +1183,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "☘️"
         ,
           examples: [
-            {"en":"St. Patrick's Day is on March seventeenth.","vi":"Ngày Thánh Patrick diễn ra vào ngày mười bảy tháng Ba.","context":"Thế giới"},
-            {"en":"People wear green clothes on St. Patrick's Day.","vi":"Mọi người mặc quần áo màu xanh lá vào dịp lễ Ireland này.","context":"Trang phục"},
-            {"en":"Ireland holds lively parades for St. Patrick's Day.","vi":"Ireland tổ chức diễu hành sôi động vào dịp lễ tháng Ba.","context":"Lễ hội"}
+            {"en":"St. Patrick's Day is on March 17.","vi":"Ngày Thánh Patrick vào ngày 17 tháng 3.","context":"Thế giới"},
+            {"en":"People wear green clothes on St. Patrick's Day.","vi":"Mọi người mặc quần áo màu xanh lá vào Ngày Thánh Patrick.","context":"Trang phục"},
+            {"en":"Ireland holds lively parades for St. Patrick's Day.","vi":"Ireland tổ chức diễu hành sôi động vào Ngày Thánh Patrick.","context":"Lễ hội"}
           ]
         },
         {
@@ -1196,9 +1196,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌍"
         ,
           examples: [
-            {"en":"Earth Day is on April twenty-second.","vi":"Ngày Trái đất diễn ra vào ngày hai mươi hai tháng Tư.","context":"Lịch lễ"},
-            {"en":"Our class planted ten trees for Earth Day.","vi":"Lớp chúng tôi trồng mười cây xanh nhân dịp bảo vệ môi trường.","context":"Ở trường"},
-            {"en":"Neighbors picked up park trash on Earth Day.","vi":"Hàng xóm nhặt rác công viên nhân dịp bảo vệ hành tinh.","context":"Cộng đồng"}
+            {"en":"Earth Day is on April 22.","vi":"Ngày Trái đất vào ngày 22 tháng 4.","context":"Lịch lễ"},
+            {"en":"Our class planted ten trees for Earth Day.","vi":"Lớp chúng tôi trồng mười cây xanh vào Ngày Trái đất.","context":"Ở trường"},
+            {"en":"Neighbors picked up park trash on Earth Day.","vi":"Hàng xóm nhặt rác công viên vào Ngày Trái đất.","context":"Cộng đồng"}
           ]
         },
         {
@@ -1547,9 +1547,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📅"
         ,
           examples: [
-            {"en":"Advent begins four Sundays before Christmas.","vi":"Mùa Vọng bắt đầu bốn tuần trước Giáng sinh.","context":"Lịch lễ"},
-            {"en":"Kids open one paper window daily in Advent.","vi":"Trẻ em mở một ô lịch giấy mỗi ngày trong mùa lễ chờ Noel.","context":"Trẻ em"},
-            {"en":"Churches light four candles during Advent.","vi":"Nhà thờ thắp bốn cây nến trong bốn tuần trước Noel.","context":"Nhà thờ"}
+            {"en":"Advent begins four Sundays before Christmas.","vi":"Mùa Vọng bắt đầu bốn Chủ nhật trước Giáng sinh.","context":"Lịch lễ"},
+            {"en":"Kids open one calendar window daily in Advent.","vi":"Trẻ em mở một ô lịch mỗi ngày trong Mùa Vọng.","context":"Trẻ em"},
+            {"en":"Churches light four candles during Advent.","vi":"Nhà thờ thắp bốn cây nến trong Mùa Vọng.","context":"Nhà thờ"}
           ]
         },
         {
@@ -1755,9 +1755,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎉"
         ,
           examples: [
-            {"en":"New Year's Eve is on December thirty-first.","vi":"Đêm giao thừa dương lịch là ngày ba mươi mốt tháng Mười hai.","context":"Lịch lễ"},
-            {"en":"We eat a late dinner on New Year's Eve.","vi":"Chúng tôi ăn tối muộn vào đêm đón năm mới.","context":"Gia đình"},
-            {"en":"Downtown streets stay packed on New Year's Eve.","vi":"Phố trung tâm đông kín người vào tối đón năm mới.","context":"Thành phố"}
+            {"en":"New Year's Eve is on December 31.","vi":"Đêm giao thừa vào ngày 31 tháng 12.","context":"Lịch lễ"},
+            {"en":"We eat a late dinner on New Year's Eve.","vi":"Chúng tôi ăn tối muộn vào Đêm giao thừa.","context":"Gia đình"},
+            {"en":"Downtown streets stay busy on New Year's Eve.","vi":"Phố trung tâm đông đúc vào Đêm giao thừa.","context":"Thành phố"}
           ]
         },
         {
@@ -1768,9 +1768,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📅"
         ,
           examples: [
-            {"en":"New Year's Day is on January first.","vi":"Ngày đầu năm là mùng Một tháng Một.","context":"Lịch lễ"},
-            {"en":"Most shops open late on New Year's Day.","vi":"Hầu hết cửa hàng mở cửa muộn vào mùng Một đầu năm.","context":"Mua sắm"},
-            {"en":"Our family takes a walk on New Year's Day.","vi":"Gia đình chúng tôi đi dạo vào sáng mùng Một.","context":"Gia đình"}
+            {"en":"New Year's Day is on January 1.","vi":"Ngày đầu năm là ngày 1 tháng 1.","context":"Lịch lễ"},
+            {"en":"Most shops open late on New Year's Day.","vi":"Hầu hết cửa hàng mở cửa muộn vào Ngày đầu năm.","context":"Mua sắm"},
+            {"en":"Our family takes a walk on New Year's Day.","vi":"Gia đình chúng tôi đi dạo vào Ngày đầu năm.","context":"Gia đình"}
           ]
         },
         {
@@ -1781,9 +1781,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎄"
         ,
           examples: [
-            {"en":"Christmas Eve is the night of December twenty-fourth.","vi":"Đêm Giáng Sinh là tối hai mươi bốn tháng Mười hai.","context":"Lịch lễ"},
-            {"en":"Many families go to church on Christmas Eve.","vi":"Nhiều gia đình đi nhà thờ vào tối hai mươi bốn tháng Mười hai.","context":"Nhà thờ"},
-            {"en":"Kids hang their stockings on Christmas Eve.","vi":"Trẻ em treo tất Noel vào tối trước lễ.","context":"Ở nhà"}
+            {"en":"Christmas Eve is the night of December 24.","vi":"Đêm Giáng Sinh là tối ngày 24 tháng 12.","context":"Lịch lễ"},
+            {"en":"Many families go to church on Christmas Eve.","vi":"Nhiều gia đình đi nhà thờ vào Đêm Giáng Sinh.","context":"Nhà thờ"},
+            {"en":"Kids hang their stockings on Christmas Eve.","vi":"Trẻ em treo tất Noel vào Đêm Giáng Sinh.","context":"Ở nhà"}
           ]
         },
         {
@@ -1794,9 +1794,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🎁"
         ,
           examples: [
-            {"en":"Christmas Day is a quiet holiday for families.","vi":"Ngày Giáng Sinh là kỳ nghỉ yên bình của các gia đình.","context":"Gia đình"},
-            {"en":"They open gifts together on Christmas Day.","vi":"Họ mở quà cùng nhau vào ngày hai mươi lăm tháng Mười hai.","context":"Ở nhà"},
-            {"en":"Post offices close on Christmas Day.","vi":"Bưu điện đóng cửa vào ngày hai mươi lăm tháng Mười hai.","context":"Thế giới"}
+            {"en":"Christmas Day is a quiet holiday for families.","vi":"Ngày Giáng Sinh là ngày nghỉ yên bình của các gia đình.","context":"Gia đình"},
+            {"en":"They open gifts together on Christmas Day.","vi":"Họ mở quà cùng nhau vào Ngày Giáng Sinh.","context":"Ở nhà"},
+            {"en":"Post offices close on Christmas Day.","vi":"Bưu điện đóng cửa vào Ngày Giáng Sinh.","context":"Thế giới"}
           ]
         },
         {
@@ -1807,9 +1807,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Palm Sunday comes one week before Easter.","vi":"Chủ nhật Lễ Lá diễn ra một tuần trước Phục sinh.","context":"Lịch lễ"},
-            {"en":"People carry green branches on Palm Sunday.","vi":"Mọi người cầm cành lá xanh vào ngày lễ này.","context":"Nhà thờ"},
-            {"en":"Our church sang special songs on Palm Sunday.","vi":"Nhà thờ chúng tôi hát những bài riêng vào dịp lễ lá.","context":"Âm nhạc"}
+            {"en":"Palm Sunday comes one week before Easter.","vi":"Chủ nhật Lễ Lá diễn ra một tuần trước Lễ Phục sinh.","context":"Lịch lễ"},
+            {"en":"People carry green branches on Palm Sunday.","vi":"Mọi người cầm cành lá xanh vào Chủ nhật Lễ Lá.","context":"Nhà thờ"},
+            {"en":"Our church sang special songs on Palm Sunday.","vi":"Nhà thờ chúng tôi hát những bài riêng vào Chủ nhật Lễ Lá.","context":"Âm nhạc"}
           ]
         },
         {
@@ -1820,9 +1820,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🐰"
         ,
           examples: [
-            {"en":"Easter Monday is a holiday in many European countries.","vi":"Thứ Hai Phục sinh là ngày nghỉ ở nhiều nước châu Âu.","context":"Thế giới"},
-            {"en":"Families visit parks on Easter Monday.","vi":"Các gia đình đi công viên vào ngày thứ Hai sau Phục sinh.","context":"Công viên"},
-            {"en":"Schools stay closed on Easter Monday.","vi":"Trường học vẫn đóng cửa vào thứ Hai sau lễ Phục sinh.","context":"Ở trường"}
+            {"en":"Easter Monday is a holiday in many countries.","vi":"Thứ Hai Phục sinh là ngày nghỉ ở nhiều nước.","context":"Thế giới"},
+            {"en":"Families visit parks on Easter Monday.","vi":"Các gia đình đi công viên vào Thứ Hai Phục sinh.","context":"Công viên"},
+            {"en":"Schools stay closed on Easter Monday.","vi":"Trường học đóng cửa vào Thứ Hai Phục sinh.","context":"Ở trường"}
           ]
         },
         {
@@ -1833,9 +1833,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🛍️"
         ,
           examples: [
-            {"en":"Black Friday brings big discounts at many stores.","vi":"Ngày Black Friday mang lại giảm giá lớn ở nhiều cửa hàng.","context":"Mua sắm"},
-            {"en":"People line up early on Black Friday.","vi":"Mọi người xếp hàng sớm vào thứ Sáu giảm giá cuối tháng Mười một.","context":"Cửa hàng"},
-            {"en":"I bought winter shoes during Black Friday.","vi":"Tôi mua giày mùa đông trong đợt giảm giá cuối tháng Mười một.","context":"Quần áo"}
+            {"en":"Black Friday brings big discounts at many stores.","vi":"Ngày Black Friday có giảm giá lớn ở nhiều cửa hàng.","context":"Mua sắm"},
+            {"en":"People line up early on Black Friday.","vi":"Mọi người xếp hàng sớm vào Ngày Black Friday.","context":"Cửa hàng"},
+            {"en":"I bought winter shoes on Black Friday.","vi":"Tôi mua giày mùa đông vào Ngày Black Friday.","context":"Quần áo"}
           ]
         },
         {
@@ -1847,8 +1847,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Cyber Monday focuses on online shopping deals.","vi":"Cyber Monday tập trung vào khuyến mãi mua sắm trực tuyến.","context":"Mua sắm"},
-            {"en":"He ordered a new keyboard on Cyber Monday.","vi":"Anh ấy đặt mua bàn phím mới vào thứ Hai giảm giá trực tuyến.","context":"Công nghệ"},
-            {"en":"Delivery drivers stay busy after Cyber Monday.","vi":"Người giao hàng bận rộn sau ngày thứ Hai giảm giá trực tuyến.","context":"Giao hàng"}
+            {"en":"He ordered a new keyboard on Cyber Monday.","vi":"Anh ấy đặt mua bàn phím mới vào Cyber Monday.","context":"Công nghệ"},
+            {"en":"Delivery drivers stay busy after Cyber Monday.","vi":"Người giao hàng bận rộn sau Cyber Monday.","context":"Giao hàng"}
           ]
         },
         {
@@ -1860,8 +1860,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Giving Tuesday encourages people to help others.","vi":"Ngày cho đi khuyến khích mọi người giúp đỡ người khác.","context":"Cộng đồng"},
-            {"en":"Our school collected warm coats for Giving Tuesday.","vi":"Trường chúng tôi quyên góp áo ấm cho ngày thiện nguyện thứ Ba.","context":"Ở trường"},
-            {"en":"She donated books to a library on Giving Tuesday.","vi":"Cô ấy tặng sách cho thư viện vào ngày thiện nguyện.","context":"Thư viện"}
+            {"en":"Our school collected warm coats for Giving Tuesday.","vi":"Trường chúng tôi quyên góp áo ấm nhân Ngày cho đi.","context":"Ở trường"},
+            {"en":"She donated books to a library on Giving Tuesday.","vi":"Cô ấy tặng sách cho thư viện vào Ngày cho đi.","context":"Thư viện"}
           ]
         },
         {
@@ -1885,9 +1885,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🇺🇸"
         ,
           examples: [
-            {"en":"Presidents Day is an American holiday in February.","vi":"Ngày Tổng thống là ngày lễ ở Mỹ vào tháng Hai.","context":"Thế giới"},
-            {"en":"Government offices close on Presidents Day.","vi":"Cơ quan nhà nước đóng cửa vào dịp lễ tháng Hai ở Mỹ.","context":"Lịch lễ"},
-            {"en":"Students learn about past leaders before Presidents Day.","vi":"Học sinh học về các lãnh đạo cũ trước dịp lễ này.","context":"Ở trường"}
+            {"en":"Presidents Day is an American holiday in February.","vi":"Ngày Tổng thống là ngày lễ ở Mỹ vào tháng 2.","context":"Thế giới"},
+            {"en":"Government offices close on Presidents Day.","vi":"Cơ quan nhà nước đóng cửa vào Ngày Tổng thống.","context":"Lịch lễ"},
+            {"en":"Students learn about past leaders before Presidents Day.","vi":"Học sinh học về các lãnh đạo cũ trước Ngày Tổng thống.","context":"Ở trường"}
           ]
         },
         {
@@ -1898,22 +1898,22 @@ export const HOLIDAYS_TOPIC = {
           illustration: "⛵"
         ,
           examples: [
-            {"en":"Columbus Day falls on the second Monday of October.","vi":"Ngày Columbus rơi vào thứ Hai thứ hai của tháng Mười.","context":"Lịch lễ"},
-            {"en":"Some cities hold parades on Columbus Day.","vi":"Một số thành phố tổ chức diễu hành vào ngày lễ tháng Mười này.","context":"Thế giới"},
-            {"en":"Banks close in many states on Columbus Day.","vi":"Ngân hàng đóng cửa ở nhiều bang vào dịp lễ này.","context":"Đi làm"}
+            {"en":"Columbus Day falls on the second Monday of October.","vi":"Ngày Columbus rơi vào thứ Hai thứ hai của tháng 10.","context":"Lịch lễ"},
+            {"en":"Some cities hold parades on Columbus Day.","vi":"Một số thành phố tổ chức diễu hành vào Ngày Columbus.","context":"Thế giới"},
+            {"en":"Banks close in many states on Columbus Day.","vi":"Ngân hàng đóng cửa ở nhiều bang vào Ngày Columbus.","context":"Đi làm"}
           ]
         },
         {
           word: "Groundhog Day",
           phonetic: "/ˈɡraʊndhɒɡ deɪ/",
-          meaning: "Ngày Con Mặt Trời",
+          meaning: "Ngày Chuột chũi",
           example: "Groundhog Day prediction.",
           illustration: "🐿️"
         ,
           examples: [
-            {"en":"Groundhog Day is on February second.","vi":"Ngày Con Mặt Trời diễn ra vào mùng Hai tháng Hai.","context":"Thế giới"},
-            {"en":"People watch a small animal on Groundhog Day.","vi":"Mọi người xem một con vật nhỏ đoán thời tiết vào mùng Hai tháng Hai.","context":"Văn hóa"},
-            {"en":"The news reports winter weather on Groundhog Day.","vi":"Bản tin đưa dự báo mùa đông vào dịp mùng Hai tháng Hai.","context":"Thời tiết"}
+            {"en":"Groundhog Day is on February 2.","vi":"Ngày Chuột chũi vào ngày 2 tháng 2.","context":"Thế giới"},
+            {"en":"People watch a groundhog come out on Groundhog Day.","vi":"Mọi người xem chuột chũi chui ra vào Ngày Chuột chũi.","context":"Văn hóa"},
+            {"en":"The news reports winter weather on Groundhog Day.","vi":"Bản tin đưa dự báo mùa đông vào Ngày Chuột chũi.","context":"Thời tiết"}
           ]
         },
         {
@@ -1924,9 +1924,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🤡"
         ,
           examples: [
-            {"en":"April Fools' Day falls on April first.","vi":"Cá Tháng Tư rơi vào mùng Một tháng Tư.","context":"Lịch lễ"},
-            {"en":"Classmates told harmless jokes on April Fools' Day.","vi":"Bạn cùng lớp kể chuyện đùa vô hại vào ngày nói dối.","context":"Ở lớp"},
-            {"en":"Check the date before believing news on April Fools' Day.","vi":"Xem lại ngày trước khi tin tin lạ vào mùng Một tháng Tư.","context":"Tin tức"}
+            {"en":"April Fools' Day is on April 1.","vi":"Cá Tháng Tư vào ngày 1 tháng 4.","context":"Lịch lễ"},
+            {"en":"Classmates told harmless jokes on April Fools' Day.","vi":"Bạn cùng lớp kể chuyện đùa vô hại vào Cá Tháng Tư.","context":"Ở lớp"},
+            {"en":"Check the date before believing news on April Fools' Day.","vi":"Xem lại ngày trước khi tin tin lạ vào Cá Tháng Tư.","context":"Tin tức"}
           ]
         },
         {
@@ -1938,8 +1938,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Arbor Day is a day for planting trees.","vi":"Ngày Trồng Cây là ngày dành cho việc trồng cây xanh.","context":"Môi trường"},
-            {"en":"Students planted young trees for Arbor Day.","vi":"Học sinh trồng cây non nhân dịp trồng cây mùa xuân.","context":"Ở trường"},
-            {"en":"Our town park got twenty new trees on Arbor Day.","vi":"Công viên thị trấn có thêm hai mươi cây mới vào dịp trồng cây.","context":"Công viên"}
+            {"en":"Students planted young trees for Arbor Day.","vi":"Học sinh trồng cây non nhân Ngày Trồng Cây.","context":"Ở trường"},
+            {"en":"Our town park got twenty new trees on Arbor Day.","vi":"Công viên thị trấn có thêm hai mươi cây mới vào Ngày Trồng Cây.","context":"Công viên"}
           ]
         },
         {
@@ -1950,9 +1950,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "📚"
         ,
           examples: [
-            {"en":"World Book Day celebrates reading on April twenty-third.","vi":"Ngày Sách Thế giới tôn vinh việc đọc vào hai mươi ba tháng Tư.","context":"Đọc sách"},
-            {"en":"Our school held a book swap for World Book Day.","vi":"Trường chúng tôi tổ chức đổi sách nhân dịp lễ hội sách.","context":"Ở trường"},
-            {"en":"Bookshops offer discounts during World Book Day.","vi":"Hiệu sách giảm giá trong dịp tôn vinh sách.","context":"Nhà sách"}
+            {"en":"World Book Day is on April 23.","vi":"Ngày Sách Thế giới vào ngày 23 tháng 4.","context":"Đọc sách"},
+            {"en":"Our school held a book swap on World Book Day.","vi":"Trường chúng tôi tổ chức đổi sách vào Ngày Sách Thế giới.","context":"Ở trường"},
+            {"en":"Bookshops offer discounts on World Book Day.","vi":"Hiệu sách giảm giá vào Ngày Sách Thế giới.","context":"Nhà sách"}
           ]
         },
         {
@@ -1963,9 +1963,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🏥"
         ,
           examples: [
-            {"en":"World Health Day is on April seventh.","vi":"Ngày Sức khỏe Thế giới diễn ra vào mùng Bảy tháng Tư.","context":"Sức khỏe"},
-            {"en":"Clinics offer free checkups on World Health Day.","vi":"Phòng khám khám miễn phí vào dịp mùng Bảy tháng Tư.","context":"Y tế"},
-            {"en":"Our class talked about clean water for World Health Day.","vi":"Lớp chúng tôi nói về nước sạch nhân dịp mùng Bảy tháng Tư.","context":"Ở lớp"}
+            {"en":"World Health Day is on April 7.","vi":"Ngày Sức khỏe Thế giới vào ngày 7 tháng 4.","context":"Sức khỏe"},
+            {"en":"Clinics offer free checkups on World Health Day.","vi":"Phòng khám khám miễn phí vào Ngày Sức khỏe Thế giới.","context":"Y tế"},
+            {"en":"Our class talked about clean water on World Health Day.","vi":"Lớp chúng tôi nói về nước sạch vào Ngày Sức khỏe Thế giới.","context":"Ở lớp"}
           ]
         },
         {
@@ -1976,9 +1976,9 @@ export const HOLIDAYS_TOPIC = {
           illustration: "🌐"
         ,
           examples: [
-            {"en":"UN Day is celebrated on October twenty-fourth.","vi":"Ngày Liên Hợp Quốc được kỷ niệm vào hai mươi bốn tháng Mười.","context":"Thế giới"},
-            {"en":"Students drew world flags for UN Day.","vi":"Học sinh vẽ cờ các nước nhân dịp hai mươi bốn tháng Mười.","context":"Ở trường"},
-            {"en":"The event promoted peace on UN Day.","vi":"Sự kiện đề cao hòa bình vào dịp hai mươi bốn tháng Mười.","context":"Sự kiện"}
+            {"en":"UN Day is on October 24.","vi":"Ngày Liên Hợp Quốc vào ngày 24 tháng 10.","context":"Thế giới"},
+            {"en":"Students drew world flags for UN Day.","vi":"Học sinh vẽ cờ các nước nhân Ngày Liên Hợp Quốc.","context":"Ở trường"},
+            {"en":"The event promoted peace on UN Day.","vi":"Sự kiện đề cao hòa bình vào Ngày Liên Hợp Quốc.","context":"Sự kiện"}
           ]
         },
         {
@@ -2016,8 +2016,8 @@ export const HOLIDAYS_TOPIC = {
         ,
           examples: [
             {"en":"Please RSVP by Friday so we know how many come.","vi":"Xin vui lòng trả lời trước thứ Sáu để chúng tôi biết số người dự.","context":"Tiệc tùng"},
-            {"en":"Her phone number is next to RSVP on the card.","vi":"Số điện thoại cô ấy ghi cạnh mục xác nhận dự tiệc trên thiệp.","context":"Thiệp mời"},
-            {"en":"I sent an RSVP right after getting the invite.","vi":"Tôi gửi phản hồi dự tiệc ngay sau khi nhận thiệp mời.","context":"Lịch sự"}
+            {"en":"Her phone number is next to RSVP on the card.","vi":"Số điện thoại của cô ấy ghi cạnh chữ RSVP trên thiệp.","context":"Thiệp mời"},
+            {"en":"I sent an RSVP right after getting the invite.","vi":"Tôi trả lời RSVP ngay sau khi nhận thiệp mời.","context":"Lịch sự"}
           ]
         },
         {

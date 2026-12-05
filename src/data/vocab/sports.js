@@ -378,8 +378,8 @@ export const SPORTS_TOPIC = {
         ,
           examples: [
             {"en":"The ball rolled under the park bench.","vi":"Quả bóng lăn xuống dưới ghế đá công viên.","context":"Công viên"},
-            {"en":"Please pump air into this flat ball.","vi":"Xin bơm hơi vào quả bóng xẹp này.","context":"Ở nhà"},
-            {"en":"Keep your eyes on the ball.","vi":"Giữ mắt nhìn vào quả bóng.","context":"Sân tập"}
+            {"en":"Pump up this flat ball.","vi":"Bơm giúp quả bóng xẹp này.","context":"Ở nhà"},
+            {"en":"Keep your eyes on the ball.","vi":"Nhìn theo quả bóng.","context":"Sân tập"}
           ]
         },
         {
