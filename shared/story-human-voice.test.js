@@ -92,7 +92,7 @@ test('S22: Gặp từ không cùng một khuôn liệt kê', { todo: true }, () 
 // V2 — Câu tiếng Việt không viết hoa danh từ chung giữa câu ("một Gối mới")
 // Giai đoạn chuyển tiếp: chỉ kiểm các file đã viết lại. Thêm tên file vào đây khi file đó ĐẠT.
 // Khi đã làm xong toàn bộ kho: để mảng rỗng [] → kiểm tất cả.
-const DONE_FILES = ['human.js', 'sports.js', 'eating.js', 'holidays.js', 'transportation.js', 'drinking.js', 'house.js', 'love.js', 'animals.js', 'nature.js', 'countries.js', 'numbers.js'];
+const DONE_FILES = []; // 05/12/2026: cả 13 file đã viết lại → kiểm toàn kho
 
 test('V1–V2: câu ví dụ từ vựng không sinh theo khuôn (các file đã hoàn thành)', async () => {
   const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/vocab');
