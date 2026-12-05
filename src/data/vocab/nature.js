@@ -25,9 +25,9 @@ export const NATURE_TOPIC = {
           related: "sun, sunshine, sunburn, sunscreen"
         ,
           examples: [
-            {"en":"It is a sunny day today.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sunny during our hike.","vi":"Chúng tôi đã ngắm Nắng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sunny looks beautiful at sunset.","vi":"Nắng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"It's sunny today, so wear a hat.","vi":"Hôm nay trời nắng, nhớ đội mũ.","context":"Thời tiết"},
+            {"en":"We dried the clothes on a sunny afternoon.","vi":"Chúng tôi phơi quần áo vào một buổi chiều nắng.","context":"Ở nhà"},
+            {"en":"Nha Trang is sunny most of the year.","vi":"Nha Trang nắng gần như quanh năm.","context":"Du lịch"}
           ]
         },
         {
@@ -40,9 +40,9 @@ export const NATURE_TOPIC = {
           related: "rain, rainfall, raincoat, rainstorm"
         ,
           examples: [
-            {"en":"Take an umbrella, it is rainy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the rainy during our hike.","vi":"Chúng tôi đã ngắm Mưa khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The rainy looks beautiful at sunset.","vi":"Mưa trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The rainy season starts in May in the south.","vi":"Mùa mưa ở miền Nam bắt đầu vào tháng Năm.","context":"Khí hậu"},
+            {"en":"On rainy days, we play board games inside.","vi":"Những ngày mưa, chúng tôi chơi cờ trong nhà.","context":"Gia đình"},
+            {"en":"Bring a raincoat on a rainy morning.","vi":"Mang theo áo mưa vào buổi sáng mưa.","context":"Đi học"}
           ]
         },
         {
@@ -54,9 +54,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Cloud + y → nhiều mây ☁️"
         ,
           examples: [
-            {"en":"The sky is cloudy today.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the cloudy during our hike.","vi":"Chúng tôi đã ngắm Nhiều mây khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The cloudy looks beautiful at sunset.","vi":"Nhiều mây trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"It is cloudy, but it may not rain.","vi":"Trời nhiều mây nhưng có thể không mưa.","context":"Thời tiết"},
+            {"en":"We couldn't see the moon on that cloudy night.","vi":"Đêm đó trời nhiều mây nên không thấy trăng.","context":"Buổi tối"},
+            {"en":"Cloudy weather is good for a long walk.","vi":"Trời nhiều mây rất hợp để đi bộ đường dài.","context":"Thể thao"}
           ]
         },
         {
@@ -68,9 +68,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Wind + y → nhiều gió 💨"
         ,
           examples: [
-            {"en":"It is too windy to fly a kite.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the windy during our hike.","vi":"Chúng tôi đã ngắm Nhiều gió khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The windy looks beautiful at sunset.","vi":"Nhiều gió trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"It's too windy to fly the drone.","vi":"Gió to quá, không bay flycam được.","context":"Ngoài trời"},
+            {"en":"The beach was windy, so we left early.","vi":"Bãi biển nhiều gió nên chúng tôi về sớm.","context":"Bãi biển"},
+            {"en":"Windy days are great for flying kites.","vi":"Ngày nhiều gió rất hợp để thả diều.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -82,9 +82,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Snow + y → có tuyết ❄️"
         ,
           examples: [
-            {"en":"The mountain is snowy in winter.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the snowy during our hike.","vi":"Chúng tôi đã ngắm Có tuyết khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The snowy looks beautiful at sunset.","vi":"Có tuyết trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Sa Pa sometimes has snowy days in winter.","vi":"Sa Pa đôi khi có tuyết vào mùa đông.","context":"Du lịch"},
+            {"en":"The snowy road was closed for safety.","vi":"Con đường đầy tuyết bị đóng để đảm bảo an toàn.","context":"Giao thông"},
+            {"en":"Kids built a snowman on a snowy morning.","vi":"Bọn trẻ đắp người tuyết vào một sáng có tuyết.","context":"Mùa đông"}
           ]
         },
         {
@@ -96,9 +96,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Storm + y → có bão ⛈️"
         ,
           examples: [
-            {"en":"The weather is stormy tonight.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the stormy during our hike.","vi":"Chúng tôi đã ngắm Có bão khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The stormy looks beautiful at sunset.","vi":"Có bão trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Fishing boats stay home in stormy weather.","vi":"Thuyền đánh cá nằm bờ khi thời tiết có bão.","context":"Làng chài"},
+            {"en":"It was a dark and stormy night.","vi":"Đó là một đêm tối trời và giông bão.","context":"Đọc sách"},
+            {"en":"The sea looks gray on stormy days.","vi":"Biển trông xám xịt vào những ngày bão.","context":"Biển cả"}
           ]
         },
         {
@@ -110,9 +110,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Fog + gy → có sương mù 🌫️"
         ,
           examples: [
-            {"en":"It is foggy in the morning.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the foggy during our hike.","vi":"Chúng tôi đã ngắm Sương mù khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The foggy looks beautiful at sunset.","vi":"Sương mù trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Drive slowly on foggy mornings.","vi":"Lái xe chậm vào những buổi sáng sương mù.","context":"An toàn"},
+            {"en":"Da Lat is often foggy in the early morning.","vi":"Đà Lạt thường có sương mù vào sáng sớm.","context":"Du lịch"},
+            {"en":"The mountain top was too foggy to see.","vi":"Đỉnh núi sương mù dày đặc, không nhìn thấy gì.","context":"Vùng núi"}
           ]
         },
         {
@@ -126,9 +126,9 @@ export const NATURE_TOPIC = {
           related: "thunderstorm, thunderbolt, thunderclap"
         ,
           examples: [
-            {"en":"I heard loud thunder last night.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the thunder during our hike.","vi":"Chúng tôi đã ngắm Sấm khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The thunder looks beautiful at sunset.","vi":"Sấm trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The dog hides under the bed during thunder.","vi":"Con chó trốn dưới gầm giường khi có sấm.","context":"Thú cưng"},
+            {"en":"We heard thunder far away.","vi":"Chúng tôi nghe tiếng sấm từ xa.","context":"Thời tiết"},
+            {"en":"Thunder woke the baby up.","vi":"Tiếng sấm làm em bé thức giấc.","context":"Ban đêm"}
           ]
         },
         {
@@ -141,9 +141,9 @@ export const NATURE_TOPIC = {
           related: "lightning bolt, lightning rod, lightning fast"
         ,
           examples: [
-            {"en":"Lightning flashed across the sky.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the lightning during our hike.","vi":"Chúng tôi đã ngắm Sét khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The lightning looks beautiful at sunset.","vi":"Sét trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Lightning lit up the whole sky.","vi":"Tia sét làm sáng rực cả bầu trời.","context":"Thời tiết"},
+            {"en":"Stay away from tall trees during lightning.","vi":"Tránh xa cây cao khi có sét.","context":"An toàn"},
+            {"en":"Lightning hit the old tower last night.","vi":"Đêm qua sét đánh trúng tòa tháp cũ.","context":"Tin tức"}
           ]
         },
         {
@@ -157,9 +157,9 @@ export const NATURE_TOPIC = {
           related: "7 colors: red, orange, yellow, green, blue, indigo, violet"
         ,
           examples: [
-            {"en":"A rainbow appeared after the rain.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the rainbow during our hike.","vi":"Chúng tôi đã ngắm Cầu vồng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The rainbow looks beautiful at sunset.","vi":"Cầu vồng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A rainbow appeared after the rain.","vi":"Cầu vồng xuất hiện sau cơn mưa.","context":"Thời tiết"},
+            {"en":"The kids painted a rainbow on the wall.","vi":"Bọn trẻ vẽ cầu vồng lên tường.","context":"Thủ công"},
+            {"en":"A rainbow has seven colors.","vi":"Cầu vồng có bảy màu.","context":"Khoa học"}
           ]
         },
         {
@@ -172,9 +172,9 @@ export const NATURE_TOPIC = {
           related: "flooding, floodgate, flooded, flash flood"
         ,
           examples: [
-            {"en":"The flood damaged many houses.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the flood during our hike.","vi":"Chúng tôi đã ngắm Lũ lụt khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The flood looks beautiful at sunset.","vi":"Lũ lụt trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The flood covered the rice fields.","vi":"Lũ lụt nhấn chìm cánh đồng lúa.","context":"Nông thôn"},
+            {"en":"Many families moved to higher ground during the flood.","vi":"Nhiều gia đình lên chỗ cao tránh lũ.","context":"Tin tức"},
+            {"en":"The Mekong flood season brings fish and soil.","vi":"Mùa nước nổi ở miền Tây mang về cá và phù sa.","context":"Văn hóa"}
           ]
         },
         {
@@ -187,9 +187,9 @@ export const NATURE_TOPIC = {
           related: "dry spell, water shortage"
         ,
           examples: [
-            {"en":"The drought lasted for months.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the drought during our hike.","vi":"Chúng tôi đã ngắm Hạn hán khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The drought looks beautiful at sunset.","vi":"Hạn hán trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The drought dried up the village well.","vi":"Hạn hán làm giếng làng cạn khô.","context":"Nông thôn"},
+            {"en":"Farmers lost their crops in the drought.","vi":"Nông dân mất mùa vì hạn hán.","context":"Nông nghiệp"},
+            {"en":"Save water during a drought.","vi":"Hãy tiết kiệm nước khi có hạn hán.","context":"Môi trường"}
           ]
         },
         {
@@ -201,9 +201,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Breeze → \"brít\" → gió nhẹ"
         ,
           examples: [
-            {"en":"A gentle breeze blew through the trees.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the breeze during our hike.","vi":"Chúng tôi đã ngắm Gió nhẹ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The breeze looks beautiful at sunset.","vi":"Gió nhẹ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A cool breeze came from the sea.","vi":"Một làn gió nhẹ mát rượi thổi từ biển vào.","context":"Bãi biển"},
+            {"en":"The curtains moved in the evening breeze.","vi":"Rèm cửa lay động trong làn gió chiều.","context":"Ở nhà"},
+            {"en":"We sat under the tree to enjoy the breeze.","vi":"Chúng tôi ngồi dưới gốc cây hóng gió.","context":"Nông thôn"}
           ]
         },
         {
@@ -215,9 +215,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Humid → \"hiu-mít\" → ẩm. Humidity = độ ẩm"
         ,
           examples: [
-            {"en":"The air is very humid in summer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the humid during our hike.","vi":"Chúng tôi đã ngắm Ẩm ướt khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The humid looks beautiful at sunset.","vi":"Ẩm ướt trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Saigon is hot and humid in April.","vi":"Sài Gòn nóng và ẩm vào tháng Tư.","context":"Khí hậu"},
+            {"en":"My hair gets frizzy in humid weather.","vi":"Tóc tôi xù lên khi trời ẩm.","context":"Ngoại hình"},
+            {"en":"Bread goes bad fast in humid air.","vi":"Bánh mì mau hỏng khi không khí ẩm.","context":"Nhà bếp"}
           ]
         }
       ]
@@ -238,9 +238,9 @@ export const NATURE_TOPIC = {
           related: "mountainous, mountaineer, mountain bike"
         ,
           examples: [
-            {"en":"We climbed the mountain.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the mountain during our hike.","vi":"Chúng tôi đã ngắm Núi khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The mountain looks beautiful at sunset.","vi":"Núi trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Fansipan is the highest mountain in Vietnam.","vi":"Fansipan là ngọn núi cao nhất Việt Nam.","context":"Địa lý"},
+            {"en":"We climbed the mountain in four hours.","vi":"Chúng tôi leo núi mất bốn tiếng.","context":"Leo núi"},
+            {"en":"The village sits at the foot of the mountain.","vi":"Ngôi làng nằm dưới chân núi.","context":"Nông thôn"}
           ]
         },
         {
@@ -253,9 +253,9 @@ export const NATURE_TOPIC = {
           related: "riverbank, riverside, river delta"
         ,
           examples: [
-            {"en":"The river flows to the sea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the river during our hike.","vi":"Chúng tôi đã ngắm Sông khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The river looks beautiful at sunset.","vi":"Sông trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The Mekong River flows through six countries.","vi":"Sông Mê Kông chảy qua sáu quốc gia.","context":"Địa lý"},
+            {"en":"Kids swim in the river in summer.","vi":"Trẻ con tắm sông vào mùa hè.","context":"Tuổi thơ"},
+            {"en":"We took a boat along the river.","vi":"Chúng tôi đi thuyền dọc dòng sông.","context":"Du lịch"}
           ]
         },
         {
@@ -268,9 +268,9 @@ export const NATURE_TOPIC = {
           related: "oceanic, Pacific Ocean, Atlantic Ocean"
         ,
           examples: [
-            {"en":"The Pacific is the largest ocean.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the ocean during our hike.","vi":"Chúng tôi đã ngắm Đại dương khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The ocean looks beautiful at sunset.","vi":"Đại dương trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The Pacific is the largest ocean.","vi":"Thái Bình Dương là đại dương lớn nhất.","context":"Địa lý"},
+            {"en":"Plastic is a big problem for the ocean.","vi":"Nhựa là vấn đề lớn đối với đại dương.","context":"Môi trường"},
+            {"en":"Whales live in the deep ocean.","vi":"Cá voi sống ở đại dương sâu thẳm.","context":"Khoa học"}
           ]
         },
         {
@@ -282,9 +282,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Lake → \"lây-k\" → hồ"
         ,
           examples: [
-            {"en":"We swam in the lake.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the lake during our hike.","vi":"Chúng tôi đã ngắm Hồ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The lake looks beautiful at sunset.","vi":"Hồ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Hoan Kiem Lake is in the heart of Hanoi.","vi":"Hồ Hoàn Kiếm nằm giữa lòng Hà Nội.","context":"Thành phố"},
+            {"en":"People jog around the lake every morning.","vi":"Mọi người chạy bộ quanh hồ mỗi sáng.","context":"Thể thao"},
+            {"en":"The lake is calm and clear today.","vi":"Hôm nay mặt hồ phẳng lặng và trong.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -297,9 +297,9 @@ export const NATURE_TOPIC = {
           related: "forestry, rainforest, deforestation"
         ,
           examples: [
-            {"en":"The forest is full of tall trees.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the forest during our hike.","vi":"Chúng tôi đã ngắm Rừng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The forest looks beautiful at sunset.","vi":"Rừng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Cuc Phuong is an old forest near Ninh Binh.","vi":"Cúc Phương là khu rừng nguyên sinh gần Ninh Bình.","context":"Du lịch"},
+            {"en":"Don't light fires in the forest.","vi":"Đừng đốt lửa trong rừng.","context":"An toàn"},
+            {"en":"Many animals live in the forest.","vi":"Nhiều loài vật sống trong rừng.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -311,9 +311,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Desert → \"đe-zớt\" → sa mạc (Dessert = tráng miệng, thêm 1 chữ s)"
         ,
           examples: [
-            {"en":"The desert is very hot and dry.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the desert during our hike.","vi":"Chúng tôi đã ngắm Sa mạc khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The desert looks beautiful at sunset.","vi":"Sa mạc trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"It hardly ever rains in the desert.","vi":"Ở sa mạc hầu như không bao giờ mưa.","context":"Khí hậu"},
+            {"en":"The Sahara is a huge desert in Africa.","vi":"Sahara là một sa mạc khổng lồ ở châu Phi.","context":"Địa lý"},
+            {"en":"Desert nights can be very cold.","vi":"Ban đêm ở sa mạc có thể rất lạnh.","context":"Khoa học"}
           ]
         },
         {
@@ -325,9 +325,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Island → \"ai-lần-đ\" → đảo (chữ s im lặng)"
         ,
           examples: [
-            {"en":"The island has beautiful beaches.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the island during our hike.","vi":"Chúng tôi đã ngắm Hòn đảo khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The island looks beautiful at sunset.","vi":"Hòn đảo trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Phu Quoc is Vietnam's biggest island.","vi":"Phú Quốc là hòn đảo lớn nhất Việt Nam.","context":"Địa lý"},
+            {"en":"We took a ferry to the island.","vi":"Chúng tôi đi phà ra đảo.","context":"Du lịch"},
+            {"en":"Fewer than a hundred people live on the island.","vi":"Chưa tới một trăm người sống trên hòn đảo đó.","context":"Làng chài"}
           ]
         },
         {
@@ -339,9 +339,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Water (nước) + Fall (rơi) → thác nước"
         ,
           examples: [
-            {"en":"The waterfall is spectacular.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the waterfall during our hike.","vi":"Chúng tôi đã ngắm Thác nước khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The waterfall looks beautiful at sunset.","vi":"Thác nước trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Ban Gioc is a famous waterfall in Cao Bang.","vi":"Bản Giốc là thác nước nổi tiếng ở Cao Bằng.","context":"Du lịch"},
+            {"en":"We swam in the pool below the waterfall.","vi":"Chúng tôi bơi ở hồ nước dưới chân thác.","context":"Dã ngoại"},
+            {"en":"You can hear the waterfall from the road.","vi":"Từ đường cái đã nghe tiếng thác nước.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -354,9 +354,9 @@ export const NATURE_TOPIC = {
           related: "caveman, cave painting, cave exploration"
         ,
           examples: [
-            {"en":"We explored a dark cave.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the cave during our hike.","vi":"Chúng tôi đã ngắm Hang động khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The cave looks beautiful at sunset.","vi":"Hang động trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Son Doong is the largest cave in the world.","vi":"Sơn Đoòng là hang động lớn nhất thế giới.","context":"Du lịch"},
+            {"en":"Bring a flashlight into the cave.","vi":"Mang theo đèn pin khi vào hang.","context":"An toàn"},
+            {"en":"Bats sleep inside the dark cave.","vi":"Dơi ngủ trong hang tối.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -369,9 +369,9 @@ export const NATURE_TOPIC = {
           related: "Silicon Valley, valley floor, river valley"
         ,
           examples: [
-            {"en":"The valley is green and peaceful.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the valley during our hike.","vi":"Chúng tôi đã ngắm Thung lũng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The valley looks beautiful at sunset.","vi":"Thung lũng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Rice terraces fill the green valley.","vi":"Ruộng bậc thang phủ kín thung lũng xanh.","context":"Vùng núi"},
+            {"en":"A small river runs through the valley.","vi":"Một dòng sông nhỏ chảy qua thung lũng.","context":"Thiên nhiên"},
+            {"en":"Fog covers the valley in the morning.","vi":"Sương mù phủ kín thung lũng vào buổi sáng.","context":"Buổi sáng"}
           ]
         },
         {
@@ -383,9 +383,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Beach → \"bít-ch\" → bãi biển 🏖️"
         ,
           examples: [
-            {"en":"We relaxed on the beach.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the beach during our hike.","vi":"Chúng tôi đã ngắm Bãi biển khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The beach looks beautiful at sunset.","vi":"Bãi biển trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We built sandcastles on the beach.","vi":"Chúng tôi xây lâu đài cát trên bãi biển.","context":"Du lịch"},
+            {"en":"My Khe is a famous beach in Da Nang.","vi":"Mỹ Khê là bãi biển nổi tiếng ở Đà Nẵng.","context":"Địa lý"},
+            {"en":"Please take your trash home from the beach.","vi":"Hãy mang rác về, đừng bỏ lại bãi biển.","context":"Môi trường"}
           ]
         },
         {
@@ -397,9 +397,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Hill → \"hin\" → đồi. Uphill = lên dốc"
         ,
           examples: [
-            {"en":"The house is on top of a hill.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the hill during our hike.","vi":"Chúng tôi đã ngắm Đồi khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The hill looks beautiful at sunset.","vi":"Đồi trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The school is on top of a small hill.","vi":"Ngôi trường nằm trên một ngọn đồi nhỏ.","context":"Ở trường"},
+            {"en":"Tea grows on the hills of Thai Nguyen.","vi":"Chè được trồng trên những ngọn đồi ở Thái Nguyên.","context":"Nông nghiệp"},
+            {"en":"We rode our bikes down the hill.","vi":"Chúng tôi đạp xe xuống dốc đồi.","context":"Dã ngoại"}
           ]
         },
         {
@@ -413,9 +413,9 @@ export const NATURE_TOPIC = {
           related: "volcanic, eruption, lava, magma"
         ,
           examples: [
-            {"en":"The volcano erupted last year.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the volcano during our hike.","vi":"Chúng tôi đã ngắm Núi lửa khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The volcano looks beautiful at sunset.","vi":"Núi lửa trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A volcano erupted in Indonesia last year.","vi":"Năm ngoái một ngọn núi lửa ở Indonesia phun trào.","context":"Tin tức"},
+            {"en":"Ly Son Island was made by a volcano.","vi":"Đảo Lý Sơn được hình thành từ núi lửa.","context":"Địa lý"},
+            {"en":"Hot lava flows out of a volcano.","vi":"Dung nham nóng chảy ra từ núi lửa.","context":"Khoa học"}
           ]
         },
         {
@@ -427,9 +427,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Cliff → \"clíp\" → vách đá"
         ,
           examples: [
-            {"en":"The cliff overlooks the ocean.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the cliff during our hike.","vi":"Chúng tôi đã ngắm Vách đá khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The cliff looks beautiful at sunset.","vi":"Vách đá trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Don't stand too close to the cliff edge.","vi":"Đừng đứng quá sát mép vách đá.","context":"An toàn"},
+            {"en":"Birds nest on the sea cliffs.","vi":"Chim làm tổ trên những vách đá ven biển.","context":"Thiên nhiên"},
+            {"en":"The temple was built on a high cliff.","vi":"Ngôi chùa được xây trên vách đá cao.","context":"Du lịch"}
           ]
         }
       ]
@@ -450,9 +450,9 @@ export const NATURE_TOPIC = {
           related: "treehouse, treetop, family tree, Christmas tree"
         ,
           examples: [
-            {"en":"The tree gives us shade.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the tree during our hike.","vi":"Chúng tôi đã ngắm Cây khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The tree looks beautiful at sunset.","vi":"Cây trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We planted a mango tree in the yard.","vi":"Chúng tôi trồng một cây xoài trong sân.","context":"Sân vườn"},
+            {"en":"The old banyan tree is two hundred years old.","vi":"Cây đa cổ thụ đã hai trăm năm tuổi.","context":"Nông thôn"},
+            {"en":"Kids like to climb trees.","vi":"Trẻ con thích leo cây.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -465,9 +465,9 @@ export const NATURE_TOPIC = {
           related: "flowering, flowerpot, sunflower, wildflower"
         ,
           examples: [
-            {"en":"She picked a beautiful flower.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the flower during our hike.","vi":"Chúng tôi đã ngắm Hoa khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The flower looks beautiful at sunset.","vi":"Hoa trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Peach flowers bloom in Hanoi at Tet.","vi":"Hoa đào nở ở Hà Nội vào dịp Tết.","context":"Ngày Tết"},
+            {"en":"Bees visit every flower in the garden.","vi":"Ong ghé từng bông hoa trong vườn.","context":"Sân vườn"},
+            {"en":"She picked a wild flower by the road.","vi":"Cô bé hái một bông hoa dại bên đường.","context":"Dã ngoại"}
           ]
         },
         {
@@ -479,9 +479,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Grass → \"grát\" → cỏ 🌿"
         ,
           examples: [
-            {"en":"The children play on the grass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the grass during our hike.","vi":"Chúng tôi đã ngắm Cỏ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The grass looks beautiful at sunset.","vi":"Cỏ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Please keep off the grass.","vi":"Vui lòng không giẫm lên cỏ.","context":"Công viên"},
+            {"en":"The cows eat grass all day.","vi":"Bò ăn cỏ cả ngày.","context":"Nông thôn"},
+            {"en":"Dad cuts the grass every two weeks.","vi":"Bố cắt cỏ hai tuần một lần.","context":"Sân vườn"}
           ]
         },
         {
@@ -494,9 +494,9 @@ export const NATURE_TOPIC = {
           related: "leaves (pl.), leafy, leaf blower, tea leaf"
         ,
           examples: [
-            {"en":"The leaf turns red in autumn.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the leaf during our hike.","vi":"Chúng tôi đã ngắm Lá khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The leaf looks beautiful at sunset.","vi":"Lá trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A yellow leaf fell on my book.","vi":"Một chiếc lá vàng rơi xuống cuốn sách của tôi.","context":"Mùa thu"},
+            {"en":"Banh chung is wrapped in dong leaves.","vi":"Bánh chưng được gói bằng lá dong.","context":"Ngày Tết"},
+            {"en":"The caterpillar ate the whole leaf.","vi":"Con sâu ăn hết cả chiếc lá.","context":"Sân vườn"}
           ]
         },
         {
@@ -508,9 +508,9 @@ export const NATURE_TOPIC = {
           memoryTip: "Root → \"rut\" → rễ cây. Root cause = nguyên nhân gốc"
         ,
           examples: [
-            {"en":"The roots grow deep into the soil.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the root during our hike.","vi":"Chúng tôi đã ngắm Rễ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The root looks beautiful at sunset.","vi":"Rễ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The roots of the tree broke the sidewalk.","vi":"Rễ cây làm nứt vỉa hè.","context":"Thành phố"},
+            {"en":"Plants drink water through their roots.","vi":"Cây hút nước qua rễ.","context":"Khoa học"},
+            {"en":"Pull the weed out by the root.","vi":"Nhổ cỏ dại cả rễ.","context":"Làm vườn"}
           ]
         },
         {
@@ -523,9 +523,9 @@ export const NATURE_TOPIC = {
           related: "tree branch, branch office, branching"
         ,
           examples: [
-            {"en":"A bird sat on the branch.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the branch during our hike.","vi":"Chúng tôi đã ngắm Cành khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The branch looks beautiful at sunset.","vi":"Cành trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A bird sat on the branch and sang.","vi":"Một con chim đậu trên cành và hót.","context":"Thiên nhiên"},
+            {"en":"The storm broke a big branch.","vi":"Cơn bão làm gãy một cành lớn.","context":"Thời tiết"},
+            {"en":"We hung lanterns on the branches.","vi":"Chúng tôi treo đèn lồng lên các cành cây.","context":"Lễ hội"}
           ]
         },
         {
@@ -538,9 +538,9 @@ export const NATURE_TOPIC = {
           related: "seedling, sunflower seed, seed money"
         ,
           examples: [
-            {"en":"Plant the seed in the soil.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the seed during our hike.","vi":"Chúng tôi đã ngắm Hạt giống khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The seed looks beautiful at sunset.","vi":"Hạt giống trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Plant the seeds after the first rain.","vi":"Gieo hạt sau cơn mưa đầu mùa.","context":"Nông nghiệp"},
+            {"en":"Watermelon seeds are fun to crack at Tet.","vi":"Cắn hạt dưa ngày Tết rất vui.","context":"Ngày Tết"},
+            {"en":"A small seed can grow into a big tree.","vi":"Một hạt giống nhỏ có thể thành cây lớn.","context":"Suy ngẫm"}
           ]
         },
         {
@@ -554,9 +554,9 @@ export const NATURE_TOPIC = {
           related: "rosebud, rosemary, rose garden, rose water"
         ,
           examples: [
-            {"en":"He gave her a red rose.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the rose during our hike.","vi":"Chúng tôi đã ngắm Hoa hồng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The rose looks beautiful at sunset.","vi":"Hoa hồng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The rose garden smells sweet in the morning.","vi":"Vườn hồng thơm ngát vào buổi sáng.","context":"Sân vườn"},
+            {"en":"Da Lat is famous for its roses.","vi":"Đà Lạt nổi tiếng với hoa hồng.","context":"Du lịch"},
+            {"en":"Cut the rose stems at an angle.","vi":"Cắt chéo cuống hoa hồng.","context":"Cắm hoa"}
           ]
         },
         {
@@ -570,9 +570,9 @@ export const NATURE_TOPIC = {
           related: "sunflower seed, sunflower oil"
         ,
           examples: [
-            {"en":"Sunflowers face the sun.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sunflower during our hike.","vi":"Chúng tôi đã ngắm Hoa hướng dương khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sunflower looks beautiful at sunset.","vi":"Hoa hướng dương trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Sunflowers turn to face the sun.","vi":"Hoa hướng dương quay về phía mặt trời.","context":"Khoa học"},
+            {"en":"We took photos in a sunflower field.","vi":"Chúng tôi chụp ảnh ở cánh đồng hoa hướng dương.","context":"Du lịch"},
+            {"en":"Sunflower seeds make a healthy snack.","vi":"Hạt hướng dương là món ăn vặt tốt cho sức khỏe.","context":"Ăn vặt"}
           ]
         },
         {
@@ -586,9 +586,9 @@ export const NATURE_TOPIC = {
           related: "bamboo shoot, bamboo forest, bamboo mat"
         ,
           examples: [
-            {"en":"Pandas eat bamboo leaves.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the bamboo during our hike.","vi":"Chúng tôi đã ngắm Tre khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The bamboo looks beautiful at sunset.","vi":"Tre trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Bamboo grows around every old village.","vi":"Tre mọc quanh mỗi ngôi làng cổ.","context":"Nông thôn"},
+            {"en":"Grandpa made a basket from bamboo.","vi":"Ông làm một chiếc giỏ bằng tre.","context":"Thủ công"},
+            {"en":"Bamboo can grow very fast.","vi":"Tre có thể mọc rất nhanh.","context":"Khoa học"}
           ]
         },
         {
@@ -602,9 +602,9 @@ export const NATURE_TOPIC = {
           related: "mushroom soup, mushroom sauce, shiitake mushroom"
         ,
           examples: [
-            {"en":"The mushroom grows in the forest.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the mushroom during our hike.","vi":"Chúng tôi đã ngắm Nấm khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The mushroom looks beautiful at sunset.","vi":"Nấm trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We found mushrooms after the rain.","vi":"Chúng tôi thấy nấm mọc sau cơn mưa.","context":"Rừng"},
+            {"en":"Don't eat wild mushrooms you don't know.","vi":"Đừng ăn nấm dại mà bạn không biết.","context":"An toàn"},
+            {"en":"Mom put mushrooms in the hot pot.","vi":"Mẹ cho nấm vào nồi lẩu.","context":"Nấu ăn"}
           ]
         },
         {
@@ -617,9 +617,9 @@ export const NATURE_TOPIC = {
           related: "cacti (pl.), cactus flower, desert cactus"
         ,
           examples: [
-            {"en":"The cactus survives in the desert.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the cactus during our hike.","vi":"Chúng tôi đã ngắm Xương rồng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The cactus looks beautiful at sunset.","vi":"Xương rồng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A cactus needs very little water.","vi":"Cây xương rồng cần rất ít nước.","context":"Làm vườn"},
+            {"en":"I keep a small cactus on my desk.","vi":"Tôi để một chậu xương rồng nhỏ trên bàn làm việc.","context":"Văn phòng"},
+            {"en":"Be careful, the cactus has sharp spines.","vi":"Cẩn thận, xương rồng có gai nhọn.","context":"An toàn"}
           ]
         }
       ]
@@ -638,9 +638,9 @@ export const NATURE_TOPIC = {
           illustration: "🌴"
         ,
           examples: [
-            {"en":"Amazon jungle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the jungle during our hike.","vi":"Chúng tôi đã ngắm Rừng rậm khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The jungle looks beautiful at sunset.","vi":"Rừng rậm trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The jungle was hot and full of sounds.","vi":"Khu rừng rậm nóng bức và đầy âm thanh.","context":"Thiên nhiên"},
+            {"en":"Tigers once lived in this jungle.","vi":"Hổ từng sống trong khu rừng rậm này.","context":"Lịch sử"},
+            {"en":"The explorers cut a path through the jungle.","vi":"Những nhà thám hiểm phát lối đi xuyên rừng rậm.","context":"Phiêu lưu"}
           ]
         },
         {
@@ -651,9 +651,9 @@ export const NATURE_TOPIC = {
           illustration: "🌳"
         ,
           examples: [
-            {"en":"Walk in the woods.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the woods during our hike.","vi":"Chúng tôi đã ngắm Rừng nhỏ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The woods looks beautiful at sunset.","vi":"Rừng nhỏ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We walked through the woods behind the house.","vi":"Chúng tôi đi bộ qua khu rừng nhỏ sau nhà.","context":"Đi dạo"},
+            {"en":"The kids built a hut in the woods.","vi":"Bọn trẻ dựng một túp lều trong rừng nhỏ.","context":"Tuổi thơ"},
+            {"en":"It gets dark early in the woods.","vi":"Trong rừng trời tối sớm.","context":"Cắm trại"}
           ]
         },
         {
@@ -664,9 +664,9 @@ export const NATURE_TOPIC = {
           illustration: "🏜️"
         ,
           examples: [
-            {"en":"Grand Canyon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the canyon during our hike.","vi":"Chúng tôi đã ngắm Hẻm núi khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The canyon looks beautiful at sunset.","vi":"Hẻm núi trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The Grand Canyon is in the United States.","vi":"Hẻm núi Grand Canyon ở Hoa Kỳ.","context":"Địa lý"},
+            {"en":"A river cut this canyon over millions of years.","vi":"Dòng sông khoét nên hẻm núi này qua hàng triệu năm.","context":"Khoa học"},
+            {"en":"Ma Pi Leng has a deep canyon.","vi":"Mã Pí Lèng có một hẻm núi sâu.","context":"Du lịch"}
           ]
         },
         {
@@ -677,9 +677,9 @@ export const NATURE_TOPIC = {
           illustration: "⛰️"
         ,
           examples: [
-            {"en":"Central plateau.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the plateau during our hike.","vi":"Chúng tôi đã ngắm Cao nguyên khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The plateau looks beautiful at sunset.","vi":"Cao nguyên trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Coffee grows well on the Central Highlands plateau.","vi":"Cà phê phát triển tốt trên cao nguyên Tây Nguyên.","context":"Nông nghiệp"},
+            {"en":"The Dong Van plateau is made of rock.","vi":"Cao nguyên Đồng Văn toàn là núi đá.","context":"Địa lý"},
+            {"en":"Nights on the plateau are cool.","vi":"Ban đêm trên cao nguyên rất mát.","context":"Khí hậu"}
           ]
         },
         {
@@ -690,9 +690,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Rocky coast.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the coast during our hike.","vi":"Chúng tôi đã ngắm Bờ biển khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The coast looks beautiful at sunset.","vi":"Bờ biển trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Vietnam has a very long coast.","vi":"Việt Nam có đường bờ biển rất dài.","context":"Địa lý"},
+            {"en":"We drove along the coast to Quy Nhon.","vi":"Chúng tôi lái xe dọc bờ biển tới Quy Nhơn.","context":"Du lịch"},
+            {"en":"Storms often hit the central coast.","vi":"Bão thường đổ bộ vào bờ biển miền Trung.","context":"Thời tiết"}
           ]
         },
         {
@@ -703,9 +703,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Lake shore.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the shore during our hike.","vi":"Chúng tôi đã ngắm Bờ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The shore looks beautiful at sunset.","vi":"Bờ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The boat slowly came to the shore.","vi":"Con thuyền từ từ cập bờ.","context":"Biển cả"},
+            {"en":"Shells washed up on the shore.","vi":"Vỏ sò dạt lên bờ.","context":"Bãi biển"},
+            {"en":"We walked along the lake shore.","vi":"Chúng tôi đi dạo dọc bờ hồ.","context":"Công viên"}
           ]
         },
         {
@@ -716,9 +716,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Deep blue sea.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sea during our hike.","vi":"Chúng tôi đã ngắm Biển khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sea looks beautiful at sunset.","vi":"Biển trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"My hometown is near the sea.","vi":"Quê tôi ở gần biển.","context":"Quê hương"},
+            {"en":"The sea is calm this morning.","vi":"Sáng nay biển lặng.","context":"Thời tiết"},
+            {"en":"Fishermen go to sea before dawn.","vi":"Ngư dân ra khơi trước bình minh.","context":"Làng chài"}
           ]
         },
         {
@@ -729,9 +729,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Halong Bay.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the bay during our hike.","vi":"Chúng tôi đã ngắm Vịnh khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The bay looks beautiful at sunset.","vi":"Vịnh trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Ha Long Bay has thousands of islands.","vi":"Vịnh Hạ Long có hàng nghìn hòn đảo.","context":"Du lịch"},
+            {"en":"Boats rest in the bay during storms.","vi":"Thuyền nằm trú trong vịnh khi có bão.","context":"Làng chài"},
+            {"en":"The hotel looks out over the bay.","vi":"Khách sạn nhìn ra vịnh.","context":"Khách sạn"}
           ]
         },
         {
@@ -742,9 +742,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Gulf of Mexico.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the gulf during our hike.","vi":"Chúng tôi đã ngắm Vịnh lớn khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The gulf looks beautiful at sunset.","vi":"Vịnh lớn trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The Gulf of Tonkin lies east of Hai Phong.","vi":"Vịnh Bắc Bộ nằm ở phía đông Hải Phòng.","context":"Địa lý"},
+            {"en":"Oil ships cross the gulf every day.","vi":"Tàu chở dầu băng qua vịnh lớn mỗi ngày.","context":"Kinh tế"},
+            {"en":"The gulf water is warm in summer.","vi":"Nước trong vịnh lớn ấm áp vào mùa hè.","context":"Biển cả"}
           ]
         },
         {
@@ -755,9 +755,9 @@ export const NATURE_TOPIC = {
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Fish pond.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the pond during our hike.","vi":"Chúng tôi đã ngắm Ao khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The pond looks beautiful at sunset.","vi":"Ao trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Ducks swim in the pond behind the house.","vi":"Vịt bơi trong ao sau nhà.","context":"Nông thôn"},
+            {"en":"Lotus flowers cover the pond in June.","vi":"Hoa sen phủ kín mặt ao vào tháng Sáu.","context":"Mùa hè"},
+            {"en":"Grandpa raises fish in his pond.","vi":"Ông nuôi cá trong ao.","context":"Nông thôn"}
           ]
         },
         {
@@ -768,9 +768,9 @@ export const NATURE_TOPIC = {
           illustration: "💧"
         ,
           examples: [
-            {"en":"Bubbling stream.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the stream during our hike.","vi":"Chúng tôi đã ngắm Suối khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The stream looks beautiful at sunset.","vi":"Suối trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We washed our hands in the cool stream.","vi":"Chúng tôi rửa tay dưới dòng suối mát.","context":"Dã ngoại"},
+            {"en":"A stream runs beside the village.","vi":"Một con suối chảy bên cạnh làng.","context":"Vùng núi"},
+            {"en":"Fish swim against the stream.","vi":"Cá bơi ngược dòng suối.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -781,9 +781,9 @@ export const NATURE_TOPIC = {
           illustration: "💦"
         ,
           examples: [
-            {"en":"Mountain creek.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the creek during our hike.","vi":"Chúng tôi đã ngắm Suối nhỏ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The creek looks beautiful at sunset.","vi":"Suối nhỏ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Kids caught small fish in the creek.","vi":"Bọn trẻ bắt cá nhỏ dưới con suối nhỏ.","context":"Tuổi thơ"},
+            {"en":"The creek is dry in summer.","vi":"Con suối nhỏ cạn nước vào mùa hè.","context":"Mùa khô"},
+            {"en":"We jumped over the creek on stones.","vi":"Chúng tôi nhảy qua suối nhỏ trên mấy hòn đá.","context":"Đi bộ đường dài"}
           ]
         },
         {
@@ -794,9 +794,9 @@ export const NATURE_TOPIC = {
           illustration: "♨️"
         ,
           examples: [
-            {"en":"Hot spring.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the spring during our hike.","vi":"Chúng tôi đã ngắm Suối nguồn / mùa xuân khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The spring looks beautiful at sunset.","vi":"Suối nguồn / mùa xuân trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Spring is the season of new leaves.","vi":"Mùa xuân là mùa của lộc non.","context":"Mùa"},
+            {"en":"Hot springs are popular in winter.","vi":"Suối nước nóng rất đông khách vào mùa đông.","context":"Du lịch"},
+            {"en":"The village gets water from a mountain spring.","vi":"Làng lấy nước từ một mạch suối trên núi.","context":"Vùng núi"}
           ]
         },
         {
@@ -807,9 +807,9 @@ export const NATURE_TOPIC = {
           illustration: "🏝️"
         ,
           examples: [
-            {"en":"Korean peninsula.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the peninsula during our hike.","vi":"Chúng tôi đã ngắm Bán đảo khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The peninsula looks beautiful at sunset.","vi":"Bán đảo trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Son Tra is a peninsula in Da Nang.","vi":"Sơn Trà là một bán đảo ở Đà Nẵng.","context":"Địa lý"},
+            {"en":"Italy is a long peninsula.","vi":"Nước Ý là một bán đảo dài.","context":"Địa lý"},
+            {"en":"We drove around the peninsula in one day.","vi":"Chúng tôi lái xe vòng quanh bán đảo trong một ngày.","context":"Du lịch"}
           ]
         },
         {
@@ -820,9 +820,9 @@ export const NATURE_TOPIC = {
           illustration: "🗺️"
         ,
           examples: [
-            {"en":"Cape Town.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the cape during our hike.","vi":"Chúng tôi đã ngắm Mũi đất khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The cape looks beautiful at sunset.","vi":"Mũi đất trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Ca Mau Cape is the southern tip of Vietnam.","vi":"Mũi Cà Mau là điểm cực nam của Việt Nam.","context":"Địa lý"},
+            {"en":"A lighthouse stands on the cape.","vi":"Một ngọn hải đăng đứng trên mũi đất.","context":"Biển cả"},
+            {"en":"Strong winds blow around the cape.","vi":"Gió mạnh thổi quanh mũi đất.","context":"Thời tiết"}
           ]
         },
         {
@@ -833,9 +833,9 @@ export const NATURE_TOPIC = {
           illustration: "🌾"
         ,
           examples: [
-            {"en":"Flower meadow.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the meadow during our hike.","vi":"Chúng tôi đã ngắm Đồng cỏ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The meadow looks beautiful at sunset.","vi":"Đồng cỏ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Horses ran across the green meadow.","vi":"Đàn ngựa chạy băng qua đồng cỏ xanh.","context":"Thiên nhiên"},
+            {"en":"We had a picnic in the meadow.","vi":"Chúng tôi đi dã ngoại ở đồng cỏ.","context":"Dã ngoại"},
+            {"en":"The meadow is full of wild flowers.","vi":"Đồng cỏ đầy hoa dại.","context":"Mùa xuân"}
           ]
         },
         {
@@ -846,9 +846,9 @@ export const NATURE_TOPIC = {
           illustration: "🌾"
         ,
           examples: [
-            {"en":"Rice field.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the field during our hike.","vi":"Chúng tôi đã ngắm Cánh đồng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The field looks beautiful at sunset.","vi":"Cánh đồng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Farmers work in the field all morning.","vi":"Nông dân làm việc ngoài đồng cả buổi sáng.","context":"Nông thôn"},
+            {"en":"The rice field turns gold before harvest.","vi":"Cánh đồng lúa chín vàng trước mùa gặt.","context":"Mùa gặt"},
+            {"en":"Kids fly kites in the open field.","vi":"Trẻ con thả diều trên cánh đồng rộng.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -859,9 +859,9 @@ export const NATURE_TOPIC = {
           illustration: "🌾"
         ,
           examples: [
-            {"en":"North American prairie.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the prairie during our hike.","vi":"Chúng tôi đã ngắm Thảo nguyên khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The prairie looks beautiful at sunset.","vi":"Thảo nguyên trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Buffalo once lived on the American prairie.","vi":"Bò rừng từng sống trên thảo nguyên nước Mỹ.","context":"Lịch sử"},
+            {"en":"The prairie stretches as far as you can see.","vi":"Thảo nguyên trải dài hút tầm mắt.","context":"Thiên nhiên"},
+            {"en":"Strong winds blow across the prairie.","vi":"Gió mạnh thổi ngang thảo nguyên.","context":"Thời tiết"}
           ]
         },
         {
@@ -872,9 +872,9 @@ export const NATURE_TOPIC = {
           illustration: "🦒"
         ,
           examples: [
-            {"en":"African savanna.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the savanna during our hike.","vi":"Chúng tôi đã ngắm Thảo nguyên nhiệt đới khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The savanna looks beautiful at sunset.","vi":"Thảo nguyên nhiệt đới trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Lions and zebras live on the savanna.","vi":"Sư tử và ngựa vằn sống trên thảo nguyên nhiệt đới.","context":"Thiên nhiên"},
+            {"en":"The savanna has a long dry season.","vi":"Thảo nguyên nhiệt đới có mùa khô kéo dài.","context":"Khí hậu"},
+            {"en":"We watched a film about the African savanna.","vi":"Chúng tôi xem phim về thảo nguyên châu Phi.","context":"Phim tài liệu"}
           ]
         },
         {
@@ -885,9 +885,9 @@ export const NATURE_TOPIC = {
           illustration: "🐊"
         ,
           examples: [
-            {"en":"Florida swamp.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the swamp during our hike.","vi":"Chúng tôi đã ngắm Đầm lầy khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The swamp looks beautiful at sunset.","vi":"Đầm lầy trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Crocodiles hide in the swamp.","vi":"Cá sấu ẩn mình trong đầm lầy.","context":"Thiên nhiên"},
+            {"en":"The swamp smells of mud and plants.","vi":"Đầm lầy có mùi bùn và cây cỏ.","context":"Khám phá"},
+            {"en":"U Minh forest grows on a swamp.","vi":"Rừng U Minh mọc trên vùng đầm lầy.","context":"Địa lý"}
           ]
         },
         {
@@ -898,9 +898,9 @@ export const NATURE_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Salt marsh.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the marsh during our hike.","vi":"Chúng tôi đã ngắm Đầm lầy ven biển khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The marsh looks beautiful at sunset.","vi":"Đầm lầy ven biển trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Many birds stop at the marsh in winter.","vi":"Nhiều loài chim dừng chân ở đầm lầy ven biển vào mùa đông.","context":"Thiên nhiên"},
+            {"en":"Tall reeds grow in the marsh.","vi":"Lau sậy mọc cao trong đầm lầy.","context":"Thiên nhiên"},
+            {"en":"The salt marsh floods at high tide.","vi":"Đầm lầy nước mặn ngập khi triều lên.","context":"Biển cả"}
           ]
         },
         {
@@ -911,9 +911,9 @@ export const NATURE_TOPIC = {
           illustration: "🧊"
         ,
           examples: [
-            {"en":"Arctic glacier.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the glacier during our hike.","vi":"Chúng tôi đã ngắm Sông băng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The glacier looks beautiful at sunset.","vi":"Sông băng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A glacier moves very slowly.","vi":"Sông băng di chuyển rất chậm.","context":"Khoa học"},
+            {"en":"Many glaciers are melting fast.","vi":"Nhiều sông băng đang tan nhanh.","context":"Môi trường"},
+            {"en":"We hiked to a glacier in New Zealand.","vi":"Chúng tôi leo bộ tới một sông băng ở New Zealand.","context":"Du lịch"}
           ]
         },
         {
@@ -924,9 +924,9 @@ export const NATURE_TOPIC = {
           illustration: "🧊"
         ,
           examples: [
-            {"en":"Giant iceberg.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the iceberg during our hike.","vi":"Chúng tôi đã ngắm Núi băng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The iceberg looks beautiful at sunset.","vi":"Núi băng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Most of an iceberg is under the water.","vi":"Phần lớn núi băng nằm dưới mặt nước.","context":"Khoa học"},
+            {"en":"The Titanic hit an iceberg.","vi":"Tàu Titanic đâm vào một núi băng.","context":"Lịch sử"},
+            {"en":"We saw a huge iceberg from the ship.","vi":"Chúng tôi thấy một núi băng khổng lồ từ trên tàu.","context":"Du lịch"}
           ]
         },
         {
@@ -937,9 +937,9 @@ export const NATURE_TOPIC = {
           illustration: "☀️"
         ,
           examples: [
-            {"en":"Warm sun.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sun during our hike.","vi":"Chúng tôi đã ngắm Mặt trời khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sun looks beautiful at sunset.","vi":"Mặt trời trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The sun rises in the east.","vi":"Mặt trời mọc ở phía đông.","context":"Khoa học"},
+            {"en":"Don't look straight at the sun.","vi":"Đừng nhìn thẳng vào mặt trời.","context":"An toàn"},
+            {"en":"Clothes dry fast in the sun.","vi":"Quần áo khô nhanh dưới nắng mặt trời.","context":"Ở nhà"}
           ]
         },
         {
@@ -950,9 +950,9 @@ export const NATURE_TOPIC = {
           illustration: "🌙"
         ,
           examples: [
-            {"en":"Full moon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the moon during our hike.","vi":"Chúng tôi đã ngắm Mặt trăng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The moon looks beautiful at sunset.","vi":"Mặt trăng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The moon is full at Mid-Autumn.","vi":"Trăng tròn vào dịp Trung thu.","context":"Lễ hội"},
+            {"en":"People first walked on the moon in 1969.","vi":"Con người lần đầu đặt chân lên mặt trăng năm 1969.","context":"Lịch sử"},
+            {"en":"The moon looks orange tonight.","vi":"Tối nay mặt trăng trông màu cam.","context":"Buổi tối"}
           ]
         },
         {
@@ -963,9 +963,9 @@ export const NATURE_TOPIC = {
           illustration: "⭐"
         ,
           examples: [
-            {"en":"Shining star.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the star during our hike.","vi":"Chúng tôi đã ngắm Ngôi sao khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The star looks beautiful at sunset.","vi":"Ngôi sao trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We counted stars on the roof.","vi":"Chúng tôi đếm sao trên sân thượng.","context":"Buổi tối"},
+            {"en":"You can see more stars in the countryside.","vi":"Ở quê có thể thấy nhiều sao hơn.","context":"Nông thôn"},
+            {"en":"The North Star helps sailors find their way.","vi":"Sao Bắc Cực giúp thủy thủ tìm đường.","context":"Khoa học"}
           ]
         },
         {
@@ -976,9 +976,9 @@ export const NATURE_TOPIC = {
           illustration: "☁️"
         ,
           examples: [
-            {"en":"Blue sky.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sky during our hike.","vi":"Chúng tôi đã ngắm Bầu trời khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sky looks beautiful at sunset.","vi":"Bầu trời trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The sky is clear and blue today.","vi":"Hôm nay bầu trời trong xanh.","context":"Thời tiết"},
+            {"en":"Fireworks filled the sky at New Year.","vi":"Pháo hoa rực sáng bầu trời đêm giao thừa.","context":"Lễ hội"},
+            {"en":"Birds fly high in the sky.","vi":"Chim bay cao trên bầu trời.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -989,9 +989,9 @@ export const NATURE_TOPIC = {
           illustration: "☁️"
         ,
           examples: [
-            {"en":"White cloud.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the cloud during our hike.","vi":"Chúng tôi đã ngắm Mây khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The cloud looks beautiful at sunset.","vi":"Mây trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"That cloud looks like a rabbit.","vi":"Đám mây kia trông giống con thỏ.","context":"Tuổi thơ"},
+            {"en":"Dark clouds mean rain is coming.","vi":"Mây đen kéo đến là sắp mưa.","context":"Thời tiết"},
+            {"en":"Our plane flew above the clouds.","vi":"Máy bay của chúng tôi bay trên tầng mây.","context":"Chuyến bay"}
           ]
         },
         {
@@ -1002,9 +1002,9 @@ export const NATURE_TOPIC = {
           illustration: "🌧️"
         ,
           examples: [
-            {"en":"Heavy rain.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the rain during our hike.","vi":"Chúng tôi đã ngắm Mưa khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The rain looks beautiful at sunset.","vi":"Mưa trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The rain stopped after an hour.","vi":"Cơn mưa tạnh sau một giờ.","context":"Thời tiết"},
+            {"en":"Farmers are waiting for rain.","vi":"Nông dân đang mong mưa.","context":"Nông nghiệp"},
+            {"en":"We ran home in the rain.","vi":"Chúng tôi chạy về nhà dưới mưa.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -1015,9 +1015,9 @@ export const NATURE_TOPIC = {
           illustration: "❄️"
         ,
           examples: [
-            {"en":"Fresh snow.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the snow during our hike.","vi":"Chúng tôi đã ngắm Tuyết khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The snow looks beautiful at sunset.","vi":"Tuyết trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"It rarely snows in Vietnam.","vi":"Ở Việt Nam hiếm khi có tuyết.","context":"Khí hậu"},
+            {"en":"The kids saw snow for the first time in Japan.","vi":"Bọn trẻ lần đầu thấy tuyết ở Nhật.","context":"Du lịch"},
+            {"en":"Snow covered the car in the night.","vi":"Tuyết phủ kín chiếc xe trong đêm.","context":"Mùa đông"}
           ]
         },
         {
@@ -1028,9 +1028,9 @@ export const NATURE_TOPIC = {
           illustration: "🌨️"
         ,
           examples: [
-            {"en":"Sudden hail.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the hail during our hike.","vi":"Chúng tôi đã ngắm Mưa đá khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The hail looks beautiful at sunset.","vi":"Mưa đá trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Hail broke the roof tiles last night.","vi":"Mưa đá làm vỡ ngói nhà tối qua.","context":"Thời tiết"},
+            {"en":"The hail was as big as marbles.","vi":"Hạt mưa đá to bằng viên bi.","context":"Tin tức"},
+            {"en":"Hail can damage young rice plants.","vi":"Mưa đá có thể làm hỏng lúa non.","context":"Nông nghiệp"}
           ]
         },
         {
@@ -1041,9 +1041,9 @@ export const NATURE_TOPIC = {
           illustration: "🌫️"
         ,
           examples: [
-            {"en":"Thick fog.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the fog during our hike.","vi":"Chúng tôi đã ngắm Sương mù khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The fog looks beautiful at sunset.","vi":"Sương mù trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The fog lifted around nine o'clock.","vi":"Sương mù tan vào khoảng chín giờ.","context":"Buổi sáng"},
+            {"en":"Thick fog delayed our flight.","vi":"Sương mù dày làm chuyến bay của chúng tôi bị hoãn.","context":"Sân bay"},
+            {"en":"Turn on your lights in the fog.","vi":"Bật đèn khi đi trong sương mù.","context":"Lái xe"}
           ]
         },
         {
@@ -1054,9 +1054,9 @@ export const NATURE_TOPIC = {
           illustration: "🌫️"
         ,
           examples: [
-            {"en":"Morning mist.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the mist during our hike.","vi":"Chúng tôi đã ngắm Sương mờ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The mist looks beautiful at sunset.","vi":"Sương mờ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Mist rose from the river at dawn.","vi":"Sương mờ bốc lên từ mặt sông lúc rạng sáng.","context":"Thiên nhiên"},
+            {"en":"The pagoda was hidden in the mist.","vi":"Ngôi chùa ẩn trong màn sương mờ.","context":"Du lịch"},
+            {"en":"A light mist covered the tea hills.","vi":"Một lớp sương mờ phủ lên đồi chè.","context":"Vùng núi"}
           ]
         },
         {
@@ -1067,9 +1067,9 @@ export const NATURE_TOPIC = {
           illustration: "💧"
         ,
           examples: [
-            {"en":"Morning dew.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the dew during our hike.","vi":"Chúng tôi đã ngắm Sương khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The dew looks beautiful at sunset.","vi":"Sương trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Dew covered the grass in the morning.","vi":"Sương đọng trên cỏ vào buổi sáng.","context":"Buổi sáng"},
+            {"en":"My shoes got wet from the dew.","vi":"Giày tôi bị ướt vì sương.","context":"Đi dạo"},
+            {"en":"Spider webs shine with dew.","vi":"Mạng nhện lấp lánh hạt sương.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1080,9 +1080,9 @@ export const NATURE_TOPIC = {
           illustration: "💨"
         ,
           examples: [
-            {"en":"Strong wind.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the wind during our hike.","vi":"Chúng tôi đã ngắm Gió khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The wind looks beautiful at sunset.","vi":"Gió trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The wind blew my hat away.","vi":"Gió thổi bay chiếc mũ của tôi.","context":"Ngoài trời"},
+            {"en":"The north wind brings cold air in winter.","vi":"Gió bấc mang không khí lạnh về vào mùa đông.","context":"Khí hậu"},
+            {"en":"Wind turbines turn on the coast of Bac Lieu.","vi":"Các tua-bin gió quay trên bờ biển Bạc Liêu.","context":"Năng lượng"}
           ]
         },
         {
@@ -1093,9 +1093,9 @@ export const NATURE_TOPIC = {
           illustration: "⛈️"
         ,
           examples: [
-            {"en":"Thunderstorm.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the storm during our hike.","vi":"Chúng tôi đã ngắm Bão khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The storm looks beautiful at sunset.","vi":"Bão trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Schools closed because of the storm.","vi":"Trường học đóng cửa vì bão.","context":"Tin tức"},
+            {"en":"The storm knocked down many trees.","vi":"Cơn bão quật đổ nhiều cây.","context":"Thời tiết"},
+            {"en":"We bought food before the storm came.","vi":"Chúng tôi mua thức ăn trước khi bão đến.","context":"Chuẩn bị"}
           ]
         },
         {
@@ -1106,9 +1106,9 @@ export const NATURE_TOPIC = {
           illustration: "🌅"
         ,
           examples: [
-            {"en":"Beautiful sunrise.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sunrise during our hike.","vi":"Chúng tôi đã ngắm Bình minh khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sunrise looks beautiful at sunset.","vi":"Bình minh trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We got up early to watch the sunrise.","vi":"Chúng tôi dậy sớm để ngắm bình minh.","context":"Du lịch"},
+            {"en":"The sunrise over the sea was beautiful.","vi":"Cảnh bình minh trên biển thật đẹp.","context":"Bãi biển"},
+            {"en":"Farmers start work at sunrise.","vi":"Nông dân bắt đầu làm việc lúc mặt trời mọc.","context":"Nông thôn"}
           ]
         },
         {
@@ -1119,9 +1119,9 @@ export const NATURE_TOPIC = {
           illustration: "🌇"
         ,
           examples: [
-            {"en":"Golden sunset.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sunset during our hike.","vi":"Chúng tôi đã ngắm Hoàng hôn khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sunset looks beautiful at sunset.","vi":"Hoàng hôn trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The sunset turned the river gold.","vi":"Hoàng hôn nhuộm vàng dòng sông.","context":"Thiên nhiên"},
+            {"en":"Let's meet at the café before sunset.","vi":"Mình gặp nhau ở quán cà phê trước hoàng hôn nhé.","context":"Hẹn gặp"},
+            {"en":"Tourists take photos of the sunset.","vi":"Du khách chụp ảnh hoàng hôn.","context":"Du lịch"}
           ]
         },
         {
@@ -1132,9 +1132,9 @@ export const NATURE_TOPIC = {
           illustration: "🌄"
         ,
           examples: [
-            {"en":"Break of dawn.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the dawn during our hike.","vi":"Chúng tôi đã ngắm Bình minh khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The dawn looks beautiful at sunset.","vi":"Bình minh trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The market opens at dawn.","vi":"Chợ mở cửa lúc rạng đông.","context":"Đi chợ"},
+            {"en":"Roosters crow before dawn.","vi":"Gà trống gáy trước rạng đông.","context":"Nông thôn"},
+            {"en":"The sky turns pink at dawn.","vi":"Bầu trời ửng hồng lúc rạng đông.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1145,9 +1145,9 @@ export const NATURE_TOPIC = {
           illustration: "🌆"
         ,
           examples: [
-            {"en":"At dusk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the dusk during our hike.","vi":"Chúng tôi đã ngắm Chạng vạng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The dusk looks beautiful at sunset.","vi":"Chạng vạng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Bats fly out at dusk.","vi":"Dơi bay ra lúc chạng vạng.","context":"Thiên nhiên"},
+            {"en":"Street lights come on at dusk.","vi":"Đèn đường bật lên lúc chạng vạng.","context":"Thành phố"},
+            {"en":"Come home before dusk.","vi":"Về nhà trước khi trời chạng vạng.","context":"Gia đình"}
           ]
         },
         {
@@ -1158,9 +1158,9 @@ export const NATURE_TOPIC = {
           illustration: "☀️"
         ,
           examples: [
-            {"en":"Sunny day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the day during our hike.","vi":"Chúng tôi đã ngắm Ban ngày khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The day looks beautiful at sunset.","vi":"Ban ngày trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"It was a hot day in July.","vi":"Đó là một ngày nóng nực tháng Bảy.","context":"Thời tiết"},
+            {"en":"Owls sleep during the day.","vi":"Cú ngủ vào ban ngày.","context":"Thiên nhiên"},
+            {"en":"Days are longer in summer.","vi":"Ban ngày dài hơn vào mùa hè.","context":"Khoa học"}
           ]
         },
         {
@@ -1171,9 +1171,9 @@ export const NATURE_TOPIC = {
           illustration: "🌙"
         ,
           examples: [
-            {"en":"Quiet night.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the night during our hike.","vi":"Chúng tôi đã ngắm Ban đêm khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The night looks beautiful at sunset.","vi":"Ban đêm trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The night market opens at six.","vi":"Chợ đêm mở cửa lúc sáu giờ.","context":"Mua sắm"},
+            {"en":"Crickets sing all night.","vi":"Dế kêu suốt đêm.","context":"Nông thôn"},
+            {"en":"Drive carefully at night.","vi":"Lái xe cẩn thận vào ban đêm.","context":"An toàn"}
           ]
         },
         {
@@ -1184,9 +1184,9 @@ export const NATURE_TOPIC = {
           illustration: "☀️"
         ,
           examples: [
-            {"en":"Hot summer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the summer during our hike.","vi":"Chúng tôi đã ngắm Mùa hè khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The summer looks beautiful at sunset.","vi":"Mùa hè trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Students have a long holiday in summer.","vi":"Học sinh được nghỉ dài vào mùa hè.","context":"Ở trường"},
+            {"en":"Lychees are sweet in early summer.","vi":"Vải thiều ngọt vào đầu mùa hè.","context":"Đi chợ"},
+            {"en":"Summer in Hue can be very hot.","vi":"Mùa hè ở Huế có thể rất nóng.","context":"Khí hậu"}
           ]
         },
         {
@@ -1197,9 +1197,9 @@ export const NATURE_TOPIC = {
           illustration: "🍂"
         ,
           examples: [
-            {"en":"Autumn leaves.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the autumn during our hike.","vi":"Chúng tôi đã ngắm Mùa thu khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The autumn looks beautiful at sunset.","vi":"Mùa thu trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Hanoi is most beautiful in autumn.","vi":"Hà Nội đẹp nhất vào mùa thu.","context":"Du lịch"},
+            {"en":"Leaves turn yellow in autumn.","vi":"Lá chuyển vàng vào mùa thu.","context":"Thiên nhiên"},
+            {"en":"The new school year starts in autumn.","vi":"Năm học mới bắt đầu vào mùa thu.","context":"Ở trường"}
           ]
         },
         {
@@ -1210,9 +1210,9 @@ export const NATURE_TOPIC = {
           illustration: "🍁"
         ,
           examples: [
-            {"en":"Fall colors.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the fall during our hike.","vi":"Chúng tôi đã ngắm Mùa thu (Mỹ) khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The fall looks beautiful at sunset.","vi":"Mùa thu (Mỹ) trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Americans call autumn \"fall\".","vi":"Người Mỹ gọi mùa thu là \"fall\".","context":"Ngôn ngữ"},
+            {"en":"The trees in Canada turn red in the fall.","vi":"Cây cối ở Canada chuyển đỏ vào mùa thu.","context":"Du lịch"},
+            {"en":"We plan to visit New York this fall.","vi":"Chúng tôi định đi New York vào mùa thu này.","context":"Kế hoạch"}
           ]
         },
         {
@@ -1223,9 +1223,9 @@ export const NATURE_TOPIC = {
           illustration: "❄️"
         ,
           examples: [
-            {"en":"Cold winter.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the winter during our hike.","vi":"Chúng tôi đã ngắm Mùa đông khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The winter looks beautiful at sunset.","vi":"Mùa đông trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Winter in the north is cold and wet.","vi":"Mùa đông miền Bắc lạnh và ẩm.","context":"Khí hậu"},
+            {"en":"Grandma knits scarves for winter.","vi":"Bà đan khăn cho mùa đông.","context":"Gia đình"},
+            {"en":"Bears sleep through the winter.","vi":"Gấu ngủ suốt mùa đông.","context":"Khoa học"}
           ]
         },
         {
@@ -1236,9 +1236,9 @@ export const NATURE_TOPIC = {
           illustration: "🌸"
         ,
           examples: [
-            {"en":"Four seasons.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the season during our hike.","vi":"Chúng tôi đã ngắm Mùa khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The season looks beautiful at sunset.","vi":"Mùa trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The south has two seasons: rainy and dry.","vi":"Miền Nam có hai mùa: mưa và khô.","context":"Khí hậu"},
+            {"en":"Which season do you like best?","vi":"Bạn thích mùa nào nhất?","context":"Trò chuyện"},
+            {"en":"Mango season starts in April.","vi":"Mùa xoài bắt đầu vào tháng Tư.","context":"Đi chợ"}
           ]
         },
         {
@@ -1249,9 +1249,9 @@ export const NATURE_TOPIC = {
           illustration: "☁️"
         ,
           examples: [
-            {"en":"Nice weather.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the weather during our hike.","vi":"Chúng tôi đã ngắm Thời tiết khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The weather looks beautiful at sunset.","vi":"Thời tiết trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Check the weather before you go hiking.","vi":"Xem thời tiết trước khi đi leo núi.","context":"Chuẩn bị"},
+            {"en":"The weather changed quickly in the afternoon.","vi":"Thời tiết thay đổi nhanh vào buổi chiều.","context":"Thời tiết"},
+            {"en":"What's the weather like in Da Lat now?","vi":"Bây giờ thời tiết Đà Lạt thế nào?","context":"Trò chuyện"}
           ]
         },
         {
@@ -1262,9 +1262,9 @@ export const NATURE_TOPIC = {
           illustration: "🌡️"
         ,
           examples: [
-            {"en":"Tropical climate.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the climate during our hike.","vi":"Chúng tôi đã ngắm Khí hậu khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The climate looks beautiful at sunset.","vi":"Khí hậu trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Vietnam has a tropical climate.","vi":"Việt Nam có khí hậu nhiệt đới.","context":"Địa lý"},
+            {"en":"Climate change makes storms stronger.","vi":"Biến đổi khí hậu làm bão mạnh hơn.","context":"Môi trường"},
+            {"en":"Coffee needs a cool climate.","vi":"Cà phê cần khí hậu mát mẻ.","context":"Nông nghiệp"}
           ]
         },
         {
@@ -1275,9 +1275,9 @@ export const NATURE_TOPIC = {
           illustration: "🌍"
         ,
           examples: [
-            {"en":"Protect the environment.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the environment during our hike.","vi":"Chúng tôi đã ngắm Môi trường khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The environment looks beautiful at sunset.","vi":"Môi trường trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Planting trees is good for the environment.","vi":"Trồng cây có lợi cho môi trường.","context":"Môi trường"},
+            {"en":"Our school has an environment club.","vi":"Trường tôi có câu lạc bộ môi trường.","context":"Ở trường"},
+            {"en":"Plastic bags harm the environment.","vi":"Túi nhựa gây hại cho môi trường.","context":"Mua sắm"}
           ]
         },
         {
@@ -1288,9 +1288,9 @@ export const NATURE_TOPIC = {
           illustration: "🌍"
         ,
           examples: [
-            {"en":"Planet Earth.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the earth during our hike.","vi":"Chúng tôi đã ngắm Trái đất khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The earth looks beautiful at sunset.","vi":"Trái đất trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The Earth goes around the sun.","vi":"Trái Đất quay quanh mặt trời.","context":"Khoa học"},
+            {"en":"Water covers most of the Earth.","vi":"Nước bao phủ phần lớn Trái Đất.","context":"Địa lý"},
+            {"en":"We only have one Earth.","vi":"Chúng ta chỉ có một Trái Đất.","context":"Môi trường"}
           ]
         },
         {
@@ -1301,9 +1301,9 @@ export const NATURE_TOPIC = {
           illustration: "🪐"
         ,
           examples: [
-            {"en":"Nine planets.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the planet during our hike.","vi":"Chúng tôi đã ngắm Hành tinh khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The planet looks beautiful at sunset.","vi":"Hành tinh trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Mars is called the red planet.","vi":"Sao Hỏa được gọi là hành tinh đỏ.","context":"Khoa học"},
+            {"en":"There are eight planets in our solar system.","vi":"Hệ Mặt Trời của chúng ta có tám hành tinh.","context":"Khoa học"},
+            {"en":"Let's keep our planet clean.","vi":"Hãy giữ hành tinh của chúng ta sạch sẽ.","context":"Môi trường"}
           ]
         },
         {
@@ -1314,9 +1314,9 @@ export const NATURE_TOPIC = {
           illustration: "🌌"
         ,
           examples: [
-            {"en":"Milky Way galaxy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the galaxy during our hike.","vi":"Chúng tôi đã ngắm Thiên hà khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The galaxy looks beautiful at sunset.","vi":"Thiên hà trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Our galaxy is called the Milky Way.","vi":"Thiên hà của chúng ta tên là Dải Ngân Hà.","context":"Khoa học"},
+            {"en":"A galaxy has billions of stars.","vi":"Một thiên hà có hàng tỉ ngôi sao.","context":"Khoa học"},
+            {"en":"The museum shows photos of a far galaxy.","vi":"Bảo tàng trưng bày ảnh một thiên hà xa xôi.","context":"Bảo tàng"}
           ]
         },
         {
@@ -1327,9 +1327,9 @@ export const NATURE_TOPIC = {
           illustration: "🌌"
         ,
           examples: [
-            {"en":"Vast universe.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the universe during our hike.","vi":"Chúng tôi đã ngắm Vũ trụ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The universe looks beautiful at sunset.","vi":"Vũ trụ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The universe is very old.","vi":"Vũ trụ rất lâu đời.","context":"Khoa học"},
+            {"en":"Scientists study how the universe began.","vi":"Các nhà khoa học nghiên cứu vũ trụ đã hình thành thế nào.","context":"Nghiên cứu"},
+            {"en":"Is there life elsewhere in the universe?","vi":"Liệu có sự sống ở nơi khác trong vũ trụ không?","context":"Suy ngẫm"}
           ]
         },
         {
@@ -1340,9 +1340,9 @@ export const NATURE_TOPIC = {
           illustration: "🌷"
         ,
           examples: [
-            {"en":"Yellow tulip.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the tulip during our hike.","vi":"Chúng tôi đã ngắm Hoa tulip khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The tulip looks beautiful at sunset.","vi":"Hoa tulip trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Tulips come in many bright colors.","vi":"Hoa tulip có nhiều màu rực rỡ.","context":"Sân vườn"},
+            {"en":"The Netherlands is famous for tulips.","vi":"Hà Lan nổi tiếng với hoa tulip.","context":"Địa lý"},
+            {"en":"She bought red tulips for her mother.","vi":"Cô ấy mua hoa tulip đỏ tặng mẹ.","context":"Quà tặng"}
           ]
         },
         {
@@ -1353,9 +1353,9 @@ export const NATURE_TOPIC = {
           illustration: "🌼"
         ,
           examples: [
-            {"en":"White daisy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the daisy during our hike.","vi":"Chúng tôi đã ngắm Hoa cúc khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The daisy looks beautiful at sunset.","vi":"Hoa cúc trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Daisies grow wild along the road.","vi":"Hoa cúc mọc dại ven đường.","context":"Thiên nhiên"},
+            {"en":"She made a crown of daisies.","vi":"Cô bé kết vòng hoa cúc đội đầu.","context":"Thủ công"},
+            {"en":"A daisy has a yellow center.","vi":"Hoa cúc có nhụy màu vàng.","context":"Khoa học"}
           ]
         },
         {
@@ -1366,9 +1366,9 @@ export const NATURE_TOPIC = {
           illustration: "💐"
         ,
           examples: [
-            {"en":"Water lily.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the lily during our hike.","vi":"Chúng tôi đã ngắm Hoa lily khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The lily looks beautiful at sunset.","vi":"Hoa lily trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"White lilies smell very sweet.","vi":"Hoa lily trắng có mùi rất thơm.","context":"Cắm hoa"},
+            {"en":"We put lilies on the altar at Tet.","vi":"Chúng tôi đặt hoa lily lên bàn thờ ngày Tết.","context":"Ngày Tết"},
+            {"en":"Lilies are dangerous for cats.","vi":"Hoa lily nguy hiểm đối với mèo.","context":"Thú cưng"}
           ]
         },
         {
@@ -1379,9 +1379,9 @@ export const NATURE_TOPIC = {
           illustration: "🌸"
         ,
           examples: [
-            {"en":"Beautiful orchid.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the orchid during our hike.","vi":"Chúng tôi đã ngắm Hoa lan khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The orchid looks beautiful at sunset.","vi":"Hoa lan trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Dad grows orchids on the balcony.","vi":"Bố trồng hoa lan ngoài ban công.","context":"Sở thích"},
+            {"en":"This orchid blooms once a year.","vi":"Cây lan này mỗi năm nở hoa một lần.","context":"Làm vườn"},
+            {"en":"Orchids are a popular gift at Tet.","vi":"Hoa lan là món quà Tết được ưa chuộng.","context":"Ngày Tết"}
           ]
         },
         {
@@ -1392,9 +1392,9 @@ export const NATURE_TOPIC = {
           illustration: "🪷"
         ,
           examples: [
-            {"en":"Pink lotus.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the lotus during our hike.","vi":"Chúng tôi đã ngắm Hoa sen khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The lotus looks beautiful at sunset.","vi":"Hoa sen trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The lotus is Vietnam's national flower.","vi":"Hoa sen là quốc hoa của Việt Nam.","context":"Văn hóa"},
+            {"en":"We drank lotus tea in the morning.","vi":"Chúng tôi uống trà sen vào buổi sáng.","context":"Đồ uống"},
+            {"en":"Lotus seeds are used in sweet soup.","vi":"Hạt sen được dùng để nấu chè.","context":"Ẩm thực"}
           ]
         },
         {
@@ -1405,9 +1405,9 @@ export const NATURE_TOPIC = {
           illustration: "🪵"
         ,
           examples: [
-            {"en":"Thick trunk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the trunk during our hike.","vi":"Chúng tôi đã ngắm Thân cây khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The trunk looks beautiful at sunset.","vi":"Thân cây trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The tree trunk was too wide to hug.","vi":"Thân cây to quá, không ôm hết được.","context":"Thiên nhiên"},
+            {"en":"Someone carved a name into the trunk.","vi":"Ai đó khắc tên lên thân cây.","context":"Công viên"},
+            {"en":"Ants climbed up the trunk.","vi":"Kiến bò lên thân cây.","context":"Sân vườn"}
           ]
         },
         {
@@ -1418,9 +1418,9 @@ export const NATURE_TOPIC = {
           illustration: "🌳"
         ,
           examples: [
-            {"en":"Rough bark.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the bark during our hike.","vi":"Chúng tôi đã ngắm Vỏ cây khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The bark looks beautiful at sunset.","vi":"Vỏ cây trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The bark of this tree is rough.","vi":"Vỏ cây này sần sùi.","context":"Thiên nhiên"},
+            {"en":"Cinnamon comes from tree bark.","vi":"Quế được lấy từ vỏ cây.","context":"Ẩm thực"},
+            {"en":"Don't peel the bark off young trees.","vi":"Đừng bóc vỏ cây non.","context":"Làm vườn"}
           ]
         },
         {
@@ -1431,9 +1431,9 @@ export const NATURE_TOPIC = {
           illustration: "🍎"
         ,
           examples: [
-            {"en":"Sweet fruit.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the fruit during our hike.","vi":"Chúng tôi đã ngắm Quả khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The fruit looks beautiful at sunset.","vi":"Quả trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Mangoes are my favorite fruit.","vi":"Xoài là loại quả tôi thích nhất.","context":"Ẩm thực"},
+            {"en":"The fruit market is busy before Tet.","vi":"Chợ trái cây đông đúc trước Tết.","context":"Đi chợ"},
+            {"en":"Eat some fruit after dinner.","vi":"Ăn ít trái cây sau bữa tối.","context":"Dinh dưỡng"}
           ]
         },
         {
@@ -1444,9 +1444,9 @@ export const NATURE_TOPIC = {
           illustration: "🫐"
         ,
           examples: [
-            {"en":"Wild berry.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the berry during our hike.","vi":"Chúng tôi đã ngắm Quả mọng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The berry looks beautiful at sunset.","vi":"Quả mọng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Birds eat the red berries on the bush.","vi":"Chim ăn những quả mọng đỏ trên bụi cây.","context":"Thiên nhiên"},
+            {"en":"Some berries are poisonous.","vi":"Một số loại quả mọng có độc.","context":"An toàn"},
+            {"en":"We picked berries at a farm in Da Lat.","vi":"Chúng tôi hái quả mọng ở trang trại Đà Lạt.","context":"Du lịch"}
           ]
         },
         {
@@ -1457,9 +1457,9 @@ export const NATURE_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Green moss.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the moss during our hike.","vi":"Chúng tôi đã ngắm Rêu khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The moss looks beautiful at sunset.","vi":"Rêu trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Moss grows on the old brick wall.","vi":"Rêu mọc trên bức tường gạch cũ.","context":"Nông thôn"},
+            {"en":"The steps are slippery with moss.","vi":"Bậc thang trơn vì rêu.","context":"An toàn"},
+            {"en":"Moss likes shady, wet places.","vi":"Rêu thích nơi râm mát và ẩm ướt.","context":"Khoa học"}
           ]
         },
         {
@@ -1470,9 +1470,9 @@ export const NATURE_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Tropical fern.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the fern during our hike.","vi":"Chúng tôi đã ngắm Cây dương xỉ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The fern looks beautiful at sunset.","vi":"Cây dương xỉ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Ferns grow under the tall trees.","vi":"Dương xỉ mọc dưới tán cây cao.","context":"Rừng"},
+            {"en":"She hung a fern in the bathroom.","vi":"Cô ấy treo một chậu dương xỉ trong phòng tắm.","context":"Trang trí"},
+            {"en":"Ferns have no flowers.","vi":"Cây dương xỉ không có hoa.","context":"Khoa học"}
           ]
         },
         {
@@ -1483,9 +1483,9 @@ export const NATURE_TOPIC = {
           illustration: "🌴"
         ,
           examples: [
-            {"en":"Coconut palm tree.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the palm tree during our hike.","vi":"Chúng tôi đã ngắm Cây cọ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The palm tree looks beautiful at sunset.","vi":"Cây cọ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Palm trees line the beach road.","vi":"Hàng cọ chạy dọc con đường ven biển.","context":"Bãi biển"},
+            {"en":"We sat in the shade of a palm tree.","vi":"Chúng tôi ngồi dưới bóng cây cọ.","context":"Du lịch"},
+            {"en":"Palm tree leaves are used to make roofs.","vi":"Lá cọ được dùng để lợp mái nhà.","context":"Nông thôn"}
           ]
         },
         {
@@ -1496,9 +1496,9 @@ export const NATURE_TOPIC = {
           illustration: "🌲"
         ,
           examples: [
-            {"en":"Pine forest.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the pine during our hike.","vi":"Chúng tôi đã ngắm Cây thông khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The pine looks beautiful at sunset.","vi":"Cây thông trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Pine trees cover the hills of Da Lat.","vi":"Rừng thông phủ kín những ngọn đồi Đà Lạt.","context":"Du lịch"},
+            {"en":"The air smells of pine.","vi":"Không khí thơm mùi thông.","context":"Thiên nhiên"},
+            {"en":"We collected pine cones in the forest.","vi":"Chúng tôi nhặt quả thông trong rừng.","context":"Dã ngoại"}
           ]
         },
         {
@@ -1509,9 +1509,9 @@ export const NATURE_TOPIC = {
           illustration: "🌳"
         ,
           examples: [
-            {"en":"Old oak.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the oak during our hike.","vi":"Chúng tôi đã ngắm Cây sồi khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The oak looks beautiful at sunset.","vi":"Cây sồi trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"An oak tree can live for hundreds of years.","vi":"Cây sồi có thể sống hàng trăm năm.","context":"Khoa học"},
+            {"en":"This table is made of oak.","vi":"Chiếc bàn này làm bằng gỗ sồi.","context":"Nội thất"},
+            {"en":"Squirrels collect nuts under the oak.","vi":"Sóc nhặt hạt dưới gốc cây sồi.","context":"Công viên"}
           ]
         },
         {
@@ -1522,9 +1522,9 @@ export const NATURE_TOPIC = {
           illustration: "🍁"
         ,
           examples: [
-            {"en":"Red maple.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the maple during our hike.","vi":"Chúng tôi đã ngắm Cây phong khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The maple looks beautiful at sunset.","vi":"Cây phong trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Canada has a maple leaf on its flag.","vi":"Lá cờ Canada có hình lá phong.","context":"Văn hóa"},
+            {"en":"Maple leaves turn red in autumn.","vi":"Lá phong chuyển đỏ vào mùa thu.","context":"Mùa thu"},
+            {"en":"Maple syrup comes from maple trees.","vi":"Siro phong được lấy từ cây phong.","context":"Ẩm thực"}
           ]
         },
         {
@@ -1535,9 +1535,9 @@ export const NATURE_TOPIC = {
           illustration: "🪨"
         ,
           examples: [
-            {"en":"Large rock.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the rock during our hike.","vi":"Chúng tôi đã ngắm Đá khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The rock looks beautiful at sunset.","vi":"Đá trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We sat on a big rock by the river.","vi":"Chúng tôi ngồi trên một tảng đá to bên sông.","context":"Dã ngoại"},
+            {"en":"The road was blocked by fallen rocks.","vi":"Con đường bị đá rơi chặn lại.","context":"Giao thông"},
+            {"en":"Waves hit the rocks loudly.","vi":"Sóng đập vào đá ầm ầm.","context":"Biển cả"}
           ]
         },
         {
@@ -1548,9 +1548,9 @@ export const NATURE_TOPIC = {
           illustration: "🪨"
         ,
           examples: [
-            {"en":"River stone.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the stone during our hike.","vi":"Chúng tôi đã ngắm Đá nhỏ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The stone looks beautiful at sunset.","vi":"Đá nhỏ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The old house has stone steps.","vi":"Ngôi nhà cổ có bậc thềm bằng đá.","context":"Kiến trúc"},
+            {"en":"He threw a stone into the lake.","vi":"Cậu ấy ném một hòn đá xuống hồ.","context":"Tuổi thơ"},
+            {"en":"There's a stone in my shoe.","vi":"Có viên đá nhỏ trong giày tôi.","context":"Đi bộ"}
           ]
         },
         {
@@ -1561,9 +1561,9 @@ export const NATURE_TOPIC = {
           illustration: "🪨"
         ,
           examples: [
-            {"en":"Smooth pebble.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the pebble during our hike.","vi":"Chúng tôi đã ngắm Sỏi khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The pebble looks beautiful at sunset.","vi":"Sỏi trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The kids collected smooth pebbles.","vi":"Bọn trẻ nhặt những viên sỏi nhẵn.","context":"Bãi biển"},
+            {"en":"Put pebbles at the bottom of the pot.","vi":"Rải sỏi dưới đáy chậu.","context":"Làm vườn"},
+            {"en":"The path is covered with white pebbles.","vi":"Lối đi được rải sỏi trắng.","context":"Sân vườn"}
           ]
         },
         {
@@ -1574,9 +1574,9 @@ export const NATURE_TOPIC = {
           illustration: "🏖️"
         ,
           examples: [
-            {"en":"White sand.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the sand during our hike.","vi":"Chúng tôi đã ngắm Cát khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The sand looks beautiful at sunset.","vi":"Cát trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The sand is too hot to walk on.","vi":"Cát nóng quá, không đi được.","context":"Bãi biển"},
+            {"en":"Mui Ne has red sand dunes.","vi":"Mũi Né có những đồi cát đỏ.","context":"Du lịch"},
+            {"en":"Workers mixed sand and cement.","vi":"Thợ trộn cát với xi măng.","context":"Xây dựng"}
           ]
         },
         {
@@ -1587,9 +1587,9 @@ export const NATURE_TOPIC = {
           illustration: "🌱"
         ,
           examples: [
-            {"en":"Rich soil.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the soil during our hike.","vi":"Chúng tôi đã ngắm Đất khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The soil looks beautiful at sunset.","vi":"Đất trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Rice grows well in the soil of the Mekong Delta.","vi":"Lúa phát triển tốt trên đất đồng bằng sông Cửu Long.","context":"Nông nghiệp"},
+            {"en":"Add some soil to the flower pot.","vi":"Cho thêm đất vào chậu hoa.","context":"Làm vườn"},
+            {"en":"Worms make the soil rich.","vi":"Giun làm đất màu mỡ.","context":"Khoa học"}
           ]
         },
         {
@@ -1600,9 +1600,9 @@ export const NATURE_TOPIC = {
           illustration: "🌫️"
         ,
           examples: [
-            {"en":"Sticky mud.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the mud during our hike.","vi":"Chúng tôi đã ngắm Bùn khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The mud looks beautiful at sunset.","vi":"Bùn trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The buffalo rolled in the mud.","vi":"Con trâu đầm mình trong bùn.","context":"Nông thôn"},
+            {"en":"Wipe the mud off your shoes at the door.","vi":"Chùi sạch bùn trên giày ở cửa.","context":"Ở nhà"},
+            {"en":"Kids played football in the mud after rain.","vi":"Trẻ con đá bóng trong bùn sau cơn mưa.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -1613,9 +1613,9 @@ export const NATURE_TOPIC = {
           illustration: "🌫️"
         ,
           examples: [
-            {"en":"Dust in the air.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the dust during our hike.","vi":"Chúng tôi đã ngắm Bụi khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The dust looks beautiful at sunset.","vi":"Bụi trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Dust covered the old books.","vi":"Bụi phủ kín những cuốn sách cũ.","context":"Ở nhà"},
+            {"en":"Wear a mask when there is a lot of dust.","vi":"Đeo khẩu trang khi có nhiều bụi.","context":"Sức khỏe"},
+            {"en":"The truck left a cloud of dust.","vi":"Chiếc xe tải để lại một đám bụi.","context":"Giao thông"}
           ]
         },
         {
@@ -1626,9 +1626,9 @@ export const NATURE_TOPIC = {
           illustration: "💨"
         ,
           examples: [
-            {"en":"Fresh air.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the air during our hike.","vi":"Chúng tôi đã ngắm Không khí khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The air looks beautiful at sunset.","vi":"Không khí trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The air in the mountains is fresh.","vi":"Không khí trên núi trong lành.","context":"Du lịch"},
+            {"en":"Open the window to let in some air.","vi":"Mở cửa sổ cho thoáng khí.","context":"Ở nhà"},
+            {"en":"Air pollution is bad in big cities.","vi":"Ô nhiễm không khí ở các thành phố lớn rất nặng.","context":"Môi trường"}
           ]
         },
         {
@@ -1639,9 +1639,9 @@ export const NATURE_TOPIC = {
           illustration: "🔥"
         ,
           examples: [
-            {"en":"Camp fire.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the fire during our hike.","vi":"Chúng tôi đã ngắm Lửa khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The fire looks beautiful at sunset.","vi":"Lửa trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We sat around the fire at the campsite.","vi":"Chúng tôi ngồi quanh đống lửa ở khu cắm trại.","context":"Cắm trại"},
+            {"en":"Call 114 if you see a fire.","vi":"Gọi 114 nếu bạn thấy cháy.","context":"An toàn"},
+            {"en":"Grandma cooks rice over a wood fire.","vi":"Bà nấu cơm bằng bếp củi.","context":"Nông thôn"}
           ]
         },
         {
@@ -1652,9 +1652,9 @@ export const NATURE_TOPIC = {
           illustration: "🪵"
         ,
           examples: [
-            {"en":"Volcanic ash.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the ash during our hike.","vi":"Chúng tôi đã ngắm Tro khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The ash looks beautiful at sunset.","vi":"Tro trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Ash from the volcano covered the town.","vi":"Tro núi lửa phủ kín thị trấn.","context":"Tin tức"},
+            {"en":"Clean the ash out of the stove.","vi":"Dọn tro ra khỏi bếp.","context":"Nhà bếp"},
+            {"en":"Farmers spread ash on their fields.","vi":"Nông dân rải tro lên ruộng.","context":"Nông nghiệp"}
           ]
         },
         {
@@ -1665,9 +1665,9 @@ export const NATURE_TOPIC = {
           illustration: "💨"
         ,
           examples: [
-            {"en":"Thick smoke.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the smoke during our hike.","vi":"Chúng tôi đã ngắm Khói khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The smoke looks beautiful at sunset.","vi":"Khói trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Smoke rose from the kitchen roof.","vi":"Khói bốc lên từ mái bếp.","context":"Nông thôn"},
+            {"en":"The smoke alarm went off in the hotel.","vi":"Chuông báo khói ở khách sạn kêu lên.","context":"An toàn"},
+            {"en":"Burning leaves makes a lot of smoke.","vi":"Đốt lá tạo ra rất nhiều khói.","context":"Môi trường"}
           ]
         },
         {
@@ -1678,9 +1678,9 @@ export const NATURE_TOPIC = {
           illustration: "💥"
         ,
           examples: [
-            {"en":"Big earthquake.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the earthquake during our hike.","vi":"Chúng tôi đã ngắm Động đất khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The earthquake looks beautiful at sunset.","vi":"Động đất trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Japan has many earthquakes.","vi":"Nhật Bản có nhiều trận động đất.","context":"Địa lý"},
+            {"en":"Get under a table during an earthquake.","vi":"Chui xuống gầm bàn khi có động đất.","context":"An toàn"},
+            {"en":"The earthquake shook the windows.","vi":"Trận động đất làm rung cửa kính.","context":"Tin tức"}
           ]
         },
         {
@@ -1691,9 +1691,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Deadly tsunami.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the tsunami during our hike.","vi":"Chúng tôi đã ngắm Sóng thần khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The tsunami looks beautiful at sunset.","vi":"Sóng thần trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A tsunami hit the coast after the earthquake.","vi":"Sóng thần ập vào bờ biển sau trận động đất.","context":"Tin tức"},
+            {"en":"Move to high ground if a tsunami is coming.","vi":"Di chuyển lên chỗ cao nếu có sóng thần.","context":"An toàn"},
+            {"en":"The town built a wall against tsunamis.","vi":"Thị trấn xây tường chắn sóng thần.","context":"Xây dựng"}
           ]
         },
         {
@@ -1704,9 +1704,9 @@ export const NATURE_TOPIC = {
           illustration: "🌀"
         ,
           examples: [
-            {"en":"Category 5 hurricane.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the hurricane during our hike.","vi":"Chúng tôi đã ngắm Bão lớn khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The hurricane looks beautiful at sunset.","vi":"Bão lớn trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The hurricane destroyed many homes in Florida.","vi":"Bão lớn phá hủy nhiều nhà ở Florida.","context":"Tin tức"},
+            {"en":"People left the island before the hurricane.","vi":"Người dân rời đảo trước khi bão lớn đến.","context":"An toàn"},
+            {"en":"Hurricane winds can reach 250 kilometers per hour.","vi":"Gió bão lớn có thể đạt 250 km/giờ.","context":"Khoa học"}
           ]
         },
         {
@@ -1717,9 +1717,9 @@ export const NATURE_TOPIC = {
           illustration: "🌪️"
         ,
           examples: [
-            {"en":"Tornado warning.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the tornado during our hike.","vi":"Chúng tôi đã ngắm Lốc xoáy khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The tornado looks beautiful at sunset.","vi":"Lốc xoáy trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A tornado lifted the car into the air.","vi":"Lốc xoáy cuốn chiếc xe lên không trung.","context":"Tin tức"},
+            {"en":"Tornadoes are common in the central United States.","vi":"Lốc xoáy thường xảy ra ở miền trung nước Mỹ.","context":"Địa lý"},
+            {"en":"Go to the basement during a tornado.","vi":"Xuống tầng hầm khi có lốc xoáy.","context":"An toàn"}
           ]
         },
         {
@@ -1730,9 +1730,9 @@ export const NATURE_TOPIC = {
           illustration: "🌅"
         ,
           examples: [
-            {"en":"Sunset on the horizon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the horizon during our hike.","vi":"Chúng tôi đã ngắm Đường chân trời khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The horizon looks beautiful at sunset.","vi":"Đường chân trời trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A ship appeared on the horizon.","vi":"Một con tàu xuất hiện ở đường chân trời.","context":"Biển cả"},
+            {"en":"The sun sank below the horizon.","vi":"Mặt trời lặn xuống dưới đường chân trời.","context":"Hoàng hôn"},
+            {"en":"From the hill, we could see the horizon.","vi":"Từ trên đồi, chúng tôi nhìn thấy đường chân trời.","context":"Du lịch"}
           ]
         },
         {
@@ -1743,9 +1743,9 @@ export const NATURE_TOPIC = {
           illustration: "🌫️"
         ,
           examples: [
-            {"en":"Earth's atmosphere.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the atmosphere during our hike.","vi":"Chúng tôi đã ngắm Bầu khí quyển khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The atmosphere looks beautiful at sunset.","vi":"Bầu khí quyển trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The atmosphere protects us from the sun.","vi":"Bầu khí quyển bảo vệ chúng ta khỏi ánh mặt trời.","context":"Khoa học"},
+            {"en":"The moon has almost no atmosphere.","vi":"Mặt trăng hầu như không có bầu khí quyển.","context":"Khoa học"},
+            {"en":"Gases in the atmosphere trap heat.","vi":"Các khí trong bầu khí quyển giữ nhiệt.","context":"Môi trường"}
           ]
         },
         {
@@ -1756,9 +1756,9 @@ export const NATURE_TOPIC = {
           illustration: "🌫️"
         ,
           examples: [
-            {"en":"Ozone layer.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the ozone during our hike.","vi":"Chúng tôi đã ngắm Ôzôn khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The ozone looks beautiful at sunset.","vi":"Ôzôn trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The ozone layer blocks harmful light.","vi":"Tầng ôzôn chặn những tia sáng có hại.","context":"Khoa học"},
+            {"en":"Some old sprays damaged the ozone.","vi":"Một số loại bình xịt cũ đã làm hại tầng ôzôn.","context":"Môi trường"},
+            {"en":"The ozone hole is slowly getting smaller.","vi":"Lỗ thủng tầng ôzôn đang nhỏ dần.","context":"Tin tức"}
           ]
         },
         {
@@ -1769,9 +1769,9 @@ export const NATURE_TOPIC = {
           illustration: "💨"
         ,
           examples: [
-            {"en":"Breathe oxygen.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the oxygen during our hike.","vi":"Chúng tôi đã ngắm Oxi khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The oxygen looks beautiful at sunset.","vi":"Oxi trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Plants make oxygen.","vi":"Cây xanh tạo ra oxi.","context":"Khoa học"},
+            {"en":"Fish get oxygen from water.","vi":"Cá lấy oxi từ nước.","context":"Khoa học"},
+            {"en":"Climbers carry oxygen on high mountains.","vi":"Người leo núi mang theo bình oxi khi lên núi cao.","context":"Leo núi"}
           ]
         },
         {
@@ -1782,9 +1782,9 @@ export const NATURE_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Plants absorb carbon dioxide.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the carbon dioxide during our hike.","vi":"Chúng tôi đã ngắm Khí CO₂ khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The carbon dioxide looks beautiful at sunset.","vi":"Khí CO₂ trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We breathe out carbon dioxide.","vi":"Chúng ta thở ra khí CO₂.","context":"Khoa học"},
+            {"en":"Trees take in carbon dioxide.","vi":"Cây hấp thụ khí CO₂.","context":"Môi trường"},
+            {"en":"Cars release a lot of carbon dioxide.","vi":"Ô tô thải ra nhiều khí CO₂.","context":"Giao thông"}
           ]
         },
         {
@@ -1795,35 +1795,35 @@ export const NATURE_TOPIC = {
           illustration: "⬇️"
         ,
           examples: [
-            {"en":"Gravity pulls down.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the gravity during our hike.","vi":"Chúng tôi đã ngắm Trọng lực khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The gravity looks beautiful at sunset.","vi":"Trọng lực trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Gravity makes the apple fall.","vi":"Trọng lực làm quả táo rơi xuống.","context":"Khoa học"},
+            {"en":"Astronauts float because there is little gravity.","vi":"Phi hành gia lơ lửng vì trọng lực rất yếu.","context":"Không gian"},
+            {"en":"The moon's gravity pulls the tides.","vi":"Lực hấp dẫn của mặt trăng tạo ra thủy triều.","context":"Khoa học"}
           ]
         },
         {
           word: "Solar",
           phonetic: "/ˈsoʊlər/",
-          meaning: "Mặt trời",
+          meaning: "Thuộc mặt trời",
           example: "Solar energy.",
           illustration: "☀️"
         ,
           examples: [
-            {"en":"Solar energy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the solar during our hike.","vi":"Chúng tôi đã ngắm Mặt trời khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The solar looks beautiful at sunset.","vi":"Mặt trời trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Our school uses solar panels on the roof.","vi":"Trường tôi lắp tấm pin mặt trời trên mái.","context":"Năng lượng"},
+            {"en":"Solar energy is clean and free.","vi":"Năng lượng mặt trời sạch và miễn phí.","context":"Môi trường"},
+            {"en":"This lamp runs on solar power.","vi":"Chiếc đèn này chạy bằng năng lượng mặt trời.","context":"Ở nhà"}
           ]
         },
         {
           word: "Lunar",
           phonetic: "/ˈluːnər/",
-          meaning: "Mặt trăng",
+          meaning: "Thuộc mặt trăng (âm lịch)",
           example: "Lunar eclipse.",
           illustration: "🌙"
         ,
           examples: [
-            {"en":"Lunar eclipse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the lunar during our hike.","vi":"Chúng tôi đã ngắm Mặt trăng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The lunar looks beautiful at sunset.","vi":"Mặt trăng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Tet follows the lunar calendar.","vi":"Tết tính theo âm lịch.","context":"Ngày Tết"},
+            {"en":"Grandma remembers birthdays by lunar dates.","vi":"Bà nhớ ngày sinh theo âm lịch.","context":"Gia đình"},
+            {"en":"A lunar month has about thirty days.","vi":"Một tháng âm lịch có khoảng ba mươi ngày.","context":"Khoa học"}
           ]
         },
         {
@@ -1834,9 +1834,9 @@ export const NATURE_TOPIC = {
           illustration: "🌚"
         ,
           examples: [
-            {"en":"Solar eclipse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the eclipse during our hike.","vi":"Chúng tôi đã ngắm Nhật/nguyệt thực khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The eclipse looks beautiful at sunset.","vi":"Nhật/nguyệt thực trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We watched the eclipse with special glasses.","vi":"Chúng tôi xem nhật thực bằng kính chuyên dụng.","context":"Khoa học"},
+            {"en":"The sky went dark during the eclipse.","vi":"Bầu trời tối sầm trong lúc nhật thực.","context":"Thiên văn"},
+            {"en":"The next eclipse is in two years.","vi":"Lần nguyệt thực tới là hai năm nữa.","context":"Tin tức"}
           ]
         },
         {
@@ -1847,9 +1847,9 @@ export const NATURE_TOPIC = {
           illustration: "🌌"
         ,
           examples: [
-            {"en":"Aurora Borealis.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the aurora during our hike.","vi":"Chúng tôi đã ngắm Cực quang khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The aurora looks beautiful at sunset.","vi":"Cực quang trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The aurora lit up the sky in green.","vi":"Cực quang làm bầu trời sáng xanh lục.","context":"Thiên nhiên"},
+            {"en":"People travel to Norway to see the aurora.","vi":"Người ta đến Na Uy để ngắm cực quang.","context":"Du lịch"},
+            {"en":"An aurora appears near the poles.","vi":"Cực quang xuất hiện gần các vùng cực.","context":"Khoa học"}
           ]
         },
         {
@@ -1860,9 +1860,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"High tide.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the tide during our hike.","vi":"Chúng tôi đã ngắm Thủy triều khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The tide looks beautiful at sunset.","vi":"Thủy triều trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The tide comes in twice a day.","vi":"Thủy triều lên hai lần mỗi ngày.","context":"Khoa học"},
+            {"en":"At low tide, we walked to the small island.","vi":"Lúc triều xuống, chúng tôi đi bộ ra hòn đảo nhỏ.","context":"Du lịch"},
+            {"en":"Fishermen check the tide before going out.","vi":"Ngư dân xem con nước trước khi ra khơi.","context":"Làng chài"}
           ]
         },
         {
@@ -1873,9 +1873,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Big wave.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the wave during our hike.","vi":"Chúng tôi đã ngắm Sóng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The wave looks beautiful at sunset.","vi":"Sóng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Big waves crashed on the beach.","vi":"Những con sóng lớn đập vào bãi biển.","context":"Bãi biển"},
+            {"en":"The kids jumped over the small waves.","vi":"Bọn trẻ nhảy qua những con sóng nhỏ.","context":"Du lịch"},
+            {"en":"Surfers wait for a good wave.","vi":"Người lướt sóng chờ một con sóng đẹp.","context":"Thể thao"}
           ]
         },
         {
@@ -1886,9 +1886,9 @@ export const NATURE_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Ocean current.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the current during our hike.","vi":"Chúng tôi đã ngắm Dòng chảy khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The current looks beautiful at sunset.","vi":"Dòng chảy trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The river current is strong after rain.","vi":"Dòng chảy của sông rất mạnh sau mưa.","context":"An toàn"},
+            {"en":"Don't swim against a strong current.","vi":"Đừng bơi ngược dòng chảy mạnh.","context":"Lời khuyên"},
+            {"en":"Ocean currents carry warm water north.","vi":"Các dòng hải lưu đưa nước ấm lên phía bắc.","context":"Khoa học"}
           ]
         },
         {
@@ -1899,9 +1899,9 @@ export const NATURE_TOPIC = {
           illustration: "🪸"
         ,
           examples: [
-            {"en":"Coral reef.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the reef during our hike.","vi":"Chúng tôi đã ngắm Rạn san hô khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The reef looks beautiful at sunset.","vi":"Rạn san hô trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Divers explored the reef near Nha Trang.","vi":"Thợ lặn khám phá rạn san hô gần Nha Trang.","context":"Du lịch"},
+            {"en":"Many fish live around the reef.","vi":"Nhiều loài cá sống quanh rạn san hô.","context":"Đại dương"},
+            {"en":"Boats must not anchor on the reef.","vi":"Tàu thuyền không được thả neo trên rạn san hô.","context":"Bảo tồn"}
           ]
         },
         {
@@ -1912,9 +1912,9 @@ export const NATURE_TOPIC = {
           illustration: "🪸"
         ,
           examples: [
-            {"en":"Colorful coral.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the coral during our hike.","vi":"Chúng tôi đã ngắm San hô khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The coral looks beautiful at sunset.","vi":"San hô trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Coral comes in many colors.","vi":"San hô có nhiều màu sắc.","context":"Đại dương"},
+            {"en":"Warm water can kill coral.","vi":"Nước ấm lên có thể làm chết san hô.","context":"Môi trường"},
+            {"en":"Please don't touch the coral.","vi":"Xin đừng chạm vào san hô.","context":"Bảo tồn"}
           ]
         },
         {
@@ -1925,9 +1925,9 @@ export const NATURE_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Dried seaweed.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the seaweed during our hike.","vi":"Chúng tôi đã ngắm Rong biển khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The seaweed looks beautiful at sunset.","vi":"Rong biển trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Seaweed washed up on the beach.","vi":"Rong biển dạt lên bãi biển.","context":"Bãi biển"},
+            {"en":"We had seaweed soup for lunch.","vi":"Chúng tôi ăn canh rong biển vào bữa trưa.","context":"Bữa trưa"},
+            {"en":"Farmers grow seaweed near the coast.","vi":"Người dân trồng rong biển gần bờ.","context":"Làng chài"}
           ]
         },
         {
@@ -1938,9 +1938,9 @@ export const NATURE_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Green algae.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the algae during our hike.","vi":"Chúng tôi đã ngắm Tảo khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The algae looks beautiful at sunset.","vi":"Tảo trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Green algae covered the pond.","vi":"Tảo xanh phủ kín mặt ao.","context":"Nông thôn"},
+            {"en":"Clean the fish tank to stop algae.","vi":"Vệ sinh bể cá để tránh tảo.","context":"Thú cưng"},
+            {"en":"Some fish eat algae.","vi":"Một số loài cá ăn tảo.","context":"Khoa học"}
           ]
         },
         {
@@ -1951,9 +1951,9 @@ export const NATURE_TOPIC = {
           illustration: "🌱"
         ,
           examples: [
-            {"en":"Fragile ecosystem.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the ecosystem during our hike.","vi":"Chúng tôi đã ngắm Hệ sinh thái khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The ecosystem looks beautiful at sunset.","vi":"Hệ sinh thái trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"A forest is a complex ecosystem.","vi":"Rừng là một hệ sinh thái phức tạp.","context":"Khoa học"},
+            {"en":"Mangroves protect the coastal ecosystem.","vi":"Rừng ngập mặn bảo vệ hệ sinh thái ven biển.","context":"Môi trường"},
+            {"en":"Every animal has a role in the ecosystem.","vi":"Mỗi loài vật đều có vai trò trong hệ sinh thái.","context":"Bảo tồn"}
           ]
         },
         {
@@ -1964,9 +1964,9 @@ export const NATURE_TOPIC = {
           illustration: "🌳"
         ,
           examples: [
-            {"en":"Natural habitat.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the habitat during our hike.","vi":"Chúng tôi đã ngắm Môi trường sống khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The habitat looks beautiful at sunset.","vi":"Môi trường sống trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Cutting forests destroys animals' habitat.","vi":"Chặt phá rừng hủy hoại môi trường sống của động vật.","context":"Môi trường"},
+            {"en":"The zoo copies the tiger's natural habitat.","vi":"Sở thú tái tạo môi trường sống tự nhiên của hổ.","context":"Sở thú"},
+            {"en":"Wetlands are a habitat for many birds.","vi":"Đất ngập nước là môi trường sống của nhiều loài chim.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1977,9 +1977,9 @@ export const NATURE_TOPIC = {
           illustration: "🦁"
         ,
           examples: [
-            {"en":"Protect wildlife.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the wildlife during our hike.","vi":"Chúng tôi đã ngắm Động vật hoang dã khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The wildlife looks beautiful at sunset.","vi":"Động vật hoang dã trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Cat Tien Park is rich in wildlife.","vi":"Vườn Cát Tiên có nhiều động vật hoang dã.","context":"Du lịch"},
+            {"en":"Don't feed the wildlife.","vi":"Đừng cho động vật hoang dã ăn.","context":"Quy định"},
+            {"en":"Buying wildlife products is against the law.","vi":"Mua sản phẩm từ động vật hoang dã là phạm luật.","context":"Pháp luật"}
           ]
         },
         {
@@ -1990,9 +1990,9 @@ export const NATURE_TOPIC = {
           illustration: "🦎"
         ,
           examples: [
-            {"en":"Endangered species.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the species during our hike.","vi":"Chúng tôi đã ngắm Loài khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The species looks beautiful at sunset.","vi":"Loài trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"This species of turtle is very rare.","vi":"Loài rùa này rất hiếm.","context":"Bảo tồn"},
+            {"en":"Scientists found a new frog species in Vietnam.","vi":"Các nhà khoa học phát hiện một loài ếch mới ở Việt Nam.","context":"Tin tức"},
+            {"en":"How many bird species live here?","vi":"Ở đây có bao nhiêu loài chim?","context":"Khoa học"}
           ]
         },
         {
@@ -2003,9 +2003,9 @@ export const NATURE_TOPIC = {
           illustration: "🦕"
         ,
           examples: [
-            {"en":"Extinct animal.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the extinct during our hike.","vi":"Chúng tôi đã ngắm Tuyệt chủng khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The extinct looks beautiful at sunset.","vi":"Tuyệt chủng trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Dinosaurs are extinct.","vi":"Khủng long đã tuyệt chủng.","context":"Khoa học"},
+            {"en":"The Javan rhino is now extinct in Vietnam.","vi":"Tê giác Java nay đã tuyệt chủng ở Việt Nam.","context":"Bảo tồn"},
+            {"en":"Many plants could become extinct.","vi":"Nhiều loài cây có thể bị tuyệt chủng.","context":"Môi trường"}
           ]
         },
         {
@@ -2016,9 +2016,9 @@ export const NATURE_TOPIC = {
           illustration: "🐼"
         ,
           examples: [
-            {"en":"Endangered species.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the endangered during our hike.","vi":"Chúng tôi đã ngắm Đang nguy cấp khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The endangered looks beautiful at sunset.","vi":"Đang nguy cấp trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The saola is an endangered animal.","vi":"Sao la là loài động vật đang nguy cấp.","context":"Bảo tồn"},
+            {"en":"Endangered turtles nest on Con Dao beaches.","vi":"Rùa biển đang nguy cấp làm tổ trên bãi biển Côn Đảo.","context":"Du lịch"},
+            {"en":"We must protect endangered species.","vi":"Chúng ta phải bảo vệ các loài đang nguy cấp.","context":"Môi trường"}
           ]
         },
         {
@@ -2029,9 +2029,9 @@ export const NATURE_TOPIC = {
           illustration: "🌿"
         ,
           examples: [
-            {"en":"Nature conservation.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the conservation during our hike.","vi":"Chúng tôi đã ngắm Bảo tồn khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The conservation looks beautiful at sunset.","vi":"Bảo tồn trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"The park works on tiger conservation.","vi":"Vườn quốc gia làm công tác bảo tồn hổ.","context":"Bảo tồn"},
+            {"en":"Water conservation matters in the dry season.","vi":"Tiết kiệm nước rất quan trọng trong mùa khô.","context":"Môi trường"},
+            {"en":"She studies conservation at university.","vi":"Cô ấy học ngành bảo tồn ở đại học.","context":"Học tập"}
           ]
         },
         {
@@ -2042,9 +2042,9 @@ export const NATURE_TOPIC = {
           illustration: "🏭"
         ,
           examples: [
-            {"en":"Air pollution.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the pollution during our hike.","vi":"Chúng tôi đã ngắm Ô nhiễm khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The pollution looks beautiful at sunset.","vi":"Ô nhiễm trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Pollution makes the river smell bad.","vi":"Ô nhiễm làm dòng sông bốc mùi.","context":"Môi trường"},
+            {"en":"Air pollution is high in winter in Hanoi.","vi":"Ô nhiễm không khí ở Hà Nội cao vào mùa đông.","context":"Sức khỏe"},
+            {"en":"Noise pollution keeps me awake.","vi":"Ô nhiễm tiếng ồn làm tôi mất ngủ.","context":"Thành phố"}
           ]
         },
         {
@@ -2055,9 +2055,9 @@ export const NATURE_TOPIC = {
           illustration: "♻️"
         ,
           examples: [
-            {"en":"Recycle plastic.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the recycle during our hike.","vi":"Chúng tôi đã ngắm Tái chế khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The recycle looks beautiful at sunset.","vi":"Tái chế trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"We recycle bottles and cans at home.","vi":"Ở nhà chúng tôi tái chế chai lọ và lon.","context":"Ở nhà"},
+            {"en":"Old paper can be recycled.","vi":"Giấy cũ có thể tái chế.","context":"Môi trường"},
+            {"en":"Our class recycled boxes into toys.","vi":"Lớp tôi tái chế thùng giấy thành đồ chơi.","context":"Ở trường"}
           ]
         },
         {
@@ -2068,9 +2068,9 @@ export const NATURE_TOPIC = {
           illustration: "🌳"
         ,
           examples: [
-            {"en":"Temperate climate.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the temperate during our hike.","vi":"Chúng tôi đã ngắm Ôn đới khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The temperate looks beautiful at sunset.","vi":"Ôn đới trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Europe has a temperate climate.","vi":"Châu Âu có khí hậu ôn đới.","context":"Địa lý"},
+            {"en":"Apples grow well in temperate places.","vi":"Táo phát triển tốt ở vùng ôn đới.","context":"Nông nghiệp"},
+            {"en":"Temperate forests lose their leaves in winter.","vi":"Rừng ôn đới rụng lá vào mùa đông.","context":"Khoa học"}
           ]
         },
         {
@@ -2081,9 +2081,9 @@ export const NATURE_TOPIC = {
           illustration: "🌴"
         ,
           examples: [
-            {"en":"Tropical rainforest.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the tropical during our hike.","vi":"Chúng tôi đã ngắm Nhiệt đới khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The tropical looks beautiful at sunset.","vi":"Nhiệt đới trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Vietnam is a tropical country.","vi":"Việt Nam là một nước nhiệt đới.","context":"Địa lý"},
+            {"en":"We love tropical fruits like mango and durian.","vi":"Chúng tôi thích trái cây nhiệt đới như xoài và sầu riêng.","context":"Ẩm thực"},
+            {"en":"A tropical storm is moving toward the coast.","vi":"Một cơn bão nhiệt đới đang tiến vào bờ.","context":"Tin tức"}
           ]
         },
         {
@@ -2094,9 +2094,9 @@ export const NATURE_TOPIC = {
           illustration: "🧊"
         ,
           examples: [
-            {"en":"Arctic cold.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the arctic during our hike.","vi":"Chúng tôi đã ngắm Bắc Cực khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The arctic looks beautiful at sunset.","vi":"Bắc Cực trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Polar bears live in the Arctic.","vi":"Gấu trắng sống ở Bắc Cực.","context":"Địa lý"},
+            {"en":"The Arctic is melting faster than before.","vi":"Bắc Cực đang tan nhanh hơn trước.","context":"Môi trường"},
+            {"en":"Arctic winters are long and dark.","vi":"Mùa đông ở Bắc Cực dài và tối.","context":"Khí hậu"}
           ]
         },
         {
@@ -2107,9 +2107,9 @@ export const NATURE_TOPIC = {
           illustration: "🧊"
         ,
           examples: [
-            {"en":"Polar region.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the polar during our hike.","vi":"Chúng tôi đã ngắm Vùng cực khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The polar looks beautiful at sunset.","vi":"Vùng cực trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Polar regions are cold all year.","vi":"Vùng cực lạnh quanh năm.","context":"Khí hậu"},
+            {"en":"Polar ice reflects sunlight.","vi":"Băng ở vùng cực phản chiếu ánh nắng.","context":"Khoa học"},
+            {"en":"Penguins live in the south polar region.","vi":"Chim cánh cụt sống ở vùng cực nam.","context":"Địa lý"}
           ]
         },
         {
@@ -2120,9 +2120,9 @@ export const NATURE_TOPIC = {
           illustration: "🌍"
         ,
           examples: [
-            {"en":"On the equator.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"We watched the equator during our hike.","vi":"Chúng tôi đã ngắm Xích đạo khi đi bộ đường dài.","context":"🥾 Đi dã ngoại"},
-            {"en":"The equator looks beautiful at sunset.","vi":"Xích đạo trông rất đẹp lúc hoàng hôn.","context":"🌅 Cảnh quan"}
+            {"en":"Singapore is close to the equator.","vi":"Singapore nằm gần đường xích đạo.","context":"Địa lý"},
+            {"en":"It is hot all year at the equator.","vi":"Ở xích đạo nóng quanh năm.","context":"Khí hậu"},
+            {"en":"The equator divides the Earth into two halves.","vi":"Đường xích đạo chia Trái Đất thành hai nửa.","context":"Khoa học"}
           ]
         }
       ]
