@@ -92,7 +92,7 @@ export const LOVE_TOPIC = {
         {
           word: "Jealous",
           phonetic: "/ˈdʒɛləs/",
-          meaning: "Ghen tuông",
+          meaning: "Ghen tị / Ghen tuông",
           example: "He felt jealous when she talked to others.",
           illustration: "😤",
           memoryTip: "Jealous → \"giê-lớt\" → ghen tị"
