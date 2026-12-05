@@ -1,12 +1,10 @@
 // shared/story-human-voice.test.js — STD-HUMAN-VOICE v1.0 (S18–S22, V1–V2)
 // Bổ sung cho story-season2.test.js. Kiểm lỗi "văn máy" ở cấp TOÀN KHO, thứ humanizer không kiểm được.
-// Giai đoạn chuyển tiếp (STD-HUMAN-VOICE §7):
-// - Nội dung Mùa 2 đã duyệt: đánh dấu S18, S19, S22 là { todo: true } để không chặn build.
-// - V1–V2: lọc theo COMPLETED_VOCAB_FILES (xoá danh sách khi làm xong toàn bộ 14 file).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SEASON2_LESSONS, SEASON2_UNITS } from './story-season2.js';
 import { fillCast } from './human-cast.js';
 
@@ -17,9 +15,6 @@ const SLOTS = ['intro', 'listen', 'read', 'write', 'speak', 'boss'];
 // Câu chức năng Sonny đã duyệt (lặp có chủ ý, như nhãn nút): bỏ ra trước khi đo lặp
 const FUNCTIONAL = /Bạn hãy nhớ đáp án và làm tiếp câu sau\.|Bạn hãy ôn lại rồi quay lại sau\./g;
 const narr = (t) => String(t).replace(FUNCTIONAL, '').trim();
-
-// Danh sách file vocab đã viết lại theo E1–E17 (bỏ lọc khi xong toàn bộ 14 file)
-const COMPLETED_VOCAB_FILES = new Set(['human.js', 'sports.js', 'holidays.js', 'transportation.js', 'eating.js', 'drinking.js', 'house.js']);
 
 // Gom toàn bộ lời dẫn Mùa 2
 const lessons = Object.entries(SEASON2_LESSONS);
@@ -36,7 +31,7 @@ for (const [uid, u] of Object.entries(SEASON2_UNITS)) {
 }
 
 // S18 — Phần ngay sau "Bạn hãy" (4 chữ) không lặp quá 2 lần/unit, 5 lần/mùa
-test('S18: lời giao việc không lặp khuôn', { todo: 'Mùa 2 đã duyệt — mở khoá khi viết lại slot Gặp từ & Viết' }, () => {
+test('S18: lời giao việc không lặp khuôn', () => {
   const perUnit = new Map(); const season = new Map();
   for (const n of allNarration) {
     const m = norm(narr(n.t)).match(/bạn hãy ((?:[\p{L}']+\s*){1,4})/u);
@@ -54,7 +49,7 @@ test('S18: lời giao việc không lặp khuôn', { todo: 'Mùa 2 đã duyệt 
 });
 
 // S19 — Cụm 3 chữ bất kỳ không xuất hiện quá 4 lần trong cùng loại câu (afterVi, boss-hit, boss-wrong…) cả mùa
-test('S19: không lặp cụm từ trong cùng loại câu', { todo: 'Mùa 2 đã duyệt — mở khoá khi viết lại slot Gặp từ & Viết' }, () => {
+test('S19: không lặp cụm từ trong cùng loại câu', () => {
   const byType = new Map();
   for (const n of allNarration) {
     if (!n.slot) continue;
@@ -85,18 +80,22 @@ test('S21: không dấu gạch dài trong lời dẫn', () => {
 });
 
 // S22 — Slot "Gặp từ" không mở bằng liệt kê "A, B, C là…" quá 2 lần cả mùa
-test('S22: Gặp từ không cùng một khuôn liệt kê', { todo: 'Mùa 2 đã duyệt — mở khoá khi viết lại slot Gặp từ & Viết' }, () => {
+test('S22: Gặp từ không cùng một khuôn liệt kê', () => {
   const hits = allNarration.filter((n) => n.slot === 'intro' && /^[^.]{1,40},[^.]{1,25},[^.]{1,40}\slà\s/u.test(fillCast(n.t)));
   assert.ok(hits.length <= 2, `${hits.length} câu Gặp từ dùng khuôn "A, B, C là…":\n${hits.map((h) => h.id).join('\n')}`);
 });
 
 // V1 — Câu ví dụ từ vựng: một khuôn câu (thay từ chính bằng X) không dùng quá 5 lần toàn kho
 // V2 — Câu tiếng Việt không viết hoa danh từ chung giữa câu ("một Gối mới")
+// Giai đoạn chuyển tiếp: chỉ kiểm các file đã viết lại. Thêm tên file vào đây khi file đó ĐẠT.
+// Khi đã làm xong toàn bộ kho: để mảng rỗng [] → kiểm tất cả.
+const DONE_FILES = ['human.js', 'sports.js', 'eating.js'];
+
 test('V1–V2: câu ví dụ từ vựng không sinh theo khuôn (các file đã hoàn thành)', async () => {
-  if (COMPLETED_VOCAB_FILES.size === 0) return;
-  const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../src/data/vocab');
+  const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/vocab');
   const skel = new Map(); const caps = [];
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.js') && COMPLETED_VOCAB_FILES.has(x))) {
+  const files = fs.readdirSync(dir).filter((x) => x.endsWith('.js') && x !== 'index.js');
+  for (const f of files.filter((x) => DONE_FILES.length === 0 || DONE_FILES.includes(x))) {
     const s = fs.readFileSync(path.join(dir, f), 'utf8');
     for (const m of s.matchAll(/word:\s*"([^"]+)"([\s\S]*?)(?=word:\s*"|$)/g)) {
       const [, w, body] = m;
