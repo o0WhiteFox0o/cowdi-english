@@ -4,13 +4,18 @@
 export const PRIORITY = {
   evolve_ok: 100,
   lesson_done: 90,
+  notebook_done: 90,
   streak: 80,
   skill_level_up: 70,
+  notebook_milestone: 70,
+  word_remembered: 60,
   answer_correct: 50,
   answer_wrong: 50,
   screen_intro: 45,
+  notebook_enter: 45,
   app_open: 40,
   pet_tap: 35,
+  notebook_tap_word: 35,
   feed: 30,
   mood_nudge: 20,
   page_tip: 10,
@@ -25,6 +30,12 @@ export const SPEECH_COOLDOWN_MS = {
 
 export const GLOBAL_SPEECH_GAP_MS = 20000;        // áp cho loại có ưu tiên < 50
 export const GLOBAL_GAP_EXEMPT_PRIORITY = 50;
+// Sự kiện tương tác trực tiếp trong Sổ tay từ không bị chặn bởi giãn cách toàn cục 20s
+export const GLOBAL_GAP_EXEMPT_EVENTS = ['notebook_enter', 'notebook_tap_word'];
+// Sự kiện được phép thay thế bong bóng cũ có cùng hoặc thấp hơn độ ưu tiên
+export const SELF_INTERRUPT_EVENTS = ['notebook_enter', 'notebook_tap_word', 'word_remembered'];
+
+export const WORD_REMEMBERED_TTL_MS = 1200; // P5: ăn mừng ngắn ≤ 1,2 giây
 
 export const ONCE_PER_SESSION = ['app_open', 'mood_nudge'];
 export const ONCE_PER_SCREEN_FOREVER = ['page_tip'];
@@ -47,6 +58,7 @@ export const TIER_MAX_BY_SCREEN = {
   path: 3,
   home: 3,
   pet: 3,
+  notebook: 3,
   battle: 1,
 };
 
@@ -56,7 +68,16 @@ export const TIER_OVERRIDES = {
 };
 
 // Sự kiện chỉ dùng cho điều phối, KHÔNG gửi xuống PetAvatar.emit.
-export const DIRECTOR_ONLY_EVENTS = ['screen_enter', 'screen_intro', 'idle_tick', 'mood_nudge', 'page_tip', 'pet_tap'];
+export const DIRECTOR_ONLY_EVENTS = [
+  'screen_enter', 'screen_intro', 'idle_tick', 'mood_nudge', 'page_tip', 'pet_tap',
+  'notebook_enter', 'notebook_tap_word', 'notebook_done',
+];
+
+// Ánh xạ sự kiện nghiệp vụ sang tên động tác rig tương ứng (SDD Sổ tay từ v3.3 P5, P6)
+export const RIG_EVENT_MAP = {
+  notebook_milestone: 'skill_level_up',
+  word_remembered: 'answer_correct',
+};
 
 // Biểu tượng cho tầng 2 theo ngữ cảnh.
 export const THOUGHT_FOR = {

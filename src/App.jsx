@@ -29,6 +29,7 @@ const LeaderboardPage     = lazy(() => import('./pages/LeaderboardPage'));
 const MiniGamePage        = lazy(() => import('./pages/MiniGamePage'));
 const AccountPage         = lazy(() => import('./pages/AccountPage'));
 const ReviewPage          = lazy(() => import('./pages/ReviewPage'));
+const NotebookPage        = lazy(() => import('./features/notebook/NotebookPage'));
 const DuelPage            = lazy(() => import('./pages/DuelPage'));
 const StudentRankingPage  = lazy(() => import('./pages/StudentRankingPage'));
 const AdminPage           = lazy(() => import('./pages/AdminPage'));
@@ -119,6 +120,7 @@ export default function App() {
             <Route path="/vocabulary" element={<VocabularyPage />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/review" element={<ReviewPage />} />
+            <Route path="/notebook" element={<NotebookPage />} />
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/pet" element={<PetPage />} />
             <Route path="/collection" element={<CollectionPage />} />

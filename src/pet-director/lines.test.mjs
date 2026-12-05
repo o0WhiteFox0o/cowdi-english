@@ -2,12 +2,13 @@
 // Chạy: node --test src/pet-director/lines.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ALL_PET_LINES, common, cowdi } from '../data/pet-lines/index.js';
+import { ALL_PET_LINES, common, cowdi, notebook } from '../data/pet-lines/index.js';
 import { BANNED_PHRASES, MAX_SPEECH_CHARS } from './rules.js';
 
 const SAMPLE = {
   petName: 'Cowdi', word: 'thanks', meaning: 'cảm ơn', lessonTitle: 'Xin chào',
   streak: 5, lessonsToday: 2, score: 9, total: 10, daysAway: 3,
+  mayForget: 4, remembered: 50, nextMilestone: 50, toMilestone: 3, by: 'self',
 };
 const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => String(SAMPLE[k] ?? `{${k}}`));
 const ALL = ALL_PET_LINES;
@@ -72,5 +73,13 @@ test('cowdi.js đạt đủ chỉ tiêu số lượng tối thiểu Giai đoạn
   for (const screen of ['lesson', 'path', 'home', 'pet']) {
     const n = cowdi.filter((l) => l.event === 'page_tip' && l.when?.screen?.includes(screen)).length;
     assert.ok(n >= 2, `cowdi.js thiếu page_tip cho màn "${screen}": ${n} < 2`);
+  }
+});
+
+test('notebook.js đạt tối thiểu 6 câu mỗi sự kiện (Addendum v3.3 mục 4.2)', () => {
+  const events = ['notebook_enter', 'notebook_tap_word', 'word_remembered', 'notebook_milestone', 'notebook_done'];
+  for (const ev of events) {
+    const n = notebook.filter((l) => l.event === ev).length;
+    assert.ok(n >= 6, `notebook.js thiếu câu cho "${ev}": ${n} < 6`);
   }
 });

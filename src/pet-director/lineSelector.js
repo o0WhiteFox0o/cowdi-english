@@ -62,6 +62,12 @@ export function matchesWhen(line, { event, screen, mood, stage, bond, group, nig
   if (typeof w.perfect === 'boolean') {
     if (Boolean(payload?.perfect) !== w.perfect) return false;
   }
+  if (typeof w.by === 'string') {
+    if ((payload?.by ?? vars?.by) !== w.by) return false;
+  }
+  if (typeof w.notebookState === 'string') {
+    if (payload?.notebookState !== w.notebookState) return false;
+  }
 
   // Kiểm tra các biến bắt buộc trong when.needs và trong chuỗi vi/en
   const reqVars = new Set([
@@ -85,6 +91,8 @@ function specificityScore(line, petId) {
   if (Array.isArray(w.needs) && w.needs.length) score += w.needs.length * 3;
   if (typeof w.streak === 'number') score += 4;
   if (typeof w.perfect === 'boolean') score += 4;
+  if (typeof w.by === 'string') score += 4;
+  if (typeof w.notebookState === 'string') score += 4;
   if (typeof w.daysAwayMin === 'number' || typeof w.daysAwayMax === 'number') score += 3;
   if (typeof w.night === 'boolean') score += 3;
   if (typeof w.bondMin === 'number' && w.bondMin > 0) score += 2;

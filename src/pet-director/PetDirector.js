@@ -5,14 +5,18 @@ import {
   SPEECH_COOLDOWN_MS,
   GLOBAL_SPEECH_GAP_MS,
   GLOBAL_GAP_EXEMPT_PRIORITY,
+  GLOBAL_GAP_EXEMPT_EVENTS,
+  SELF_INTERRUPT_EVENTS,
   ONCE_PER_SESSION,
   ONCE_PER_SCREEN_FOREVER,
   QUIET_HOURS,
   DEFAULT_TTL_MS,
   CTA_TTL_MS,
+  WORD_REMEMBERED_TTL_MS,
   TIER_MAX_BY_SCREEN,
   TIER_OVERRIDES,
   DIRECTOR_ONLY_EVENTS,
+  RIG_EVENT_MAP,
   THOUGHT_FOR,
 } from './rules.js';
 import { createDirectorStorage, createMemoryStorage } from './storage.js';
@@ -87,6 +91,11 @@ export class PetDirector {
     }
     if (typeof payload.score === 'number') vars.score = payload.score;
     if (typeof payload.total === 'number') vars.total = payload.total;
+    if (typeof payload.mayForget === 'number') vars.mayForget = payload.mayForget;
+    if (typeof payload.remembered === 'number') vars.remembered = payload.remembered;
+    if (typeof payload.nextMilestone === 'number') vars.nextMilestone = payload.nextMilestone;
+    if (typeof payload.toMilestone === 'number') vars.toMilestone = payload.toMilestone;
+    if (payload.by != null) vars.by = payload.by;
 
     const daysAway = payload.daysAway ?? ctx.daysAway;
     if (typeof daysAway === 'number' && Number.isFinite(daysAway)) {
@@ -179,7 +188,9 @@ export class PetDirector {
     }
 
     // 5. Các sự kiện nghiệp vụ chính
-    const rigEvent = DIRECTOR_ONLY_EVENTS.includes(event) ? null : event;
+    const rigEvent = DIRECTOR_ONLY_EVENTS.includes(event)
+      ? null
+      : (RIG_EVENT_MAP[event] || event);
     return this._evaluate(event, rigEvent, payload, { ...ctx, screen }, now, night);
   }
 
@@ -222,8 +233,13 @@ export class PetDirector {
       tierMax = Math.min(tierMax, 2);
     }
 
-    // Luật ngắt bong bóng đang hiện: chỉ ưu tiên CAO HƠN mới thay được
-    const canInterrupt = !this.activeSpeech || priority > this.activeSpeech.priority;
+    // Luật ngắt bong bóng đang hiện: ưu tiên CAO HƠN, hoặc sự kiện tương tác trực tiếp (self-interrupt)
+    const canInterrupt = !this.activeSpeech
+      || priority > this.activeSpeech.priority
+      || (SELF_INTERRUPT_EVENTS.includes(type) && (
+        priority >= this.activeSpeech.priority
+        || (type === 'notebook_tap_word' && this.activeSpeech.priority <= PRIORITY.notebook_enter)
+      ));
 
     // Luật riêng answer_correct: chỉ có chữ ở lần đúng đầu tiên của mỗi từ trong bài
     let canSpeak = tierMax >= 3 && canInterrupt;
@@ -245,12 +261,16 @@ export class PetDirector {
       }
     }
 
-    // Giãn cách Tầng 3 toàn cục 20s (trừ loại có priority >= 50)
-    if (canSpeak && priority < GLOBAL_GAP_EXEMPT_PRIORITY) {
+    // Giãn cách Tầng 3 toàn cục 20s (trừ loại có priority >= 50 hoặc nằm trong danh sách miễn trừ)
+    if (canSpeak && priority < GLOBAL_GAP_EXEMPT_PRIORITY && !GLOBAL_GAP_EXEMPT_EVENTS.includes(type)) {
       if (session.lastSpeechAt > 0 && now - session.lastSpeechAt < GLOBAL_SPEECH_GAP_MS) {
         canSpeak = false;
       }
     }
+
+    // Các sự kiện Sổ tay từ không bị chặn bởi giờ yên lặng (21:00–06:00)
+    const isNotebookActiveEvent = screen === 'notebook' && (type.startsWith('notebook_') || type === 'word_remembered');
+    const effectiveNight = isNotebookActiveEvent ? false : night;
 
     // Thử chọn Tầng 3 (câu thoại từ LineDB)
     if (canSpeak) {
@@ -265,7 +285,7 @@ export class PetDirector {
         stage: ctx.stage || 1,
         bond: ctx.bond || 0,
         group: ctx.group || 'farm',
-        night,
+        night: effectiveNight,
         recentLines,
         lastLineId: this.lastLineByEvent[type] || null,
         vars,
@@ -275,7 +295,9 @@ export class PetDirector {
 
       if (picked) {
         const { line, vi, en } = picked;
-        const ttlMs = line.cta ? CTA_TTL_MS : DEFAULT_TTL_MS;
+        const ttlMs = type === 'word_remembered'
+          ? WORD_REMEMBERED_TTL_MS
+          : (line.cta ? CTA_TTL_MS : DEFAULT_TTL_MS);
         this.storage.markLineUsed(line.id, now);
         this.lastLineByEvent[type] = line.id;
         this.lastSpeechByType[type] = now;
