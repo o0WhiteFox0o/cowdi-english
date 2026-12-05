@@ -976,6 +976,9 @@ export default function AccountPage() {
           {/* 3. Study Schedule */}
           <ScheduleSettingsCard petName={petData.nickname || 'Cowdi'} />
 
+          {/* 3b. Learning Content Rating (GEMINI-VOCAB-CONTENT-RATING v1.0 §4.4) */}
+          <ContentRatingSettingsCard />
+
           {/* 4. Security & Logout */}
           <div className="acc-settings-card border-danger border-opacity-25">
             <div className="acc-settings-card-head">
@@ -1057,6 +1060,97 @@ export default function AccountPage() {
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Content Rating Settings Card (§4.4) ────────────────────────────────────
+function ContentRatingSettingsCard() {
+  const { userData, setAdultVocab } = useUser();
+  const adultVocab = Boolean(userData?.contentPrefs?.adultVocab);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const handleToggle = (e) => {
+    const next = e.target.checked;
+    if (next) {
+      setConfirmOpen(true);
+    } else {
+      setAdultVocab(false);
+    }
+  };
+
+  return (
+    <div className="acc-settings-card">
+      <div className="acc-settings-card-head">
+        <div className="acc-settings-icon">
+          <Icon name="book" size={20} />
+        </div>
+        <div>
+          <h5 className="acc-settings-title">Học tập</h5>
+          <p className="acc-settings-sub">Tùy chọn nội dung từ vựng hiển thị</p>
+        </div>
+      </div>
+
+      <div className="d-flex align-items-center justify-content-between gap-3">
+        <div>
+          <div className="fw-bold text-ink">Từ vựng người lớn</div>
+          <div className="small text-muted">Gồm từ về rượu bia và hẹn hò. Mặc định tắt.</div>
+        </div>
+        <div className="form-check form-switch m-0">
+          <input
+            className="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="adult-vocab-switch"
+            aria-label="Từ vựng người lớn"
+            checked={adultVocab}
+            onChange={handleToggle}
+          />
+        </div>
+      </div>
+
+      {confirmOpen && (
+        <div
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-end align-items-sm-center justify-content-center p-3"
+          style={{ background: 'rgba(15, 23, 42, 0.45)', zIndex: 1080 }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="adult-vocab-confirm-title"
+          onClick={() => setConfirmOpen(false)}
+        >
+          <div
+            className="bg-white rounded-4 p-4 shadow-lg w-100"
+            style={{ maxWidth: 420 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h5 id="adult-vocab-confirm-title" className="fw-bold mb-2">
+              Bật từ vựng người lớn?
+            </h5>
+            <p className="text-muted mb-4">
+              Chỉ bật nếu bạn từ 18 tuổi trở lên. Thiết bị dùng chung với trẻ em thì nên để tắt.
+            </p>
+            <div className="d-flex flex-column gap-2">
+              <button
+                type="button"
+                className="btn btn-cowdi-primary w-100"
+                onClick={() => {
+                  setAdultVocab(true);
+                  setConfirmOpen(false);
+                }}
+              >
+                Tôi từ 18 tuổi, bật
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline-secondary w-100"
+                onClick={() => setConfirmOpen(false)}
+              >
+                Để tắt
+              </button>
+            </div>
           </div>
         </div>
       )}

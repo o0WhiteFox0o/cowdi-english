@@ -25,9 +25,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "hospitalize, hospitality"
         ,
           examples: [
-            {"en":"She went to the hospital.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the hospital on weekends.","vi":"Tôi thường đi Bệnh viện vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The hospital is just around the corner.","vi":"Bệnh viện ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My aunt works as a nurse at the hospital.","vi":"Dì tôi làm y tá ở bệnh viện.","context":"Công việc"},
+            {"en":"We visited Grandpa in the hospital.","vi":"Chúng tôi vào bệnh viện thăm ông.","context":"Gia đình"},
+            {"en":"The new hospital has two hundred beds.","vi":"Bệnh viện mới có hai trăm giường.","context":"Tin tức"}
           ]
         },
         {
@@ -40,9 +40,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "schoolmate, schoolwork, schoolyard, preschool"
         ,
           examples: [
-            {"en":"The school opens at 7 AM.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the school on weekends.","vi":"Tôi thường đi Trường học vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The school is just around the corner.","vi":"Trường học ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My school is near the river.","vi":"Trường tôi ở gần sông.","context":"Đi học"},
+            {"en":"School starts at seven in the morning.","vi":"Trường bắt đầu học lúc bảy giờ sáng.","context":"Thời gian biểu"},
+            {"en":"Parents met the teachers at school.","vi":"Phụ huynh gặp giáo viên ở trường.","context":"Họp phụ huynh"}
           ]
         },
         {
@@ -55,9 +55,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "banker, banking, bank account, piggy bank"
         ,
           examples: [
-            {"en":"I need to go to the bank.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the bank on weekends.","vi":"Tôi thường đi Ngân hàng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The bank is just around the corner.","vi":"Ngân hàng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I opened an account at the bank.","vi":"Tôi mở tài khoản ở ngân hàng.","context":"Tài chính"},
+            {"en":"The bank closes at four.","vi":"Ngân hàng đóng cửa lúc bốn giờ.","context":"Thủ tục"},
+            {"en":"There's a long line at the bank today.","vi":"Hôm nay ngân hàng xếp hàng dài.","context":"Ngân hàng"}
           ]
         },
         {
@@ -69,9 +69,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Post (gửi) + Office (văn phòng) → bưu điện 📮"
         ,
           examples: [
-            {"en":"Send the letter at the post office.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the post office on weekends.","vi":"Tôi thường đi Bưu điện vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The post office is just around the corner.","vi":"Bưu điện ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I sent a package from the post office.","vi":"Tôi gửi một bưu kiện ở bưu điện.","context":"Thư từ"},
+            {"en":"The old post office in Saigon is beautiful.","vi":"Bưu điện cũ ở Sài Gòn rất đẹp.","context":"Du lịch"},
+            {"en":"Where is the nearest post office?","vi":"Bưu điện gần nhất ở đâu?","context":"Chỉ đường"}
           ]
         },
         {
@@ -83,9 +83,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Police + Station → đồn cảnh sát 🚔"
         ,
           examples: [
-            {"en":"Report the accident at the police station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the police station on weekends.","vi":"Tôi thường đi Đồn cảnh sát vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The police station is just around the corner.","vi":"Đồn cảnh sát ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We reported the lost bag at the police station.","vi":"Chúng tôi báo mất túi ở đồn cảnh sát.","context":"Thủ tục"},
+            {"en":"The police station is next to the market.","vi":"Đồn cảnh sát nằm cạnh chợ.","context":"Chỉ đường"},
+            {"en":"A lost child was taken to the police station.","vi":"Một em bé đi lạc được đưa đến đồn cảnh sát.","context":"An toàn"}
           ]
         },
         {
@@ -97,9 +97,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Fire + Station → trạm cứu hỏa 🚒"
         ,
           examples: [
-            {"en":"The fire station is nearby.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the fire station on weekends.","vi":"Tôi thường đi Trạm cứu hỏa vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The fire station is just around the corner.","vi":"Trạm cứu hỏa ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Our class visited the fire station.","vi":"Lớp chúng tôi đi tham quan trạm cứu hỏa.","context":"Ở trường"},
+            {"en":"The fire station is open all night.","vi":"Trạm cứu hỏa trực suốt đêm.","context":"An toàn"},
+            {"en":"A red truck left the fire station quickly.","vi":"Một chiếc xe đỏ vội rời trạm cứu hỏa.","context":"Ngoài phố"}
           ]
         },
         {
@@ -112,9 +112,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "librarian, book library, digital library"
         ,
           examples: [
-            {"en":"She reads books at the library.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the library on weekends.","vi":"Tôi thường đi Thư viện vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The library is just around the corner.","vi":"Thư viện ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I borrow books from the library every week.","vi":"Tuần nào tôi cũng mượn sách ở thư viện.","context":"Đọc sách"},
+            {"en":"Please be quiet in the library.","vi":"Xin giữ trật tự trong thư viện.","context":"Quy định"},
+            {"en":"The school library has free computers.","vi":"Thư viện trường có máy tính miễn phí.","context":"Ở trường"}
           ]
         },
         {
@@ -126,9 +126,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Church → \"chớt-ch\" → nhà thờ ⛪"
         ,
           examples: [
-            {"en":"They go to church on Sundays.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the church on weekends.","vi":"Tôi thường đi Nhà thờ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The church is just around the corner.","vi":"Nhà thờ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The old church has a tall bell tower.","vi":"Nhà thờ cổ có tháp chuông cao.","context":"Kiến trúc"},
+            {"en":"My neighbors go to church on Sunday.","vi":"Hàng xóm tôi đi nhà thờ vào Chủ nhật.","context":"Tín ngưỡng"},
+            {"en":"The pink church in Saigon is famous.","vi":"Nhà thờ màu hồng ở Sài Gòn rất nổi tiếng.","context":"Du lịch"}
           ]
         },
         {
@@ -140,9 +140,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Temple → \"tem-pồ\" → đền/chùa 🛕"
         ,
           examples: [
-            {"en":"We visited an ancient temple.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the temple on weekends.","vi":"Tôi thường đi Chùa / Đền vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The temple is just around the corner.","vi":"Chùa / Đền ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We visited the Temple of Literature in Hanoi.","vi":"Chúng tôi thăm Văn Miếu ở Hà Nội.","context":"Du lịch"},
+            {"en":"People go to the temple at Tet.","vi":"Mọi người đi chùa vào dịp Tết.","context":"Ngày Tết"},
+            {"en":"Take off your hat in the temple.","vi":"Bỏ mũ khi vào đền.","context":"Lịch sự"}
           ]
         },
         {
@@ -154,9 +154,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Govern (cai trị) + ment → chính phủ 🏛️"
         ,
           examples: [
-            {"en":"The government building is downtown.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the government on weekends.","vi":"Tôi thường đi Chính phủ / Cơ quan vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The government is just around the corner.","vi":"Chính phủ / Cơ quan ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She works in a government office.","vi":"Cô ấy làm việc ở cơ quan nhà nước.","context":"Công việc"},
+            {"en":"The government building is on the main road.","vi":"Trụ sở cơ quan nằm trên đường chính.","context":"Chỉ đường"},
+            {"en":"Local government fixed the road quickly.","vi":"Chính quyền địa phương sửa đường rất nhanh.","context":"Tin tức"}
           ]
         },
         {
@@ -169,9 +169,9 @@ export const PUBLIC_PLACES_TOPIC = {
           context: "💡 \"Go to the embassy\" khi cần visa hoặc hộ chiếu ở nước ngoài"
         ,
           examples: [
-            {"en":"Get a visa at the embassy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the embassy on weekends.","vi":"Tôi thường đi Đại sứ quán vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The embassy is just around the corner.","vi":"Đại sứ quán ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The embassy is on a quiet street.","vi":"Đại sứ quán nằm trên một con phố yên tĩnh.","context":"Chỉ đường"},
+            {"en":"We waited at the embassy for our visas.","vi":"Chúng tôi chờ lấy thị thực ở đại sứ quán.","context":"Thủ tục"},
+            {"en":"Guards stand outside the embassy.","vi":"Lính gác đứng bên ngoài đại sứ quán.","context":"Ngoài phố"}
           ]
         },
         {
@@ -183,9 +183,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Court → \"cot\" → tòa án. Basketball court = sân bóng rổ"
         ,
           examples: [
-            {"en":"The case was heard in court.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the court on weekends.","vi":"Tôi thường đi Tòa án vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The court is just around the corner.","vi":"Tòa án ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The case went to court.","vi":"Vụ việc được đưa ra tòa.","context":"Pháp luật"},
+            {"en":"Please stand when the judge enters the court.","vi":"Xin đứng dậy khi thẩm phán bước vào tòa.","context":"Pháp luật"},
+            {"en":"Reporters waited outside the court.","vi":"Phóng viên chờ bên ngoài tòa án.","context":"Tin tức"}
           ]
         }
       ]
@@ -207,9 +207,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "≈ grocery store (Mỹ). Hypermarket = đại siêu thị"
         ,
           examples: [
-            {"en":"Buy groceries at the supermarket.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the supermarket on weekends.","vi":"Tôi thường đi Siêu thị vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The supermarket is just around the corner.","vi":"Siêu thị ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We shop at the supermarket on Saturdays.","vi":"Chúng tôi đi siêu thị vào thứ Bảy.","context":"Mua sắm"},
+            {"en":"The supermarket sells fresh vegetables.","vi":"Siêu thị bán rau tươi.","context":"Đi chợ"},
+            {"en":"Bring your own bag to the supermarket.","vi":"Mang túi riêng khi đi siêu thị.","context":"Môi trường"}
           ]
         },
         {
@@ -221,9 +221,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Market → \"ma-kít\" → chợ/siêu thị"
         ,
           examples: [
-            {"en":"The market sells fresh vegetables.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the market on weekends.","vi":"Tôi thường đi Chợ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The market is just around the corner.","vi":"Chợ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Mom goes to the market early.","vi":"Mẹ đi chợ từ sớm.","context":"Đi chợ"},
+            {"en":"The floating market in Can Tho is busy at dawn.","vi":"Chợ nổi Cần Thơ nhộn nhịp lúc rạng sáng.","context":"Du lịch"},
+            {"en":"Fruit is cheaper at the market.","vi":"Trái cây ở chợ rẻ hơn.","context":"Mua sắm"}
           ]
         },
         {
@@ -235,9 +235,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Restaurant → \"ret-tô-răng\" → nhà hàng 🍽️"
         ,
           examples: [
-            {"en":"We had dinner at a restaurant.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the restaurant on weekends.","vi":"Tôi thường đi Nhà hàng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The restaurant is just around the corner.","vi":"Nhà hàng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We booked a table at the restaurant.","vi":"Chúng tôi đặt bàn ở nhà hàng.","context":"Ăn uống"},
+            {"en":"This restaurant serves seafood.","vi":"Nhà hàng này phục vụ hải sản.","context":"Nhà hàng"},
+            {"en":"The restaurant was full on Friday night.","vi":"Tối thứ Sáu nhà hàng kín chỗ.","context":"Cuối tuần"}
           ]
         },
         {
@@ -250,9 +250,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "café latte, internet café, sidewalk café"
         ,
           examples: [
-            {"en":"Meet me at the café.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the café on weekends.","vi":"Tôi thường đi Quán cà phê vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The café is just around the corner.","vi":"Quán cà phê ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Let's meet at the café at nine.","vi":"Chín giờ mình gặp nhau ở quán cà phê nhé.","context":"Hẹn gặp"},
+            {"en":"The café has a view of the lake.","vi":"Quán cà phê nhìn ra hồ.","context":"Thư giãn"},
+            {"en":"Students study at the café after class.","vi":"Sinh viên học bài ở quán cà phê sau giờ học.","context":"Học tập"}
           ]
         },
         {
@@ -265,9 +265,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "baker, bake, baked goods"
         ,
           examples: [
-            {"en":"The bakery sells fresh bread.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the bakery on weekends.","vi":"Tôi thường đi Tiệm bánh vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The bakery is just around the corner.","vi":"Tiệm bánh ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The bakery opens at six.","vi":"Tiệm bánh mở cửa lúc sáu giờ.","context":"Buổi sáng"},
+            {"en":"I bought warm bread at the bakery.","vi":"Tôi mua bánh mì nóng ở tiệm bánh.","context":"Mua sắm"},
+            {"en":"The bakery makes birthday cakes too.","vi":"Tiệm bánh cũng làm bánh sinh nhật.","context":"Sinh nhật"}
           ]
         },
         {
@@ -279,9 +279,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Pharma + cy → nhà thuốc 💊"
         ,
           examples: [
-            {"en":"Buy medicine at the pharmacy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the pharmacy on weekends.","vi":"Tôi thường đi Nhà thuốc vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The pharmacy is just around the corner.","vi":"Nhà thuốc ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I bought cough medicine at the pharmacy.","vi":"Tôi mua thuốc ho ở nhà thuốc.","context":"Sức khỏe"},
+            {"en":"The pharmacy on the corner is open late.","vi":"Nhà thuốc ở góc đường mở cửa muộn.","context":"Buổi tối"},
+            {"en":"Ask the pharmacy staff before taking new medicine.","vi":"Hỏi nhân viên nhà thuốc trước khi dùng thuốc mới.","context":"Lời khuyên"}
           ]
         },
         {
@@ -293,9 +293,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Book (sách) + Store (cửa hàng) → nhà sách 📚"
         ,
           examples: [
-            {"en":"I bought a novel at the bookstore.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the bookstore on weekends.","vi":"Tôi thường đi Nhà sách vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The bookstore is just around the corner.","vi":"Nhà sách ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We spent the afternoon in a bookstore.","vi":"Chúng tôi dành cả buổi chiều ở nhà sách.","context":"Cuối tuần"},
+            {"en":"The bookstore has a corner for kids.","vi":"Nhà sách có góc dành cho trẻ em.","context":"Đọc sách"},
+            {"en":"I bought an English dictionary at the bookstore.","vi":"Tôi mua một cuốn từ điển tiếng Anh ở nhà sách.","context":"Học tập"}
           ]
         },
         {
@@ -307,9 +307,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Mall → \"mon\" → trung tâm thương mại 🏬"
         ,
           examples: [
-            {"en":"She likes shopping at the mall.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the mall on weekends.","vi":"Tôi thường đi Trung tâm thương mại vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The mall is just around the corner.","vi":"Trung tâm thương mại ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The mall is crowded on weekends.","vi":"Trung tâm thương mại đông vào cuối tuần.","context":"Mua sắm"},
+            {"en":"We watched a movie at the mall.","vi":"Chúng tôi xem phim ở trung tâm thương mại.","context":"Giải trí"},
+            {"en":"The new mall has a food court.","vi":"Trung tâm thương mại mới có khu ẩm thực.","context":"Ăn uống"}
           ]
         },
         {
@@ -321,9 +321,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Gas + Station → trạm xăng ⛽"
         ,
           examples: [
-            {"en":"Fill up the car at the gas station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the gas station on weekends.","vi":"Tôi thường đi Trạm xăng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The gas station is just around the corner.","vi":"Trạm xăng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Stop at the gas station before the highway.","vi":"Dừng ở trạm xăng trước khi lên cao tốc.","context":"Lái xe"},
+            {"en":"The gas station also sells snacks.","vi":"Trạm xăng cũng bán đồ ăn vặt.","context":"Mua sắm"},
+            {"en":"Is there a gas station near here?","vi":"Gần đây có trạm xăng nào không?","context":"Chỉ đường"}
           ]
         },
         {
@@ -335,9 +335,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Hotel → \"hô-ten\" → khách sạn 🏨"
         ,
           examples: [
-            {"en":"We stayed at a nice hotel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the hotel on weekends.","vi":"Tôi thường đi Khách sạn vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The hotel is just around the corner.","vi":"Khách sạn ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Our hotel is near the beach.","vi":"Khách sạn của chúng tôi gần bãi biển.","context":"Du lịch"},
+            {"en":"We checked into the hotel at noon.","vi":"Chúng tôi nhận phòng khách sạn lúc trưa.","context":"Khách sạn"},
+            {"en":"The hotel breakfast was delicious.","vi":"Bữa sáng ở khách sạn rất ngon.","context":"Ăn uống"}
           ]
         },
         {
@@ -349,9 +349,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Barber (thợ cắt) + Shop → tiệm cắt tóc 💈"
         ,
           examples: [
-            {"en":"He gets a haircut at the barbershop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the barbershop on weekends.","vi":"Tôi thường đi Tiệm cắt tóc vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The barbershop is just around the corner.","vi":"Tiệm cắt tóc ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Dad gets a haircut at the barbershop every month.","vi":"Bố cắt tóc ở tiệm mỗi tháng.","context":"Gia đình"},
+            {"en":"The barbershop is small but busy.","vi":"Tiệm cắt tóc nhỏ nhưng đông khách.","context":"Ngoài phố"},
+            {"en":"My son was scared at his first barbershop visit.","vi":"Con trai tôi sợ hãi lần đầu ra tiệm cắt tóc.","context":"Chăm con"}
           ]
         },
         {
@@ -363,9 +363,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Laundro (giặt) + mat → tiệm giặt ủi"
         ,
           examples: [
-            {"en":"She does laundry at the laundromat.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the laundromat on weekends.","vi":"Tôi thường đi Tiệm giặt ủi vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The laundromat is just around the corner.","vi":"Tiệm giặt ủi ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I wash my clothes at the laundromat.","vi":"Tôi giặt quần áo ở tiệm giặt ủi.","context":"Việc nhà"},
+            {"en":"The laundromat has twelve washing machines.","vi":"Tiệm giặt ủi có mười hai máy giặt.","context":"Tiện ích"},
+            {"en":"Students often use the laundromat near campus.","vi":"Sinh viên thường dùng tiệm giặt ủi gần trường.","context":"Đời sống"}
           ]
         }
       ]
@@ -385,9 +385,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Cinema → \"xi-nơ-ma\" → rạp chiếu phim 🎬"
         ,
           examples: [
-            {"en":"We watched a movie at the cinema.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the cinema on weekends.","vi":"Tôi thường đi Rạp chiếu phim vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The cinema is just around the corner.","vi":"Rạp chiếu phim ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We went to the cinema on Saturday.","vi":"Chúng tôi đi rạp chiếu phim vào thứ Bảy.","context":"Giải trí"},
+            {"en":"The cinema sells popcorn and drinks.","vi":"Rạp chiếu phim bán bỏng ngô và nước.","context":"Ăn vặt"},
+            {"en":"The new cinema has very big screens.","vi":"Rạp chiếu phim mới có màn hình rất lớn.","context":"Giải trí"}
           ]
         },
         {
@@ -399,9 +399,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Theater → \"thí-ơ-tơ\" → nhà hát/rạp 🎭"
         ,
           examples: [
-            {"en":"The play is at the theater tonight.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the theater on weekends.","vi":"Tôi thường đi Nhà hát vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The theater is just around the corner.","vi":"Nhà hát ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We watched a water puppet show at the theater.","vi":"Chúng tôi xem múa rối nước ở nhà hát.","context":"Văn hóa"},
+            {"en":"The theater was full on opening night.","vi":"Nhà hát kín chỗ trong đêm công diễn đầu tiên.","context":"Nghệ thuật"},
+            {"en":"Please turn off phones in the theater.","vi":"Vui lòng tắt điện thoại trong nhà hát.","context":"Quy định"}
           ]
         },
         {
@@ -413,9 +413,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Museum → \"miu-zi-ầm\" → bảo tàng 🏛️"
         ,
           examples: [
-            {"en":"The museum has ancient artifacts.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the museum on weekends.","vi":"Tôi thường đi Bảo tàng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The museum is just around the corner.","vi":"Bảo tàng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The museum is free on Sundays.","vi":"Bảo tàng miễn phí vào Chủ nhật.","context":"Du lịch"},
+            {"en":"We saw old coins at the history museum.","vi":"Chúng tôi xem tiền xu cổ ở bảo tàng lịch sử.","context":"Ở trường"},
+            {"en":"Don't touch the paintings in the museum.","vi":"Đừng chạm vào tranh trong bảo tàng.","context":"Quy định"}
           ]
         },
         {
@@ -429,9 +429,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "zookeeper, zoology, zoologist"
         ,
           examples: [
-            {"en":"Children love visiting the zoo.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the zoo on weekends.","vi":"Tôi thường đi Sở thú vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The zoo is just around the corner.","vi":"Sở thú ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The kids love feeding the goats at the zoo.","vi":"Bọn trẻ thích cho dê ăn ở sở thú.","context":"Dã ngoại"},
+            {"en":"The zoo has a new baby elephant.","vi":"Sở thú có một chú voi con mới.","context":"Tin tức"},
+            {"en":"We spent all day at the zoo.","vi":"Chúng tôi ở sở thú cả ngày.","context":"Cuối tuần"}
           ]
         },
         {
@@ -443,9 +443,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Amuse (giải trí) + ment + Park → công viên giải trí 🎢"
         ,
           examples: [
-            {"en":"We had fun at the amusement park.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the amusement park on weekends.","vi":"Tôi thường đi Công viên giải trí vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The amusement park is just around the corner.","vi":"Công viên giải trí ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The amusement park has a big roller coaster.","vi":"Công viên giải trí có tàu lượn siêu tốc lớn.","context":"Giải trí"},
+            {"en":"We went to the amusement park for her birthday.","vi":"Chúng tôi đi công viên giải trí mừng sinh nhật cô bé.","context":"Sinh nhật"},
+            {"en":"The amusement park closes at ten.","vi":"Công viên giải trí đóng cửa lúc mười giờ.","context":"Thời gian"}
           ]
         },
         {
@@ -458,9 +458,9 @@ export const PUBLIC_PLACES_TOPIC = {
           related: "gymnasium, gymnast, gymnastics"
         ,
           examples: [
-            {"en":"He goes to the gym every morning.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the gym on weekends.","vi":"Tôi thường đi Phòng tập vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The gym is just around the corner.","vi":"Phòng tập ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I go to the gym after work.","vi":"Tôi đi tập gym sau giờ làm.","context":"Thể thao"},
+            {"en":"The gym has a small swimming pool.","vi":"Phòng tập có một hồ bơi nhỏ.","context":"Tiện ích"},
+            {"en":"My brother joined a gym near his office.","vi":"Anh tôi đăng ký một phòng tập gần chỗ làm.","context":"Sức khỏe"}
           ]
         },
         {
@@ -472,9 +472,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Park cũng có nghĩa \"đỗ xe\" → công viên 🌳"
         ,
           examples: [
-            {"en":"Families enjoy the park on weekends.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the park on weekends.","vi":"Tôi thường đi Công viên vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The park is just around the corner.","vi":"Công viên ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Old people do exercise in the park at dawn.","vi":"Người già tập thể dục trong công viên lúc sáng sớm.","context":"Buổi sáng"},
+            {"en":"We had a picnic in the park.","vi":"Chúng tôi đi dã ngoại ở công viên.","context":"Dã ngoại"},
+            {"en":"The park has a lake and many trees.","vi":"Công viên có một hồ nước và nhiều cây.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -486,9 +486,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Play (chơi) + Ground (mặt đất) → sân chơi"
         ,
           examples: [
-            {"en":"Children play on the playground.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the playground on weekends.","vi":"Tôi thường đi Sân chơi vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The playground is just around the corner.","vi":"Sân chơi ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Children play on the swings at the playground.","vi":"Trẻ em chơi xích đu ở sân chơi.","context":"Tuổi thơ"},
+            {"en":"The new playground is safe and clean.","vi":"Sân chơi mới an toàn và sạch sẽ.","context":"Khu phố"},
+            {"en":"We meet friends at the playground after school.","vi":"Chúng tôi gặp bạn ở sân chơi sau giờ học.","context":"Tình bạn"}
           ]
         },
         {
@@ -500,9 +500,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Swimming + Pool → hồ bơi 🏊"
         ,
           examples: [
-            {"en":"The swimming pool is open all year.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the swimming pool on weekends.","vi":"Tôi thường đi Hồ bơi vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The swimming pool is just around the corner.","vi":"Hồ bơi ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Kids learn to swim at the swimming pool.","vi":"Trẻ em học bơi ở hồ bơi.","context":"Thể thao"},
+            {"en":"The swimming pool is closed for cleaning.","vi":"Hồ bơi đóng cửa để vệ sinh.","context":"Thông báo"},
+            {"en":"Our apartment has a swimming pool on the roof.","vi":"Chung cư chúng tôi có hồ bơi trên sân thượng.","context":"Nhà ở"}
           ]
         },
         {
@@ -514,9 +514,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Air (không) + Port (cảng) → sân bay ✈️"
         ,
           examples: [
-            {"en":"We arrived at the airport early.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the airport on weekends.","vi":"Tôi thường đi Sân bay vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The airport is just around the corner.","vi":"Sân bay ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We arrived at the airport two hours early.","vi":"Chúng tôi đến sân bay sớm hai tiếng.","context":"Du lịch"},
+            {"en":"Tan Son Nhat is a busy airport.","vi":"Tân Sơn Nhất là một sân bay đông đúc.","context":"Địa lý"},
+            {"en":"Dad picked us up at the airport.","vi":"Bố đón chúng tôi ở sân bay.","context":"Gia đình"}
           ]
         },
         {
@@ -528,9 +528,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Harbor → \"ha-bơ\" → cảng. Pearl Harbor"
         ,
           examples: [
-            {"en":"The boats are at the harbor.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the harbor on weekends.","vi":"Tôi thường đi Bến cảng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The harbor is just around the corner.","vi":"Bến cảng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Fishing boats rest in the harbor.","vi":"Thuyền đánh cá neo đậu trong bến cảng.","context":"Làng chài"},
+            {"en":"Big ships enter the harbor at night.","vi":"Tàu lớn vào bến cảng ban đêm.","context":"Biển cả"},
+            {"en":"We walked along the harbor at sunset.","vi":"Chúng tôi dạo dọc bến cảng lúc hoàng hôn.","context":"Du lịch"}
           ]
         },
         {
@@ -542,9 +542,9 @@ export const PUBLIC_PLACES_TOPIC = {
           memoryTip: "Bus + Stop → trạm xe buýt 🚏"
         ,
           examples: [
-            {"en":"Wait at the bus stop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the bus stop on weekends.","vi":"Tôi thường đi Trạm xe buýt vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The bus stop is just around the corner.","vi":"Trạm xe buýt ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I waited at the bus stop for ten minutes.","vi":"Tôi chờ ở trạm xe buýt mười phút.","context":"Giao thông"},
+            {"en":"The bus stop is in front of the school.","vi":"Trạm xe buýt ở trước cổng trường.","context":"Đi học"},
+            {"en":"Get off at the next bus stop.","vi":"Xuống ở trạm xe buýt tiếp theo.","context":"Chỉ đường"}
           ]
         }
       ]
@@ -563,9 +563,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎓"
         ,
           examples: [
-            {"en":"Study at university.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the university on weekends.","vi":"Tôi thường đi Đại học vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The university is just around the corner.","vi":"Đại học ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My sister studies law at university.","vi":"Chị tôi học luật ở đại học.","context":"Học tập"},
+            {"en":"The university has a big library.","vi":"Trường đại học có một thư viện lớn.","context":"Học tập"},
+            {"en":"He got into university this year.","vi":"Năm nay anh ấy đỗ đại học.","context":"Gia đình"}
           ]
         },
         {
@@ -576,9 +576,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎓"
         ,
           examples: [
-            {"en":"College campus.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the college on weekends.","vi":"Tôi thường đi Cao đẳng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The college is just around the corner.","vi":"Cao đẳng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She studies nursing at college.","vi":"Cô ấy học điều dưỡng ở trường cao đẳng.","context":"Học tập"},
+            {"en":"The college offers evening classes.","vi":"Trường cao đẳng có lớp buổi tối.","context":"Học tập"},
+            {"en":"He works part-time while at college.","vi":"Anh ấy làm thêm khi học cao đẳng.","context":"Đời sống"}
           ]
         },
         {
@@ -589,9 +589,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏥"
         ,
           examples: [
-            {"en":"Health clinic.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the clinic on weekends.","vi":"Tôi thường đi Phòng khám vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The clinic is just around the corner.","vi":"Phòng khám ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The clinic opens at seven.","vi":"Phòng khám mở cửa lúc bảy giờ.","context":"Sức khỏe"},
+            {"en":"I took my son to the clinic for a check-up.","vi":"Tôi đưa con trai đến phòng khám kiểm tra sức khỏe.","context":"Chăm con"},
+            {"en":"The village clinic has one doctor.","vi":"Phòng khám trong làng có một bác sĩ.","context":"Nông thôn"}
           ]
         },
         {
@@ -602,9 +602,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🦷"
         ,
           examples: [
-            {"en":"Dentist office.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the dentist on weekends.","vi":"Tôi thường đi Nha sĩ / phòng răng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The dentist is just around the corner.","vi":"Nha sĩ / phòng răng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I go to the dentist twice a year.","vi":"Tôi đi nha sĩ hai lần một năm.","context":"Sức khỏe"},
+            {"en":"The dentist said my teeth are healthy.","vi":"Nha sĩ nói răng tôi khỏe.","context":"Sức khỏe"},
+            {"en":"Kids are often afraid of the dentist.","vi":"Trẻ con thường sợ nha sĩ.","context":"Chăm con"}
           ]
         },
         {
@@ -615,9 +615,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "💳"
         ,
           examples: [
-            {"en":"Use the ATM.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the atm on weekends.","vi":"Tôi thường đi Máy rút tiền vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The atm is just around the corner.","vi":"Máy rút tiền ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Is there an ATM near the hotel?","vi":"Gần khách sạn có máy rút tiền không?","context":"Du lịch"},
+            {"en":"I took out some cash from the ATM.","vi":"Tôi rút ít tiền mặt ở máy rút tiền.","context":"Tài chính"},
+            {"en":"The ATM is out of money.","vi":"Máy rút tiền hết tiền rồi.","context":"Ngân hàng"}
           ]
         },
         {
@@ -628,9 +628,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏛️"
         ,
           examples: [
-            {"en":"Visit city hall.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the city hall on weekends.","vi":"Tôi thường đi Tòa thị chính vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The city hall is just around the corner.","vi":"Tòa thị chính ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The wedding was registered at city hall.","vi":"Đám cưới được đăng ký ở tòa thị chính.","context":"Thủ tục"},
+            {"en":"The old city hall is a French building.","vi":"Tòa thị chính cũ là một công trình kiểu Pháp.","context":"Kiến trúc"},
+            {"en":"A big tree stands in front of city hall.","vi":"Một cây lớn đứng trước tòa thị chính.","context":"Thành phố"}
           ]
         },
         {
@@ -641,9 +641,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"County courthouse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the courthouse on weekends.","vi":"Tôi thường đi Tòa án vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The courthouse is just around the corner.","vi":"Tòa án ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The courthouse is an old stone building.","vi":"Tòa án là một tòa nhà đá cổ.","context":"Kiến trúc"},
+            {"en":"Lawyers walked into the courthouse.","vi":"Các luật sư bước vào tòa án.","context":"Pháp luật"},
+            {"en":"Parking near the courthouse is difficult.","vi":"Đỗ xe gần tòa án rất khó.","context":"Giao thông"}
           ]
         },
         {
@@ -654,9 +654,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏛️"
         ,
           examples: [
-            {"en":"Consulate general.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the consulate on weekends.","vi":"Tôi thường đi Lãnh sự quán vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The consulate is just around the corner.","vi":"Lãnh sự quán ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The Japanese consulate is in District 1.","vi":"Lãnh sự quán Nhật Bản ở Quận 1.","context":"Chỉ đường"},
+            {"en":"I renewed my passport at the consulate.","vi":"Tôi gia hạn hộ chiếu ở lãnh sự quán.","context":"Thủ tục"},
+            {"en":"The consulate helps citizens living abroad.","vi":"Lãnh sự quán hỗ trợ công dân sống ở nước ngoài.","context":"Ngoại giao"}
           ]
         },
         {
@@ -667,9 +667,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎨"
         ,
           examples: [
-            {"en":"Art gallery.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the gallery on weekends.","vi":"Tôi thường đi Phòng trưng bày vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The gallery is just around the corner.","vi":"Phòng trưng bày ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The gallery shows paintings by local artists.","vi":"Phòng trưng bày giới thiệu tranh của họa sĩ địa phương.","context":"Nghệ thuật"},
+            {"en":"We visited a photo gallery in Hoi An.","vi":"Chúng tôi xem một phòng trưng bày ảnh ở Hội An.","context":"Du lịch"},
+            {"en":"The gallery is free to enter.","vi":"Vào phòng trưng bày không mất phí.","context":"Thông tin"}
           ]
         },
         {
@@ -680,9 +680,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎬"
         ,
           examples: [
-            {"en":"New movie theater.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the movie theater on weekends.","vi":"Tôi thường đi Rạp chiếu phim vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The movie theater is just around the corner.","vi":"Rạp chiếu phim ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The movie theater near my house is cheap.","vi":"Rạp chiếu phim gần nhà tôi giá rẻ.","context":"Giải trí"},
+            {"en":"We sat in the back of the movie theater.","vi":"Chúng tôi ngồi cuối rạp chiếu phim.","context":"Rạp phim"},
+            {"en":"The movie theater was cold inside.","vi":"Bên trong rạp chiếu phim rất lạnh.","context":"Rạp phim"}
           ]
         },
         {
@@ -693,9 +693,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎼"
         ,
           examples: [
-            {"en":"Grand concert hall.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the concert hall on weekends.","vi":"Tôi thường đi Phòng hòa nhạc vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The concert hall is just around the corner.","vi":"Phòng hòa nhạc ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The orchestra played at the concert hall.","vi":"Dàn nhạc biểu diễn ở phòng hòa nhạc.","context":"Âm nhạc"},
+            {"en":"The concert hall has excellent sound.","vi":"Phòng hòa nhạc có âm thanh tuyệt vời.","context":"Âm nhạc"},
+            {"en":"We bought tickets at the concert hall.","vi":"Chúng tôi mua vé ở phòng hòa nhạc.","context":"Mua vé"}
           ]
         },
         {
@@ -706,9 +706,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎭"
         ,
           examples: [
-            {"en":"Sydney Opera House.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the opera house on weekends.","vi":"Tôi thường đi Nhà hát opera vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The opera house is just around the corner.","vi":"Nhà hát opera ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The Hanoi Opera House was built in 1911.","vi":"Nhà hát Lớn Hà Nội được xây năm 1911.","context":"Lịch sử"},
+            {"en":"We watched ballet at the opera house.","vi":"Chúng tôi xem ba lê ở nhà hát opera.","context":"Nghệ thuật"},
+            {"en":"People take wedding photos at the opera house.","vi":"Mọi người chụp ảnh cưới ở nhà hát opera.","context":"Đám cưới"}
           ]
         },
         {
@@ -719,22 +719,22 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏟️"
         ,
           examples: [
-            {"en":"Packed stadium.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the stadium on weekends.","vi":"Tôi thường đi Sân vận động vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The stadium is just around the corner.","vi":"Sân vận động ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My Dinh Stadium can hold forty thousand people.","vi":"Sân vận động Mỹ Đình chứa được bốn mươi nghìn người.","context":"Thể thao"},
+            {"en":"Fans filled the stadium before the match.","vi":"Cổ động viên lấp đầy sân vận động trước trận đấu.","context":"Thể thao"},
+            {"en":"The concert was held at the stadium.","vi":"Buổi hòa nhạc được tổ chức ở sân vận động.","context":"Âm nhạc"}
           ]
         },
         {
           word: "Arena",
           phonetic: "/əˈriːnə/",
-          meaning: "Đấu trường",
+          meaning: "Nhà thi đấu / Đấu trường",
           example: "Indoor arena.",
           illustration: "🏟️"
         ,
           examples: [
-            {"en":"Indoor arena.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the arena on weekends.","vi":"Tôi thường đi Đấu trường vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The arena is just around the corner.","vi":"Đấu trường ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The basketball game is at the indoor arena.","vi":"Trận bóng rổ diễn ra ở nhà thi đấu trong nhà.","context":"Thể thao"},
+            {"en":"The new arena seats five thousand fans.","vi":"Nhà thi đấu mới có năm nghìn chỗ ngồi.","context":"Thể thao"},
+            {"en":"The arena hosts concerts on weekends.","vi":"Nhà thi đấu tổ chức hòa nhạc vào cuối tuần.","context":"Giải trí"}
           ]
         },
         {
@@ -745,9 +745,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🐠"
         ,
           examples: [
-            {"en":"City aquarium.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the aquarium on weekends.","vi":"Tôi thường đi Thủy cung vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The aquarium is just around the corner.","vi":"Thủy cung ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The aquarium has a shark tunnel.","vi":"Thủy cung có đường hầm cá mập.","context":"Du lịch"},
+            {"en":"Kids watched the fish at the aquarium.","vi":"Bọn trẻ ngắm cá ở thủy cung.","context":"Dã ngoại"},
+            {"en":"The aquarium teaches people about the ocean.","vi":"Thủy cung giúp mọi người hiểu về đại dương.","context":"Giáo dục"}
           ]
         },
         {
@@ -758,9 +758,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎡"
         ,
           examples: [
-            {"en":"Disney theme park.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the theme park on weekends.","vi":"Tôi thường đi Công viên chủ đề vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The theme park is just around the corner.","vi":"Công viên chủ đề ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The theme park has a pirate ship ride.","vi":"Công viên chủ đề có trò tàu cướp biển.","context":"Giải trí"},
+            {"en":"We took the cable car to the theme park.","vi":"Chúng tôi đi cáp treo đến công viên chủ đề.","context":"Du lịch"},
+            {"en":"The theme park is crowded in summer.","vi":"Công viên chủ đề đông khách vào mùa hè.","context":"Mùa hè"}
           ]
         },
         {
@@ -771,9 +771,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏖️"
         ,
           examples: [
-            {"en":"Sunny beach.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the beach on weekends.","vi":"Tôi thường đi Bãi biển vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The beach is just around the corner.","vi":"Bãi biển ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The beach is ten minutes from our hotel.","vi":"Bãi biển cách khách sạn mười phút.","context":"Du lịch"},
+            {"en":"Lifeguards watch the beach all day.","vi":"Nhân viên cứu hộ canh bãi biển cả ngày.","context":"An toàn"},
+            {"en":"We collected shells on the beach.","vi":"Chúng tôi nhặt vỏ sò trên bãi biển.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -784,9 +784,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏬"
         ,
           examples: [
-            {"en":"New shopping center.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the shopping center on weekends.","vi":"Tôi thường đi Trung tâm mua sắm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The shopping center is just around the corner.","vi":"Trung tâm mua sắm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The shopping center has a cinema upstairs.","vi":"Trung tâm mua sắm có rạp phim ở tầng trên.","context":"Giải trí"},
+            {"en":"We met at the shopping center entrance.","vi":"Chúng tôi gặp nhau ở lối vào trung tâm mua sắm.","context":"Hẹn gặp"},
+            {"en":"The shopping center is open until ten.","vi":"Trung tâm mua sắm mở cửa đến mười giờ.","context":"Mua sắm"}
           ]
         },
         {
@@ -797,9 +797,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏪"
         ,
           examples: [
-            {"en":"Department store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the store on weekends.","vi":"Tôi thường đi Cửa hàng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The store is just around the corner.","vi":"Cửa hàng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The store on the corner sells rice.","vi":"Cửa hàng ở góc đường bán gạo.","context":"Mua sắm"},
+            {"en":"What time does the store open?","vi":"Cửa hàng mở cửa lúc mấy giờ?","context":"Mua sắm"},
+            {"en":"She runs a small store in the village.","vi":"Cô ấy mở một cửa hàng nhỏ trong làng.","context":"Kinh doanh"}
           ]
         },
         {
@@ -810,9 +810,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏪"
         ,
           examples: [
-            {"en":"Flower shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the shop on weekends.","vi":"Tôi thường đi Cửa hiệu vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The shop is just around the corner.","vi":"Cửa hiệu ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"This shop sells handmade bags.","vi":"Cửa hiệu này bán túi thủ công.","context":"Mua sắm"},
+            {"en":"The shop is closed on Mondays.","vi":"Cửa hiệu đóng cửa vào thứ Hai.","context":"Thông báo"},
+            {"en":"My uncle opened a phone repair shop.","vi":"Chú tôi mở cửa hiệu sửa điện thoại.","context":"Kinh doanh"}
           ]
         },
         {
@@ -823,9 +823,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏪"
         ,
           examples: [
-            {"en":"24-hour convenience store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the convenience store on weekends.","vi":"Tôi thường đi Cửa hàng tiện lợi vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The convenience store is just around the corner.","vi":"Cửa hàng tiện lợi ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I bought water at the convenience store.","vi":"Tôi mua nước ở cửa hàng tiện lợi.","context":"Mua sắm"},
+            {"en":"We stopped at a convenience store for snacks.","vi":"Chúng tôi ghé cửa hàng tiện lợi mua đồ ăn vặt.","context":"Mua sắm"},
+            {"en":"Students eat quick lunches at the convenience store.","vi":"Học sinh ăn trưa nhanh ở cửa hàng tiện lợi.","context":"Ăn uống"}
           ]
         },
         {
@@ -836,9 +836,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🥬"
         ,
           examples: [
-            {"en":"Buy at the grocery.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the grocery on weekends.","vi":"Tôi thường đi Tiệm tạp hóa vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The grocery is just around the corner.","vi":"Tiệm tạp hóa ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Mom buys eggs at the grocery near our house.","vi":"Mẹ mua trứng ở tiệm tạp hóa gần nhà.","context":"Đi chợ"},
+            {"en":"The grocery sells fresh herbs every morning.","vi":"Tiệm tạp hóa bán rau thơm tươi mỗi sáng.","context":"Mua sắm"},
+            {"en":"Our neighbor runs a small grocery.","vi":"Hàng xóm tôi mở một tiệm tạp hóa nhỏ.","context":"Kinh doanh"}
           ]
         },
         {
@@ -849,9 +849,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🥩"
         ,
           examples: [
-            {"en":"Meat butcher.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the butcher on weekends.","vi":"Tôi thường đi Tiệm thịt vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The butcher is just around the corner.","vi":"Tiệm thịt ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We bought pork at the butcher.","vi":"Chúng tôi mua thịt heo ở tiệm thịt.","context":"Đi chợ"},
+            {"en":"The butcher cuts the meat for you.","vi":"Người bán thịt cắt thịt giúp bạn.","context":"Mua sắm"},
+            {"en":"The butcher opens very early.","vi":"Tiệm thịt mở cửa rất sớm.","context":"Buổi sáng"}
           ]
         },
         {
@@ -862,35 +862,37 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "☕"
         ,
           examples: [
-            {"en":"Starbucks coffee shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the coffee shop on weekends.","vi":"Tôi thường đi Quán cà phê vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The coffee shop is just around the corner.","vi":"Quán cà phê ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The coffee shop plays soft music.","vi":"Quán cà phê mở nhạc nhẹ.","context":"Thư giãn"},
+            {"en":"He works on his laptop at a coffee shop.","vi":"Anh ấy làm việc với máy tính ở quán cà phê.","context":"Công việc"},
+            {"en":"Every street in Hanoi has a coffee shop.","vi":"Phố nào ở Hà Nội cũng có quán cà phê.","context":"Văn hóa"}
           ]
         },
         {
           word: "Bar",
+          rating: "adult",
           phonetic: "/bɑːr/",
           meaning: "Quán bar",
           example: "Sports bar.",
           illustration: "🍺"
         ,
           examples: [
-            {"en":"Sports bar.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the bar on weekends.","vi":"Tôi thường đi Quán bar vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The bar is just around the corner.","vi":"Quán bar ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The hotel bar closes at midnight.","vi":"Quầy bar của khách sạn đóng cửa lúc nửa đêm.","context":"Khách sạn"},
+            {"en":"Bars must not serve drinks to anyone under eighteen.","vi":"Quán bar không được bán đồ uống cho người dưới mười tám tuổi.","context":"Pháp luật"},
+            {"en":"He works at a bar as a waiter.","vi":"Anh ấy làm phục vụ ở một quán bar.","context":"Công việc"}
           ]
         },
         {
           word: "Pub",
+          rating: "adult",
           phonetic: "/pʌb/",
           meaning: "Quán rượu",
           example: "English pub.",
           illustration: "🍻"
         ,
           examples: [
-            {"en":"English pub.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the pub on weekends.","vi":"Tôi thường đi Quán rượu vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The pub is just around the corner.","vi":"Quán rượu ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The pub serves food at lunchtime.","vi":"Quán rượu có phục vụ đồ ăn vào giờ trưa.","context":"Ăn uống"},
+            {"en":"Never drive home from the pub after drinking.","vi":"Đừng bao giờ lái xe về sau khi uống rượu ở quán.","context":"An toàn"},
+            {"en":"Old pubs in England have wooden walls.","vi":"Những quán rượu cổ ở Anh có tường gỗ.","context":"Văn hóa"}
           ]
         },
         {
@@ -901,9 +903,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎵"
         ,
           examples: [
-            {"en":"Busy nightclub.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the nightclub on weekends.","vi":"Tôi thường đi Hộp đêm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The nightclub is just around the corner.","vi":"Hộp đêm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The nightclub opens at ten at night.","vi":"Hộp đêm mở cửa lúc mười giờ tối.","context":"Giải trí"},
+            {"en":"Neighbors complained about noise from the nightclub.","vi":"Hàng xóm phàn nàn về tiếng ồn từ hộp đêm.","context":"Khu phố"},
+            {"en":"You must be eighteen to enter the nightclub.","vi":"Phải đủ mười tám tuổi mới được vào hộp đêm.","context":"Quy định"}
           ]
         },
         {
@@ -914,9 +916,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏩"
         ,
           examples: [
-            {"en":"Roadside motel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the motel on weekends.","vi":"Tôi thường đi Nhà nghỉ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The motel is just around the corner.","vi":"Nhà nghỉ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We stayed at a motel near the highway.","vi":"Chúng tôi ở một nhà nghỉ gần đường cao tốc.","context":"Du lịch"},
+            {"en":"The motel was cheap but clean.","vi":"Nhà nghỉ giá rẻ nhưng sạch sẽ.","context":"Đánh giá"},
+            {"en":"The motel has free parking.","vi":"Nhà nghỉ có chỗ đỗ xe miễn phí.","context":"Tiện ích"}
           ]
         },
         {
@@ -927,9 +929,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🛏️"
         ,
           examples: [
-            {"en":"Youth hostel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the hostel on weekends.","vi":"Tôi thường đi Nhà trọ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The hostel is just around the corner.","vi":"Nhà trọ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Backpackers sleep in the hostel's shared rooms.","vi":"Khách ba lô ngủ ở phòng tập thể của nhà trọ.","context":"Du lịch"},
+            {"en":"The hostel has a kitchen for guests.","vi":"Nhà trọ có bếp cho khách dùng.","context":"Tiện ích"},
+            {"en":"I met friends from many countries at the hostel.","vi":"Tôi quen bạn từ nhiều nước ở nhà trọ.","context":"Kết bạn"}
           ]
         },
         {
@@ -940,9 +942,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏨"
         ,
           examples: [
-            {"en":"Country inn.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the inn on weekends.","vi":"Tôi thường đi Quán trọ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The inn is just around the corner.","vi":"Quán trọ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The old inn has only six rooms.","vi":"Quán trọ cũ chỉ có sáu phòng.","context":"Du lịch"},
+            {"en":"Travelers rested at the inn for the night.","vi":"Khách lữ hành nghỉ lại quán trọ qua đêm.","context":"Lịch sử"},
+            {"en":"The inn serves a simple breakfast.","vi":"Quán trọ phục vụ bữa sáng đơn giản.","context":"Ăn uống"}
           ]
         },
         {
@@ -953,9 +955,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏖️"
         ,
           examples: [
-            {"en":"Beach resort.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the resort on weekends.","vi":"Tôi thường đi Khu nghỉ dưỡng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The resort is just around the corner.","vi":"Khu nghỉ dưỡng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We spent three days at a beach resort.","vi":"Chúng tôi ở khu nghỉ dưỡng biển ba ngày.","context":"Du lịch"},
+            {"en":"The resort has its own private beach.","vi":"Khu nghỉ dưỡng có bãi biển riêng.","context":"Tiện ích"},
+            {"en":"Many resorts open along the Da Nang coast.","vi":"Nhiều khu nghỉ dưỡng mở dọc bờ biển Đà Nẵng.","context":"Kinh tế"}
           ]
         },
         {
@@ -966,9 +968,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "💆"
         ,
           examples: [
-            {"en":"Relax at the spa.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the spa on weekends.","vi":"Tôi thường đi Spa vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The spa is just around the corner.","vi":"Spa ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Mom got a massage at the spa.","vi":"Mẹ đi massage ở spa.","context":"Thư giãn"},
+            {"en":"The hotel spa uses herbal oils.","vi":"Spa của khách sạn dùng tinh dầu thảo mộc.","context":"Làm đẹp"},
+            {"en":"She gave her mother a spa voucher.","vi":"Cô ấy tặng mẹ một phiếu dịch vụ spa.","context":"Quà tặng"}
           ]
         },
         {
@@ -979,9 +981,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "💇"
         ,
           examples: [
-            {"en":"Hair salon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the salon on weekends.","vi":"Tôi thường đi Tiệm làm tóc vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The salon is just around the corner.","vi":"Tiệm làm tóc ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She had her hair colored at the salon.","vi":"Cô ấy nhuộm tóc ở tiệm làm tóc.","context":"Làm đẹp"},
+            {"en":"The salon is busy before Tet.","vi":"Tiệm làm tóc đông khách trước Tết.","context":"Ngày Tết"},
+            {"en":"I booked a salon appointment for Saturday.","vi":"Tôi đặt lịch làm tóc vào thứ Bảy.","context":"Lịch hẹn"}
           ]
         },
         {
@@ -992,9 +994,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "💈"
         ,
           examples: [
-            {"en":"Barber shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the barber on weekends.","vi":"Tôi thường đi Tiệm hớt tóc vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The barber is just around the corner.","vi":"Tiệm hớt tóc ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The barber cut my hair very short.","vi":"Thợ hớt tóc cắt tóc tôi rất ngắn.","context":"Làm đẹp"},
+            {"en":"A street barber works under the big tree.","vi":"Một ông thợ hớt tóc vỉa hè làm việc dưới gốc cây.","context":"Ngoài phố"},
+            {"en":"My grandpa has used the same barber for years.","vi":"Ông tôi hớt tóc ở cùng một thợ nhiều năm.","context":"Gia đình"}
           ]
         },
         {
@@ -1005,9 +1007,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🚉"
         ,
           examples: [
-            {"en":"Busy train station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the train station on weekends.","vi":"Tôi thường đi Ga tàu hỏa vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The train station is just around the corner.","vi":"Ga tàu hỏa ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Hanoi train station is in the city center.","vi":"Ga Hà Nội nằm ở trung tâm thành phố.","context":"Giao thông"},
+            {"en":"We arrived at the train station early.","vi":"Chúng tôi đến ga tàu sớm.","context":"Du lịch"},
+            {"en":"The train station was crowded before Tet.","vi":"Ga tàu đông nghịt trước Tết.","context":"Ngày Tết"}
           ]
         },
         {
@@ -1018,9 +1020,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🚌"
         ,
           examples: [
-            {"en":"Central bus station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the bus station on weekends.","vi":"Tôi thường đi Bến xe buýt vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The bus station is just around the corner.","vi":"Bến xe buýt ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Buses to Da Lat leave from this bus station.","vi":"Xe đi Đà Lạt xuất phát từ bến xe này.","context":"Giao thông"},
+            {"en":"The bus station is busy at weekends.","vi":"Bến xe đông vào cuối tuần.","context":"Đi lại"},
+            {"en":"Buy your ticket inside the bus station.","vi":"Mua vé bên trong bến xe.","context":"Mua vé"}
           ]
         },
         {
@@ -1031,9 +1033,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🚇"
         ,
           examples: [
-            {"en":"Subway station.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the subway station on weekends.","vi":"Tôi thường đi Ga tàu điện ngầm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The subway station is just around the corner.","vi":"Ga tàu điện ngầm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The subway station is under the park.","vi":"Ga tàu điện ngầm nằm dưới công viên.","context":"Giao thông"},
+            {"en":"Ho Chi Minh City opened its first subway station recently.","vi":"TP.HCM gần đây mở ga tàu điện ngầm đầu tiên.","context":"Tin tức"},
+            {"en":"Meet me at the subway station exit.","vi":"Gặp tôi ở lối ra ga tàu điện ngầm.","context":"Hẹn gặp"}
           ]
         },
         {
@@ -1044,9 +1046,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⚓"
         ,
           examples: [
-            {"en":"Ocean port.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the port on weekends.","vi":"Tôi thường đi Cảng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The port is just around the corner.","vi":"Cảng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Hai Phong is a big port city.","vi":"Hải Phòng là thành phố cảng lớn.","context":"Địa lý"},
+            {"en":"The ship stayed in port for two days.","vi":"Con tàu cập cảng hai ngày.","context":"Biển cả"},
+            {"en":"Containers are loaded at the port.","vi":"Container được bốc xếp tại cảng.","context":"Kinh tế"}
           ]
         },
         {
@@ -1057,9 +1059,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🌊"
         ,
           examples: [
-            {"en":"Fishing pier.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the pier on weekends.","vi":"Tôi thường đi Cầu cảng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The pier is just around the corner.","vi":"Cầu cảng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We fished from the end of the pier.","vi":"Chúng tôi câu cá ở cuối cầu cảng.","context":"Câu cá"},
+            {"en":"The boat leaves from the pier at eight.","vi":"Thuyền rời cầu cảng lúc tám giờ.","context":"Du lịch"},
+            {"en":"Kids ran along the wooden pier.","vi":"Bọn trẻ chạy dọc cầu cảng bằng gỗ.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -1070,9 +1072,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🅿️"
         ,
           examples: [
-            {"en":"Huge parking lot.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the parking lot on weekends.","vi":"Tôi thường đi Bãi đỗ xe vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The parking lot is just around the corner.","vi":"Bãi đỗ xe ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The parking lot is full.","vi":"Bãi đỗ xe đã kín chỗ.","context":"Lái xe"},
+            {"en":"I left my motorbike in the parking lot.","vi":"Tôi để xe máy ở bãi đỗ xe.","context":"Mua sắm"},
+            {"en":"The supermarket has a free parking lot.","vi":"Siêu thị có bãi đỗ xe miễn phí.","context":"Tiện ích"}
           ]
         },
         {
@@ -1083,9 +1085,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Car garage.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the garage on weekends.","vi":"Tôi thường đi Gara vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The garage is just around the corner.","vi":"Gara ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My car is at the garage for repairs.","vi":"Xe tôi đang ở gara để sửa.","context":"Sửa chữa"},
+            {"en":"The garage fixed our brakes quickly.","vi":"Gara sửa phanh xe cho chúng tôi rất nhanh.","context":"Sửa chữa"},
+            {"en":"Dad knows the owner of the garage.","vi":"Bố quen chủ gara.","context":"Gia đình"}
           ]
         },
         {
@@ -1096,9 +1098,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏭"
         ,
           examples: [
-            {"en":"Car factory.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the factory on weekends.","vi":"Tôi thường đi Nhà máy vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The factory is just around the corner.","vi":"Nhà máy ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My uncle works at a shoe factory.","vi":"Chú tôi làm việc ở một nhà máy giày.","context":"Công việc"},
+            {"en":"The factory makes phone parts.","vi":"Nhà máy sản xuất linh kiện điện thoại.","context":"Kinh tế"},
+            {"en":"Workers leave the factory at five.","vi":"Công nhân tan ca ở nhà máy lúc năm giờ.","context":"Công việc"}
           ]
         },
         {
@@ -1109,9 +1111,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏢"
         ,
           examples: [
-            {"en":"New office.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the office on weekends.","vi":"Tôi thường đi Văn phòng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The office is just around the corner.","vi":"Văn phòng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I get to the office at eight.","vi":"Tôi đến văn phòng lúc tám giờ.","context":"Công việc"},
+            {"en":"Our office has a small kitchen.","vi":"Văn phòng chúng tôi có một bếp nhỏ.","context":"Công việc"},
+            {"en":"Please come to my office after class.","vi":"Sau giờ học em lên văn phòng gặp thầy.","context":"Ở trường"}
           ]
         },
         {
@@ -1122,9 +1124,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏢"
         ,
           examples: [
-            {"en":"Tall office building.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the office building on weekends.","vi":"Tôi thường đi Tòa nhà văn phòng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The office building is just around the corner.","vi":"Tòa nhà văn phòng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She works in a tall office building.","vi":"Cô ấy làm việc trong một tòa nhà văn phòng cao.","context":"Công việc"},
+            {"en":"The office building has twenty floors.","vi":"Tòa nhà văn phòng có hai mươi tầng.","context":"Kiến trúc"},
+            {"en":"Many cafés surround the office building.","vi":"Nhiều quán cà phê bao quanh tòa nhà văn phòng.","context":"Thành phố"}
           ]
         },
         {
@@ -1135,9 +1137,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏙️"
         ,
           examples: [
-            {"en":"New York skyscraper.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the skyscraper on weekends.","vi":"Tôi thường đi Tòa nhà chọc trời vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The skyscraper is just around the corner.","vi":"Tòa nhà chọc trời ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Landmark 81 is the tallest skyscraper in Vietnam.","vi":"Landmark 81 là tòa nhà chọc trời cao nhất Việt Nam.","context":"Kiến trúc"},
+            {"en":"You can see the city from the skyscraper.","vi":"Từ tòa nhà chọc trời có thể ngắm toàn thành phố.","context":"Du lịch"},
+            {"en":"New skyscrapers change the city skyline.","vi":"Những tòa nhà chọc trời mới thay đổi đường chân trời thành phố.","context":"Thành phố"}
           ]
         },
         {
@@ -1148,9 +1150,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏢"
         ,
           examples: [
-            {"en":"Apartment complex.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the apartment on weekends.","vi":"Tôi thường đi Căn hộ / chung cư vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The apartment is just around the corner.","vi":"Căn hộ / chung cư ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We live in a small apartment on the fifth floor.","vi":"Chúng tôi sống trong một căn hộ nhỏ ở tầng năm.","context":"Nhà ở"},
+            {"en":"The apartment has two bedrooms.","vi":"Căn hộ có hai phòng ngủ.","context":"Thuê nhà"},
+            {"en":"Rent for this apartment is high.","vi":"Tiền thuê căn hộ này khá cao.","context":"Tài chính"}
           ]
         },
         {
@@ -1161,9 +1163,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🛕"
         ,
           examples: [
-            {"en":"Ancient pagoda.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the pagoda on weekends.","vi":"Tôi thường đi Chùa tháp vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The pagoda is just around the corner.","vi":"Chùa tháp ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The One Pillar Pagoda is in Hanoi.","vi":"Chùa Một Cột ở Hà Nội.","context":"Du lịch"},
+            {"en":"We burned incense at the pagoda.","vi":"Chúng tôi thắp hương ở chùa.","context":"Tín ngưỡng"},
+            {"en":"Thien Mu Pagoda stands by the Perfume River.","vi":"Chùa Thiên Mụ nằm bên bờ sông Hương.","context":"Địa lý"}
           ]
         },
         {
@@ -1174,9 +1176,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🕌"
         ,
           examples: [
-            {"en":"Grand mosque.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the mosque on weekends.","vi":"Tôi thường đi Thánh đường Hồi giáo vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The mosque is just around the corner.","vi":"Thánh đường Hồi giáo ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The mosque in Saigon is over a hundred years old.","vi":"Thánh đường Hồi giáo ở Sài Gòn đã hơn trăm năm tuổi.","context":"Lịch sử"},
+            {"en":"Visitors take off their shoes in the mosque.","vi":"Khách tham quan cởi giày khi vào thánh đường Hồi giáo.","context":"Lịch sự"},
+            {"en":"The mosque has a tall white tower.","vi":"Thánh đường Hồi giáo có một tháp trắng cao.","context":"Kiến trúc"}
           ]
         },
         {
@@ -1187,9 +1189,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⛩️"
         ,
           examples: [
-            {"en":"Japanese shrine.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the shrine on weekends.","vi":"Tôi thường đi Đền thờ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The shrine is just around the corner.","vi":"Đền thờ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"There is a small shrine at the village gate.","vi":"Có một ngôi đền nhỏ ở cổng làng.","context":"Nông thôn"},
+            {"en":"Families leave fruit at the shrine.","vi":"Các gia đình đặt trái cây ở đền thờ.","context":"Tín ngưỡng"},
+            {"en":"The shrine honors a local hero.","vi":"Đền thờ tưởng nhớ một anh hùng địa phương.","context":"Lịch sử"}
           ]
         },
         {
@@ -1200,9 +1202,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🕍"
         ,
           examples: [
-            {"en":"Old synagogue.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the synagogue on weekends.","vi":"Tôi thường đi Nhà nguyện Do Thái vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The synagogue is just around the corner.","vi":"Nhà nguyện Do Thái ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The old synagogue is in the city center.","vi":"Nhà nguyện Do Thái cổ nằm ở trung tâm thành phố.","context":"Kiến trúc"},
+            {"en":"Tourists visited a synagogue in Prague.","vi":"Du khách thăm một nhà nguyện Do Thái ở Praha.","context":"Du lịch"},
+            {"en":"The synagogue has beautiful windows.","vi":"Nhà nguyện Do Thái có những ô cửa sổ rất đẹp.","context":"Nghệ thuật"}
           ]
         },
         {
@@ -1213,9 +1215,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⛪"
         ,
           examples: [
-            {"en":"Notre Dame cathedral.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the cathedral on weekends.","vi":"Tôi thường đi Nhà thờ lớn vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The cathedral is just around the corner.","vi":"Nhà thờ lớn ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Notre Dame Cathedral is a famous Saigon landmark.","vi":"Nhà thờ Đức Bà là địa danh nổi tiếng của Sài Gòn.","context":"Du lịch"},
+            {"en":"The cathedral bells ring on Sunday.","vi":"Chuông nhà thờ lớn vang vào Chủ nhật.","context":"Tín ngưỡng"},
+            {"en":"Many couples take photos outside the cathedral.","vi":"Nhiều cặp đôi chụp ảnh trước nhà thờ lớn.","context":"Đám cưới"}
           ]
         },
         {
@@ -1226,9 +1228,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⛪"
         ,
           examples: [
-            {"en":"Mountain monastery.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the monastery on weekends.","vi":"Tôi thường đi Tu viện vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The monastery is just around the corner.","vi":"Tu viện ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The monks live in a monastery on the hill.","vi":"Các nhà sư sống trong tu viện trên đồi.","context":"Tín ngưỡng"},
+            {"en":"The monastery garden is very peaceful.","vi":"Khu vườn của tu viện rất yên bình.","context":"Thiên nhiên"},
+            {"en":"Visitors must be quiet in the monastery.","vi":"Khách tham quan phải giữ yên lặng trong tu viện.","context":"Quy định"}
           ]
         },
         {
@@ -1239,9 +1241,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⚰️"
         ,
           examples: [
-            {"en":"Old cemetery.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the cemetery on weekends.","vi":"Tôi thường đi Nghĩa trang vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The cemetery is just around the corner.","vi":"Nghĩa trang ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Families visit the cemetery before Tet.","vi":"Các gia đình đi tảo mộ ở nghĩa trang trước Tết.","context":"Ngày Tết"},
+            {"en":"The war cemetery is well kept.","vi":"Nghĩa trang liệt sĩ được chăm sóc chu đáo.","context":"Lịch sử"},
+            {"en":"Flowers grow along the cemetery path.","vi":"Hoa mọc dọc lối đi trong nghĩa trang.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1252,9 +1254,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⚰️"
         ,
           examples: [
-            {"en":"Church graveyard.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the graveyard on weekends.","vi":"Tôi thường đi Nghĩa địa vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The graveyard is just around the corner.","vi":"Nghĩa địa ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"An old graveyard lies behind the church.","vi":"Một nghĩa địa cũ nằm sau nhà thờ.","context":"Nông thôn"},
+            {"en":"The story is set in a quiet graveyard.","vi":"Câu chuyện diễn ra ở một nghĩa địa vắng lặng.","context":"Đọc sách"},
+            {"en":"Grass covered the old graveyard.","vi":"Cỏ phủ kín nghĩa địa cũ.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1265,9 +1267,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🗿"
         ,
           examples: [
-            {"en":"War monument.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the monument on weekends.","vi":"Tôi thường đi Đài tưởng niệm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The monument is just around the corner.","vi":"Đài tưởng niệm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The monument honors soldiers from the war.","vi":"Đài tưởng niệm vinh danh những người lính trong chiến tranh.","context":"Lịch sử"},
+            {"en":"Tourists take photos at the monument.","vi":"Du khách chụp ảnh ở đài tưởng niệm.","context":"Du lịch"},
+            {"en":"A new monument stands in the square.","vi":"Một đài tưởng niệm mới được dựng ở quảng trường.","context":"Thành phố"}
           ]
         },
         {
@@ -1278,9 +1280,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🗽"
         ,
           examples: [
-            {"en":"Statue of Liberty.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the statue on weekends.","vi":"Tôi thường đi Tượng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The statue is just around the corner.","vi":"Tượng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"A statue of a famous poet stands in the park.","vi":"Tượng một nhà thơ nổi tiếng đứng trong công viên.","context":"Văn hóa"},
+            {"en":"The Buddha statue is made of stone.","vi":"Tượng Phật được làm bằng đá.","context":"Tín ngưỡng"},
+            {"en":"Kids climbed onto the base of the statue.","vi":"Bọn trẻ trèo lên bệ tượng.","context":"Công viên"}
           ]
         },
         {
@@ -1291,9 +1293,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⛲"
         ,
           examples: [
-            {"en":"City fountain.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the fountain on weekends.","vi":"Tôi thường đi Đài phun nước vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The fountain is just around the corner.","vi":"Đài phun nước ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Children played near the fountain.","vi":"Trẻ em chơi gần đài phun nước.","context":"Công viên"},
+            {"en":"The fountain lights up at night.","vi":"Đài phun nước sáng đèn vào ban đêm.","context":"Buổi tối"},
+            {"en":"People throw coins into the fountain.","vi":"Mọi người ném đồng xu vào đài phun nước.","context":"Du lịch"}
           ]
         },
         {
@@ -1304,9 +1306,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏟️"
         ,
           examples: [
-            {"en":"Main plaza.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the plaza on weekends.","vi":"Tôi thường đi Quảng trường vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The plaza is just around the corner.","vi":"Quảng trường ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The plaza is full of people at New Year.","vi":"Quảng trường đông nghịt người vào dịp năm mới.","context":"Lễ hội"},
+            {"en":"A market is held in the plaza on Sundays.","vi":"Chợ phiên họp ở quảng trường vào Chủ nhật.","context":"Mua sắm"},
+            {"en":"We met in front of the plaza.","vi":"Chúng tôi gặp nhau trước quảng trường.","context":"Hẹn gặp"}
           ]
         },
         {
@@ -1317,9 +1319,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🔲"
         ,
           examples: [
-            {"en":"Times Square.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the square on weekends.","vi":"Tôi thường đi Quảng trường vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The square is just around the corner.","vi":"Quảng trường ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Ba Dinh Square is in Hanoi.","vi":"Quảng trường Ba Đình ở Hà Nội.","context":"Địa lý"},
+            {"en":"Kids fly kites in the square in the evening.","vi":"Trẻ con thả diều ở quảng trường buổi chiều.","context":"Tuổi thơ"},
+            {"en":"The town square has a big clock.","vi":"Quảng trường thị trấn có một chiếc đồng hồ lớn.","context":"Kiến trúc"}
           ]
         },
         {
@@ -1330,9 +1332,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🌉"
         ,
           examples: [
-            {"en":"Golden Gate Bridge.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the bridge on weekends.","vi":"Tôi thường đi Cầu vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The bridge is just around the corner.","vi":"Cầu ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Giant stone hands hold up Da Nang's Golden Bridge.","vi":"Đôi bàn tay đá khổng lồ nâng Cầu Vàng ở Đà Nẵng.","context":"Du lịch"},
+            {"en":"We crossed the bridge on foot.","vi":"Chúng tôi đi bộ qua cầu.","context":"Đi lại"},
+            {"en":"The new bridge cut travel time in half.","vi":"Cây cầu mới rút ngắn một nửa thời gian đi lại.","context":"Giao thông"}
           ]
         },
         {
@@ -1343,9 +1345,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏰"
         ,
           examples: [
-            {"en":"Medieval castle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the castle on weekends.","vi":"Tôi thường đi Lâu đài vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The castle is just around the corner.","vi":"Lâu đài ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The castle stands on a high hill.","vi":"Tòa lâu đài đứng trên đồi cao.","context":"Du lịch"},
+            {"en":"The princess lived in a castle.","vi":"Nàng công chúa sống trong một lâu đài.","context":"Truyện cổ tích"},
+            {"en":"We built a sand castle at the beach.","vi":"Chúng tôi xây lâu đài cát trên bãi biển.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -1356,9 +1358,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏰"
         ,
           examples: [
-            {"en":"Royal palace.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the palace on weekends.","vi":"Tôi thường đi Cung điện vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The palace is just around the corner.","vi":"Cung điện ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The king lived in the palace in Hue.","vi":"Nhà vua sống trong cung điện ở Huế.","context":"Lịch sử"},
+            {"en":"The palace has beautiful gardens.","vi":"Cung điện có những khu vườn đẹp.","context":"Du lịch"},
+            {"en":"Guards stand at the palace gate.","vi":"Lính canh đứng ở cổng cung điện.","context":"Văn hóa"}
           ]
         },
         {
@@ -1369,9 +1371,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏰"
         ,
           examples: [
-            {"en":"Old fort.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the fort on weekends.","vi":"Tôi thường đi Pháo đài vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The fort is just around the corner.","vi":"Pháo đài ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The old fort protected the city.","vi":"Pháo đài cũ từng bảo vệ thành phố.","context":"Lịch sử"},
+            {"en":"We climbed the walls of the fort.","vi":"Chúng tôi trèo lên tường pháo đài.","context":"Du lịch"},
+            {"en":"The kids built a fort out of blankets.","vi":"Bọn trẻ dựng một pháo đài bằng chăn.","context":"Trò chơi"}
           ]
         },
         {
@@ -1382,9 +1384,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🗼"
         ,
           examples: [
-            {"en":"Eiffel Tower.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the tower on weekends.","vi":"Tôi thường đi Tháp vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The tower is just around the corner.","vi":"Tháp ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The Eiffel Tower is in Paris.","vi":"Tháp Eiffel ở Paris.","context":"Du lịch"},
+            {"en":"Water is stored in the tall tower.","vi":"Nước được chứa trong tòa tháp cao.","context":"Tiện ích"},
+            {"en":"The Cham towers in Nha Trang are very old.","vi":"Tháp Chàm ở Nha Trang rất cổ.","context":"Lịch sử"}
           ]
         },
         {
@@ -1395,9 +1397,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🚜"
         ,
           examples: [
-            {"en":"Family farm.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the farm on weekends.","vi":"Tôi thường đi Nông trại vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The farm is just around the corner.","vi":"Nông trại ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My grandparents have a small farm.","vi":"Ông bà tôi có một trang trại nhỏ.","context":"Gia đình"},
+            {"en":"We visited a strawberry farm in Da Lat.","vi":"Chúng tôi thăm vườn dâu ở Đà Lạt.","context":"Du lịch"},
+            {"en":"Farm work starts before sunrise.","vi":"Việc nông trại bắt đầu trước khi mặt trời mọc.","context":"Nông nghiệp"}
           ]
         },
         {
@@ -1408,9 +1410,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🐄"
         ,
           examples: [
-            {"en":"Cattle ranch.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the ranch on weekends.","vi":"Tôi thường đi Trang trại lớn vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The ranch is just around the corner.","vi":"Trang trại lớn ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Cowboys work on a ranch in Texas.","vi":"Những chàng cao bồi làm việc ở một trang trại lớn tại Texas.","context":"Văn hóa"},
+            {"en":"The ranch has hundreds of cattle.","vi":"Trang trại lớn có hàng trăm con bò.","context":"Nông nghiệp"},
+            {"en":"We rode horses at the ranch.","vi":"Chúng tôi cưỡi ngựa ở trang trại lớn.","context":"Du lịch"}
           ]
         },
         {
@@ -1421,9 +1423,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏘️"
         ,
           examples: [
-            {"en":"Small village.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the village on weekends.","vi":"Tôi thường đi Làng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The village is just around the corner.","vi":"Làng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My father grew up in a small village.","vi":"Bố tôi lớn lên ở một ngôi làng nhỏ.","context":"Gia đình"},
+            {"en":"The village has a big banyan tree.","vi":"Làng có một cây đa lớn.","context":"Nông thôn"},
+            {"en":"Everyone in the village knows each other.","vi":"Cả làng ai cũng biết nhau.","context":"Cộng đồng"}
           ]
         },
         {
@@ -1434,9 +1436,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏘️"
         ,
           examples: [
-            {"en":"Quiet town.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the town on weekends.","vi":"Tôi thường đi Thị trấn vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The town is just around the corner.","vi":"Thị trấn ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Hoi An is an old town.","vi":"Hội An là một phố cổ.","context":"Du lịch"},
+            {"en":"The town has only one market.","vi":"Thị trấn chỉ có một cái chợ.","context":"Đời sống"},
+            {"en":"We drove through a quiet town.","vi":"Chúng tôi lái xe qua một thị trấn yên tĩnh.","context":"Lái xe"}
           ]
         },
         {
@@ -1447,9 +1449,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏙️"
         ,
           examples: [
-            {"en":"Big city.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the city on weekends.","vi":"Tôi thường đi Thành phố vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The city is just around the corner.","vi":"Thành phố ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Hanoi is a busy city.","vi":"Hà Nội là một thành phố nhộn nhịp.","context":"Thành phố"},
+            {"en":"The city is beautiful at night.","vi":"Thành phố về đêm rất đẹp.","context":"Buổi tối"},
+            {"en":"Many young people move to the city for work.","vi":"Nhiều người trẻ lên thành phố làm việc.","context":"Xã hội"}
           ]
         },
         {
@@ -1460,9 +1462,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏙️"
         ,
           examples: [
-            {"en":"Capital city.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the capital on weekends.","vi":"Tôi thường đi Thủ đô vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The capital is just around the corner.","vi":"Thủ đô ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Many tourists visit the capital at Tet.","vi":"Nhiều du khách đến thủ đô dịp Tết.","context":"Du lịch"},
+            {"en":"The capital has many museums.","vi":"Thủ đô có nhiều bảo tàng.","context":"Văn hóa"},
+            {"en":"Traffic in the capital is heavy at rush hour.","vi":"Giao thông ở thủ đô đông đúc vào giờ cao điểm.","context":"Giao thông"}
           ]
         },
         {
@@ -1473,9 +1475,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏘️"
         ,
           examples: [
-            {"en":"Peaceful suburb.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the suburb on weekends.","vi":"Tôi thường đi Ngoại ô vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The suburb is just around the corner.","vi":"Ngoại ô ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We moved to a quiet suburb.","vi":"Chúng tôi chuyển ra một vùng ngoại ô yên tĩnh.","context":"Nhà ở"},
+            {"en":"Houses in the suburb are cheaper.","vi":"Nhà ở ngoại ô rẻ hơn.","context":"Bất động sản"},
+            {"en":"He drives from the suburb to the city every day.","vi":"Anh ấy lái xe từ ngoại ô vào thành phố mỗi ngày.","context":"Đi làm"}
           ]
         },
         {
@@ -1486,9 +1488,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏙️"
         ,
           examples: [
-            {"en":"Downtown area.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the downtown on weekends.","vi":"Tôi thường đi Trung tâm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The downtown is just around the corner.","vi":"Trung tâm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Let's have dinner downtown.","vi":"Mình đi ăn tối ở trung tâm nhé.","context":"Ăn uống"},
+            {"en":"Downtown streets are busy at night.","vi":"Đường phố trung tâm nhộn nhịp về đêm.","context":"Thành phố"},
+            {"en":"Our office is downtown.","vi":"Văn phòng chúng tôi ở trung tâm.","context":"Công việc"}
           ]
         },
         {
@@ -1499,9 +1501,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🗺️"
         ,
           examples: [
-            {"en":"Business district.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the district on weekends.","vi":"Tôi thường đi Quận vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The district is just around the corner.","vi":"Quận ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I live in District 3.","vi":"Tôi sống ở Quận 3.","context":"Địa chỉ"},
+            {"en":"This district has many schools.","vi":"Quận này có nhiều trường học.","context":"Thành phố"},
+            {"en":"The old district has narrow streets.","vi":"Khu phố cổ có những con đường hẹp.","context":"Du lịch"}
           ]
         },
         {
@@ -1512,9 +1514,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏘️"
         ,
           examples: [
-            {"en":"Safe neighborhood.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the neighborhood on weekends.","vi":"Tôi thường đi Khu phố vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The neighborhood is just around the corner.","vi":"Khu phố ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Our neighborhood is quiet and safe.","vi":"Khu phố chúng tôi yên tĩnh và an toàn.","context":"Nhà ở"},
+            {"en":"Kids in the neighborhood play together.","vi":"Trẻ con trong khu phố chơi cùng nhau.","context":"Tuổi thơ"},
+            {"en":"A new café opened in our neighborhood.","vi":"Một quán cà phê mới mở trong khu phố.","context":"Tin tức"}
           ]
         },
         {
@@ -1525,9 +1527,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "👥"
         ,
           examples: [
-            {"en":"Local community.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the community on weekends.","vi":"Tôi thường đi Cộng đồng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The community is just around the corner.","vi":"Cộng đồng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The community cleaned the beach together.","vi":"Cộng đồng cùng nhau dọn sạch bãi biển.","context":"Môi trường"},
+            {"en":"The library is a center for the community.","vi":"Thư viện là trung tâm của cộng đồng.","context":"Văn hóa"},
+            {"en":"Our community helps poor families at Tet.","vi":"Cộng đồng chúng tôi giúp các gia đình khó khăn dịp Tết.","context":"Từ thiện"}
           ]
         },
         {
@@ -1538,9 +1540,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🐶"
         ,
           examples: [
-            {"en":"Buy at pet shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the pet shop on weekends.","vi":"Tôi thường đi Tiệm thú cưng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The pet shop is just around the corner.","vi":"Tiệm thú cưng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We bought fish food at the pet shop.","vi":"Chúng tôi mua thức ăn cho cá ở tiệm thú cưng.","context":"Thú cưng"},
+            {"en":"The pet shop has cute puppies.","vi":"Tiệm thú cưng có những chú chó con dễ thương.","context":"Mua sắm"},
+            {"en":"The pet shop also gives cats baths.","vi":"Tiệm thú cưng cũng tắm cho mèo.","context":"Dịch vụ"}
           ]
         },
         {
@@ -1551,9 +1553,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "💐"
         ,
           examples: [
-            {"en":"Local florist.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the florist on weekends.","vi":"Tôi thường đi Tiệm hoa vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The florist is just around the corner.","vi":"Tiệm hoa ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The florist made a bouquet for us.","vi":"Tiệm hoa bó cho chúng tôi một bó hoa.","context":"Quà tặng"},
+            {"en":"Florists are busy before Women's Day.","vi":"Các tiệm hoa bận rộn trước Ngày Phụ nữ.","context":"Lễ hội"},
+            {"en":"The florist on our street sells lotus flowers.","vi":"Tiệm hoa trên phố tôi bán hoa sen.","context":"Mua sắm"}
           ]
         },
         {
@@ -1564,9 +1566,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "💍"
         ,
           examples: [
-            {"en":"Gold jewelry store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the jewelry store on weekends.","vi":"Tôi thường đi Tiệm trang sức vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The jewelry store is just around the corner.","vi":"Tiệm trang sức ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"He bought a ring at the jewelry store.","vi":"Anh ấy mua nhẫn ở tiệm trang sức.","context":"Mua sắm"},
+            {"en":"The jewelry store sells gold for Tet.","vi":"Tiệm trang sức bán vàng dịp Tết.","context":"Ngày Tết"},
+            {"en":"The jewelry store can fix broken necklaces.","vi":"Tiệm trang sức có thể sửa dây chuyền bị đứt.","context":"Dịch vụ"}
           ]
         },
         {
@@ -1577,9 +1579,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🧸"
         ,
           examples: [
-            {"en":"Kids love toy store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the toy store on weekends.","vi":"Tôi thường đi Tiệm đồ chơi vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The toy store is just around the corner.","vi":"Tiệm đồ chơi ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The kids ran into the toy store.","vi":"Bọn trẻ chạy vào tiệm đồ chơi.","context":"Mua sắm"},
+            {"en":"The toy store is busy before Children's Day.","vi":"Tiệm đồ chơi đông khách trước Ngày Thiếu nhi.","context":"Lễ hội"},
+            {"en":"I bought a puzzle at the toy store.","vi":"Tôi mua một bộ xếp hình ở tiệm đồ chơi.","context":"Quà tặng"}
           ]
         },
         {
@@ -1590,9 +1592,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "📱"
         ,
           examples: [
-            {"en":"Buy phones at electronics store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the electronics store on weekends.","vi":"Tôi thường đi Cửa hàng điện tử vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The electronics store is just around the corner.","vi":"Cửa hàng điện tử ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I bought a new phone at the electronics store.","vi":"Tôi mua điện thoại mới ở cửa hàng điện tử.","context":"Mua sắm"},
+            {"en":"The electronics store has a big sale.","vi":"Cửa hàng điện tử đang giảm giá lớn.","context":"Khuyến mãi"},
+            {"en":"Ask the electronics store about the warranty.","vi":"Hỏi cửa hàng điện tử về bảo hành.","context":"Dịch vụ"}
           ]
         },
         {
@@ -1603,9 +1605,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🚗"
         ,
           examples: [
-            {"en":"Quick car wash.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the car wash on weekends.","vi":"Tôi thường đi Tiệm rửa xe vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The car wash is just around the corner.","vi":"Tiệm rửa xe ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Dad takes the car to the car wash every week.","vi":"Bố mang xe đi rửa mỗi tuần.","context":"Gia đình"},
+            {"en":"The car wash also cleans motorbikes.","vi":"Tiệm rửa xe cũng rửa xe máy.","context":"Dịch vụ"},
+            {"en":"Students raised money with a car wash.","vi":"Học sinh gây quỹ bằng cách rửa xe.","context":"Từ thiện"}
           ]
         },
         {
@@ -1616,9 +1618,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🧥"
         ,
           examples: [
-            {"en":"Suit at dry cleaner.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the dry cleaner on weekends.","vi":"Tôi thường đi Tiệm giặt khô vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The dry cleaner is just around the corner.","vi":"Tiệm giặt khô ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I took my suit to the dry cleaner.","vi":"Tôi mang bộ vest đến tiệm giặt khô.","context":"Việc nhà"},
+            {"en":"The dry cleaner will finish by Friday.","vi":"Tiệm giặt khô sẽ xong trước thứ Sáu.","context":"Dịch vụ"},
+            {"en":"Silk dresses should go to the dry cleaner.","vi":"Váy lụa nên mang đi giặt khô.","context":"Trang phục"}
           ]
         },
         {
@@ -1629,9 +1631,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "📝"
         ,
           examples: [
-            {"en":"Stationery shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the stationery on weekends.","vi":"Tôi thường đi Cửa hàng văn phòng phẩm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The stationery is just around the corner.","vi":"Cửa hàng văn phòng phẩm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I bought pens at the stationery shop.","vi":"Tôi mua bút ở cửa hàng văn phòng phẩm.","context":"Mua sắm"},
+            {"en":"The stationery shop is busy before school starts.","vi":"Cửa hàng văn phòng phẩm đông khách trước năm học mới.","context":"Đi học"},
+            {"en":"She loves cute stationery.","vi":"Cô bé thích đồ dùng học tập dễ thương.","context":"Sở thích"}
           ]
         },
         {
@@ -1642,9 +1644,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🛋️"
         ,
           examples: [
-            {"en":"IKEA furniture store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the furniture store on weekends.","vi":"Tôi thường đi Cửa hàng nội thất vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The furniture store is just around the corner.","vi":"Cửa hàng nội thất ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We bought a sofa at the furniture store.","vi":"Chúng tôi mua ghế sofa ở cửa hàng nội thất.","context":"Nhà ở"},
+            {"en":"The furniture store delivers for free.","vi":"Cửa hàng nội thất giao hàng miễn phí.","context":"Dịch vụ"},
+            {"en":"The furniture store sells wooden beds.","vi":"Cửa hàng nội thất bán giường gỗ.","context":"Mua sắm"}
           ]
         },
         {
@@ -1655,9 +1657,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🔨"
         ,
           examples: [
-            {"en":"Tools at hardware store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the hardware store on weekends.","vi":"Tôi thường đi Cửa hàng dụng cụ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The hardware store is just around the corner.","vi":"Cửa hàng dụng cụ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Dad bought nails at the hardware store.","vi":"Bố mua đinh ở cửa hàng dụng cụ.","context":"Sửa nhà"},
+            {"en":"The hardware store sells paint and tools.","vi":"Cửa hàng dụng cụ bán sơn và đồ nghề.","context":"Mua sắm"},
+            {"en":"Ask the hardware store which glue to use.","vi":"Hỏi cửa hàng dụng cụ nên dùng loại keo nào.","context":"Lời khuyên"}
           ]
         },
         {
@@ -1668,9 +1670,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "👓"
         ,
           examples: [
-            {"en":"Optician shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the optician on weekends.","vi":"Tôi thường đi Cửa hàng kính vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The optician is just around the corner.","vi":"Cửa hàng kính ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I got new glasses at the optician.","vi":"Tôi làm kính mới ở cửa hàng kính.","context":"Sức khỏe"},
+            {"en":"The optician checked my eyes for free.","vi":"Cửa hàng kính đo mắt cho tôi miễn phí.","context":"Dịch vụ"},
+            {"en":"My daughter chose pink frames at the optician.","vi":"Con gái tôi chọn gọng hồng ở cửa hàng kính.","context":"Mua sắm"}
           ]
         },
         {
@@ -1681,9 +1683,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎸"
         ,
           examples: [
-            {"en":"Music instrument store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the music store on weekends.","vi":"Tôi thường đi Cửa hàng nhạc cụ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The music store is just around the corner.","vi":"Cửa hàng nhạc cụ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"He bought a guitar at the music store.","vi":"Anh ấy mua đàn guitar ở cửa hàng nhạc cụ.","context":"Âm nhạc"},
+            {"en":"The music store offers piano lessons.","vi":"Cửa hàng nhạc cụ có dạy đàn piano.","context":"Học tập"},
+            {"en":"We tried drums at the music store.","vi":"Chúng tôi thử chơi trống ở cửa hàng nhạc cụ.","context":"Sở thích"}
           ]
         },
         {
@@ -1694,9 +1696,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "👟"
         ,
           examples: [
-            {"en":"Buy shoes at sports store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the sports store on weekends.","vi":"Tôi thường đi Cửa hàng đồ thể thao vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The sports store is just around the corner.","vi":"Cửa hàng đồ thể thao ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I bought running shoes at the sports store.","vi":"Tôi mua giày chạy bộ ở cửa hàng đồ thể thao.","context":"Mua sắm"},
+            {"en":"The sports store sells badminton rackets.","vi":"Cửa hàng đồ thể thao bán vợt cầu lông.","context":"Thể thao"},
+            {"en":"The sports store is having a summer sale.","vi":"Cửa hàng đồ thể thao đang giảm giá mùa hè.","context":"Khuyến mãi"}
           ]
         },
         {
@@ -1707,9 +1709,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "👕"
         ,
           examples: [
-            {"en":"New clothing store.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the clothing store on weekends.","vi":"Tôi thường đi Cửa hàng quần áo vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The clothing store is just around the corner.","vi":"Cửa hàng quần áo ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She works at a clothing store in the mall.","vi":"Cô ấy làm ở một cửa hàng quần áo trong trung tâm thương mại.","context":"Công việc"},
+            {"en":"The clothing store has new winter coats.","vi":"Cửa hàng quần áo có áo khoác mùa đông mới.","context":"Mua sắm"},
+            {"en":"I returned the shirt to the clothing store.","vi":"Tôi trả lại áo cho cửa hàng quần áo.","context":"Đổi trả"}
           ]
         },
         {
@@ -1720,9 +1722,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "👠"
         ,
           examples: [
-            {"en":"Shoe store sale.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the shoe store on weekends.","vi":"Tôi thường đi Tiệm giày vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The shoe store is just around the corner.","vi":"Tiệm giày ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My son needs new shoes from the shoe store.","vi":"Con trai tôi cần mua giày mới ở tiệm giày.","context":"Mua sắm"},
+            {"en":"The shoe store has sizes for kids.","vi":"Tiệm giày có cỡ cho trẻ em.","context":"Mua sắm"},
+            {"en":"We waited at the shoe store for an hour.","vi":"Chúng tôi chờ ở tiệm giày cả tiếng.","context":"Mua sắm"}
           ]
         },
         {
@@ -1733,9 +1735,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎁"
         ,
           examples: [
-            {"en":"Airport gift shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the gift shop on weekends.","vi":"Tôi thường đi Tiệm quà vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The gift shop is just around the corner.","vi":"Tiệm quà ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"I bought a card at the gift shop.","vi":"Tôi mua một tấm thiệp ở tiệm quà.","context":"Quà tặng"},
+            {"en":"The hospital has a small gift shop.","vi":"Bệnh viện có một tiệm quà nhỏ.","context":"Bệnh viện"},
+            {"en":"The gift shop wraps presents for free.","vi":"Tiệm quà gói quà miễn phí.","context":"Dịch vụ"}
           ]
         },
         {
@@ -1746,9 +1748,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🛍️"
         ,
           examples: [
-            {"en":"Tourist souvenir shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the souvenir shop on weekends.","vi":"Tôi thường đi Tiệm lưu niệm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The souvenir shop is just around the corner.","vi":"Tiệm lưu niệm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We bought conical hats at a souvenir shop.","vi":"Chúng tôi mua nón lá ở tiệm lưu niệm.","context":"Du lịch"},
+            {"en":"The souvenir shop sells postcards of Hoi An.","vi":"Tiệm lưu niệm bán bưu thiếp Hội An.","context":"Mua sắm"},
+            {"en":"Prices at the souvenir shop are a bit high.","vi":"Giá ở tiệm lưu niệm hơi cao.","context":"Mua sắm"}
           ]
         },
         {
@@ -1759,9 +1761,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏺"
         ,
           examples: [
-            {"en":"Old antique shop.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the antique shop on weekends.","vi":"Tôi thường đi Tiệm đồ cổ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The antique shop is just around the corner.","vi":"Tiệm đồ cổ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The antique shop sells old clocks.","vi":"Tiệm đồ cổ bán đồng hồ cũ.","context":"Mua sắm"},
+            {"en":"We found an old map in the antique shop.","vi":"Chúng tôi tìm thấy một tấm bản đồ cũ ở tiệm đồ cổ.","context":"Sở thích"},
+            {"en":"The antique shop owner knows many stories.","vi":"Chủ tiệm đồ cổ biết nhiều chuyện xưa.","context":"Gặp gỡ"}
           ]
         },
         {
@@ -1772,9 +1774,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎨"
         ,
           examples: [
-            {"en":"Private art studio.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the art studio on weekends.","vi":"Tôi thường đi Xưởng nghệ thuật vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The art studio is just around the corner.","vi":"Xưởng nghệ thuật ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She paints in a small art studio.","vi":"Cô ấy vẽ tranh trong một xưởng nghệ thuật nhỏ.","context":"Nghệ thuật"},
+            {"en":"Kids take drawing classes at the art studio.","vi":"Trẻ em học vẽ ở xưởng nghệ thuật.","context":"Học tập"},
+            {"en":"The art studio smells of paint.","vi":"Xưởng nghệ thuật thơm mùi sơn.","context":"Nghệ thuật"}
           ]
         },
         {
@@ -1785,9 +1787,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "💃"
         ,
           examples: [
-            {"en":"Ballet dance studio.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the dance studio on weekends.","vi":"Tôi thường đi Phòng tập múa vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The dance studio is just around the corner.","vi":"Phòng tập múa ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My daughter goes to a dance studio on Sundays.","vi":"Con gái tôi đến phòng tập múa vào Chủ nhật.","context":"Sở thích"},
+            {"en":"The dance studio has big mirrors.","vi":"Phòng tập múa có những tấm gương lớn.","context":"Tiện ích"},
+            {"en":"We practiced for the show at the dance studio.","vi":"Chúng tôi tập cho buổi diễn ở phòng tập múa.","context":"Nghệ thuật"}
           ]
         },
         {
@@ -1798,9 +1800,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "📸"
         ,
           examples: [
-            {"en":"Wedding photo studio.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the photo studio on weekends.","vi":"Tôi thường đi Tiệm ảnh vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The photo studio is just around the corner.","vi":"Tiệm ảnh ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We took family photos at a photo studio.","vi":"Chúng tôi chụp ảnh gia đình ở tiệm ảnh.","context":"Gia đình"},
+            {"en":"I need passport photos from the photo studio.","vi":"Tôi cần chụp ảnh hộ chiếu ở tiệm ảnh.","context":"Giấy tờ"},
+            {"en":"The photo studio rents out áo dài.","vi":"Tiệm ảnh có cho thuê áo dài.","context":"Dịch vụ"}
           ]
         },
         {
@@ -1811,9 +1813,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "📦"
         ,
           examples: [
-            {"en":"Amazon warehouse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the warehouse on weekends.","vi":"Tôi thường đi Nhà kho vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The warehouse is just around the corner.","vi":"Nhà kho ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The goods are stored in a warehouse.","vi":"Hàng hóa được chứa trong nhà kho.","context":"Kinh doanh"},
+            {"en":"Workers load trucks at the warehouse.","vi":"Công nhân bốc hàng lên xe tải ở nhà kho.","context":"Công việc"},
+            {"en":"The old warehouse became a café.","vi":"Nhà kho cũ trở thành quán cà phê.","context":"Thành phố"}
           ]
         },
         {
@@ -1824,9 +1826,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏗️"
         ,
           examples: [
-            {"en":"Dangerous construction site.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the construction site on weekends.","vi":"Tôi thường đi Công trường vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The construction site is just around the corner.","vi":"Công trường ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Wear a helmet at the construction site.","vi":"Đội mũ bảo hộ ở công trường.","context":"An toàn"},
+            {"en":"The construction site is very noisy.","vi":"Công trường rất ồn.","context":"Khu phố"},
+            {"en":"Kids must stay away from the construction site.","vi":"Trẻ em phải tránh xa công trường.","context":"An toàn"}
           ]
         },
         {
@@ -1837,9 +1839,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "👶"
         ,
           examples: [
-            {"en":"Plant nursery.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the nursery on weekends.","vi":"Tôi thường đi Nhà trẻ / vườn ươm vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The nursery is just around the corner.","vi":"Nhà trẻ / vườn ươm ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My son goes to a nursery near our house.","vi":"Con trai tôi đi nhà trẻ gần nhà.","context":"Chăm con"},
+            {"en":"We bought young trees at the nursery.","vi":"Chúng tôi mua cây giống ở vườn ươm.","context":"Làm vườn"},
+            {"en":"The nursery teachers are very patient.","vi":"Cô giáo nhà trẻ rất kiên nhẫn.","context":"Chăm con"}
           ]
         },
         {
@@ -1850,9 +1852,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎒"
         ,
           examples: [
-            {"en":"Local kindergarten.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the kindergarten on weekends.","vi":"Tôi thường đi Mẫu giáo vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The kindergarten is just around the corner.","vi":"Mẫu giáo ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"My daughter started kindergarten this year.","vi":"Con gái tôi bắt đầu đi mẫu giáo năm nay.","context":"Gia đình"},
+            {"en":"Kindergarten kids sing songs every morning.","vi":"Trẻ mẫu giáo hát mỗi sáng.","context":"Ở trường"},
+            {"en":"The kindergarten has a small garden.","vi":"Trường mẫu giáo có một khu vườn nhỏ.","context":"Ở trường"}
           ]
         },
         {
@@ -1863,22 +1865,22 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏫"
         ,
           examples: [
-            {"en":"Elementary school.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the elementary school on weekends.","vi":"Tôi thường đi Trường tiểu học vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The elementary school is just around the corner.","vi":"Trường tiểu học ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Our elementary school is close to home.","vi":"Trường tiểu học của chúng tôi gần nhà.","context":"Đi học"},
+            {"en":"She teaches English at an elementary school.","vi":"Cô ấy dạy tiếng Anh ở một trường tiểu học.","context":"Công việc"},
+            {"en":"Elementary school students wear red scarves.","vi":"Học sinh tiểu học đeo khăn quàng đỏ.","context":"Văn hóa"}
           ]
         },
         {
           word: "Middle school",
           phonetic: "/ˈmɪdl skuːl/",
-          meaning: "Trường trung học",
+          meaning: "Trường trung học cơ sở",
           example: "Middle school.",
           illustration: "🏫"
         ,
           examples: [
-            {"en":"Middle school.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the middle school on weekends.","vi":"Tôi thường đi Trường trung học vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The middle school is just around the corner.","vi":"Trường trung học ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"He is in his last year of middle school.","vi":"Cậu ấy đang học năm cuối trung học cơ sở.","context":"Học tập"},
+            {"en":"The middle school has a new science lab.","vi":"Trường trung học cơ sở có phòng thí nghiệm mới.","context":"Ở trường"},
+            {"en":"Middle school students take an exam in ninth grade.","vi":"Học sinh trung học cơ sở thi vào cuối lớp chín.","context":"Thi cử"}
           ]
         },
         {
@@ -1889,9 +1891,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏫"
         ,
           examples: [
-            {"en":"Public high school.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the high school on weekends.","vi":"Tôi thường đi Trường THPT vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The high school is just around the corner.","vi":"Trường THPT ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She is preparing for the high school exam.","vi":"Cô ấy đang ôn thi tốt nghiệp trung học phổ thông.","context":"Thi cử"},
+            {"en":"My brother plays football for his high school.","vi":"Anh tôi đá bóng cho trường cấp ba.","context":"Thể thao"},
+            {"en":"We met in high school.","vi":"Chúng tôi quen nhau thời cấp ba.","context":"Tình bạn"}
           ]
         },
         {
@@ -1902,9 +1904,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🔬"
         ,
           examples: [
-            {"en":"Research center.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the research center on weekends.","vi":"Tôi thường đi Trung tâm nghiên cứu vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The research center is just around the corner.","vi":"Trung tâm nghiên cứu ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"She works at a rice research center.","vi":"Cô ấy làm việc ở một trung tâm nghiên cứu lúa.","context":"Công việc"},
+            {"en":"The research center studies sea turtles.","vi":"Trung tâm nghiên cứu tìm hiểu về rùa biển.","context":"Khoa học"},
+            {"en":"Students visited the research center on a field trip.","vi":"Học sinh tham quan trung tâm nghiên cứu.","context":"Ở trường"}
           ]
         },
         {
@@ -1915,9 +1917,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🔭"
         ,
           examples: [
-            {"en":"Stars at the observatory.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the observatory on weekends.","vi":"Tôi thường đi Đài thiên văn vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The observatory is just around the corner.","vi":"Đài thiên văn ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We looked at the moon from the observatory.","vi":"Chúng tôi ngắm mặt trăng từ đài thiên văn.","context":"Khoa học"},
+            {"en":"The observatory sits on top of a mountain.","vi":"Đài thiên văn nằm trên đỉnh núi.","context":"Địa lý"},
+            {"en":"The observatory opens to visitors at night.","vi":"Đài thiên văn mở cửa cho khách vào ban đêm.","context":"Du lịch"}
           ]
         },
         {
@@ -1928,9 +1930,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🌌"
         ,
           examples: [
-            {"en":"Visit the planetarium.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the planetarium on weekends.","vi":"Tôi thường đi Cung thiên văn vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The planetarium is just around the corner.","vi":"Cung thiên văn ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The planetarium shows the stars on the ceiling.","vi":"Cung thiên văn chiếu các vì sao lên trần.","context":"Khoa học"},
+            {"en":"Our class went to the planetarium.","vi":"Lớp chúng tôi đi cung thiên văn.","context":"Ở trường"},
+            {"en":"Kids loved the space show at the planetarium.","vi":"Bọn trẻ thích buổi chiếu về vũ trụ ở cung thiên văn.","context":"Giải trí"}
           ]
         },
         {
@@ -1941,9 +1943,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🗼"
         ,
           examples: [
-            {"en":"Old lighthouse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the lighthouse on weekends.","vi":"Tôi thường đi Hải đăng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The lighthouse is just around the corner.","vi":"Hải đăng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The lighthouse guides ships at night.","vi":"Hải đăng dẫn đường cho tàu thuyền ban đêm.","context":"Biển cả"},
+            {"en":"We climbed to the top of the lighthouse.","vi":"Chúng tôi leo lên đỉnh ngọn hải đăng.","context":"Du lịch"},
+            {"en":"The old lighthouse is painted red and white.","vi":"Ngọn hải đăng cũ sơn màu đỏ trắng.","context":"Kiến trúc"}
           ]
         },
         {
@@ -1954,9 +1956,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏛️"
         ,
           examples: [
-            {"en":"Ancient ruins.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the ruins on weekends.","vi":"Tôi thường đi Di tích vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The ruins is just around the corner.","vi":"Di tích ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We explored the ruins of My Son.","vi":"Chúng tôi khám phá khu di tích Mỹ Sơn.","context":"Du lịch"},
+            {"en":"Only ruins remain of the old castle.","vi":"Lâu đài cũ chỉ còn lại phế tích.","context":"Lịch sử"},
+            {"en":"The ruins are over a thousand years old.","vi":"Khu di tích đã hơn một nghìn năm tuổi.","context":"Lịch sử"}
           ]
         },
         {
@@ -1967,9 +1969,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏛️"
         ,
           examples: [
-            {"en":"Historic site tour.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the historic site on weekends.","vi":"Tôi thường đi Di tích lịch sử vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The historic site is just around the corner.","vi":"Di tích lịch sử ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Hue Citadel is a historic site.","vi":"Kinh thành Huế là một di tích lịch sử.","context":"Du lịch"},
+            {"en":"Please don't write on walls at the historic site.","vi":"Xin đừng viết lên tường ở di tích lịch sử.","context":"Quy định"},
+            {"en":"Our school visited a historic site last month.","vi":"Tháng trước trường tôi đi thăm một di tích lịch sử.","context":"Ở trường"}
           ]
         },
         {
@@ -1980,9 +1982,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "⚰️"
         ,
           examples: [
-            {"en":"Royal tomb.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the tomb on weekends.","vi":"Tôi thường đi Lăng mộ vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The tomb is just around the corner.","vi":"Lăng mộ ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The king's tomb is in Hue.","vi":"Lăng mộ nhà vua ở Huế.","context":"Lịch sử"},
+            {"en":"The tomb is surrounded by pine trees.","vi":"Lăng mộ được bao quanh bởi rừng thông.","context":"Du lịch"},
+            {"en":"Families clean their ancestors' tombs before Tet.","vi":"Các gia đình dọn dẹp mộ tổ tiên trước Tết.","context":"Ngày Tết"}
           ]
         },
         {
@@ -1993,9 +1995,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏛️"
         ,
           examples: [
-            {"en":"Ho Chi Minh Mausoleum.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the mausoleum on weekends.","vi":"Tôi thường đi Lăng vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The mausoleum is just around the corner.","vi":"Lăng ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The mausoleum is in Ba Dinh Square.","vi":"Lăng nằm ở quảng trường Ba Đình.","context":"Địa lý"},
+            {"en":"Visitors stand in line outside the mausoleum.","vi":"Khách tham quan xếp hàng bên ngoài lăng.","context":"Du lịch"},
+            {"en":"Speak quietly inside the mausoleum.","vi":"Nói khẽ khi ở trong lăng.","context":"Quy định"}
           ]
         },
         {
@@ -2006,9 +2008,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🎖️"
         ,
           examples: [
-            {"en":"War memorial park.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the war memorial on weekends.","vi":"Tôi thường đi Đài tưởng niệm chiến tranh vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The war memorial is just around the corner.","vi":"Đài tưởng niệm chiến tranh ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"We laid flowers at the war memorial.","vi":"Chúng tôi đặt hoa ở đài tưởng niệm chiến tranh.","context":"Lịch sử"},
+            {"en":"The war memorial lists many names.","vi":"Đài tưởng niệm chiến tranh khắc nhiều tên người.","context":"Lịch sử"},
+            {"en":"Students visit the war memorial in July.","vi":"Học sinh viếng đài tưởng niệm chiến tranh vào tháng Bảy.","context":"Ở trường"}
           ]
         },
         {
@@ -2019,9 +2021,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🗽"
         ,
           examples: [
-            {"en":"Famous landmark.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the landmark on weekends.","vi":"Tôi thường đi Địa danh vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The landmark is just around the corner.","vi":"Địa danh ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Ben Thanh Market is a famous landmark.","vi":"Chợ Bến Thành là một địa danh nổi tiếng.","context":"Du lịch"},
+            {"en":"The clock tower is a landmark in our town.","vi":"Tháp đồng hồ là địa danh của thị trấn chúng tôi.","context":"Thành phố"},
+            {"en":"Tourists take photos at every landmark.","vi":"Du khách chụp ảnh ở mọi địa danh.","context":"Du lịch"}
           ]
         },
         {
@@ -2032,9 +2034,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏛️"
         ,
           examples: [
-            {"en":"Inner courtyard.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the courtyard on weekends.","vi":"Tôi thường đi Sân trong vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The courtyard is just around the corner.","vi":"Sân trong ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Grandma dries rice in the courtyard.","vi":"Bà phơi lúa ngoài sân.","context":"Nông thôn"},
+            {"en":"The old house has a courtyard with a well.","vi":"Ngôi nhà cổ có sân trong với một cái giếng.","context":"Kiến trúc"},
+            {"en":"Kids play in the school courtyard at break.","vi":"Trẻ con chơi ở sân trường giờ ra chơi.","context":"Ở trường"}
           ]
         },
         {
@@ -2045,9 +2047,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏨"
         ,
           examples: [
-            {"en":"Hotel lobby.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the lobby on weekends.","vi":"Tôi thường đi Sảnh vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The lobby is just around the corner.","vi":"Sảnh ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Wait for me in the hotel lobby.","vi":"Chờ tôi ở sảnh khách sạn.","context":"Hẹn gặp"},
+            {"en":"The lobby has free Wi-Fi.","vi":"Sảnh có Wi-Fi miễn phí.","context":"Tiện ích"},
+            {"en":"Mail is left in the building lobby.","vi":"Thư được để ở sảnh tòa nhà.","context":"Chung cư"}
           ]
         },
         {
@@ -2058,9 +2060,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🛎️"
         ,
           examples: [
-            {"en":"Hotel reception.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the reception on weekends.","vi":"Tôi thường đi Quầy lễ tân vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The reception is just around the corner.","vi":"Quầy lễ tân ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"Leave your key at reception.","vi":"Để lại chìa khóa ở quầy lễ tân.","context":"Khách sạn"},
+            {"en":"The reception is open twenty-four hours.","vi":"Quầy lễ tân mở cửa hai mươi bốn giờ.","context":"Khách sạn"},
+            {"en":"Please ask at reception for a map.","vi":"Vui lòng hỏi quầy lễ tân để lấy bản đồ.","context":"Du lịch"}
           ]
         },
         {
@@ -2071,9 +2073,9 @@ export const PUBLIC_PLACES_TOPIC = {
           illustration: "🏛️"
         ,
           examples: [
-            {"en":"Concert hall.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I often go to the hall on weekends.","vi":"Tôi thường đi Sảnh lớn vào cuối tuần.","context":"📅 Cuối tuần"},
-            {"en":"The hall is just around the corner.","vi":"Sảnh lớn ở ngay góc đường thôi.","context":"🗺️ Chỉ đường"}
+            {"en":"The school hall is used for meetings.","vi":"Hội trường của trường dùng để họp.","context":"Ở trường"},
+            {"en":"The wedding party was held in a big hall.","vi":"Tiệc cưới được tổ chức ở một sảnh lớn.","context":"Đám cưới"},
+            {"en":"Students waited in the hall before the exam.","vi":"Học sinh chờ ở sảnh trước giờ thi.","context":"Thi cử"}
           ]
         }
       ]

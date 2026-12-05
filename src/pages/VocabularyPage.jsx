@@ -3,8 +3,9 @@ import { useSearchParams } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
 import { SEO_CONFIGS } from '../data/seo-config';
 import { LESSONS } from '../data/lessons';
-import { VOCAB_TOPICS, getTopicWordCount } from '../data/vocab-topics';
-import { useUser } from '../hooks/useUser';
+import { VOCAB_TOPICS } from '../data/vocab-topics';
+import { filterTopics } from '../../shared/content-rating';
+import { useUser, useAdultVocab } from '../hooks/useUser';
 import { usePet } from '../hooks/usePet';
 import { useToast } from '../components/layout/Toast';
 import { useSound } from '../hooks/useSound';
@@ -369,14 +370,16 @@ export default function VocabularyPage() {
   }, []);
 
   // Navigation state qua URL search params (hỗ trợ nút Back trình duyệt quay lại từng cấp)
+  const adultVocab = useAdultVocab();
+  const visibleTopics = useMemo(() => filterTopics(VOCAB_TOPICS, { adult: adultVocab }), [adultVocab]);
   const [searchParams, setSearchParams] = useSearchParams();
   const topicParam = searchParams.get('topic');
   const subParam = searchParams.get('sub');
 
   const selectedTopic = useMemo(() => {
     if (!topicParam) return null;
-    return VOCAB_TOPICS.find((t) => t.id === topicParam) || null;
-  }, [topicParam]);
+    return visibleTopics.find((t) => t.id === topicParam) || null;
+  }, [topicParam, visibleTopics]);
 
   const selectedSub = useMemo(() => {
     if (!selectedTopic || !subParam) return null;
@@ -405,8 +408,11 @@ export default function VocabularyPage() {
   // Lesson-based words (original)
   const lessonWords = useMemo(() => LESSONS.flatMap((l) => l.vocabulary), []);
 
-  // Topic-based total word count
-  const topicWordCount = useMemo(() => getTopicWordCount(), []);
+  // Topic-based total word count (theo quyền xem hiện tại)
+  const topicWordCount = useMemo(
+    () => visibleTopics.reduce((sum, t) => sum + t.subtopics.reduce((s, sub) => s + sub.words.length, 0), 0),
+    [visibleTopics]
+  );
 
   // Current word list for word view
   const activeWords = useMemo(() => {
@@ -607,7 +613,7 @@ export default function VocabularyPage() {
             <i className="fas fa-language text-cowdi me-2"></i>Từ vựng
           </h2>
           <p className="text-muted">
-            {topicWordCount + lessonWords.length} từ ({VOCAB_TOPICS.length} chủ đề + {lessonWords.length} từ bài học) | Đã thuộc: {userData.wordsLearned}
+            {topicWordCount + lessonWords.length} từ ({visibleTopics.length} chủ đề + {lessonWords.length} từ bài học) | Đã thuộc: {userData.wordsLearned}
           </p>
         </div>
 
@@ -631,7 +637,7 @@ export default function VocabularyPage() {
         {/* Topic Trading Cards Grid */}
         <div className="vocab-topics-container mb-4">
           <div className="topic-cards-grid">
-            {VOCAB_TOPICS.map((topic) => {
+            {visibleTopics.map((topic) => {
               const progress = getTopicProgress(topic);
               const pct = progress.total > 0 ? Math.round((progress.learned / progress.total) * 100) : 0;
               const palette = TOPIC_PALETTES[topic.id] || {
