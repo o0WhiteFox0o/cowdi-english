@@ -24,9 +24,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Zero → \"zi-rô\" → số 0"
         ,
           examples: [
-            {"en":"The temperature is zero degrees.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to zero?","vi":"Bạn đếm tới Số không được không?","context":"🔢 Đếm số"},
-            {"en":"There are zero people in my class.","vi":"Lớp tôi có Số không người.","context":"🏫 Mô tả"}
+            {"en":"The temperature dropped to zero last night.","vi":"Đêm qua nhiệt độ xuống không độ.","context":"Thời tiết"},
+            {"en":"My phone battery is at zero.","vi":"Pin điện thoại của tôi hết sạch.","context":"Công nghệ"},
+            {"en":"The score is still zero to zero.","vi":"Tỉ số vẫn là không - không.","context":"Thể thao"}
           ]
         },
         {
@@ -38,9 +38,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "One → \"oăn\" → số 1"
         ,
           examples: [
-            {"en":"I have one brother.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to one?","vi":"Bạn đếm tới Một được không?","context":"🔢 Đếm số"},
-            {"en":"There are one people in my class.","vi":"Lớp tôi có Một người.","context":"🏫 Mô tả"}
+            {"en":"I have one brother and two sisters.","vi":"Tôi có một anh trai và hai chị gái.","context":"Gia đình"},
+            {"en":"Only one student was late today.","vi":"Hôm nay chỉ một học sinh đi trễ.","context":"Ở trường"},
+            {"en":"Can I have one more spring roll?","vi":"Cho tôi thêm một cuốn chả giò được không?","context":"Ăn uống"}
           ]
         },
         {
@@ -52,9 +52,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Two → \"tu\" → số 2 (chữ w im lặng)"
         ,
           examples: [
-            {"en":"She has two cats.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to two?","vi":"Bạn đếm tới Hai được không?","context":"🔢 Đếm số"},
-            {"en":"There are two people in my class.","vi":"Lớp tôi có Hai người.","context":"🏫 Mô tả"}
+            {"en":"We have two cats at home.","vi":"Nhà tôi có hai con mèo.","context":"Thú cưng"},
+            {"en":"The shop opens at two o'clock.","vi":"Cửa hàng mở cửa lúc hai giờ.","context":"Mua sắm"},
+            {"en":"Two people can sit on this bench.","vi":"Băng ghế này ngồi được hai người.","context":"Công viên"}
           ]
         },
         {
@@ -66,9 +66,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Three → \"thri\" → số 3"
         ,
           examples: [
-            {"en":"There are three chairs.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to three?","vi":"Bạn đếm tới Ba được không?","context":"🔢 Đếm số"},
-            {"en":"There are three people in my class.","vi":"Lớp tôi có Ba người.","context":"🏫 Mô tả"}
+            {"en":"Our family eats three meals a day.","vi":"Gia đình tôi ăn ba bữa một ngày.","context":"Gia đình"},
+            {"en":"The baby is three years old.","vi":"Em bé được ba tuổi.","context":"Tuổi tác"},
+            {"en":"Take this medicine three times a day.","vi":"Uống thuốc này ba lần một ngày.","context":"Sức khỏe"}
           ]
         },
         {
@@ -80,9 +80,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Four → \"pho\" → số 4. Fourteen = 14"
         ,
           examples: [
-            {"en":"A year has four seasons.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to four?","vi":"Bạn đếm tới Bốn được không?","context":"🔢 Đếm số"},
-            {"en":"There are four people in my class.","vi":"Lớp tôi có Bốn người.","context":"🏫 Mô tả"}
+            {"en":"A table usually has four legs.","vi":"Cái bàn thường có bốn chân.","context":"Đồ vật"},
+            {"en":"Four people live in our house.","vi":"Nhà tôi có bốn người.","context":"Gia đình"},
+            {"en":"The north of Vietnam has four seasons.","vi":"Miền Bắc Việt Nam có bốn mùa.","context":"Khí hậu"}
           ]
         },
         {
@@ -94,9 +94,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Five → \"phai-v\" → số 5. High five = đập tay! ✋"
         ,
           examples: [
-            {"en":"I have five fingers on each hand.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to five?","vi":"Bạn đếm tới Năm được không?","context":"🔢 Đếm số"},
-            {"en":"There are five people in my class.","vi":"Lớp tôi có Năm người.","context":"🏫 Mô tả"}
+            {"en":"I wake up at five every morning.","vi":"Tôi dậy lúc năm giờ mỗi sáng.","context":"Thói quen"},
+            {"en":"A hand has five fingers.","vi":"Một bàn tay có năm ngón.","context":"Cơ thể"},
+            {"en":"The school is five minutes from my house.","vi":"Trường cách nhà tôi năm phút.","context":"Đi học"}
           ]
         },
         {
@@ -108,9 +108,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Ten → \"ten\" → số 10"
         ,
           examples: [
-            {"en":"Count from one to ten.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to ten?","vi":"Bạn đếm tới Mười được không?","context":"🔢 Đếm số"},
-            {"en":"There are ten people in my class.","vi":"Lớp tôi có Mười người.","context":"🏫 Mô tả"}
+            {"en":"Count from one to ten.","vi":"Đếm từ một đến mười.","context":"Học đếm"},
+            {"en":"The bus comes every ten minutes.","vi":"Cứ mười phút lại có một chuyến xe buýt.","context":"Giao thông"},
+            {"en":"She got ten points on the test.","vi":"Cô bé được mười điểm bài kiểm tra.","context":"Ở trường"}
           ]
         },
         {
@@ -122,9 +122,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Twen + ty → 20. Twenty = 2 chục"
         ,
           examples: [
-            {"en":"She is twenty years old.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to twenty?","vi":"Bạn đếm tới Hai mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are twenty people in my class.","vi":"Lớp tôi có Hai mươi người.","context":"🏫 Mô tả"}
+            {"en":"There are twenty students in my class.","vi":"Lớp tôi có hai mươi học sinh.","context":"Ở trường"},
+            {"en":"The ticket costs twenty thousand dong.","vi":"Vé giá hai mươi nghìn đồng.","context":"Mua sắm"},
+            {"en":"My brother just turned twenty.","vi":"Anh tôi vừa tròn hai mươi tuổi.","context":"Tuổi tác"}
           ]
         },
         {
@@ -136,9 +136,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Fif + ty → 50"
         ,
           examples: [
-            {"en":"There are fifty students.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to fifty?","vi":"Bạn đếm tới Năm mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are fifty people in my class.","vi":"Lớp tôi có Năm mươi người.","context":"🏫 Mô tả"}
+            {"en":"My parents have been married fifty years.","vi":"Bố mẹ tôi đã cưới nhau được năm mươi năm.","context":"Gia đình"},
+            {"en":"The road speed limit is fifty.","vi":"Tốc độ tối đa trên đường này là năm mươi.","context":"Giao thông"},
+            {"en":"About fifty people came to the meeting.","vi":"Khoảng năm mươi người đến dự buổi họp.","context":"Công việc"}
           ]
         },
         {
@@ -150,9 +150,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Hundred → \"hăn-đrết\" → số 100"
         ,
           examples: [
-            {"en":"I ran a hundred meters.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to hundred?","vi":"Bạn đếm tới Một trăm được không?","context":"🔢 Đếm số"},
-            {"en":"There are hundred people in my class.","vi":"Lớp tôi có Một trăm người.","context":"🏫 Mô tả"}
+            {"en":"The old tree is a hundred years old.","vi":"Cây cổ thụ đã một trăm năm tuổi.","context":"Thiên nhiên"},
+            {"en":"I need a hundred thousand dong for lunch.","vi":"Tôi cần một trăm nghìn đồng cho bữa trưa.","context":"Tài chính"},
+            {"en":"Hundreds of birds flew over the field.","vi":"Hàng trăm con chim bay qua cánh đồng.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -164,9 +164,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Thousand → \"thao-zần-đ\" → số 1000"
         ,
           examples: [
-            {"en":"A thousand people attended the concert.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to thousand?","vi":"Bạn đếm tới Một nghìn được không?","context":"🔢 Đếm số"},
-            {"en":"There are thousand people in my class.","vi":"Lớp tôi có Một nghìn người.","context":"🏫 Mô tả"}
+            {"en":"The bridge is about a thousand meters long.","vi":"Cây cầu dài khoảng một nghìn mét.","context":"Giao thông"},
+            {"en":"Thousands of people came to the festival.","vi":"Hàng nghìn người đến dự lễ hội.","context":"Lễ hội"},
+            {"en":"This bag of rice costs ninety thousand dong.","vi":"Túi gạo này giá chín mươi nghìn đồng.","context":"Đi chợ"}
           ]
         },
         {
@@ -178,9 +178,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Million → \"mi-li-ần\" → triệu"
         ,
           examples: [
-            {"en":"The city has two million people.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to million?","vi":"Bạn đếm tới Một triệu được không?","context":"🔢 Đếm số"},
-            {"en":"There are million people in my class.","vi":"Lớp tôi có Một triệu người.","context":"🏫 Mô tả"}
+            {"en":"Over eight million people live in Ho Chi Minh City.","vi":"Hơn tám triệu người sống ở TP.HCM.","context":"Địa lý"},
+            {"en":"The video got a million views.","vi":"Video đạt một triệu lượt xem.","context":"Mạng xã hội"},
+            {"en":"A new bike costs about three million dong.","vi":"Một chiếc xe đạp mới giá khoảng ba triệu đồng.","context":"Mua sắm"}
           ]
         },
         {
@@ -192,9 +192,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Billion → \"bi-li-ần\" → tỷ (1,000,000,000)"
         ,
           examples: [
-            {"en":"The Earth has eight billion people.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to billion?","vi":"Bạn đếm tới Một tỷ được không?","context":"🔢 Đếm số"},
-            {"en":"There are billion people in my class.","vi":"Lớp tôi có Một tỷ người.","context":"🏫 Mô tả"}
+            {"en":"About eight billion people live on Earth.","vi":"Khoảng tám tỷ người sống trên Trái Đất.","context":"Dân số"},
+            {"en":"The new airport cost billions of dollars.","vi":"Sân bay mới tốn hàng tỷ đô la.","context":"Kinh tế"},
+            {"en":"Stars number in the billions.","vi":"Các ngôi sao nhiều đến hàng tỷ.","context":"Khoa học"}
           ]
         },
         {
@@ -207,9 +207,9 @@ export const NUMBERS_TOPIC = {
           context: "💡 \"A dozen eggs\" = một tá trứng (12). Baker's dozen = 13"
         ,
           examples: [
-            {"en":"Buy a dozen eggs.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to dozen?","vi":"Bạn đếm tới Một tá (12) được không?","context":"🔢 Đếm số"},
-            {"en":"There are dozen people in my class.","vi":"Lớp tôi có Một tá (12) người.","context":"🏫 Mô tả"}
+            {"en":"Mom bought a dozen eggs.","vi":"Mẹ mua một tá trứng.","context":"Đi chợ"},
+            {"en":"Dozens of fans waited outside.","vi":"Hàng chục người hâm mộ chờ bên ngoài.","context":"Sự kiện"},
+            {"en":"A dozen roses costs more on Valentine's Day.","vi":"Một tá hoa hồng đắt hơn vào Ngày Valentine.","context":"Mua sắm"}
           ]
         },
         {
@@ -221,9 +221,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Pair → \"pe\" → cặp/đôi. A pair of shoes = đôi giày"
         ,
           examples: [
-            {"en":"I bought a pair of shoes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to pair?","vi":"Bạn đếm tới Một đôi / Một cặp được không?","context":"🔢 Đếm số"},
-            {"en":"There are pair people in my class.","vi":"Lớp tôi có Một đôi / Một cặp người.","context":"🏫 Mô tả"}
+            {"en":"I bought a new pair of shoes.","vi":"Tôi mua một đôi giày mới.","context":"Mua sắm"},
+            {"en":"Work in pairs for this activity.","vi":"Làm bài này theo cặp.","context":"Lớp học"},
+            {"en":"She lost a pair of glasses at school.","vi":"Cô bé làm mất một cặp kính ở trường.","context":"Ở trường"}
           ]
         }
       ]
@@ -243,9 +243,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "First → \"phớt\" → thứ nhất"
         ,
           examples: [
-            {"en":"She finished first in the race.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to first?","vi":"Bạn đếm tới Thứ nhất được không?","context":"🔢 Đếm số"},
-            {"en":"There are first people in my class.","vi":"Lớp tôi có Thứ nhất người.","context":"🏫 Mô tả"}
+            {"en":"My first day at school was scary.","vi":"Ngày đầu tiên đi học của tôi rất đáng sợ.","context":"Kỷ niệm"},
+            {"en":"Wash your hands first.","vi":"Rửa tay trước đã.","context":"Ăn uống"},
+            {"en":"She finished first in the race.","vi":"Cô ấy về nhất cuộc đua.","context":"Thể thao"}
           ]
         },
         {
@@ -257,9 +257,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Second → \"xe-cần-đ\" → thứ hai (cũng = giây)"
         ,
           examples: [
-            {"en":"He came in second place.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to second?","vi":"Bạn đếm tới Thứ hai được không?","context":"🔢 Đếm số"},
-            {"en":"There are second people in my class.","vi":"Lớp tôi có Thứ hai người.","context":"🏫 Mô tả"}
+            {"en":"Our class is on the second floor.","vi":"Lớp chúng tôi ở tầng hai.","context":"Ở trường"},
+            {"en":"He came second in the singing contest.","vi":"Cậu ấy đạt giải nhì cuộc thi hát.","context":"Cuộc thi"},
+            {"en":"This is my second time in Hue.","vi":"Đây là lần thứ hai tôi đến Huế.","context":"Du lịch"}
           ]
         },
         {
@@ -271,9 +271,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Third → \"thớt\" → thứ ba"
         ,
           examples: [
-            {"en":"The third floor has the library.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to third?","vi":"Bạn đếm tới Thứ ba được không?","context":"🔢 Đếm số"},
-            {"en":"There are third people in my class.","vi":"Lớp tôi có Thứ ba người.","context":"🏫 Mô tả"}
+            {"en":"My birthday is on the third of May.","vi":"Sinh nhật tôi vào ngày mùng ba tháng Năm.","context":"Sinh nhật"},
+            {"en":"Turn left at the third corner.","vi":"Rẽ trái ở góc đường thứ ba.","context":"Chỉ đường"},
+            {"en":"Our team finished third this year.","vi":"Đội chúng tôi xếp thứ ba năm nay.","context":"Thể thao"}
           ]
         },
         {
@@ -285,9 +285,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Four + th → thứ tư (fourth floor = tầng 4)"
         ,
           examples: [
-            {"en":"April is the fourth month.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to fourth?","vi":"Bạn đếm tới Thứ tư được không?","context":"🔢 Đếm số"},
-            {"en":"There are fourth people in my class.","vi":"Lớp tôi có Thứ tư người.","context":"🏫 Mô tả"}
+            {"en":"He lives on the fourth floor.","vi":"Anh ấy sống ở tầng bốn.","context":"Nhà ở"},
+            {"en":"This is the fourth time I've called you.","vi":"Đây là lần thứ tư tôi gọi cho bạn.","context":"Điện thoại"},
+            {"en":"She is in fourth grade.","vi":"Cô bé học lớp bốn.","context":"Ở trường"}
           ]
         },
         {
@@ -299,9 +299,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Five → Fifth (thứ năm). Five thay ve→f, thêm th"
         ,
           examples: [
-            {"en":"Friday is the fifth day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to fifth?","vi":"Bạn đếm tới Thứ năm được không?","context":"🔢 Đếm số"},
-            {"en":"There are fifth people in my class.","vi":"Lớp tôi có Thứ năm người.","context":"🏫 Mô tả"}
+            {"en":"The fifth question was the hardest.","vi":"Câu hỏi thứ năm là khó nhất.","context":"Ở trường"},
+            {"en":"Today is their fifth wedding anniversary.","vi":"Hôm nay là kỷ niệm năm năm ngày cưới của họ.","context":"Gia đình"},
+            {"en":"We sat in the fifth row.","vi":"Chúng tôi ngồi ở hàng thứ năm.","context":"Rạp phim"}
           ]
         },
         {
@@ -313,9 +313,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Ten + th → thứ mười"
         ,
           examples: [
-            {"en":"Today is the tenth of March.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to tenth?","vi":"Bạn đếm tới Thứ mười được không?","context":"🔢 Đếm số"},
-            {"en":"There are tenth people in my class.","vi":"Lớp tôi có Thứ mười người.","context":"🏫 Mô tả"}
+            {"en":"This is the tenth day of rain.","vi":"Đây là ngày mưa thứ mười.","context":"Thời tiết"},
+            {"en":"The shop celebrates its tenth birthday.","vi":"Cửa hàng kỷ niệm sinh nhật lần thứ mười.","context":"Kinh doanh"},
+            {"en":"He ranked tenth in the city.","vi":"Cậu ấy đứng thứ mười toàn thành phố.","context":"Cuộc thi"}
           ]
         },
         {
@@ -327,9 +327,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Last → \"lát\" → cuối cùng. At last = cuối cùng"
         ,
           examples: [
-            {"en":"He was the last one to leave.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to last?","vi":"Bạn đếm tới Cuối cùng được không?","context":"🔢 Đếm số"},
-            {"en":"There are last people in my class.","vi":"Lớp tôi có Cuối cùng người.","context":"🏫 Mô tả"}
+            {"en":"The last bus leaves at nine.","vi":"Chuyến xe buýt cuối cùng chạy lúc chín giờ.","context":"Giao thông"},
+            {"en":"Who ate the last cake?","vi":"Ai ăn cái bánh cuối cùng vậy?","context":"Gia đình"},
+            {"en":"December is the last month of the year.","vi":"Tháng Mười Hai là tháng cuối cùng trong năm.","context":"Lịch"}
           ]
         },
         {
@@ -341,9 +341,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Next → \"nét\" → tiếp theo. Next time = lần sau"
         ,
           examples: [
-            {"en":"The next bus arrives at 3 PM.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to next?","vi":"Bạn đếm tới Kế tiếp được không?","context":"🔢 Đếm số"},
-            {"en":"There are next people in my class.","vi":"Lớp tôi có Kế tiếp người.","context":"🏫 Mô tả"}
+            {"en":"Turn right at the next street.","vi":"Rẽ phải ở con đường kế tiếp.","context":"Chỉ đường"},
+            {"en":"Next, add the noodles to the pot.","vi":"Tiếp theo, cho mì vào nồi.","context":"Nấu ăn"},
+            {"en":"Who is next in line?","vi":"Ai là người kế tiếp trong hàng?","context":"Xếp hàng"}
           ]
         },
         {
@@ -355,9 +355,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Pre (trước) + vious → trước đó"
         ,
           examples: [
-            {"en":"Review the previous lesson.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to previous?","vi":"Bạn đếm tới Trước đó được không?","context":"🔢 Đếm số"},
-            {"en":"There are previous people in my class.","vi":"Lớp tôi có Trước đó người.","context":"🏫 Mô tả"}
+            {"en":"The previous owner left a piano.","vi":"Người chủ trước để lại một cây đàn piano.","context":"Nhà ở"},
+            {"en":"Go back to the previous page.","vi":"Quay lại trang trước đó.","context":"Đọc sách"},
+            {"en":"The previous lesson was about animals.","vi":"Bài học trước nói về các loài vật.","context":"Học tập"}
           ]
         },
         {
@@ -371,9 +371,9 @@ export const NUMBERS_TOPIC = {
           related: "halfway, half-time, half-price, halves (pl.)"
         ,
           examples: [
-            {"en":"Cut the apple in half.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to half?","vi":"Bạn đếm tới Một nửa được không?","context":"🔢 Đếm số"},
-            {"en":"There are half people in my class.","vi":"Lớp tôi có Một nửa người.","context":"🏫 Mô tả"}
+            {"en":"Cut the apple in half.","vi":"Cắt quả táo làm đôi.","context":"Nhà bếp"},
+            {"en":"I waited for half an hour.","vi":"Tôi đã chờ nửa tiếng.","context":"Hẹn gặp"},
+            {"en":"Half of my class wears glasses.","vi":"Một nửa lớp tôi đeo kính.","context":"Ở trường"}
           ]
         },
         {
@@ -385,9 +385,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Quarter → \"quó-tơ\" → một phần tư. 15 phút"
         ,
           examples: [
-            {"en":"A quarter of the class is absent.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to quarter?","vi":"Bạn đếm tới Một phần tư được không?","context":"🔢 Đếm số"},
-            {"en":"There are quarter people in my class.","vi":"Lớp tôi có Một phần tư người.","context":"🏫 Mô tả"}
+            {"en":"The movie starts at a quarter past seven.","vi":"Phim bắt đầu lúc bảy giờ mười lăm.","context":"Rạp phim"},
+            {"en":"Cut the pizza into quarters.","vi":"Cắt bánh pizza làm bốn phần.","context":"Ăn uống"},
+            {"en":"A quarter of the cake is left.","vi":"Còn lại một phần tư cái bánh.","context":"Gia đình"}
           ]
         },
         {
@@ -400,9 +400,9 @@ export const NUMBERS_TOPIC = {
           related: "double-check, double Dutch, body double"
         ,
           examples: [
-            {"en":"Double the amount of sugar.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to double?","vi":"Bạn đếm tới Gấp đôi được không?","context":"🔢 Đếm số"},
-            {"en":"There are double people in my class.","vi":"Lớp tôi có Gấp đôi người.","context":"🏫 Mô tả"}
+            {"en":"The price doubled in one year.","vi":"Giá tăng gấp đôi trong một năm.","context":"Kinh tế"},
+            {"en":"I'd like a double room, please.","vi":"Cho tôi một phòng đôi.","context":"Khách sạn"},
+            {"en":"Double the recipe for a big family.","vi":"Nhân đôi công thức cho gia đình đông người.","context":"Nấu ăn"}
           ]
         },
         {
@@ -415,9 +415,9 @@ export const NUMBERS_TOPIC = {
           related: "triple play, triple crown, triple-check"
         ,
           examples: [
-            {"en":"The price tripled this year.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to triple?","vi":"Bạn đếm tới Gấp ba được không?","context":"🔢 Đếm số"},
-            {"en":"There are triple people in my class.","vi":"Lớp tôi có Gấp ba người.","context":"🏫 Mô tả"}
+            {"en":"Sales tripled during Tet.","vi":"Doanh số tăng gấp ba vào dịp Tết.","context":"Kinh doanh"},
+            {"en":"The new house is triple the size.","vi":"Căn nhà mới rộng gấp ba.","context":"Nhà ở"},
+            {"en":"He ordered a triple scoop of ice cream.","vi":"Cậu ấy gọi kem ba viên.","context":"Ăn vặt"}
           ]
         }
       ]
@@ -438,9 +438,9 @@ export const NUMBERS_TOPIC = {
           related: "addition, additional, add-on, address"
         ,
           examples: [
-            {"en":"Add 5 and 3 to get 8.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to add?","vi":"Bạn đếm tới Cộng được không?","context":"🔢 Đếm số"},
-            {"en":"There are add people in my class.","vi":"Lớp tôi có Cộng người.","context":"🏫 Mô tả"}
+            {"en":"Add two and three to get five.","vi":"Cộng hai với ba được năm.","context":"Toán học"},
+            {"en":"Add a little salt to the soup.","vi":"Cho thêm chút muối vào canh.","context":"Nấu ăn"},
+            {"en":"Can you add these prices for me?","vi":"Bạn cộng giúp tôi mấy giá tiền này được không?","context":"Mua sắm"}
           ]
         },
         {
@@ -452,9 +452,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Sub (dưới) + tract → trừ"
         ,
           examples: [
-            {"en":"Subtract 2 from 10.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to subtract?","vi":"Bạn đếm tới Trừ được không?","context":"🔢 Đếm số"},
-            {"en":"There are subtract people in my class.","vi":"Lớp tôi có Trừ người.","context":"🏫 Mô tả"}
+            {"en":"Subtract four from ten.","vi":"Lấy mười trừ bốn.","context":"Toán học"},
+            {"en":"The shop subtracted the discount at the counter.","vi":"Cửa hàng trừ tiền giảm giá ở quầy.","context":"Mua sắm"},
+            {"en":"Kids learn to subtract in first grade.","vi":"Trẻ học phép trừ ở lớp một.","context":"Ở trường"}
           ]
         },
         {
@@ -467,9 +467,9 @@ export const NUMBERS_TOPIC = {
           related: "multiplication, multiple, multiplier"
         ,
           examples: [
-            {"en":"Multiply 4 by 5 to get 20.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to multiply?","vi":"Bạn đếm tới Nhân được không?","context":"🔢 Đếm số"},
-            {"en":"There are multiply people in my class.","vi":"Lớp tôi có Nhân người.","context":"🏫 Mô tả"}
+            {"en":"Multiply three by four.","vi":"Nhân ba với bốn.","context":"Toán học"},
+            {"en":"Rabbits multiply very quickly.","vi":"Thỏ sinh sôi rất nhanh.","context":"Thiên nhiên"},
+            {"en":"Multiply the price by the number of items.","vi":"Nhân giá tiền với số món hàng.","context":"Mua sắm"}
           ]
         },
         {
@@ -482,9 +482,9 @@ export const NUMBERS_TOPIC = {
           related: "division, divided, divisor, dividend"
         ,
           examples: [
-            {"en":"Divide 12 by 3 to get 4.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to divide?","vi":"Bạn đếm tới Chia được không?","context":"🔢 Đếm số"},
-            {"en":"There are divide people in my class.","vi":"Lớp tôi có Chia người.","context":"🏫 Mô tả"}
+            {"en":"Divide the cake into eight pieces.","vi":"Chia cái bánh thành tám phần.","context":"Gia đình"},
+            {"en":"Divide twelve by three.","vi":"Lấy mười hai chia cho ba.","context":"Toán học"},
+            {"en":"The teacher divided us into groups.","vi":"Cô giáo chia chúng tôi thành các nhóm.","context":"Lớp học"}
           ]
         },
         {
@@ -497,9 +497,9 @@ export const NUMBERS_TOPIC = {
           related: "equality, equally, equalize, equation"
         ,
           examples: [
-            {"en":"Two plus two equals four.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to equal?","vi":"Bạn đếm tới Bằng được không?","context":"🔢 Đếm số"},
-            {"en":"There are equal people in my class.","vi":"Lớp tôi có Bằng người.","context":"🏫 Mô tả"}
+            {"en":"Two plus two is equal to four.","vi":"Hai cộng hai bằng bốn.","context":"Toán học"},
+            {"en":"Cut the paper into equal parts.","vi":"Cắt tờ giấy thành các phần bằng nhau.","context":"Thủ công"},
+            {"en":"Boys and girls have equal rights.","vi":"Nam và nữ có quyền bình đẳng.","context":"Xã hội"}
           ]
         },
         {
@@ -511,9 +511,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Total → \"tô-tồ\" → tổng cộng"
         ,
           examples: [
-            {"en":"The total cost is 100 dollars.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to total?","vi":"Bạn đếm tới Tổng cộng được không?","context":"🔢 Đếm số"},
-            {"en":"There are total people in my class.","vi":"Lớp tôi có Tổng cộng người.","context":"🏫 Mô tả"}
+            {"en":"The total is two hundred thousand dong.","vi":"Tổng cộng là hai trăm nghìn đồng.","context":"Mua sắm"},
+            {"en":"We walked ten kilometers in total.","vi":"Tổng cộng chúng tôi đi bộ mười cây số.","context":"Thể thao"},
+            {"en":"What is the total number of students?","vi":"Tổng số học sinh là bao nhiêu?","context":"Ở trường"}
           ]
         },
         {
@@ -525,9 +525,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Average → \"é-vơ-rịch\" → trung bình"
         ,
           examples: [
-            {"en":"The average score is 75.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to average?","vi":"Bạn đếm tới Trung bình được không?","context":"🔢 Đếm số"},
-            {"en":"There are average people in my class.","vi":"Lớp tôi có Trung bình người.","context":"🏫 Mô tả"}
+            {"en":"My average score this term is eight.","vi":"Điểm trung bình học kỳ này của tôi là tám.","context":"Ở trường"},
+            {"en":"The average temperature in Hue is high.","vi":"Nhiệt độ trung bình ở Huế khá cao.","context":"Khí hậu"},
+            {"en":"He is of average height.","vi":"Anh ấy có chiều cao trung bình.","context":"Ngoại hình"}
           ]
         },
         {
@@ -541,9 +541,9 @@ export const NUMBERS_TOPIC = {
           related: "percentage, percentile"
         ,
           examples: [
-            {"en":"He scored 90 percent on the test.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to percent?","vi":"Bạn đếm tới Phần trăm được không?","context":"🔢 Đếm số"},
-            {"en":"There are percent people in my class.","vi":"Lớp tôi có Phần trăm người.","context":"🏫 Mô tả"}
+            {"en":"Prices went up five percent.","vi":"Giá tăng năm phần trăm.","context":"Kinh tế"},
+            {"en":"Ninety percent of the class passed.","vi":"Chín mươi phần trăm cả lớp thi đỗ.","context":"Ở trường"},
+            {"en":"My phone has only ten percent battery.","vi":"Điện thoại tôi chỉ còn mười phần trăm pin.","context":"Công nghệ"}
           ]
         },
         {
@@ -555,9 +555,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Meter → \"mí-tơ\" → mét (đơn vị đo)"
         ,
           examples: [
-            {"en":"The pool is 50 meters long.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to meter?","vi":"Bạn đếm tới Mét được không?","context":"🔢 Đếm số"},
-            {"en":"There are meter people in my class.","vi":"Lớp tôi có Mét người.","context":"🏫 Mô tả"}
+            {"en":"The pool is twenty-five meters long.","vi":"Hồ bơi dài hai mươi lăm mét.","context":"Thể thao"},
+            {"en":"He is almost two meters tall.","vi":"Anh ấy cao gần hai mét.","context":"Ngoại hình"},
+            {"en":"Walk a hundred meters and turn left.","vi":"Đi bộ một trăm mét rồi rẽ trái.","context":"Chỉ đường"}
           ]
         },
         {
@@ -569,9 +569,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Kilo (ngàn) + Gram → kg = kilogram"
         ,
           examples: [
-            {"en":"The bag weighs 5 kilograms.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to kilogram?","vi":"Bạn đếm tới Ki-lô-gam được không?","context":"🔢 Đếm số"},
-            {"en":"There are kilogram people in my class.","vi":"Lớp tôi có Ki-lô-gam người.","context":"🏫 Mô tả"}
+            {"en":"I bought a kilogram of oranges.","vi":"Tôi mua một ki-lô-gam cam.","context":"Đi chợ"},
+            {"en":"The baby weighs four kilograms.","vi":"Em bé nặng bốn ki-lô-gam.","context":"Sức khỏe"},
+            {"en":"Your bag must be under seven kilograms.","vi":"Túi xách của bạn phải dưới bảy ki-lô-gam.","context":"Sân bay"}
           ]
         },
         {
@@ -583,9 +583,9 @@ export const NUMBERS_TOPIC = {
           memoryTip: "Temper (nhiệt) + ature → nhiệt độ 🌡️"
         ,
           examples: [
-            {"en":"The temperature is 30 degrees.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to temperature?","vi":"Bạn đếm tới Nhiệt độ được không?","context":"🔢 Đếm số"},
-            {"en":"There are temperature people in my class.","vi":"Lớp tôi có Nhiệt độ người.","context":"🏫 Mô tả"}
+            {"en":"Check the baby's temperature.","vi":"Đo nhiệt độ cho em bé.","context":"Sức khỏe"},
+            {"en":"The temperature today is thirty-five degrees.","vi":"Nhiệt độ hôm nay là ba mươi lăm độ.","context":"Thời tiết"},
+            {"en":"Keep the fridge at a low temperature.","vi":"Giữ tủ lạnh ở nhiệt độ thấp.","context":"Nhà bếp"}
           ]
         },
         {
@@ -598,9 +598,9 @@ export const NUMBERS_TOPIC = {
           related: "distant, long-distance, distance learning"
         ,
           examples: [
-            {"en":"The distance to school is 2 km.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to distance?","vi":"Bạn đếm tới Khoảng cách được không?","context":"🔢 Đếm số"},
-            {"en":"There are distance people in my class.","vi":"Lớp tôi có Khoảng cách người.","context":"🏫 Mô tả"}
+            {"en":"What's the distance from Hanoi to Hue?","vi":"Khoảng cách từ Hà Nội đến Huế là bao nhiêu?","context":"Du lịch"},
+            {"en":"Keep a safe distance from the car ahead.","vi":"Giữ khoảng cách an toàn với xe phía trước.","context":"Lái xe"},
+            {"en":"We could see the mountains in the distance.","vi":"Chúng tôi nhìn thấy dãy núi ở phía xa.","context":"Thiên nhiên"}
           ]
         }
       ]
@@ -619,9 +619,9 @@ export const NUMBERS_TOPIC = {
           illustration: "6️⃣"
         ,
           examples: [
-            {"en":"Six eggs.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to six?","vi":"Bạn đếm tới Sáu được không?","context":"🔢 Đếm số"},
-            {"en":"There are six people in my class.","vi":"Lớp tôi có Sáu người.","context":"🏫 Mô tả"}
+            {"en":"Six of us went camping.","vi":"Sáu người chúng tôi đi cắm trại.","context":"Dã ngoại"},
+            {"en":"The lesson ends at six.","vi":"Buổi học kết thúc lúc sáu giờ.","context":"Lớp học"},
+            {"en":"An insect has six legs.","vi":"Côn trùng có sáu chân.","context":"Khoa học"}
           ]
         },
         {
@@ -632,9 +632,9 @@ export const NUMBERS_TOPIC = {
           illustration: "7️⃣"
         ,
           examples: [
-            {"en":"Seven days.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to seven?","vi":"Bạn đếm tới Bảy được không?","context":"🔢 Đếm số"},
-            {"en":"There are seven people in my class.","vi":"Lớp tôi có Bảy người.","context":"🏫 Mô tả"}
+            {"en":"There are seven days in a week.","vi":"Một tuần có bảy ngày.","context":"Lịch"},
+            {"en":"Dinner is at seven tonight.","vi":"Tối nay ăn tối lúc bảy giờ.","context":"Gia đình"},
+            {"en":"My little sister is seven.","vi":"Em gái tôi bảy tuổi.","context":"Tuổi tác"}
           ]
         },
         {
@@ -645,9 +645,9 @@ export const NUMBERS_TOPIC = {
           illustration: "8️⃣"
         ,
           examples: [
-            {"en":"Eight legs.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to eight?","vi":"Bạn đếm tới Tám được không?","context":"🔢 Đếm số"},
-            {"en":"There are eight people in my class.","vi":"Lớp tôi có Tám người.","context":"🏫 Mô tả"}
+            {"en":"I sleep about eight hours a night.","vi":"Tôi ngủ khoảng tám tiếng mỗi đêm.","context":"Sức khỏe"},
+            {"en":"A spider has eight legs.","vi":"Con nhện có tám chân.","context":"Khoa học"},
+            {"en":"School starts at eight.","vi":"Trường vào học lúc tám giờ.","context":"Đi học"}
           ]
         },
         {
@@ -658,9 +658,9 @@ export const NUMBERS_TOPIC = {
           illustration: "9️⃣"
         ,
           examples: [
-            {"en":"Nine lives.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to nine?","vi":"Bạn đếm tới Chín được không?","context":"🔢 Đếm số"},
-            {"en":"There are nine people in my class.","vi":"Lớp tôi có Chín người.","context":"🏫 Mô tả"}
+            {"en":"The cat is nine years old.","vi":"Con mèo đã chín tuổi.","context":"Thú cưng"},
+            {"en":"The shop closes at nine.","vi":"Cửa hàng đóng cửa lúc chín giờ.","context":"Mua sắm"},
+            {"en":"Nine players are on the field now.","vi":"Hiện có chín cầu thủ trên sân.","context":"Thể thao"}
           ]
         },
         {
@@ -671,9 +671,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣1️⃣"
         ,
           examples: [
-            {"en":"Eleven people.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to eleven?","vi":"Bạn đếm tới Mười một được không?","context":"🔢 Đếm số"},
-            {"en":"There are eleven people in my class.","vi":"Lớp tôi có Mười một người.","context":"🏫 Mô tả"}
+            {"en":"A football team has eleven players.","vi":"Một đội bóng đá có mười một cầu thủ.","context":"Thể thao"},
+            {"en":"The train arrives at eleven.","vi":"Tàu đến lúc mười một giờ.","context":"Nhà ga"},
+            {"en":"My cousin is eleven years old.","vi":"Em họ tôi mười một tuổi.","context":"Gia đình"}
           ]
         },
         {
@@ -684,9 +684,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣2️⃣"
         ,
           examples: [
-            {"en":"Twelve months.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to twelve?","vi":"Bạn đếm tới Mười hai được không?","context":"🔢 Đếm số"},
-            {"en":"There are twelve people in my class.","vi":"Lớp tôi có Mười hai người.","context":"🏫 Mô tả"}
+            {"en":"There are twelve months in a year.","vi":"Một năm có mười hai tháng.","context":"Lịch"},
+            {"en":"We had lunch at twelve.","vi":"Chúng tôi ăn trưa lúc mười hai giờ.","context":"Bữa trưa"},
+            {"en":"Twelve animals are in the zodiac.","vi":"Có mười hai con giáp.","context":"Văn hóa"}
           ]
         },
         {
@@ -697,9 +697,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣3️⃣"
         ,
           examples: [
-            {"en":"Lucky thirteen.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to thirteen?","vi":"Bạn đếm tới Mười ba được không?","context":"🔢 Đếm số"},
-            {"en":"There are thirteen people in my class.","vi":"Lớp tôi có Mười ba người.","context":"🏫 Mô tả"}
+            {"en":"Some people think thirteen is unlucky.","vi":"Một số người cho rằng số mười ba không may.","context":"Văn hóa"},
+            {"en":"She turned thirteen last week.","vi":"Cô bé vừa tròn mười ba tuổi tuần trước.","context":"Sinh nhật"},
+            {"en":"Room thirteen is on the left.","vi":"Phòng mười ba ở bên trái.","context":"Khách sạn"}
           ]
         },
         {
@@ -710,9 +710,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣4️⃣"
         ,
           examples: [
-            {"en":"Fourteen days.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to fourteen?","vi":"Bạn đếm tới Mười bốn được không?","context":"🔢 Đếm số"},
-            {"en":"There are fourteen people in my class.","vi":"Lớp tôi có Mười bốn người.","context":"🏫 Mô tả"}
+            {"en":"The trip takes fourteen hours by train.","vi":"Chuyến đi bằng tàu mất mười bốn tiếng.","context":"Du lịch"},
+            {"en":"He started playing guitar at fourteen.","vi":"Cậu ấy bắt đầu chơi guitar từ năm mười bốn tuổi.","context":"Âm nhạc"},
+            {"en":"Fourteen students joined the club.","vi":"Mười bốn học sinh tham gia câu lạc bộ.","context":"Ở trường"}
           ]
         },
         {
@@ -723,9 +723,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣5️⃣"
         ,
           examples: [
-            {"en":"Fifteen minutes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to fifteen?","vi":"Bạn đếm tới Mười lăm được không?","context":"🔢 Đếm số"},
-            {"en":"There are fifteen people in my class.","vi":"Lớp tôi có Mười lăm người.","context":"🏫 Mô tả"}
+            {"en":"The film starts in fifteen minutes.","vi":"Mười lăm phút nữa phim bắt đầu.","context":"Rạp phim"},
+            {"en":"Mid-Autumn falls on the fifteenth lunar day.","vi":"Trung thu rơi vào ngày rằm âm lịch.","context":"Lễ hội"},
+            {"en":"She is fifteen and loves drawing.","vi":"Cô bé mười lăm tuổi và thích vẽ.","context":"Sở thích"}
           ]
         },
         {
@@ -736,9 +736,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣6️⃣"
         ,
           examples: [
-            {"en":"Sixteen candles.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to sixteen?","vi":"Bạn đếm tới Mười sáu được không?","context":"🔢 Đếm số"},
-            {"en":"There are sixteen people in my class.","vi":"Lớp tôi có Mười sáu người.","context":"🏫 Mô tả"}
+            {"en":"You can ride a small motorbike at sixteen.","vi":"Mười sáu tuổi là được đi xe máy nhỏ.","context":"Pháp luật"},
+            {"en":"The book has sixteen chapters.","vi":"Cuốn sách có mười sáu chương.","context":"Đọc sách"},
+            {"en":"Sixteen teams play in the tournament.","vi":"Mười sáu đội tham gia giải đấu.","context":"Thể thao"}
           ]
         },
         {
@@ -749,9 +749,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣7️⃣"
         ,
           examples: [
-            {"en":"Seventeen years old.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to seventeen?","vi":"Bạn đếm tới Mười bảy được không?","context":"🔢 Đếm số"},
-            {"en":"There are seventeen people in my class.","vi":"Lớp tôi có Mười bảy người.","context":"🏫 Mô tả"}
+            {"en":"My brother is seventeen and very tall.","vi":"Anh tôi mười bảy tuổi và rất cao.","context":"Gia đình"},
+            {"en":"The bus number is seventeen.","vi":"Xe buýt số mười bảy.","context":"Giao thông"},
+            {"en":"She finished school at seventeen.","vi":"Cô ấy học xong phổ thông năm mười bảy tuổi.","context":"Học tập"}
           ]
         },
         {
@@ -762,9 +762,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣8️⃣"
         ,
           examples: [
-            {"en":"Eighteen is adult.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to eighteen?","vi":"Bạn đếm tới Mười tám được không?","context":"🔢 Đếm số"},
-            {"en":"There are eighteen people in my class.","vi":"Lớp tôi có Mười tám người.","context":"🏫 Mô tả"}
+            {"en":"You can vote at eighteen.","vi":"Mười tám tuổi là được đi bầu cử.","context":"Pháp luật"},
+            {"en":"He got his driving license at eighteen.","vi":"Anh ấy có bằng lái xe năm mười tám tuổi.","context":"Lái xe"},
+            {"en":"Eighteen people signed up for the trip.","vi":"Mười tám người đăng ký chuyến đi.","context":"Du lịch"}
           ]
         },
         {
@@ -775,9 +775,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣9️⃣"
         ,
           examples: [
-            {"en":"Nineteen students.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to nineteen?","vi":"Bạn đếm tới Mười chín được không?","context":"🔢 Đếm số"},
-            {"en":"There are nineteen people in my class.","vi":"Lớp tôi có Mười chín người.","context":"🏫 Mô tả"}
+            {"en":"She went to university at nineteen.","vi":"Cô ấy vào đại học năm mười chín tuổi.","context":"Học tập"},
+            {"en":"There are nineteen days until Tet.","vi":"Còn mười chín ngày nữa là Tết.","context":"Ngày Tết"},
+            {"en":"Our house number is nineteen.","vi":"Nhà tôi số mười chín.","context":"Địa chỉ"}
           ]
         },
         {
@@ -788,9 +788,9 @@ export const NUMBERS_TOPIC = {
           illustration: "3️⃣0️⃣"
         ,
           examples: [
-            {"en":"Thirty people.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to thirty?","vi":"Bạn đếm tới Ba mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are thirty people in my class.","vi":"Lớp tôi có Ba mươi người.","context":"🏫 Mô tả"}
+            {"en":"It is thirty degrees outside.","vi":"Ngoài trời ba mươi độ.","context":"Thời tiết"},
+            {"en":"The meeting lasted thirty minutes.","vi":"Cuộc họp kéo dài ba mươi phút.","context":"Công việc"},
+            {"en":"My mom is thirty-eight.","vi":"Mẹ tôi ba mươi tám tuổi.","context":"Gia đình"}
           ]
         },
         {
@@ -801,9 +801,9 @@ export const NUMBERS_TOPIC = {
           illustration: "4️⃣0️⃣"
         ,
           examples: [
-            {"en":"Forty winks.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to forty?","vi":"Bạn đếm tới Bốn mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are forty people in my class.","vi":"Lớp tôi có Bốn mươi người.","context":"🏫 Mô tả"}
+            {"en":"The bus can carry forty people.","vi":"Xe buýt chở được bốn mươi người.","context":"Giao thông"},
+            {"en":"He runs forty minutes every morning.","vi":"Anh ấy chạy bốn mươi phút mỗi sáng.","context":"Thể thao"},
+            {"en":"About forty houses are in the village.","vi":"Làng có khoảng bốn mươi nóc nhà.","context":"Nông thôn"}
           ]
         },
         {
@@ -814,9 +814,9 @@ export const NUMBERS_TOPIC = {
           illustration: "6️⃣0️⃣"
         ,
           examples: [
-            {"en":"Sixty seconds.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to sixty?","vi":"Bạn đếm tới Sáu mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are sixty people in my class.","vi":"Lớp tôi có Sáu mươi người.","context":"🏫 Mô tả"}
+            {"en":"An hour has sixty minutes.","vi":"Một giờ có sáu mươi phút.","context":"Thời gian"},
+            {"en":"Grandpa retired at sixty.","vi":"Ông nghỉ hưu năm sáu mươi tuổi.","context":"Gia đình"},
+            {"en":"Sixty students joined the school trip.","vi":"Sáu mươi học sinh tham gia chuyến dã ngoại.","context":"Ở trường"}
           ]
         },
         {
@@ -827,9 +827,9 @@ export const NUMBERS_TOPIC = {
           illustration: "7️⃣0️⃣"
         ,
           examples: [
-            {"en":"Seventy years.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to seventy?","vi":"Bạn đếm tới Bảy mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are seventy people in my class.","vi":"Lớp tôi có Bảy mươi người.","context":"🏫 Mô tả"}
+            {"en":"My grandmother is seventy this year.","vi":"Năm nay bà tôi bảy mươi tuổi.","context":"Gia đình"},
+            {"en":"The old bridge is seventy years old.","vi":"Cây cầu cũ đã bảy mươi năm tuổi.","context":"Lịch sử"},
+            {"en":"The train goes seventy kilometers an hour.","vi":"Tàu chạy bảy mươi cây số một giờ.","context":"Giao thông"}
           ]
         },
         {
@@ -840,9 +840,9 @@ export const NUMBERS_TOPIC = {
           illustration: "8️⃣0️⃣"
         ,
           examples: [
-            {"en":"Eighty percent.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to eighty?","vi":"Bạn đếm tới Tám mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are eighty people in my class.","vi":"Lớp tôi có Tám mươi người.","context":"🏫 Mô tả"}
+            {"en":"She got eighty points out of a hundred.","vi":"Cô ấy được tám mươi trên một trăm điểm.","context":"Ở trường"},
+            {"en":"Our neighbor lived to eighty.","vi":"Bà hàng xóm sống đến tám mươi tuổi.","context":"Hàng xóm"},
+            {"en":"Eighty percent of the farm is rice.","vi":"Tám mươi phần trăm trang trại trồng lúa.","context":"Nông nghiệp"}
           ]
         },
         {
@@ -853,9 +853,9 @@ export const NUMBERS_TOPIC = {
           illustration: "9️⃣0️⃣"
         ,
           examples: [
-            {"en":"Ninety points.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to ninety?","vi":"Bạn đếm tới Chín mươi được không?","context":"🔢 Đếm số"},
-            {"en":"There are ninety people in my class.","vi":"Lớp tôi có Chín mươi người.","context":"🏫 Mô tả"}
+            {"en":"The old man is ninety and still walks daily.","vi":"Cụ ông chín mươi tuổi mà vẫn đi bộ mỗi ngày.","context":"Sức khỏe"},
+            {"en":"A football match lasts ninety minutes.","vi":"Một trận bóng đá kéo dài chín mươi phút.","context":"Thể thao"},
+            {"en":"The shirt costs ninety thousand dong.","vi":"Chiếc áo giá chín mươi nghìn đồng.","context":"Mua sắm"}
           ]
         },
         {
@@ -866,9 +866,9 @@ export const NUMBERS_TOPIC = {
           illustration: "💴"
         ,
           examples: [
-            {"en":"National debt trillion.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to trillion?","vi":"Bạn đếm tới Nghìn tỷ được không?","context":"🔢 Đếm số"},
-            {"en":"There are trillion people in my class.","vi":"Lớp tôi có Nghìn tỷ người.","context":"🏫 Mô tả"}
+            {"en":"The country's economy is worth trillions of dollars.","vi":"Nền kinh tế nước đó trị giá hàng nghìn tỷ đô la.","context":"Kinh tế"},
+            {"en":"A trillion is a thousand billion.","vi":"Một nghìn tỷ bằng một nghìn lần một tỷ.","context":"Toán học"},
+            {"en":"The project cost two trillion dong.","vi":"Dự án tốn hai nghìn tỷ đồng.","context":"Tin tức"}
           ]
         },
         {
@@ -879,9 +879,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Quadruple income.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to quadruple?","vi":"Bạn đếm tới Gấp bốn được không?","context":"🔢 Đếm số"},
-            {"en":"There are quadruple people in my class.","vi":"Lớp tôi có Gấp bốn người.","context":"🏫 Mô tả"}
+            {"en":"The number of visitors quadrupled this year.","vi":"Số du khách tăng gấp bốn năm nay.","context":"Du lịch"},
+            {"en":"Rent has quadrupled since 2010.","vi":"Tiền thuê nhà đã tăng gấp bốn từ năm 2010.","context":"Nhà ở"},
+            {"en":"Quadruple the amount for a big party.","vi":"Nhân bốn lượng nguyên liệu cho bữa tiệc lớn.","context":"Nấu ăn"}
           ]
         },
         {
@@ -892,9 +892,9 @@ export const NUMBERS_TOPIC = {
           illustration: "2️⃣"
         ,
           examples: [
-            {"en":"A couple of hours.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to couple?","vi":"Bạn đếm tới Một vài được không?","context":"🔢 Đếm số"},
-            {"en":"There are couple people in my class.","vi":"Lớp tôi có Một vài người.","context":"🏫 Mô tả"}
+            {"en":"I'll be ready in a couple of minutes.","vi":"Vài phút nữa là tôi xong.","context":"Chuẩn bị"},
+            {"en":"We stayed in Hoi An for a couple of days.","vi":"Chúng tôi ở Hội An vài ngày.","context":"Du lịch"},
+            {"en":"Can I borrow a couple of pens?","vi":"Cho tôi mượn vài cây bút được không?","context":"Lớp học"}
           ]
         },
         {
@@ -905,22 +905,22 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Several times.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to several?","vi":"Bạn đếm tới Vài được không?","context":"🔢 Đếm số"},
-            {"en":"There are several people in my class.","vi":"Lớp tôi có Vài người.","context":"🏫 Mô tả"}
+            {"en":"I've read this book several times.","vi":"Tôi đã đọc cuốn sách này vài lần.","context":"Đọc sách"},
+            {"en":"Several students asked the same question.","vi":"Vài học sinh hỏi cùng một câu.","context":"Lớp học"},
+            {"en":"The trip took several hours.","vi":"Chuyến đi mất vài tiếng.","context":"Du lịch"}
           ]
         },
         {
           word: "Few",
           phonetic: "/fjuː/",
-          meaning: "Một ít",
+          meaning: "Ít, vài (đếm được)",
           example: "A few friends.",
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A few friends.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to few?","vi":"Bạn đếm tới Một ít được không?","context":"🔢 Đếm số"},
-            {"en":"There are few people in my class.","vi":"Lớp tôi có Một ít người.","context":"🏫 Mô tả"}
+            {"en":"Only a few people came to the party.","vi":"Chỉ vài người đến dự tiệc.","context":"Tiệc"},
+            {"en":"Few shops are open on the first day of Tet.","vi":"Mùng một Tết ít cửa hàng mở cửa.","context":"Ngày Tết"},
+            {"en":"I need a few minutes to think.","vi":"Tôi cần vài phút để suy nghĩ.","context":"Trò chuyện"}
           ]
         },
         {
@@ -931,9 +931,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Many people.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to many?","vi":"Bạn đếm tới Nhiều được không?","context":"🔢 Đếm số"},
-            {"en":"There are many people in my class.","vi":"Lớp tôi có Nhiều người.","context":"🏫 Mô tả"}
+            {"en":"How many brothers do you have?","vi":"Bạn có bao nhiêu anh em trai?","context":"Gia đình"},
+            {"en":"Many tourists visit Ha Long Bay.","vi":"Nhiều du khách đến vịnh Hạ Long.","context":"Du lịch"},
+            {"en":"There are many fish in this lake.","vi":"Hồ này có nhiều cá.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -944,9 +944,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Most students.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to most?","vi":"Bạn đếm tới Hầu hết được không?","context":"🔢 Đếm số"},
-            {"en":"There are most people in my class.","vi":"Lớp tôi có Hầu hết người.","context":"🏫 Mô tả"}
+            {"en":"Most students walk to school.","vi":"Hầu hết học sinh đi bộ đến trường.","context":"Ở trường"},
+            {"en":"It rains most days in October.","vi":"Tháng Mười hầu như ngày nào cũng mưa.","context":"Thời tiết"},
+            {"en":"Most of the cake is gone.","vi":"Gần hết cái bánh đã được ăn.","context":"Gia đình"}
           ]
         },
         {
@@ -957,9 +957,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"All of us.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to all?","vi":"Bạn đếm tới Tất cả được không?","context":"🔢 Đếm số"},
-            {"en":"There are all people in my class.","vi":"Lớp tôi có Tất cả người.","context":"🏫 Mô tả"}
+            {"en":"All the lights are off.","vi":"Tất cả đèn đều tắt.","context":"Ở nhà"},
+            {"en":"We all love phở.","vi":"Tất cả chúng tôi đều thích phở.","context":"Ẩm thực"},
+            {"en":"She spent all her money on books.","vi":"Cô ấy tiêu hết tiền vào sách.","context":"Mua sắm"}
           ]
         },
         {
@@ -970,9 +970,9 @@ export const NUMBERS_TOPIC = {
           illustration: "0️⃣"
         ,
           examples: [
-            {"en":"None of them.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to none?","vi":"Bạn đếm tới Không có được không?","context":"🔢 Đếm số"},
-            {"en":"There are none people in my class.","vi":"Lớp tôi có Không có người.","context":"🏫 Mô tả"}
+            {"en":"None of my friends can swim.","vi":"Không ai trong số bạn tôi biết bơi.","context":"Tình bạn"},
+            {"en":"I wanted cake, but there was none left.","vi":"Tôi muốn ăn bánh nhưng chẳng còn cái nào.","context":"Gia đình"},
+            {"en":"None of the answers is correct.","vi":"Không đáp án nào đúng.","context":"Ở trường"}
           ]
         },
         {
@@ -983,9 +983,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Some money.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to some?","vi":"Bạn đếm tới Một số được không?","context":"🔢 Đếm số"},
-            {"en":"There are some people in my class.","vi":"Lớp tôi có Một số người.","context":"🏫 Mô tả"}
+            {"en":"Would you like some tea?","vi":"Bạn uống chút trà không?","context":"Đón khách"},
+            {"en":"Some birds can't fly.","vi":"Một số loài chim không bay được.","context":"Khoa học"},
+            {"en":"I need some help with my homework.","vi":"Tôi cần chút giúp đỡ với bài tập về nhà.","context":"Học tập"}
           ]
         },
         {
@@ -996,9 +996,9 @@ export const NUMBERS_TOPIC = {
           illustration: "❓"
         ,
           examples: [
-            {"en":"Any questions?","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to any?","vi":"Bạn đếm tới Bất kỳ được không?","context":"🔢 Đếm số"},
-            {"en":"There are any people in my class.","vi":"Lớp tôi có Bất kỳ người.","context":"🏫 Mô tả"}
+            {"en":"Do you have any questions?","vi":"Bạn có câu hỏi nào không?","context":"Lớp học"},
+            {"en":"Call me at any time.","vi":"Gọi tôi bất kỳ lúc nào.","context":"Liên lạc"},
+            {"en":"Any color is fine for me.","vi":"Màu nào tôi cũng được.","context":"Mua sắm"}
           ]
         },
         {
@@ -1009,9 +1009,9 @@ export const NUMBERS_TOPIC = {
           illustration: "👤"
         ,
           examples: [
-            {"en":"Each student.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to each?","vi":"Bạn đếm tới Mỗi được không?","context":"🔢 Đếm số"},
-            {"en":"There are each people in my class.","vi":"Lớp tôi có Mỗi người.","context":"🏫 Mô tả"}
+            {"en":"Each student gets a book.","vi":"Mỗi học sinh được một cuốn sách.","context":"Ở trường"},
+            {"en":"The apples cost five thousand each.","vi":"Mỗi quả táo giá năm nghìn.","context":"Đi chợ"},
+            {"en":"Each room has a fan.","vi":"Mỗi phòng có một cái quạt.","context":"Khách sạn"}
           ]
         },
         {
@@ -1022,9 +1022,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔁"
         ,
           examples: [
-            {"en":"Every day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to every?","vi":"Bạn đếm tới Mỗi / hàng được không?","context":"🔢 Đếm số"},
-            {"en":"There are every people in my class.","vi":"Lớp tôi có Mỗi / hàng người.","context":"🏫 Mô tả"}
+            {"en":"I brush my teeth every morning.","vi":"Sáng nào tôi cũng đánh răng.","context":"Thói quen"},
+            {"en":"Every child needs love.","vi":"Đứa trẻ nào cũng cần được yêu thương.","context":"Nuôi dạy con"},
+            {"en":"The bus stops at every corner.","vi":"Xe buýt dừng ở mọi góc đường.","context":"Giao thông"}
           ]
         },
         {
@@ -1035,9 +1035,9 @@ export const NUMBERS_TOPIC = {
           illustration: "2️⃣"
         ,
           examples: [
-            {"en":"Both of us.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to both?","vi":"Bạn đếm tới Cả hai được không?","context":"🔢 Đếm số"},
-            {"en":"There are both people in my class.","vi":"Lớp tôi có Cả hai người.","context":"🏫 Mô tả"}
+            {"en":"Both of my parents are teachers.","vi":"Cả bố và mẹ tôi đều là giáo viên.","context":"Gia đình"},
+            {"en":"Hold the bowl with both hands.","vi":"Cầm bát bằng cả hai tay.","context":"Ăn uống"},
+            {"en":"I like both songs.","vi":"Tôi thích cả hai bài hát.","context":"Âm nhạc"}
           ]
         },
         {
@@ -1048,9 +1048,9 @@ export const NUMBERS_TOPIC = {
           illustration: "↔️"
         ,
           examples: [
-            {"en":"Either one.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to either?","vi":"Bạn đếm tới Một trong hai được không?","context":"🔢 Đếm số"},
-            {"en":"There are either people in my class.","vi":"Lớp tôi có Một trong hai người.","context":"🏫 Mô tả"}
+            {"en":"You can sit in either chair.","vi":"Bạn có thể ngồi ghế nào trong hai cái cũng được.","context":"Lịch sự"},
+            {"en":"We can go on either Saturday or Sunday.","vi":"Chúng ta có thể đi thứ Bảy hoặc Chủ nhật.","context":"Kế hoạch"},
+            {"en":"Either answer is acceptable.","vi":"Đáp án nào trong hai cũng được chấp nhận.","context":"Ở trường"}
           ]
         },
         {
@@ -1061,9 +1061,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🚫"
         ,
           examples: [
-            {"en":"Neither option.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to neither?","vi":"Bạn đếm tới Không ai trong hai được không?","context":"🔢 Đếm số"},
-            {"en":"There are neither people in my class.","vi":"Lớp tôi có Không ai trong hai người.","context":"🏫 Mô tả"}
+            {"en":"Neither of us likes spicy food.","vi":"Cả hai chúng tôi đều không thích đồ cay.","context":"Ăn uống"},
+            {"en":"Neither road goes to the beach.","vi":"Cả hai con đường đều không dẫn ra biển.","context":"Chỉ đường"},
+            {"en":"Neither twin wanted to sleep early.","vi":"Cả hai đứa sinh đôi đều không muốn ngủ sớm.","context":"Gia đình"}
           ]
         },
         {
@@ -1074,9 +1074,9 @@ export const NUMBERS_TOPIC = {
           illustration: "6️⃣"
         ,
           examples: [
-            {"en":"Sixth sense.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to sixth?","vi":"Bạn đếm tới Thứ sáu được không?","context":"🔢 Đếm số"},
-            {"en":"There are sixth people in my class.","vi":"Lớp tôi có Thứ sáu người.","context":"🏫 Mô tả"}
+            {"en":"This is my sixth year at this school.","vi":"Đây là năm thứ sáu tôi học trường này.","context":"Ở trường"},
+            {"en":"He finished sixth in the swimming race.","vi":"Cậu ấy về thứ sáu trong cuộc thi bơi.","context":"Thể thao"},
+            {"en":"Her office is on the sixth floor.","vi":"Văn phòng cô ấy ở tầng sáu.","context":"Công việc"}
           ]
         },
         {
@@ -1087,9 +1087,9 @@ export const NUMBERS_TOPIC = {
           illustration: "7️⃣"
         ,
           examples: [
-            {"en":"Seventh day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to seventh?","vi":"Bạn đếm tới Thứ bảy được không?","context":"🔢 Đếm số"},
-            {"en":"There are seventh people in my class.","vi":"Lớp tôi có Thứ bảy người.","context":"🏫 Mô tả"}
+            {"en":"Sunday is the seventh day of the week.","vi":"Chủ nhật là ngày thứ bảy trong tuần.","context":"Lịch"},
+            {"en":"Seventh grade has a new science subject.","vi":"Lớp bảy có thêm một môn khoa học mới.","context":"Ở trường"},
+            {"en":"This is the seventh book in the series.","vi":"Đây là cuốn thứ bảy trong bộ truyện.","context":"Đọc sách"}
           ]
         },
         {
@@ -1100,9 +1100,9 @@ export const NUMBERS_TOPIC = {
           illustration: "8️⃣"
         ,
           examples: [
-            {"en":"Eighth grade.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to eighth?","vi":"Bạn đếm tới Thứ tám được không?","context":"🔢 Đếm số"},
-            {"en":"There are eighth people in my class.","vi":"Lớp tôi có Thứ tám người.","context":"🏫 Mô tả"}
+            {"en":"Mid-Autumn comes in the eighth lunar month.","vi":"Trung thu rơi vào tháng Tám âm lịch.","context":"Lễ hội"},
+            {"en":"Our apartment is on the eighth floor.","vi":"Căn hộ của chúng tôi ở tầng tám.","context":"Nhà ở"},
+            {"en":"The eighth question was very easy.","vi":"Câu thứ tám rất dễ.","context":"Ở trường"}
           ]
         },
         {
@@ -1113,9 +1113,9 @@ export const NUMBERS_TOPIC = {
           illustration: "9️⃣"
         ,
           examples: [
-            {"en":"Ninth inning.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to ninth?","vi":"Bạn đếm tới Thứ chín được không?","context":"🔢 Đếm số"},
-            {"en":"There are ninth people in my class.","vi":"Lớp tôi có Thứ chín người.","context":"🏫 Mô tả"}
+            {"en":"My brother starts ninth grade in September.","vi":"Anh tôi vào lớp chín từ tháng Chín.","context":"Ở trường"},
+            {"en":"Today is my ninth day at the new job.","vi":"Hôm nay là ngày thứ chín ở chỗ làm mới.","context":"Công việc"},
+            {"en":"She came ninth out of fifty runners.","vi":"Cô ấy về thứ chín trong năm mươi người chạy.","context":"Thể thao"}
           ]
         },
         {
@@ -1126,9 +1126,9 @@ export const NUMBERS_TOPIC = {
           illustration: "➕"
         ,
           examples: [
-            {"en":"Two plus two.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to plus?","vi":"Bạn đếm tới Cộng được không?","context":"🔢 Đếm số"},
-            {"en":"There are plus people in my class.","vi":"Lớp tôi có Cộng người.","context":"🏫 Mô tả"}
+            {"en":"Five plus three is eight.","vi":"Năm cộng ba bằng tám.","context":"Toán học"},
+            {"en":"The price is fifty thousand plus tax.","vi":"Giá năm mươi nghìn cộng thuế.","context":"Mua sắm"},
+            {"en":"Two adults plus one child, please.","vi":"Cho hai người lớn cộng một trẻ em.","context":"Mua vé"}
           ]
         },
         {
@@ -1139,9 +1139,9 @@ export const NUMBERS_TOPIC = {
           illustration: "➖"
         ,
           examples: [
-            {"en":"Ten minus three.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to minus?","vi":"Bạn đếm tới Trừ được không?","context":"🔢 Đếm số"},
-            {"en":"There are minus people in my class.","vi":"Lớp tôi có Trừ người.","context":"🏫 Mô tả"}
+            {"en":"Ten minus four is six.","vi":"Mười trừ bốn bằng sáu.","context":"Toán học"},
+            {"en":"It's minus five degrees in Seoul today.","vi":"Hôm nay Seoul âm năm độ.","context":"Thời tiết"},
+            {"en":"The total minus the discount is ninety thousand.","vi":"Tổng tiền trừ giảm giá là chín mươi nghìn.","context":"Mua sắm"}
           ]
         },
         {
@@ -1152,9 +1152,9 @@ export const NUMBERS_TOPIC = {
           illustration: "✖️"
         ,
           examples: [
-            {"en":"Three times four.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to times?","vi":"Bạn đếm tới Nhân được không?","context":"🔢 Đếm số"},
-            {"en":"There are times people in my class.","vi":"Lớp tôi có Nhân người.","context":"🏫 Mô tả"}
+            {"en":"Three times four is twelve.","vi":"Ba nhân bốn bằng mười hai.","context":"Toán học"},
+            {"en":"Learn your times tables by heart.","vi":"Học thuộc bảng cửu chương.","context":"Học tập"},
+            {"en":"Two times five equals ten.","vi":"Hai nhân năm bằng mười.","context":"Lớp học"}
           ]
         },
         {
@@ -1165,9 +1165,9 @@ export const NUMBERS_TOPIC = {
           illustration: "➗"
         ,
           examples: [
-            {"en":"Ten divided by two.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to divided by?","vi":"Bạn đếm tới Chia cho được không?","context":"🔢 Đếm số"},
-            {"en":"There are divided by people in my class.","vi":"Lớp tôi có Chia cho người.","context":"🏫 Mô tả"}
+            {"en":"Ten divided by two is five.","vi":"Mười chia cho hai bằng năm.","context":"Toán học"},
+            {"en":"What is twenty divided by four?","vi":"Hai mươi chia cho bốn bằng bao nhiêu?","context":"Lớp học"},
+            {"en":"The bill divided by three is easy to pay.","vi":"Hóa đơn chia cho ba người thì dễ trả.","context":"Ăn uống"}
           ]
         },
         {
@@ -1178,9 +1178,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🟰"
         ,
           examples: [
-            {"en":"One plus one equals two.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to equals?","vi":"Bạn đếm tới Bằng được không?","context":"🔢 Đếm số"},
-            {"en":"There are equals people in my class.","vi":"Lớp tôi có Bằng người.","context":"🏫 Mô tả"}
+            {"en":"Six plus four equals ten.","vi":"Sáu cộng bốn bằng mười.","context":"Toán học"},
+            {"en":"One hour equals sixty minutes.","vi":"Một giờ bằng sáu mươi phút.","context":"Thời gian"},
+            {"en":"One kilogram equals a thousand grams.","vi":"Một ki-lô-gam bằng một nghìn gam.","context":"Đo lường"}
           ]
         },
         {
@@ -1191,9 +1191,9 @@ export const NUMBERS_TOPIC = {
           illustration: "➕"
         ,
           examples: [
-            {"en":"The sum of numbers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to sum?","vi":"Bạn đếm tới Tổng được không?","context":"🔢 Đếm số"},
-            {"en":"There are sum people in my class.","vi":"Lớp tôi có Tổng người.","context":"🏫 Mô tả"}
+            {"en":"The sum of three and five is eight.","vi":"Tổng của ba và năm là tám.","context":"Toán học"},
+            {"en":"He paid a large sum for the car.","vi":"Anh ấy trả một khoản tiền lớn cho chiếc xe.","context":"Mua sắm"},
+            {"en":"Find the sum of these numbers.","vi":"Tìm tổng của các số này.","context":"Bài tập"}
           ]
         },
         {
@@ -1204,9 +1204,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⬆️"
         ,
           examples: [
-            {"en":"Maximum speed.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to maximum?","vi":"Bạn đếm tới Tối đa được không?","context":"🔢 Đếm số"},
-            {"en":"There are maximum people in my class.","vi":"Lớp tôi có Tối đa người.","context":"🏫 Mô tả"}
+            {"en":"The maximum speed here is forty.","vi":"Tốc độ tối đa ở đây là bốn mươi.","context":"Giao thông"},
+            {"en":"The lift holds a maximum of eight people.","vi":"Thang máy chở tối đa tám người.","context":"Tòa nhà"},
+            {"en":"Turn the fan to maximum.","vi":"Bật quạt ở mức tối đa.","context":"Ở nhà"}
           ]
         },
         {
@@ -1217,9 +1217,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⬇️"
         ,
           examples: [
-            {"en":"Minimum wage.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to minimum?","vi":"Bạn đếm tới Tối thiểu được không?","context":"🔢 Đếm số"},
-            {"en":"There are minimum people in my class.","vi":"Lớp tôi có Tối thiểu người.","context":"🏫 Mô tả"}
+            {"en":"The minimum age to join is twelve.","vi":"Tuổi tối thiểu để tham gia là mười hai.","context":"Câu lạc bộ"},
+            {"en":"Sleep a minimum of seven hours.","vi":"Ngủ tối thiểu bảy tiếng.","context":"Sức khỏe"},
+            {"en":"Keep noise to a minimum after ten.","vi":"Giữ tiếng ồn ở mức thấp nhất sau mười giờ.","context":"Chung cư"}
           ]
         },
         {
@@ -1230,9 +1230,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Count to ten.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to count?","vi":"Bạn đếm tới Đếm được không?","context":"🔢 Đếm số"},
-            {"en":"There are count people in my class.","vi":"Lớp tôi có Đếm người.","context":"🏫 Mô tả"}
+            {"en":"Can you count to twenty in English?","vi":"Bạn đếm đến hai mươi bằng tiếng Anh được không?","context":"Học tập"},
+            {"en":"Count the money before you leave.","vi":"Đếm tiền trước khi đi.","context":"Mua sắm"},
+            {"en":"The teacher counted the students on the bus.","vi":"Cô giáo đếm số học sinh trên xe buýt.","context":"Dã ngoại"}
           ]
         },
         {
@@ -1243,9 +1243,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"My phone number.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to number?","vi":"Bạn đếm tới Con số được không?","context":"🔢 Đếm số"},
-            {"en":"There are number people in my class.","vi":"Lớp tôi có Con số người.","context":"🏫 Mô tả"}
+            {"en":"What's your phone number?","vi":"Số điện thoại của bạn là gì?","context":"Giao tiếp"},
+            {"en":"Seven is my lucky number.","vi":"Bảy là con số may mắn của tôi.","context":"Sở thích"},
+            {"en":"Write the number on the board.","vi":"Viết con số lên bảng.","context":"Lớp học"}
           ]
         },
         {
@@ -1256,9 +1256,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A four-digit code.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to digit?","vi":"Bạn đếm tới Chữ số được không?","context":"🔢 Đếm số"},
-            {"en":"There are digit people in my class.","vi":"Lớp tôi có Chữ số người.","context":"🏫 Mô tả"}
+            {"en":"A phone number in Vietnam has ten digits.","vi":"Số điện thoại ở Việt Nam có mười chữ số.","context":"Công nghệ"},
+            {"en":"The password needs at least one digit.","vi":"Mật khẩu cần ít nhất một chữ số.","context":"Công nghệ"},
+            {"en":"Write the last two digits of the year.","vi":"Viết hai chữ số cuối của năm.","context":"Bài tập"}
           ]
         },
         {
@@ -1269,9 +1269,9 @@ export const NUMBERS_TOPIC = {
           illustration: "2️⃣"
         ,
           examples: [
-            {"en":"Even numbers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to even?","vi":"Bạn đếm tới Số chẵn được không?","context":"🔢 Đếm số"},
-            {"en":"There are even people in my class.","vi":"Lớp tôi có Số chẵn người.","context":"🏫 Mô tả"}
+            {"en":"Two, four and six are even numbers.","vi":"Hai, bốn và sáu là số chẵn.","context":"Toán học"},
+            {"en":"Houses with even numbers are on the left.","vi":"Nhà số chẵn nằm bên trái.","context":"Địa chỉ"},
+            {"en":"Is twelve an even number?","vi":"Mười hai có phải số chẵn không?","context":"Lớp học"}
           ]
         },
         {
@@ -1282,9 +1282,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣"
         ,
           examples: [
-            {"en":"Odd numbers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to odd?","vi":"Bạn đếm tới Số lẻ được không?","context":"🔢 Đếm số"},
-            {"en":"There are odd people in my class.","vi":"Lớp tôi có Số lẻ người.","context":"🏫 Mô tả"}
+            {"en":"One, three and five are odd numbers.","vi":"Một, ba và năm là số lẻ.","context":"Toán học"},
+            {"en":"Pick an odd number from one to ten.","vi":"Chọn một số lẻ từ một đến mười.","context":"Trò chơi"},
+            {"en":"Odd-numbered seats are on the right.","vi":"Ghế số lẻ ở bên phải.","context":"Rạp phim"}
           ]
         },
         {
@@ -1295,9 +1295,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A prime number.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to prime?","vi":"Bạn đếm tới Số nguyên tố được không?","context":"🔢 Đếm số"},
-            {"en":"There are prime people in my class.","vi":"Lớp tôi có Số nguyên tố người.","context":"🏫 Mô tả"}
+            {"en":"Seven is a prime number.","vi":"Bảy là số nguyên tố.","context":"Toán học"},
+            {"en":"Two is the only even prime number.","vi":"Hai là số nguyên tố chẵn duy nhất.","context":"Toán học"},
+            {"en":"Find all prime numbers below twenty.","vi":"Tìm tất cả số nguyên tố nhỏ hơn hai mươi.","context":"Bài tập"}
           ]
         },
         {
@@ -1308,9 +1308,9 @@ export const NUMBERS_TOPIC = {
           illustration: "."
         ,
           examples: [
-            {"en":"A decimal point.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to decimal?","vi":"Bạn đếm tới Số thập phân được không?","context":"🔢 Đếm số"},
-            {"en":"There are decimal people in my class.","vi":"Lớp tôi có Số thập phân người.","context":"🏫 Mô tả"}
+            {"en":"Write the answer as a decimal.","vi":"Viết đáp án dưới dạng số thập phân.","context":"Bài tập"},
+            {"en":"Vietnamese uses a comma in decimals.","vi":"Tiếng Việt dùng dấu phẩy trong số thập phân.","context":"Ngôn ngữ"},
+            {"en":"Round the decimal to one place.","vi":"Làm tròn số thập phân đến một chữ số.","context":"Toán học"}
           ]
         },
         {
@@ -1321,9 +1321,9 @@ export const NUMBERS_TOPIC = {
           illustration: "½"
         ,
           examples: [
-            {"en":"A simple fraction.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to fraction?","vi":"Bạn đếm tới Phân số được không?","context":"🔢 Đếm số"},
-            {"en":"There are fraction people in my class.","vi":"Lớp tôi có Phân số người.","context":"🏫 Mô tả"}
+            {"en":"One half is a simple fraction.","vi":"Một phần hai là một phân số đơn giản.","context":"Toán học"},
+            {"en":"We learned fractions in fourth grade.","vi":"Chúng tôi học phân số ở lớp bốn.","context":"Ở trường"},
+            {"en":"Only a fraction of the guests came early.","vi":"Chỉ một phần nhỏ khách đến sớm.","context":"Tiệc"}
           ]
         },
         {
@@ -1334,9 +1334,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📊"
         ,
           examples: [
-            {"en":"A high percentage.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to percentage?","vi":"Bạn đếm tới Tỷ lệ phần trăm được không?","context":"🔢 Đếm số"},
-            {"en":"There are percentage people in my class.","vi":"Lớp tôi có Tỷ lệ phần trăm người.","context":"🏫 Mô tả"}
+            {"en":"What percentage of the class passed?","vi":"Bao nhiêu phần trăm cả lớp thi đỗ?","context":"Ở trường"},
+            {"en":"A large percentage of Vietnamese people drink coffee.","vi":"Phần lớn người Việt Nam uống cà phê.","context":"Văn hóa"},
+            {"en":"Write the result as a percentage.","vi":"Viết kết quả dưới dạng tỷ lệ phần trăm.","context":"Bài tập"}
           ]
         },
         {
@@ -1347,9 +1347,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"A 2:1 ratio.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to ratio?","vi":"Bạn đếm tới Tỷ lệ được không?","context":"🔢 Đếm số"},
-            {"en":"There are ratio people in my class.","vi":"Lớp tôi có Tỷ lệ người.","context":"🏫 Mô tả"}
+            {"en":"Mix rice and water in a one-to-two ratio.","vi":"Trộn gạo và nước theo tỷ lệ một-hai.","context":"Nấu ăn"},
+            {"en":"The ratio of boys to girls is equal.","vi":"Tỷ lệ nam và nữ bằng nhau.","context":"Ở trường"},
+            {"en":"Our class has a low teacher ratio.","vi":"Lớp chúng tôi có tỷ lệ giáo viên trên học sinh thấp.","context":"Giáo dục"}
           ]
         },
         {
@@ -1360,9 +1360,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📊"
         ,
           examples: [
-            {"en":"Sports statistics.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to statistics?","vi":"Bạn đếm tới Thống kê được không?","context":"🔢 Đếm số"},
-            {"en":"There are statistics people in my class.","vi":"Lớp tôi có Thống kê người.","context":"🏫 Mô tả"}
+            {"en":"Statistics show that more people cycle now.","vi":"Thống kê cho thấy giờ nhiều người đạp xe hơn.","context":"Tin tức"},
+            {"en":"She studies statistics at university.","vi":"Cô ấy học ngành thống kê ở đại học.","context":"Học tập"},
+            {"en":"The team checks the match statistics.","vi":"Đội xem lại số liệu thống kê trận đấu.","context":"Thể thao"}
           ]
         },
         {
@@ -1373,9 +1373,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"Measure twice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to measure?","vi":"Bạn đếm tới Đo lường được không?","context":"🔢 Đếm số"},
-            {"en":"There are measure people in my class.","vi":"Lớp tôi có Đo lường người.","context":"🏫 Mô tả"}
+            {"en":"Measure the table before you buy a cloth.","vi":"Đo cái bàn trước khi mua khăn trải.","context":"Mua sắm"},
+            {"en":"The nurse measured my height.","vi":"Cô y tá đo chiều cao cho tôi.","context":"Sức khỏe"},
+            {"en":"Use a cup to measure the rice.","vi":"Dùng cốc để đong gạo.","context":"Nấu ăn"}
           ]
         },
         {
@@ -1386,9 +1386,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"Weigh the fruit.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to weigh?","vi":"Bạn đếm tới Cân được không?","context":"🔢 Đếm số"},
-            {"en":"There are weigh people in my class.","vi":"Lớp tôi có Cân người.","context":"🏫 Mô tả"}
+            {"en":"How much does this melon weigh?","vi":"Quả dưa này nặng bao nhiêu?","context":"Đi chợ"},
+            {"en":"Weigh your bag before the flight.","vi":"Cân túi xách trước chuyến bay.","context":"Sân bay"},
+            {"en":"The baby weighs three kilos.","vi":"Em bé nặng ba ký.","context":"Sức khỏe"}
           ]
         },
         {
@@ -1399,9 +1399,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"Measure the length.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to length?","vi":"Bạn đếm tới Chiều dài được không?","context":"🔢 Đếm số"},
-            {"en":"There are length people in my class.","vi":"Lớp tôi có Chiều dài người.","context":"🏫 Mô tả"}
+            {"en":"The length of the room is five meters.","vi":"Chiều dài căn phòng là năm mét.","context":"Nhà ở"},
+            {"en":"Measure the length of the board.","vi":"Đo chiều dài tấm ván.","context":"Thủ công"},
+            {"en":"The essay length is two pages.","vi":"Bài luận dài hai trang.","context":"Học tập"}
           ]
         },
         {
@@ -1412,9 +1412,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📐"
         ,
           examples: [
-            {"en":"The width is 5m.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to width?","vi":"Bạn đếm tới Chiều rộng được không?","context":"🔢 Đếm số"},
-            {"en":"There are width people in my class.","vi":"Lớp tôi có Chiều rộng người.","context":"🏫 Mô tả"}
+            {"en":"The width of the road is ten meters.","vi":"Chiều rộng con đường là mười mét.","context":"Giao thông"},
+            {"en":"Check the width of the door first.","vi":"Kiểm tra chiều rộng cửa trước đã.","context":"Chuyển nhà"},
+            {"en":"Measure the width and the length.","vi":"Đo chiều rộng và chiều dài.","context":"Toán học"}
           ]
         },
         {
@@ -1425,9 +1425,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"My height is 170cm.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to height?","vi":"Bạn đếm tới Chiều cao được không?","context":"🔢 Đếm số"},
-            {"en":"There are height people in my class.","vi":"Lớp tôi có Chiều cao người.","context":"🏫 Mô tả"}
+            {"en":"What is your height?","vi":"Bạn cao bao nhiêu?","context":"Sức khỏe"},
+            {"en":"The height of the tower is fifty meters.","vi":"Chiều cao tòa tháp là năm mươi mét.","context":"Kiến trúc"},
+            {"en":"Children under one meter in height ride free.","vi":"Trẻ em cao dưới một mét được đi miễn phí.","context":"Giao thông"}
           ]
         },
         {
@@ -1438,9 +1438,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"Check your weight.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to weight?","vi":"Bạn đếm tới Cân nặng được không?","context":"🔢 Đếm số"},
-            {"en":"There are weight people in my class.","vi":"Lớp tôi có Cân nặng người.","context":"🏫 Mô tả"}
+            {"en":"Watch your weight after Tet.","vi":"Để ý cân nặng sau Tết nhé.","context":"Sức khỏe"},
+            {"en":"The baggage weight limit is twenty kilos.","vi":"Giới hạn cân nặng hành lý là hai mươi ký.","context":"Sân bay"},
+            {"en":"The doctor checked my weight.","vi":"Bác sĩ kiểm tra cân nặng của tôi.","context":"Bệnh viện"}
           ]
         },
         {
@@ -1451,9 +1451,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"One inch.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to inch?","vi":"Bạn đếm tới Inch được không?","context":"🔢 Đếm số"},
-            {"en":"There are inch people in my class.","vi":"Lớp tôi có Inch người.","context":"🏫 Mô tả"}
+            {"en":"The TV screen is fifty inches.","vi":"Màn hình tivi rộng năm mươi inch.","context":"Mua sắm"},
+            {"en":"An inch is about two and a half centimeters.","vi":"Một inch khoảng hai phân rưỡi.","context":"Đo lường"},
+            {"en":"The plant grew two inches this week.","vi":"Cái cây lớn thêm hai inch tuần này.","context":"Làm vườn"}
           ]
         },
         {
@@ -1464,9 +1464,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"Six feet tall.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to foot?","vi":"Bạn đếm tới Foot (đơn vị) được không?","context":"🔢 Đếm số"},
-            {"en":"There are foot people in my class.","vi":"Lớp tôi có Foot (đơn vị) người.","context":"🏫 Mô tả"}
+            {"en":"A foot is about thirty centimeters.","vi":"Một foot khoảng ba mươi phân.","context":"Đo lường"},
+            {"en":"The plane flew at thirty thousand feet.","vi":"Máy bay bay ở độ cao ba mươi nghìn foot.","context":"Chuyến bay"},
+            {"en":"Americans measure height in feet.","vi":"Người Mỹ đo chiều cao bằng foot.","context":"Văn hóa"}
           ]
         },
         {
@@ -1477,9 +1477,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"Five kilometers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to kilometer?","vi":"Bạn đếm tới Ki-lô-mét được không?","context":"🔢 Đếm số"},
-            {"en":"There are kilometer people in my class.","vi":"Lớp tôi có Ki-lô-mét người.","context":"🏫 Mô tả"}
+            {"en":"I walk two kilometers to school.","vi":"Tôi đi bộ hai cây số đến trường.","context":"Đi học"},
+            {"en":"Hanoi is about 1,700 kilometers from Saigon.","vi":"Hà Nội cách Sài Gòn khoảng 1.700 ki-lô-mét.","context":"Địa lý"},
+            {"en":"The speed limit is sixty kilometers an hour.","vi":"Tốc độ tối đa là sáu mươi ki-lô-mét một giờ.","context":"Giao thông"}
           ]
         },
         {
@@ -1490,9 +1490,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🛣️"
         ,
           examples: [
-            {"en":"One mile.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to mile?","vi":"Bạn đếm tới Dặm được không?","context":"🔢 Đếm số"},
-            {"en":"There are mile people in my class.","vi":"Lớp tôi có Dặm người.","context":"🏫 Mô tả"}
+            {"en":"A mile is about 1.6 kilometers.","vi":"Một dặm khoảng 1,6 ki-lô-mét.","context":"Đo lường"},
+            {"en":"People in America drive in miles.","vi":"Người Mỹ tính quãng đường lái xe bằng dặm.","context":"Văn hóa"},
+            {"en":"We walked three miles along the beach.","vi":"Chúng tôi đi bộ ba dặm dọc bãi biển.","context":"Du lịch"}
           ]
         },
         {
@@ -1503,9 +1503,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"Ten grams.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to gram?","vi":"Bạn đếm tới Gram được không?","context":"🔢 Đếm số"},
-            {"en":"There are gram people in my class.","vi":"Lớp tôi có Gram người.","context":"🏫 Mô tả"}
+            {"en":"Add two hundred grams of flour.","vi":"Cho hai trăm gam bột.","context":"Nấu ăn"},
+            {"en":"The letter weighs fifty grams.","vi":"Lá thư nặng năm mươi gam.","context":"Bưu điện"},
+            {"en":"Gold is sold by the gram.","vi":"Vàng được bán theo gam.","context":"Mua sắm"}
           ]
         },
         {
@@ -1516,9 +1516,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"Five pounds.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to pound?","vi":"Bạn đếm tới Pound được không?","context":"🔢 Đếm số"},
-            {"en":"There are pound people in my class.","vi":"Lớp tôi có Pound người.","context":"🏫 Mô tả"}
+            {"en":"The baby weighed seven pounds at birth.","vi":"Em bé lúc sinh nặng bảy pound.","context":"Sức khỏe"},
+            {"en":"A pound is less than half a kilo.","vi":"Một pound nhẹ hơn nửa ký.","context":"Đo lường"},
+            {"en":"Buy two pounds of beef for the party.","vi":"Mua hai pound thịt bò cho bữa tiệc.","context":"Đi chợ"}
           ]
         },
         {
@@ -1529,9 +1529,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"Eight ounces.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to ounce?","vi":"Bạn đếm tới Ounce được không?","context":"🔢 Đếm số"},
-            {"en":"There are ounce people in my class.","vi":"Lớp tôi có Ounce người.","context":"🏫 Mô tả"}
+            {"en":"The recipe needs four ounces of butter.","vi":"Công thức cần bốn ounce bơ.","context":"Nấu ăn"},
+            {"en":"An ounce is about twenty-eight grams.","vi":"Một ounce khoảng hai mươi tám gam.","context":"Đo lường"},
+            {"en":"The cup holds eight ounces of coffee.","vi":"Cốc này chứa được tám ounce cà phê.","context":"Quán cà phê"}
           ]
         },
         {
@@ -1542,9 +1542,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🧪"
         ,
           examples: [
-            {"en":"Two liters.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to liter?","vi":"Bạn đếm tới Lít được không?","context":"🔢 Đếm số"},
-            {"en":"There are liter people in my class.","vi":"Lớp tôi có Lít người.","context":"🏫 Mô tả"}
+            {"en":"Buy a liter of milk, please.","vi":"Mua giúp một lít sữa nhé.","context":"Đi chợ"},
+            {"en":"Drink about two liters of water a day.","vi":"Uống khoảng hai lít nước mỗi ngày.","context":"Sức khỏe"},
+            {"en":"This bottle holds one and a half liters.","vi":"Chai này chứa được một lít rưỡi.","context":"Đồ uống"}
           ]
         },
         {
@@ -1555,22 +1555,22 @@ export const NUMBERS_TOPIC = {
           illustration: "🛢️"
         ,
           examples: [
-            {"en":"Gas by the gallon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to gallon?","vi":"Bạn đếm tới Gallon được không?","context":"🔢 Đếm số"},
-            {"en":"There are gallon people in my class.","vi":"Lớp tôi có Gallon người.","context":"🏫 Mô tả"}
+            {"en":"Americans buy milk by the gallon.","vi":"Người Mỹ mua sữa theo gallon.","context":"Văn hóa"},
+            {"en":"A gallon is almost four liters.","vi":"Một gallon gần bằng bốn lít.","context":"Đo lường"},
+            {"en":"We used a gallon of paint for the wall.","vi":"Chúng tôi dùng hết một gallon sơn cho bức tường.","context":"Sửa nhà"}
           ]
         },
         {
           word: "Score",
           phonetic: "/skɔːr/",
-          meaning: "20 (từ cổ)",
+          meaning: "Điểm số / (cổ) hai mươi",
           example: "Four score years.",
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Four score years.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to score?","vi":"Bạn đếm tới 20 (từ cổ) được không?","context":"🔢 Đếm số"},
-            {"en":"There are score people in my class.","vi":"Lớp tôi có 20 (từ cổ) người.","context":"🏫 Mô tả"}
+            {"en":"What was the final score?","vi":"Tỉ số cuối cùng là bao nhiêu?","context":"Thể thao"},
+            {"en":"She got a high score on the test.","vi":"Cô ấy đạt điểm cao trong bài kiểm tra.","context":"Ở trường"},
+            {"en":"\"Four score\" means eighty in old English.","vi":"\"Four score\" nghĩa là tám mươi trong tiếng Anh cổ.","context":"Ngôn ngữ"}
           ]
         },
         {
@@ -1581,9 +1581,9 @@ export const NUMBERS_TOPIC = {
           illustration: "♾️"
         ,
           examples: [
-            {"en":"Infinite possibilities.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to infinite?","vi":"Bạn đếm tới Vô hạn được không?","context":"🔢 Đếm số"},
-            {"en":"There are infinite people in my class.","vi":"Lớp tôi có Vô hạn người.","context":"🏫 Mô tả"}
+            {"en":"Numbers are infinite.","vi":"Các con số là vô hạn.","context":"Toán học"},
+            {"en":"The universe may be infinite.","vi":"Vũ trụ có thể là vô hạn.","context":"Khoa học"},
+            {"en":"A mother's patience seems infinite.","vi":"Sự kiên nhẫn của mẹ dường như vô hạn.","context":"Gia đình"}
           ]
         },
         {
@@ -1594,9 +1594,9 @@ export const NUMBERS_TOPIC = {
           illustration: "♾️"
         ,
           examples: [
-            {"en":"Unlimited data.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to unlimited?","vi":"Bạn đếm tới Không giới hạn được không?","context":"🔢 Đếm số"},
-            {"en":"There are unlimited people in my class.","vi":"Lớp tôi có Không giới hạn người.","context":"🏫 Mô tả"}
+            {"en":"The plan has unlimited mobile data.","vi":"Gói cước có dữ liệu di động không giới hạn.","context":"Công nghệ"},
+            {"en":"The buffet offers unlimited drinks.","vi":"Tiệc buffet có đồ uống không giới hạn.","context":"Nhà hàng"},
+            {"en":"Kids get unlimited rides with this ticket.","vi":"Trẻ em được chơi không giới hạn với vé này.","context":"Khu vui chơi"}
           ]
         },
         {
@@ -1607,9 +1607,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣"
         ,
           examples: [
-            {"en":"A single room.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to single?","vi":"Bạn đếm tới Đơn / một được không?","context":"🔢 Đếm số"},
-            {"en":"There are single people in my class.","vi":"Lớp tôi có Đơn / một người.","context":"🏫 Mô tả"}
+            {"en":"A single ticket to Hue, please.","vi":"Cho một vé một chiều đi Huế.","context":"Nhà ga"},
+            {"en":"I'd like a single room for two nights.","vi":"Tôi muốn phòng đơn cho hai đêm.","context":"Khách sạn"},
+            {"en":"Not a single student was late.","vi":"Không một học sinh nào đi trễ.","context":"Ở trường"}
           ]
         },
         {
@@ -1620,9 +1620,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Multiple choice.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to multiple?","vi":"Bạn đếm tới Nhiều được không?","context":"🔢 Đếm số"},
-            {"en":"There are multiple people in my class.","vi":"Lớp tôi có Nhiều người.","context":"🏫 Mô tả"}
+            {"en":"Choose the right answer from multiple options.","vi":"Chọn đáp án đúng trong nhiều lựa chọn.","context":"Bài kiểm tra"},
+            {"en":"He has called multiple times today.","vi":"Hôm nay anh ấy đã gọi nhiều lần.","context":"Điện thoại"},
+            {"en":"The building has multiple exits.","vi":"Tòa nhà có nhiều lối thoát.","context":"An toàn"}
           ]
         },
         {
@@ -1633,9 +1633,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣"
         ,
           examples: [
-            {"en":"Only one.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to only?","vi":"Bạn đếm tới Chỉ được không?","context":"🔢 Đếm số"},
-            {"en":"There are only people in my class.","vi":"Lớp tôi có Chỉ người.","context":"🏫 Mô tả"}
+            {"en":"I have only one sister.","vi":"Tôi chỉ có một chị gái.","context":"Gia đình"},
+            {"en":"The shop is open only in the morning.","vi":"Cửa hàng chỉ mở buổi sáng.","context":"Mua sắm"},
+            {"en":"Only adults can buy this ticket.","vi":"Chỉ người lớn mới mua được vé này.","context":"Quy định"}
           ]
         },
         {
@@ -1646,9 +1646,9 @@ export const NUMBERS_TOPIC = {
           illustration: "2️⃣"
         ,
           examples: [
-            {"en":"Come twice a week.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to twice?","vi":"Bạn đếm tới Hai lần được không?","context":"🔢 Đếm số"},
-            {"en":"There are twice people in my class.","vi":"Lớp tôi có Hai lần người.","context":"🏫 Mô tả"}
+            {"en":"I brush my teeth twice a day.","vi":"Tôi đánh răng hai lần một ngày.","context":"Thói quen"},
+            {"en":"We visited Da Nang twice last year.","vi":"Năm ngoái chúng tôi đến Đà Nẵng hai lần.","context":"Du lịch"},
+            {"en":"Read the question twice before you answer.","vi":"Đọc câu hỏi hai lần trước khi trả lời.","context":"Ở trường"}
           ]
         },
         {
@@ -1659,9 +1659,9 @@ export const NUMBERS_TOPIC = {
           illustration: "3️⃣"
         ,
           examples: [
-            {"en":"Thrice blessed.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to thrice?","vi":"Bạn đếm tới Ba lần được không?","context":"🔢 Đếm số"},
-            {"en":"There are thrice people in my class.","vi":"Lớp tôi có Ba lần người.","context":"🏫 Mô tả"}
+            {"en":"He rang the bell thrice.","vi":"Anh ấy rung chuông ba lần.","context":"Truyện cổ"},
+            {"en":"\"Thrice\" is an old word for three times.","vi":"\"Thrice\" là từ cổ có nghĩa là ba lần.","context":"Ngôn ngữ"},
+            {"en":"The king knocked thrice on the door.","vi":"Nhà vua gõ cửa ba lần.","context":"Truyện cổ tích"}
           ]
         },
         {
@@ -1672,9 +1672,9 @@ export const NUMBERS_TOPIC = {
           illustration: "1️⃣"
         ,
           examples: [
-            {"en":"Once a day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to once?","vi":"Bạn đếm tới Một lần được không?","context":"🔢 Đếm số"},
-            {"en":"There are once people in my class.","vi":"Lớp tôi có Một lần người.","context":"🏫 Mô tả"}
+            {"en":"I go to the gym once a week.","vi":"Tôi đi tập gym một lần mỗi tuần.","context":"Thể thao"},
+            {"en":"I've been to Japan only once.","vi":"Tôi mới đến Nhật một lần.","context":"Du lịch"},
+            {"en":"Once upon a time, there was a poor farmer.","vi":"Ngày xửa ngày xưa, có một bác nông dân nghèo.","context":"Truyện cổ tích"}
           ]
         },
         {
@@ -1685,9 +1685,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔁"
         ,
           examples: [
-            {"en":"Been there many times.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to many times?","vi":"Bạn đếm tới Nhiều lần được không?","context":"🔢 Đếm số"},
-            {"en":"There are many times people in my class.","vi":"Lớp tôi có Nhiều lần người.","context":"🏫 Mô tả"}
+            {"en":"I've watched this movie many times.","vi":"Tôi đã xem phim này nhiều lần.","context":"Giải trí"},
+            {"en":"She failed many times before she passed.","vi":"Cô ấy trượt nhiều lần trước khi đỗ.","context":"Học tập"},
+            {"en":"We have met many times at the market.","vi":"Chúng tôi đã gặp nhau nhiều lần ở chợ.","context":"Gặp gỡ"}
           ]
         },
         {
@@ -1698,9 +1698,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Met a few times.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to few times?","vi":"Bạn đếm tới Vài lần được không?","context":"🔢 Đếm số"},
-            {"en":"There are few times people in my class.","vi":"Lớp tôi có Vài lần người.","context":"🏫 Mô tả"}
+            {"en":"I've only been there a few times.","vi":"Tôi mới đến đó vài lần.","context":"Du lịch"},
+            {"en":"Practice the song a few times.","vi":"Tập bài hát vài lần.","context":"Âm nhạc"},
+            {"en":"The phone rang a few times, then stopped.","vi":"Điện thoại reo vài lần rồi tắt.","context":"Ở nhà"}
           ]
         },
         {
@@ -1711,9 +1711,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🧮"
         ,
           examples: [
-            {"en":"Calculate the sum.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to calculate?","vi":"Bạn đếm tới Tính toán được không?","context":"🔢 Đếm số"},
-            {"en":"There are calculate people in my class.","vi":"Lớp tôi có Tính toán người.","context":"🏫 Mô tả"}
+            {"en":"Calculate the area of the room.","vi":"Tính diện tích căn phòng.","context":"Toán học"},
+            {"en":"The app calculates your steps every day.","vi":"Ứng dụng tính số bước chân của bạn mỗi ngày.","context":"Công nghệ"},
+            {"en":"Let me calculate the bill.","vi":"Để tôi tính tiền hóa đơn.","context":"Nhà hàng"}
           ]
         },
         {
@@ -1724,9 +1724,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📊"
         ,
           examples: [
-            {"en":"Estimate the cost.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to estimate?","vi":"Bạn đếm tới Ước tính được không?","context":"🔢 Đếm số"},
-            {"en":"There are estimate people in my class.","vi":"Lớp tôi có Ước tính người.","context":"🏫 Mô tả"}
+            {"en":"Can you estimate the cost?","vi":"Bạn ước tính chi phí được không?","context":"Công việc"},
+            {"en":"We estimate the trip will take three hours.","vi":"Chúng tôi ước tính chuyến đi mất ba tiếng.","context":"Du lịch"},
+            {"en":"Estimate first, then check your answer.","vi":"Ước lượng trước rồi kiểm tra đáp án.","context":"Toán học"}
           ]
         },
         {
@@ -1737,9 +1737,9 @@ export const NUMBERS_TOPIC = {
           illustration: "≈"
         ,
           examples: [
-            {"en":"Approximate value.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to approximate?","vi":"Bạn đếm tới Xấp xỉ được không?","context":"🔢 Đếm số"},
-            {"en":"There are approximate people in my class.","vi":"Lớp tôi có Xấp xỉ người.","context":"🏫 Mô tả"}
+            {"en":"The approximate time is two hours.","vi":"Thời gian xấp xỉ hai tiếng.","context":"Du lịch"},
+            {"en":"Give an approximate answer.","vi":"Đưa ra đáp án xấp xỉ.","context":"Bài tập"},
+            {"en":"The approximate cost is five million dong.","vi":"Chi phí xấp xỉ năm triệu đồng.","context":"Tài chính"}
           ]
         },
         {
@@ -1750,9 +1750,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Round to the nearest ten.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to round?","vi":"Bạn đếm tới Làm tròn được không?","context":"🔢 Đếm số"},
-            {"en":"There are round people in my class.","vi":"Lớp tôi có Làm tròn người.","context":"🏫 Mô tả"}
+            {"en":"Round 4.7 up to 5.","vi":"Làm tròn 4,7 lên 5.","context":"Toán học"},
+            {"en":"Round the price to the nearest thousand.","vi":"Làm tròn giá đến hàng nghìn.","context":"Mua sắm"},
+            {"en":"We round down if the number is below five.","vi":"Chúng ta làm tròn xuống nếu số nhỏ hơn năm.","context":"Lớp học"}
           ]
         },
         {
@@ -1763,9 +1763,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📐"
         ,
           examples: [
-            {"en":"Solve the equation.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to equation?","vi":"Bạn đếm tới Phương trình được không?","context":"🔢 Đếm số"},
-            {"en":"There are equation people in my class.","vi":"Lớp tôi có Phương trình người.","context":"🏫 Mô tả"}
+            {"en":"Solve this equation for x.","vi":"Giải phương trình này để tìm x.","context":"Toán học"},
+            {"en":"The equation is written on the board.","vi":"Phương trình được viết trên bảng.","context":"Lớp học"},
+            {"en":"Einstein's famous equation is very short.","vi":"Phương trình nổi tiếng của Einstein rất ngắn.","context":"Khoa học"}
           ]
         },
         {
@@ -1776,9 +1776,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📝"
         ,
           examples: [
-            {"en":"A math formula.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to formula?","vi":"Bạn đếm tới Công thức được không?","context":"🔢 Đếm số"},
-            {"en":"There are formula people in my class.","vi":"Lớp tôi có Công thức người.","context":"🏫 Mô tả"}
+            {"en":"Learn the formula for the area of a circle.","vi":"Học công thức tính diện tích hình tròn.","context":"Toán học"},
+            {"en":"Water has a simple formula: H2O.","vi":"Nước có công thức đơn giản: H2O.","context":"Hóa học"},
+            {"en":"Use this formula to find the answer.","vi":"Dùng công thức này để tìm đáp án.","context":"Bài tập"}
           ]
         },
         {
@@ -1789,9 +1789,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📦"
         ,
           examples: [
-            {"en":"A large quantity.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to quantity?","vi":"Bạn đếm tới Số lượng được không?","context":"🔢 Đếm số"},
-            {"en":"There are quantity people in my class.","vi":"Lớp tôi có Số lượng người.","context":"🏫 Mô tả"}
+            {"en":"Check the quantity before you pay.","vi":"Kiểm tra số lượng trước khi thanh toán.","context":"Mua sắm"},
+            {"en":"Quality is more important than quantity.","vi":"Chất lượng quan trọng hơn số lượng.","context":"Suy ngẫm"},
+            {"en":"Order a large quantity for the party.","vi":"Đặt số lượng lớn cho bữa tiệc.","context":"Tiệc"}
           ]
         },
         {
@@ -1802,9 +1802,9 @@ export const NUMBERS_TOPIC = {
           illustration: "💰"
         ,
           examples: [
-            {"en":"The amount of money.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to amount?","vi":"Bạn đếm tới Lượng được không?","context":"🔢 Đếm số"},
-            {"en":"There are amount people in my class.","vi":"Lớp tôi có Lượng người.","context":"🏫 Mô tả"}
+            {"en":"Add a small amount of sugar.","vi":"Cho một lượng nhỏ đường.","context":"Nấu ăn"},
+            {"en":"The amount of rain this year was high.","vi":"Lượng mưa năm nay cao.","context":"Thời tiết"},
+            {"en":"Please check the amount on the bill.","vi":"Vui lòng kiểm tra số tiền trên hóa đơn.","context":"Nhà hàng"}
           ]
         },
         {
@@ -1815,9 +1815,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📏"
         ,
           examples: [
-            {"en":"Small size.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to size?","vi":"Bạn đếm tới Kích cỡ được không?","context":"🔢 Đếm số"},
-            {"en":"There are size people in my class.","vi":"Lớp tôi có Kích cỡ người.","context":"🏫 Mô tả"}
+            {"en":"What size shoes do you wear?","vi":"Bạn mang giày cỡ bao nhiêu?","context":"Mua sắm"},
+            {"en":"This shirt is the wrong size.","vi":"Chiếc áo này không vừa cỡ.","context":"Trang phục"},
+            {"en":"The room is a good size for two.","vi":"Căn phòng có kích cỡ vừa cho hai người.","context":"Khách sạn"}
           ]
         },
         {
@@ -1828,9 +1828,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A big number.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to big?","vi":"Bạn đếm tới To lớn được không?","context":"🔢 Đếm số"},
-            {"en":"There are big people in my class.","vi":"Lớp tôi có To lớn người.","context":"🏫 Mô tả"}
+            {"en":"We live in a big city.","vi":"Chúng tôi sống ở một thành phố lớn.","context":"Thành phố"},
+            {"en":"That is a big dog.","vi":"Đó là một con chó to.","context":"Thú cưng"},
+            {"en":"Tet is a big holiday in Vietnam.","vi":"Tết là ngày lễ lớn ở Việt Nam.","context":"Văn hóa"}
           ]
         },
         {
@@ -1841,9 +1841,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A small amount.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to small?","vi":"Bạn đếm tới Nhỏ được không?","context":"🔢 Đếm số"},
-            {"en":"There are small people in my class.","vi":"Lớp tôi có Nhỏ người.","context":"🏫 Mô tả"}
+            {"en":"My room is small but bright.","vi":"Phòng tôi nhỏ nhưng sáng sủa.","context":"Nhà ở"},
+            {"en":"Can I have a small coffee?","vi":"Cho tôi một ly cà phê nhỏ.","context":"Quán cà phê"},
+            {"en":"A small mistake can cost a lot.","vi":"Một lỗi nhỏ có thể gây thiệt hại lớn.","context":"Lời khuyên"}
           ]
         },
         {
@@ -1854,9 +1854,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A huge crowd.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to huge?","vi":"Bạn đếm tới Khổng lồ được không?","context":"🔢 Đếm số"},
-            {"en":"There are huge people in my class.","vi":"Lớp tôi có Khổng lồ người.","context":"🏫 Mô tả"}
+            {"en":"The new mall is huge.","vi":"Trung tâm thương mại mới rất lớn.","context":"Mua sắm"},
+            {"en":"A huge wave hit the boat.","vi":"Một con sóng khổng lồ đập vào thuyền.","context":"Biển cả"},
+            {"en":"Thanks, that's a huge help.","vi":"Cảm ơn, bạn giúp tôi rất nhiều.","context":"Lịch sự"}
           ]
         },
         {
@@ -1867,9 +1867,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A tiny bit.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to tiny?","vi":"Bạn đếm tới Tí xíu được không?","context":"🔢 Đếm số"},
-            {"en":"There are tiny people in my class.","vi":"Lớp tôi có Tí xíu người.","context":"🏫 Mô tả"}
+            {"en":"The kitten is tiny.","vi":"Chú mèo con nhỏ xíu.","context":"Thú cưng"},
+            {"en":"We stayed in a tiny room in Hanoi.","vi":"Chúng tôi ở một căn phòng tí hon ở Hà Nội.","context":"Du lịch"},
+            {"en":"There's a tiny hole in my sock.","vi":"Có một lỗ nhỏ xíu trên tất của tôi.","context":"Trang phục"}
           ]
         },
         {
@@ -1880,9 +1880,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"An enormous number.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to enormous?","vi":"Bạn đếm tới Rất lớn được không?","context":"🔢 Đếm số"},
-            {"en":"There are enormous people in my class.","vi":"Lớp tôi có Rất lớn người.","context":"🏫 Mô tả"}
+            {"en":"The elephant is enormous.","vi":"Con voi to khổng lồ.","context":"Sở thú"},
+            {"en":"They ate an enormous meal at Tet.","vi":"Họ ăn một bữa thịnh soạn vào dịp Tết.","context":"Ngày Tết"},
+            {"en":"The cave is enormous inside.","vi":"Bên trong hang động rất rộng lớn.","context":"Du lịch"}
           ]
         },
         {
@@ -1893,9 +1893,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⚖️"
         ,
           examples: [
-            {"en":"The mass of objects.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to mass?","vi":"Bạn đếm tới Khối lượng được không?","context":"🔢 Đếm số"},
-            {"en":"There are mass people in my class.","vi":"Lớp tôi có Khối lượng người.","context":"🏫 Mô tả"}
+            {"en":"The mass of this rock is five kilograms.","vi":"Khối lượng tảng đá này là năm ki-lô-gam.","context":"Khoa học"},
+            {"en":"Mass and weight are not the same.","vi":"Khối lượng và trọng lượng không giống nhau.","context":"Vật lý"},
+            {"en":"The sun has a huge mass.","vi":"Mặt trời có khối lượng khổng lồ.","context":"Khoa học"}
           ]
         },
         {
@@ -1906,9 +1906,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🧊"
         ,
           examples: [
-            {"en":"High volume.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to volume?","vi":"Bạn đếm tới Thể tích được không?","context":"🔢 Đếm số"},
-            {"en":"There are volume people in my class.","vi":"Lớp tôi có Thể tích người.","context":"🏫 Mô tả"}
+            {"en":"Find the volume of the box.","vi":"Tìm thể tích của chiếc hộp.","context":"Toán học"},
+            {"en":"The tank has a volume of fifty liters.","vi":"Bể có thể tích năm mươi lít.","context":"Ở nhà"},
+            {"en":"Measure the volume of water in the cup.","vi":"Đo thể tích nước trong cốc.","context":"Khoa học"}
           ]
         },
         {
@@ -1919,9 +1919,9 @@ export const NUMBERS_TOPIC = {
           illustration: "📦"
         ,
           examples: [
-            {"en":"Maximum capacity.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to capacity?","vi":"Bạn đếm tới Sức chứa được không?","context":"🔢 Đếm số"},
-            {"en":"There are capacity people in my class.","vi":"Lớp tôi có Sức chứa người.","context":"🏫 Mô tả"}
+            {"en":"The stadium has a capacity of 40,000.","vi":"Sân vận động có sức chứa 40.000 người.","context":"Thể thao"},
+            {"en":"The bus is at full capacity.","vi":"Xe buýt đã chật kín chỗ.","context":"Giao thông"},
+            {"en":"What is the capacity of this hall?","vi":"Hội trường này có sức chứa bao nhiêu?","context":"Sự kiện"}
           ]
         },
         {
@@ -1932,22 +1932,22 @@ export const NUMBERS_TOPIC = {
           illustration: "↔️"
         ,
           examples: [
-            {"en":"Price range.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to range?","vi":"Bạn đếm tới Khoảng được không?","context":"🔢 Đếm số"},
-            {"en":"There are range people in my class.","vi":"Lớp tôi có Khoảng người.","context":"🏫 Mô tả"}
+            {"en":"Prices range from ten to fifty thousand.","vi":"Giá dao động từ mười đến năm mươi nghìn.","context":"Mua sắm"},
+            {"en":"The age range is six to twelve.","vi":"Độ tuổi từ sáu đến mười hai.","context":"Câu lạc bộ"},
+            {"en":"Temperatures stay in a narrow range here.","vi":"Nhiệt độ ở đây dao động trong khoảng hẹp.","context":"Khí hậu"}
           ]
         },
         {
           word: "Interval",
           phonetic: "/ˈɪntərvəl/",
-          meaning: "Khoảng cách",
+          meaning: "Khoảng (thời gian, giá trị)",
           example: "Every 5-minute interval.",
           illustration: "⏱️"
         ,
           examples: [
-            {"en":"Every 5-minute interval.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to interval?","vi":"Bạn đếm tới Khoảng cách được không?","context":"🔢 Đếm số"},
-            {"en":"There are interval people in my class.","vi":"Lớp tôi có Khoảng cách người.","context":"🏫 Mô tả"}
+            {"en":"Buses run at ten-minute intervals.","vi":"Xe buýt chạy cách nhau mười phút.","context":"Giao thông"},
+            {"en":"Take the pills at regular intervals.","vi":"Uống thuốc cách quãng đều đặn.","context":"Sức khỏe"},
+            {"en":"There's a short interval between the two acts.","vi":"Có một khoảng nghỉ ngắn giữa hai màn.","context":"Nhà hát"}
           ]
         },
         {
@@ -1958,9 +1958,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Number sequence.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to sequence?","vi":"Bạn đếm tới Chuỗi được không?","context":"🔢 Đếm số"},
-            {"en":"There are sequence people in my class.","vi":"Lớp tôi có Chuỗi người.","context":"🏫 Mô tả"}
+            {"en":"Put the pictures in the right sequence.","vi":"Sắp xếp các bức tranh theo đúng trình tự.","context":"Bài tập"},
+            {"en":"Follow the sequence of steps carefully.","vi":"Làm theo trình tự các bước cẩn thận.","context":"Hướng dẫn"},
+            {"en":"What comes next in the sequence 2, 4, 6?","vi":"Số tiếp theo trong chuỗi 2, 4, 6 là gì?","context":"Toán học"}
           ]
         },
         {
@@ -1971,9 +1971,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"A series of numbers.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to series?","vi":"Bạn đếm tới Dãy được không?","context":"🔢 Đếm số"},
-            {"en":"There are series people in my class.","vi":"Lớp tôi có Dãy người.","context":"🏫 Mô tả"}
+            {"en":"She loves this TV series.","vi":"Cô ấy rất thích bộ phim truyền hình này.","context":"Giải trí"},
+            {"en":"The museum holds a series of talks.","vi":"Bảo tàng tổ chức một loạt buổi nói chuyện.","context":"Sự kiện"},
+            {"en":"Write the next number in the series.","vi":"Viết số tiếp theo trong dãy số.","context":"Toán học"}
           ]
         },
         {
@@ -1984,9 +1984,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔢"
         ,
           examples: [
-            {"en":"Find the pattern.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to pattern?","vi":"Bạn đếm tới Quy luật được không?","context":"🔢 Đếm số"},
-            {"en":"There are pattern people in my class.","vi":"Lớp tôi có Quy luật người.","context":"🏫 Mô tả"}
+            {"en":"Can you find the pattern in these numbers?","vi":"Bạn tìm ra quy luật của các số này không?","context":"Toán học"},
+            {"en":"The shirt has a flower pattern.","vi":"Chiếc áo có họa tiết hoa.","context":"Trang phục"},
+            {"en":"Sleep patterns change as we get older.","vi":"Thói quen ngủ thay đổi khi chúng ta già đi.","context":"Sức khỏe"}
           ]
         },
         {
@@ -1997,9 +1997,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🥇"
         ,
           examples: [
-            {"en":"First rank.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to rank?","vi":"Bạn đếm tới Xếp hạng được không?","context":"🔢 Đếm số"},
-            {"en":"There are rank people in my class.","vi":"Lớp tôi có Xếp hạng người.","context":"🏫 Mô tả"}
+            {"en":"Our school ranks first in the province.","vi":"Trường chúng tôi xếp hạng nhất tỉnh.","context":"Ở trường"},
+            {"en":"Players are ranked by points.","vi":"Người chơi được xếp hạng theo điểm.","context":"Trò chơi"},
+            {"en":"What is your rank in the class?","vi":"Bạn xếp hạng mấy trong lớp?","context":"Ở trường"}
           ]
         },
         {
@@ -2010,9 +2010,9 @@ export const NUMBERS_TOPIC = {
           illustration: "⏱️"
         ,
           examples: [
-            {"en":"10-second countdown.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to countdown?","vi":"Bạn đếm tới Đếm ngược được không?","context":"🔢 Đếm số"},
-            {"en":"There are countdown people in my class.","vi":"Lớp tôi có Đếm ngược người.","context":"🏫 Mô tả"}
+            {"en":"The New Year countdown starts at 11:59.","vi":"Màn đếm ngược năm mới bắt đầu lúc 11 giờ 59.","context":"Lễ hội"},
+            {"en":"The countdown to the exam has begun.","vi":"Cuộc đếm ngược đến kỳ thi đã bắt đầu.","context":"Học tập"},
+            {"en":"Kids shouted the countdown before the rocket launched.","vi":"Bọn trẻ hô đếm ngược trước khi tên lửa phóng.","context":"Khoa học"}
           ]
         },
         {
@@ -2023,9 +2023,9 @@ export const NUMBERS_TOPIC = {
           illustration: "2️⃣"
         ,
           examples: [
-            {"en":"A dynamic duo.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to duo?","vi":"Bạn đếm tới Bộ đôi được không?","context":"🔢 Đếm số"},
-            {"en":"There are duo people in my class.","vi":"Lớp tôi có Bộ đôi người.","context":"🏫 Mô tả"}
+            {"en":"The comedy duo made everyone laugh.","vi":"Bộ đôi hài làm mọi người bật cười.","context":"Giải trí"},
+            {"en":"The sisters sang as a duo.","vi":"Hai chị em hát song ca.","context":"Âm nhạc"},
+            {"en":"They are a famous duo in badminton.","vi":"Họ là bộ đôi cầu lông nổi tiếng.","context":"Thể thao"}
           ]
         },
         {
@@ -2036,9 +2036,9 @@ export const NUMBERS_TOPIC = {
           illustration: "3️⃣"
         ,
           examples: [
-            {"en":"Music trio.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to trio?","vi":"Bạn đếm tới Bộ ba được không?","context":"🔢 Đếm số"},
-            {"en":"There are trio people in my class.","vi":"Lớp tôi có Bộ ba người.","context":"🏫 Mô tả"}
+            {"en":"A jazz trio played at the café.","vi":"Một nhóm nhạc jazz ba người chơi ở quán cà phê.","context":"Âm nhạc"},
+            {"en":"The three friends are a happy trio.","vi":"Ba người bạn là một bộ ba vui vẻ.","context":"Tình bạn"},
+            {"en":"The trio won the science contest.","vi":"Bộ ba đã thắng cuộc thi khoa học.","context":"Cuộc thi"}
           ]
         },
         {
@@ -2049,9 +2049,9 @@ export const NUMBERS_TOPIC = {
           illustration: "4️⃣"
         ,
           examples: [
-            {"en":"String quartet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to quartet?","vi":"Bạn đếm tới Bộ bốn được không?","context":"🔢 Đếm số"},
-            {"en":"There are quartet people in my class.","vi":"Lớp tôi có Bộ bốn người.","context":"🏫 Mô tả"}
+            {"en":"A string quartet played at the wedding.","vi":"Một nhóm tứ tấu đàn dây chơi trong đám cưới.","context":"Đám cưới"},
+            {"en":"The quartet practices every Saturday.","vi":"Nhóm bốn người tập luyện mỗi thứ Bảy.","context":"Âm nhạc"},
+            {"en":"Four girls formed a singing quartet.","vi":"Bốn cô gái lập một nhóm hát bốn người.","context":"Âm nhạc"}
           ]
         },
         {
@@ -2062,9 +2062,9 @@ export const NUMBERS_TOPIC = {
           illustration: "5️⃣"
         ,
           examples: [
-            {"en":"Wind quintet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to quintet?","vi":"Bạn đếm tới Bộ năm được không?","context":"🔢 Đếm số"},
-            {"en":"There are quintet people in my class.","vi":"Lớp tôi có Bộ năm người.","context":"🏫 Mô tả"}
+            {"en":"A quintet has five players.","vi":"Nhóm ngũ tấu có năm người chơi.","context":"Âm nhạc"},
+            {"en":"The jazz quintet played until midnight.","vi":"Nhóm ngũ tấu jazz chơi đến nửa đêm.","context":"Buổi tối"},
+            {"en":"Our school band has a brass quintet.","vi":"Ban nhạc trường tôi có nhóm ngũ tấu kèn đồng.","context":"Ở trường"}
           ]
         },
         {
@@ -2075,9 +2075,9 @@ export const NUMBERS_TOPIC = {
           illustration: "🔟"
         ,
           examples: [
-            {"en":"A new decade.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to decade?","vi":"Bạn đếm tới Thập kỷ được không?","context":"🔢 Đếm số"},
-            {"en":"There are decade people in my class.","vi":"Lớp tôi có Thập kỷ người.","context":"🏫 Mô tả"}
+            {"en":"Prices have doubled in the last decade.","vi":"Giá cả tăng gấp đôi trong thập kỷ qua.","context":"Kinh tế"},
+            {"en":"They have been friends for a decade.","vi":"Họ là bạn của nhau đã mười năm.","context":"Tình bạn"},
+            {"en":"The city changed a lot this decade.","vi":"Thành phố thay đổi nhiều trong thập kỷ này.","context":"Thành phố"}
           ]
         },
         {
@@ -2088,9 +2088,9 @@ export const NUMBERS_TOPIC = {
           illustration: "💯"
         ,
           examples: [
-            {"en":"The 21st century.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"Can you count to century?","vi":"Bạn đếm tới Thế kỷ được không?","context":"🔢 Đếm số"},
-            {"en":"There are century people in my class.","vi":"Lớp tôi có Thế kỷ người.","context":"🏫 Mô tả"}
+            {"en":"The temple was built in the eleventh century.","vi":"Ngôi chùa được xây vào thế kỷ mười một.","context":"Lịch sử"},
+            {"en":"We live in the twenty-first century.","vi":"Chúng ta đang sống ở thế kỷ hai mươi mốt.","context":"Lịch sử"},
+            {"en":"The tree is almost a century old.","vi":"Cái cây gần một thế kỷ tuổi.","context":"Thiên nhiên"}
           ]
         }
       ]
