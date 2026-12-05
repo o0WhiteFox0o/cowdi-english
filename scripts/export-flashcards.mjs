@@ -9,7 +9,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VOCAB_TOPICS } from '../src/data/vocab/index.js';
+import { filterTopics } from '../shared/content-rating.js';
 import { ALL_LESSONS } from '../src/data/lessons/index.js';
+
+const INCLUDE_ADULT = process.argv.includes('--include-adult');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -131,8 +134,8 @@ function upsertWord({
   }
 }
 
-// 1. Quét VOCAB_TOPICS
-for (const topic of VOCAB_TOPICS) {
+// 1. Quét VOCAB_TOPICS (mặc định lọc từ adult; truyền --include-adult để xuất cả)
+for (const topic of filterTopics(VOCAB_TOPICS, { adult: INCLUDE_ADULT })) {
   for (const sub of topic.subtopics || []) {
     for (const w of sub.words || []) {
       const firstEx = Array.isArray(w.examples) && w.examples[0]?.en ? w.examples[0].en : w.example;

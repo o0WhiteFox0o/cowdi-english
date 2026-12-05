@@ -5,7 +5,8 @@ import { SEO_CONFIGS } from '../../data/seo-config';
 import { useNavigate } from 'react-router-dom';
 import { LESSONS } from '../../data/lessons';
 import { VOCAB_TOPICS } from '../../data/vocab-topics';
-import { useUser } from '../../hooks/useUser';
+import { filterTopics } from '../../../shared/content-rating';
+import { useUser, useAdultVocab } from '../../hooks/useUser';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
@@ -35,14 +36,14 @@ const TOKENS = {
    DATA HELPERS
    ────────────────────────────────────────────────────────────────── */
 
-function buildWordMap() {
+function buildWordMap(adult = false) {
   const map = {};
   for (const lesson of LESSONS) {
     for (const v of lesson.vocabulary) {
       map[v.word] = { ...v, sourceTitle: lesson.title, sourceIcon: lesson.icon };
     }
   }
-  for (const topic of VOCAB_TOPICS) {
+  for (const topic of filterTopics(VOCAB_TOPICS, { adult })) {
     for (const sub of topic.subtopics || []) {
       for (const w of sub.words || []) {
         const existing = map[w.word];
@@ -171,7 +172,8 @@ export default function ReviewPage() {
   const showToast = useToast();
   const { play } = useSound();
 
-  const wordMap = useMemo(buildWordMap, []);
+  const adultVocab = useAdultVocab();
+  const wordMap = useMemo(() => buildWordMap(adultVocab), [adultVocab]);
   const dueWords = useMemo(() => getWordsForReview(), [getWordsForReview]);
 
   const [sessionStarted, setSessionStarted] = useState(false);

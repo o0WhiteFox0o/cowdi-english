@@ -8,6 +8,9 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { VOCAB_TOPICS } from '../src/data/vocab/index.js';
+import { filterTopics } from '../shared/content-rating.js';
+
+const INCLUDE_ADULT = process.argv.includes('--include-adult');
 import { ALL_LESSONS } from '../src/data/lessons/index.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -62,8 +65,8 @@ function upsertEntry(rawWord, data) {
   }
 }
 
-// 1. Nguồn 1: 13 chủ đề từ vựng cốt lõi (có memoryTip)
-for (const topic of VOCAB_TOPICS) {
+// 1. Nguồn 1: 13 chủ đề từ vựng cốt lõi (có memoryTip; mặc định bỏ từ adult trừ khi truyền --include-adult)
+for (const topic of filterTopics(VOCAB_TOPICS, { adult: INCLUDE_ADULT })) {
   const topicVi = topic.nameVi || topic.name || '';
   for (const sub of topic.subtopics || []) {
     for (const item of sub.words || []) {

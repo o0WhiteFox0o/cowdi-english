@@ -3,6 +3,7 @@ import { normalizeLocalWallet, reconcileMilk } from '../utils/milkSync.js';
 import { ACHIEVEMENTS, ALL_LESSONS } from '../data/lessons';
 import { migrateLegacyProgress } from '../data/path';
 import { getAllTopicWords } from '../data/vocab-topics';
+import { isAdultWord } from '../../shared/content-rating';
 import {
   applyEncounter,
   applyQuestionResult,
@@ -57,6 +58,32 @@ const VALID_WORDS = new Set([
   ...ALL_LESSONS.flatMap((l) => (l.vocabulary || []).map((v) => v.word)),
   ...getAllTopicWords().map((w) => w.word),
 ]);
+const ADULT_WORDS = new Set(getAllTopicWords().filter(isAdultWord).map((w) => w.word));
+
+function normalizeContentPrefs(raw) {
+  if (!raw || typeof raw !== 'object') return { adultVocab: false, adultVocabAt: null };
+  const ts = Number(raw.adultVocabAt);
+  if (!Number.isFinite(ts) || ts <= 0) return { adultVocab: false, adultVocabAt: null };
+  return { adultVocab: Boolean(raw.adultVocab), adultVocabAt: ts };
+}
+
+function mergeContentPrefs(localPrefs, remotePrefs) {
+  const l = normalizeContentPrefs(localPrefs);
+  const r = normalizeContentPrefs(remotePrefs);
+  if (!l.adultVocabAt && !r.adultVocabAt) return { adultVocab: false, adultVocabAt: null };
+  return (l.adultVocabAt || 0) >= (r.adultVocabAt || 0) ? l : r;
+}
+
+function countVisibleLearned(wordStatus, adultVocab) {
+  if (!wordStatus || typeof wordStatus !== 'object') return 0;
+  let count = 0;
+  for (const [w, st] of Object.entries(wordStatus)) {
+    if (st !== 'learned') continue;
+    if (!adultVocab && ADULT_WORDS.has(w)) continue;
+    count++;
+  }
+  return count;
+}
 
 const DEFAULT_DATA = {
   totalXP: 0,        // Lifetime XP (KHÔNG bao giờ giảm) – dùng cho cấp độ user & leaderboard
@@ -90,6 +117,7 @@ const DEFAULT_DATA = {
   learningGroupsMigrated: false,
   skillXP: { listening: 0, speaking: 0, reading: 0, writing: 0 },
   dailyJournal: {},   // { 'YYYY-MM-DD': { lessons, quizzes, perfectQuizzes, words, reviews, xp } }
+  contentPrefs: { adultVocab: false, adultVocabAt: null },
   _lastModified: null,
 };
 
@@ -224,6 +252,8 @@ function sanitizeData(data) {
   // totalXP. Ép như cũ khiến mỗi lần F5 phần ledger bị gộp vào total_xp và cộng thêm 1 lần nữa.
   Object.assign(sanitized, normalizeLocalWallet(sanitized));
 
+  sanitized.contentPrefs = normalizeContentPrefs(sanitized.contentPrefs);
+
   // Lọc wordStatus: chỉ giữ từ hợp lệ với giá trị hợp lệ
   if (sanitized.wordStatus && typeof sanitized.wordStatus === 'object') {
     const clean = {};
@@ -234,7 +264,7 @@ function sanitizeData(data) {
       }
     }
     sanitized.wordStatus = clean;
-    sanitized.wordsLearned = Object.values(clean).filter((s) => s === 'learned').length;
+    sanitized.wordsLearned = countVisibleLearned(clean, sanitized.contentPrefs.adultVocab);
   }
 
   // Lọc srsData: chỉ giữ từ hợp lệ
@@ -340,7 +370,8 @@ function mergeProgress(local, remote, { dirty = false } = {}) {
   merged.lastMix = localLastAt >= remoteLastAt
     ? (local.lastMix && Object.keys(local.lastMix).length ? local.lastMix : (remote.lastMix || {}))
     : (remote.lastMix && Object.keys(remote.lastMix).length ? remote.lastMix : (local.lastMix || {}));
-  merged.wordsLearned = Object.values(mergedWordStatus).filter((s) => s === 'learned').length;
+  merged.contentPrefs = mergeContentPrefs(local.contentPrefs, remote.contentPrefs);
+  merged.wordsLearned = countVisibleLearned(mergedWordStatus, merged.contentPrefs.adultVocab);
   // Các bộ đếm chỉ tăng → lấy max
   merged.quizzesCompleted = Math.max(local.quizzesCompleted || 0, remote.quizzesCompleted || 0);
   merged.perfectQuizzes = Math.max(local.perfectQuizzes || 0, remote.perfectQuizzes || 0);
@@ -851,7 +882,7 @@ export function UserProvider({ children }) {
     setUserData((prev) => {
       const prevStatus = prev.wordStatus?.[word];
       const wordStatus = { ...prev.wordStatus, [word]: status };
-      const wordsLearned = Object.values(wordStatus).filter((s) => s === 'learned').length;
+      const wordsLearned = countVisibleLearned(wordStatus, prev.contentPrefs?.adultVocab);
       const dailyTasks = { ...prev.dailyTasks, vocabDone: true };
       // Chỉ bơm journal khi từ chuyển SANG 'learned' (lần đầu)
       const dailyJournal =
@@ -1222,10 +1253,21 @@ export function UserProvider({ children }) {
     });
   }, [updateUserData]);
 
+  const setAdultVocab = useCallback((on) => {
+    const enabled = Boolean(on);
+    const nextPrefs = { adultVocab: enabled, adultVocabAt: Date.now() };
+    updateUserData((prev) => ({
+      ...prev,
+      contentPrefs: nextPrefs,
+      wordsLearned: countVisibleLearned(prev.wordStatus, enabled),
+    }));
+  }, [updateUserData]);
+
   const value = {
     userData,
     setUserData: updateUserData,
     updateNotebook,
+    setAdultVocab,
     addXP,
     spendXP,
     syncWallet,
@@ -1273,4 +1315,9 @@ export function useUser() {
   const ctx = useContext(UserContext);
   if (!ctx) throw new Error('useUser must be used within UserProvider');
   return ctx;
+}
+
+export function useAdultVocab() {
+  const { userData } = useUser();
+  return Boolean(userData?.contentPrefs?.adultVocab);
 }

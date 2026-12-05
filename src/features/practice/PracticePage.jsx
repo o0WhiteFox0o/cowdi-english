@@ -5,11 +5,12 @@ import { useSEO } from '../../hooks/useSEO';
 import { SEO_CONFIGS } from '../../data/seo-config';
 import { QUIZ_BANK, LESSONS, getGroup, getGroupOfPath } from '../../data/lessons';
 import { getAllTopicWords } from '../../data/vocab-topics';
+import { filterWords } from '../../../shared/content-rating';
 import { LISTEN_SENTENCE_TOPICS, getListenTopic } from '../../data/quiz/sentences-quiz';
 import { SKILL_GROUPS, QUIZ_TO_SKILL, PET_REGISTRY, getEvolutionInfo, getSkillLevel } from '../../data/pets';
 import PetStage from '../../pet-director/PetStage';
 import { usePetDirector } from '../../pet-director/DirectorContext';
-import { useUser } from '../../hooks/useUser';
+import { useUser, useAdultVocab } from '../../hooks/useUser';
 import { usePet } from '../../hooks/usePet';
 import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
@@ -107,10 +108,12 @@ function shuffleArray(arr) {
   return a;
 }
 
+let _practiceAdultVocab = false;
+
 /* ── Merged vocabulary pool: LESSONS + VOCAB_TOPICS ── */
-function getAllVocab() {
+function getAllVocab(adult = _practiceAdultVocab) {
   const lessonWords = LESSONS.flatMap((l) => l.vocabulary);
-  const topicWords = getAllTopicWords();
+  const topicWords = filterWords(getAllTopicWords(), { adult });
   // Deduplicate by lowercase word
   const seen = new Set();
   const merged = [];
@@ -390,6 +393,8 @@ function useSpeechRec() {
 }
 
 export default function PracticePage() {
+  const adultVocab = useAdultVocab();
+  _practiceAdultVocab = adultVocab;
   useSEO(SEO_CONFIGS['/practice']);
   const { userData, addXP, addSkillXP, incrementQuizzes, recordQuestionResult, claimServerReward } = useUser();
   const { getActivePetWithDecay, onQuizComplete } = usePet();

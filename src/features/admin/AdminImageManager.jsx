@@ -3,6 +3,7 @@ import { useAuth } from '../../hooks/useAuth';
 import Icon, { WEBP_ICONS, ICON_NAMES, EMOJI_ICON } from '../../components/Icon';
 import Emoji from '../../components/Emoji';
 import { VOCAB_TOPICS } from '../../data/vocab-topics';
+import { isAdultWord } from '../../../shared/content-rating';
 import { ALL_LESSONS } from '../../data/lessons/index';
 import {
   BACKGROUND_ITEMS,
@@ -249,6 +250,7 @@ export default function AdminImageManager() {
             groupId: topic.id,
             groupLabel: topic.titleVi || topic.title || topic.id,
             subLabel: sub.titleVi || sub.title || sub.id,
+            isAdult: isAdultWord(w),
           });
         }
       }
@@ -713,7 +715,12 @@ export default function AdminImageManager() {
                       <Emoji e={w.emoji} size={44} />
                     )}
                   </div>
-                  <div className="fw-bold text-truncate" title={w.word}>{w.word}</div>
+                  <div className="fw-bold text-truncate" title={w.word}>
+                    {w.word}
+                    {w.isAdult && (
+                      <span className="badge bg-danger ms-1" style={{ fontSize: '0.62rem' }}>18+</span>
+                    )}
+                  </div>
                   <div className="small text-muted text-truncate mb-2" title={w.meaning}>{w.meaning}</div>
                   <div className="mt-auto d-flex gap-1">
                     <label className={`btn btn-sm flex-grow-1 ${imgUrl ? 'btn-outline-primary' : 'btn-primary'} py-1`} style={{ fontSize: '0.72rem', cursor: 'pointer' }}>

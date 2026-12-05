@@ -25,9 +25,9 @@ export const ANIMALS_TOPIC = {
           related: "doggy, puppy, hot dog, underdog"
         ,
           examples: [
-            {"en":"The dog is chasing its tail.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a dog at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chó ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a dog as a pet?","vi":"Bạn có nuôi Chó làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Our dog barks when someone knocks.","vi":"Chó nhà tôi sủa khi có người gõ cửa.","context":"Ở nhà"},
+            {"en":"I walk the dog before school.","vi":"Tôi dắt chó đi dạo trước giờ học.","context":"Buổi sáng"},
+            {"en":"That dog lost its owner at the market.","vi":"Con chó đó bị lạc chủ ở chợ.","context":"Ngoài phố"}
           ]
         },
         {
@@ -40,9 +40,9 @@ export const ANIMALS_TOPIC = {
           related: "kitten, kitty, catfish, catnap"
         ,
           examples: [
-            {"en":"The cat sleeps on the sofa.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cat at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Mèo ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cat as a pet?","vi":"Bạn có nuôi Mèo làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The cat sleeps on the warm windowsill.","vi":"Con mèo ngủ trên bậu cửa sổ ấm áp.","context":"Ở nhà"},
+            {"en":"Grandma keeps a cat to catch mice.","vi":"Bà nuôi mèo để bắt chuột.","context":"Nông thôn"},
+            {"en":"My cat hides when it hears thunder.","vi":"Mèo của tôi trốn khi nghe tiếng sấm.","context":"Thời tiết"}
           ]
         },
         {
@@ -54,9 +54,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Rabbit → \"ré-bít\" → thỏ"
         ,
           examples: [
-            {"en":"The rabbit has long ears.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a rabbit at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Thỏ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a rabbit as a pet?","vi":"Bạn có nuôi Thỏ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The rabbit eats carrots and grass.","vi":"Con thỏ ăn cà rốt và cỏ.","context":"Thú cưng"},
+            {"en":"A white rabbit ran across the field.","vi":"Một con thỏ trắng chạy băng qua cánh đồng.","context":"Ngoài đồng"},
+            {"en":"Rabbits have long ears.","vi":"Thỏ có đôi tai dài.","context":"Khoa học"}
           ]
         },
         {
@@ -68,9 +68,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Hamster → \"ham-x-tơ\" → chuột hamster 🐹"
         ,
           examples: [
-            {"en":"My hamster loves sunflower seeds.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a hamster at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chuột hamster ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a hamster as a pet?","vi":"Bạn có nuôi Chuột hamster làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"My hamster runs on its wheel at night.","vi":"Con hamster của tôi chạy bánh xe vào ban đêm.","context":"Thú cưng"},
+            {"en":"Hamsters store food in their cheeks.","vi":"Chuột hamster giữ thức ăn trong má.","context":"Khoa học"},
+            {"en":"Please clean the hamster cage on Sunday.","vi":"Nhớ dọn chuồng hamster vào Chủ nhật.","context":"Ở nhà"}
           ]
         },
         {
@@ -82,9 +82,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Gold (vàng) + Fish → cá vàng"
         ,
           examples: [
-            {"en":"The goldfish swims in a bowl.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a goldfish at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá vàng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a goldfish as a pet?","vi":"Bạn có nuôi Cá vàng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"We feed the goldfish twice a day.","vi":"Chúng tôi cho cá vàng ăn hai lần một ngày.","context":"Ở nhà"},
+            {"en":"The goldfish swims around the glass bowl.","vi":"Con cá vàng bơi quanh bể kính.","context":"Thú cưng"},
+            {"en":"He won a goldfish at the fair.","vi":"Cậu ấy thắng một con cá vàng ở hội chợ.","context":"Lễ hội"}
           ]
         },
         {
@@ -96,9 +96,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Parrot → \"pa-rớt\" → con vẹt 🦜. Hay nói theo"
         ,
           examples: [
-            {"en":"The parrot can repeat words.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a parrot at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Vẹt ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a parrot as a pet?","vi":"Bạn có nuôi Vẹt làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The parrot can say \"hello\" in English.","vi":"Con vẹt biết nói \"hello\" bằng tiếng Anh.","context":"Thú cưng"},
+            {"en":"Parrots have bright green and red feathers.","vi":"Vẹt có bộ lông xanh lá và đỏ rực rỡ.","context":"Sở thú"},
+            {"en":"My uncle's parrot copies the doorbell.","vi":"Con vẹt của chú tôi nhại tiếng chuông cửa.","context":"Ở nhà"}
           ]
         },
         {
@@ -112,9 +112,9 @@ export const ANIMALS_TOPIC = {
           related: "chicken breast, chicken wing, chicken soup, roast chicken"
         ,
           examples: [
-            {"en":"The chicken lays eggs every day.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a chicken at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gà ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a chicken as a pet?","vi":"Bạn có nuôi Gà làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Grandma raises chickens behind the house.","vi":"Bà nuôi gà sau nhà.","context":"Nông thôn"},
+            {"en":"The chickens come back to the coop at dusk.","vi":"Đàn gà về chuồng lúc chạng vạng.","context":"Buổi chiều"},
+            {"en":"A chicken laid an egg in the hay.","vi":"Một con gà đẻ trứng trong đống rơm.","context":"Trang trại"}
           ]
         },
         {
@@ -126,9 +126,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Duck → \"đắc\" → vịt (Donald Duck)"
         ,
           examples: [
-            {"en":"The duck swims in the pond.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a duck at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Vịt ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a duck as a pet?","vi":"Bạn có nuôi Vịt làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Ducks swim in the pond near our village.","vi":"Vịt bơi trong ao gần làng tôi.","context":"Nông thôn"},
+            {"en":"The farmer led his ducks across the road.","vi":"Người nông dân lùa đàn vịt qua đường.","context":"Ngoài đồng"},
+            {"en":"A mother duck walked with five ducklings.","vi":"Một con vịt mẹ đi cùng năm con vịt con.","context":"Công viên"}
           ]
         },
         {
@@ -140,9 +140,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Horse → \"hóo-x\" → ngựa"
         ,
           examples: [
-            {"en":"She rides a horse at the farm.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a horse at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ngựa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a horse as a pet?","vi":"Bạn có nuôi Ngựa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"She learned to ride a horse in Da Lat.","vi":"Cô ấy học cưỡi ngựa ở Đà Lạt.","context":"Du lịch"},
+            {"en":"The horse pulled a small cart.","vi":"Con ngựa kéo một chiếc xe nhỏ.","context":"Nông thôn"},
+            {"en":"Horses can sleep standing up.","vi":"Ngựa có thể ngủ khi đang đứng.","context":"Khoa học"}
           ]
         },
         {
@@ -154,9 +154,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Cow → \"cao\" → bò sữa 🐄"
         ,
           examples: [
-            {"en":"The cow gives us milk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cow at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bò ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cow as a pet?","vi":"Bạn có nuôi Bò làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The cow gives milk every morning.","vi":"Con bò cho sữa mỗi sáng.","context":"Trang trại"},
+            {"en":"Cows eat grass on the river bank.","vi":"Bò gặm cỏ trên bờ sông.","context":"Nông thôn"},
+            {"en":"A cow stood in the middle of the road.","vi":"Một con bò đứng giữa đường.","context":"Giao thông"}
           ]
         },
         {
@@ -168,9 +168,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Pig → \"píc\" → heo/lợn"
         ,
           examples: [
-            {"en":"The pig lives in the barn.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a pig at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lợn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a pig as a pet?","vi":"Bạn có nuôi Lợn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The pig rolls in the mud to stay cool.","vi":"Con lợn lăn trong bùn cho mát.","context":"Trang trại"},
+            {"en":"My aunt keeps two pigs for Tet.","vi":"Dì tôi nuôi hai con lợn để ăn Tết.","context":"Ngày Tết"},
+            {"en":"Pigs are smarter than many people think.","vi":"Lợn thông minh hơn nhiều người nghĩ.","context":"Khoa học"}
           ]
         },
         {
@@ -182,9 +182,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Sheep → \"sip\" → cừu (Sleep → ngủ, đếm cừu)"
         ,
           examples: [
-            {"en":"The sheep has soft white wool.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a sheep at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cừu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a sheep as a pet?","vi":"Bạn có nuôi Cừu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The sheep followed the farmer up the hill.","vi":"Đàn cừu theo người chăn lên đồi.","context":"Trang trại"},
+            {"en":"We use sheep's wool to make sweaters.","vi":"Người ta dùng lông cừu để đan áo len.","context":"Trang phục"},
+            {"en":"Kids fed the sheep at the farm.","vi":"Bọn trẻ cho cừu ăn ở trang trại.","context":"Dã ngoại"}
           ]
         },
         {
@@ -197,9 +197,9 @@ export const ANIMALS_TOPIC = {
           context: "💡 GOAT = Greatest Of All Time (hay nhất mọi thời đại). Slang rất phổ biến!"
         ,
           examples: [
-            {"en":"The goat eats grass on the hill.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a goat at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Dê ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a goat as a pet?","vi":"Bạn có nuôi Dê làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The goat climbed onto the rock.","vi":"Con dê leo lên tảng đá.","context":"Vùng núi"},
+            {"en":"Goat milk is good for some babies.","vi":"Sữa dê tốt cho một số em bé.","context":"Dinh dưỡng"},
+            {"en":"A goat ate the clothes on the line.","vi":"Một con dê ăn mất quần áo trên dây phơi.","context":"Nông thôn"}
           ]
         },
         {
@@ -212,9 +212,9 @@ export const ANIMALS_TOPIC = {
           related: "≈ tortoise (rùa cạn). Sea turtle = rùa biển"
         ,
           examples: [
-            {"en":"The turtle moves very slowly.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a turtle at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Rùa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a turtle as a pet?","vi":"Bạn có nuôi Rùa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The turtle laid eggs on the sand.","vi":"Con rùa đẻ trứng trên cát.","context":"Bãi biển"},
+            {"en":"Our turtle hides in its shell.","vi":"Con rùa nhà tôi rụt vào mai.","context":"Thú cưng"},
+            {"en":"Sea turtles swim very long distances.","vi":"Rùa biển bơi những quãng đường rất xa.","context":"Đại dương"}
           ]
         }
       ]
@@ -235,9 +235,9 @@ export const ANIMALS_TOPIC = {
           related: "lioness (sư tử cái), lion cub (sư tử con), Lion King"
         ,
           examples: [
-            {"en":"The lion is the king of the jungle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a lion at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sư tử ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a lion as a pet?","vi":"Bạn có nuôi Sư tử làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The lion rested under a tree.","vi":"Con sư tử nằm nghỉ dưới gốc cây.","context":"Sở thú"},
+            {"en":"A lion's roar can be heard far away.","vi":"Tiếng gầm của sư tử nghe được từ rất xa.","context":"Khoa học"},
+            {"en":"Lions live in groups called prides.","vi":"Sư tử sống theo bầy.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -249,9 +249,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Tiger → \"tai-gơ\" → hổ"
         ,
           examples: [
-            {"en":"The tiger has beautiful stripes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a tiger at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hổ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a tiger as a pet?","vi":"Bạn có nuôi Hổ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The tiger has orange fur and black stripes.","vi":"Con hổ có bộ lông cam với sọc đen.","context":"Sở thú"},
+            {"en":"Wild tigers are very rare today.","vi":"Ngày nay hổ hoang dã rất hiếm.","context":"Bảo tồn"},
+            {"en":"A tiger can swim well.","vi":"Hổ bơi rất giỏi.","context":"Khoa học"}
           ]
         },
         {
@@ -264,9 +264,9 @@ export const ANIMALS_TOPIC = {
           related: "elephantine. Idiom: \"elephant in the room\" = vấn đề hiển nhiên mà không ai nhắc"
         ,
           examples: [
-            {"en":"The elephant has a long trunk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a elephant at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Voi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a elephant as a pet?","vi":"Bạn có nuôi Voi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The elephant sprayed water with its trunk.","vi":"Con voi phun nước bằng vòi.","context":"Sở thú"},
+            {"en":"Elephants live in Yok Don National Park.","vi":"Voi sống ở Vườn quốc gia Yok Đôn.","context":"Du lịch"},
+            {"en":"An elephant never forgets, people say.","vi":"Người ta nói voi không bao giờ quên.","context":"Văn hóa"}
           ]
         },
         {
@@ -279,9 +279,9 @@ export const ANIMALS_TOPIC = {
           related: "monkey bars, monkey wrench. Idiom: \"monkey around\" = nghịch ngợm"
         ,
           examples: [
-            {"en":"The monkey climbs trees quickly.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a monkey at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Khỉ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a monkey as a pet?","vi":"Bạn có nuôi Khỉ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A monkey stole my sunglasses on the island.","vi":"Một con khỉ giật kính mát của tôi trên đảo.","context":"Du lịch"},
+            {"en":"Monkeys swing from branch to branch.","vi":"Khỉ đu từ cành này sang cành khác.","context":"Rừng"},
+            {"en":"The baby monkey held onto its mother.","vi":"Khỉ con bám chặt lấy mẹ.","context":"Sở thú"}
           ]
         },
         {
@@ -293,9 +293,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Bear → \"be\" → gấu (Teddy Bear)"
         ,
           examples: [
-            {"en":"The bear catches fish in the river.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a bear at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gấu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a bear as a pet?","vi":"Bạn có nuôi Gấu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The bear caught a fish in the river.","vi":"Con gấu bắt được một con cá dưới sông.","context":"Thiên nhiên"},
+            {"en":"Some bears sleep all winter.","vi":"Một số loài gấu ngủ suốt mùa đông.","context":"Khoa học"},
+            {"en":"The rescue center cares for old bears.","vi":"Trung tâm cứu hộ chăm sóc những con gấu già.","context":"Bảo tồn"}
           ]
         },
         {
@@ -309,9 +309,9 @@ export const ANIMALS_TOPIC = {
           related: "wolves (pl.), werewolf (người sói), wolfpack"
         ,
           examples: [
-            {"en":"The wolf howls at the moon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a wolf at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sói ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a wolf as a pet?","vi":"Bạn có nuôi Sói làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Wolves hunt together in packs.","vi":"Sói đi săn cùng nhau theo đàn.","context":"Thiên nhiên"},
+            {"en":"We heard a wolf howl at night.","vi":"Chúng tôi nghe tiếng sói hú ban đêm.","context":"Cắm trại"},
+            {"en":"The story tells of a wolf and three pigs.","vi":"Câu chuyện kể về một con sói và ba chú lợn.","context":"Truyện cổ tích"}
           ]
         },
         {
@@ -325,9 +325,9 @@ export const ANIMALS_TOPIC = {
           related: "foxy, foxhound, fox terrier. Arctic fox"
         ,
           examples: [
-            {"en":"The fox is clever and quick.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a fox at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cáo ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a fox as a pet?","vi":"Bạn có nuôi Cáo làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A fox ran into the woods.","vi":"Một con cáo chạy vào rừng.","context":"Thiên nhiên"},
+            {"en":"The fox has a thick red tail.","vi":"Con cáo có chiếc đuôi đỏ rậm.","context":"Khoa học"},
+            {"en":"In stories, the fox is often clever.","vi":"Trong truyện, cáo thường rất ranh mãnh.","context":"Đọc sách"}
           ]
         },
         {
@@ -339,9 +339,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Deer → \"đia\" → hươu/nai 🦌. Dear (thân mến) ≠ Deer"
         ,
           examples: [
-            {"en":"The deer ran through the forest.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a deer at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hươu / Nai ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a deer as a pet?","vi":"Bạn có nuôi Hươu / Nai làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Two deer drank water from the stream.","vi":"Hai con nai uống nước bên suối.","context":"Rừng"},
+            {"en":"Deer are shy and run away quickly.","vi":"Hươu nhút nhát và chạy đi rất nhanh.","context":"Thiên nhiên"},
+            {"en":"We saw a deer near the park road.","vi":"Chúng tôi thấy một con hươu gần đường vào công viên.","context":"Vườn quốc gia"}
           ]
         },
         {
@@ -354,9 +354,9 @@ export const ANIMALS_TOPIC = {
           related: "tallest animal, giraffe pattern"
         ,
           examples: [
-            {"en":"The giraffe has a very long neck.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a giraffe at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hươu cao cổ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a giraffe as a pet?","vi":"Bạn có nuôi Hươu cao cổ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The giraffe eats leaves from tall trees.","vi":"Hươu cao cổ ăn lá trên cây cao.","context":"Sở thú"},
+            {"en":"A giraffe's neck is very long.","vi":"Cổ hươu cao cổ rất dài.","context":"Khoa học"},
+            {"en":"The kids laughed at the giraffe's purple tongue.","vi":"Bọn trẻ cười khi thấy lưỡi tím của hươu cao cổ.","context":"Dã ngoại"}
           ]
         },
         {
@@ -368,9 +368,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Zebra → \"zí-brơ\" → ngựa vằn 🦓. Zebra crossing = vạch trắng"
         ,
           examples: [
-            {"en":"The zebra has black and white stripes.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a zebra at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ngựa vằn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a zebra as a pet?","vi":"Bạn có nuôi Ngựa vằn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Every zebra has its own stripe pattern.","vi":"Mỗi con ngựa vằn có vằn riêng.","context":"Khoa học"},
+            {"en":"The zebras ran across the grassland.","vi":"Đàn ngựa vằn chạy băng qua đồng cỏ.","context":"Thiên nhiên"},
+            {"en":"My son drew a zebra in art class.","vi":"Con trai tôi vẽ một con ngựa vằn trong giờ mỹ thuật.","context":"Ở trường"}
           ]
         },
         {
@@ -384,9 +384,9 @@ export const ANIMALS_TOPIC = {
           related: "giant panda, red panda, panda bear"
         ,
           examples: [
-            {"en":"The panda eats bamboo.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a panda at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gấu trúc ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a panda as a pet?","vi":"Bạn có nuôi Gấu trúc làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The panda chewed bamboo all morning.","vi":"Con gấu trúc nhai tre suốt buổi sáng.","context":"Sở thú"},
+            {"en":"Pandas come from China.","vi":"Gấu trúc có nguồn gốc từ Trung Quốc.","context":"Địa lý"},
+            {"en":"She has a panda on her school bag.","vi":"Cặp sách của cô bé có hình gấu trúc.","context":"Ở trường"}
           ]
         },
         {
@@ -398,9 +398,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Croco + dile → cá sấu 🐊"
         ,
           examples: [
-            {"en":"The crocodile lives in the river.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a crocodile at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá sấu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a crocodile as a pet?","vi":"Bạn có nuôi Cá sấu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The crocodile lay still in the mud.","vi":"Con cá sấu nằm im trong bùn.","context":"Sở thú"},
+            {"en":"Never swim where crocodiles live.","vi":"Đừng bao giờ bơi ở nơi có cá sấu.","context":"An toàn"},
+            {"en":"We saw crocodiles at a farm in Can Tho.","vi":"Chúng tôi xem cá sấu ở một trại tại Cần Thơ.","context":"Du lịch"}
           ]
         },
         {
@@ -412,9 +412,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Snake → \"x-nây-k\" → rắn 🐍"
         ,
           examples: [
-            {"en":"The snake slithers through the grass.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a snake at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Rắn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a snake as a pet?","vi":"Bạn có nuôi Rắn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A snake crossed the garden path.","vi":"Một con rắn bò ngang lối đi trong vườn.","context":"Sân vườn"},
+            {"en":"Most snakes are afraid of people.","vi":"Hầu hết loài rắn đều sợ người.","context":"Khoa học"},
+            {"en":"Wear boots in tall grass to avoid snakes.","vi":"Mang ủng khi đi qua cỏ cao để tránh rắn.","context":"An toàn"}
           ]
         },
         {
@@ -427,9 +427,9 @@ export const ANIMALS_TOPIC = {
           related: "bald eagle, eagle-eyed (tinh mắt)"
         ,
           examples: [
-            {"en":"The eagle flies high in the sky.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a eagle at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Đại bàng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a eagle as a pet?","vi":"Bạn có nuôi Đại bàng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"An eagle flew high above the mountain.","vi":"Một con đại bàng bay cao trên núi.","context":"Vùng núi"},
+            {"en":"Eagles have very sharp eyes.","vi":"Đại bàng có đôi mắt rất tinh.","context":"Khoa học"},
+            {"en":"The eagle built its nest on a cliff.","vi":"Đại bàng làm tổ trên vách đá.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -442,9 +442,9 @@ export const ANIMALS_TOPIC = {
           related: "emperor penguin, penguin colony"
         ,
           examples: [
-            {"en":"Penguins live in cold places.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a penguin at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim cánh cụt ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a penguin as a pet?","vi":"Bạn có nuôi Chim cánh cụt làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Penguins cannot fly, but they swim fast.","vi":"Chim cánh cụt không bay được nhưng bơi rất nhanh.","context":"Khoa học"},
+            {"en":"The penguin walked slowly on the ice.","vi":"Con chim cánh cụt đi chậm trên băng.","context":"Sở thú"},
+            {"en":"My daughter loves the penguin movie.","vi":"Con gái tôi rất thích bộ phim chim cánh cụt.","context":"Giải trí"}
           ]
         }
       ]
@@ -464,9 +464,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Fish → \"phít\" → cá"
         ,
           examples: [
-            {"en":"Fish live in water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a fish at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a fish as a pet?","vi":"Bạn có nuôi Cá làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"My father catches fish in the river.","vi":"Bố tôi câu cá dưới sông.","context":"Câu cá"},
+            {"en":"Small fish swim near the coral.","vi":"Cá nhỏ bơi gần rạn san hô.","context":"Đại dương"},
+            {"en":"Feed the fish only a little at a time.","vi":"Mỗi lần chỉ cho cá ăn một ít.","context":"Thú cưng"}
           ]
         },
         {
@@ -480,9 +480,9 @@ export const ANIMALS_TOPIC = {
           related: "great white shark, shark fin, shark attack"
         ,
           examples: [
-            {"en":"The shark swims very fast.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a shark at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá mập ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a shark as a pet?","vi":"Bạn có nuôi Cá mập làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The shark swam past the glass tunnel.","vi":"Con cá mập bơi qua đường hầm kính.","context":"Thủy cung"},
+            {"en":"Sharks have many rows of teeth.","vi":"Cá mập có nhiều hàng răng.","context":"Khoa học"},
+            {"en":"The beach closed after someone saw a shark.","vi":"Bãi biển đóng cửa sau khi có người thấy cá mập.","context":"Tin tức"}
           ]
         },
         {
@@ -495,9 +495,9 @@ export const ANIMALS_TOPIC = {
           related: "blue whale, whale shark, humpback whale"
         ,
           examples: [
-            {"en":"The whale is the largest animal.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a whale at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá voi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a whale as a pet?","vi":"Bạn có nuôi Cá voi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A whale is the largest animal on Earth.","vi":"Cá voi là loài động vật lớn nhất trên Trái Đất.","context":"Khoa học"},
+            {"en":"Fishermen saw a whale near the coast.","vi":"Ngư dân thấy một con cá voi gần bờ.","context":"Biển cả"},
+            {"en":"Coastal villages hold whale festivals.","vi":"Các làng ven biển tổ chức lễ hội cá voi.","context":"Văn hóa"}
           ]
         },
         {
@@ -510,9 +510,9 @@ export const ANIMALS_TOPIC = {
           related: "bottlenose dolphin, dolphin show"
         ,
           examples: [
-            {"en":"Dolphins are very intelligent.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a dolphin at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá heo ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a dolphin as a pet?","vi":"Bạn có nuôi Cá heo làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Dolphins jumped beside our boat.","vi":"Cá heo nhảy lên cạnh thuyền của chúng tôi.","context":"Du lịch"},
+            {"en":"A dolphin is very friendly and smart.","vi":"Cá heo rất thân thiện và thông minh.","context":"Khoa học"},
+            {"en":"The kids drew dolphins on the wall.","vi":"Bọn trẻ vẽ cá heo lên tường.","context":"Thủ công"}
           ]
         },
         {
@@ -525,9 +525,9 @@ export const ANIMALS_TOPIC = {
           related: "octopi/octopuses (pl.), tentacle (xúc tu)"
         ,
           examples: [
-            {"en":"The octopus has eight arms.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a octopus at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bạch tuộc ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a octopus as a pet?","vi":"Bạn có nuôi Bạch tuộc làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"An octopus has eight arms.","vi":"Bạch tuộc có tám xúc tu.","context":"Khoa học"},
+            {"en":"The octopus changed color to hide.","vi":"Con bạch tuộc đổi màu để ẩn mình.","context":"Đại dương"},
+            {"en":"We ate grilled octopus at the seaside.","vi":"Chúng tôi ăn bạch tuộc nướng ở biển.","context":"Ẩm thực"}
           ]
         },
         {
@@ -540,9 +540,9 @@ export const ANIMALS_TOPIC = {
           related: "crab meat, crab cake, crab stick"
         ,
           examples: [
-            {"en":"The crab walks sideways.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a crab at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cua ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a crab as a pet?","vi":"Bạn có nuôi Cua làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A crab walked sideways on the sand.","vi":"Một con cua bò ngang trên cát.","context":"Bãi biển"},
+            {"en":"Mom bought fresh crabs for crab soup.","vi":"Mẹ mua cua tươi để nấu canh cua.","context":"Đi chợ"},
+            {"en":"Be careful, the crab can pinch you.","vi":"Cẩn thận, cua có thể kẹp bạn đấy.","context":"An toàn"}
           ]
         },
         {
@@ -554,9 +554,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Jelly (thạch) + Fish → sứa (mềm như thạch)"
         ,
           examples: [
-            {"en":"Be careful of jellyfish at the beach.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a jellyfish at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sứa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a jellyfish as a pet?","vi":"Bạn có nuôi Sứa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A jellyfish stung my leg at the beach.","vi":"Một con sứa đốt chân tôi ở bãi biển.","context":"Bãi biển"},
+            {"en":"Jellyfish have no brain.","vi":"Sứa không có não.","context":"Khoa học"},
+            {"en":"The aquarium has a room of glowing jellyfish.","vi":"Thủy cung có một phòng toàn sứa phát sáng.","context":"Thủy cung"}
           ]
         },
         {
@@ -568,9 +568,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Star (sao) + Fish → sao biển ⭐🐟"
         ,
           examples: [
-            {"en":"The starfish has five arms.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a starfish at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sao biển ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a starfish as a pet?","vi":"Bạn có nuôi Sao biển làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"We found a starfish on the rocks.","vi":"Chúng tôi tìm thấy một con sao biển trên đá.","context":"Bãi biển"},
+            {"en":"A starfish can grow back a lost arm.","vi":"Sao biển có thể mọc lại cánh bị mất.","context":"Khoa học"},
+            {"en":"Please put the starfish back in the water.","vi":"Hãy thả con sao biển trở lại nước.","context":"Bảo vệ môi trường"}
           ]
         },
         {
@@ -583,9 +583,9 @@ export const ANIMALS_TOPIC = {
           related: "butterflies in my stomach = lo lắng, hồi hộp"
         ,
           examples: [
-            {"en":"The butterfly landed on the flower.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a butterfly at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bướm ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a butterfly as a pet?","vi":"Bạn có nuôi Bướm làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A butterfly landed on my hand.","vi":"Một con bướm đậu lên tay tôi.","context":"Sân vườn"},
+            {"en":"Butterflies like brightly colored flowers.","vi":"Bướm thích hoa có màu sặc sỡ.","context":"Thiên nhiên"},
+            {"en":"The class watched a butterfly come out of its cocoon.","vi":"Cả lớp xem bướm chui ra khỏi kén.","context":"Ở trường"}
           ]
         },
         {
@@ -599,9 +599,9 @@ export const ANIMALS_TOPIC = {
           related: "beekeeper, beehive, beeswax, honeybee"
         ,
           examples: [
-            {"en":"Bees make honey.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a bee at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ong ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a bee as a pet?","vi":"Bạn có nuôi Ong làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Bees make honey from flowers.","vi":"Ong làm mật từ hoa.","context":"Thiên nhiên"},
+            {"en":"A bee flew into the classroom.","vi":"Một con ong bay vào lớp học.","context":"Ở trường"},
+            {"en":"My uncle keeps bees in his garden.","vi":"Chú tôi nuôi ong trong vườn.","context":"Nông thôn"}
           ]
         },
         {
@@ -613,9 +613,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Ant → \"en-t\" → kiến (nhỏ bé)"
         ,
           examples: [
-            {"en":"Ants are very hardworking.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a ant at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Kiến ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a ant as a pet?","vi":"Bạn có nuôi Kiến làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Ants carried crumbs across the table.","vi":"Kiến tha vụn bánh qua mặt bàn.","context":"Ở nhà"},
+            {"en":"Close the sugar jar, or ants will come.","vi":"Đậy hũ đường lại, không là kiến bò vào.","context":"Nhà bếp"},
+            {"en":"An ant can lift things heavier than itself.","vi":"Kiến nâng được vật nặng hơn chính nó.","context":"Khoa học"}
           ]
         },
         {
@@ -629,9 +629,9 @@ export const ANIMALS_TOPIC = {
           related: "spiderweb, spider silk, tarantula"
         ,
           examples: [
-            {"en":"The spider spins a web.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a spider at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Nhện ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a spider as a pet?","vi":"Bạn có nuôi Nhện làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A spider made a web in the corner.","vi":"Một con nhện giăng tơ ở góc nhà.","context":"Ở nhà"},
+            {"en":"My sister is afraid of spiders.","vi":"Em gái tôi sợ nhện.","context":"Gia đình"},
+            {"en":"The spider waited for a fly.","vi":"Con nhện chờ một con ruồi.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -643,9 +643,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Mosqui + to → muỗi 🦟. Mosquito net = mùng"
         ,
           examples: [
-            {"en":"Mosquitoes bite and cause itching.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a mosquito at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Muỗi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a mosquito as a pet?","vi":"Bạn có nuôi Muỗi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Mosquitoes bite most at dusk.","vi":"Muỗi cắn nhiều nhất lúc chạng vạng.","context":"Sức khỏe"},
+            {"en":"Use a net so mosquitoes can't get in.","vi":"Mắc màn để muỗi không vào được.","context":"Buổi tối"},
+            {"en":"A mosquito kept buzzing in my ear.","vi":"Một con muỗi cứ vo ve bên tai tôi.","context":"Đi ngủ"}
           ]
         },
         {
@@ -657,9 +657,9 @@ export const ANIMALS_TOPIC = {
           memoryTip: "Lady (quý bà) + Bug → bọ rùa 🐞. May mắn!"
         ,
           examples: [
-            {"en":"The ladybug is red with black spots.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a ladybug at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bọ rùa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a ladybug as a pet?","vi":"Bạn có nuôi Bọ rùa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A red ladybug sat on the leaf.","vi":"Một con bọ rùa đỏ đậu trên lá.","context":"Sân vườn"},
+            {"en":"Ladybugs eat small insects on plants.","vi":"Bọ rùa ăn côn trùng nhỏ trên cây.","context":"Làm vườn"},
+            {"en":"Count the black spots on the ladybug.","vi":"Đếm những chấm đen trên con bọ rùa nào.","context":"Học đếm"}
           ]
         }
       ]
@@ -678,9 +678,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐁"
         ,
           examples: [
-            {"en":"A little mouse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a mouse at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chuột ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a mouse as a pet?","vi":"Bạn có nuôi Chuột làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A mouse ran under the fridge.","vi":"Một con chuột chạy xuống gầm tủ lạnh.","context":"Nhà bếp"},
+            {"en":"The cat chased the mouse.","vi":"Con mèo đuổi con chuột.","context":"Ở nhà"},
+            {"en":"A field mouse lives in the rice field.","vi":"Chuột đồng sống ngoài ruộng lúa.","context":"Nông thôn"}
           ]
         },
         {
@@ -691,9 +691,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐀"
         ,
           examples: [
-            {"en":"City rat.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a rat at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chuột lớn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a rat as a pet?","vi":"Bạn có nuôi Chuột lớn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Rats eat the rice in the storeroom.","vi":"Chuột lớn ăn lúa trong kho.","context":"Nông thôn"},
+            {"en":"The city is working to control rats.","vi":"Thành phố đang tìm cách diệt chuột.","context":"Tin tức"},
+            {"en":"A rat ran along the drain.","vi":"Một con chuột cống chạy dọc rãnh nước.","context":"Ngoài phố"}
           ]
         },
         {
@@ -704,9 +704,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦍"
         ,
           examples: [
-            {"en":"Great ape.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a ape at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Khỉ lớn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a ape as a pet?","vi":"Bạn có nuôi Khỉ lớn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Apes have no tails.","vi":"Khỉ lớn không có đuôi.","context":"Khoa học"},
+            {"en":"The ape used a stick to get food.","vi":"Con khỉ lớn dùng que để lấy thức ăn.","context":"Sở thú"},
+            {"en":"Scientists study how apes live in groups.","vi":"Các nhà khoa học nghiên cứu cách khỉ lớn sống theo đàn.","context":"Khoa học"}
           ]
         },
         {
@@ -717,9 +717,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦍"
         ,
           examples: [
-            {"en":"Silverback gorilla.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a gorilla at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Khỉ đột ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a gorilla as a pet?","vi":"Bạn có nuôi Khỉ đột làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The gorilla beat its chest.","vi":"Con khỉ đột đấm vào ngực.","context":"Sở thú"},
+            {"en":"Gorillas eat mostly leaves and fruit.","vi":"Khỉ đột ăn chủ yếu lá và trái cây.","context":"Khoa học"},
+            {"en":"A baby gorilla rode on its mother's back.","vi":"Khỉ đột con cưỡi trên lưng mẹ.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -730,9 +730,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐒"
         ,
           examples: [
-            {"en":"Smart chimpanzee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a chimpanzee at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Tinh tinh ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a chimpanzee as a pet?","vi":"Bạn có nuôi Tinh tinh làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Chimpanzees are very close to humans.","vi":"Tinh tinh rất gần gũi với con người.","context":"Khoa học"},
+            {"en":"The chimpanzee peeled a banana.","vi":"Con tinh tinh bóc một quả chuối.","context":"Sở thú"},
+            {"en":"A chimpanzee can learn simple signs.","vi":"Tinh tinh có thể học những ký hiệu đơn giản.","context":"Nghiên cứu"}
           ]
         },
         {
@@ -743,9 +743,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐻‍❄️"
         ,
           examples: [
-            {"en":"Arctic polar bear.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a polar bear at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gấu trắng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a polar bear as a pet?","vi":"Bạn có nuôi Gấu trắng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Polar bears live near the North Pole.","vi":"Gấu trắng sống gần Bắc Cực.","context":"Địa lý"},
+            {"en":"The polar bear swam between pieces of ice.","vi":"Con gấu trắng bơi giữa những tảng băng.","context":"Thiên nhiên"},
+            {"en":"Melting ice is a danger for polar bears.","vi":"Băng tan là mối nguy cho gấu trắng.","context":"Môi trường"}
           ]
         },
         {
@@ -756,9 +756,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦘"
         ,
           examples: [
-            {"en":"Australian kangaroo.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a kangaroo at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Kangaroo ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a kangaroo as a pet?","vi":"Bạn có nuôi Kangaroo làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A kangaroo carries its baby in a pouch.","vi":"Kangaroo mang con trong túi.","context":"Khoa học"},
+            {"en":"We saw kangaroos on our trip to Australia.","vi":"Chúng tôi thấy kangaroo trong chuyến đi Úc.","context":"Du lịch"},
+            {"en":"The kangaroo jumped over the fence.","vi":"Con kangaroo nhảy qua hàng rào.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -769,9 +769,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐨"
         ,
           examples: [
-            {"en":"Sleepy koala.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a koala at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gấu túi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a koala as a pet?","vi":"Bạn có nuôi Gấu túi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The koala slept in the tree all day.","vi":"Con gấu túi ngủ trên cây cả ngày.","context":"Sở thú"},
+            {"en":"Koalas eat only eucalyptus leaves.","vi":"Gấu túi chỉ ăn lá bạch đàn.","context":"Khoa học"},
+            {"en":"She bought a koala toy in Sydney.","vi":"Cô ấy mua một con gấu túi đồ chơi ở Sydney.","context":"Du lịch"}
           ]
         },
         {
@@ -782,9 +782,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🫎"
         ,
           examples: [
-            {"en":"Canadian moose.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a moose at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Nai sừng tấm ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a moose as a pet?","vi":"Bạn có nuôi Nai sừng tấm làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A moose has huge flat antlers.","vi":"Nai sừng tấm có bộ sừng to và dẹt.","context":"Khoa học"},
+            {"en":"We stopped the car for a moose on the road.","vi":"Chúng tôi dừng xe vì có nai sừng tấm trên đường.","context":"Lái xe"},
+            {"en":"Moose live in cold forests in Canada.","vi":"Nai sừng tấm sống trong rừng lạnh ở Canada.","context":"Địa lý"}
           ]
         },
         {
@@ -795,9 +795,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐿️"
         ,
           examples: [
-            {"en":"Busy squirrel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a squirrel at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sóc ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a squirrel as a pet?","vi":"Bạn có nuôi Sóc làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A squirrel ran up the tree with a nut.","vi":"Một con sóc ngậm hạt chạy lên cây.","context":"Công viên"},
+            {"en":"Squirrels hide food for the winter.","vi":"Sóc giấu thức ăn cho mùa đông.","context":"Khoa học"},
+            {"en":"The kids watched the squirrels in the park.","vi":"Bọn trẻ ngắm sóc trong công viên.","context":"Dã ngoại"}
           ]
         },
         {
@@ -808,9 +808,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦔"
         ,
           examples: [
-            {"en":"Prickly hedgehog.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a hedgehog at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Nhím ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a hedgehog as a pet?","vi":"Bạn có nuôi Nhím làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The hedgehog rolled into a ball.","vi":"Con nhím cuộn tròn lại.","context":"Thú cưng"},
+            {"en":"Hedgehogs come out at night to eat.","vi":"Nhím ra ngoài kiếm ăn vào ban đêm.","context":"Khoa học"},
+            {"en":"My friend keeps a small hedgehog as a pet.","vi":"Bạn tôi nuôi một con nhím nhỏ làm thú cưng.","context":"Thú cưng"}
           ]
         },
         {
@@ -821,9 +821,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦇"
         ,
           examples: [
-            {"en":"Bats at night.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a bat at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Dơi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a bat as a pet?","vi":"Bạn có nuôi Dơi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Bats sleep upside down in caves.","vi":"Dơi ngủ treo ngược trong hang.","context":"Khoa học"},
+            {"en":"Many bats fly out at sunset.","vi":"Nhiều con dơi bay ra lúc hoàng hôn.","context":"Buổi chiều"},
+            {"en":"Bats help farmers by eating insects.","vi":"Dơi giúp nông dân bằng cách ăn côn trùng.","context":"Nông nghiệp"}
           ]
         },
         {
@@ -834,9 +834,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦉"
         ,
           examples: [
-            {"en":"Wise owl.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a owl at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cú ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a owl as a pet?","vi":"Bạn có nuôi Cú làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"We heard an owl in the dark forest.","vi":"Chúng tôi nghe tiếng cú trong rừng tối.","context":"Cắm trại"},
+            {"en":"An owl can turn its head very far.","vi":"Cú có thể quay đầu rất xa.","context":"Khoa học"},
+            {"en":"The owl hunts mice at night.","vi":"Cú săn chuột vào ban đêm.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -847,9 +847,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦅"
         ,
           examples: [
-            {"en":"Sharp-eyed hawk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a hawk at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim ưng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a hawk as a pet?","vi":"Bạn có nuôi Chim ưng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A hawk circled above the rice fields.","vi":"Một con chim ưng lượn vòng trên cánh đồng lúa.","context":"Ngoài đồng"},
+            {"en":"The hawk dived to catch a snake.","vi":"Con chim ưng lao xuống bắt rắn.","context":"Thiên nhiên"},
+            {"en":"Farmers watch for hawks near their chickens.","vi":"Nông dân canh chừng chim ưng gần đàn gà.","context":"Nông thôn"}
           ]
         },
         {
@@ -860,9 +860,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦅"
         ,
           examples: [
-            {"en":"Peregrine falcon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a falcon at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim cắt ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a falcon as a pet?","vi":"Bạn có nuôi Chim cắt làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The falcon is the fastest bird when it dives.","vi":"Chim cắt là loài chim nhanh nhất khi lao xuống.","context":"Khoa học"},
+            {"en":"A falcon sat on the man's glove.","vi":"Một con chim cắt đậu trên găng tay của người đàn ông.","context":"Biểu diễn"},
+            {"en":"Falcons nest on tall buildings in some cities.","vi":"Ở một số thành phố, chim cắt làm tổ trên nhà cao tầng.","context":"Thành phố"}
           ]
         },
         {
@@ -873,9 +873,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦚"
         ,
           examples: [
-            {"en":"Beautiful peacock.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a peacock at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Công ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a peacock as a pet?","vi":"Bạn có nuôi Công làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The peacock opened its colorful tail.","vi":"Con công xòe chiếc đuôi sặc sỡ.","context":"Sở thú"},
+            {"en":"A peacock walked around the temple yard.","vi":"Một con công đi dạo quanh sân chùa.","context":"Chùa"},
+            {"en":"Peacock feathers have blue and green eyes.","vi":"Lông công có những đốm mắt xanh dương và xanh lá.","context":"Khoa học"}
           ]
         },
         {
@@ -886,9 +886,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦢"
         ,
           examples: [
-            {"en":"Graceful swan.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a swan at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Thiên nga ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a swan as a pet?","vi":"Bạn có nuôi Thiên nga làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A white swan swam across the lake.","vi":"Một con thiên nga trắng bơi qua hồ.","context":"Công viên"},
+            {"en":"Swans stay with one partner for life.","vi":"Thiên nga sống với một bạn đời suốt đời.","context":"Khoa học"},
+            {"en":"The ballet tells the story of a swan.","vi":"Vở ba lê kể câu chuyện về một con thiên nga.","context":"Nghệ thuật"}
           ]
         },
         {
@@ -899,9 +899,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦩"
         ,
           examples: [
-            {"en":"Pink flamingo.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a flamingo at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hồng hạc ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a flamingo as a pet?","vi":"Bạn có nuôi Hồng hạc làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Flamingos often stand on one leg.","vi":"Hồng hạc thường đứng một chân.","context":"Khoa học"},
+            {"en":"The flamingo is pink because of its food.","vi":"Hồng hạc có màu hồng nhờ thức ăn của nó.","context":"Khoa học"},
+            {"en":"We saw a group of flamingos at the zoo.","vi":"Chúng tôi thấy một đàn hồng hạc ở sở thú.","context":"Sở thú"}
           ]
         },
         {
@@ -912,9 +912,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦤"
         ,
           examples: [
-            {"en":"Fast ostrich.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a ostrich at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Đà điểu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a ostrich as a pet?","vi":"Bạn có nuôi Đà điểu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"An ostrich can run faster than a horse.","vi":"Đà điểu chạy nhanh hơn ngựa.","context":"Khoa học"},
+            {"en":"Ostrich eggs are very large.","vi":"Trứng đà điểu rất to.","context":"Trang trại"},
+            {"en":"Tourists can feed ostriches at the farm.","vi":"Du khách có thể cho đà điểu ăn ở trang trại.","context":"Du lịch"}
           ]
         },
         {
@@ -925,9 +925,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦃"
         ,
           examples: [
-            {"en":"Wild turkey.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a turkey at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gà tây ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a turkey as a pet?","vi":"Bạn có nuôi Gà tây làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The farm raises turkeys and chickens.","vi":"Trang trại nuôi gà tây và gà ta.","context":"Trang trại"},
+            {"en":"Many American families eat turkey at Thanksgiving.","vi":"Nhiều gia đình Mỹ ăn gà tây vào Lễ Tạ ơn.","context":"Văn hóa"},
+            {"en":"A turkey makes a funny gobbling sound.","vi":"Gà tây kêu \"gù gù\" nghe rất buồn cười.","context":"Âm thanh"}
           ]
         },
         {
@@ -938,9 +938,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐦"
         ,
           examples: [
-            {"en":"Black crow.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a crow at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Quạ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a crow as a pet?","vi":"Bạn có nuôi Quạ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A crow sat on the electric wire.","vi":"Một con quạ đậu trên dây điện.","context":"Ngoài phố"},
+            {"en":"Crows are very clever birds.","vi":"Quạ là loài chim rất thông minh.","context":"Khoa học"},
+            {"en":"The crow dropped stones into the jar.","vi":"Con quạ thả sỏi vào bình nước.","context":"Truyện ngụ ngôn"}
           ]
         },
         {
@@ -951,9 +951,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐦"
         ,
           examples: [
-            {"en":"Little sparrow.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a sparrow at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim sẻ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a sparrow as a pet?","vi":"Bạn có nuôi Chim sẻ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Sparrows eat rice on the roof.","vi":"Chim sẻ ăn thóc trên mái nhà.","context":"Nông thôn"},
+            {"en":"A sparrow built a nest under the roof.","vi":"Một con chim sẻ làm tổ dưới mái hiên.","context":"Ở nhà"},
+            {"en":"We hear sparrows chirping every morning.","vi":"Sáng nào chúng tôi cũng nghe chim sẻ ríu rít.","context":"Buổi sáng"}
           ]
         },
         {
@@ -964,9 +964,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐦"
         ,
           examples: [
-            {"en":"Robin sings.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a robin at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim cổ đỏ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a robin as a pet?","vi":"Bạn có nuôi Chim cổ đỏ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A robin has a red-orange chest.","vi":"Chim cổ đỏ có phần ngực màu đỏ cam.","context":"Khoa học"},
+            {"en":"In England, people see robins in winter.","vi":"Ở Anh, người ta thấy chim cổ đỏ vào mùa đông.","context":"Địa lý"},
+            {"en":"The robin pulled a worm from the grass.","vi":"Con chim cổ đỏ kéo một con giun từ bãi cỏ.","context":"Sân vườn"}
           ]
         },
         {
@@ -977,9 +977,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🕊️"
         ,
           examples: [
-            {"en":"City pigeon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a pigeon at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bồ câu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a pigeon as a pet?","vi":"Bạn có nuôi Bồ câu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Pigeons gather in the square for bread.","vi":"Bồ câu tụ tập ở quảng trường để ăn bánh mì.","context":"Thành phố"},
+            {"en":"Long ago, people sent letters by pigeon.","vi":"Ngày xưa, người ta gửi thư bằng bồ câu.","context":"Lịch sử"},
+            {"en":"A pigeon landed on my balcony.","vi":"Một con bồ câu đậu trên ban công nhà tôi.","context":"Ở nhà"}
           ]
         },
         {
@@ -990,9 +990,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🕊️"
         ,
           examples: [
-            {"en":"Peace dove.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a dove at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bồ câu trắng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a dove as a pet?","vi":"Bạn có nuôi Bồ câu trắng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A white dove is a sign of peace.","vi":"Bồ câu trắng là biểu tượng của hòa bình.","context":"Văn hóa"},
+            {"en":"They let doves fly at the wedding.","vi":"Họ thả bồ câu trắng trong đám cưới.","context":"Đám cưới"},
+            {"en":"A dove cooed softly outside the window.","vi":"Một con bồ câu trắng gù khẽ ngoài cửa sổ.","context":"Buổi sáng"}
           ]
         },
         {
@@ -1003,9 +1003,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦑"
         ,
           examples: [
-            {"en":"Giant squid.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a squid at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Mực ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a squid as a pet?","vi":"Bạn có nuôi Mực làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Fishermen catch squid at night with lights.","vi":"Ngư dân câu mực ban đêm bằng đèn.","context":"Biển cả"},
+            {"en":"A squid sprays ink to escape.","vi":"Mực phun mực để chạy trốn.","context":"Khoa học"},
+            {"en":"We dried squid in the sun.","vi":"Chúng tôi phơi mực dưới nắng.","context":"Làng chài"}
           ]
         },
         {
@@ -1016,9 +1016,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦞"
         ,
           examples: [
-            {"en":"Big lobster.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a lobster at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Tôm hùm ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a lobster as a pet?","vi":"Bạn có nuôi Tôm hùm làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A lobster has two big claws.","vi":"Tôm hùm có hai càng to.","context":"Khoa học"},
+            {"en":"The lobster hid between the rocks.","vi":"Con tôm hùm trốn giữa các khe đá.","context":"Đại dương"},
+            {"en":"Fishermen in Phu Yen raise lobsters in cages.","vi":"Ngư dân Phú Yên nuôi tôm hùm trong lồng.","context":"Làng chài"}
           ]
         },
         {
@@ -1029,9 +1029,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦐"
         ,
           examples: [
-            {"en":"Fresh shrimp.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a shrimp at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Tôm ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a shrimp as a pet?","vi":"Bạn có nuôi Tôm làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Mom peeled the shrimp for dinner.","vi":"Mẹ bóc vỏ tôm cho bữa tối.","context":"Nhà bếp"},
+            {"en":"Farmers raise shrimp in ponds.","vi":"Nông dân nuôi tôm trong ao.","context":"Nông nghiệp"},
+            {"en":"Some shrimp are smaller than my finger.","vi":"Có loại tôm còn nhỏ hơn ngón tay tôi.","context":"Khoa học"}
           ]
         },
         {
@@ -1042,9 +1042,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐴"
         ,
           examples: [
-            {"en":"Tiny seahorse.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a seahorse at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá ngựa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a seahorse as a pet?","vi":"Bạn có nuôi Cá ngựa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The father seahorse carries the eggs.","vi":"Cá ngựa bố mang trứng.","context":"Khoa học"},
+            {"en":"A seahorse held onto the seaweed with its tail.","vi":"Con cá ngựa dùng đuôi bám vào rong biển.","context":"Đại dương"},
+            {"en":"We saw tiny seahorses at the aquarium.","vi":"Chúng tôi thấy những con cá ngựa tí hon ở thủy cung.","context":"Thủy cung"}
           ]
         },
         {
@@ -1055,9 +1055,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐢"
         ,
           examples: [
-            {"en":"Slow tortoise.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a tortoise at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Rùa cạn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a tortoise as a pet?","vi":"Bạn có nuôi Rùa cạn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A tortoise can live over one hundred years.","vi":"Rùa cạn có thể sống hơn một trăm năm.","context":"Khoa học"},
+            {"en":"The tortoise moved slowly across the lawn.","vi":"Con rùa cạn bò chậm qua bãi cỏ.","context":"Sân vườn"},
+            {"en":"In the story, the tortoise wins the race.","vi":"Trong truyện, rùa thắng cuộc đua.","context":"Truyện ngụ ngôn"}
           ]
         },
         {
@@ -1068,9 +1068,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦎"
         ,
           examples: [
-            {"en":"Small lizard.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a lizard at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Thằn lằn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a lizard as a pet?","vi":"Bạn có nuôi Thằn lằn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A lizard sat on the warm wall.","vi":"Một con thằn lằn nằm trên bức tường ấm.","context":"Sân vườn"},
+            {"en":"The lizard lost its tail but grew a new one.","vi":"Con thằn lằn đứt đuôi nhưng mọc lại đuôi mới.","context":"Khoa học"},
+            {"en":"Lizards eat small insects.","vi":"Thằn lằn ăn côn trùng nhỏ.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1081,9 +1081,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐊"
         ,
           examples: [
-            {"en":"Swamp alligator.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a alligator at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá sấu Mỹ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a alligator as a pet?","vi":"Bạn có nuôi Cá sấu Mỹ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Alligators live in rivers in the United States.","vi":"Cá sấu Mỹ sống ở các con sông tại Hoa Kỳ.","context":"Địa lý"},
+            {"en":"An alligator has a wider nose than a crocodile.","vi":"Cá sấu Mỹ có mõm rộng hơn cá sấu thường.","context":"Khoa học"},
+            {"en":"The alligator slid into the swamp.","vi":"Con cá sấu Mỹ trườn xuống đầm lầy.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1094,9 +1094,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐸"
         ,
           examples: [
-            {"en":"Green frog.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a frog at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ếch ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a frog as a pet?","vi":"Bạn có nuôi Ếch làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Frogs sing loudly after the rain.","vi":"Ếch kêu inh ỏi sau cơn mưa.","context":"Thời tiết"},
+            {"en":"The frog jumped into the pond.","vi":"Con ếch nhảy xuống ao.","context":"Nông thôn"},
+            {"en":"Children catch frogs in the rice field.","vi":"Trẻ con bắt ếch ngoài ruộng.","context":"Ngoài đồng"}
           ]
         },
         {
@@ -1107,9 +1107,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐸"
         ,
           examples: [
-            {"en":"Warty toad.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a toad at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cóc ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a toad as a pet?","vi":"Bạn có nuôi Cóc làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A toad has dry, bumpy skin.","vi":"Cóc có làn da khô và sần sùi.","context":"Khoa học"},
+            {"en":"A toad sat by the door after the rain.","vi":"Một con cóc ngồi cạnh cửa sau cơn mưa.","context":"Ở nhà"},
+            {"en":"In a folk tale, the toad sues the sky god.","vi":"Trong truyện dân gian, con cóc kiện trời.","context":"Truyện cổ tích"}
           ]
         },
         {
@@ -1120,9 +1120,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐛"
         ,
           examples: [
-            {"en":"Hungry caterpillar.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a caterpillar at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sâu bướm ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a caterpillar as a pet?","vi":"Bạn có nuôi Sâu bướm làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The caterpillar ate holes in the cabbage.","vi":"Con sâu bướm ăn thủng lá bắp cải.","context":"Làm vườn"},
+            {"en":"A caterpillar turns into a butterfly.","vi":"Sâu bướm hóa thành bướm.","context":"Khoa học"},
+            {"en":"The green caterpillar crawled up my arm.","vi":"Con sâu bướm xanh bò lên tay tôi.","context":"Sân vườn"}
           ]
         },
         {
@@ -1133,9 +1133,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐝"
         ,
           examples: [
-            {"en":"Angry wasp.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a wasp at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ong bắp cày ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a wasp as a pet?","vi":"Bạn có nuôi Ong bắp cày làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A wasp built a nest near the window.","vi":"Một con ong bắp cày làm tổ gần cửa sổ.","context":"Ở nhà"},
+            {"en":"Wasp stings can be very painful.","vi":"Vết ong bắp cày đốt có thể rất đau.","context":"An toàn"},
+            {"en":"Stay calm when a wasp flies near you.","vi":"Hãy bình tĩnh khi có ong bắp cày bay gần.","context":"Lời khuyên"}
           ]
         },
         {
@@ -1146,9 +1146,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🪰"
         ,
           examples: [
-            {"en":"Annoying fly.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a fly at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ruồi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a fly as a pet?","vi":"Bạn có nuôi Ruồi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Cover the food so flies can't land on it.","vi":"Đậy thức ăn lại để ruồi không đậu vào.","context":"Nhà bếp"},
+            {"en":"A fly buzzed around the room.","vi":"Một con ruồi bay vo ve quanh phòng.","context":"Ở nhà"},
+            {"en":"Flies carry germs.","vi":"Ruồi mang theo vi trùng.","context":"Sức khỏe"}
           ]
         },
         {
@@ -1159,9 +1159,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🪲"
         ,
           examples: [
-            {"en":"Dragonfly by pond.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a dragonfly at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chuồn chuồn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a dragonfly as a pet?","vi":"Bạn có nuôi Chuồn chuồn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A dragonfly flew low over the pond.","vi":"Một con chuồn chuồn bay là là trên mặt ao.","context":"Nông thôn"},
+            {"en":"Dragonflies flying low means rain, people say.","vi":"Người ta nói chuồn chuồn bay thấp thì mưa.","context":"Thời tiết"},
+            {"en":"The boy caught a dragonfly with his hands.","vi":"Cậu bé bắt được một con chuồn chuồn bằng tay.","context":"Tuổi thơ"}
           ]
         },
         {
@@ -1172,9 +1172,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦗"
         ,
           examples: [
-            {"en":"Cricket sound.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cricket at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Dế ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cricket as a pet?","vi":"Bạn có nuôi Dế làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Crickets chirp in the grass at night.","vi":"Dế kêu trong bãi cỏ ban đêm.","context":"Buổi tối"},
+            {"en":"Kids in the countryside play cricket fights.","vi":"Trẻ con ở quê chơi đá dế.","context":"Tuổi thơ"},
+            {"en":"A cricket hid under the flower pot.","vi":"Một con dế trốn dưới chậu hoa.","context":"Sân vườn"}
           ]
         },
         {
@@ -1185,9 +1185,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦗"
         ,
           examples: [
-            {"en":"Green grasshopper.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a grasshopper at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cào cào ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a grasshopper as a pet?","vi":"Bạn có nuôi Cào cào làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A grasshopper jumped onto my shoe.","vi":"Một con cào cào nhảy lên giày tôi.","context":"Ngoài đồng"},
+            {"en":"Grasshoppers eat rice leaves.","vi":"Cào cào ăn lá lúa.","context":"Nông nghiệp"},
+            {"en":"The story is about an ant and a grasshopper.","vi":"Câu chuyện kể về con kiến và con cào cào.","context":"Truyện ngụ ngôn"}
           ]
         },
         {
@@ -1198,9 +1198,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🪲"
         ,
           examples: [
-            {"en":"Stag beetle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a beetle at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bọ cánh cứng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a beetle as a pet?","vi":"Bạn có nuôi Bọ cánh cứng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A shiny black beetle crawled on the log.","vi":"Một con bọ cánh cứng đen bóng bò trên khúc gỗ.","context":"Rừng"},
+            {"en":"Some beetles are as big as my hand.","vi":"Có loài bọ cánh cứng to bằng bàn tay tôi.","context":"Khoa học"},
+            {"en":"The beetle turned over on its back.","vi":"Con bọ cánh cứng lật ngửa ra.","context":"Sân vườn"}
           ]
         },
         {
@@ -1211,9 +1211,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🪱"
         ,
           examples: [
-            {"en":"Earthworm.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a worm at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Giun ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a worm as a pet?","vi":"Bạn có nuôi Giun làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Worms make the soil healthy.","vi":"Giun làm đất màu mỡ.","context":"Làm vườn"},
+            {"en":"Grandpa uses worms to catch fish.","vi":"Ông dùng giun để câu cá.","context":"Câu cá"},
+            {"en":"A worm came out after the rain.","vi":"Một con giun bò lên sau cơn mưa.","context":"Thời tiết"}
           ]
         },
         {
@@ -1224,9 +1224,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐌"
         ,
           examples: [
-            {"en":"Slow snail.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a snail at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ốc sên ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a snail as a pet?","vi":"Bạn có nuôi Ốc sên làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A snail left a shiny line on the leaf.","vi":"Con ốc sên để lại một vệt bóng trên lá.","context":"Sân vườn"},
+            {"en":"The snail hid inside its shell.","vi":"Con ốc sên rụt vào trong vỏ.","context":"Thiên nhiên"},
+            {"en":"Snails come out on rainy days.","vi":"Ốc sên bò ra vào những ngày mưa.","context":"Thời tiết"}
           ]
         },
         {
@@ -1237,9 +1237,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐫"
         ,
           examples: [
-            {"en":"Desert camel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a camel at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lạc đà ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a camel as a pet?","vi":"Bạn có nuôi Lạc đà làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A camel can go days without water.","vi":"Lạc đà có thể nhịn nước nhiều ngày.","context":"Khoa học"},
+            {"en":"Tourists ride camels in the desert.","vi":"Du khách cưỡi lạc đà trên sa mạc.","context":"Du lịch"},
+            {"en":"The camel has two humps on its back.","vi":"Con lạc đà có hai bướu trên lưng.","context":"Sở thú"}
           ]
         },
         {
@@ -1250,9 +1250,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐃"
         ,
           examples: [
-            {"en":"Water buffalo.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a buffalo at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Trâu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a buffalo as a pet?","vi":"Bạn có nuôi Trâu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The buffalo pulled the plow in the field.","vi":"Con trâu kéo cày ngoài ruộng.","context":"Nông nghiệp"},
+            {"en":"Boys sat on the buffalo's back.","vi":"Mấy cậu bé ngồi trên lưng trâu.","context":"Tuổi thơ"},
+            {"en":"Buffaloes love lying in muddy water.","vi":"Trâu thích đầm mình trong nước bùn.","context":"Nông thôn"}
           ]
         },
         {
@@ -1263,9 +1263,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐂"
         ,
           examples: [
-            {"en":"Strong bull.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a bull at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bò đực ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a bull as a pet?","vi":"Bạn có nuôi Bò đực làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The bull has two sharp horns.","vi":"Con bò đực có hai chiếc sừng nhọn.","context":"Trang trại"},
+            {"en":"Keep away from the angry bull.","vi":"Tránh xa con bò đực đang tức giận.","context":"An toàn"},
+            {"en":"The farmer sold his strongest bull.","vi":"Người nông dân bán con bò đực khỏe nhất.","context":"Chợ phiên"}
           ]
         },
         {
@@ -1276,9 +1276,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐓"
         ,
           examples: [
-            {"en":"Rooster crows.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a rooster at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gà trống ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a rooster as a pet?","vi":"Bạn có nuôi Gà trống làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The rooster crows at five every morning.","vi":"Con gà trống gáy lúc năm giờ mỗi sáng.","context":"Buổi sáng"},
+            {"en":"A rooster has a red comb on its head.","vi":"Gà trống có mào đỏ trên đầu.","context":"Khoa học"},
+            {"en":"The rooster chased the cat away.","vi":"Con gà trống đuổi con mèo đi.","context":"Nông thôn"}
           ]
         },
         {
@@ -1289,9 +1289,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐔"
         ,
           examples: [
-            {"en":"Egg hen.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a hen at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gà mái ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a hen as a pet?","vi":"Bạn có nuôi Gà mái làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The hen sat on her eggs.","vi":"Con gà mái ấp trứng.","context":"Trang trại"},
+            {"en":"A hen lays about one egg a day.","vi":"Gà mái đẻ khoảng một quả trứng mỗi ngày.","context":"Khoa học"},
+            {"en":"The hen called her chicks to eat.","vi":"Gà mái gọi đàn con lại ăn.","context":"Nông thôn"}
           ]
         },
         {
@@ -1302,9 +1302,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐥"
         ,
           examples: [
-            {"en":"Yellow chick.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a chick at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gà con ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a chick as a pet?","vi":"Bạn có nuôi Gà con làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The chick broke out of its shell.","vi":"Con gà con mổ vỏ chui ra.","context":"Trang trại"},
+            {"en":"Yellow chicks followed their mother.","vi":"Những chú gà con vàng ươm theo mẹ.","context":"Nông thôn"},
+            {"en":"The kids held a soft chick in their hands.","vi":"Bọn trẻ nâng một chú gà con mềm mại trên tay.","context":"Dã ngoại"}
           ]
         },
         {
@@ -1315,9 +1315,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐶"
         ,
           examples: [
-            {"en":"Cute puppy.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a puppy at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chó con ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a puppy as a pet?","vi":"Bạn có nuôi Chó con làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Our puppy chews on everything.","vi":"Chó con nhà tôi cái gì cũng gặm.","context":"Ở nhà"},
+            {"en":"The puppy wagged its tail at me.","vi":"Chú chó con vẫy đuôi với tôi.","context":"Thú cưng"},
+            {"en":"A puppy needs a lot of sleep.","vi":"Chó con cần ngủ rất nhiều.","context":"Chăm sóc"}
           ]
         },
         {
@@ -1328,9 +1328,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐱"
         ,
           examples: [
-            {"en":"Playful kitten.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a kitten at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Mèo con ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a kitten as a pet?","vi":"Bạn có nuôi Mèo con làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The kitten played with a ball of string.","vi":"Mèo con chơi với cuộn len.","context":"Ở nhà"},
+            {"en":"Our cat had three kittens last week.","vi":"Mèo nhà tôi đẻ ba con tuần trước.","context":"Thú cưng"},
+            {"en":"Kittens open their eyes after about ten days.","vi":"Mèo con mở mắt sau khoảng mười ngày.","context":"Khoa học"}
           ]
         },
         {
@@ -1341,9 +1341,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐄"
         ,
           examples: [
-            {"en":"Baby calf.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a calf at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bê ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a calf as a pet?","vi":"Bạn có nuôi Bê làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The calf drank milk from its mother.","vi":"Con bê bú sữa mẹ.","context":"Trang trại"},
+            {"en":"A calf can walk soon after birth.","vi":"Bê con có thể đi được ngay sau khi sinh.","context":"Khoa học"},
+            {"en":"The calf followed the farmer everywhere.","vi":"Con bê theo người nông dân khắp nơi.","context":"Nông thôn"}
           ]
         },
         {
@@ -1354,9 +1354,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐎"
         ,
           examples: [
-            {"en":"Young foal.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a foal at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ngựa con ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a foal as a pet?","vi":"Bạn có nuôi Ngựa con làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The foal stood up on shaky legs.","vi":"Ngựa con đứng dậy trên đôi chân run rẩy.","context":"Trang trại"},
+            {"en":"A foal stays close to its mother.","vi":"Ngựa con luôn ở gần mẹ.","context":"Thiên nhiên"},
+            {"en":"The kids named the new foal \"Star\".","vi":"Bọn trẻ đặt tên chú ngựa con mới là \"Ngôi Sao\".","context":"Gia đình"}
           ]
         },
         {
@@ -1367,9 +1367,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐷"
         ,
           examples: [
-            {"en":"Pink piglet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a piglet at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Heo con ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a piglet as a pet?","vi":"Bạn có nuôi Heo con làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Ten piglets slept next to their mother.","vi":"Mười chú heo con ngủ bên cạnh mẹ.","context":"Trang trại"},
+            {"en":"The piglet squealed when I picked it up.","vi":"Chú heo con kêu eng éc khi tôi bế lên.","context":"Nông thôn"},
+            {"en":"A piglet is pink and very small.","vi":"Heo con có màu hồng và rất nhỏ.","context":"Khoa học"}
           ]
         },
         {
@@ -1380,22 +1380,22 @@ export const ANIMALS_TOPIC = {
           illustration: "🐑"
         ,
           examples: [
-            {"en":"Little lamb.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a lamb at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cừu con ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a lamb as a pet?","vi":"Bạn có nuôi Cừu con làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The lamb drank milk from a bottle.","vi":"Con cừu non bú sữa bằng bình.","context":"Trang trại"},
+            {"en":"Lambs are born in spring.","vi":"Cừu con thường sinh vào mùa xuân.","context":"Khoa học"},
+            {"en":"The little lamb jumped in the grass.","vi":"Chú cừu con nhảy nhót trên bãi cỏ.","context":"Đồng cỏ"}
           ]
         },
         {
           word: "Cub",
           phonetic: "/kʌb/",
-          meaning: "Con của thú dữ",
+          meaning: "Thú con (sư tử, gấu…)",
           example: "Bear cub.",
           illustration: "🐻"
         ,
           examples: [
-            {"en":"Bear cub.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cub at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Con của thú dữ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cub as a pet?","vi":"Bạn có nuôi Con của thú dữ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The lion cub played with its brother.","vi":"Sư tử con chơi đùa với anh của nó.","context":"Sở thú"},
+            {"en":"A bear cub climbed the tree.","vi":"Một chú gấu con leo lên cây.","context":"Thiên nhiên"},
+            {"en":"The mother tiger carried her cub in her mouth.","vi":"Hổ mẹ ngậm hổ con trong miệng.","context":"Khoa học"}
           ]
         },
         {
@@ -1406,9 +1406,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦦"
         ,
           examples: [
-            {"en":"River otter.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a otter at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Rái cá ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a otter as a pet?","vi":"Bạn có nuôi Rái cá làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Otters hold hands while they sleep in water.","vi":"Rái cá nắm tay nhau khi ngủ dưới nước.","context":"Khoa học"},
+            {"en":"The otter cracked a shell on a rock.","vi":"Con rái cá đập vỡ vỏ sò trên đá.","context":"Thiên nhiên"},
+            {"en":"We watched otters play in the river.","vi":"Chúng tôi ngắm rái cá chơi đùa dưới sông.","context":"Du lịch"}
           ]
         },
         {
@@ -1419,9 +1419,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦫"
         ,
           examples: [
-            {"en":"Busy beaver.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a beaver at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hải ly ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a beaver as a pet?","vi":"Bạn có nuôi Hải ly làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Beavers build dams with sticks and mud.","vi":"Hải ly xây đập bằng cành cây và bùn.","context":"Khoa học"},
+            {"en":"The beaver chewed through the tree.","vi":"Con hải ly gặm đứt thân cây.","context":"Thiên nhiên"},
+            {"en":"Beavers live in rivers in Canada.","vi":"Hải ly sống ở các con sông tại Canada.","context":"Địa lý"}
           ]
         },
         {
@@ -1432,9 +1432,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦝"
         ,
           examples: [
-            {"en":"Night raccoon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a raccoon at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gấu trúc Mỹ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a raccoon as a pet?","vi":"Bạn có nuôi Gấu trúc Mỹ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A raccoon opened the trash can at night.","vi":"Một con gấu trúc Mỹ lục thùng rác ban đêm.","context":"Ngoài phố"},
+            {"en":"Raccoons wash their food in water.","vi":"Gấu trúc Mỹ rửa thức ăn trong nước.","context":"Khoa học"},
+            {"en":"The raccoon has a black mask on its face.","vi":"Gấu trúc Mỹ có vệt đen như mặt nạ trên mặt.","context":"Sở thú"}
           ]
         },
         {
@@ -1445,9 +1445,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦨"
         ,
           examples: [
-            {"en":"Stinky skunk.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a skunk at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chồn hôi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a skunk as a pet?","vi":"Bạn có nuôi Chồn hôi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A skunk sprays a bad smell when scared.","vi":"Chồn hôi xịt mùi khó chịu khi sợ hãi.","context":"Khoa học"},
+            {"en":"Our dog ran away from the skunk.","vi":"Con chó nhà tôi bỏ chạy khỏi con chồn hôi.","context":"Cắm trại"},
+            {"en":"The skunk has a white stripe on its back.","vi":"Chồn hôi có một sọc trắng trên lưng.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1458,9 +1458,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦡"
         ,
           examples: [
-            {"en":"Cute badger.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a badger at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lửng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a badger as a pet?","vi":"Bạn có nuôi Lửng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A badger digs tunnels under the ground.","vi":"Con lửng đào hang dưới đất.","context":"Khoa học"},
+            {"en":"We saw a badger near the forest path.","vi":"Chúng tôi thấy một con lửng gần đường mòn trong rừng.","context":"Đi bộ đường dài"},
+            {"en":"Badgers come out after dark.","vi":"Lửng ra ngoài khi trời tối.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1471,9 +1471,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦏"
         ,
           examples: [
-            {"en":"Huge rhinoceros.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a rhinoceros at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Tê giác ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a rhinoceros as a pet?","vi":"Bạn có nuôi Tê giác làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A rhinoceros has thick gray skin.","vi":"Tê giác có lớp da dày màu xám.","context":"Khoa học"},
+            {"en":"Rhinoceros horns are not medicine.","vi":"Sừng tê giác không phải là thuốc.","context":"Bảo tồn"},
+            {"en":"The rhinoceros rested in the shade.","vi":"Con tê giác nghỉ dưới bóng râm.","context":"Sở thú"}
           ]
         },
         {
@@ -1484,9 +1484,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦛"
         ,
           examples: [
-            {"en":"Hippo in water.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a hippo at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hà mã ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a hippo as a pet?","vi":"Bạn có nuôi Hà mã làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The hippo opened its huge mouth.","vi":"Con hà mã há cái miệng khổng lồ.","context":"Sở thú"},
+            {"en":"Hippos spend the day in water.","vi":"Hà mã ở dưới nước cả ngày.","context":"Khoa học"},
+            {"en":"A baby hippo stayed close to its mother.","vi":"Hà mã con ở sát bên mẹ.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1497,9 +1497,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦭"
         ,
           examples: [
-            {"en":"Big walrus.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a walrus at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hải mã ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a walrus as a pet?","vi":"Bạn có nuôi Hải mã làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A walrus has two long tusks.","vi":"Hải mã có hai chiếc ngà dài.","context":"Khoa học"},
+            {"en":"The walrus lay on the ice to rest.","vi":"Con hải mã nằm nghỉ trên băng.","context":"Thiên nhiên"},
+            {"en":"Walruses live in the cold Arctic sea.","vi":"Hải mã sống ở vùng biển Bắc Cực lạnh giá.","context":"Địa lý"}
           ]
         },
         {
@@ -1510,9 +1510,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦭"
         ,
           examples: [
-            {"en":"Friendly seal.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a seal at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Hải cẩu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a seal as a pet?","vi":"Bạn có nuôi Hải cẩu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The seal clapped its flippers at the show.","vi":"Con hải cẩu vỗ vây trong buổi biểu diễn.","context":"Biểu diễn"},
+            {"en":"Seals rest on rocks in the sun.","vi":"Hải cẩu nằm phơi nắng trên đá.","context":"Thiên nhiên"},
+            {"en":"A baby seal has white fur.","vi":"Hải cẩu con có bộ lông trắng.","context":"Khoa học"}
           ]
         },
         {
@@ -1523,9 +1523,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦥"
         ,
           examples: [
-            {"en":"Lazy sloth.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a sloth at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lười (con) ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a sloth as a pet?","vi":"Bạn có nuôi Lười (con) làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A sloth moves very slowly.","vi":"Con lười di chuyển rất chậm.","context":"Khoa học"},
+            {"en":"The sloth hung from a branch all day.","vi":"Con lười treo mình trên cành cây cả ngày.","context":"Rừng nhiệt đới"},
+            {"en":"Sloths sleep up to fifteen hours a day.","vi":"Con lười ngủ tới mười lăm tiếng mỗi ngày.","context":"Khoa học"}
           ]
         },
         {
@@ -1536,9 +1536,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦜"
         ,
           examples: [
-            {"en":"Green parakeet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a parakeet at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Vẹt nhỏ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a parakeet as a pet?","vi":"Bạn có nuôi Vẹt nhỏ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Our parakeet sings when we play music.","vi":"Con vẹt nhỏ nhà tôi hót khi chúng tôi bật nhạc.","context":"Thú cưng"},
+            {"en":"The blue parakeet sat on my finger.","vi":"Con vẹt nhỏ màu xanh đậu trên ngón tay tôi.","context":"Ở nhà"},
+            {"en":"Parakeets like to live in pairs.","vi":"Vẹt nhỏ thích sống thành đôi.","context":"Khoa học"}
           ]
         },
         {
@@ -1549,9 +1549,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐤"
         ,
           examples: [
-            {"en":"Yellow canary.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a canary at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim hoàng yến ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a canary as a pet?","vi":"Bạn có nuôi Chim hoàng yến làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The canary sings every morning.","vi":"Con chim hoàng yến hót mỗi sáng.","context":"Buổi sáng"},
+            {"en":"My grandpa keeps a yellow canary.","vi":"Ông tôi nuôi một con hoàng yến màu vàng.","context":"Gia đình"},
+            {"en":"Long ago, miners took canaries into mines.","vi":"Ngày xưa thợ mỏ mang chim hoàng yến xuống hầm.","context":"Lịch sử"}
           ]
         },
         {
@@ -1562,22 +1562,22 @@ export const ANIMALS_TOPIC = {
           illustration: "🦢"
         ,
           examples: [
-            {"en":"Wild goose.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a goose at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Ngỗng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a goose as a pet?","vi":"Bạn có nuôi Ngỗng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The goose honked at the visitors.","vi":"Con ngỗng kêu quác quác với khách.","context":"Trang trại"},
+            {"en":"Geese are good guards on a farm.","vi":"Ngỗng là những người gác tốt ở trang trại.","context":"Nông thôn"},
+            {"en":"A goose chased my little brother.","vi":"Một con ngỗng đuổi em trai tôi.","context":"Gia đình"}
           ]
         },
         {
           word: "Heron",
           phonetic: "/ˈhɛrən/",
-          meaning: "Cò",
+          meaning: "Diệc",
           example: "White heron.",
           illustration: "🦢"
         ,
           examples: [
-            {"en":"White heron.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a heron at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cò ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a heron as a pet?","vi":"Bạn có nuôi Cò làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A grey heron stood still in the water.","vi":"Một con diệc xám đứng im dưới nước.","context":"Ngoài đồng"},
+            {"en":"The heron caught a fish with its long beak.","vi":"Con diệc bắt cá bằng chiếc mỏ dài.","context":"Thiên nhiên"},
+            {"en":"Herons fly over the rice fields at dawn.","vi":"Diệc bay qua cánh đồng lúa lúc sáng sớm.","context":"Nông thôn"}
           ]
         },
         {
@@ -1588,9 +1588,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦢"
         ,
           examples: [
-            {"en":"Baby stork.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a stork at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cò trắng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a stork as a pet?","vi":"Bạn có nuôi Cò trắng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Storks fly back to the village every spring.","vi":"Mỗi mùa xuân, cò trắng bay về làng.","context":"Nông thôn"},
+            {"en":"The stork stood on one leg in the field.","vi":"Con cò trắng đứng một chân trên cánh đồng.","context":"Ngoài đồng"},
+            {"en":"A stork built a big nest on the roof.","vi":"Một con cò trắng làm tổ to trên mái nhà.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1601,9 +1601,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐦"
         ,
           examples: [
-            {"en":"Tiny hummingbird.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a hummingbird at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim ruồi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a hummingbird as a pet?","vi":"Bạn có nuôi Chim ruồi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A hummingbird can fly backwards.","vi":"Chim ruồi có thể bay lùi.","context":"Khoa học"},
+            {"en":"The hummingbird drank from the red flower.","vi":"Chim ruồi hút mật từ bông hoa đỏ.","context":"Sân vườn"},
+            {"en":"Hummingbirds beat their wings very fast.","vi":"Chim ruồi vỗ cánh rất nhanh.","context":"Khoa học"}
           ]
         },
         {
@@ -1614,9 +1614,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐦"
         ,
           examples: [
-            {"en":"Red woodpecker.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a woodpecker at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Chim gõ kiến ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a woodpecker as a pet?","vi":"Bạn có nuôi Chim gõ kiến làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A woodpecker tapped on the tree trunk.","vi":"Một con chim gõ kiến mổ vào thân cây.","context":"Rừng"},
+            {"en":"We heard the woodpecker from far away.","vi":"Chúng tôi nghe tiếng chim gõ kiến từ xa.","context":"Đi bộ đường dài"},
+            {"en":"Woodpeckers look for insects under the bark.","vi":"Chim gõ kiến tìm sâu bọ dưới vỏ cây.","context":"Khoa học"}
           ]
         },
         {
@@ -1627,9 +1627,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🪳"
         ,
           examples: [
-            {"en":"Kill the cockroach.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cockroach at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Gián ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cockroach as a pet?","vi":"Bạn có nuôi Gián làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A cockroach ran across the kitchen floor.","vi":"Một con gián chạy qua sàn bếp.","context":"Nhà bếp"},
+            {"en":"Keep food covered to stop cockroaches.","vi":"Đậy kín thức ăn để tránh gián.","context":"Ở nhà"},
+            {"en":"My mom screamed when she saw a cockroach.","vi":"Mẹ tôi hét lên khi thấy con gián.","context":"Gia đình"}
           ]
         },
         {
@@ -1640,9 +1640,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦂"
         ,
           examples: [
-            {"en":"Desert scorpion.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a scorpion at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bọ cạp ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a scorpion as a pet?","vi":"Bạn có nuôi Bọ cạp làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A scorpion has a stinger on its tail.","vi":"Bọ cạp có ngòi chích ở đuôi.","context":"Khoa học"},
+            {"en":"In the desert, check your shoes for scorpions.","vi":"Ở sa mạc, hãy kiểm tra giày xem có bọ cạp không.","context":"An toàn"},
+            {"en":"The scorpion hid under a rock.","vi":"Con bọ cạp trốn dưới tảng đá.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -1653,9 +1653,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐛"
         ,
           examples: [
-            {"en":"A big centipede.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a centipede at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Rết ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a centipede as a pet?","vi":"Bạn có nuôi Rết làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A centipede has many legs.","vi":"Con rết có rất nhiều chân.","context":"Khoa học"},
+            {"en":"Don't touch the centipede, it can bite.","vi":"Đừng chạm vào con rết, nó có thể cắn.","context":"An toàn"},
+            {"en":"We found a centipede under the old wood.","vi":"Chúng tôi thấy một con rết dưới đống gỗ cũ.","context":"Sân vườn"}
           ]
         },
         {
@@ -1666,9 +1666,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦗"
         ,
           examples: [
-            {"en":"Praying mantis.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a mantis at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bọ ngựa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a mantis as a pet?","vi":"Bạn có nuôi Bọ ngựa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A green mantis sat still on the branch.","vi":"Một con bọ ngựa xanh đậu im trên cành.","context":"Sân vườn"},
+            {"en":"The mantis caught a fly with its front legs.","vi":"Con bọ ngựa bắt ruồi bằng hai chân trước.","context":"Thiên nhiên"},
+            {"en":"A mantis can turn its head to look at you.","vi":"Bọ ngựa có thể quay đầu nhìn bạn.","context":"Khoa học"}
           ]
         },
         {
@@ -1679,9 +1679,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐜"
         ,
           examples: [
-            {"en":"Termite problem.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a termite at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Mối ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a termite as a pet?","vi":"Bạn có nuôi Mối làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Termites ate the wooden door.","vi":"Mối ăn mất cánh cửa gỗ.","context":"Ở nhà"},
+            {"en":"Termites build tall mounds of soil.","vi":"Mối xây những gò đất cao.","context":"Khoa học"},
+            {"en":"We called someone to check for termites.","vi":"Chúng tôi gọi người đến kiểm tra mối.","context":"Sửa nhà"}
           ]
         },
         {
@@ -1692,9 +1692,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🪱"
         ,
           examples: [
-            {"en":"Water leech.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a leech at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Đỉa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a leech as a pet?","vi":"Bạn có nuôi Đỉa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A leech stuck to my leg in the stream.","vi":"Một con đỉa bám vào chân tôi dưới suối.","context":"Đi bộ đường dài"},
+            {"en":"Farmers wear long pants to avoid leeches.","vi":"Nông dân mặc quần dài để tránh đỉa.","context":"Nông nghiệp"},
+            {"en":"Leeches live in wet places.","vi":"Đỉa sống ở những nơi ẩm ướt.","context":"Khoa học"}
           ]
         },
         {
@@ -1705,9 +1705,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐌"
         ,
           examples: [
-            {"en":"Garden slug.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a slug at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sên trần ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a slug as a pet?","vi":"Bạn có nuôi Sên trần làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A slug ate my lettuce last night.","vi":"Một con sên trần ăn rau xà lách của tôi tối qua.","context":"Làm vườn"},
+            {"en":"Slugs look like snails without shells.","vi":"Sên trần trông như ốc sên không có vỏ.","context":"Khoa học"},
+            {"en":"There was a slug on the wet path.","vi":"Có một con sên trần trên lối đi ẩm ướt.","context":"Sân vườn"}
           ]
         },
         {
@@ -1718,9 +1718,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦎"
         ,
           examples: [
-            {"en":"Small salamander.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a salamander at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Kỳ nhông ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a salamander as a pet?","vi":"Bạn có nuôi Kỳ nhông làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A salamander lives near cool streams.","vi":"Kỳ nhông sống gần những dòng suối mát.","context":"Thiên nhiên"},
+            {"en":"The salamander has smooth, wet skin.","vi":"Kỳ nhông có làn da trơn và ẩm.","context":"Khoa học"},
+            {"en":"We found a salamander under a wet log.","vi":"Chúng tôi tìm thấy một con kỳ nhông dưới khúc gỗ ẩm.","context":"Rừng"}
           ]
         },
         {
@@ -1731,9 +1731,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦎"
         ,
           examples: [
-            {"en":"Wall gecko.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a gecko at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Thạch sùng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a gecko as a pet?","vi":"Bạn có nuôi Thạch sùng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A gecko clicked on the ceiling at night.","vi":"Con thạch sùng tặc lưỡi trên trần nhà ban đêm.","context":"Ở nhà"},
+            {"en":"Geckos eat mosquitoes near the lights.","vi":"Thạch sùng ăn muỗi quanh bóng đèn.","context":"Buổi tối"},
+            {"en":"The gecko can walk upside down.","vi":"Thạch sùng có thể bò ngược.","context":"Khoa học"}
           ]
         },
         {
@@ -1744,9 +1744,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦎"
         ,
           examples: [
-            {"en":"Colorful chameleon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a chameleon at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Tắc kè hoa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a chameleon as a pet?","vi":"Bạn có nuôi Tắc kè hoa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A chameleon changes color to match the leaves.","vi":"Tắc kè hoa đổi màu cho giống màu lá.","context":"Khoa học"},
+            {"en":"The chameleon caught a bug with its long tongue.","vi":"Con tắc kè hoa bắt bọ bằng chiếc lưỡi dài.","context":"Thiên nhiên"},
+            {"en":"Each eye of a chameleon moves on its own.","vi":"Mỗi mắt tắc kè hoa chuyển động riêng.","context":"Khoa học"}
           ]
         },
         {
@@ -1757,9 +1757,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦎"
         ,
           examples: [
-            {"en":"Green iguana.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a iguana at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cự đà ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a iguana as a pet?","vi":"Bạn có nuôi Cự đà làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The iguana lay in the sun on a rock.","vi":"Con cự đà nằm phơi nắng trên đá.","context":"Sở thú"},
+            {"en":"An iguana eats leaves and fruit.","vi":"Cự đà ăn lá và trái cây.","context":"Khoa học"},
+            {"en":"My neighbor keeps a green iguana.","vi":"Hàng xóm tôi nuôi một con cự đà xanh.","context":"Thú cưng"}
           ]
         },
         {
@@ -1770,9 +1770,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐍"
         ,
           examples: [
-            {"en":"King cobra.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cobra at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Rắn hổ mang ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cobra as a pet?","vi":"Bạn có nuôi Rắn hổ mang làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A cobra spreads its hood when angry.","vi":"Rắn hổ mang bạnh cổ khi tức giận.","context":"Khoa học"},
+            {"en":"The cobra is very dangerous.","vi":"Rắn hổ mang rất nguy hiểm.","context":"An toàn"},
+            {"en":"Doctors keep medicine for cobra bites.","vi":"Bác sĩ dự trữ thuốc giải nọc rắn hổ mang.","context":"Bệnh viện"}
           ]
         },
         {
@@ -1783,9 +1783,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐍"
         ,
           examples: [
-            {"en":"Giant python.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a python at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Trăn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a python as a pet?","vi":"Bạn có nuôi Trăn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A python can be longer than a car.","vi":"Trăn có thể dài hơn một chiếc ô tô.","context":"Khoa học"},
+            {"en":"The python wrapped around the branch.","vi":"Con trăn quấn quanh cành cây.","context":"Rừng"},
+            {"en":"The zoo keeper fed the python a rabbit.","vi":"Người chăm thú cho con trăn ăn một con thỏ.","context":"Sở thú"}
           ]
         },
         {
@@ -1796,9 +1796,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐍"
         ,
           examples: [
-            {"en":"Large anaconda.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a anaconda at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Trăn Nam Mỹ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a anaconda as a pet?","vi":"Bạn có nuôi Trăn Nam Mỹ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The anaconda lives in South American rivers.","vi":"Trăn Nam Mỹ sống ở các con sông Nam Mỹ.","context":"Địa lý"},
+            {"en":"An anaconda is one of the heaviest snakes.","vi":"Trăn Nam Mỹ là một trong những loài rắn nặng nhất.","context":"Khoa học"},
+            {"en":"We saw an anaconda in a nature film.","vi":"Chúng tôi thấy một con trăn Nam Mỹ trong phim thiên nhiên.","context":"Phim ảnh"}
           ]
         },
         {
@@ -1809,22 +1809,22 @@ export const ANIMALS_TOPIC = {
           illustration: "🐍"
         ,
           examples: [
-            {"en":"Pit viper.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a viper at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Rắn lục ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a viper as a pet?","vi":"Bạn có nuôi Rắn lục làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A green viper hid among the leaves.","vi":"Một con rắn lục xanh nằm ẩn giữa đám lá.","context":"Rừng"},
+            {"en":"Viper bites need a doctor right away.","vi":"Bị rắn lục cắn phải đi bác sĩ ngay.","context":"An toàn"},
+            {"en":"The viper has a triangle-shaped head.","vi":"Rắn lục có đầu hình tam giác.","context":"Khoa học"}
           ]
         },
         {
           word: "Trout",
           phonetic: "/traʊt/",
-          meaning: "Cá hồi",
+          meaning: "Cá hồi suối",
           example: "Fresh trout.",
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Fresh trout.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a trout at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá hồi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a trout as a pet?","vi":"Bạn có nuôi Cá hồi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"We caught a trout in the mountain stream.","vi":"Chúng tôi câu được một con cá hồi suối trên núi.","context":"Câu cá"},
+            {"en":"Trout like cold, clean water.","vi":"Cá hồi suối thích nước lạnh và sạch.","context":"Khoa học"},
+            {"en":"Sa Pa farms raise trout for restaurants.","vi":"Các trại ở Sa Pa nuôi cá hồi suối cho nhà hàng.","context":"Du lịch"}
           ]
         },
         {
@@ -1835,9 +1835,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Grilled salmon.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a salmon at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá hồi Đại Tây Dương ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a salmon as a pet?","vi":"Bạn có nuôi Cá hồi Đại Tây Dương làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Salmon swim up rivers to lay eggs.","vi":"Cá hồi bơi ngược dòng sông để đẻ trứng.","context":"Khoa học"},
+            {"en":"Mom grilled salmon for dinner.","vi":"Mẹ nướng cá hồi cho bữa tối.","context":"Nhà bếp"},
+            {"en":"Salmon meat is pink.","vi":"Thịt cá hồi có màu hồng.","context":"Ẩm thực"}
           ]
         },
         {
@@ -1848,9 +1848,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Tuna sandwich.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a tuna at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá ngừ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a tuna as a pet?","vi":"Bạn có nuôi Cá ngừ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Fishermen brought in a huge tuna.","vi":"Ngư dân kéo về một con cá ngừ khổng lồ.","context":"Làng chài"},
+            {"en":"Tuna swim very fast in the ocean.","vi":"Cá ngừ bơi rất nhanh ngoài đại dương.","context":"Khoa học"},
+            {"en":"I made a tuna sandwich for lunch.","vi":"Tôi làm bánh mì kẹp cá ngừ cho bữa trưa.","context":"Bữa trưa"}
           ]
         },
         {
@@ -1861,9 +1861,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Cod fillet.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cod at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá tuyết ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cod as a pet?","vi":"Bạn có nuôi Cá tuyết làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Cod live in cold northern seas.","vi":"Cá tuyết sống ở vùng biển lạnh phía bắc.","context":"Địa lý"},
+            {"en":"Fried cod is popular in England.","vi":"Cá tuyết chiên rất phổ biến ở Anh.","context":"Ẩm thực"},
+            {"en":"The boat came back full of cod.","vi":"Con thuyền trở về đầy cá tuyết.","context":"Biển cả"}
           ]
         },
         {
@@ -1874,9 +1874,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Vietnamese catfish.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a catfish at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá trê ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a catfish as a pet?","vi":"Bạn có nuôi Cá trê làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Catfish have long whiskers.","vi":"Cá trê có râu dài.","context":"Khoa học"},
+            {"en":"Grandpa raises catfish in his pond.","vi":"Ông nuôi cá trê trong ao.","context":"Nông thôn"},
+            {"en":"We had braised catfish with rice.","vi":"Chúng tôi ăn cá trê kho với cơm.","context":"Bữa cơm"}
           ]
         },
         {
@@ -1887,9 +1887,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Golden carp.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a carp at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá chép ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a carp as a pet?","vi":"Bạn có nuôi Cá chép làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Families release carp before Tet.","vi":"Các gia đình thả cá chép trước Tết.","context":"Ngày Tết"},
+            {"en":"A big carp swam in the temple pond.","vi":"Một con cá chép to bơi trong ao chùa.","context":"Chùa"},
+            {"en":"Carp can live for many years.","vi":"Cá chép có thể sống nhiều năm.","context":"Khoa học"}
           ]
         },
         {
@@ -1900,9 +1900,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐍"
         ,
           examples: [
-            {"en":"Japanese eel.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a eel at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lươn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a eel as a pet?","vi":"Bạn có nuôi Lươn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Eels hide in the mud of rice fields.","vi":"Lươn trốn trong bùn ruộng lúa.","context":"Nông thôn"},
+            {"en":"The eel slipped out of my hands.","vi":"Con lươn tuột khỏi tay tôi.","context":"Ngoài đồng"},
+            {"en":"Eel soup is a dish from Nghe An.","vi":"Súp lươn là món ăn của Nghệ An.","context":"Ẩm thực"}
           ]
         },
         {
@@ -1913,9 +1913,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐟"
         ,
           examples: [
-            {"en":"Giant stingray.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a stingray at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá đuối ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a stingray as a pet?","vi":"Bạn có nuôi Cá đuối làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A stingray glided along the sea floor.","vi":"Một con cá đuối lướt dọc đáy biển.","context":"Đại dương"},
+            {"en":"Watch your step, stingrays hide in the sand.","vi":"Cẩn thận bước chân, cá đuối trốn dưới cát.","context":"An toàn"},
+            {"en":"Kids touched a stingray at the aquarium.","vi":"Bọn trẻ được chạm vào cá đuối ở thủy cung.","context":"Thủy cung"}
           ]
         },
         {
@@ -1926,9 +1926,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐋"
         ,
           examples: [
-            {"en":"Orca pod.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a orca at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Cá voi sát thủ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a orca as a pet?","vi":"Bạn có nuôi Cá voi sát thủ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"An orca is black and white.","vi":"Cá voi sát thủ có màu đen và trắng.","context":"Khoa học"},
+            {"en":"Orcas hunt together in family groups.","vi":"Cá voi sát thủ săn mồi theo nhóm gia đình.","context":"Thiên nhiên"},
+            {"en":"We watched orcas from the boat.","vi":"Chúng tôi ngắm cá voi sát thủ từ trên thuyền.","context":"Du lịch"}
           ]
         },
         {
@@ -1939,9 +1939,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦭"
         ,
           examples: [
-            {"en":"Gentle manatee.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a manatee at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lợn biển ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a manatee as a pet?","vi":"Bạn có nuôi Lợn biển làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A manatee eats sea grass slowly.","vi":"Lợn biển ăn cỏ biển rất chậm.","context":"Khoa học"},
+            {"en":"Boats must go slowly where manatees live.","vi":"Thuyền phải đi chậm ở nơi lợn biển sinh sống.","context":"Bảo tồn"},
+            {"en":"The manatee came up for air.","vi":"Con lợn biển ngoi lên để thở.","context":"Đại dương"}
           ]
         },
         {
@@ -1952,9 +1952,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦙"
         ,
           examples: [
-            {"en":"Peruvian llama.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a llama at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lạc đà không bướu ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a llama as a pet?","vi":"Bạn có nuôi Lạc đà không bướu làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The llama carried bags up the mountain.","vi":"Con lạc đà không bướu chở túi lên núi.","context":"Vùng núi"},
+            {"en":"A llama can spit when it is upset.","vi":"Lạc đà không bướu có thể nhổ nước bọt khi khó chịu.","context":"Khoa học"},
+            {"en":"Kids took photos with a white llama.","vi":"Bọn trẻ chụp ảnh với một con lạc đà không bướu màu trắng.","context":"Dã ngoại"}
           ]
         },
         {
@@ -1965,9 +1965,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦙"
         ,
           examples: [
-            {"en":"Soft alpaca wool.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a alpaca at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lạc đà Alpaca ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a alpaca as a pet?","vi":"Bạn có nuôi Lạc đà Alpaca làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Alpaca wool is soft and warm.","vi":"Lông lạc đà alpaca mềm và ấm.","context":"Trang phục"},
+            {"en":"The alpaca has a long neck and fluffy fur.","vi":"Lạc đà alpaca có cổ dài và bộ lông xù.","context":"Khoa học"},
+            {"en":"We fed an alpaca at the farm in Da Lat.","vi":"Chúng tôi cho lạc đà alpaca ăn ở trang trại Đà Lạt.","context":"Du lịch"}
           ]
         },
         {
@@ -1978,9 +1978,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🫏"
         ,
           examples: [
-            {"en":"Farm donkey.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a donkey at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lừa ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a donkey as a pet?","vi":"Bạn có nuôi Lừa làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The donkey carried water from the well.","vi":"Con lừa chở nước từ giếng về.","context":"Nông thôn"},
+            {"en":"A donkey has long ears.","vi":"Con lừa có đôi tai dài.","context":"Khoa học"},
+            {"en":"The stubborn donkey would not move.","vi":"Con lừa bướng bỉnh nhất định không chịu đi.","context":"Truyện vui"}
           ]
         },
         {
@@ -1991,9 +1991,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🫏"
         ,
           examples: [
-            {"en":"Pack mule.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a mule at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy La ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a mule as a pet?","vi":"Bạn có nuôi La làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A mule is half horse and half donkey.","vi":"Con la là con lai giữa ngựa và lừa.","context":"Khoa học"},
+            {"en":"Mules carry goods on mountain paths.","vi":"La chở hàng trên những con đường núi.","context":"Vùng núi"},
+            {"en":"The mule walked slowly up the hill.","vi":"Con la đi chậm lên đồi.","context":"Nông thôn"}
           ]
         },
         {
@@ -2004,9 +2004,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐃"
         ,
           examples: [
-            {"en":"Tibetan yak.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a yak at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bò Tây Tạng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a yak as a pet?","vi":"Bạn có nuôi Bò Tây Tạng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Yaks live high in the mountains of Tibet.","vi":"Bò Tây Tạng sống trên núi cao ở Tây Tạng.","context":"Địa lý"},
+            {"en":"A yak has long, thick hair.","vi":"Bò Tây Tạng có bộ lông dài và dày.","context":"Khoa học"},
+            {"en":"Farmers make butter from yak milk.","vi":"Nông dân làm bơ từ sữa bò Tây Tạng.","context":"Ẩm thực"}
           ]
         },
         {
@@ -2017,9 +2017,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦬"
         ,
           examples: [
-            {"en":"American bison.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a bison at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Bò rừng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a bison as a pet?","vi":"Bạn có nuôi Bò rừng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"Bison once lived all over North America.","vi":"Bò rừng từng sống khắp Bắc Mỹ.","context":"Lịch sử"},
+            {"en":"A bison has a big hump on its shoulders.","vi":"Bò rừng có một cái bướu to trên vai.","context":"Khoa học"},
+            {"en":"We saw a herd of bison in the park.","vi":"Chúng tôi thấy một đàn bò rừng trong công viên quốc gia.","context":"Du lịch"}
           ]
         },
         {
@@ -2030,9 +2030,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐗"
         ,
           examples: [
-            {"en":"Wild boar.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a boar at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Lợn rừng ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a boar as a pet?","vi":"Bạn có nuôi Lợn rừng làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A wild boar dug up the farmer's potatoes.","vi":"Một con lợn rừng đào khoai của người nông dân.","context":"Nông thôn"},
+            {"en":"Boars have sharp tusks.","vi":"Lợn rừng có răng nanh sắc nhọn.","context":"Khoa học"},
+            {"en":"Hikers should stay away from boars.","vi":"Người đi rừng nên tránh xa lợn rừng.","context":"An toàn"}
           ]
         },
         {
@@ -2043,9 +2043,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦌"
         ,
           examples: [
-            {"en":"African antelope.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a antelope at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Linh dương ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a antelope as a pet?","vi":"Bạn có nuôi Linh dương làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"An antelope can run very fast.","vi":"Linh dương chạy rất nhanh.","context":"Khoa học"},
+            {"en":"A herd of antelope grazed on the plain.","vi":"Một đàn linh dương gặm cỏ trên đồng bằng.","context":"Thiên nhiên"},
+            {"en":"The antelope jumped over the bush.","vi":"Con linh dương nhảy qua bụi cây.","context":"Phim tài liệu"}
           ]
         },
         {
@@ -2056,9 +2056,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🦌"
         ,
           examples: [
-            {"en":"Quick gazelle.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a gazelle at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Linh dương nhỏ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a gazelle as a pet?","vi":"Bạn có nuôi Linh dương nhỏ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The gazelle is small and graceful.","vi":"Linh dương nhỏ trông nhỏ nhắn và duyên dáng.","context":"Khoa học"},
+            {"en":"A gazelle ran away from the lion.","vi":"Một con linh dương nhỏ chạy trốn sư tử.","context":"Thiên nhiên"},
+            {"en":"Gazelles live in dry grasslands.","vi":"Linh dương nhỏ sống ở đồng cỏ khô.","context":"Địa lý"}
           ]
         },
         {
@@ -2069,9 +2069,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐆"
         ,
           examples: [
-            {"en":"Spotted leopard.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a leopard at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Báo đốm ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a leopard as a pet?","vi":"Bạn có nuôi Báo đốm làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A leopard has dark spots on its fur.","vi":"Báo đốm có những đốm sẫm trên lông.","context":"Khoa học"},
+            {"en":"The leopard dragged its food up a tree.","vi":"Con báo đốm kéo con mồi lên cây.","context":"Thiên nhiên"},
+            {"en":"Leopards are hard to see in the forest.","vi":"Rất khó nhìn thấy báo đốm trong rừng.","context":"Bảo tồn"}
           ]
         },
         {
@@ -2082,9 +2082,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐆"
         ,
           examples: [
-            {"en":"Fast cheetah.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a cheetah at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Báo săn ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a cheetah as a pet?","vi":"Bạn có nuôi Báo săn làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The cheetah is the fastest land animal.","vi":"Báo săn là loài vật chạy nhanh nhất trên cạn.","context":"Khoa học"},
+            {"en":"A cheetah can't run fast for very long.","vi":"Báo săn không chạy nhanh được lâu.","context":"Khoa học"},
+            {"en":"We watched a cheetah race on TV.","vi":"Chúng tôi xem báo săn chạy đua trên TV.","context":"Phim tài liệu"}
           ]
         },
         {
@@ -2095,9 +2095,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐆"
         ,
           examples: [
-            {"en":"Amazon jaguar.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a jaguar at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Báo đốm Mỹ ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a jaguar as a pet?","vi":"Bạn có nuôi Báo đốm Mỹ làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"The jaguar lives in the Amazon rainforest.","vi":"Báo đốm Mỹ sống trong rừng mưa Amazon.","context":"Địa lý"},
+            {"en":"A jaguar is a strong swimmer.","vi":"Báo đốm Mỹ bơi rất khỏe.","context":"Khoa học"},
+            {"en":"The jaguar waited quietly by the river.","vi":"Con báo đốm Mỹ lặng lẽ chờ bên bờ sông.","context":"Thiên nhiên"}
           ]
         },
         {
@@ -2108,9 +2108,9 @@ export const ANIMALS_TOPIC = {
           illustration: "🐈"
         ,
           examples: [
-            {"en":"Mountain puma.","vi":"","context":"✏️ Cơ bản"},
-            {"en":"I saw a puma at the zoo last weekend.","vi":"Cuối tuần trước tôi đã thấy Sư tử núi ở sở thú.","context":"🏞️ Sở thú"},
-            {"en":"Do you have a puma as a pet?","vi":"Bạn có nuôi Sư tử núi làm thú cưng không?","context":"🏠 Thú cưng"}
+            {"en":"A puma lives in the mountains of America.","vi":"Sư tử núi sống ở vùng núi châu Mỹ.","context":"Địa lý"},
+            {"en":"The puma jumped onto a high rock.","vi":"Con sư tử núi nhảy lên một tảng đá cao.","context":"Thiên nhiên"},
+            {"en":"Pumas usually hunt alone.","vi":"Sư tử núi thường săn mồi một mình.","context":"Khoa học"}
           ]
         }
       ]
