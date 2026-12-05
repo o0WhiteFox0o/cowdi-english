@@ -1,5 +1,8 @@
-// Bìa sổ tay từ + Trang tháng (Addendum v3.3 P1, P2, P3).
-import { useEffect, useRef, useState } from 'react';
+// Bìa sổ tay từ (Addendum v3.2 + v3.3 P1, P2, P3):
+// - Pet đứng cạnh số Đã nhớ, nói 1 câu khi vào, chạm pet đọc 1 từ Đã nhớ kèm nghĩa
+// - Dòng "Lần dò gần nhất", nút mở Sheet Thành tích, danh sách thẻ trang tháng (chạm mở chi tiết tháng)
+// - Không có nút "+ Thêm từ" (từ vào sổ tự động từ bài học & Cowdi Dict).
+import { useEffect, useRef } from 'react';
 import { PetAvatar, bondOf, topSkillOf } from '../../pet-rig/PetAvatar';
 import { PET_REGISTRY, getEvolutionInfo } from '../../data/pets';
 import { usePetDirector } from '../../pet-director/DirectorContext';
@@ -10,43 +13,46 @@ import {
   pickTapWord,
   todayDateStr,
 } from './notebookStore';
+import { formatMonthLabel } from './MonthDetailView';
 
-function formatMonthLabel(monthKey) {
-  if (!monthKey || !monthKey.includes('-')) return monthKey || '';
-  const [y, m] = monthKey.split('-');
-  return `Tháng ${Number(m)}/${y}`;
+function formatLastQuizLine(lastQuiz) {
+  if (!lastQuiz || !lastQuiz.at) return 'Lần dò gần nhất: Chưa có lượt dò nào';
+  const d = new Date(lastQuiz.at);
+  const dateLabel = Number.isNaN(d.getTime())
+    ? String(lastQuiz.at).slice(0, 10)
+    : d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const modeLabel = lastQuiz.mode === 'parent' ? 'Ba mẹ ôn cùng con' : 'Con tự ôn';
+  const scorePart = typeof lastQuiz.score === 'number' && typeof lastQuiz.total === 'number'
+    ? ` · ${lastQuiz.score}/${lastQuiz.total} đúng`
+    : '';
+  return `Lần dò gần nhất: ${dateLabel} (${modeLabel}${scorePart})`;
 }
 
 export default function NotebookCover({
   pet,
   entries,
   monthGroups,
-  selectedMonth,
-  onSelectMonth,
   summary,
+  lastQuiz,
   onOpenSetup,
-  onAddQuickWord,
+  onOpenMonth,
+  onOpenMilestones,
 }) {
   const { register, dispatch, speech, speakText } = usePetDirector();
   const petRef = useRef(null);
   const recentTapRef = useRef([]);
   const enteredRef = useRef(false);
 
-  const [newWord, setNewWord] = useState('');
-  const [newMeaning, setNewMeaning] = useState('');
-  const [showAddForm, setShowAddForm] = useState(false);
-
   const species = pet ? PET_REGISTRY[pet.speciesId] : null;
   const evo = species ? getEvolutionInfo(pet.speciesId, pet.evolution) : null;
   const petName = pet?.customName || species?.name || 'Cowdi';
 
-  // Đăng ký slot 'notebook' cho PetDirector
   useEffect(() => {
     if (!pet) return undefined;
     return register('notebook', petRef);
   }, [pet, register]);
 
-  // P1: Pet nói đúng 1 câu khi vào màn bìa sổ theo tình trạng sổ
+  // P1: Pet nói đúng 1 câu khi vào bìa sổ theo tình trạng sổ
   useEffect(() => {
     if (!pet || enteredRef.current) return;
     enteredRef.current = true;
@@ -87,20 +93,7 @@ export default function NotebookCover({
   };
 
   const activeSpeech = speech && speech.slot === 'notebook' ? speech : null;
-  const currentGroup = monthGroups.find((g) => g.monthKey === selectedMonth) || monthGroups[0] || null;
-  const pageItems = currentGroup?.items || [];
   const today = todayDateStr();
-
-  const handleSubmitWord = (e) => {
-    e.preventDefault();
-    const w = newWord.trim();
-    const m = newMeaning.trim();
-    if (!w || !m) return;
-    onAddQuickWord(w, m);
-    setNewWord('');
-    setNewMeaning('');
-    setShowAddForm(false);
-  };
 
   return (
     <div className="nb-cover">
@@ -139,18 +132,24 @@ export default function NotebookCover({
               <div className="nb-stat-label">Đã nhớ</div>
             </div>
             <div className="nb-stat-card">
-              <div className="nb-stat-num">{summary.learning}</div>
-              <div className="nb-stat-label">Đang học</div>
+              <div className="nb-stat-num">{summary.seen}</div>
+              <div className="nb-stat-label">Đã gặp</div>
             </div>
             <div className="nb-stat-card">
               <div className="nb-stat-num">{summary.mayForget}</div>
-              <div className="nb-stat-label">Sắp quên</div>
+              <div className="nb-stat-label">Có thể quên</div>
             </div>
           </div>
 
-          <div className="nb-cover-milestone">
-            Mốc tiếp theo: <strong>{summary.nextMilestone} từ</strong> (còn {summary.toMilestone})
-          </div>
+          <button
+            type="button"
+            className="nb-milestone-link"
+            onClick={onOpenMilestones}
+          >
+            🏆 Mốc tiếp theo: <strong>{summary.nextMilestone} từ</strong> (còn {summary.toMilestone}) ›
+          </button>
+
+          <div className="nb-last-quiz-line">{formatLastQuizLine(lastQuiz)}</div>
 
           {activeSpeech && (
             <div className="nb-cover-speech">
@@ -164,99 +163,53 @@ export default function NotebookCover({
         <button
           type="button"
           className="nb-primary-btn"
-          disabled={pageItems.length === 0}
-          onClick={() => onOpenSetup(pageItems)}
+          disabled={entries.length === 0}
+          onClick={() => onOpenSetup(entries)}
         >
-          Ôn cùng {petName} ({pageItems.length} từ)
+          Ôn cùng {petName} ({entries.length} từ)
         </button>
         <button
           type="button"
           className="nb-secondary-btn"
-          onClick={() => setShowAddForm((v) => !v)}
+          onClick={onOpenMilestones}
         >
-          {showAddForm ? 'Đóng' : '+ Thêm từ'}
+          🏆 Thành tích
         </button>
       </div>
 
-      {showAddForm && (
-        <form className="nb-add-form" onSubmit={handleSubmitWord}>
-          <input
-            type="text"
-            className="nb-input"
-            placeholder="Từ tiếng Anh (vd: harvest)"
-            value={newWord}
-            onChange={(e) => setNewWord(e.target.value)}
-            required
-          />
-          <input
-            type="text"
-            className="nb-input"
-            placeholder="Nghĩa tiếng Việt (vd: thu hoạch)"
-            value={newMeaning}
-            onChange={(e) => setNewMeaning(e.target.value)}
-            required
-          />
-          <button type="submit" className="nb-primary-btn nb-add-submit">Lưu vào sổ</button>
-        </form>
-      )}
-
-      {monthGroups.length > 0 && (
-        <div className="nb-month-tabs" role="tablist" aria-label="Trang theo tháng">
-          {monthGroups.map((g) => (
-            <button
-              key={g.monthKey}
-              type="button"
-              role="tab"
-              aria-selected={g.monthKey === currentGroup?.monthKey}
-              className={`nb-month-tab${g.monthKey === currentGroup?.monthKey ? ' is-active' : ''}`}
-              onClick={() => onSelectMonth(g.monthKey)}
-            >
-              {formatMonthLabel(g.monthKey)} ({g.items.length})
-            </button>
-          ))}
-        </div>
-      )}
-
-      {pageItems.length === 0 ? (
+      {monthGroups.length === 0 ? (
         <div className="nb-empty">
-          <p>Sổ tay chưa có từ nào. Bạn hãy học bài mới hoặc bấm &ldquo;+ Thêm từ&rdquo; để bắt đầu nhé!</p>
+          <p>Sổ tay chưa có từ nào. Khi bạn học bài trên Cowdi hoặc tra từ trên web, từ sẽ tự động vào sổ nhé!</p>
         </div>
       ) : (
-        <ul className="nb-word-list">
-          {pageItems.map((item) => {
-            const rem = isWordRemembered(item);
-            const forget = isWordMayForget(item, today);
-            const badge = forget
-              ? { text: 'Sắp quên', cls: 'is-warn' }
-              : rem
-                ? { text: 'Đã nhớ', cls: 'is-ok' }
-                : { text: 'Đang ôn', cls: 'is-learning' };
-
-            return (
-              <li key={item.word} className="nb-word-row">
+        <section className="nb-month-section" aria-label="Các trang theo tháng">
+          <h3 className="nb-section-title">Các trang theo tháng</h3>
+          <div className="nb-month-grid">
+            {monthGroups.map((g) => {
+              const remCount = g.items.filter((i) => isWordRemembered(i)).length;
+              const forgetCount = g.items.filter((i) => isWordMayForget(i, today)).length;
+              return (
                 <button
+                  key={g.monthKey}
                   type="button"
-                  className="nb-word-speak"
-                  onClick={() => speakText(item.word)}
-                  aria-label={`Nghe từ ${item.word}`}
+                  className="nb-month-card"
+                  onClick={() => onOpenMonth(g.monthKey)}
                 >
-                  🔊
-                </button>
-                <div className="nb-word-main">
-                  <div className="nb-word-en">
-                    {item.illustration && !String(item.illustration).startsWith('/') && (
-                      <span className="nb-word-emo" aria-hidden="true">{item.illustration} </span>
-                    )}
-                    {item.word}
-                    {item.pos && <span className="nb-word-pos">({item.pos})</span>}
+                  <div className="nb-month-card-top">
+                    <span className="nb-month-card-name">{formatMonthLabel(g.monthKey)}</span>
+                    <span className="nb-month-card-total">{g.items.length} từ ›</span>
                   </div>
-                  <div className="nb-word-vi">{item.meaning}</div>
-                </div>
-                <span className={`nb-badge ${badge.cls}`}>{badge.text}</span>
-              </li>
-            );
-          })}
-        </ul>
+                  <div className="nb-month-card-stats">
+                    <span className="nb-badge is-ok">Đã nhớ {remCount}</span>
+                    {forgetCount > 0 && (
+                      <span className="nb-badge is-warn">Có thể quên {forgetCount}</span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       )}
     </div>
   );

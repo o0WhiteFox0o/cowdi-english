@@ -691,3 +691,200 @@
   width: 100%;
   max-width: 340px;
 }
+
+/* ── Dòng Lần dò gần nhất, nút Thành tích & lưới Trang tháng ── */
+.nb-milestone-link {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-size: 13px;
+  color: #365314;
+  cursor: pointer;
+}
+
+.nb-milestone-link:hover {
+  text-decoration: underline;
+}
+
+.nb-last-quiz-line {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.nb-section-title {
+  margin: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1f3319;
+}
+
+.nb-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.nb-month-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #dce8d3;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.nb-month-card:hover {
+  border-color: #58a700;
+}
+
+.nb-month-card:active {
+  transform: scale(0.99);
+}
+
+.nb-month-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nb-month-card-name {
+  font-weight: 800;
+  font-size: 15px;
+  color: #1f3319;
+}
+
+.nb-month-card-total {
+  font-size: 13px;
+  font-weight: 700;
+  color: #58a700;
+}
+
+.nb-month-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── Trang chi tiết tháng ── */
+.nb-month-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nb-month-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nb-back-btn {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.nb-month-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1f3319;
+}
+
+.nb-month-sub {
+  font-size: 12px;
+  color: #5a6d55;
+}
+
+.nb-word-meta {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ── Sheet Thành tích ── */
+.nb-milestone-sheet {
+  max-height: 82dvh;
+  overflow-y: auto;
+}
+
+.nb-mile-progress-box {
+  background: #f5faf0;
+  border: 1px solid #d9eab8;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nb-mile-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #2f5e1e;
+}
+
+.nb-mile-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2ecd9;
+  overflow: hidden;
+}
+
+.nb-mile-bar-fill {
+  height: 100%;
+  background: #58a700;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.nb-mile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nb-mile-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.nb-mile-item.is-reached {
+  background: #ecfccb;
+  border-color: #a3e635;
+}
+
+.nb-mile-item.is-next {
+  background: #fefce8;
+  border-color: #facc15;
+}
+
+.nb-mile-icon {
+  font-size: 18px;
+}
+
+.nb-mile-name {
+  flex: 1;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.nb-mile-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}

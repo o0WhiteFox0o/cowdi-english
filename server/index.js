@@ -28,6 +28,8 @@ import createInviteLandingRouter from './routes/inviteLanding.js';
 import pool from './config/database.js';
 import { startReminderJob } from './jobs/reminder.js';
 import { startScheduleJob } from './jobs/schedule-reminder.js';
+import { startForgetReminderJob } from './jobs/forget-reminder.js';
+import { ensureNotebookSchema } from './utils/notebook-schema.js';
 import { startArenaCleanupJob } from './jobs/arena-cleanup.js';
 import { refundOrphanedFriendRoomTickets } from './utils/arena-manager.js';
 import { ensureArenaMatchSchema } from './utils/arena-match-service.js';
@@ -200,6 +202,12 @@ async function start() {
     } catch (err) {
       console.warn('⚠️  ensureSavedWordsSchema:', err.message);
     }
+    try {
+      await ensureNotebookSchema(pool);
+      console.log('✅ user_progress.notebook schema sẵn sàng');
+    } catch (err) {
+      console.warn('⚠️  ensureNotebookSchema:', err.message);
+    }
     await refundOrphanedFriendRoomTickets();
     const httpServer = http.createServer(app);
     attachRealtime(httpServer);
@@ -218,8 +226,10 @@ async function start() {
     if (isPushReady()) {
       startReminderJob();
       startScheduleJob();
+      startForgetReminderJob();
       console.log('⏰ Reminder job: started (runs every 1h)');
       console.log('⏰ Schedule job: started (runs every 1m)');
+      console.log('⏰ Forget reminder job: started (runs every 6h)');
     }
   } catch (err) {
     console.error('❌ Không kết nối được database:', err.message);

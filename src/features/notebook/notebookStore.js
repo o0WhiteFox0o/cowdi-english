@@ -1,177 +1,51 @@
-// Lõi dữ liệu & công thức nhớ của Sổ tay từ (v3.0 + v3.2 + v3.3).
-// Tách thuần JS để dễ unit test độc lập với React.
+// Lõi lưu trữ & hydrate Sổ tay từ phía client (dùng chung công thức v3.2 từ shared/notebook-core.js).
+import {
+  NOTEBOOK_MILESTONES,
+  SEEN_REMEMBER_THRESHOLD,
+  CORRECT_REMEMBER_THRESHOLD,
+  MAY_FORGET_DAYS,
+  TAP_WORD_HISTORY_LIMIT,
+  todayDateStr,
+  normalizeWordKey,
+  monthKeyOf,
+  daysBetween,
+  isWordRemembered,
+  getWordStatus,
+  isWordMayForget,
+  normalizeEntry,
+  recordSeen,
+  recordQuiz,
+  mergeNotebookState,
+  getNextMilestone,
+  crossedMilestone,
+  countMayForgetWords,
+  getNotebookSummary,
+} from '../../../shared/notebook-core.js';
 
-export const NOTEBOOK_MILESTONES = [5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500];
-export const MAY_FORGET_DAYS = 14;
-export const TAP_WORD_HISTORY_LIMIT = 10;
+export {
+  NOTEBOOK_MILESTONES,
+  SEEN_REMEMBER_THRESHOLD,
+  CORRECT_REMEMBER_THRESHOLD,
+  MAY_FORGET_DAYS,
+  TAP_WORD_HISTORY_LIMIT,
+  todayDateStr,
+  normalizeWordKey,
+  monthKeyOf,
+  daysBetween,
+  isWordRemembered,
+  getWordStatus,
+  isWordMayForget,
+  normalizeEntry,
+  recordSeen,
+  recordQuiz,
+  mergeNotebookState,
+  getNextMilestone,
+  crossedMilestone,
+  countMayForgetWords,
+  getNotebookSummary,
+};
+
 export const PARENT_QUESTION_TYPE_KEY = 'cowdi_notebook_parent_qtype';
-
-export function todayDateStr(now = Date.now()) {
-  const d = new Date(now);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-export function normalizeWordKey(word) {
-  return String(word || '').trim().toLowerCase();
-}
-
-export function monthKeyOf(dateStr) {
-  if (!dateStr || typeof dateStr !== 'string') return todayDateStr().slice(0, 7);
-  return dateStr.slice(0, 7);
-}
-
-export function daysBetween(fromDateStr, toDateStr) {
-  if (!fromDateStr || !toDateStr) return 0;
-  const a = new Date(`${fromDateStr.slice(0, 10)}T00:00:00Z`).getTime();
-  const b = new Date(`${toDateStr.slice(0, 10)}T00:00:00Z`).getTime();
-  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
-  return Math.max(0, Math.floor((b - a) / 86400000));
-}
-
-/**
- * Từ được coi là "Đã nhớ" khi trả lời đúng liên tiếp ≥ 2 lần (hoặc đã đánh dấu remembered từ SRS).
- * Khi trả lời sai, correctStreak về 0 và remembered = false.
- */
-export function isWordRemembered(entry) {
-  if (!entry) return false;
-  if (entry.lastResult === 'wrong') return false;
-  return Boolean(entry.remembered || (entry.correctStreak || 0) >= 2);
-}
-
-/**
- * Từ "Có thể quên": đang ở trạng thái Đã nhớ nhưng đã ≥ MAY_FORGET_DAYS ngày chưa ôn lại.
- */
-export function isWordMayForget(entry, today = todayDateStr()) {
-  if (!isWordRemembered(entry)) return false;
-  const refDate = entry.lastQuizAt || entry.addedAt;
-  if (!refDate) return false;
-  return daysBetween(refDate, today) >= MAY_FORGET_DAYS;
-}
-
-/**
- * Công thức v3.2/v3.3: ghi nhận 1 lần dò từ (Đúng / Sai).
- * Trả về { nextState, entry, prevRemembered, nextRemembered, justRemembered }.
- */
-export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true) {
-  const key = normalizeWordKey(word);
-  if (!key) {
-    return { nextState: state, entry: null, prevRemembered: false, nextRemembered: false, justRemembered: false };
-  }
-  const entries = state?.entries || {};
-  const existing = entries[key] || {
-    word: String(word).trim(),
-    meaning: '',
-    pos: '',
-    illustration: '',
-    addedAt: today,
-    correctStreak: 0,
-    correctDays: [],
-    wrongCount: 0,
-    lastQuizAt: null,
-    lastResult: null,
-    remembered: false,
-  };
-
-  const prevRemembered = isWordRemembered(existing);
-  let nextEntry;
-  if (isCorrect) {
-    const nextStreak = (existing.correctStreak || 0) + 1;
-    const prevDays = Array.isArray(existing.correctDays) ? existing.correctDays : [];
-    const nextDays = prevDays.includes(today) ? prevDays : [...prevDays, today];
-    const nextRemembered = prevRemembered || nextStreak >= 2;
-    nextEntry = {
-      ...existing,
-      correctStreak: nextStreak,
-      correctDays: nextDays,
-      lastQuizAt: today,
-      lastResult: 'correct',
-      remembered: nextRemembered,
-    };
-  } else {
-    nextEntry = {
-      ...existing,
-      correctStreak: 0,
-      wrongCount: (existing.wrongCount || 0) + 1,
-      lastQuizAt: today,
-      lastResult: 'wrong',
-      remembered: false,
-    };
-  }
-
-  const nextRemembered = isWordRemembered(nextEntry);
-  const justRemembered = !prevRemembered && nextRemembered;
-  const nextState = {
-    ...state,
-    entries: {
-      ...entries,
-      [key]: nextEntry,
-    },
-  };
-
-  return { nextState, entry: nextEntry, prevRemembered, nextRemembered, justRemembered };
-}
-
-export function getNextMilestone(rememberedCount) {
-  const n = Math.max(0, Number(rememberedCount) || 0);
-  for (const m of NOTEBOOK_MILESTONES) {
-    if (m > n) {
-      return { nextMilestone: m, toMilestone: m - n };
-    }
-  }
-  const next = Math.ceil((n + 1) / 100) * 100;
-  return { nextMilestone: next, toMilestone: next - n };
-}
-
-export function crossedMilestone(prevRememberedCount, nextRememberedCount) {
-  if (nextRememberedCount <= prevRememberedCount) return null;
-  let reached = null;
-  for (const m of NOTEBOOK_MILESTONES) {
-    if (prevRememberedCount < m && nextRememberedCount >= m) {
-      reached = m;
-    }
-  }
-  return reached;
-}
-
-/**
- * Tổng hợp tình trạng sổ cho bìa sổ và sự kiện notebook_enter (mục 4.1 & 4.2).
- */
-export function getNotebookSummary(entriesList, today = todayDateStr()) {
-  const list = Array.isArray(entriesList) ? entriesList : Object.values(entriesList || {});
-  let remembered = 0;
-  let mayForget = 0;
-  let learning = 0;
-
-  for (const e of list) {
-    if (isWordRemembered(e)) {
-      remembered += 1;
-      if (isWordMayForget(e, today)) mayForget += 1;
-    } else {
-      learning += 1;
-    }
-  }
-
-  const { nextMilestone, toMilestone } = getNextMilestone(remembered);
-  let notebookState = 'clean';
-  if (mayForget > 0) {
-    notebookState = 'may_forget';
-  } else if (remembered > 0 && toMilestone <= 5) {
-    notebookState = 'near_milestone';
-  }
-
-  return {
-    total: list.length,
-    remembered,
-    learning,
-    mayForget,
-    nextMilestone,
-    toMilestone,
-    notebookState,
-  };
-}
 
 /**
  * Chọn 1 từ Đã nhớ ngẫu nhiên khi chạm pet trên bìa (P2).
@@ -190,7 +64,6 @@ export function pickTapWord(rememberedEntries, recentWords = [], rng = Math.rand
   let pool = list.filter((e) => !recentSet.has(normalizeWordKey(e.word)));
 
   if (pool.length === 0) {
-    // Tổng số từ Đã nhớ ≤ 10: tránh lặp lại từ ngay liền trước
     const lastKey = windowRecent[windowRecent.length - 1];
     pool = list.filter((e) => normalizeWordKey(e.word) !== lastKey);
     if (pool.length === 0) pool = list;
@@ -204,12 +77,12 @@ export function pickTapWord(rememberedEntries, recentWords = [], rng = Math.rand
 }
 
 /**
- * Gom danh sách từ theo tháng (mới nhất trước).
+ * Gom danh sách từ theo tháng của firstSeenDay (mới nhất trước).
  */
 export function groupEntriesByMonth(entriesList) {
   const groups = new Map();
   for (const e of entriesList) {
-    const mk = monthKeyOf(e.addedAt);
+    const mk = monthKeyOf(e.firstSeenDay || e.addedAt);
     if (!groups.has(mk)) groups.set(mk, []);
     groups.get(mk).push(e);
   }
@@ -218,94 +91,142 @@ export function groupEntriesByMonth(entriesList) {
     .map(([monthKey, items]) => ({ monthKey, items }));
 }
 
-export function getNotebookStorageKey(userId) {
+export function getNotebookCacheKey(userId) {
   return userId ? `cowdi_notebook_v3_${userId}` : 'cowdi_notebook_v3_guest';
 }
 
-export function loadNotebookState(userId, storageBackend) {
+export function loadNotebookCache(userId, storageBackend) {
   const store = storageBackend || (typeof window !== 'undefined' ? window.localStorage : null);
-  if (!store) return { entries: {} };
+  if (!store) return { entries: {}, lastQuiz: null, milestonesReached: [] };
   try {
-    const raw = store.getItem(getNotebookStorageKey(userId));
-    if (!raw) return { entries: {} };
+    const raw = store.getItem(getNotebookCacheKey(userId));
+    if (!raw) return { entries: {}, lastQuiz: null, milestonesReached: [] };
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === 'object' && parsed.entries && typeof parsed.entries === 'object') {
-      return parsed;
+      return {
+        entries: parsed.entries,
+        lastQuiz: parsed.lastQuiz || null,
+        milestonesReached: Array.isArray(parsed.milestonesReached) ? parsed.milestonesReached : [],
+      };
     }
   } catch { /* ignore */ }
-  return { entries: {} };
+  return { entries: {}, lastQuiz: null, milestonesReached: [] };
 }
 
-export function saveNotebookState(userId, state, storageBackend) {
+export function saveNotebookCache(userId, state, storageBackend) {
   const store = storageBackend || (typeof window !== 'undefined' ? window.localStorage : null);
   if (!store) return;
   try {
-    store.setItem(getNotebookStorageKey(userId), JSON.stringify(state));
+    store.setItem(getNotebookCacheKey(userId), JSON.stringify(state));
   } catch { /* ignore */ }
 }
 
 /**
- * Gộp dữ liệu Sổ tay từ với wordProgress, srsData, từ lưu từ web và wordMap của Cowdi.
+ * Tải đủ toàn bộ từ lưu trên web (phân trang, không dừng ở 200).
  */
-export function hydrateNotebookEntries({ storedState, userData, savedWebWords = [], wordMap = {}, today = todayDateStr() }) {
-  const entries = { ...(storedState?.entries || {}) };
+export async function fetchAllSavedWebWords(authFetch, pageSize = 200) {
+  const all = [];
+  let offset = 0;
+  let total = Infinity;
+  let guard = 0;
 
-  const upsert = (rawWord, patch = {}) => {
+  while (offset < total && guard < 100) {
+    guard += 1;
+    const res = await authFetch(`/api/dict/saved?limit=${pageSize}&offset=${offset}`);
+    if (!res.ok) break;
+    const data = await res.json();
+    const items = Array.isArray(data?.items) ? data.items : [];
+    total = Number.isFinite(Number(data?.total)) ? Number(data.total) : offset + items.length;
+    all.push(...items);
+    if (items.length < pageSize) break;
+    offset += items.length;
+  }
+  return all;
+}
+
+/**
+ * Gộp nguồn từ sẵn có (userData.notebook + cache + wordProgress + srsData + savedWebWords)
+ * theo công thức v3.2 (recordSeen khi gặp mới / ngày mới).
+ */
+export function hydrateNotebookState({
+  baseNotebook,
+  cachedNotebook,
+  userData,
+  savedWebWords = [],
+  wordMap = {},
+  today = todayDateStr(),
+}) {
+  let state = mergeNotebookState(cachedNotebook, baseNotebook);
+
+  const upsertSeen = (rawWord, seenDay, meta = {}) => {
     const key = normalizeWordKey(rawWord);
     if (!key) return;
     const dictInfo = wordMap[key] || wordMap[rawWord] || null;
-    const meaning = patch.meaning || entries[key]?.meaning || dictInfo?.meaning || '';
-    if (!meaning) return; // Chỉ đưa vào sổ các từ có nghĩa tiếng Việt rõ ràng
-    const existing = entries[key];
-    entries[key] = {
-      word: existing?.word || dictInfo?.word || String(rawWord).trim(),
-      meaning,
-      pos: existing?.pos || patch.pos || dictInfo?.pos || '',
-      illustration: existing?.illustration || patch.illustration || dictInfo?.illustration || dictInfo?.emoji || '',
-      addedAt: existing?.addedAt || patch.addedAt || today,
-      correctStreak: existing?.correctStreak ?? patch.correctStreak ?? 0,
-      correctDays: existing?.correctDays || patch.correctDays || [],
-      wrongCount: existing?.wrongCount ?? 0,
-      lastQuizAt: existing?.lastQuizAt || patch.lastQuizAt || null,
-      lastResult: existing?.lastResult ?? null,
-      remembered: existing ? Boolean(existing.remembered) : Boolean(patch.remembered),
-    };
+    const meaning = meta.meaning || state.entries?.[key]?.meaning || dictInfo?.meaning || '';
+    if (!meaning) return;
+    const day = (seenDay || today).slice(0, 10);
+
+    if (!state.entries[key]) {
+      const res = recordSeen(state, dictInfo?.word || String(rawWord).trim(), day, {
+        meaning,
+        pos: meta.pos || dictInfo?.pos || '',
+        illustration: meta.illustration || dictInfo?.illustration || '',
+      });
+      state = res.nextState;
+      // Nếu nguồn dữ liệu cũ có encounterTotal > 1 hoặc lookupCount > 1, nâng seenCount tối thiểu nhưng vẫn giữ nguyên nguyên tắc v3.2
+      if (meta.initialSeenCount && meta.initialSeenCount > 1) {
+        const cur = state.entries[key];
+        const boosted = Math.max(cur.seenCount, meta.initialSeenCount);
+        state.entries[key] = {
+          ...cur,
+          seenCount: boosted,
+          status: boosted >= SEEN_REMEMBER_THRESHOLD || cur.correctCount >= CORRECT_REMEMBER_THRESHOLD ? 'remembered' : 'seen',
+        };
+      }
+    } else {
+      // Nếu ngày gặp từ nguồn mới hơn lastSeenDay trong sổ -> +1 seenCount (tối đa 1 lần/ngày)
+      const cur = normalizeEntry(state.entries[key], today);
+      if (day > cur.lastSeenDay) {
+        const res = recordSeen(state, cur.word, day, {
+          meaning,
+          pos: meta.pos || dictInfo?.pos || '',
+          illustration: meta.illustration || dictInfo?.illustration || '',
+        });
+        state = res.nextState;
+      } else if (!cur.meaning && meaning) {
+        state.entries[key] = { ...cur, meaning };
+      }
+    }
   };
 
   // 1. Từ wordProgress (đã học trong bài học)
   for (const [wid, prog] of Object.entries(userData?.wordProgress || {})) {
     if (!prog || typeof prog !== 'object') continue;
-    const addedAt = (prog.lastSeenAt || prog.lastCorrectAt || today).slice(0, 10);
-    const known = (prog.points || 0) >= 4 && !prog.wrongPending;
-    upsert(wid, {
-      addedAt,
-      correctStreak: known ? 2 : (prog.correctTotal || 0) > 0 ? 1 : 0,
-      lastQuizAt: prog.lastCorrectAt ? prog.lastCorrectAt.slice(0, 10) : null,
-      remembered: known,
+    const day = (prog.lastSeenAt || prog.lastCorrectAt || today).slice(0, 10);
+    upsertSeen(wid, day, {
+      initialSeenCount: Math.min(SEEN_REMEMBER_THRESHOLD, Math.max(1, Number(prog.encounterTotal || 1))),
     });
   }
 
   // 2. Từ srsData
   for (const [word, card] of Object.entries(userData?.srsData || {})) {
     if (!card || typeof card !== 'object') continue;
-    const known = (card.repetitions || 0) >= 3 && (card.interval || 0) >= 7;
-    upsert(word, {
-      addedAt: (card.lastReview || today).slice(0, 10),
-      correctStreak: known ? 2 : Math.min(1, card.repetitions || 0),
-      lastQuizAt: card.lastReview ? card.lastReview.slice(0, 10) : null,
-      remembered: known,
+    const day = (card.lastReview || today).slice(0, 10);
+    upsertSeen(word, day, {
+      initialSeenCount: (card.repetitions || 0) >= 3 && (card.interval || 0) >= 7 ? SEEN_REMEMBER_THRESHOLD : 1,
     });
   }
 
-  // 3. Từ lưu trên web (Cowdi Dict extension)
+  // 3. Từ lưu trên web (Cowdi Dict extension — đã phân trang đủ)
   for (const item of savedWebWords || []) {
     if (!item?.word) continue;
-    upsert(item.word, {
-      meaning: item.meaning || item.meaningVi || '',
+    const day = (item.updatedAt || item.savedAt || item.createdAt || today).slice(0, 10);
+    upsertSeen(item.word, day, {
+      meaning: item.meaningVi || item.meaning || '',
       pos: item.pos || '',
-      addedAt: (item.createdAt || item.savedAt || today).slice(0, 10),
+      initialSeenCount: Math.min(SEEN_REMEMBER_THRESHOLD, Math.max(1, Number(item.lookupCount || 1))),
     });
   }
 
-  return { entries };
+  return state;
 }

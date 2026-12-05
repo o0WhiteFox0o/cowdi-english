@@ -1,4 +1,4 @@
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState, Suspense, lazy } from 'react';
 import BookShell from './components/layout/BookShell';
 import ErrorBoundary from './components/layout/ErrorBoundary';
@@ -28,7 +28,6 @@ const ShopPage            = lazy(() => import('./pages/ShopPage'));
 const LeaderboardPage     = lazy(() => import('./pages/LeaderboardPage'));
 const MiniGamePage        = lazy(() => import('./pages/MiniGamePage'));
 const AccountPage         = lazy(() => import('./pages/AccountPage'));
-const ReviewPage          = lazy(() => import('./pages/ReviewPage'));
 const NotebookPage        = lazy(() => import('./features/notebook/NotebookPage'));
 const DuelPage            = lazy(() => import('./pages/DuelPage'));
 const StudentRankingPage  = lazy(() => import('./pages/StudentRankingPage'));
@@ -44,6 +43,11 @@ const FriendPetPage       = lazy(() => import('./pages/FriendPetPage'));
 const TypingPage          = lazy(() => import('./pages/TypingPage'));
 const PrivacyPage         = lazy(() => import('./pages/PrivacyPage'));
 const PlacementTest       = lazy(() => import('./features/placement/PlacementTest'));
+
+function ReviewRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={`/notebook${search}`} replace />;
+}
 
 function PageFallback() {
   return (
@@ -119,7 +123,7 @@ export default function App() {
             <Route path="/lessons/:id" element={<LessonDetailPage />} />
             <Route path="/vocabulary" element={<VocabularyPage />} />
             <Route path="/practice" element={<PracticePage />} />
-            <Route path="/review" element={<ReviewPage />} />
+            <Route path="/review" element={<ReviewRedirect />} />
             <Route path="/notebook" element={<NotebookPage />} />
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/pet" element={<PetPage />} />

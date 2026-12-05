@@ -51,7 +51,6 @@ const DESKTOP_MORE_ITEMS = [
   { to: '/overview',        icon: 'ui_overview', label: 'Sổ tay cá nhân', color: '#4EA8E8' },
   { to: '/progress',        icon: 'ui_progress', label: 'Tiến trình học', color: '#5ECFC0' },
   { to: '/student-ranking', icon: 'ui_ranking',  label: 'Bảng xếp hạng',  color: '#F6D365' },
-  { to: '/review',          icon: 'brain',       label: 'Ôn nhanh SRS',   color: '#7DBE4B' },
   { to: '/account',         icon: 'ui_account',  label: 'Tài khoản',      color: '#8A99AA' },
 ];
 
@@ -71,7 +70,6 @@ const buildMobileMenus = (activePath) => {
       { icon: 'ui_duel',  label: 'Đấu trường Pet',  path: '/duel' },
       { icon: 'res_coin', label: 'Mini Games',      path: '/mini-games' },
       { icon: 'PET',      label: 'Đánh máy',        path: '/typing' },
-      { icon: 'brain',    label: 'Ôn nhanh',        path: '/review' },
     ],
     pet: [
       { icon: 'PET',           label: 'Pet của tôi', path: '/pet' },

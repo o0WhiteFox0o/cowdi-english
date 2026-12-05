@@ -27,6 +27,7 @@ import {
   claimServerReward,
 } from '../utils/lesson-grader.js';
 import { filterLockedStarterCowdi, protectServerGrantedPets } from '../utils/invite-claims.js';
+import { mergeNotebookState } from '../../shared/notebook-core.js';
 
 const router = express.Router();
 const requirePvp = requireFeature('pvp');
@@ -136,7 +137,7 @@ router.get('/progress', requireAuth, async (req, res) => {
               srs_data, checkpoint_scores, skill_xp,
               daily_journal, learner_group, active_path,
               lesson_scores, placement, lesson_mix_log, last_mix,
-              recent_intros, lesson_stars, lesson_star_paid, updated_at
+              recent_intros, lesson_stars, lesson_star_paid, notebook, updated_at
        FROM user_progress WHERE user_id = ?`,
       [req.user.id]
     );
@@ -188,6 +189,7 @@ router.get('/progress', requireAuth, async (req, res) => {
       recentIntros:     parseJSON(row.recent_intros, []),
       lessonStars:      parseJSON(row.lesson_stars, {}),
       lessonStarPaid:   parseJSON(row.lesson_star_paid, {}),
+      notebook:         parseJSON(row.notebook, { entries: {}, lastQuiz: null, milestonesReached: [] }),
       updatedAt:        row.updated_at,
     });
   } catch (err) {
@@ -398,7 +400,7 @@ router.put('/progress', requireAuth, async (req, res) => {
     'srsData','checkpointScores','dailyJournal',
     'learnerGroup','activePath','lessonScores','placement',
     'lessonMixLog','lastMix','recentIntros','lessonStars','lessonStarPaid',
-    'timezone','lastAccuracy','lastMilkEarned'
+    'notebook','timezone','lastAccuracy','lastMilkEarned'
   ];
   for (const key of Object.keys(d)) {
     if (!allowed.includes(key)) delete d[key];
@@ -410,7 +412,7 @@ router.put('/progress', requireAuth, async (req, res) => {
   try {
     // Đọc giá trị hiện có trong DB để gộp lesson_scores theo MAX, word_progress theo mergeProgress, phát hiện bài mới lần đầu (BR-01) và tránh client cũ ghi đè null
     const [[existing]] = await pool.execute(
-      'SELECT total_xp, learner_group, active_path, lesson_scores, placement, completed_lessons, word_progress, lesson_mix_log, last_mix, recent_intros, lesson_stars, lesson_star_paid FROM user_progress WHERE user_id = ?',
+      'SELECT total_xp, learner_group, active_path, lesson_scores, placement, completed_lessons, word_progress, lesson_mix_log, last_mix, recent_intros, lesson_stars, lesson_star_paid, notebook FROM user_progress WHERE user_id = ?',
       [req.user.id]
     );
     const walletBefore = await getWallet(req.user.id);
@@ -469,6 +471,11 @@ router.put('/progress', requireAuth, async (req, res) => {
       ? mergeStarMap(existingLessonStarPaid, d.lessonStarPaid)
       : existingLessonStarPaid;
 
+    const existingNotebook = parseJSON(existing?.notebook, { entries: {}, lastQuiz: null, milestonesReached: [] });
+    const mergedNotebook = 'notebook' in d && d.notebook && typeof d.notebook === 'object'
+      ? mergeNotebookState(existingNotebook, d.notebook)
+      : existingNotebook;
+
     const nextLearnerGroup = 'learnerGroup' in d
       ? sanitizeLearnerGroup(d.learnerGroup)
       : (existing?.learner_group || null);
@@ -509,6 +516,7 @@ router.put('/progress', requireAuth, async (req, res) => {
       JSON.stringify(mergedRecentIntros),
       JSON.stringify(mergedLessonStars),
       JSON.stringify(mergedLessonStarPaid),
+      JSON.stringify(mergedNotebook),
     ];
 
     await pool.execute(
@@ -518,8 +526,8 @@ router.put('/progress', requireAuth, async (req, res) => {
           completed_lessons, word_status, word_progress, active_days, achievements,
           daily_tasks, daily_date, srs_data, checkpoint_scores, skill_xp,
           daily_journal, learner_group, active_path, lesson_scores, placement,
-          lesson_mix_log, last_mix, recent_intros, lesson_stars, lesson_star_paid)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          lesson_mix_log, last_mix, recent_intros, lesson_stars, lesson_star_paid, notebook)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON DUPLICATE KEY UPDATE
          streak            = VALUES(streak),
          last_active_date  = VALUES(last_active_date),
@@ -546,6 +554,7 @@ router.put('/progress', requireAuth, async (req, res) => {
          recent_intros     = VALUES(recent_intros),
          lesson_stars      = VALUES(lesson_stars),
          lesson_star_paid  = VALUES(lesson_star_paid),
+         notebook          = VALUES(notebook),
          updated_at        = CURRENT_TIMESTAMP`,
       params
     );

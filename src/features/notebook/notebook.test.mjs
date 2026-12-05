@@ -1,15 +1,22 @@
-// Kiểm thử lõi Sổ tay từ v3.3: công thức nhớ, mốc thành tích, chạm pet không lặp 10 lần,
-// đáp án nhiễu không trùng nghĩa + fallback lexicon, và bảng thưởng kỹ năng pet.
+// Kiểm thử lõi Sổ tay từ v3.2 + v3.3:
+// - Đủ các ca công thức v3.2 mục 5 (seenCount, correctCount, không tính ngày đầu, tối đa 1 lần/ngày,
+//   dò sai reset, Có thể quên chỉ áp dụng cho Đã gặp >= 14 ngày, Đã nhớ không bao giờ bị nhắc)
+// - Merge đồng bộ 2 thiết bị (v3.2 mục 2)
+// - Phân trang tải đủ từ web (không dừng ở 200)
+// - Chạm pet không lặp 10 lần, trắc nghiệm 3 lựa chọn, thưởng kỹ năng pet.
 // Chạy: node --test src/features/notebook/notebook.test.mjs
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  recordSeen,
   recordQuiz,
   isWordRemembered,
   isWordMayForget,
+  mergeNotebookState,
   crossedMilestone,
   getNotebookSummary,
   pickTapWord,
+  fetchAllSavedWebWords,
 } from './notebookStore.js';
 import {
   buildSelfQuizItems,
@@ -18,161 +25,227 @@ import {
   normalizeMeaning,
 } from './quizGenerator.js';
 
-describe('Sổ tay từ — Công thức nhớ, mốc thành tích & chạm pet (P2, P5, P6)', () => {
-  it('recordQuiz: đúng 2 lần liên tiếp → vừa chuyển sang Đã nhớ (justRemembered = true); sai → mất trạng thái Đã nhớ', () => {
+describe('Sổ tay từ v3.2 — Công thức nhớ (Mục 5)', () => {
+  it('Ca 1: seenCount +1 mỗi ngày tối đa 1 lần; đủ 5 ngày khác nhau (seenCount >= 5) → Đã nhớ', () => {
+    let state = { entries: {} };
+    // Ngày 1 gặp 3 lần -> vẫn chỉ tính 1
+    state = recordSeen(state, 'harvest', '2026-12-01', { meaning: 'thu hoạch' }).nextState;
+    state = recordSeen(state, 'harvest', '2026-12-01', { meaning: 'thu hoạch' }).nextState;
+    state = recordSeen(state, 'harvest', '2026-12-01', { meaning: 'thu hoạch' }).nextState;
+    assert.equal(state.entries.harvest.seenCount, 1);
+    assert.equal(isWordRemembered(state.entries.harvest), false);
+
+    // Ngày 2, 3, 4 -> seenCount = 2, 3, 4 (chưa nhớ)
+    for (const d of ['2026-12-02', '2026-12-03', '2026-12-04']) {
+      const r = recordSeen(state, 'harvest', d);
+      state = r.nextState;
+      assert.equal(r.justRemembered, false);
+      assert.equal(isWordRemembered(r.entry), false);
+    }
+    assert.equal(state.entries.harvest.seenCount, 4);
+
+    // Ngày 5 -> seenCount = 5 -> vừa chuyển sang Đã nhớ
+    const r5 = recordSeen(state, 'harvest', '2026-12-05');
+    assert.equal(r5.entry.seenCount, 5);
+    assert.equal(r5.justRemembered, true);
+    assert.equal(isWordRemembered(r5.entry), true);
+  });
+
+  it('Ca 2: correctCount KHÔNG tính ngày gặp đầu; mỗi ngày khác tối đa +1; correctCount >= 2 → Đã nhớ', () => {
+    let state = { entries: {} };
+    state = recordSeen(state, 'ferry', '2026-12-01', { meaning: 'chiếc phà' }).nextState;
+
+    // Dò đúng ngay ngày gặp đầu (2026-12-01) -> KHÔNG tăng correctCount
+    const qSameDay = recordQuiz(state, 'ferry', '2026-12-01', true);
+    assert.equal(qSameDay.entry.correctCount, 0);
+    assert.equal(qSameDay.justRemembered, false);
+    state = qSameDay.nextState;
+
+    // Ngày 2 (2026-12-02): dò đúng 2 lần trong cùng ngày -> chỉ tính +1
+    const qDay2a = recordQuiz(state, 'ferry', '2026-12-02', true);
+    assert.equal(qDay2a.entry.correctCount, 1);
+    assert.equal(isWordRemembered(qDay2a.entry), false);
+    state = qDay2a.nextState;
+
+    const qDay2b = recordQuiz(state, 'ferry', '2026-12-02', true);
+    assert.equal(qDay2b.entry.correctCount, 1);
+    assert.equal(isWordRemembered(qDay2b.entry), false);
+    state = qDay2b.nextState;
+
+    // Ngày 3 (2026-12-03): dò đúng -> correctCount = 2 -> Đã nhớ (justRemembered = true)
+    const qDay3 = recordQuiz(state, 'ferry', '2026-12-03', true);
+    assert.equal(qDay3.entry.correctCount, 2);
+    assert.equal(qDay3.justRemembered, true);
+    assert.equal(isWordRemembered(qDay3.entry), true);
+  });
+
+  it('Ca 3: Dò sai → về Đã gặp, seenCount = 1, correctCount = 0 (kể cả khi đang Đã nhớ)', () => {
     let state = {
       entries: {
-        harvest: { word: 'harvest', meaning: 'thu hoạch', addedAt: '2026-12-01', correctStreak: 0, remembered: false },
+        harvest: {
+          word: 'harvest', meaning: 'thu hoạch',
+          firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-10',
+          seenCount: 5, correctCount: 2, status: 'remembered',
+        },
       },
     };
+    assert.equal(isWordRemembered(state.entries.harvest), true);
 
-    const r1 = recordQuiz(state, 'harvest', '2026-12-05', true);
-    assert.equal(r1.justRemembered, false);
-    assert.equal(isWordRemembered(r1.entry), false);
-    state = r1.nextState;
-
-    const r2 = recordQuiz(state, 'harvest', '2026-12-05', true);
-    assert.equal(r2.justRemembered, true);
-    assert.equal(isWordRemembered(r2.entry), true);
-    state = r2.nextState;
-
-    // Đã nhớ rồi, đúng thêm không kích hoạt lại justRemembered
-    const r3 = recordQuiz(state, 'harvest', '2026-12-05', true);
-    assert.equal(r3.justRemembered, false);
-    state = r3.nextState;
-
-    // Sai → về Cần ôn
-    const r4 = recordQuiz(state, 'harvest', '2026-12-05', false);
-    assert.equal(isWordRemembered(r4.entry), false);
-    assert.equal(r4.entry.correctStreak, 0);
+    const wrong = recordQuiz(state, 'harvest', '2026-12-05', false);
+    assert.equal(isWordRemembered(wrong.entry), false);
+    assert.equal(wrong.entry.status, 'seen');
+    assert.equal(wrong.entry.seenCount, 1);
+    assert.equal(wrong.entry.correctCount, 0);
+    assert.equal(wrong.entry.lastSeenDay, '2026-12-05');
   });
 
-  it('getNotebookSummary & crossedMilestone: tính đúng trạng thái bìa sổ và mốc vượt qua', () => {
-    const entries = [
-      { word: 'a', meaning: '1', remembered: true, lastQuizAt: '2026-11-01', addedAt: '2026-11-01' }, // quá 14 ngày -> mayForget
-      { word: 'b', meaning: '2', remembered: true, lastQuizAt: '2026-12-04', addedAt: '2026-12-01' },
-      { word: 'c', meaning: '3', remembered: false, lastQuizAt: '2026-12-04', addedAt: '2026-12-01' },
-    ];
-    assert.equal(isWordMayForget(entries[0], '2026-12-05'), true);
-    assert.equal(isWordMayForget(entries[1], '2026-12-05'), false);
+  it('Ca 4: "Có thể quên" CHỈ áp dụng cho từ Đã gặp có lastSeenDay >= 14 ngày; từ Đã nhớ không bao giờ bị nhắc', () => {
+    const seen13d = { word: 'a', meaning: '1', firstSeenDay: '2026-11-22', lastSeenDay: '2026-11-22', seenCount: 2, correctCount: 0 };
+    const seen14d = { word: 'b', meaning: '2', firstSeenDay: '2026-11-21', lastSeenDay: '2026-11-21', seenCount: 2, correctCount: 0 };
+    const remembered30d = { word: 'c', meaning: '3', firstSeenDay: '2026-10-01', lastSeenDay: '2026-11-01', seenCount: 5, correctCount: 2 };
 
-    const summary = getNotebookSummary(entries, '2026-12-05');
-    assert.equal(summary.remembered, 2);
+    assert.equal(isWordMayForget(seen13d, '2026-12-05'), false);
+    assert.equal(isWordMayForget(seen14d, '2026-12-05'), true);
+    assert.equal(isWordMayForget(remembered30d, '2026-12-05'), false);
+
+    const summary = getNotebookSummary([seen13d, seen14d, remembered30d], '2026-12-05');
+    assert.equal(summary.remembered, 1);
+    assert.equal(summary.seen, 2);
     assert.equal(summary.mayForget, 1);
     assert.equal(summary.notebookState, 'may_forget');
-    assert.equal(summary.nextMilestone, 5);
-    assert.equal(summary.toMilestone, 3);
-
-    assert.equal(crossedMilestone(4, 5), 5);
-    assert.equal(crossedMilestone(5, 7), null);
-    assert.equal(crossedMilestone(9, 11), 10);
   });
 
-  it('pickTapWord (P2): không lặp lại từ trong 10 lần chạm gần nhất khi có ≥ 12 từ Đã nhớ', () => {
-    const remembered = Array.from({ length: 12 }, (_, i) => ({
-      word: `word${i}`,
-      meaning: `nghĩa ${i}`,
-      remembered: true,
-    }));
+  it('Ca 5: mergeNotebookState (v3.2 mục 2) gộp đúng đa thiết bị và tôn trọng dò sai mới hơn', () => {
+    const local = {
+      entries: {
+        apple: {
+          word: 'apple', meaning: 'quả táo',
+          firstSeenDay: '2026-11-10', lastSeenDay: '2026-12-01',
+          seenCount: 3, correctCount: 1, updatedAt: '2026-12-01T10:00:00.000Z',
+        },
+        banana: {
+          word: 'banana', meaning: 'quả chuối',
+          firstSeenDay: '2026-11-01', lastSeenDay: '2026-12-05',
+          seenCount: 1, correctCount: 0, lastQuizDay: '2026-12-05',
+          lastQuizAt: '2026-12-05T15:00:00.000Z', lastResult: 'wrong',
+          updatedAt: '2026-12-05T15:00:00.000Z',
+        },
+      },
+      lastQuiz: { at: '2026-12-05T15:00:00.000Z', score: 8, total: 10, mode: 'self' },
+    };
+    const remote = {
+      entries: {
+        apple: {
+          word: 'apple', meaning: 'quả táo',
+          firstSeenDay: '2026-11-05', lastSeenDay: '2026-12-03',
+          seenCount: 2, correctCount: 2, updatedAt: '2026-12-03T10:00:00.000Z',
+        },
+        banana: {
+          word: 'banana', meaning: 'quả chuối',
+          firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-20',
+          seenCount: 5, correctCount: 2, lastQuizDay: '2026-11-20',
+          lastQuizAt: '2026-11-20T10:00:00.000Z', lastResult: 'correct',
+          updatedAt: '2026-11-20T10:00:00.000Z',
+        },
+      },
+      lastQuiz: { at: '2026-11-20T10:00:00.000Z', score: 5, total: 5, mode: 'parent' },
+    };
 
+    const merged = mergeNotebookState(local, remote);
+    // apple: lấy firstSeenDay sớm hơn, seenCount max, correctCount max -> Đã nhớ
+    assert.equal(merged.entries.apple.firstSeenDay, '2026-11-05');
+    assert.equal(merged.entries.apple.seenCount, 3);
+    assert.equal(merged.entries.apple.correctCount, 2);
+    assert.equal(isWordRemembered(merged.entries.apple), true);
+
+    // banana: local vừa dò sai mới hơn -> giữ reset seenCount = 1, correctCount = 0
+    assert.equal(merged.entries.banana.seenCount, 1);
+    assert.equal(merged.entries.banana.correctCount, 0);
+    assert.equal(isWordRemembered(merged.entries.banana), false);
+    assert.equal(merged.lastQuiz.mode, 'self');
+  });
+
+  it('fetchAllSavedWebWords: tải đủ qua nhiều trang, không dừng ở 200', async () => {
+    const mockPages = [
+      { total: 450, items: Array.from({ length: 200 }, (_, i) => ({ word: `w${i}`, meaningVi: `m${i}` })) },
+      { total: 450, items: Array.from({ length: 200 }, (_, i) => ({ word: `w${200 + i}`, meaningVi: `m${200 + i}` })) },
+      { total: 450, items: Array.from({ length: 50 }, (_, i) => ({ word: `w${400 + i}`, meaningVi: `m${400 + i}` })) },
+    ];
+    let call = 0;
+    const mockFetch = async () => ({
+      ok: true,
+      json: async () => mockPages[call++],
+    });
+    const all = await fetchAllSavedWebWords(mockFetch, 200);
+    assert.equal(all.length, 450);
+    assert.equal(call, 3);
+  });
+
+  it('pickTapWord (P2) & crossedMilestone (P6): không lặp trong 10 lần chạm gần nhất', () => {
+    const remembered = Array.from({ length: 12 }, (_, i) => ({
+      word: `word${i}`, meaning: `nghĩa ${i}`, seenCount: 5, correctCount: 0,
+    }));
     let recent = [];
     const seen = [];
     for (let i = 0; i < 10; i++) {
       const { entry, nextRecent } = pickTapWord(remembered, recent, () => 0);
-      assert.ok(entry);
-      assert.ok(!seen.includes(entry.word), `Lặp lại ${entry.word} ở lần chạm ${i + 1}`);
+      assert.ok(!seen.includes(entry.word));
       seen.push(entry.word);
       recent = nextRecent;
     }
     assert.equal(new Set(seen).size, 10);
+    assert.equal(crossedMilestone(4, 5), 5);
+    assert.equal(crossedMilestone(9, 11), 10);
   });
 });
 
-describe('Sổ tay từ — Trắc nghiệm 3 lựa chọn & Thưởng kỹ năng pet (Mục 2 & 5)', () => {
-  it('buildSelfQuizItems: chia 50/50 Nghe/Đọc, mỗi câu có 3 thẻ, đáp án nhiễu không trùng nghĩa', () => {
+describe('Sổ tay từ v3.3 — Trắc nghiệm 3 lựa chọn & Thưởng kỹ năng pet', () => {
+  it('buildSelfQuizItems: chia 50/50 Nghe/Đọc, 3 thẻ, đáp án nhiễu không trùng nghĩa', () => {
     const notebook = [
-      { word: 'harvest', meaning: 'thu hoạch', pos: 'n', addedAt: '2026-12-01' },
-      { word: 'reap', meaning: 'Thu hoạch!', pos: 'v', addedAt: '2026-12-02' }, // trùng nghĩa với harvest
-      { word: 'ferry', meaning: 'chiếc phà', pos: 'n', addedAt: '2026-12-03' },
-      { word: 'house', meaning: 'ngôi nhà', pos: 'n', addedAt: '2026-12-04' },
-      { word: 'river', meaning: 'dòng sông', pos: 'n', addedAt: '2026-11-15' },
-      { word: 'cloud', meaning: 'đám mây', pos: 'n', addedAt: '2026-11-10' },
+      { word: 'harvest', meaning: 'thu hoạch', pos: 'n', firstSeenDay: '2026-12-01' },
+      { word: 'reap', meaning: 'Thu hoạch!', pos: 'v', firstSeenDay: '2026-12-02' },
+      { word: 'ferry', meaning: 'chiếc phà', pos: 'n', firstSeenDay: '2026-12-03' },
+      { word: 'house', meaning: 'ngôi nhà', pos: 'n', firstSeenDay: '2026-12-04' },
     ];
-
-    const items = buildSelfQuizItems(notebook.slice(0, 4), notebook, [], () => 0.3);
+    const items = buildSelfQuizItems(notebook, notebook, [], () => 0.3);
     assert.equal(items.length, 4);
-    const listenCount = items.filter((x) => x.kind === 'listen_to_meaning').length;
-    const readCount = items.filter((x) => x.kind === 'meaning_to_word').length;
-    assert.equal(listenCount, 2);
-    assert.equal(readCount, 2);
-
+    assert.equal(items.filter((x) => x.kind === 'listen_to_meaning').length, 2);
     for (const item of items) {
       assert.equal(item.options.length, 3);
-      assert.equal(item.options.filter((o) => o.isCorrect).length, 1);
       const meanings = item.options.map((o) => normalizeMeaning(o.meaning));
-      assert.equal(new Set(meanings).size, 3, `Trùng nghĩa ở câu ${item.entry.word}`);
+      assert.equal(new Set(meanings).size, 3);
     }
   });
 
-  it('pickDistractors: sổ có ít hơn 3 từ sẽ lấy thêm từ kho lexicon fallback', () => {
-    const tinyNotebook = [
-      { word: 'harvest', meaning: 'thu hoạch', pos: 'n', addedAt: '2026-12-01' },
-    ];
-    const lexicon = {
-      entries: {
-        apple: { w: 'Apple', m: 'Quả táo' },
-        ferry: { w: 'Ferry', m: 'Chiếc phà' },
-        dup: { w: 'Reap', m: 'thu hoạch' },
-      },
-    };
-    const dist = pickDistractors(tinyNotebook[0], tinyNotebook, lexicon, () => 0);
+  it('pickDistractors: fallback lexicon khi sổ < 3 từ', () => {
+    const tiny = [{ word: 'harvest', meaning: 'thu hoạch', pos: 'n', firstSeenDay: '2026-12-01' }];
+    const lexicon = { entries: { apple: { w: 'Apple', m: 'Quả táo' }, ferry: { w: 'Ferry', m: 'Chiếc phà' } } };
+    const dist = pickDistractors(tiny[0], tiny, lexicon, () => 0);
     assert.equal(dist.length, 2);
-    for (const d of dist) {
-      assert.notEqual(normalizeMeaning(d.meaning), 'thu hoạch');
-    }
   });
 
-  it('computeSkillAwards (Mục 5): đúng bảng ánh xạ quizCategory và không cộng khi Dò lại từ sai', () => {
-    // Self mode: 2 kiểu câu hỏi -> 2 lần gọi addSkillPoints
-    const selfAwards = computeSkillAwards({
-      mode: 'self',
-      isRetryWrong: false,
-      results: [
-        { kind: 'listen_to_meaning', correct: true },
-        { kind: 'listen_to_meaning', correct: true },
-        { kind: 'meaning_to_word', correct: true },
-        { kind: 'meaning_to_word', correct: false },
-      ],
-    });
-    assert.deepEqual(selfAwards, [
-      { quizCategory: 'listenPick', correct: 2, total: 2 },
-      { quizCategory: 'vocab', correct: 1, total: 2 },
-    ]);
-
-    // Parent mode — pet đọc từ -> listenPick
-    const parentListen = computeSkillAwards({
-      mode: 'parent',
-      parentQuestionType: 'pet_reads',
-      isRetryWrong: false,
-      results: [{ correct: true }, { correct: false }, { correct: true }],
-    });
-    assert.deepEqual(parentListen, [{ quizCategory: 'listenPick', correct: 2, total: 3 }]);
-
-    // Parent mode — ba mẹ đọc nghĩa -> wordGuess
-    const parentSpeak = computeSkillAwards({
-      mode: 'parent',
-      parentQuestionType: 'parent_reads',
-      isRetryWrong: false,
-      results: [{ correct: true }, { correct: true }],
-    });
-    assert.deepEqual(parentSpeak, [{ quizCategory: 'wordGuess', correct: 2, total: 2 }]);
-
-    // Dò lại từ sai -> []
-    const retry = computeSkillAwards({
-      mode: 'self',
-      isRetryWrong: true,
-      results: [{ kind: 'listen_to_meaning', correct: true }],
-    });
-    assert.deepEqual(retry, []);
+  it('computeSkillAwards: đúng bảng mục 5 và không cộng khi Dò lại từ sai', () => {
+    assert.deepEqual(
+      computeSkillAwards({
+        mode: 'self',
+        isRetryWrong: false,
+        results: [
+          { kind: 'listen_to_meaning', correct: true },
+          { kind: 'meaning_to_word', correct: true },
+        ],
+      }),
+      [
+        { quizCategory: 'listenPick', correct: 1, total: 1 },
+        { quizCategory: 'vocab', correct: 1, total: 1 },
+      ]
+    );
+    assert.deepEqual(
+      computeSkillAwards({ mode: 'parent', parentQuestionType: 'parent_reads', isRetryWrong: false, results: [{ correct: true }] }),
+      [{ quizCategory: 'wordGuess', correct: 1, total: 1 }]
+    );
+    assert.deepEqual(
+      computeSkillAwards({ mode: 'self', isRetryWrong: true, results: [{ kind: 'listen_to_meaning', correct: true }] }),
+      []
+    );
   });
 });

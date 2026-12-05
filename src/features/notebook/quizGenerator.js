@@ -54,7 +54,7 @@ export function normalizeLexiconPool(lexicon) {
  */
 export function pickDistractors(targetEntry, allNotebookEntries = [], lexiconPool = [], rng = Math.random) {
   const targetKey = normalizeWordKey(targetEntry.word);
-  const targetMonth = monthKeyOf(targetEntry.addedAt);
+  const targetMonth = monthKeyOf(targetEntry.firstSeenDay || targetEntry.addedAt);
   const targetPos = (targetEntry.pos || '').toLowerCase();
 
   const usedWords = new Set([targetKey]);
@@ -89,9 +89,9 @@ export function pickDistractors(targetEntry, allNotebookEntries = [], lexiconPoo
 
   const others = allNotebookEntries.filter((e) => normalizeWordKey(e.word) !== targetKey);
   const sameMonthSamePos = targetPos
-    ? others.filter((e) => monthKeyOf(e.addedAt) === targetMonth && (e.pos || '').toLowerCase() === targetPos)
+    ? others.filter((e) => monthKeyOf(e.firstSeenDay || e.addedAt) === targetMonth && (e.pos || '').toLowerCase() === targetPos)
     : [];
-  const sameMonth = others.filter((e) => monthKeyOf(e.addedAt) === targetMonth);
+  const sameMonth = others.filter((e) => monthKeyOf(e.firstSeenDay || e.addedAt) === targetMonth);
   const samePos = targetPos
     ? others.filter((e) => (e.pos || '').toLowerCase() === targetPos)
     : [];

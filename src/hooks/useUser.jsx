@@ -12,6 +12,7 @@ import {
   migrateLegacyKnown,
 } from '../features/vocab/wordProgress';
 import { useAuth } from './useAuth';
+import { mergeNotebookState } from '../../shared/notebook-core.js';
 
 const STORAGE_KEY_PREFIX = 'cowdi_english_data';
 const SYNC_DIRTY_KEY = 'cowdi_sync_dirty';
@@ -70,6 +71,7 @@ const DEFAULT_DATA = {
   completedLessons: [],
   wordStatus: {},
   wordProgress: {},
+  notebook: { entries: {}, lastQuiz: null, milestonesReached: [] },
   lessonMixLog: [],
   lastMix: {},
   recentIntros: [],
@@ -324,6 +326,7 @@ function mergeProgress(local, remote, { dirty = false } = {}) {
   const merged = { ...DEFAULT_DATA, ...cleaned };
   merged.wordStatus = mergedWordStatus;
   merged.wordProgress = mergeProgressMap(local.wordProgress || {}, remote.wordProgress || {});
+  merged.notebook = mergeNotebookState(local.notebook, remote.notebook);
   // Gộp lessonMixLog (Screen System P1: dedup theo lessonId+at, giữ 30 bản gần nhất) & lastMix
   const mixMap = new Map();
   for (const item of [...(local.lessonMixLog || []), ...(remote.lessonMixLog || [])]) {
@@ -1211,9 +1214,18 @@ export function UserProvider({ children }) {
     });
   }, []);
 
+  const updateNotebook = useCallback((nextOrUpdater) => {
+    updateUserData((prev) => {
+      const current = prev.notebook || { entries: {}, lastQuiz: null, milestonesReached: [] };
+      const nextNotebook = typeof nextOrUpdater === 'function' ? nextOrUpdater(current) : nextOrUpdater;
+      return { ...prev, notebook: nextNotebook };
+    });
+  }, [updateUserData]);
+
   const value = {
     userData,
     setUserData: updateUserData,
+    updateNotebook,
     addXP,
     spendXP,
     syncWallet,
