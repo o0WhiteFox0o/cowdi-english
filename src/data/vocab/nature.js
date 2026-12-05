@@ -2096,7 +2096,7 @@ export const NATURE_TOPIC = {
           examples: [
             {"en":"Polar bears live in the Arctic.","vi":"Gấu trắng sống ở Bắc Cực.","context":"Địa lý"},
             {"en":"The Arctic is melting faster than before.","vi":"Bắc Cực đang tan nhanh hơn trước.","context":"Môi trường"},
-            {"en":"Arctic winters are long and dark.","vi":"Mùa đông ở Bắc Cực dài và tối.","context":"Khí hậu"}
+            {"en":"Winters in the Arctic are long and dark.","vi":"Mùa đông ở Bắc Cực dài và tối.","context":"Khí hậu"}
           ]
         },
         {
