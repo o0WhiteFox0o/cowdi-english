@@ -7,20 +7,20 @@
 <!-- COUNTS:START -->
 | Mã | Chức năng | Tên | Số commit | Cập nhật gần nhất |
 |---|---|---|---|---|
-| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 44 | 2026-12-03 |
+| `FT-01` | [PLATFORM](CHG-PLATFORM.md) | Nền tảng, giao diện chung & tài khoản | 46 | 2026-12-05 |
 | `FT-02` | [PATH](CHG-PATH.md) | Lộ trình học, 3 nhóm người học & kiểm tra đầu vào | 11 | 2026-11-28 |
-| `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 33 | 2026-12-03 |
+| `FT-03` | [LESSON](CHG-LESSON.md) | Bài học, nội dung & ôn tập | 34 | 2026-12-05 |
 | `FT-04` | [QUESTION](CHG-QUESTION.md) | Chất lượng ngân hàng câu hỏi | 5 | 2026-11-26 |
 | `FT-05` | [SCREEN](CHG-SCREEN.md) | Hệ thống Màn học (màn T/F, trộn 6 màn) | 22 | 2026-11-28 |
 | `FT-06` | [STORY](CHG-STORY.md) | Kịch bản dẫn nhập & cốt truyện | 10 | 2026-12-03 |
-| `FT-07` | [FLASHCARD](CHG-FLASHCARD.md) | Flashcard & từ vựng | 2 | 2026-11-26 |
-| `FT-08` | [PET](CHG-PET.md) | Pet: bộ sưu tập, hình ảnh, chuyển động, Pet Director | 47 | 2026-11-26 |
+| `FT-07` | [FLASHCARD](CHG-FLASHCARD.md) | Flashcard & từ vựng | 20 | 2026-12-05 |
+| `FT-08` | [PET](CHG-PET.md) | Pet: bộ sưu tập, hình ảnh, chuyển động, Pet Director | 49 | 2026-12-05 |
 | `FT-09` | [ECONOMY](CHG-ECONOMY.md) | Kinh tế: ví Sữa/Gem/Đá, cửa hàng, streak, đồ trang trí | 37 | 2026-11-28 |
-| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 26 | 2026-11-30 |
+| `FT-10` | [ARENA](CHG-ARENA.md) | Đấu trường & Duel | 27 | 2026-12-04 |
 | `FT-11` | [GACHA](CHG-GACHA.md) | Gacha & quay pet | 5 | 2026-11-30 |
 | `FT-12` | [FRIENDS](CHG-FRIENDS.md) | Bạn bè, mời bạn & chia sẻ | 19 | 2026-11-29 |
 | `FT-13` | [ART](CHG-ART.md) | Mỹ thuật, icon & ảnh minh hoạ | 9 | 2026-11-28 |
-| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 30 | 2026-12-03 |
+| `FT-14` | [OPS](CHG-OPS.md) | Build, cơ sở dữ liệu, deploy & PWA | 31 | 2026-12-03 |
 | `FT-15` | [DOCS](CHG-DOCS.md) | Tài liệu & quản trị dự án | 31 | 2026-11-30 |
 <!-- COUNTS:END -->
 
@@ -30,10 +30,29 @@
 
 | Tài liệu | Sửa nội dung gần nhất | Người | Commit | Số lần sửa |
 |---|---|---|---|---|
-| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 33 |
-| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-12-03 | Sonny | `f2ec843` fix(audio): pick a Vietnamese voice explicitly, skip vi when the device has none | 39 |
+| [00-general/GLO-GENERAL.md](../../00-general/GLO-GENERAL.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 4 |
+| [00-general/REG-DOCUMENTS.md](../../00-general/REG-DOCUMENTS.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 34 |
+| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 6 |
+| [01-project-management/LOG-PROGRESS.md](../LOG-PROGRESS.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 40 |
+| [01-project-management/PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md](../PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [02-requirements/PROC-ARENA-CHALLENGE-BOARD-v1.0.md](../../02-requirements/PROC-ARENA-CHALLENGE-BOARD-v1.0.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md](../../02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 2 |
+| [02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md](../../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 2 |
+| [02-requirements/README.md](../../02-requirements/README.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 5 |
+| [02-requirements/RTM-COWDI.md](../../02-requirements/RTM-COWDI.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 18 |
+| [02-requirements/RULE-ARENA-PET-v1.0.md](../../02-requirements/RULE-ARENA-PET-v1.0.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [02-requirements/SRS-ARENA-PVP-RULES-v1.0.md](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 3 |
+| [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 6 |
+| [05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md](../../05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 2 |
+| [05-implementation/safe-release/PROMPT-ARENA-MINIGAME-FRIEND-COPY-v1.1.md](../../05-implementation/safe-release/PROMPT-ARENA-MINIGAME-FRIEND-COPY-v1.1.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [05-implementation/safe-release/PROMPT-ECONOMY-QUARTER-POINTS-v1.1.md](../../05-implementation/safe-release/PROMPT-ECONOMY-QUARTER-POINTS-v1.1.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [05-implementation/safe-release/PROMPT-OPS-PRIVACY-PDPL-v1.1.md](../../05-implementation/safe-release/PROMPT-OPS-PRIVACY-PDPL-v1.1.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [05-implementation/safe-release/PROMPT-PLATFORM-STAFF-GATE-v1.1.md](../../05-implementation/safe-release/PROMPT-PLATFORM-STAFF-GATE-v1.1.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 2 |
+| [05-implementation/safe-release/README.md](../../05-implementation/safe-release/README.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [05-implementation/safe-release/STD-OPS-SAFE-RELEASE-SECURITY-v1.2.md](../../05-implementation/safe-release/STD-OPS-SAFE-RELEASE-SECURITY-v1.2.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [07-deployment-operations/GDE-AAPANEL-FIREWALL-NGINX-WAF-v1.0.md](../../07-deployment-operations/GDE-AAPANEL-FIREWALL-NGINX-WAF-v1.0.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 1 |
+| [TASK.md](../../../TASK.md) | 2026-12-04 | Trần Trọng Phúc | `377ddf6` feat(arena,safe-release): Arena Challenge Board 3 opponents, Elemental Boss, Fri | 83 |
 | [05-implementation/audio/specs/AUDIO-DESIGN-BIBLE.md](../../05-implementation/audio/specs/AUDIO-DESIGN-BIBLE.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
-| [05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md](../../05-implementation/audio/specs/GEMINI-SAFE-RELEASE-STAFF-GATE.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
 | [05-implementation/audio/specs/GEMINI-SFX-INTEGRATION.md](../../05-implementation/audio/specs/GEMINI-SFX-INTEGRATION.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
 | [05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md](../../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO-ADDENDUM-v1.1.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
 | [05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md](../../05-implementation/audio/specs/GEMINI-VOICE-HOWLER-KOKORO.md) | 2026-12-03 | Sonny | `5addc4a` feat(audio): unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | 1 |
@@ -44,16 +63,12 @@
 | [04-design/README.md](../../04-design/README.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 12 |
 | [04-design/SDD-COWDI-DICT-v1.0.md](../../04-design/SDD-COWDI-DICT-v1.0.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 1 |
 | [05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md](../../05-implementation/GDE-COWDI-DICT-PUBLISH-v1.0.md) | 2026-12-01 | Sonny | `e549d97` feat(dict): add Cowdi Dict MV3 extension, saved words sync API & review deck | 1 |
-| [00-general/REG-FEATURES.md](../../00-general/REG-FEATURES.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 5 |
 | [04-design/economy-v2/SDD-GACHA-v2.1.md](../../04-design/economy-v2/SDD-GACHA-v2.1.md) | 2026-11-30 | Trần Trọng Phúc | `1bbfc0c` feat(gacha): bao hiem (Gioi han luot 60, Su thi+ moi 10) va quay 10 | 4 |
 | [04-design/ERD-COWDI-v3.1.md](../../04-design/ERD-COWDI-v3.1.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
 | [04-design/SDD-STORY-S2-INTRO-v2.0.md](../../04-design/SDD-STORY-S2-INTRO-v2.0.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
 | [04-design/WRD-COWDI-v1.0.md](../../04-design/WRD-COWDI-v1.0.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 3 |
 | [05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md](../../05-implementation/PROMPT-OPS-ERD-V3-UPGRADE-v1.0.md) | 2026-11-30 | Sonny | `a13528f` docs(ops): ERD v3.1 thay v2.2 — 12 chức năng × 4 bản, đăng ký tài liệu & rủi ro | 1 |
 | [05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md](../../05-implementation/screen-system/PROMPT-STORY-VOICE-NPC-v1.0.md) | 2026-11-30 | Sonny | `d52e72e` docs(story): cập nhật chuẩn giọng văn Mùa 2 v1.1, kịch bản v2.0, ERD v2.2 và sổ  | 1 |
-| [de-xuat-ghep-tran-va-san-boss-v1.md](../../de-xuat-ghep-tran-va-san-boss-v1.md) | 2026-11-30 | Trần Trọng Phúc | `aa2f6b7` fix(arena): handle realtime room leave/away/forfeit sync + add Boss & Arena desi | 2 |
-| [DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md](../../DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md) | 2026-11-30 | Trần Trọng Phúc | `aa2f6b7` fix(arena): handle realtime room leave/away/forfeit sync + add Boss & Arena desi | 2 |
-| [TASK.md](../../../TASK.md) | 2026-11-30 | Trần Trọng Phúc | `1bbfc0c` feat(gacha): bao hiem (Gioi han luot 60, Su thi+ moi 10) va quay 10 | 82 |
 | [00-general/GDE-DOCS-MANAGEMENT-v1.0.md](../../00-general/GDE-DOCS-MANAGEMENT-v1.0.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 1 |
 | [00-general/GDE-ONBOARDING-NEW-MEMBER.md](../../00-general/GDE-ONBOARDING-NEW-MEMBER.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
 | [00-general/README.md](../../00-general/README.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 2 |
@@ -61,8 +76,6 @@
 | [01-project-management/PROMPT-ANTIGRAVITY-DAU-TRUONG-P0.md](../PROMPT-ANTIGRAVITY-DAU-TRUONG-P0.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
 | [01-project-management/PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md](../PROMPT-ANTIGRAVITY-DAU-TRUONG-SOCKETIO.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
 | [01-project-management/PROMPT-ANTIGRAVITY-SUA-LOI-KET-NOI-DAU-TRUONG.md](../PROMPT-ANTIGRAVITY-SUA-LOI-KET-NOI-DAU-TRUONG.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
-| [02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md](../../02-requirements/PROC-ARENA-MATCHMAKING-v1.1.md) | 2026-11-29 | Trần Trọng Phúc | `59359fc` docs(realtime): step 7 record D25, update PROC-ARENA-MATCHMAKING & complete TASK | 1 |
-| [02-requirements/SRS-FRIENDS-v1.1.md](../../02-requirements/SRS-FRIENDS-v1.1.md) | 2026-11-29 | Sonny | `c7db254` feat(friends): reusable personal invite codes and server-side starter pet choice | 5 |
 | [04-design/economy-v2/DANH-GIA-DAU-TRUONG-TONG-THE-v1.md](../../04-design/economy-v2/DANH-GIA-DAU-TRUONG-TONG-THE-v1.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
 | [04-design/economy-v2/de-xuat-ghep-tran-va-san-boss-v1.md](../../04-design/economy-v2/de-xuat-ghep-tran-va-san-boss-v1.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
 | [04-design/economy-v2/DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md](../../04-design/economy-v2/DUYET-THIET-KE-BOSS-VA-LUAT-DAU-TRUONG-v1.md) | 2026-11-29 | Trần Trọng Phúc | `68cb2ef` feat(arena): socket.io buoc 1-5 + hotfix ket noi | 1 |
@@ -74,14 +87,10 @@
 | [README.md](../../README.md) | 2026-11-29 | Sonny | `c1b2be3` docs(docs): add GDE-DOCS-MANAGEMENT v1.0 guide for new project managers | 16 |
 | [00-general/DOCP-COWDI-v2.0.md](../../00-general/DOCP-COWDI-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
 | [00-general/GLO-ABBREVIATIONS.md](../../00-general/GLO-ABBREVIATIONS.md) | 2026-11-28 | Sonny | `9280e97` upload document | 1 |
-| [00-general/GLO-GENERAL.md](../../00-general/GLO-GENERAL.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [01-project-management/PROC-ECONOMY-V2-ROLLOUT.md](../PROC-ECONOMY-V2-ROLLOUT.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [01-project-management/PROMPT-ECONOMY-V2-CLAUDE-CODE.md](../PROMPT-ECONOMY-V2-CLAUDE-CODE.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [01-project-management/README.md](../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 5 |
 | [01-project-management/SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md](../SPMP-UPGRADE-CONTENT-LEARNING-GROUPS-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
-| [02-requirements/README.md](../../02-requirements/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 4 |
-| [02-requirements/RTM-COWDI.md](../../02-requirements/RTM-COWDI.md) | 2026-11-28 | Sonny | `9280e97` upload document | 17 |
-| [02-requirements/SRS-ARENA-PVP-RULES-v1.0.md](../../02-requirements/SRS-ARENA-PVP-RULES-v1.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [03-architecture/README.md](../../03-architecture/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md](../../04-design/economy-v2/PROMPT-ECONOMY-ELEMENT-BALANCE-SIM-v2.0.md) | 2026-11-28 | Sonny | `9280e97` upload document | 2 |
 | [04-design/economy-v2/README.md](../../04-design/economy-v2/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
@@ -140,7 +149,6 @@
 | [09-references/README.md](../../09-references/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [templates/README.md](../../templates/README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 3 |
 | [README.md](../../../README.md) | 2026-11-28 | Sonny | `9280e97` upload document | 20 |
-| [02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md](../../02-requirements/PROC-ARENA-PVP-WORKFLOW-v1.0.md) | 2026-11-27 | Trần Trọng Phúc | `6160ec6` feat(arena): implement PvP matchmaking, live friend room, 1:2 rewards, docs and  | 1 |
 | [05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md](../../05-implementation/GDE-SYSTEM-AUDIT-BUGS-v1.0.md) | 2026-11-27 | Trần Trọng Phúc | `067cc7e` docs(audit): add logic & infinite sync loop debugging section to GDE-SYSTEM-AUDI | 2 |
 | [05-implementation/REG-PRACTICE-CARD-ARTWORK.md](../../05-implementation/REG-PRACTICE-CARD-ARTWORK.md) | 2026-11-27 | Trần Trọng Phúc | `b1cc934` chore(docs,ux): update IEEE doc register, TASK journal, card artworks, unit icon | 1 |
 | [05-implementation/content/CHK-LESSON-REVIEW.md](../../05-implementation/content/CHK-LESSON-REVIEW.md) | 2026-11-26 | Sonny | `4a95c4c` docs: sync README, RTM, LOG-PROGRESS, REG-DOCUMENTS and content QA guides with m | 2 |
@@ -205,10 +213,35 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **331** · Từ **2026-03-13** đến **2026-12-03** · Người đóng góp: Sonny (220), Trần Trọng Phúc (89), Larry Ng (22)
+> Số commit: **356** · Từ **2026-03-13** đến **2026-12-05** · Người đóng góp: Sonny (234), Trần Trọng Phúc (90), Larry Ng (22), Claude (10)
 
 | Ngày | Người | Chức năng | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|---|
+| 2026-12-05 | Sonny | [PET](CHG-PET.md) | Nội dung | update 26 pet lines per Sonny review (keep reviewed: false) | `cc8cb83` |
+| 2026-12-05 | Sonny | [PLATFORM](CHG-PLATFORM.md) | — | NoteBook | `a465b97` |
+| 2026-12-05 | Claude | [LESSON](CHG-LESSON.md) | Sửa lỗi | keep adult-rated words out of the fallback lexicon (quiz distractors), still resolvable for saved words | `a97527d` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | love.js — Jealous meaning covers both ghen tị and ghen tuông (E12) | `816c4d7` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite public-places.js examples (459), Bar/Pub adult lines per E18; DONE_FILES=[] — all 13 vocab files now checked | `9e113d0` |
+| 2026-12-05 | Sonny | [PET](CHG-PET.md) | — | Sổ tay từ (v3.0 + v3.2 + Addendum v3.3 — Ôn cùng pet) | `8014445` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite numbers.js examples per STD-HUMAN-VOICE (462 examples), fix meanings Score, Interval, Few | `addea1b` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite countries.js examples per STD-HUMAN-VOICE E15 (453 examples, capital-city template cut 44→8), fix meanings North Korea, Chinese, Iceland | `b8c35d4` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | nature.js — keep proper noun Arctic mid-sentence (V2) | `1db8c76` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite nature.js examples per STD-HUMAN-VOICE (465 examples), fix meanings Solar, Lunar | `486b9ee` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite animals.js examples per STD-HUMAN-VOICE (462 examples), fix meanings Heron, Cub, Trout | `259574f` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite love.js examples per STD-HUMAN-VOICE E1-E18 (456 examples), fix 5 meanings (Widower, Honey, Baby, Flirty, Soulmates) | `1422db8` |
+| 2026-12-05 | Claude | [FLASHCARD](CHG-FLASHCARD.md) | Kiểm thử | fix R4 shared-meaning false positive, mark S18/S19/S22 todo, add batch-2 files to DONE_FILES | `5111d68` |
+| 2026-12-05 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | — | # GEMINI-VOCAB-CONTENT-RATING v1.0: Gắn nhãn độ tuổi cho từ vựng | `57922b6` |
+| 2026-12-05 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Kiểm thử | adopt canonical story-human-voice.test.js with DONE_FILES=['human.js','sports.js','eating.js'] | `8ecb5d2` |
+| 2026-12-05 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | Batch 2 — redo holidays.js & transportation.js + rewrite drinking.js & house.js (E1-E17, V1-V2 = 0) | `38649f7` |
+| 2026-12-04 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | Batch 1 — rewrite holidays.js, transportation.js, eating.js (1,377 examples, E1-E14, V1-V2 = 0) | `cbd73ec` |
+| 2026-12-04 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | E13-E14 naturalness & logic pass across human.js and sports.js | `e0f0d92` |
+| 2026-12-04 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite all 465 examples in sports.js per STD-HUMAN-VOICE E1-E12 (V1-V2 = 0) | `a8b4df5` |
+| 2026-12-04 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | apply E12 polysemy audit & Sonny's 5 fixes to human.js | `cbacb4e` |
+| 2026-12-04 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | revise all 507 examples in human.js for E8-E10 (everyday speech, exact translation, consistent pronouns) | `1b2abe3` |
+| 2026-12-04 | Sonny | [FLASHCARD](CHG-FLASHCARD.md) | Nội dung | rewrite all 507 examples in human.js per STD-HUMAN-VOICE E1-E7 (V1-V2 = 0) | `49fb29d` |
+| 2026-12-04 | Sonny | [PLATFORM](CHG-PLATFORM.md) | Bảo trì | add UI Apple Feel & Human Voice standards, lint baseline, and tests | `d6a520b` |
+| 2026-12-04 | Trần Trọng Phúc | [ARENA](CHG-ARENA.md) | Tính năng | Arena Challenge Board 3 opponents, Elemental Boss, Friend Copy & security hardening | `377ddf6` |
+| 2026-12-03 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip with Vietnamese voice fix (+verify-deploy.mjs) | `2310dbc` |
 | 2026-12-03 | Sonny | [STORY](CHG-STORY.md) | Sửa lỗi | pick a Vietnamese voice explicitly, skip vi when the device has none (V4/F2); hide StageIntro vi speaker; fix npm test glob | `f2ec843` |
 | 2026-12-03 | Sonny | [OPS](CHG-OPS.md) | Sửa lỗi | ship scripts/verify-deploy.mjs in deploy.zip and run it from site root | `1b7514d` |
 | 2026-12-03 | Sonny | [OPS](CHG-OPS.md) | Bảo trì | rebuild dist-prod & deploy.zip with unified speak() (PR-A0 + PR-A2a) | `d52e12c` |

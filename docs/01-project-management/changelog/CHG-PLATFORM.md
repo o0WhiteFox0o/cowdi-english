@@ -24,10 +24,12 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **44** · Từ **2026-03-13** đến **2026-12-03** · Người đóng góp: Sonny (28), Trần Trọng Phúc (11), Larry Ng (5)
+> Số commit: **46** · Từ **2026-03-13** đến **2026-12-05** · Người đóng góp: Sonny (30), Trần Trọng Phúc (11), Larry Ng (5)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-05 | Sonny | — | NoteBook | `a465b97` |
+| 2026-12-04 | Sonny | Bảo trì | add UI Apple Feel & Human Voice standards, lint baseline, and tests | `d6a520b` |
 | 2026-12-03 | Sonny | Tính năng | unify speech into speak() (PR-A0 + PR-A2a, voice package WS-12) | `5addc4a` |
 | 2026-12-01 | Sonny | Tính năng | add Cowdi Dict MV3 extension, saved words sync API & review deck | `e549d97` |
 | 2026-11-29 | Trần Trọng Phúc | Kiểm thử | step 6 Socket.IO functional tests and 300-socket load test | `a6ba3a1` |

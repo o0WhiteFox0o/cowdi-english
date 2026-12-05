@@ -23,10 +23,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **26** · Từ **2026-04-20** đến **2026-11-30** · Người đóng góp: Trần Trọng Phúc (19), Sonny (7)
+> Số commit: **27** · Từ **2026-04-20** đến **2026-12-04** · Người đóng góp: Trần Trọng Phúc (20), Sonny (7)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-04 | Trần Trọng Phúc | Tính năng | Arena Challenge Board 3 opponents, Elemental Boss, Friend Copy & security hardening | `377ddf6` |
 | 2026-11-30 | Trần Trọng Phúc | Sửa lỗi | handle realtime room leave/away/forfeit sync + add Boss & Arena design review docs | `aa2f6b7` |
 | 2026-11-29 | Trần Trọng Phúc | Sửa lỗi | auto-ensure arena_matches.client_request_id schema on startup and match start | `4609e2d` |
 | 2026-11-29 | Trần Trọng Phúc | Tính năng | socket.io buoc 1-5 + hotfix ket noi | `68cb2ef` |

@@ -5,7 +5,7 @@
 | Loại tài liệu | REG — Sổ đăng ký (tài liệu sống) · ISO/IEC/IEEE 15289 |
 | Chức năng | `FT-15 DOCS` |
 | Chủ sở hữu | Sonny (PO) |
-| Cập nhật gần nhất | 2026-12-04 · Trần Trọng Phúc + Antigravity — bổ sung `PROC-ARENA-CHALLENGE-BOARD-v1.0.md`, `PROMPT-ARENA-CHALLENGE-BOARD-BOSS-v1.0.md`, `RULE-ARENA-PET-v1.0.md` & gộp gói Âm thanh `WS-12` từ `origin/main` |
+| Cập nhật gần nhất | 2026-12-05 · Sonny + Antigravity — đăng ký `RN-v2.2-2026-12-05.md`, `CHECKLIST-PHAN-HE-2026-12-05.md`, các spec Sổ tay từ hiện hành (`v3.0`, `v3.2-ADDENDUM`, `v3.3-PET`) và đánh dấu **Đã thay thế** cho `v1.0`, `v2.0`, `v3.1-ADDENDUM` |
 | Quy tắc | [DOCP-COWDI-v2.0](DOCP-COWDI-v2.0.md) |
 
 > - Mỗi file tài liệu = 1 dòng. Tạo / đổi tên / đổi phiên bản / đổi trạng thái → **sửa dòng tương ứng trong cùng commit**.
@@ -37,6 +37,7 @@
 | Loại | Tài liệu | File | Chức năng | Ver | Trạng thái | Tên cũ |
 |---|---|---|---|---|---|---|
 | LOG | **Bảng điều khiển tiến độ toàn dự án** (workstream, quyết định chờ, rủi ro, nhật ký mốc) | [LOG-PROGRESS.md](../01-project-management/LOG-PROGRESS.md) | COWDI | sống | Approved | — |
+| CHK | **Checklist kiểm kê các phân hệ Cowdi English (chốt 05/12/2026)** | [CHECKLIST-PHAN-HE-2026-12-05.md](../01-project-management/CHECKLIST-PHAN-HE-2026-12-05.md) | COWDI | 2026-12-05 | Approved | (mới 2026-12-05) |
 | CHG | **Nhật ký thay đổi theo ngày toàn dự án** + tài liệu sửa gần nhất (tự động) | [changelog/CHG-INDEX.md](../01-project-management/changelog/CHG-INDEX.md) | DOCS | sống | Approved | (mới 2026-11-28) |
 | CHG | Nhật ký thay đổi từng chức năng (15 file `CHG-<MÃ>.md`) | [changelog/](../01-project-management/changelog/CHG-INDEX.md) | từng FT | sống | Approved | (mới 2026-11-28) |
 | TASK | **Checklist Kinh tế v2 GĐ0–GĐ9 + quyết định đã chốt `D1–D17`** | [TASK.md](../../TASK.md) | ECONOMY, ARENA, GACHA | sống | Approved (GĐ0–4 xong, GĐ5–6 gần xong) | — |
@@ -184,6 +185,7 @@
 | GDE | **Sổ tay deploy production aaPanel + MySQL 5.6+** (rollback, sự cố) | [GDE-DEPLOY-PRODUCTION-v1.0.md](../07-deployment-operations/GDE-DEPLOY-PRODUCTION-v1.0.md) | OPS | 1.0 | Approved | — |
 | GDE | Deploy Push Notification & Background Sync | [GDE-DEPLOY-PUSH-v1.0.md](../07-deployment-operations/GDE-DEPLOY-PUSH-v1.0.md) | OPS | 1.0 | Approved | DEPLOY-PUSH.md |
 | RN | Ghi chú phát hành v2.1 (Kinh tế v2 GĐ1–3 + Pet Motion) | [RN-v2.1-2026-11-24.md](../07-deployment-operations/RN-v2.1-2026-11-24.md) | ECONOMY, PET | 2.1 | Approved | — |
+| RN | **Ghi chú phát hành v2.2 (Sổ tay từ v3.0/v3.2/v3.3 + 13 file từ vựng + Nhãn độ tuổi)** | [RN-v2.2-2026-12-05.md](../07-deployment-operations/RN-v2.2-2026-12-05.md) | VOCAB, PET, OPS | 2.2 | Approved | (mới 2026-12-05) |
 
 ## 08 — Báo cáo
 
@@ -212,3 +214,5 @@
 | Kinh tế & Chiến đấu v2.0 | [obsolete/SDD-ECONOMY-BATTLE-v2.0.md](../_archive/obsolete/SDD-ECONOMY-BATTLE-v2.0.md) | Obsolete | Thay bằng v2.1 |
 | Bản nháp hướng dẫn Kinh tế v2 (trước v2.1, thiếu mục 0.5) | [obsolete/SDD-ECONOMY-BATTLE-v2.0-DRAFT.md](../_archive/obsolete/SDD-ECONOMY-BATTLE-v2.0-DRAFT.md) | Obsolete | Tên cũ `04-design/ECONOMY-BATTLE-V2-IMPLEMENTATION.md` |
 | 5 PDF trùng (`* - Copy.pdf`) | [duplicates/](../_archive/duplicates/) | Obsolete | Có thể xoá khi dọn repo |
+| Spec Sổ tay từ (hiện hành): `GEMINI-SO-TAY-TU-v3.0`, `GEMINI-SO-TAY-TU-v3.2-ADDENDUM`, `GEMINI-SO-TAY-TU-v3.3-PET` | *(tài liệu nguồn bên ngoài Project)* | Approved | Bộ 3 spec chính thức dùng để triển khai Sổ tay từ (đợt 2026-12-05) |
+| Spec Sổ tay từ cũ: `GEMINI-ON-NHANH-NHAT-KY-v1.0`, `GEMINI-TU-CUA-BAN-v2.0`, `GEMINI-SO-TAY-TU-v3.1-ADDENDUM` | *(tài liệu cũ trong Project)* | **Đã thay thế** | Thay thế bởi `v3.0` + `v3.2-ADDENDUM` + `v3.3-PET` |

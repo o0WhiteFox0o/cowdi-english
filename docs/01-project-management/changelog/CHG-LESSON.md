@@ -22,10 +22,11 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **33** · Từ **2026-03-17** đến **2026-12-03** · Người đóng góp: Sonny (33)
+> Số commit: **34** · Từ **2026-03-17** đến **2026-12-05** · Người đóng góp: Sonny (33), Claude (1)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-05 | Claude | Sửa lỗi | keep adult-rated words out of the fallback lexicon (quiz distractors), still resolvable for saved words | `a97527d` |
 | 2026-12-03 | Sonny | Sửa lỗi | lock boss/quiz items per attempt & upgrade S1-S2 story to STD-STORY-VOICE v2.0 | `19ef939` |
 | 2026-11-26 | Sonny | Sửa lỗi | eliminate all 70 Q-LEN and 89 Q-POS warnings across 54 v2 lessons (Q5 wave 2) | `8c74ea8` |
 | 2026-11-26 | Sonny | Sửa lỗi | resolve all 29 hard question quality errors across lessons and QUIZ_BANK (Q5 wave 1) | `51bca1f` |

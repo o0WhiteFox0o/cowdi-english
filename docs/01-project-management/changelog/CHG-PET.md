@@ -22,10 +22,12 @@
 
 <!-- AUTO:START -->
 > Sinh tự động bởi `npm run docs:changelog` — **không sửa tay trong khối này**.
-> Số commit: **47** · Từ **2026-03-14** đến **2026-11-26** · Người đóng góp: Sonny (30), Larry Ng (16), Trần Trọng Phúc (1)
+> Số commit: **49** · Từ **2026-03-14** đến **2026-12-05** · Người đóng góp: Sonny (32), Larry Ng (16), Trần Trọng Phúc (1)
 
 | Ngày | Người | Loại | Nội dung (theo commit) | Commit |
 |---|---|---|---|---|
+| 2026-12-05 | Sonny | Nội dung | update 26 pet lines per Sonny review (keep reviewed: false) | `cc8cb83` |
+| 2026-12-05 | Sonny | — | Sổ tay từ (v3.0 + v3.2 + Addendum v3.3 — Ôn cùng pet) | `8014445` |
 | 2026-11-26 | Sonny | Tài liệu | sync SDD v1.1.1, TASK-PET-DIRECTOR, LOG-PROGRESS, REG-DOCUMENTS, RTM and TASK.md | `4648d29` |
 | 2026-11-26 | Sonny | Sửa lỗi | balance centered card layouts and span lesson step footer full-width | `5278843` |
 | 2026-11-26 | Sonny | Sửa lỗi | move PetStage into V2 companion layout beside lesson content and remove redundant speak banner | `ae761cb` |
