@@ -204,6 +204,7 @@ describe('PetDirector — ưu tiên, cooldown, giờ yên, biến & chống lặ
     const sample = {
       petName: 'Cowdi', word: 'thanks', meaning: 'cảm ơn', lessonTitle: 'Xin chào',
       streak: 5, lessonsToday: 2, score: 9, total: 10, daysAway: 3,
+      mayForget: 4, remembered: 50, nextMilestone: 50, toMilestone: 3, by: 'self',
     };
     const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => String(sample[k] ?? `{${k}}`));
     for (const l of ALL_PET_LINES) {
@@ -213,5 +214,46 @@ describe('PetDirector — ưu tiên, cooldown, giờ yên, biến & chống lặ
         assert.ok(!text.toLowerCase().includes(b), `${l.id} chứa từ cấm "${b}"`);
       }
     }
+  });
+
+  it('Sổ tay từ (v3.3): lúc 21:30 vẫn nói notebook_*, milestone chạy skill_level_up, word_remembered ≤ 1.2s', () => {
+    const lateTs = new Date('2026-12-05T21:30:00').getTime();
+    const { director, advance } = makeDirector({ now: lateTs });
+    const nbCtx = { ...LESSON_CTX, screen: 'notebook' };
+
+    const enter = director.dispatch('notebook_enter', { notebookState: 'may_forget', mayForget: 3 }, nbCtx);
+    assert.equal(enter.tier, 3);
+    assert.ok(enter.speech?.vi.includes('3'));
+
+    // Chạm pet liên tiếp không bị chặn bởi global gap 20s
+    advance(500);
+    const tap1 = director.dispatch('notebook_tap_word', { word: 'harvest', meaning: 'thu hoạch' }, nbCtx);
+    assert.equal(tap1.tier, 3);
+    assert.ok(tap1.speech?.vi.includes('harvest'));
+
+    advance(500);
+    const tap2 = director.dispatch('notebook_tap_word', { word: 'ferry', meaning: 'chiếc phà' }, nbCtx);
+    assert.equal(tap2.tier, 3);
+    assert.ok(tap2.speech?.vi.includes('ferry'));
+
+    // Từ vừa thành Đã nhớ: ăn mừng ngắn ≤ 1200ms
+    advance(500);
+    const rem = director.dispatch('word_remembered', { word: 'harvest' }, nbCtx);
+    assert.equal(rem.tier, 3);
+    assert.ok(rem.speech?.ttlMs <= 1200);
+    assert.ok(rem.speech?.vi.includes('harvest'));
+
+    // Vượt mốc: rig chạy skill_level_up
+    advance(500);
+    const mile = director.dispatch('notebook_milestone', { remembered: 25 }, nbCtx);
+    assert.equal(mile.tier, 3);
+    assert.equal(mile.rigEvent, 'skill_level_up');
+    assert.ok(mile.speech?.vi.includes('25'));
+
+    // Màn kết quả: phân biệt parent và self
+    advance(500);
+    const doneParent = director.dispatch('notebook_done', { score: 8, total: 10, by: 'parent' }, nbCtx);
+    assert.equal(doneParent.tier, 3);
+    assert.ok(doneParent.speech?.id.includes('parent'));
   });
 });

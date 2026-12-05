@@ -33,6 +33,7 @@ const TAB_GROUPS = [
   ]},
   { label: 'Học & Luyện', items: [
     { to: '/practice',      icon: 'target',        label: 'Ôn tập & Bài tập', color: '#EA5A5A' },
+    { to: '/notebook',      icon: 'ui_library',    label: 'Sổ tay từ',        color: '#58A700' },
     { to: '/vocabulary',    icon: 'map',           label: 'Từ vựng',         color: '#F4A83A' },
     { to: '/duel',          icon: 'ui_duel',       label: 'Đấu trường Pet',  color: '#EA5A5A' },
     { to: '/mini-games',    icon: 'res_coin',      label: 'Mini Games',      color: '#F48FB1' },
@@ -61,6 +62,7 @@ const buildMobileMenus = (activePath) => {
     learn: [
       { icon: 'road',       label: 'Lộ trình học',    path: '/' },
       { icon: 'target',     label: 'Ôn tập & Bài tập', path: '/practice' },
+      { icon: 'ui_library', label: 'Sổ tay từ',        path: '/notebook' },
       { icon: 'map',        label: 'Từ vựng',         path: '/vocabulary' },
       { icon: 'ui_library', label: 'Thư viện bài',    path: '/lessons' },
       { icon: 'medal',      label: 'Luyện thi',       path: `/?tab=${examTab}` },

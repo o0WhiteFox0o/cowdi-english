@@ -227,18 +227,21 @@ export function PetDirectorProvider({ children }) {
     return decision;
   }, [getActiveEntry, emitToSlot, startLipSync]);
 
-  const speakText = useCallback((text) => {
+  const speakText = useCallback((text, opts = {}) => {
     const entry = getActiveEntry();
     const avatar = entry?.primaryRef?.current;
-    speakEnglishText(text, {
+    return speakEnglishText(text, {
+      rate: opts.rate ?? 0.85,
       onStart: () => {
         clearTimeout(lipSyncTimerRef.current);
         avatar?.emit?.('pet_speak_start');
         avatar?.setVoiceLevel?.(0.7);
+        opts.onStart?.();
       },
       onEnd: () => {
         avatar?.setVoiceLevel?.(0);
         avatar?.emit?.('pet_speak_end');
+        opts.onEnd?.();
       },
     });
   }, [getActiveEntry]);
