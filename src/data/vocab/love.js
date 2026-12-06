@@ -1148,7 +1148,7 @@ export const LOVE_TOPIC = {
           word: "Cheat",
           rating: "adult",
           phonetic: "/tʃiːt/",
-          meaning: "Phản bội",
+          meaning: "Ngoại tình / Phản bội",
           example: "He cheated.",
           illustration: "😢"
         ,
@@ -1293,7 +1293,7 @@ export const LOVE_TOPIC = {
           word: "Desire",
           rating: "adult",
           phonetic: "/dɪˈzaɪər/",
-          meaning: "Khao khát",
+          meaning: "Ham muốn",
           example: "Heart's desire.",
           illustration: "🔥"
         ,
