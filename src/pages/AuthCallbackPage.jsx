@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useSEO } from '../hooks/useSEO';
 import { SEO_CONFIGS } from '../data/seo-config';
+import { consumeCardReturnTo } from '../features/card/pendingCardWords';
 
 const API = import.meta.env.VITE_API_URL || '';
 
@@ -82,6 +83,11 @@ export default function AuthCallbackPage() {
       if (pendingFriendAdd && /^[A-Z0-9]{8}$/i.test(pendingFriendAdd)) {
         localStorage.removeItem('cowdi_pending_friend_add');
         navigate(`/friends?add=${pendingFriendAdd.toUpperCase()}`, { replace: true });
+        return;
+      }
+      const cardReturnTo = consumeCardReturnTo();
+      if (cardReturnTo) {
+        navigate(cardReturnTo, { replace: true });
         return;
       }
       navigate('/account', { replace: true });

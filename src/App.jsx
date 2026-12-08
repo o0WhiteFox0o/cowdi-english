@@ -37,6 +37,7 @@ const PetMotionPage       = lazy(() => import('./admin/pet-motion/PetMotionPage'
 const AdminScreensPage    = lazy(() => import('./admin/screens/AdminScreensPage'));
 const NpcCastPage         = lazy(() => import('./admin/npc/NpcCastPage'));
 const InvitePage          = lazy(() => import('./pages/InvitePage'));
+const WordCardPage        = lazy(() => import('./features/card/WordCardPage'));
 const GachaPage           = lazy(() => import('./features/gacha/GachaPage'));
 const FriendsPage         = lazy(() => import('./pages/FriendsPage'));
 const FriendPetPage       = lazy(() => import('./pages/FriendPetPage'));
@@ -146,6 +147,7 @@ export default function App() {
             <Route path="/auth-callback" element={<AuthCallbackPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/i/:code" element={<InvitePage />} />
+            <Route path="/w/:key" element={<WordCardPage />} />
             <Route path="*" element={<LearningPathPage />} />
           </Routes>
         </Suspense>

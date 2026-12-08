@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "prebuild": "node scripts/build-lesson-ids.mjs && node scripts/validate-lessons.mjs && node scripts/validate-lessons.mjs --questions --fail-on-hard",
+    "prebuild": "node scripts/build-lesson-ids.mjs && node scripts/build-card-keys.mjs && node scripts/validate-lessons.mjs && node scripts/validate-lessons.mjs --questions --fail-on-hard",
+    "build:cards": "node scripts/build-card-art.mjs && node scripts/build-card-keys.mjs",
     "validate:lessons": "node scripts/validate-lessons.mjs",
     "validate:questions": "node scripts/validate-lessons.mjs --questions --fail-on-hard",
     "validate:levels": "node scripts/validate-levels.mjs",

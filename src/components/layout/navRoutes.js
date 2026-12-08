@@ -34,5 +34,6 @@ export function resolveActiveMobileTab(pathname) {
 
 export function isLessonFocusRoute(pathname) {
   const clean = String(pathname || '/').split('?')[0].split('#')[0] || '/';
+  if (clean.startsWith('/w/')) return true;
   return /^\/lessons\/[^/]+$/.test(clean) && !clean.startsWith('/lessons/category/');
 }

@@ -138,6 +138,7 @@ export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
       lastQuizAt: null,
       lastResult: null,
       status: 'seen',
+      ...(meta.source ? { source: meta.source } : {}),
       updatedAt: nowIso,
     };
     return {
@@ -160,6 +161,7 @@ export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
     illustration: existing.illustration || meta.illustration || '',
     seenCount: nextSeenCount,
     lastSeenDay: nextLastSeenDay,
+    ...(existing.source || meta.source ? { source: existing.source || meta.source } : {}),
     updatedAt: nowIso,
   };
   nextEntry.status = getWordStatus(nextEntry);

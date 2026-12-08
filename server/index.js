@@ -25,6 +25,7 @@ import { ensureInviteClaimsSchema } from './utils/invite-claims.js';
 import { createScreensRouter } from './routes/screens.js';
 import { createNpcCastRouter } from './routes/npcCast.js';
 import createInviteLandingRouter from './routes/inviteLanding.js';
+import { createCardLandingRouter, createCardEventRouter } from './routes/card.js';
 import pool from './config/database.js';
 import { startReminderJob } from './jobs/reminder.js';
 import { startScheduleJob } from './jobs/schedule-reminder.js';
@@ -101,6 +102,8 @@ const petMotionAdminRouter = createPetMotionAdminRouter({ motionCache: petMotion
 const petMotionPublicRouter = createPetMotionPublicRouter({ motionCache: petMotionCache });
 
 app.use('/i', createInviteLandingRouter());
+app.use('/w', createCardLandingRouter());
+app.use('/api/card', createCardEventRouter());
 app.use('/auth', authRouter);
 app.use('/api/invites', invitesRouter);
 app.use('/api/friends', friendsRouter);

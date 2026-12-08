@@ -1,5 +1,7 @@
 // Cowdi English — Dynamic Image Overrides & Server Media Sync System
-// Đồng bộ ảnh tải lên từ server (/api/media/manifest) + fallback local/IndexedDB.
+// Đồng bộ ảnh tải lên từ server (/api/media/manifest) + fallback local/IndexedDB + ảnh thẻ tĩnh /cards/.
+import cardKeys from '../../shared/card-keys.json';
+import { toCardKey, getCardArtUrls } from '../../shared/card-key.js';
 
 const OVERRIDE_STORAGE_KEY = 'cowdi_custom_image_overrides';
 const IDB_NAME = 'cowdi_app_db';
@@ -264,11 +266,27 @@ export function resolveImage(key, defaultUrl) {
   return defaultUrl;
 }
 
-/** Lấy ảnh flashcard của từ vựng (nếu đã có trên server), trả về null để hiện Emoji fallback. */
+/** Lấy ảnh flashcard của từ vựng (ưu tiên Admin override -> ảnh thẻ tĩnh /cards/{key}.webp -> null để hiện Emoji). */
 export function resolveWordImage(word) {
   const key = wordMediaKey(word);
-  if (!key) return null;
-  return resolveImage(key, null);
+  const override = key ? resolveImage(key, null) : null;
+  if (override) return override;
+  const art = resolveWordCardArt(word);
+  return art ? art.src : null;
+}
+
+/**
+ * Lấy ảnh thẻ tĩnh chuẩn WebP 2 cỡ (960px & 480px @sm) cho Flashcard & trang /w/:key.
+ * Trả về { src, srcSet, cardKey } nếu từ có ảnh trong public/cards/, ngược lại null.
+ */
+export function resolveWordCardArt(word) {
+  const cardKey = toCardKey(word);
+  if (!cardKey) return null;
+  const entry = cardKeys[cardKey];
+  if (!entry || !entry.hasArt) return null;
+  const urls = getCardArtUrls(cardKey);
+  if (!urls) return null;
+  return { src: urls.lg, sm: urls.sm, srcSet: urls.srcSet, cardKey };
 }
 
 /** Lấy ảnh WebP override của Icon UI (nếu Admin đã tải lên server). */
