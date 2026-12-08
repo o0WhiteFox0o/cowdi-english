@@ -49,6 +49,7 @@ export function PathPet({ pet, petRef, side = 'left' }) {
           bond={bondOf(pet.skills)}
           topSkill={topSkillOf(pet.skills)}
           mode="home"
+          targetFacing={side === 'left' ? 'right' : 'left'}
           canvasBubble={false}
           fallbackSrc={evo?.image}
           alt={petName}

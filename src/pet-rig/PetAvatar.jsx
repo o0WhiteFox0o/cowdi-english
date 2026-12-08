@@ -38,6 +38,13 @@ export const PetAvatar = forwardRef(function PetAvatar(
   ref
 ) {
   const { token } = useAuth();
+  const [, setCatalogVersion] = useState(0);
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onCatalogUpdate = () => setCatalogVersion((v) => v + 1);
+    window.addEventListener('cowdi-pet-catalog-updated', onCatalogUpdate);
+    return () => window.removeEventListener('cowdi-pet-catalog-updated', onCatalogUpdate);
+  }, []);
   const reg = PET_REGISTRY[petId] || null;
   const resolvedGroup = group || reg?.group || 'farm';
   const clampedStage = Math.max(1, Math.min(5, Number(stage) || 1));

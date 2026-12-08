@@ -505,9 +505,7 @@
   filter: drop-shadow(0 5px 6px rgba(59, 74, 92, 0.2));
 }
 
-.pd-path-pet.right .pd-path-pet-avatar {
-  transform: scaleX(-1);
-}
+/* Hướng nhìn của pet trên lộ trình do <PetAvatar targetFacing={...}> tự quyết định theo nativeFacing từ server */
 
 .pd-path-pet-thought {
   position: absolute;

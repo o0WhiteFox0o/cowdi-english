@@ -724,14 +724,7 @@ canvas.pet-character-img {
   top: 5%;
   right: 6%;
 }
-.battle-pet-mine img,
-.battle-pet-mine canvas {
-  transform: scaleX(-1);
-}
-.battle-pet-opponent img,
-.battle-pet-opponent canvas {
-  transform: scaleX(-1);
-}
+/* Hướng nhìn của pet trong đấu trường / minigame do nativeFacing + targetFacing quyết định, không ép scaleX(-1) cứng bằng CSS */
 
 /* ── Companion pet dock trong trang Bài học & Luyện tập ── */
 .study-pet-dock {

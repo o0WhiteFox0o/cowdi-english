@@ -12,6 +12,7 @@ import { useUser, GAME_XP_DAILY_CAP } from '../../hooks/useUser';
 import { useToast } from '../../components/layout/Toast';
 import { useSound } from '../../hooks/useSound';
 import { PET_REGISTRY, getEvolutionInfo } from '../../data/pets';
+import { resolvePetStageFacing, shouldFlipPetHorizontal } from '../../../shared/pet-facing.js';
 import Icon from '../../components/Icon';
 import Emoji from '../../components/Emoji';
 import FriendCopyName from '../../components/FriendCopyName';
@@ -48,12 +49,28 @@ function MiniGameArena({
   myPetImg,
   myPetEmoji,
   myPetName,
+  myPetSpeciesId,
+  myPetEvolution = 0,
   opponent,
 }) {
   const isFriendCopy = opponent?.mode === 'friend_copy';
   const oppPetImg = isFriendCopy
     ? (resolvePetImg(opponent.speciesId, opponent.evolution || 0) || COWDI_JUNIOR_IMG)
     : COWDI_JUNIOR_IMG;
+
+  const myNativeFacing = resolvePetStageFacing(
+    PET_REGISTRY[myPetSpeciesId] || { id: myPetSpeciesId },
+    (myPetEvolution || 0) + 1
+  ).nativeFacing;
+  const flipMyPet = shouldFlipPetHorizontal(myNativeFacing, 'right');
+
+  const oppSpeciesId = isFriendCopy ? opponent.speciesId : 'cowdi';
+  const oppStage = isFriendCopy ? (opponent.evolution || 0) + 1 : 3;
+  const oppNativeFacing = resolvePetStageFacing(
+    PET_REGISTRY[oppSpeciesId] || { id: oppSpeciesId },
+    oppStage
+  ).nativeFacing;
+  const flipOppPet = shouldFlipPetHorizontal(oppNativeFacing, 'left');
 
   return (
     <div className="battle-arena minigame-battle-arena mb-3">
@@ -108,7 +125,11 @@ function MiniGameArena({
         playerHp <= 0 ? 'anim-faint' : ''
       }`}>
         {myPetImg ? (
-          <img src={myPetImg} alt="Pet của bạn" />
+          <img
+            src={myPetImg}
+            alt="Pet của bạn"
+            style={flipMyPet ? { transform: 'scaleX(-1)' } : undefined}
+          />
         ) : (
           <div className="pet-emoji-lg emoji-big"><Emoji e={myPetEmoji || '🐮'} size={96} /></div>
         )}
@@ -130,7 +151,11 @@ function MiniGameArena({
           transition: 'transform 0.15s ease',
         } : undefined}
       >
-        <img src={oppPetImg} alt={isFriendCopy ? `${opponent.nickname}, bản sao` : 'Cowdi Junior'} />
+        <img
+          src={oppPetImg}
+          alt={isFriendCopy ? `${opponent.nickname}, bản sao` : 'Cowdi Junior'}
+          style={flipOppPet ? { transform: 'scaleX(-1)' } : undefined}
+        />
       </div>
 
       {/* Copy stumble cue ("Hụt!") */}
@@ -1002,6 +1027,8 @@ export default function MiniGamePage() {
         myPetImg={myPetImg}
         myPetEmoji={myPetInfo.emoji}
         myPetName={myPetInfo.name}
+        myPetSpeciesId={myPetInfo.speciesId}
+        myPetEvolution={myPetInfo.evolution}
         opponent={activeOpponent}
       />
 

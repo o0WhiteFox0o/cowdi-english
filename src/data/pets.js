@@ -1020,6 +1020,10 @@ export function mergeDynamicPetCatalog(payload, apiBase = '') {
     }
   }
 
+  if (changed && typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('cowdi-pet-catalog-updated'));
+  }
+
   return changed;
 }
 
