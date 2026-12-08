@@ -4,6 +4,12 @@ import { useMemo, useState } from 'react';
 import { usePetDirector } from '../../pet-director/DirectorContext';
 import { isWordMayForget, isWordRemembered, todayDateStr } from './notebookStore';
 
+const SOURCE_ICON = {
+  lesson: { icon: 'Bài học', label: 'Từ bài học Cowdi' },
+  web: { icon: 'Web', label: 'Từ tra trên web bằng Cowdi Dict' },
+  card: { icon: 'Thẻ', label: 'Từ quét thẻ Cowdi' },
+};
+
 export function formatMonthLabel(monthKey) {
   if (!monthKey || !monthKey.includes('-')) return monthKey || '';
   const [y, m] = monthKey.split('-');
@@ -122,7 +128,14 @@ export default function MonthDetailView({
                   </div>
                   <div className="nb-word-vi">{item.meaning}</div>
                   <div className="nb-word-meta">
-                    Gặp {item.seenCount || 1} ngày · Dò đúng {item.correctCount || 0} ngày
+                    {SOURCE_ICON[item.source] && (
+                      <span title={SOURCE_ICON[item.source].label} aria-label={SOURCE_ICON[item.source].label}>
+                        {SOURCE_ICON[item.source].icon} ·{' '}
+                      </span>
+                    )}
+                    {rem
+                      ? 'Đã nhớ ✓'
+                      : `Đã gặp ${Math.min(item.seenCount || 1, 5)}/5${(item.correctCount || 0) > 0 ? ` · đúng ${item.correctCount}/2` : ''}`}
                   </div>
                 </div>
                 <span className={`nb-badge ${badge.cls}`}>{badge.text}</span>

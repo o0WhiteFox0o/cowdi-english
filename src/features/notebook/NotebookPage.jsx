@@ -1,6 +1,7 @@
 // Trang chính Sổ tay từ (/notebook) — tích hợp trọn bộ v3.0 + v3.2 + v3.3.
 // Dữ liệu chính lưu trong userData.notebook (đồng bộ qua PUT /api/progress); localStorage chỉ làm cache.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useUser } from '../../hooks/useUser';
 import { usePet } from '../../hooks/usePet';
@@ -14,6 +15,7 @@ import {
   isWordMayForget,
   isWordRemembered,
   loadNotebookCache,
+  notebookSignature,
   recordQuiz,
   saveNotebookCache,
   todayDateStr,
@@ -99,10 +101,10 @@ export default function NotebookPage() {
     setNbState(hydrated);
     saveNotebookCache(userId, hydrated);
 
-    // Đồng bộ ngược lại vào userData.notebook nếu có thêm từ mới từ wordProgress / web
-    const prevCount = Object.keys(userData?.notebook?.entries || {}).length;
-    const nextCount = Object.keys(hydrated.entries || {}).length;
-    if (nextCount > prevCount && typeof updateNotebook === 'function') {
+    // Đồng bộ ngược lại vào userData.notebook khi có từ mới HOẶC lần gặp mới (từ web / bài học).
+    // Trước đây chỉ so số từ nên lần gặp mới từ Cowdi Dict không bao giờ lên server.
+    if (typeof updateNotebook === 'function'
+      && notebookSignature(hydrated) !== notebookSignature(userData?.notebook)) {
       updateNotebook(hydrated);
     }
   }, [userId, userData?.notebook, userData?.wordProgress, userData?.srsData, savedWebWords, wordMap, updateNotebook]);
@@ -226,6 +228,18 @@ export default function NotebookPage() {
       isRetryWrong: true,
     });
   }, [resultData, launchQuiz]);
+
+  // Liên kết sâu: /notebook?month=2026-12 (Cowdi Dict, thẻ QR) mở thẳng trang tháng
+  const [searchParams] = useSearchParams();
+  const deepMonth = searchParams.get('month');
+  const deepLinkDoneRef = useRef(false);
+  useEffect(() => {
+    if (deepLinkDoneRef.current || !deepMonth || !/^\d{4}-\d{2}$/.test(deepMonth)) return;
+    if (!monthGroups.some((g) => g.monthKey === deepMonth)) return;
+    deepLinkDoneRef.current = true;
+    setActiveMonthKey(deepMonth);
+    setScreen('month');
+  }, [deepMonth, monthGroups]);
 
   const activeMonthGroup = monthGroups.find((g) => g.monthKey === activeMonthKey) || null;
 

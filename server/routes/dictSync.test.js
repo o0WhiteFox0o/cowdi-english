@@ -4,6 +4,7 @@ import http from 'node:http';
 import express from 'express';
 import {
   MAX_SAVED_WORDS_PER_USER,
+  applyDictWordsToNotebook,
   buildWordStatusMapFromProgress,
   createDictSyncRouter,
   sanitizeDomain,
@@ -76,8 +77,17 @@ function createInMemoryDictDb({ forcedCount = null, progressRow = null } = {}) {
         return [items];
       }
 
-      if (norm.startsWith('SELECT word_progress, srs_data FROM user_progress')) {
+      if (norm.startsWith('SELECT word_progress, srs_data')) {
         return [progressRow ? [progressRow] : []];
+      }
+
+      if (norm.startsWith('SELECT notebook, word_progress, srs_data FROM user_progress')) {
+        return [progressRow ? [progressRow] : []];
+      }
+
+      if (norm.startsWith('UPDATE user_progress SET notebook = ?')) {
+        if (progressRow) progressRow.notebook = params[0];
+        return [{ affectedRows: progressRow ? 1 : 0 }];
       }
 
       throw new Error(`Unhandled SQL in mock: ${norm}`);
@@ -211,4 +221,71 @@ test('DEC-DICT-06: Trả mã 409 SAVED_LIMIT_REACHED khi vượt 5.000 từ lưu
     assert.equal(body.code, 'SAVED_LIMIT_REACHED');
     assert.equal(body.limit, 5000);
   });
+});
+
+
+// ── Sổ tay từ v3.2 × Cowdi Dict ─────────────────────────────────────────────
+const DAY = 86400000;
+const at = (iso) => Date.parse(iso);
+
+test('NB-DICT-01: tra 1 từ 5 lần trong cùng ngày → vẫn Đã gặp 1/5, nguồn web', () => {
+  let nb = { entries: {} };
+  const now = at('2026-12-08T10:00:00Z');
+  for (let i = 0; i < 5; i += 1) {
+    nb = applyDictWordsToNotebook(nb, [{ word: 'Harvest', meaningVi: 'thu hoạch', seenAt: now - i * 60000 }], { now }).notebook;
+  }
+  assert.equal(nb.entries.harvest.seenCount, 1);
+  assert.equal(nb.entries.harvest.source, 'web');
+  assert.equal(nb.entries.harvest.status, 'seen');
+});
+
+test('NB-DICT-02: tra ở 5 ngày khác nhau → Đã nhớ', () => {
+  let nb = { entries: {} };
+  const d0 = at('2026-12-01T03:00:00Z');
+  for (let i = 0; i < 5; i += 1) {
+    const t = d0 + i * DAY;
+    nb = applyDictWordsToNotebook(nb, [{ word: 'ferry', meaningVi: 'phà', seenAt: t }], { now: t }).notebook;
+  }
+  assert.equal(nb.entries.ferry.seenCount, 5);
+  assert.equal(nb.entries.ferry.status, 'remembered');
+});
+
+test('NB-DICT-03: ngày tra tính theo giờ Việt Nam (6h sáng VN = 23h hôm trước UTC)', () => {
+  const t = at('2026-12-07T23:30:00Z'); // 06:30 ngày 08/12 giờ VN
+  const { notebook } = applyDictWordsToNotebook({ entries: {} }, [{ word: 'cow', meaningVi: 'con bò', seenAt: t }], { now: t });
+  assert.equal(notebook.entries.cow.firstSeenDay, '2026-12-08');
+});
+
+test('NB-DICT-04: wordStatusMap ưu tiên Sổ tay từ (known / review / learning)', () => {
+  const map = buildWordStatusMapFromProgress({
+    notebook: JSON.stringify({ entries: {
+      dog: { word: 'dog', meaning: 'chó', seenCount: 5, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-01' },
+      cat: { word: 'cat', meaning: 'mèo', seenCount: 2, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-01' },
+      sun: { word: 'sun', meaning: 'mặt trời', seenCount: 2, correctCount: 1, firstSeenDay: '2026-12-01', lastSeenDay: '2026-12-07' },
+    } }),
+    word_progress: JSON.stringify({ dog: { points: 0, wrongPending: true }, bird: { points: 1 } }),
+  }, '2026-12-08');
+  assert.deepEqual(map, { dog: 'known', cat: 'review', sun: 'learning', bird: 'learning' });
+});
+
+test('NB-DICT-05: POST /api/dict/sync ghi lần gặp vào user_progress.notebook', async () => {
+  const progressRow = { notebook: JSON.stringify({ entries: {}, lastQuiz: null, milestonesReached: [] }) };
+  const mockDb = createInMemoryDictDb({ progressRow });
+  const router = createDictSyncRouter({
+    db: mockDb,
+    authMiddleware: (req, _res, next) => { req.user = { id: 7 }; next(); },
+  });
+  await withServer(router, async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/dict/sync`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ changes: [{ wordId: 'resilient', word: 'resilient', meaningVi: 'kiên cường', lookupCount: 4, updatedAt: Date.now() }] }),
+    });
+    const data = await res.json();
+    assert.equal(data.ok, true);
+    assert.equal(data.wordStatusMap.resilient, 'learning');
+  });
+  const nb = JSON.parse(progressRow.notebook);
+  assert.equal(nb.entries.resilient.seenCount, 1);
+  assert.equal(nb.entries.resilient.source, 'web');
 });

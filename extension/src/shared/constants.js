@@ -32,17 +32,17 @@ export const DEFAULT_SETTINGS = {
   disabledDomains: [],
 };
 
-/** Nhãn UI và màu chấm trạng thái khớp 100% với src/features/vocab/wordProgress.js */
+/** Nhãn UI khớp Sổ tay từ v3.2 (server trả wordStatusMap theo user_progress.notebook) */
 export const WORD_STATUS_UI = {
-  new:      { label: 'Chưa gặp', color: '#D3D1C7' },
-  learning: { label: 'Đang nhớ', color: '#97C459' },
-  known:    { label: 'Đã thuộc', color: '#3B6D11' },
-  review:   { label: 'Cần ôn',   color: '#EF9F27' },
+  new:      { label: 'Chưa gặp',    color: '#D3D1C7' },
+  learning: { label: 'Đã gặp',      color: '#97C459' },
+  known:    { label: 'Đã nhớ',      color: '#3B6D11' },
+  review:   { label: 'Có thể quên', color: '#EF9F27' },
 };
 
 export const COWDI_WEB_URLS = {
   HOME: 'https://cowdi.net/?utm_source=cowdi_dict',
-  REVIEW: 'https://cowdi.net/review?utm_source=cowdi_dict',
+  REVIEW: 'https://cowdi.net/notebook?utm_source=cowdi_dict',
   LOGIN: 'https://cowdi.net/?login=1&utm_source=cowdi_dict',
 };
 

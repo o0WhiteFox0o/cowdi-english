@@ -13,7 +13,38 @@ import {
   migrateLegacyKnown,
 } from '../features/vocab/wordProgress';
 import { useAuth } from './useAuth';
-import { mergeNotebookState } from '../../shared/notebook-core.js';
+import { mergeNotebookState, recordSeen as notebookRecordSeen, todayDateStr as notebookToday, normalizeWordKey as notebookKey } from '../../shared/notebook-core.js';
+import { getCowdiWordMap } from '../features/notebook/wordMapHelper';
+
+const EMPTY_NOTEBOOK = { entries: {}, lastQuiz: null, milestonesReached: [] };
+
+/**
+ * Ghi "gặp từ" vào Sổ tay từ (v3.2): flashcard, màn học, học xong bài.
+ * Mỗi từ tối đa 1 lần/ngày (recordSeen tự chặn). Trả về notebook cũ nếu không đổi gì.
+ */
+function applyNotebookSeen(notebook, items, source = 'lesson') {
+  const base = notebook && typeof notebook === 'object' && notebook.entries ? notebook : EMPTY_NOTEBOOK;
+  const list = Array.isArray(items) ? items : [items];
+  const today = notebookToday();
+  let map = null;
+  let state = base;
+  for (const item of list) {
+    const rawWord = typeof item === 'string' ? item : item?.word;
+    const key = notebookKey(rawWord);
+    if (!key) continue;
+    if (!map) map = getCowdiWordMap();
+    const info = map[key] || null;
+    const meaning = (typeof item === 'object' && (item?.meaning || item?.vi)) || info?.meaning || '';
+    if (!meaning) continue;
+    state = notebookRecordSeen(state, info?.word || String(rawWord).trim(), today, {
+      meaning,
+      pos: (typeof item === 'object' && (item?.pos || item?.type)) || info?.pos || '',
+      illustration: (typeof item === 'object' && (item?.illustration || item?.emoji)) || info?.illustration || '',
+      source,
+    }).nextState;
+  }
+  return state;
+}
 
 const STORAGE_KEY_PREFIX = 'cowdi_english_data';
 const SYNC_DIRTY_KEY = 'cowdi_sync_dirty';
@@ -834,7 +865,17 @@ export function UserProvider({ children }) {
 
   const markLessonCompleted = useCallback((lessonId) => {
     setUserData((prev) => {
-      if (prev.completedLessons.includes(lessonId)) return prev;
+      // Sổ tay v3.2 mục 2.2: học xong bài (kể cả học lại) → gặp mọi từ của bài
+      const lessonForNotebook = ALL_LESSONS.find((l) => l.id === lessonId);
+      const nextNotebook = lessonForNotebook?.vocabulary?.length
+        ? applyNotebookSeen(prev.notebook, lessonForNotebook.vocabulary, 'lesson')
+        : prev.notebook;
+      if (prev.completedLessons.includes(lessonId)) {
+        if (nextNotebook === prev.notebook) return prev;
+        const replay = { ...prev, notebook: nextNotebook };
+        userDataRef.current = replay;
+        return replay;
+      }
       const dailyJournal = bumpJournal(prev, 'lessons', 1);
 
       // 🔄 Tự động nạp toàn bộ từ vựng của bài vào kho ôn tập SRS (tìm trên ALL_LESSONS)
@@ -855,6 +896,7 @@ export function UserProvider({ children }) {
         dailyTasks: { ...prev.dailyTasks, lessonDone: true },
         dailyJournal,
         srsData,
+        notebook: nextNotebook,
       };
       userDataRef.current = next;
       return checkAchievements(next);
@@ -1155,7 +1197,9 @@ export function UserProvider({ children }) {
     setUserData((prev) => {
       const curMap = prev.wordProgress || {};
       const nextEntry = applyEncounter(curMap[id], runSet, id, rules);
-      const next = { ...prev, wordProgress: { ...curMap, [id]: nextEntry } };
+      // Flashcard v1.0 mục 2.2: lật thẻ / nghe từ = gặp từ trong sổ tay (tối đa 1 lần/ngày)
+      const notebook = applyNotebookSeen(prev.notebook, wordOrObj, 'lesson');
+      const next = { ...prev, wordProgress: { ...curMap, [id]: nextEntry }, notebook };
       userDataRef.current = next;
       return next;
     });
@@ -1315,6 +1359,11 @@ export function useUser() {
   const ctx = useContext(UserContext);
   if (!ctx) throw new Error('useUser must be used within UserProvider');
   return ctx;
+}
+
+/** Như useUser nhưng không lỗi khi nằm ngoài UserProvider (component dùng chung như Flashcard). */
+export function useUserOptional() {
+  return useContext(UserContext);
 }
 
 export function useAdultVocab() {

@@ -4,11 +4,23 @@ import { speakWord, stopSpeaking, hasVietnameseVoice } from '../../utils/speech'
 import { onVoicesChanged } from '../../audio/speak';
 import { resolveWordImage } from '../../utils/imageOverrides';
 import { useAutoSpeak, readAutoSpeak, writeAutoSpeak } from './useAutoSpeak';
+import { useUserOptional } from '../../hooks/useUser';
+import { normalizeWordKey, isWordRemembered, SEEN_REMEMBER_THRESHOLD, CORRECT_REMEMBER_THRESHOLD } from '../../../shared/notebook-core.js';
 import './flashcard.css';
 
 const SWIPE_THRESHOLD = 50;
 const DEFAULT_DOT_COLOR = '#D3D1C7';
 const DEFAULT_DOT_LABEL = 'Chưa gặp';
+
+/** Dòng trạng thái Sổ tay từ trên mặt sau thẻ (chỉ đọc). null nếu từ chưa có trong sổ. */
+export function notebookLineFor(notebook, word) {
+  const entry = notebook?.entries?.[normalizeWordKey(word)];
+  if (!entry) return null;
+  if (isWordRemembered(entry)) return 'Đã nhớ ✓';
+  const seen = Math.min(Number(entry.seenCount) || 1, SEEN_REMEMBER_THRESHOLD);
+  const correct = Number(entry.correctCount) || 0;
+  return `Đã gặp ${seen}/${SEEN_REMEMBER_THRESHOLD}${correct > 0 ? ` · Đúng ${correct}/${CORRECT_REMEMBER_THRESHOLD}` : ''}`;
+}
 
 /**
  * Component Flashcard dùng chung cho LessonDetailPage và VocabularyPage.
@@ -40,6 +52,7 @@ export default function Flashcard({
   const [imgFailed, setImgFailed] = useState(false);
   const [, setMediaVersion] = useState(0);
   const touchStartX = useRef(null);
+  const userData = useUserOptional()?.userData;
 
   useEffect(() => {
     const onMediaChange = () => setMediaVersion((v) => v + 1);
@@ -286,6 +299,12 @@ export default function Flashcard({
                 >
                   🔊
                 </button>
+              </div>
+            )}
+
+            {notebookLineFor(userData?.notebook, card.word) && (
+              <div className="fc-notebook-line" aria-label="Trạng thái trong sổ tay từ">
+                Sổ tay từ · {notebookLineFor(userData?.notebook, card.word)}
               </div>
             )}
 

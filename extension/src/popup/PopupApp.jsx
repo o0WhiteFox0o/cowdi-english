@@ -24,6 +24,12 @@ function SvgIcon({ name, size = 14 }) {
   );
 }
 
+/** Tháng hiện tại YYYY-MM (giờ máy) để mở thẳng trang tháng trong Sổ tay từ. */
+function currentMonthKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
 export default function PopupApp() {
   const [activeTab, setActiveTab] = useState('lookup');
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
@@ -206,7 +212,7 @@ export default function PopupApp() {
             className="pp-auth-btn"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
             title={auth.lastSyncAt ? 'Đã đồng bộ với tài khoản Cowdi' : 'Đang kết nối Cowdi'}
-            onClick={() => openExternalUrl(getWebUrl('/review?utm_source=cowdi_dict'))}
+            onClick={() => openExternalUrl(getWebUrl('/notebook?utm_source=cowdi_dict'))}
           >
             <SvgIcon name="user" size={12} />
             <span>{auth.user?.displayName || 'Học viên Cowdi'}</span>
@@ -581,7 +587,7 @@ export default function PopupApp() {
             e.preventDefault();
             openExternalUrl(
               savedWords.length > 0
-                ? getWebUrl('/review?utm_source=cowdi_dict')
+                ? getWebUrl(`/notebook?month=${currentMonthKey()}&utm_source=cowdi_dict`)
                 : getWebUrl('/?utm_source=cowdi_dict')
             );
           }}
@@ -593,7 +599,7 @@ export default function PopupApp() {
           />
           <span>
             {savedWords.length > 0
-              ? `Ôn ${savedWords.length} từ đã lưu trên Cowdi Web`
+              ? `Mở sổ tay từ (${savedWords.length})`
               : 'Học tiếng Anh & Nuôi Pet trên Cowdi Web'}
           </span>
           <SvgIcon name="arrowRight" size={14} />
