@@ -14,6 +14,11 @@ const REQUIRED_MODULES = [
   'src/data/lessons/index.js',
   'shared/battle-engine.js',
   'shared/game-config.js',
+  'shared/card-key.js',
+];
+const REQUIRED_FILES = [
+  'shared/card-keys.json',
+  'cards/mango.webp',
 ];
 
 let failed = false;
@@ -31,6 +36,16 @@ for (const relPath of REQUIRED_MODULES) {
   } catch (err) {
     console.error(`[verify-deploy] LỖI IMPORT ${fullPath}:`, err?.message || err);
     failed = true;
+  }
+}
+
+for (const relPath of REQUIRED_FILES) {
+  const fullPath = path.resolve(ROOT, relPath);
+  if (!fs.existsSync(fullPath)) {
+    console.error(`[verify-deploy] THIẾU FILE: ${fullPath}`);
+    failed = true;
+  } else {
+    console.log(`[verify-deploy] OK: ${relPath}`);
   }
 }
 

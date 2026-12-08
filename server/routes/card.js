@@ -219,6 +219,7 @@ export function createCardLandingRouter({
     const meaning = meaningsMap.get(word.toLowerCase()) || '';
     const artFileExists =
       Boolean(resolved.entry.hasArt) ||
+      fs.existsSync(path.join(repoRoot, 'cards', `${resolved.key}.webp`)) ||
       fs.existsSync(path.join(repoRoot, 'public', 'cards', `${resolved.key}.webp`)) ||
       fs.existsSync(path.join(repoRoot, 'dist', 'cards', `${resolved.key}.webp`));
 
