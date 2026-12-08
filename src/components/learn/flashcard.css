@@ -575,3 +575,13 @@
     animation: none;
   }
 }
+
+/* Sổ tay từ v3.2 — dòng trạng thái chỉ đọc trên mặt sau (GEMINI-FLASHCARD-THE-QR mục 2.1) */
+.fc-notebook-line {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ink-soft);
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-align: center;
+}

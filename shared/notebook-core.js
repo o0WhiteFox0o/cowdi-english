@@ -18,6 +18,32 @@ export function todayDateStr(now = Date.now()) {
   return `${y}-${m}-${day}`;
 }
 
+/**
+ * Đổi một mốc thời gian ISO (UTC) sang ngày local YYYY-MM-DD.
+ * Tránh lỗi học lúc 0h–7h sáng (giờ VN) bị tính sang ngày hôm trước theo UTC.
+ * timeZone: dùng ở server (vd 'Asia/Ho_Chi_Minh'); client bỏ trống = giờ máy.
+ */
+export function localDayOf(isoOrMs, timeZone) {
+  if (!isoOrMs) return null;
+  const t = typeof isoOrMs === 'number' ? isoOrMs : Date.parse(isoOrMs);
+  if (!Number.isFinite(t)) return typeof isoOrMs === 'string' ? isoOrMs.slice(0, 10) : null;
+  if (!timeZone) return todayDateStr(t);
+  try {
+    // en-CA cho định dạng YYYY-MM-DD
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(new Date(t));
+  } catch {
+    return todayDateStr(t);
+  }
+}
+
+export const NOTEBOOK_SOURCES = ['lesson', 'web', 'card'];
+
+function cleanSource(src) {
+  return NOTEBOOK_SOURCES.includes(src) ? src : null;
+}
+
 export function normalizeWordKey(word) {
   return String(word || '').trim().toLowerCase();
 }
@@ -85,8 +111,8 @@ export function normalizeEntry(raw, fallbackToday = todayDateStr()) {
   if (!raw || typeof raw !== 'object') return null;
   const word = String(raw.word || '').trim();
   if (!word) return null;
-  const firstSeenDay = (raw.firstSeenDay || raw.addedAt || raw.lastSeenDay || fallbackToday).slice(0, 10);
-  const lastSeenDay = (raw.lastSeenDay || raw.addedAt || firstSeenDay).slice(0, 10);
+  const firstSeenDay = String(raw.firstSeenDay || raw.addedAt || raw.lastSeenDay || fallbackToday).slice(0, 10);
+  const lastSeenDay = String(raw.lastSeenDay || raw.addedAt || firstSeenDay).slice(0, 10);
   const seenCount = Math.max(1, Number(raw.seenCount ?? (raw.remembered ? SEEN_REMEMBER_THRESHOLD : 1)) || 1);
   const correctCount = Math.max(0, Number(raw.correctCount ?? raw.correctStreak ?? 0) || 0);
   const entry = {
@@ -94,6 +120,7 @@ export function normalizeEntry(raw, fallbackToday = todayDateStr()) {
     meaning: String(raw.meaning || '').trim(),
     pos: String(raw.pos || '').trim(),
     illustration: raw.illustration || '',
+    source: cleanSource(raw.source),
     firstSeenDay,
     lastSeenDay,
     seenCount,
@@ -129,6 +156,7 @@ export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
       meaning: meta.meaning || '',
       pos: meta.pos || '',
       illustration: meta.illustration || '',
+      source: cleanSource(meta.source),
       firstSeenDay: today,
       lastSeenDay: today,
       seenCount: 1,
@@ -138,7 +166,6 @@ export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
       lastQuizAt: null,
       lastResult: null,
       status: 'seen',
-      ...(meta.source ? { source: meta.source } : {}),
       updatedAt: nowIso,
     };
     return {
@@ -151,17 +178,21 @@ export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
   }
 
   const prevRemembered = isWordRemembered(existing);
-  const alreadySeenToday = existing.lastSeenDay === today;
-  const nextSeenCount = alreadySeenToday ? existing.seenCount : existing.seenCount + 1;
+  // Mỗi ngày tối đa 1 lần. Ngày cũ hơn lần gặp gần nhất (dữ liệu đồng bộ trễ) không tính thêm.
+  const alreadyCounted = String(today) <= String(existing.lastSeenDay || '');
+  if (alreadyCounted && (existing.source || !meta.source) && (existing.meaning || !meta.meaning)) {
+    return { nextState: state, entry: existing, prevRemembered, nextRemembered: prevRemembered, justRemembered: false };
+  }
+  const nextSeenCount = alreadyCounted ? existing.seenCount : existing.seenCount + 1;
   const nextLastSeenDay = maxDateStr(existing.lastSeenDay, today);
   const nextEntry = {
     ...existing,
     meaning: existing.meaning || meta.meaning || '',
     pos: existing.pos || meta.pos || '',
     illustration: existing.illustration || meta.illustration || '',
+    source: existing.source || cleanSource(meta.source),
     seenCount: nextSeenCount,
     lastSeenDay: nextLastSeenDay,
-    ...(existing.source || meta.source ? { source: existing.source || meta.source } : {}),
     updatedAt: nowIso,
   };
   nextEntry.status = getWordStatus(nextEntry);
@@ -195,6 +226,7 @@ export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true
         meaning: meta.meaning || '',
         pos: meta.pos || '',
         illustration: meta.illustration || '',
+        source: cleanSource(meta.source),
         firstSeenDay: today,
         lastSeenDay: today,
         seenCount: 1,
@@ -304,6 +336,8 @@ export function mergeNotebookState(local, remote) {
       meaning: newer.meaning || older.meaning,
       pos: newer.pos || older.pos,
       illustration: newer.illustration || older.illustration,
+      // Nguồn = nguồn của lần gặp đầu tiên
+      source: (String(ea.firstSeenDay) <= String(eb.firstSeenDay) ? (ea.source || eb.source) : (eb.source || ea.source)) || null,
       firstSeenDay: minDateStr(ea.firstSeenDay, eb.firstSeenDay),
       lastSeenDay: maxDateStr(ea.lastSeenDay, eb.lastSeenDay),
       seenCount: newerIsRecentWrong ? newer.seenCount : Math.max(ea.seenCount, eb.seenCount),

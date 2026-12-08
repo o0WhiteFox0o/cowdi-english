@@ -1,14 +1,31 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { speakWord, stopSpeaking } from '../../utils/speech';
 import { useAutoSpeak, readAutoSpeak, writeAutoSpeak } from './useAutoSpeak';
-import { useUser } from '../../hooks/useUser';
-import { recordSeen, todayDateStr, normalizeWordKey } from '../../../shared/notebook-core.js';
+import { useUserOptional } from '../../hooks/useUser';
+import {
+  recordSeen,
+  todayDateStr,
+  normalizeWordKey,
+  isWordRemembered,
+  SEEN_REMEMBER_THRESHOLD,
+  CORRECT_REMEMBER_THRESHOLD,
+} from '../../../shared/notebook-core.js';
 import CowdiWordCard from './CowdiWordCard';
 import './flashcard.css';
 
 const SWIPE_THRESHOLD = 50;
 const DEFAULT_DOT_COLOR = '#D3D1C7';
 const DEFAULT_DOT_LABEL = 'Chưa gặp';
+
+/** Dòng trạng thái Sổ tay từ trên mặt sau thẻ (chỉ đọc). null nếu từ chưa có trong sổ. */
+export function notebookLineFor(notebook, word) {
+  const entry = notebook?.entries?.[normalizeWordKey(word)];
+  if (!entry) return null;
+  if (isWordRemembered(entry)) return 'Đã nhớ ✓';
+  const seen = Math.min(Number(entry.seenCount) || 1, SEEN_REMEMBER_THRESHOLD);
+  const correct = Number(entry.correctCount) || 0;
+  return `Đã gặp ${seen}/${SEEN_REMEMBER_THRESHOLD}${correct > 0 ? ` · Đúng ${correct}/${CORRECT_REMEMBER_THRESHOLD}` : ''}`;
+}
 
 /**
  * Component Flashcard dùng chung cho LessonDetailPage và VocabularyPage.
@@ -43,7 +60,9 @@ export default function Flashcard({
   const [manualSpeakingId, setManualSpeakingId] = useState(null);
   const touchStartX = useRef(null);
   const encounteredInSession = useRef(new Set());
-  const { userData, updateNotebook } = useUser();
+  const userCtx = useUserOptional();
+  const userData = userCtx?.userData;
+  const updateNotebook = userCtx?.updateNotebook;
 
   // Reset bộ thẻ khi đổi bài / đổi nhóm / đổi chủ đề / danh sách cards thay đổi
   useEffect(() => {
@@ -105,6 +124,7 @@ export default function Flashcard({
     if (!text) return;
     stopSpeaking();
     setManualSpeakingId(sid);
+    markEncounterOnce(card);
     Promise.resolve(
       speakWord(text, {
         rate,
@@ -122,7 +142,7 @@ export default function Flashcard({
       setManualSpeakingId((cur) => (cur === sid ? null : cur));
       onSpeakEnd?.();
     });
-  }, [onSpeakStart, onSpeakEnd]);
+  }, [card, markEncounterOnce, onSpeakStart, onSpeakEnd]);
 
   const handleToggleAutoSpeak = () => {
     const next = !autoSpeak;
@@ -148,7 +168,6 @@ export default function Flashcard({
       if (moved) next.push(moved);
       return next;
     });
-    // Nếu đang ở thẻ cuối thì ở lại safeIndex (chính nó); nếu không thì giữ safeIndex để hiện thẻ kế
   }, [card, deck.length, safeIndex]);
 
   // "Nhớ rồi": sang thẻ kế (hoặc hoàn thành lượt); không ghi điểm sổ tay

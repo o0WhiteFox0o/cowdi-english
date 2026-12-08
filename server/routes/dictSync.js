@@ -5,6 +5,81 @@
 import express from 'express';
 import pool from '../config/database.js';
 import { requireAuth } from '../middleware/auth.js';
+import {
+  recordSeen,
+  localDayOf,
+  isWordRemembered,
+  isWordMayForget,
+  normalizeEntry,
+} from '../../shared/notebook-core.js';
+
+export const DEFAULT_TIMEZONE = 'Asia/Ho_Chi_Minh';
+const EMPTY_NOTEBOOK = { entries: {}, lastQuiz: null, milestonesReached: [] };
+
+function parseNotebook(raw) {
+  if (!raw) return { ...EMPTY_NOTEBOOK };
+  try {
+    const nb = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (nb && typeof nb === 'object' && nb.entries && typeof nb.entries === 'object') return nb;
+  } catch {
+    // JSON hỏng → coi như sổ trống, không ghi đè (xem applyDictWordsToNotebook)
+  }
+  return null;
+}
+
+/**
+ * Sổ tay từ v3.2 × Cowdi Dict: mỗi từ tra/lưu trên web = 1 lần gặp (nguồn 'web'),
+ * tính theo NGÀY TRA THẬT trên máy (item.updatedAt), mỗi ngày tối đa 1 lần.
+ * Từ mới luôn bắt đầu "Đã gặp 1/5" (tra nhiều lần trong 1 ngày không đẩy lên Đã nhớ).
+ * @returns {{ notebook: object, changed: boolean }}
+ */
+export function applyDictWordsToNotebook(notebook, items, { timeZone = DEFAULT_TIMEZONE, now = Date.now(), legacyKeys = null } = {}) {
+  let state = notebook && notebook.entries ? notebook : { ...EMPTY_NOTEBOOK };
+  let changed = false;
+  for (const it of Array.isArray(items) ? items : []) {
+    if (!it?.word || !it?.meaningVi) continue;
+    // Từ đã có lịch sử học (word_progress / srs_data) mà sổ chưa chuyển đổi: để client nạp kèm lịch sử,
+    // tránh tạo mới ở mức 1/5 làm "tụt" từ đã thuộc.
+    const key = normalizeWordId(it.word);
+    if (!state.entries[key] && legacyKeys && legacyKeys.has(key)) continue;
+    const t = Number.isFinite(Number(it.seenAt)) ? Number(it.seenAt) : Date.parse(it.seenAt || '');
+    // Không nhận thời điểm tương lai (đồng hồ máy lệch)
+    const at = Number.isFinite(t) && t > 0 ? Math.min(t, now) : now;
+    const day = localDayOf(at, timeZone);
+    const res = recordSeen(state, it.word, day, {
+      meaning: it.meaningVi,
+      pos: it.pos || '',
+      source: 'web',
+      nowIso: new Date(now).toISOString(),
+    });
+    if (res.nextState !== state) {
+      state = res.nextState;
+      changed = true;
+    }
+  }
+  return { notebook: state, changed };
+}
+
+/** Đọc - ghi cột user_progress.notebook. Không có dòng tiến độ → bỏ qua (client tự nạp khi mở sổ). */
+async function updateNotebookFromDict(db, userId, items, timeZone) {
+  if (!items.length) return false;
+  const [rows] = await db.execute('SELECT notebook, word_progress, srs_data FROM user_progress WHERE user_id = ?', [userId]);
+  const row = Array.isArray(rows) ? rows[0] : null;
+  if (!row) return false;
+  const current = parseNotebook(row.notebook);
+  if (!current) return false; // dữ liệu hỏng: không ghi đè
+  const legacyKeys = new Set();
+  for (const col of [row.word_progress, row.srs_data]) {
+    try {
+      const obj = typeof col === 'string' ? JSON.parse(col) : col;
+      if (obj && typeof obj === 'object') for (const k of Object.keys(obj)) legacyKeys.add(normalizeWordId(k));
+    } catch { /* bỏ qua JSON hỏng */ }
+  }
+  const { notebook, changed } = applyDictWordsToNotebook(current, items, { timeZone, legacyKeys });
+  if (!changed) return false;
+  await db.execute('UPDATE user_progress SET notebook = ? WHERE user_id = ?', [JSON.stringify(notebook), userId]);
+  return true;
+}
 
 export const MAX_SAVED_WORDS_PER_USER = 5000;
 export const MAX_SYNC_BATCH_SIZE = 100;
@@ -97,9 +172,24 @@ function formatSavedWordRow(row) {
 }
 
 /** Suy ra bản đồ trạng thái từ (new | learning | known | review) từ user_progress */
-export function buildWordStatusMapFromProgress(progressRow) {
+export function buildWordStatusMapFromProgress(progressRow, today = null) {
   const map = {};
   if (!progressRow) return map;
+
+  // 0. Nguồn chuẩn: Sổ tay từ v3.2 (Đã nhớ → known, Có thể quên → review, Đã gặp → learning)
+  //    để Cowdi Dict hiện CÙNG trạng thái với trang Sổ tay từ trên web.
+  const nb = parseNotebook(progressRow.notebook);
+  if (nb && nb.entries) {
+    const day = today || localDayOf(Date.now(), DEFAULT_TIMEZONE);
+    for (const [rawKey, raw] of Object.entries(nb.entries)) {
+      const e = normalizeEntry(raw, day);
+      const k = normalizeWordId(e?.word || rawKey);
+      if (!e || !k) continue;
+      if (isWordRemembered(e)) map[k] = 'known';
+      else if (isWordMayForget(e, day)) map[k] = 'review';
+      else map[k] = 'learning';
+    }
+  }
 
   // 1. Nguồn chính: word_progress (Flashcard v1.4)
   if (progressRow.word_progress) {
@@ -111,7 +201,7 @@ export function buildWordStatusMapFromProgress(progressRow) {
       if (wp && typeof wp === 'object') {
         for (const [rawKey, p] of Object.entries(wp)) {
           const k = normalizeWordId(rawKey);
-          if (!k || !p || typeof p !== 'object') continue;
+          if (!k || map[k] || !p || typeof p !== 'object') continue;
           if (p.wrongPending) map[k] = 'review';
           else if ((p.points || 0) >= 4) map[k] = 'known';
           else if ((p.points || 0) > 0) map[k] = 'learning';
@@ -203,6 +293,8 @@ export function createDictSyncRouter({
       );
       let currentCount = Number(countRow?.cnt || 0);
       let limitReached = false;
+      const seenForNotebook = [];
+      const timeZone = String(req.headers['x-timezone'] || DEFAULT_TIMEZONE);
 
       for (const rawItem of changes) {
         if (!rawItem || typeof rawItem !== 'object') continue;
@@ -275,6 +367,15 @@ export function createDictSyncRouter({
         );
 
         if (!existing) currentCount += 1;
+        seenForNotebook.push({ word, meaningVi, pos, seenAt: rawItem.updatedAt ?? rawItem.savedAt });
+      }
+
+      // Ghi lần gặp vào Sổ tay từ ngay khi tra trên web (không cần mở trang /notebook).
+      // Lỗi ở bước này không được làm hỏng đồng bộ sổ từ của Cowdi Dict.
+      try {
+        await updateNotebookFromDict(db, userId, seenForNotebook, timeZone);
+      } catch (nbErr) {
+        console.warn('dict/sync → notebook skipped:', nbErr?.message || nbErr);
       }
 
       if (limitReached && changes.some((c) => !c?.deleted)) {
@@ -316,7 +417,7 @@ export function createDictSyncRouter({
       let wordStatusMap = {};
       try {
         const [[progRow]] = await db.execute(
-          'SELECT word_progress, srs_data FROM user_progress WHERE user_id = ?',
+          'SELECT word_progress, srs_data, notebook FROM user_progress WHERE user_id = ?',
           [userId]
         );
         wordStatusMap = buildWordStatusMapFromProgress(progRow);

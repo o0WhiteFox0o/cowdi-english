@@ -6,6 +6,7 @@ import {
   MAY_FORGET_DAYS,
   TAP_WORD_HISTORY_LIMIT,
   todayDateStr,
+  localDayOf,
   normalizeWordKey,
   monthKeyOf,
   daysBetween,
@@ -29,6 +30,7 @@ export {
   MAY_FORGET_DAYS,
   TAP_WORD_HISTORY_LIMIT,
   todayDateStr,
+  localDayOf,
   normalizeWordKey,
   monthKeyOf,
   daysBetween,
@@ -164,37 +166,61 @@ export function hydrateNotebookState({
     const dictInfo = wordMap[key] || wordMap[rawWord] || null;
     const meaning = meta.meaning || state.entries?.[key]?.meaning || dictInfo?.meaning || '';
     if (!meaning) return;
-    const day = (seenDay || today).slice(0, 10);
+    // Nguồn không có ngày gặp thật (vd thẻ SRS chưa ôn lần nào) → chỉ dùng để TẠO từ,
+    // không được cộng lần gặp mỗi khi mở sổ (lỗi cũ: mở sổ 5 ngày là mọi từ thành Đã nhớ).
+    const hasRealDay = Boolean(seenDay);
+    // Không nhận ngày trong tương lai (đồng hồ máy lệch)
+    const rawDay = String(seenDay || today).slice(0, 10);
+    const day = rawDay > today ? today : rawDay;
 
     if (!state.entries[key]) {
       const res = recordSeen(state, dictInfo?.word || String(rawWord).trim(), day, {
         meaning,
         pos: meta.pos || dictInfo?.pos || '',
         illustration: meta.illustration || dictInfo?.illustration || '',
+        source: meta.source,
       });
       state = res.nextState;
       // Nếu nguồn dữ liệu cũ có encounterTotal > 1 hoặc lookupCount > 1, nâng seenCount tối thiểu nhưng vẫn giữ nguyên nguyên tắc v3.2
-      if (meta.initialSeenCount && meta.initialSeenCount > 1) {
+      // Chuyển dữ liệu cũ (v3.2 mục 2.3): chỉ thẻ SRS "nhớ lâu" (rememberedLegacy) mới vào thẳng Đã nhớ.
+      // Bộ đếm cũ (encounterTotal, lookup_count) tăng nhiều lần trong 1 ngày nên chỉ nâng tối đa 4/5.
+      const legacySeen = meta.rememberedLegacy
+        ? SEEN_REMEMBER_THRESHOLD
+        : Math.min(SEEN_REMEMBER_THRESHOLD - 1, Number(meta.initialSeenCount) || 1);
+      if (legacySeen > 1) {
         const cur = state.entries[key];
-        const boosted = Math.max(cur.seenCount, meta.initialSeenCount);
-        state.entries[key] = {
-          ...cur,
-          seenCount: boosted,
-          status: boosted >= SEEN_REMEMBER_THRESHOLD || cur.correctCount >= CORRECT_REMEMBER_THRESHOLD ? 'remembered' : 'seen',
+        const boosted = Math.max(cur.seenCount, legacySeen);
+        state = {
+          ...state,
+          entries: {
+            ...state.entries,
+            [key]: {
+              ...cur,
+              seenCount: boosted,
+              status: boosted >= SEEN_REMEMBER_THRESHOLD || cur.correctCount >= CORRECT_REMEMBER_THRESHOLD ? 'remembered' : 'seen',
+            },
+          },
         };
       }
     } else {
       // Nếu ngày gặp từ nguồn mới hơn lastSeenDay trong sổ -> +1 seenCount (tối đa 1 lần/ngày)
       const cur = normalizeEntry(state.entries[key], today);
-      if (day > cur.lastSeenDay) {
+      if (hasRealDay && !meta.createOnly && day > cur.lastSeenDay) {
         const res = recordSeen(state, cur.word, day, {
           meaning,
           pos: meta.pos || dictInfo?.pos || '',
           illustration: meta.illustration || dictInfo?.illustration || '',
+          source: meta.source,
         });
         state = res.nextState;
-      } else if (!cur.meaning && meaning) {
-        state.entries[key] = { ...cur, meaning };
+      } else if ((!cur.meaning && meaning) || (!cur.source && meta.source)) {
+        state = {
+          ...state,
+          entries: {
+            ...state.entries,
+            [key]: { ...cur, meaning: cur.meaning || meaning, source: cur.source || meta.source || null },
+          },
+        };
       }
     }
   };
@@ -202,31 +228,52 @@ export function hydrateNotebookState({
   // 1. Từ wordProgress (đã học trong bài học)
   for (const [wid, prog] of Object.entries(userData?.wordProgress || {})) {
     if (!prog || typeof prog !== 'object') continue;
-    const day = (prog.lastSeenAt || prog.lastCorrectAt || today).slice(0, 10);
+    const day = localDayOf(prog.lastSeenAt || prog.lastCorrectAt);
     upsertSeen(wid, day, {
-      initialSeenCount: Math.min(SEEN_REMEMBER_THRESHOLD, Math.max(1, Number(prog.encounterTotal || 1))),
+      source: 'lesson',
+      initialSeenCount: Math.max(1, Number(prog.encounterTotal || 1)),
     });
   }
 
   // 2. Từ srsData
   for (const [word, card] of Object.entries(userData?.srsData || {})) {
     if (!card || typeof card !== 'object') continue;
-    const day = (card.lastReview || today).slice(0, 10);
+    const day = localDayOf(card.lastReview || card.lastReviewedAt);
     upsertSeen(word, day, {
-      initialSeenCount: (card.repetitions || 0) >= 3 && (card.interval || 0) >= 7 ? SEEN_REMEMBER_THRESHOLD : 1,
+      source: 'lesson',
+      rememberedLegacy: (card.repetitions || 0) >= 3 && (card.interval || 0) >= 7,
+      initialSeenCount: Math.max(1, Number(card.repetitions || 1)),
     });
   }
 
   // 3. Từ lưu trên web (Cowdi Dict extension — đã phân trang đủ)
   for (const item of savedWebWords || []) {
     if (!item?.word) continue;
-    const day = (item.updatedAt || item.savedAt || item.createdAt || today).slice(0, 10);
+    const day = localDayOf(item.updatedAt || item.savedAt || item.createdAt);
+    // Tra nhiều lần trong 1 ngày chỉ tính 1 lần gặp (v3.2 tiêu chí 1) → từ web mới luôn bắt đầu 1/5.
     upsertSeen(item.word, day, {
       meaning: item.meaningVi || item.meaning || '',
       pos: item.pos || '',
-      initialSeenCount: Math.min(SEEN_REMEMBER_THRESHOLD, Math.max(1, Number(item.lookupCount || 1))),
+      source: 'web',
+      // Lần gặp sau đó do server ghi ngay lúc đồng bộ Cowdi Dict (theo ngày tra thật) → ở đây chỉ tạo từ còn thiếu.
+      createOnly: true,
     });
   }
 
   return state;
+}
+
+
+/**
+ * Chữ ký gọn của sổ để biết có cần đồng bộ lên server không
+ * (bỏ qua updatedAt vì recordSeen luôn đổi giá trị này).
+ */
+export function notebookSignature(state) {
+  const entries = state?.entries || {};
+  const parts = [];
+  for (const k of Object.keys(entries).sort()) {
+    const e = entries[k] || {};
+    parts.push(`${k}|${e.seenCount || 0}|${e.correctCount || 0}|${e.lastSeenDay || ''}|${e.source || ''}|${e.meaning ? 1 : 0}`);
+  }
+  return parts.join(';');
 }

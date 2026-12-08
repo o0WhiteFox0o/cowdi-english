@@ -249,3 +249,55 @@ describe('Sổ tay từ v3.3 — Trắc nghiệm 3 lựa chọn & Thưởng kỹ
     );
   });
 });
+
+// ── Hồi quy 08/12/2026: liên kết Flashcard / Cowdi Dict / dữ liệu cũ ──────────
+import { hydrateNotebookState, notebookSignature } from './notebookStore.js';
+import { localDayOf } from '../../../shared/notebook-core.js';
+
+describe('Sổ tay từ — hồi quy liên kết (08/12/2026)', () => {
+  const wordMap = { harvest: { word: 'harvest', meaning: 'thu hoạch' }, ferry: { word: 'ferry', meaning: 'phà' } };
+
+  it('Thẻ SRS chưa có ngày ôn KHÔNG được +1 lần gặp mỗi ngày mở sổ', () => {
+    const userData = { srsData: { harvest: { repetitions: 0, interval: 0, nextReview: '2026-12-01T00:00:00Z' } } };
+    let nb = hydrateNotebookState({ baseNotebook: null, cachedNotebook: null, userData, wordMap, today: '2026-12-01' });
+    for (const day of ['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06']) {
+      nb = hydrateNotebookState({ baseNotebook: nb, cachedNotebook: nb, userData, wordMap, today: day });
+    }
+    assert.equal(nb.entries.harvest.seenCount, 1);
+    assert.equal(isWordRemembered(nb.entries.harvest), false);
+  });
+
+  it('Bộ đếm cũ (encounterTotal, lookupCount) không đẩy thẳng lên Đã nhớ', () => {
+    const userData = { wordProgress: { harvest: { encounterTotal: 9, lastSeenAt: '2026-12-01T03:00:00Z' } } };
+    const savedWebWords = [{ word: 'ferry', meaningVi: 'phà', lookupCount: 7, updatedAt: '2026-12-01T03:00:00Z' }];
+    const nb = hydrateNotebookState({ baseNotebook: null, cachedNotebook: null, userData, savedWebWords, wordMap, today: '2026-12-01' });
+    assert.equal(nb.entries.harvest.seenCount, 4);
+    assert.equal(nb.entries.ferry.seenCount, 1);
+    assert.equal(nb.entries.ferry.source, 'web');
+    assert.equal(nb.entries.harvest.source, 'lesson');
+  });
+
+  it('Thẻ SRS "nhớ lâu" chuyển sang Đã nhớ (v3.2 mục 2.3)', () => {
+    const userData = { srsData: { harvest: { repetitions: 4, interval: 10, lastReview: '2026-11-20T03:00:00Z' } } };
+    const nb = hydrateNotebookState({ baseNotebook: null, cachedNotebook: null, userData, wordMap, today: '2026-12-01' });
+    assert.equal(isWordRemembered(nb.entries.harvest), true);
+  });
+
+  it('recordSeen với ngày cũ hơn lần gặp gần nhất không cộng thêm', () => {
+    let s = { entries: {} };
+    s = recordSeen(s, 'harvest', '2026-12-05', { meaning: 'thu hoạch' }).nextState;
+    s = recordSeen(s, 'harvest', '2026-12-03', { meaning: 'thu hoạch' }).nextState;
+    assert.equal(s.entries.harvest.seenCount, 1);
+  });
+
+  it('Học lúc 6h30 sáng giờ VN được tính đúng ngày (không lùi về hôm trước theo UTC)', () => {
+    assert.equal(localDayOf('2026-12-07T23:30:00Z', 'Asia/Ho_Chi_Minh'), '2026-12-08');
+  });
+
+  it('Chữ ký sổ đổi khi seenCount đổi (để đồng bộ lần gặp mới lên server)', () => {
+    const a = recordSeen({ entries: {} }, 'ferry', '2026-12-01', { meaning: 'phà' }).nextState;
+    const b = recordSeen(a, 'ferry', '2026-12-02', { meaning: 'phà' }).nextState;
+    assert.notEqual(notebookSignature(a), notebookSignature(b));
+    assert.equal(Object.keys(a.entries).length, Object.keys(b.entries).length);
+  });
+});
