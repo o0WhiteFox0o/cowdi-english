@@ -49,7 +49,7 @@ registerRoute(
       );
     },
     {
-      denylist: [/^\/api\//, /^\/auth\//, /^\/health/, /\/sw\.js$/, /\/manifest\.webmanifest$/],
+      denylist: [/^\/api\//, /^\/voice-check/, /^\/auth\//, /^\/health/, /\/sw\.js$/, /\/manifest\.webmanifest$/],
     }
   )
 );

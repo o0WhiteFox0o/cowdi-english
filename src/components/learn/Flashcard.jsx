@@ -112,6 +112,23 @@ export default function Flashcard({
     setIndex(nextIdx);
   }, [deck.length]);
 
+  // Hỗ trợ phím mũi tên trái / phải trên máy tính để chuyển thẻ nhanh
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+      if (e.key === 'ArrowRight' && !isLast) {
+        e.preventDefault();
+        goTo(safeIndex + 1);
+      } else if (e.key === 'ArrowLeft' && !isFirst) {
+        e.preventDefault();
+        goTo(safeIndex - 1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [goTo, safeIndex, isFirst, isLast]);
+
   const handleFlip = useCallback(() => {
     if (!card) return;
     setFlipped((prev) => {
@@ -211,8 +228,30 @@ export default function Flashcard({
 
   return (
     <div className="fc-root">
-      <div className="fc-counter" aria-live="polite">
-        {safeIndex + 1} / {deck.length}
+      <div className="fc-topbar-nav">
+        <button
+          type="button"
+          className="fc-nav-arrow"
+          aria-label="Thẻ trước"
+          title="Thẻ trước (←)"
+          disabled={isFirst}
+          onClick={() => goTo(safeIndex - 1)}
+        >
+          ‹
+        </button>
+        <div className="fc-counter" aria-live="polite">
+          {safeIndex + 1} / {deck.length}
+        </div>
+        <button
+          type="button"
+          className="fc-nav-arrow"
+          aria-label="Thẻ tiếp theo"
+          title="Thẻ tiếp theo (→)"
+          disabled={isLast}
+          onClick={() => goTo(safeIndex + 1)}
+        >
+          ›
+        </button>
       </div>
 
       <CowdiWordCard

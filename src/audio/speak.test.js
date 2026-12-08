@@ -115,9 +115,9 @@ test('tiếng Việt: chọn giọng vi; máy có giọng nhưng không có vi �
   assert.equal(fake.spoken.length, before);
   assert.equal(ends, 1);
 
-  // Tiếng Anh giữ hành vi cũ: không đặt voice
+  // Tiếng Anh (VOICE-IPHONE-FIX): luôn đặt giọng cụ thể, không để Safari tự chọn
   speak('Hello', { lang: 'en-US' });
-  assert.equal(fake.spoken.at(-1).voice, undefined);
+  assert.equal(fake.spoken.at(-1).voice?.name, 'English');
 });
 
 test('lang "auto": máy không có giọng vi → bỏ đoạn tiếng Việt, vẫn đọc đoạn tiếng Anh', () => {
@@ -138,4 +138,48 @@ test('canSpeak / hasVoice / onVoicesChanged', () => {
   assert.equal(fake.listeners.size, 1);
   off();
   assert.equal(fake.listeners.size, 0);
+});
+
+/* ── GEMINI-VOICE-IPHONE-FIX v1.0: chọn giọng tiếng Anh ─────────────── */
+const { pickEnglishVoice, scoreEnglishVoice } = await import('./speak.js');
+const V = (name, lang, extra = {}) => ({ name, lang, localService: true, ...extra });
+const IPHONE_VI = [
+  V('Linh', 'vi-VN'), V('Albert', 'en-US'), V('Bubbles', 'en-US'), V('Eddy (English (US))', 'en-US'),
+  V('Flo (English (US))', 'en-US'), V('Grandma (English (US))', 'en-US'), V('Zarvox', 'en-US'),
+  V('Daniel', 'en-GB'), V('Samantha', 'en-US'), V('Karen', 'en-AU'),
+];
+
+test('iPhone: chọn Samantha, không chọn giọng vui/Eloquence/giọng Việt', async () => {
+  fake.voices = IPHONE_VI;
+  const p = speak('mango');
+  assert.equal(fake.spoken[0].voice.name, 'Samantha');
+  assert.equal(fake.spoken[0].lang, 'en-US');
+  fake.end(); await p;
+});
+
+test('Ưu tiên bản Enhanced/Premium', () => {
+  fake.voices = [V('Samantha', 'en-US'), V('Ava (Premium)', 'en-US')];
+  assert.equal(pickEnglishVoice().name, 'Ava (Premium)');
+});
+
+test('Chỉ có giọng xấu + giọng Việt → không đọc tiếng Anh (null), canSpeak en = false', async () => {
+  fake.voices = [V('Linh', 'vi-VN'), V('Albert', 'en-US'), V('Zarvox', 'en-US')];
+  assert.equal(pickEnglishVoice(), null);
+  assert.equal(canSpeak('en'), false);
+  assert.equal(await speak('mango'), 'none');
+  assert.equal(fake.spoken.length, 0);
+});
+
+test('Danh sách chưa nạp → vẫn đọc theo lang như cũ', async () => {
+  fake.voices = [];
+  const p = speak('cat');
+  assert.equal(fake.spoken[0].voice, undefined);
+  assert.equal(fake.spoken[0].lang, 'en-US');
+  fake.end(); await p;
+});
+
+test('Android Chrome: chọn Google US English', () => {
+  fake.voices = [V('Tiếng Việt Việt Nam', 'vi-VN'), V('English United Kingdom', 'en-GB'), V('Google US English', 'en-US', { localService: false })];
+  assert.equal(pickEnglishVoice().name, 'Google US English');
+  assert.equal(scoreEnglishVoice(V('Grandpa (English (UK))', 'en-GB')), -1);
 });

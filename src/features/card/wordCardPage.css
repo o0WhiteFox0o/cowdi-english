@@ -20,14 +20,18 @@
   margin-bottom: 10px;
 }
 
-.wcp-brand {
+.wcp-brand-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 6px 4px;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: #3D2B14;
+  cursor: pointer;
 }
 
 .wcp-brand-dot {
@@ -35,23 +39,25 @@
   line-height: 1;
 }
 
-.wcp-close-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1.5px solid #E5DAC8;
+.wcp-home-pill {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #C8DDB8;
   background: #FFFFFF;
-  color: #3D2B14;
-  font-size: 1.15rem;
-  font-weight: 700;
+  color: #2E640E;
+  font-family: var(--font);
+  font-size: 0.86rem;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  box-shadow: 0 2px 6px rgba(34, 24, 12, 0.06);
 }
 
-.wcp-close-btn:active {
-  transform: scale(0.94);
+.wcp-home-pill:active {
+  transform: scale(0.96);
 }
 
 .wcp-main {
@@ -128,17 +134,31 @@
   text-align: center;
 }
 
+.wcp-secondary-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 .wcp-secondary-btn {
   width: 100%;
   min-height: 46px;
+  padding: 6px 12px;
   border-radius: 14px;
   border: 1.5px solid #D3D1C7;
   background: #FFFFFF;
   color: #241D15;
   font-family: var(--font);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+.wcp-secondary-btn--accent {
+  border-color: #C8DDB8;
+  background: #EFF8E8;
+  color: #2E640E;
 }
 
 .wcp-empty-card {

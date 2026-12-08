@@ -95,6 +95,7 @@ export default function WordCardPage() {
   const [listenCount, setListenCount] = useState(0);
   const [syncedPendingCount, setSyncedPendingCount] = useState(0);
   const scanLoggedRef = useRef('');
+  const touchStartX = useRef(null);
 
   const via = searchParams.get('v') === 'n' ? 'nfc' : 'qr';
   const normalizedKey = String(rawKey || '').trim().toLowerCase();
@@ -262,6 +263,79 @@ export default function WordCardPage() {
     loginWithGoogle();
   };
 
+  // Danh sách các thẻ cùng chủ đề để chuyển thẻ tiếp/trước ngay sau khi quét QR
+  const siblingKeys = useMemo(() => {
+    if (!resolved) return [];
+    const targetSub = resolved.entry.subtopic;
+    const targetTopic = resolved.entry.topic;
+    const allEntries = Object.entries(cardKeys).filter(([k]) => k !== '_aliases');
+
+    let list = targetSub
+      ? allEntries.filter(([, e]) => e.subtopic === targetSub)
+      : [];
+    if (list.length < 2 && targetTopic) {
+      list = allEntries.filter(([, e]) => e.topic === targetTopic);
+    }
+    if (list.length < 2) {
+      // Fallback sang nhóm thẻ đã có ảnh để bé xem thêm được
+      list = allEntries.filter(([, e]) => e.hasArt);
+    }
+    // Ưu tiên thẻ có ảnh lên trước, giữ thứ tự ổn định
+    list.sort((a, b) => {
+      const artDiff = Number(Boolean(b[1].hasArt)) - Number(Boolean(a[1].hasArt));
+      return artDiff !== 0 ? artDiff : a[0].localeCompare(b[0]);
+    });
+    const keys = list.map(([k]) => k);
+    if (!keys.includes(resolved.key)) keys.unshift(resolved.key);
+    return keys;
+  }, [resolved]);
+
+  const currentIdx = resolved ? siblingKeys.indexOf(resolved.key) : -1;
+  const hasPrev = currentIdx > 0;
+  const hasNext = currentIdx >= 0 && currentIdx < siblingKeys.length - 1;
+
+  const goSibling = useCallback((nextIdx) => {
+    if (nextIdx < 0 || nextIdx >= siblingKeys.length) return;
+    stopSpeaking();
+    const nextKey = siblingKeys[nextIdx];
+    const vParam = searchParams.get('v');
+    const qs = vParam ? `?v=${encodeURIComponent(vParam)}` : '';
+    navigate(`/w/${nextKey}${qs}`, { replace: true });
+  }, [siblingKeys, searchParams, navigate]);
+
+  // Hỗ trợ phím mũi tên trái/phải trên máy tính
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+      if (e.key === 'ArrowRight' && hasNext) {
+        e.preventDefault();
+        goSibling(currentIdx + 1);
+      } else if (e.key === 'ArrowLeft' && hasPrev) {
+        e.preventDefault();
+        goSibling(currentIdx - 1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [goSibling, currentIdx, hasPrev, hasNext]);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches?.[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches?.[0]?.clientX ?? touchStartX.current;
+    const dx = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) >= 50) {
+      e.preventDefault();
+      if (dx < 0 && hasNext) goSibling(currentIdx + 1);
+      else if (dx > 0 && hasPrev) goSibling(currentIdx - 1);
+    }
+  };
+
   const activePet = userData?.activePet
     ? { petId: userData.activePet, stage: userData.petStage || 1 }
     : null;
@@ -274,20 +348,26 @@ export default function WordCardPage() {
   return (
     <div className="wcp-page">
       <header className="wcp-topbar">
-        <div className="wcp-brand">
-          <span className="wcp-brand-dot" aria-hidden="true">🐮</span>
-          <span className="wcp-brand-name">Cowdi English</span>
-        </div>
         <button
           type="button"
-          className="wcp-close-btn"
-          aria-label="Về trang chủ"
+          className="wcp-brand-btn"
           onClick={() => {
             stopSpeaking();
             navigate('/');
           }}
         >
-          ✕
+          <span className="wcp-brand-dot" aria-hidden="true">🐮</span>
+          <span className="wcp-brand-name">Cowdi English</span>
+        </button>
+        <button
+          type="button"
+          className="wcp-home-pill"
+          onClick={() => {
+            stopSpeaking();
+            navigate('/');
+          }}
+        >
+          Vào Cowdi →
         </button>
       </header>
 
@@ -307,10 +387,40 @@ export default function WordCardPage() {
           </div>
         ) : (
           <>
+            {siblingKeys.length > 1 && (
+              <div className="fc-topbar-nav">
+                <button
+                  type="button"
+                  className="fc-nav-arrow"
+                  aria-label="Thẻ trước"
+                  title="Thẻ trước (←)"
+                  disabled={!hasPrev}
+                  onClick={() => goSibling(currentIdx - 1)}
+                >
+                  ‹
+                </button>
+                <div className="fc-counter" aria-live="polite">
+                  {currentIdx + 1} / {siblingKeys.length}
+                </div>
+                <button
+                  type="button"
+                  className="fc-nav-arrow"
+                  aria-label="Thẻ tiếp theo"
+                  title="Thẻ tiếp theo (→)"
+                  disabled={!hasNext}
+                  onClick={() => goSibling(currentIdx + 1)}
+                >
+                  ›
+                </button>
+              </div>
+            )}
+
             <CowdiWordCard
               card={card}
               flipped={flipped}
               onFlip={() => setFlipped((f) => !f)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
               onSpeakWord={playWordOnly}
               onSpeakExample={(_, exText) => playExampleOnly(exText)}
               wordSpeaking={speakingWhat === 'word'}
@@ -340,22 +450,43 @@ export default function WordCardPage() {
                         ? 'Đã lưu vào sổ tay · Đã nhớ ✓'
                         : `Đã lưu vào sổ tay · Đã gặp ${seenCount}/5`}
                   </p>
+                  <div className="wcp-secondary-row">
+                    <button
+                      type="button"
+                      className="wcp-secondary-btn"
+                      onClick={() => navigate('/notebook')}
+                    >
+                      Mở sổ tay
+                    </button>
+                    <button
+                      type="button"
+                      className="wcp-secondary-btn wcp-secondary-btn--accent"
+                      onClick={() => navigate('/')}
+                    >
+                      Vào học Cowdi →
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="wcp-primary-btn"
+                    onClick={handleSaveAndLogin}
+                  >
+                    Lưu từ này vào sổ tay của bé
+                  </button>
                   <button
                     type="button"
                     className="wcp-secondary-btn"
-                    onClick={() => navigate('/review')}
+                    onClick={() => {
+                      stopSpeaking();
+                      navigate('/');
+                    }}
                   >
-                    Mở sổ tay
+                    Vào trang chủ Cowdi English →
                   </button>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className="wcp-primary-btn"
-                  onClick={handleSaveAndLogin}
-                >
-                  Lưu từ này vào sổ tay của bé
-                </button>
+                </>
               )}
             </div>
           </>

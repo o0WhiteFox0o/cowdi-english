@@ -53,9 +53,73 @@ export function pickVoice(bcp) {
     || null;
 }
 
-/** Tiếng Anh giữ hành vi cũ (chỉ đặt lang). Ngôn ngữ khác: đặt giọng cụ thể. false = không đọc được. */
+/* ── Chọn giọng tiếng Anh (GEMINI-VOICE-IPHONE-FIX v1.0) ─────────────
+ * Trước đây tiếng Anh chỉ đặt u.lang, KHÔNG đặt u.voice. Trên iPhone để ngôn ngữ máy là
+ * tiếng Việt, Safari có thể bỏ qua lang và đọc bằng giọng mặc định của máy (giọng Việt) →
+ * "giọng nữ, khó nghe, đọc sai từ". Nếu chọn bừa giọng tiếng Anh đầu danh sách thì lại dính
+ * giọng vui (Albert, Bubbles, Zarvox…) hoặc giọng Eloquence (Eddy, Flo, Grandma…) rất máy.
+ * → Luôn chọn giọng cụ thể theo danh sách ưu tiên, chặn danh sách giọng xấu.
+ */
+export const EN_VOICE_BLOCK = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+export const EN_VOICE_PREFER = [
+  'samantha', 'ava', 'allison', 'susan', 'zoe', 'nicky', 'evan', 'tom', 'alex',
+  'google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy',
+  'daniel', 'serena', 'kate', 'martha', 'google uk english female', 'karen', 'moira', 'tessa',
+];
+export const EN_VOICE_OVERRIDE_KEY = 'cowdi.voice.en';
+
+function readOverride() {
+  try { return window.localStorage?.getItem(EN_VOICE_OVERRIDE_KEY) || ''; } catch { return ''; }
+}
+
+/** Điểm của một giọng tiếng Anh. -1 = không dùng. */
+export function scoreEnglishVoice(v) {
+  const lang = normLang(v?.lang);
+  const name = String(v?.name || '').toLowerCase();
+  if (!lang.startsWith('en') || EN_VOICE_BLOCK.test(name)) return -1;
+  let score = 10;
+  const idx = EN_VOICE_PREFER.findIndex((p) => name.startsWith(p) || name.includes(p));
+  if (idx >= 0) score += 100 - idx;                       // trong danh sách ưu tiên
+  if (/premium|enhanced|natural|neural/.test(name)) score += 20; // bản chất lượng cao
+  if (lang === 'en-us') score += 8;                         // học sinh VN học giọng Mỹ (SGK)
+  else if (lang === 'en-gb') score += 4;
+  if (v.localService) score += 2;                           // đọc được khi mạng yếu
+  return score;
+}
+
+let enVoiceCache;
+/**
+ * @returns {SpeechSynthesisVoice|null|undefined}
+ *   giọng tốt nhất · null = danh sách đã nạp nhưng KHÔNG có giọng tiếng Anh dùng được
+ *   · undefined = danh sách chưa nạp
+ */
+export function pickEnglishVoice() {
+  const voices = getVoices();
+  if (!voices.length) return undefined;
+  const override = readOverride();
+  if (override) {
+    const o = voices.find((v) => v?.name === override && normLang(v?.lang).startsWith('en'));
+    if (o) return o;
+  }
+  if (enVoiceCache && voices.includes(enVoiceCache)) return enVoiceCache;
+  let best = null; let bestScore = -1;
+  for (const v of voices) {
+    const sc = scoreEnglishVoice(v);
+    if (sc > bestScore) { best = v; bestScore = sc; }
+  }
+  enVoiceCache = best;
+  return best;
+}
+if (ttsSupported()) onVoicesChanged(() => { enVoiceCache = undefined; });
+
+/** Đặt giọng cụ thể cho cả tiếng Anh lẫn tiếng Việt. false = máy không có giọng phù hợp → không đọc. */
 function applyVoice(u, bcp) {
-  if (normLang(bcp).startsWith('en')) return true;
+  if (normLang(bcp).startsWith('en')) {
+    const v = pickEnglishVoice();
+    if (v === null) return false;   // tránh giọng Việt đọc tiếng Anh
+    if (v) { u.voice = v; u.lang = v.lang; }
+    return true;
+  }
   const v = pickVoice(bcp);
   if (v === null) return false;
   if (v) u.voice = v;
@@ -88,7 +152,8 @@ export function onVoicesChanged(cb) {
 // eslint-disable-next-line no-unused-vars
 export function canSpeak(lang = 'en', scope) {
   if (String(lang).toLowerCase().startsWith('vi')) return hasVoice('vi');
-  return ttsSupported();
+  if (!ttsSupported()) return false;
+  return pickEnglishVoice() !== null;   // chưa nạp danh sách → coi là đọc được
 }
 
 /* ── Tách đoạn Anh ↔ Việt (lang: 'auto') ───────────────────────────── */
@@ -151,7 +216,8 @@ export function speak(text, opts = {}) {
 
   const bcp = LANG_BCP[lang] || lang;
   // Máy không có giọng tiếng Việt → không đọc (F2), thay vì giọng Tây đọc tiếng Việt
-  if (!normLang(bcp).startsWith('en') && pickVoice(bcp) === null) {
+  const noVoice = normLang(bcp).startsWith('en') ? pickEnglishVoice() === null : pickVoice(bcp) === null;
+  if (noVoice) {
     onEnd?.();
     return Promise.resolve('none');
   }
