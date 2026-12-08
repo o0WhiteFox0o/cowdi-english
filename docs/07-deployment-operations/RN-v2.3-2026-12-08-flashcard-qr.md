@@ -1,8 +1,9 @@
 # Release Notes & Lưu ý Deploy — Cowdi English v2.3 (Thẻ từ Cowdi + Quét QR `/w/:key`)
 
 - **Ngày đóng gói:** 2026-12-08
-- **Nhánh:** `feat/flashcard-qr-v1` (tách từ `main`)
+- **Nhánh / Commit:** `main` @ `edb5223` (đã ghép `feat/flashcard-qr-v1` + `fix/so-tay-tu-lien-ket`)
 - **Môi trường:** Production (`https://cowdi.net`, aaPanel Nginx + Node.js)
+- **Kiểm thử:** `32/32` unit test PASS (`card-keys`, `card`, `dictSync`, `notebook`, `pet-facing`) · `npm run build:prod` PASS
 - **Gói deploy:** `deploy.zip` (đóng gói theo đúng chuẩn `deploy.ps1`, 100% đường dẫn POSIX `/`, 0 file nhạy cảm)
 
 ---
@@ -21,6 +22,12 @@
    - Đã cắt viền khung ngoài của bộ B02, xuất 480 file WebP (960 px + `@sm` 480 px, 0 file > 80 KB), khớp 240/240 với `shared/card-keys.json`.
 4. **Công cụ in thẻ thử (Phần C):**
    - `scripts/print-test-cards.mjs` + file PDF sẵn sàng in: `image/vocab-flashcards/cowdi-test-cards-A4.pdf` (4 thẻ `mango`, `watermelon`, `cow`, `buffalo`).
+5. **Sửa lỗi hướng quay pet (`nativeFacing`, commit `f936b3d`):**
+   - `pets.js` phát sự kiện `cowdi-pet-catalog-updated` khi `/api/pet-motion/catalog` tải xong; `PetAvatar.jsx` lắng nghe để tự lật đúng hướng tức thì.
+   - Bỏ CSS ép cứng `scaleX(-1)` trên `pet.css` (MiniGame/Đấu trường) và `pet-director.css` (`PathPet`); chuyển sang dùng `resolvePetStageFacing` + `shouldFlipPetHorizontal` (`targetFacing`).
+6. **Sửa lỗi Sổ tay từ & liên kết Flashcard / Cowdi Dict (merge `48e75a7`):**
+   - Sửa lỗi thẻ SRS chưa ôn bị +1 lần gặp mỗi ngày, lỗi bộ đếm cũ đẩy thẳng lên Đã nhớ, lỗi tính ngày theo UTC (0h–7h VN), và lỗi không đồng bộ lần gặp mới lên server (`notebookSignature`).
+   - Thêm trường `source` (`lesson | web | card`) hiển thị trên trang tháng; `POST /api/dict/sync` ghi lần gặp vào `user_progress.notebook` theo ngày tra thật; hỗ trợ `/notebook?month=YYYY-MM`.
 
 ---
 
