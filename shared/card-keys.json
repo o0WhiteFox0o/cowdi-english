@@ -5,7 +5,11 @@
   },
   "a-book": {
     "word": "A book",
-    "lessonId": "articles"
+    "lessonId": "articles",
+    "hasArt": true,
+    "artPath": "B06/008_a-book",
+    "batch": "B06",
+    "stt": 8
   },
   "a-double-edged-sword": {
     "word": "A double-edged sword",
@@ -295,7 +299,11 @@
   },
   "alarm": {
     "word": "Alarm",
-    "lessonId": "daily-routine"
+    "lessonId": "daily-routine",
+    "hasArt": true,
+    "artPath": "B06/093_alarm",
+    "batch": "B06",
+    "stt": 93
   },
   "alaska": {
     "word": "Alaska",
@@ -367,7 +375,10 @@
     "word": "Almond milk",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/066_almond-milk",
+    "batch": "B02",
+    "stt": 66
   },
   "alpaca": {
     "word": "Alpaca",
@@ -438,7 +449,10 @@
     "word": "Americano",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/042_americano",
+    "batch": "B02",
+    "stt": 42
   },
   "among": {
     "word": "Among",
@@ -513,7 +527,10 @@
     "word": "Ankle",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/074_ankle",
+    "batch": "B01",
+    "stt": 74
   },
   "anniversary": {
     "word": "Anniversary",
@@ -621,7 +638,10 @@
     "word": "Appetite",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/007_appetite",
+    "batch": "B02",
+    "stt": 7
   },
   "appetizer": {
     "word": "Appetizer",
@@ -633,13 +653,19 @@
     "word": "Apple",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/186_apple",
+    "batch": "B01",
+    "stt": 186
   },
   "apple-juice": {
     "word": "Apple juice",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/088_apple-juice",
+    "batch": "B02",
+    "stt": 88
   },
   "appliance": {
     "word": "Appliance",
@@ -747,6 +773,9 @@
     "word": "Arm",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/061_arm",
+    "batch": "B01",
+    "stt": 61,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -992,7 +1021,10 @@
     "word": "Avocado",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/198_avocado",
+    "batch": "B01",
+    "stt": 198
   },
   "avoid-v-ing": {
     "word": "Avoid + V-ing",
@@ -1011,6 +1043,10 @@
     "word": "baby",
     "lessonId": "s1-me",
     "topic": "person",
+    "hasArt": true,
+    "artPath": "B01/007_baby",
+    "batch": "B01",
+    "stt": 7,
     "subtopic": "human-family"
   },
   "baby-shower": {
@@ -1099,7 +1135,10 @@
     "word": "Balcony",
     "topic": "house",
     "subtopic": "house-rooms",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/150_balcony",
+    "batch": "B02",
+    "stt": 150
   },
   "bald": {
     "word": "Bald",
@@ -1130,7 +1169,10 @@
     "word": "Banana",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/187_banana",
+    "batch": "B01",
+    "stt": 187
   },
   "band": {
     "word": "Band",
@@ -1191,7 +1233,10 @@
     "word": "Barista",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/110_barista",
+    "batch": "B02",
+    "stt": 110
   },
   "bark": {
     "word": "Bark",
@@ -1237,6 +1282,9 @@
     "word": "Bathroom",
     "lessonId": "house",
     "hasArt": true,
+    "artPath": "B02/146_bathroom",
+    "batch": "B02",
+    "stt": 146,
     "topic": "house",
     "subtopic": "house-rooms"
   },
@@ -1308,6 +1356,9 @@
     "lessonId": "s1-wild",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/037_bear",
+    "batch": "B01",
+    "stt": 37,
     "subtopic": "animals-wild"
   },
   "bear-in-mind": {
@@ -1343,6 +1394,9 @@
     "word": "Bedroom",
     "lessonId": "house",
     "hasArt": true,
+    "artPath": "B02/145_bedroom",
+    "batch": "B02",
+    "stt": 145,
     "topic": "house",
     "subtopic": "house-rooms"
   },
@@ -1437,7 +1491,10 @@
     "word": "Beverage",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/085_beverage",
+    "batch": "B02",
+    "stt": 85
   },
   "bias": {
     "word": "Bias",
@@ -1453,6 +1510,9 @@
     "lessonId": "s1-size",
     "topic": "adjective",
     "hasArt": true,
+    "artPath": "B01/015_big",
+    "batch": "B01",
+    "stt": 15,
     "subtopic": "numbers-more"
   },
   "big-brother": {
@@ -1476,6 +1536,9 @@
     "word": "Bill",
     "lessonId": "money-prices",
     "hasArt": true,
+    "artPath": "B02/020_bill",
+    "batch": "B02",
+    "stt": 20,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -1501,7 +1564,10 @@
     "word": "bird",
     "lessonId": "s1-pets",
     "topic": "animal",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/024_bird",
+    "batch": "B01",
+    "stt": 24
   },
   "birthday": {
     "word": "Birthday",
@@ -1536,7 +1602,10 @@
     "word": "Black tea",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/038_black-tea",
+    "batch": "B02",
+    "stt": 38
   },
   "bland": {
     "word": "Bland",
@@ -1552,13 +1621,19 @@
     "word": "Blend",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/138_blend",
+    "batch": "B02",
+    "stt": 138
   },
   "blender": {
     "word": "Blender",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/100_blender",
+    "batch": "B02",
+    "stt": 100
   },
   "blessing": {
     "word": "Blessing",
@@ -1584,7 +1659,11 @@
   "blood": {
     "word": "Blood",
     "topic": "human",
-    "subtopic": "human-body"
+    "subtopic": "human-body",
+    "hasArt": true,
+    "artPath": "B01/080_blood",
+    "batch": "B01",
+    "stt": 80
   },
   "blue": {
     "word": "blue",
@@ -1655,7 +1734,10 @@
     "word": "Bone",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/078_bone",
+    "batch": "B01",
+    "stt": 78
   },
   "bonfire": {
     "word": "Bonfire",
@@ -1715,7 +1797,10 @@
     "word": "Bottle",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/081_bottle",
+    "batch": "B02",
+    "stt": 81
   },
   "bottom-line": {
     "word": "Bottom line",
@@ -1730,7 +1815,10 @@
     "word": "Bowl",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/001_bowl",
+    "batch": "B02",
+    "stt": 1
   },
   "bowling": {
     "word": "Bowling",
@@ -1760,7 +1848,11 @@
   "brain": {
     "word": "Brain",
     "topic": "human",
-    "subtopic": "human-body"
+    "subtopic": "human-body",
+    "hasArt": true,
+    "artPath": "B01/081_brain",
+    "batch": "B01",
+    "stt": 81
   },
   "brainstorm": {
     "word": "Brainstorm",
@@ -1856,7 +1948,10 @@
     "word": "Brew",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/046_brew",
+    "batch": "B02",
+    "stt": 46
   },
   "bridge": {
     "word": "Bridge",
@@ -1925,13 +2020,19 @@
     "word": "Bubble",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/114_bubble",
+    "batch": "B02",
+    "stt": 114
   },
   "bubble-tea": {
     "word": "Bubble tea",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/086_bubble-tea",
+    "batch": "B02",
+    "stt": 86
   },
   "bucket": {
     "word": "Bucket",
@@ -1947,6 +2048,9 @@
     "lessonId": "s1-farm",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/032_buffalo",
+    "batch": "B01",
+    "stt": 32,
     "subtopic": "animals-more"
   },
   "bull": {
@@ -2039,7 +2143,10 @@
     "word": "Buttermilk",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/072_buttermilk",
+    "batch": "B02",
+    "stt": 72
   },
   "by-all-means": {
     "word": "By all means",
@@ -2056,7 +2163,11 @@
   "bye": {
     "word": "bye",
     "lessonId": "s1-hello",
-    "topic": "greeting"
+    "topic": "greeting",
+    "hasArt": true,
+    "artPath": "B01/003_bye",
+    "batch": "B01",
+    "stt": 3
   },
   "cabbage": {
     "word": "Cabbage",
@@ -2086,19 +2197,28 @@
     "word": "Café",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/111_caf",
+    "batch": "B02",
+    "stt": 111
   },
   "cafeteria": {
     "word": "Cafeteria",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/112_cafeteria",
+    "batch": "B02",
+    "stt": 112
   },
   "caffeine": {
     "word": "Caffeine",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/103_caffeine",
+    "batch": "B02",
+    "stt": 103
   },
   "cake": {
     "word": "Cake",
@@ -2171,7 +2291,10 @@
     "word": "Can",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/098_can",
+    "batch": "B02",
+    "stt": 98
   },
   "can-you-repeat": {
     "word": "Can you repeat",
@@ -2239,7 +2362,10 @@
     "word": "Cappuccino",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/041_cappuccino",
+    "batch": "B02",
+    "stt": 41
   },
   "captain": {
     "word": "Captain",
@@ -2373,6 +2499,9 @@
     "lessonId": "s1-pets",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/021_cat",
+    "batch": "B01",
+    "stt": 21,
     "subtopic": "animals-pets"
   },
   "cataphoric-reference": {
@@ -2492,7 +2621,10 @@
     "word": "Chai",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/125_chai",
+    "batch": "B02",
+    "stt": 125
   },
   "chair": {
     "word": "Chair",
@@ -2570,7 +2702,10 @@
     "word": "Cheek",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/054_cheek",
+    "batch": "B01",
+    "stt": 54
   },
   "cheeky": {
     "word": "Cheeky",
@@ -2581,7 +2716,10 @@
     "word": "Cheer",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/109_cheer",
+    "batch": "B02",
+    "stt": 109
   },
   "cheerful": {
     "word": "Cheerful",
@@ -2597,7 +2735,10 @@
     "word": "Cheers",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/101_cheers",
+    "batch": "B02",
+    "stt": 101
   },
   "cheese": {
     "word": "Cheese",
@@ -2614,6 +2755,9 @@
     "word": "Chef",
     "lessonId": "jobs",
     "hasArt": true,
+    "artPath": "B02/024_chef",
+    "batch": "B02",
+    "stt": 24,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -2631,7 +2775,10 @@
     "word": "Cherry",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/196_cherry",
+    "batch": "B01",
+    "stt": 196
   },
   "chess": {
     "word": "Chess",
@@ -2641,13 +2788,19 @@
     "word": "Chest",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/068_chest",
+    "batch": "B01",
+    "stt": 68
   },
   "chew": {
     "word": "Chew",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/014_chew",
+    "batch": "B02",
+    "stt": 14
   },
   "chewy": {
     "word": "Chewy",
@@ -2664,6 +2817,9 @@
     "lessonId": "s1-farm",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/030_chicken",
+    "batch": "B01",
+    "stt": 30,
     "subtopic": "eating-meat-seafood"
   },
   "child": {
@@ -2699,7 +2855,10 @@
     "word": "Chin",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/055_chin",
+    "batch": "B01",
+    "stt": 55
   },
   "china": {
     "word": "China",
@@ -2725,7 +2884,10 @@
     "word": "Chocolate milk",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/070_chocolate-milk",
+    "batch": "B02",
+    "stt": 70
   },
   "chop": {
     "word": "Chop",
@@ -2736,7 +2898,10 @@
     "word": "Chopsticks",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/005_chopsticks",
+    "batch": "B02",
+    "stt": 5
   },
   "chore": {
     "word": "Chore",
@@ -2843,7 +3008,11 @@
   },
   "classroom": {
     "word": "Classroom",
-    "lessonId": "school"
+    "lessonId": "school",
+    "hasArt": true,
+    "artPath": "B06/114_classroom",
+    "batch": "B06",
+    "stt": 114
   },
   "clause": {
     "word": "Clause",
@@ -2968,19 +3137,28 @@
     "word": "Cocoa",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/123_cocoa",
+    "batch": "B02",
+    "stt": 123
   },
   "coconut": {
     "word": "Coconut",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/197_coconut",
+    "batch": "B01",
+    "stt": 197
   },
   "coconut-water": {
     "word": "Coconut water",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/058_coconut-water",
+    "batch": "B02",
+    "stt": 58
   },
   "cod": {
     "word": "Cod",
@@ -2991,6 +3169,9 @@
     "word": "Coffee",
     "lessonId": "food",
     "hasArt": true,
+    "artPath": "B02/034_coffee",
+    "batch": "B02",
+    "stt": 34,
     "topic": "drinking",
     "subtopic": "drinking-hot"
   },
@@ -3032,12 +3213,18 @@
     "word": "Cola",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/096_cola",
+    "batch": "B02",
+    "stt": 96
   },
   "cold": {
     "word": "Cold",
     "lessonId": "weather",
     "hasArt": true,
+    "artPath": "B02/105_cold",
+    "batch": "B02",
+    "stt": 105,
     "topic": "drinking",
     "subtopic": "drinking-more"
   },
@@ -3265,7 +3452,10 @@
     "word": "Condensed milk",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/067_condensed-milk",
+    "batch": "B02",
+    "stt": 67
   },
   "conducted": {
     "word": "Conducted",
@@ -3533,7 +3723,10 @@
     "word": "Cooked",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/030_cooked",
+    "batch": "B02",
+    "stt": 30
   },
   "cooking": {
     "word": "Cooking",
@@ -3553,7 +3746,10 @@
     "word": "Cork",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/134_cork",
+    "batch": "B02",
+    "stt": 134
   },
   "corkscrew": {
     "word": "Corkscrew",
@@ -3687,6 +3883,9 @@
     "lessonId": "s1-farm",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/027_cow",
+    "batch": "B01",
+    "stt": 27,
     "subtopic": "animals-pets"
   },
   "cozy": {
@@ -3699,6 +3898,9 @@
     "lessonId": "s1-water",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/041_crab",
+    "batch": "B01",
+    "stt": 41,
     "subtopic": "eating-meat-seafood"
   },
   "cradle": {
@@ -3718,7 +3920,10 @@
     "word": "Cream",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/068_cream",
+    "batch": "B02",
+    "stt": 68
   },
   "creamy": {
     "word": "Creamy",
@@ -3755,7 +3960,11 @@
   },
   "criteria": {
     "word": "Criteria",
-    "lessonId": "exam-strategies"
+    "lessonId": "exam-strategies",
+    "hasArt": true,
+    "artPath": "B06/282_criteria",
+    "batch": "B06",
+    "stt": 282
   },
   "criterion": {
     "word": "Criterion",
@@ -3863,6 +4072,9 @@
     "word": "Cuisine",
     "lessonId": "culture",
     "hasArt": true,
+    "artPath": "B02/025_cuisine",
+    "batch": "B02",
+    "stt": 25,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -3888,7 +4100,10 @@
     "word": "Cup",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/079_cup",
+    "batch": "B02",
+    "stt": 79
   },
   "curb": {
     "word": "Curb",
@@ -3961,7 +4176,11 @@
   "cute": {
     "word": "Cute",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/091_cute",
+    "batch": "B01",
+    "stt": 91
   },
   "cutting-edge": {
     "word": "Cutting-edge",
@@ -4026,7 +4245,10 @@
     "word": "Dark",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/143_dark",
+    "batch": "B02",
+    "stt": 143
   },
   "darling": {
     "word": "Darling",
@@ -4114,7 +4336,10 @@
     "word": "Decaf",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/104_decaf",
+    "batch": "B02",
+    "stt": 104
   },
   "decathlon": {
     "word": "Decathlon",
@@ -4384,13 +4609,19 @@
     "word": "Dilute",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/139_dilute",
+    "batch": "B02",
+    "stt": 139
   },
   "dining-room": {
     "word": "Dining room",
     "topic": "house",
     "subtopic": "house-rooms",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/148_dining-room",
+    "batch": "B02",
+    "stt": 148
   },
   "dining-table": {
     "word": "Dining table",
@@ -4585,6 +4816,9 @@
     "lessonId": "s1-pets",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/022_dog",
+    "batch": "B01",
+    "stt": 22,
     "subtopic": "animals-pets"
   },
   "dollar": {
@@ -4674,7 +4908,10 @@
     "word": "Dragon fruit",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/202_dragon-fruit",
+    "batch": "B01",
+    "stt": 202
   },
   "dragonfly": {
     "word": "Dragonfly",
@@ -4726,6 +4963,9 @@
     "word": "Drink",
     "lessonId": "at-restaurant",
     "hasArt": true,
+    "artPath": "B02/073_drink",
+    "batch": "B02",
+    "stt": 73,
     "topic": "drinking",
     "subtopic": "drinking-actions"
   },
@@ -4774,6 +5014,9 @@
     "lessonId": "s1-farm",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/029_duck",
+    "batch": "B01",
+    "stt": 29,
     "subtopic": "eating-meat-seafood"
   },
   "due-date": {
@@ -4797,7 +5040,10 @@
     "word": "Durian",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/200_durian",
+    "batch": "B01",
+    "stt": 200
   },
   "during": {
     "word": "During",
@@ -4836,6 +5082,9 @@
     "word": "Ear",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/048_ear",
+    "batch": "B01",
+    "stt": 48,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -4967,7 +5216,10 @@
     "word": "Elbow",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/062_elbow",
+    "batch": "B01",
+    "stt": 62
   },
   "elderly": {
     "word": "Elderly",
@@ -4997,6 +5249,9 @@
     "lessonId": "s1-wild",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/035_elephant",
+    "batch": "B01",
+    "stt": 35,
     "subtopic": "animals-wild"
   },
   "elevator": {
@@ -5129,7 +5384,10 @@
     "word": "Energy drink",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/094_energy-drink",
+    "batch": "B02",
+    "stt": 94
   },
   "engagement": {
     "word": "Engagement",
@@ -5257,7 +5515,10 @@
     "word": "Espresso",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/039_espresso",
+    "batch": "B02",
+    "stt": 39
   },
   "estimate": {
     "word": "Estimate",
@@ -5487,6 +5748,9 @@
     "word": "Eye",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/047_eye",
+    "batch": "B01",
+    "stt": 47,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -5498,13 +5762,19 @@
     "word": "Eyebrow",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/057_eyebrow",
+    "batch": "B01",
+    "stt": 57
   },
   "eyelash": {
     "word": "Eyelash",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/058_eyelash",
+    "batch": "B01",
+    "stt": 58
   },
   "facade": {
     "word": "Facade",
@@ -5514,7 +5784,10 @@
     "word": "Face",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/046_face",
+    "batch": "B01",
+    "stt": 46
   },
   "facilitate": {
     "word": "Facilitate",
@@ -5617,6 +5890,9 @@
     "lessonId": "s1-size",
     "topic": "adjective",
     "hasArt": true,
+    "artPath": "B01/019_fast",
+    "batch": "B01",
+    "stt": 19,
     "subtopic": "transportation-more"
   },
   "faster": {
@@ -5774,7 +6050,10 @@
     "word": "Fill",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/077_fill",
+    "batch": "B02",
+    "stt": 77
   },
   "fill-in-for": {
     "word": "Fill in for",
@@ -5796,7 +6075,10 @@
     "word": "Finger",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/065_finger",
+    "batch": "B01",
+    "stt": 65
   },
   "finish": {
     "word": "Finish",
@@ -5870,6 +6152,9 @@
     "lessonId": "s1-pets",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/023_fish",
+    "batch": "B01",
+    "stt": 23,
     "subtopic": "eating-meat-seafood"
   },
   "fish-sauce": {
@@ -5915,7 +6200,10 @@
     "word": "Flask",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/132_flask",
+    "batch": "B02",
+    "stt": 132
   },
   "flattery": {
     "word": "Flattery",
@@ -5926,7 +6214,10 @@
     "word": "Flavor",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/012_flavor",
+    "batch": "B02",
+    "stt": 12
   },
   "flight": {
     "word": "Flight",
@@ -5996,7 +6287,10 @@
     "word": "Foam",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/115_foam",
+    "batch": "B02",
+    "stt": 115
   },
   "fog": {
     "word": "Fog",
@@ -6045,6 +6339,9 @@
     "word": "Foot",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/075_foot",
+    "batch": "B01",
+    "stt": 75,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -6081,7 +6378,10 @@
     "word": "Forehead",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/056_forehead",
+    "batch": "B01",
+    "stt": 56
   },
   "foreign": {
     "word": "Foreign",
@@ -6107,7 +6407,10 @@
     "word": "Fork",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/003_fork",
+    "batch": "B02",
+    "stt": 3
   },
   "formal": {
     "word": "Formal",
@@ -6203,7 +6506,11 @@
   "freckles": {
     "word": "Freckles",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/098_freckles",
+    "batch": "B01",
+    "stt": 98
   },
   "free-time": {
     "word": "Free time",
@@ -6262,7 +6569,10 @@
     "word": "friend",
     "lessonId": "s1-me",
     "topic": "person",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/010_friend",
+    "batch": "B01",
+    "stt": 10
   },
   "friendly": {
     "word": "Friendly",
@@ -6279,6 +6589,9 @@
     "lessonId": "s1-water",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/039_frog",
+    "batch": "B01",
+    "stt": 39,
     "subtopic": "animals-more"
   },
   "front-desk": {
@@ -6293,7 +6606,10 @@
     "word": "Frozen",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/029_frozen",
+    "batch": "B02",
+    "stt": 29
   },
   "fruit": {
     "word": "Fruit",
@@ -6319,6 +6635,9 @@
     "word": "Full",
     "lessonId": "pronunciation-vowels",
     "hasArt": true,
+    "artPath": "B02/010_full",
+    "batch": "B02",
+    "stt": 10,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -6374,7 +6693,10 @@
     "word": "Garage",
     "topic": "house",
     "subtopic": "house-rooms",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/149_garage",
+    "batch": "B02",
+    "stt": 149
   },
   "garden": {
     "word": "Garden",
@@ -6548,13 +6870,19 @@
     "word": "Ginger ale",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/122_ginger-ale",
+    "batch": "B02",
+    "stt": 122
   },
   "ginger-tea": {
     "word": "Ginger tea",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/043_ginger-tea",
+    "batch": "B02",
+    "stt": 43
   },
   "giraffe": {
     "word": "Giraffe",
@@ -6597,7 +6925,10 @@
     "word": "Glass",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/080_glass",
+    "batch": "B02",
+    "stt": 80
   },
   "glass-ceiling": {
     "word": "Glass ceiling",
@@ -6718,13 +7049,19 @@
     "word": "Grape",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/188_grape",
+    "batch": "B01",
+    "stt": 188
   },
   "grape-juice": {
     "word": "Grape juice",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/089_grape-juice",
+    "batch": "B02",
+    "stt": 89
   },
   "grass": {
     "word": "Grass",
@@ -6757,7 +7094,10 @@
     "word": "gray",
     "lessonId": "s1-color-2",
     "topic": "color",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/012_gray",
+    "batch": "B01",
+    "stt": 12
   },
   "greasy": {
     "word": "Greasy",
@@ -6778,7 +7118,10 @@
     "word": "Green tea",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/037_green-tea",
+    "batch": "B02",
+    "stt": 37
   },
   "greenland": {
     "word": "Greenland",
@@ -6837,7 +7180,10 @@
     "word": "Gulp",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/075_gulp",
+    "batch": "B02",
+    "stt": 75
   },
   "gym": {
     "word": "Gym",
@@ -6909,6 +7255,9 @@
     "word": "Hand",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/064_hand",
+    "batch": "B01",
+    "stt": 64,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -6959,7 +7308,10 @@
     "word": "Hard",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/141_hard",
+    "batch": "B02",
+    "stt": 141
   },
   "hardware": {
     "word": "Hardware",
@@ -6992,6 +7344,9 @@
     "word": "Head",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/045_head",
+    "batch": "B01",
+    "stt": 45,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -7026,6 +7381,9 @@
     "lessonId": "s1-shape",
     "topic": "shape",
     "hasArt": true,
+    "artPath": "B01/014_heart",
+    "batch": "B01",
+    "stt": 14,
     "subtopic": "human-body"
   },
   "heartbreak": {
@@ -7078,7 +7436,10 @@
     "word": "hello",
     "lessonId": "s1-hello",
     "topic": "greeting",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/001_hello",
+    "batch": "B01",
+    "stt": 1
   },
   "helmet": {
     "word": "Helmet",
@@ -7106,7 +7467,10 @@
     "word": "Herbal tea",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/036_herbal-tea",
+    "batch": "B02",
+    "stt": 36
   },
   "hereby": {
     "word": "Hereby",
@@ -7201,7 +7565,10 @@
     "word": "Hip",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/071_hip",
+    "batch": "B01",
+    "stt": 71
   },
   "hippo": {
     "word": "Hippo",
@@ -7270,7 +7637,10 @@
     "word": "Honey",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/130_honey",
+    "batch": "B02",
+    "stt": 130
   },
   "honeymoon": {
     "word": "Honeymoon",
@@ -7306,6 +7676,9 @@
     "lessonId": "s1-farm",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/031_horse",
+    "batch": "B01",
+    "stt": 31,
     "subtopic": "animals-pets"
   },
   "hospital": {
@@ -7334,7 +7707,10 @@
     "word": "Hot chocolate",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/035_hot-chocolate",
+    "batch": "B02",
+    "stt": 35
   },
   "hotel": {
     "word": "Hotel",
@@ -7424,6 +7800,9 @@
     "word": "Hungry",
     "lessonId": "food",
     "hasArt": true,
+    "artPath": "B02/008_hungry",
+    "batch": "B02",
+    "stt": 8,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -7490,7 +7869,10 @@
     "word": "Ice",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/049_ice",
+    "batch": "B02",
+    "stt": 49
   },
   "iceberg": {
     "word": "Iceberg",
@@ -7501,19 +7883,28 @@
     "word": "Iced",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/107_iced",
+    "batch": "B02",
+    "stt": 107
   },
   "iced-coffee": {
     "word": "Iced coffee",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/057_iced-coffee",
+    "batch": "B02",
+    "stt": 57
   },
   "iced-tea": {
     "word": "Iced tea",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/056_iced-tea",
+    "batch": "B02",
+    "stt": 56
   },
   "iceland": {
     "word": "Iceland",
@@ -8107,13 +8498,19 @@
     "word": "Juice",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/050_juice",
+    "batch": "B02",
+    "stt": 50
   },
   "juicy": {
     "word": "Juicy",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/032_juicy",
+    "batch": "B02",
+    "stt": 32
   },
   "jump": {
     "word": "Jump",
@@ -8182,7 +8579,10 @@
     "word": "Kettle",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/099_kettle",
+    "batch": "B02",
+    "stt": 99
   },
   "key": {
     "word": "Key",
@@ -8223,7 +8623,11 @@
   "kind": {
     "word": "Kind",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/104_kind",
+    "batch": "B01",
+    "stt": 104
   },
   "kindergarten": {
     "word": "Kindergarten",
@@ -8249,6 +8653,9 @@
     "word": "Kitchen",
     "lessonId": "house",
     "hasArt": true,
+    "artPath": "B02/144_kitchen",
+    "batch": "B02",
+    "stt": 144,
     "topic": "house",
     "subtopic": "house-rooms"
   },
@@ -8261,13 +8668,19 @@
     "word": "Knee",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/073_knee",
+    "batch": "B01",
+    "stt": 73
   },
   "knife": {
     "word": "Knife",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/004_knife",
+    "batch": "B02",
+    "stt": 4
   },
   "knitting": {
     "word": "Knitting",
@@ -8419,7 +8832,10 @@
     "word": "Latte",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/040_latte",
+    "batch": "B02",
+    "stt": 40
   },
   "latvia": {
     "word": "Latvia",
@@ -8502,12 +8918,18 @@
     "word": "Leftover",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/031_leftover",
+    "batch": "B02",
+    "stt": 31
   },
   "leg": {
     "word": "Leg",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/072_leg",
+    "batch": "B01",
+    "stt": 72,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -8531,13 +8953,19 @@
     "word": "Lemon",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/194_lemon",
+    "batch": "B01",
+    "stt": 194
   },
   "lemonade": {
     "word": "Lemonade",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/051_lemonade",
+    "batch": "B02",
+    "stt": 51
   },
   "length": {
     "word": "Length",
@@ -8619,6 +9047,9 @@
     "word": "Light",
     "lessonId": "pronunciation-tricky",
     "hasArt": true,
+    "artPath": "B02/142_light",
+    "batch": "B02",
+    "stt": 142,
     "topic": "drinking",
     "subtopic": "drinking-more"
   },
@@ -8658,7 +9089,10 @@
     "word": "Lime",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/195_lime",
+    "batch": "B01",
+    "stt": 195
   },
   "limitation": {
     "word": "Limitation",
@@ -8681,6 +9115,9 @@
     "lessonId": "s1-wild",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/033_lion",
+    "batch": "B01",
+    "stt": 33,
     "subtopic": "animals-wild"
   },
   "lion-dance": {
@@ -8692,7 +9129,10 @@
     "word": "Lip",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/053_lip",
+    "batch": "B01",
+    "stt": 53
   },
   "liquor": {
     "word": "Liquor",
@@ -8726,6 +9166,9 @@
     "word": "Living room",
     "lessonId": "house",
     "hasArt": true,
+    "artPath": "B02/147_living-room",
+    "batch": "B02",
+    "stt": 147,
     "topic": "house",
     "subtopic": "house-rooms"
   },
@@ -8780,7 +9223,10 @@
     "word": "long",
     "lessonId": "s1-size",
     "topic": "adjective",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/017_long",
+    "batch": "B01",
+    "stt": 17
   },
   "long-distance": {
     "word": "Long-distance",
@@ -8898,13 +9344,20 @@
   "lung": {
     "word": "Lung",
     "topic": "human",
-    "subtopic": "human-body"
+    "subtopic": "human-body",
+    "hasArt": true,
+    "artPath": "B01/082_lung",
+    "batch": "B01",
+    "stt": 82
   },
   "lychee": {
     "word": "Lychee",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/201_lychee",
+    "batch": "B01",
+    "stt": 201
   },
   "magnetic": {
     "word": "Magnetic",
@@ -8980,13 +9433,19 @@
     "word": "Mango",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/189_mango",
+    "batch": "B01",
+    "stt": 189
   },
   "mango-juice": {
     "word": "Mango juice",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/091_mango-juice",
+    "batch": "B02",
+    "stt": 91
   },
   "mansion": {
     "word": "Mansion",
@@ -9093,7 +9552,10 @@
     "word": "Matcha",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/124_matcha",
+    "batch": "B02",
+    "stt": 124
   },
   "materialistic": {
     "word": "Materialistic",
@@ -9203,6 +9665,9 @@
     "word": "Menu",
     "lessonId": "at-restaurant",
     "hasArt": true,
+    "artPath": "B02/017_menu",
+    "batch": "B02",
+    "stt": 17,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -9297,6 +9762,9 @@
     "word": "Milk",
     "lessonId": "food",
     "hasArt": true,
+    "artPath": "B02/063_milk",
+    "batch": "B02",
+    "stt": 63,
     "topic": "drinking",
     "subtopic": "drinking-dairy"
   },
@@ -9304,13 +9772,19 @@
     "word": "Milk tea",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/044_milk-tea",
+    "batch": "B02",
+    "stt": 44
   },
   "milkshake": {
     "word": "Milkshake",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/053_milkshake",
+    "batch": "B02",
+    "stt": 53
   },
   "million": {
     "word": "Million",
@@ -9331,7 +9805,10 @@
     "word": "Mineral water",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/060_mineral-water",
+    "batch": "B02",
+    "stt": 60
   },
   "minimum": {
     "word": "Minimum",
@@ -9342,7 +9819,10 @@
     "word": "Mint",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/131_mint",
+    "batch": "B02",
+    "stt": 131
   },
   "minus": {
     "word": "Minus",
@@ -9398,7 +9878,10 @@
     "word": "Mocha",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/045_mocha",
+    "batch": "B02",
+    "stt": 45
   },
   "mock-test": {
     "word": "Mock test",
@@ -9412,7 +9895,10 @@
     "word": "Mocktail",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/126_mocktail",
+    "batch": "B02",
+    "stt": 126
   },
   "modern": {
     "word": "Modern",
@@ -9446,6 +9932,9 @@
     "lessonId": "s1-wild",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/036_monkey",
+    "batch": "B01",
+    "stt": 36,
     "subtopic": "animals-wild"
   },
   "monologue": {
@@ -9577,12 +10066,18 @@
     "lessonId": "s1-pets",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/026_mouse",
+    "batch": "B01",
+    "stt": 26,
     "subtopic": "animals-more"
   },
   "mouth": {
     "word": "Mouth",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/050_mouth",
+    "batch": "B01",
+    "stt": 50,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -9605,7 +10100,10 @@
     "word": "Mug",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/082_mug",
+    "batch": "B02",
+    "stt": 82
   },
   "mule": {
     "word": "Mule",
@@ -9638,7 +10136,10 @@
     "word": "Muscle",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/079_muscle",
+    "batch": "B01",
+    "stt": 79
   },
   "muscular": {
     "word": "Muscular",
@@ -9689,7 +10190,10 @@
     "word": "Napkin",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/006_napkin",
+    "batch": "B02",
+    "stt": 6
   },
   "nation": {
     "word": "Nation",
@@ -9719,7 +10223,10 @@
     "word": "Neck",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/059_neck",
+    "batch": "B01",
+    "stt": 59
   },
   "negligible": {
     "word": "Negligible",
@@ -9916,7 +10423,10 @@
     "word": "Non-alcoholic",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/108_non-alcoholic",
+    "batch": "B02",
+    "stt": 108
   },
   "non-defining": {
     "word": "Non-defining",
@@ -9965,6 +10475,9 @@
     "word": "Nose",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/049_nose",
+    "batch": "B01",
+    "stt": 49,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -10055,7 +10568,10 @@
     "word": "Oat milk",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/071_oat-milk",
+    "batch": "B02",
+    "stt": 71
   },
   "obesity": {
     "word": "Obesity",
@@ -10287,7 +10803,10 @@
     "word": "Orange juice",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/087_orange-juice",
+    "batch": "B02",
+    "stt": 87
   },
   "orca": {
     "word": "Orca",
@@ -10303,6 +10822,9 @@
     "word": "Order",
     "lessonId": "at-restaurant",
     "hasArt": true,
+    "artPath": "B02/019_order",
+    "batch": "B02",
+    "stt": 19,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -10314,6 +10836,9 @@
     "word": "Organic",
     "lessonId": "ielts-vocab-food",
     "hasArt": true,
+    "artPath": "B02/028_organic",
+    "batch": "B02",
+    "stt": 28,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -10505,13 +11030,20 @@
   "pale": {
     "word": "Pale",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/101_pale",
+    "batch": "B01",
+    "stt": 101
   },
   "palm": {
     "word": "Palm",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/067_palm",
+    "batch": "B01",
+    "stt": 67
   },
   "palm-sunday": {
     "word": "Palm Sunday",
@@ -10540,7 +11072,10 @@
     "word": "Papaya",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/199_papaya",
+    "batch": "B01",
+    "stt": 199
   },
   "parade": {
     "word": "Parade",
@@ -10724,7 +11259,10 @@
     "word": "Peach",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/193_peach",
+    "batch": "B01",
+    "stt": 193
   },
   "peacock": {
     "word": "Peacock",
@@ -10957,6 +11495,9 @@
     "lessonId": "s1-farm",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/028_pig",
+    "batch": "B01",
+    "stt": 28,
     "subtopic": "animals-pets"
   },
   "pigeon": {
@@ -10998,19 +11539,28 @@
     "word": "Pineapple",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/192_pineapple",
+    "batch": "B01",
+    "stt": 192
   },
   "pineapple-juice": {
     "word": "Pineapple juice",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/090_pineapple-juice",
+    "batch": "B02",
+    "stt": 90
   },
   "pink": {
     "word": "pink",
     "lessonId": "s1-color-1",
     "topic": "color",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/011_pink",
+    "batch": "B01",
+    "stt": 11
   },
   "pitch": {
     "word": "Pitch",
@@ -11021,13 +11571,19 @@
     "word": "Pitcher",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/084_pitcher",
+    "batch": "B02",
+    "stt": 84
   },
   "pizza": {
     "word": "Pizza",
     "topic": "eating",
     "subtopic": "eating-meals",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/270_pizza",
+    "batch": "B01",
+    "stt": 270
   },
   "plagiarism": {
     "word": "Plagiarism",
@@ -11119,7 +11675,10 @@
     "word": "please",
     "lessonId": "s1-hello",
     "topic": "greeting",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/002_please",
+    "batch": "B01",
+    "stt": 2
   },
   "plummet": {
     "word": "Plummet",
@@ -11128,7 +11687,11 @@
   "plump": {
     "word": "Plump",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/103_plump",
+    "batch": "B01",
+    "stt": 103
   },
   "plus": {
     "word": "Plus",
@@ -11303,6 +11866,9 @@
     "word": "Pour",
     "lessonId": "toeic-part1-photos",
     "hasArt": true,
+    "artPath": "B02/076_pour",
+    "batch": "B02",
+    "stt": 76,
     "topic": "drinking",
     "subtopic": "drinking-actions"
   },
@@ -11412,7 +11978,11 @@
   "pretty": {
     "word": "Pretty",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/090_pretty",
+    "batch": "B01",
+    "stt": 90
   },
   "preventive": {
     "word": "Preventive",
@@ -11625,7 +12195,10 @@
     "word": "Punch",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/127_punch",
+    "batch": "B02",
+    "stt": 127
   },
   "puppy": {
     "word": "Puppy",
@@ -11734,7 +12307,10 @@
     "word": "Quench",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/120_quench",
+    "batch": "B02",
+    "stt": 120
   },
   "question": {
     "word": "Question",
@@ -11768,6 +12344,9 @@
     "lessonId": "s1-pets",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/025_rabbit",
+    "batch": "B01",
+    "stt": 25,
     "subtopic": "animals-pets"
   },
   "raccoon": {
@@ -12027,7 +12606,10 @@
     "word": "Refill",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/102_refill",
+    "batch": "B02",
+    "stt": 102
   },
   "refine": {
     "word": "Refine",
@@ -12041,7 +12623,10 @@
     "word": "Refreshing",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/062_refreshing",
+    "batch": "B02",
+    "stt": 62
   },
   "refrigerator": {
     "word": "Refrigerator",
@@ -12550,7 +13135,10 @@
     "word": "Root beer",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/121_root-beer",
+    "batch": "B02",
+    "stt": 121
   },
   "rose": {
     "word": "Rose",
@@ -12783,7 +13371,10 @@
     "word": "Sauce",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/016_sauce",
+    "batch": "B02",
+    "stt": 16
   },
   "saudi-arabia": {
     "word": "Saudi Arabia",
@@ -12820,7 +13411,11 @@
   "scar": {
     "word": "Scar",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/100_scar",
+    "batch": "B01",
+    "stt": 100
   },
   "scared": {
     "word": "Scared",
@@ -13012,7 +13607,10 @@
     "word": "Serve",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/018_serve",
+    "batch": "B02",
+    "stt": 18
   },
   "server": {
     "word": "Server",
@@ -13064,7 +13662,10 @@
     "word": "Shake",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/137_shake",
+    "batch": "B02",
+    "stt": 137
   },
   "shall-we": {
     "word": "Shall we...?",
@@ -13088,6 +13689,9 @@
     "lessonId": "s1-water",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/043_shark",
+    "batch": "B01",
+    "stt": 43,
     "subtopic": "animals-sea"
   },
   "she": {
@@ -13187,6 +13791,9 @@
     "lessonId": "s1-size",
     "topic": "adjective",
     "hasArt": true,
+    "artPath": "B01/018_short",
+    "batch": "B01",
+    "stt": 18,
     "subtopic": "human-appearance"
   },
   "shortcut": {
@@ -13212,7 +13819,10 @@
     "word": "Shoulder",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/060_shoulder",
+    "batch": "B01",
+    "stt": 60
   },
   "show": {
     "word": "Show",
@@ -13230,6 +13840,9 @@
     "lessonId": "s1-water",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/042_shrimp",
+    "batch": "B01",
+    "stt": 42,
     "subtopic": "eating-meat-seafood"
   },
   "shrine": {
@@ -13329,13 +13942,19 @@
     "word": "Sip",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/074_sip",
+    "batch": "B02",
+    "stt": 74
   },
   "sip-slowly": {
     "word": "Sip slowly",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/140_sip-slowly",
+    "batch": "B02",
+    "stt": 140
   },
   "sister": {
     "word": "Sister",
@@ -13410,7 +14029,10 @@
     "word": "Skin",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/077_skin",
+    "batch": "B01",
+    "stt": 77
   },
   "skunk": {
     "word": "Skunk",
@@ -13477,6 +14099,9 @@
     "lessonId": "s1-size",
     "topic": "adjective",
     "hasArt": true,
+    "artPath": "B01/020_slow",
+    "batch": "B01",
+    "stt": 20,
     "subtopic": "transportation-more"
   },
   "slug": {
@@ -13496,13 +14121,19 @@
     "word": "Slurp",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/135_slurp",
+    "batch": "B02",
+    "stt": 135
   },
   "small": {
     "word": "small",
     "lessonId": "s1-size",
     "topic": "adjective",
     "hasArt": true,
+    "artPath": "B01/016_small",
+    "batch": "B01",
+    "stt": 16,
     "subtopic": "numbers-more"
   },
   "small-talk": {
@@ -13517,7 +14148,10 @@
     "word": "Smell",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/013_smell",
+    "batch": "B02",
+    "stt": 13
   },
   "smile": {
     "word": "Smile",
@@ -13533,13 +14167,19 @@
     "word": "Smooth",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/116_smooth",
+    "batch": "B02",
+    "stt": 116
   },
   "smoothie": {
     "word": "Smoothie",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/052_smoothie",
+    "batch": "B02",
+    "stt": 52
   },
   "snack": {
     "word": "Snack",
@@ -13557,6 +14197,9 @@
     "lessonId": "s1-wild",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/038_snake",
+    "batch": "B01",
+    "stt": 38,
     "subtopic": "animals-wild"
   },
   "sneakers": {
@@ -13616,7 +14259,10 @@
     "word": "Soda",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/054_soda",
+    "batch": "B02",
+    "stt": 54
   },
   "sofa": {
     "word": "Sofa",
@@ -13633,7 +14279,10 @@
     "word": "Soft drink",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/097_soft-drink",
+    "batch": "B02",
+    "stt": 97
   },
   "software": {
     "word": "Software",
@@ -13766,7 +14415,10 @@
     "word": "Soy milk",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/065_soy-milk",
+    "batch": "B02",
+    "stt": 65
   },
   "soy-sauce": {
     "word": "Soy sauce",
@@ -13807,7 +14459,10 @@
     "word": "Sparkling water",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/055_sparkling-water",
+    "batch": "B02",
+    "stt": 55
   },
   "sparrow": {
     "word": "Sparrow",
@@ -13884,7 +14539,10 @@
     "word": "Spill",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/136_spill",
+    "batch": "B02",
+    "stt": 136
   },
   "spill-the-beans": {
     "word": "Spill the beans",
@@ -13916,13 +14574,19 @@
     "word": "Spoon",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/002_spoon",
+    "batch": "B02",
+    "stt": 2
   },
   "sports-drink": {
     "word": "Sports drink",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/095_sports-drink",
+    "batch": "B02",
+    "stt": 95
   },
   "sports-store": {
     "word": "Sports store",
@@ -14060,6 +14724,9 @@
     "lessonId": "s1-shape",
     "topic": "shape",
     "hasArt": true,
+    "artPath": "B01/013_star",
+    "batch": "B01",
+    "stt": 13,
     "subtopic": "nature-more"
   },
   "starfish": {
@@ -14132,7 +14799,10 @@
     "word": "Steep",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/047_steep",
+    "batch": "B02",
+    "stt": 47
   },
   "steering-wheel": {
     "word": "Steering wheel",
@@ -14179,6 +14849,9 @@
     "word": "Stomach",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/069_stomach",
+    "batch": "B01",
+    "stt": 69,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -14232,7 +14905,11 @@
   "straight": {
     "word": "Straight",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/095_straight",
+    "batch": "B01",
+    "stt": 95
   },
   "straightforward": {
     "word": "Straightforward",
@@ -14248,13 +14925,19 @@
     "word": "Straw",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/061_straw",
+    "batch": "B02",
+    "stt": 61
   },
   "strawberry": {
     "word": "Strawberry",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/191_strawberry",
+    "batch": "B01",
+    "stt": 191
   },
   "strawman": {
     "word": "Strawman",
@@ -14289,7 +14972,10 @@
     "word": "Strong",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/117_strong",
+    "batch": "B02",
+    "stt": 117
   },
   "stronger": {
     "word": "Stronger",
@@ -14426,13 +15112,19 @@
     "word": "Sugar cane juice",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/092_sugar-cane-juice",
+    "batch": "B02",
+    "stt": 92
   },
   "sugarcane-juice": {
     "word": "Sugarcane juice",
     "topic": "drinking",
     "subtopic": "drinking-cold",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/059_sugarcane-juice",
+    "batch": "B02",
+    "stt": 59
   },
   "suggest": {
     "word": "Suggest",
@@ -14605,7 +15297,10 @@
     "word": "Swallow",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/015_swallow",
+    "batch": "B02",
+    "stt": 15
   },
   "swamp": {
     "word": "Swamp",
@@ -14728,7 +15423,10 @@
     "word": "Syrup",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/129_syrup",
+    "batch": "B02",
+    "stt": 129
   },
   "t-shirt": {
     "word": "T-shirt",
@@ -14859,7 +15557,10 @@
     "word": "Taste",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/011_taste",
+    "batch": "B02",
+    "stt": 11
   },
   "tasty": {
     "word": "Tasty",
@@ -14879,7 +15580,10 @@
     "word": "Tea",
     "topic": "drinking",
     "subtopic": "drinking-hot",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/033_tea",
+    "batch": "B02",
+    "stt": 33
   },
   "teacher": {
     "word": "Teacher",
@@ -14894,7 +15598,10 @@
     "word": "Teahouse",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/113_teahouse",
+    "batch": "B02",
+    "stt": 113
   },
   "team": {
     "word": "Team",
@@ -14909,7 +15616,10 @@
     "word": "Teapot",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/083_teapot",
+    "batch": "B02",
+    "stt": 83
   },
   "tear": {
     "word": "Tear",
@@ -15062,7 +15772,11 @@
   "thank-you": {
     "word": "thank you",
     "lessonId": "s1-hello",
-    "topic": "greeting"
+    "topic": "greeting",
+    "hasArt": true,
+    "artPath": "B01/004_thank-you",
+    "batch": "B01",
+    "stt": 4
   },
   "thanksgiving": {
     "word": "Thanksgiving",
@@ -15138,7 +15852,11 @@
   "thin": {
     "word": "Thin",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/085_thin",
+    "batch": "B01",
+    "stt": 85
   },
   "think": {
     "word": "Think",
@@ -15160,13 +15878,19 @@
     "word": "Thirst",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/119_thirst",
+    "batch": "B02",
+    "stt": 119
   },
   "thirsty": {
     "word": "Thirsty",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/009_thirsty",
+    "batch": "B02",
+    "stt": 9
   },
   "thirteen": {
     "word": "Thirteen",
@@ -15226,7 +15950,10 @@
     "word": "Thumb",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/066_thumb",
+    "batch": "B01",
+    "stt": 66
   },
   "thunder": {
     "word": "Thunder",
@@ -15267,6 +15994,9 @@
     "lessonId": "s1-wild",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/034_tiger",
+    "batch": "B01",
+    "stt": 34,
     "subtopic": "animals-wild"
   },
   "time": {
@@ -15291,6 +16021,9 @@
     "word": "Tip",
     "lessonId": "at-restaurant",
     "hasArt": true,
+    "artPath": "B02/021_tip",
+    "batch": "B02",
+    "stt": 21,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -15332,7 +16065,10 @@
     "word": "Toast",
     "topic": "drinking",
     "subtopic": "drinking-actions",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/078_toast",
+    "batch": "B02",
+    "stt": 78
   },
   "toaster": {
     "word": "Toaster",
@@ -15347,7 +16083,10 @@
     "word": "Toe",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/076_toe",
+    "batch": "B01",
+    "stt": 76
   },
   "together": {
     "word": "Together",
@@ -15388,7 +16127,10 @@
     "word": "Tongue",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/052_tongue",
+    "batch": "B01",
+    "stt": 52
   },
   "tongue-in-cheek": {
     "word": "Tongue-in-cheek",
@@ -15398,12 +16140,18 @@
     "word": "Tonic",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/128_tonic",
+    "batch": "B02",
+    "stt": 128
   },
   "tooth": {
     "word": "Tooth",
     "lessonId": "body",
     "hasArt": true,
+    "artPath": "B01/051_tooth",
+    "batch": "B01",
+    "stt": 51,
     "topic": "human",
     "subtopic": "human-body"
   },
@@ -15710,7 +16458,10 @@
     "word": "Tumbler",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/133_tumbler",
+    "batch": "B02",
+    "stt": 133
   },
   "tuna": {
     "word": "Tuna",
@@ -15752,6 +16503,9 @@
     "lessonId": "s1-water",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/040_turtle",
+    "batch": "B01",
+    "stt": 40,
     "subtopic": "animals-pets"
   },
   "tutor": {
@@ -16058,7 +16812,10 @@
     "word": "Vegan",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/027_vegan",
+    "batch": "B02",
+    "stt": 27
   },
   "vegetable": {
     "word": "Vegetable",
@@ -16068,6 +16825,9 @@
     "word": "Vegetarian",
     "lessonId": "at-restaurant",
     "hasArt": true,
+    "artPath": "B02/026_vegetarian",
+    "batch": "B02",
+    "stt": 26,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -16246,12 +17006,18 @@
     "word": "Waist",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/070_waist",
+    "batch": "B01",
+    "stt": 70
   },
   "waiter": {
     "word": "Waiter",
     "lessonId": "at-restaurant",
     "hasArt": true,
+    "artPath": "B02/022_waiter",
+    "batch": "B02",
+    "stt": 22,
     "topic": "eating",
     "subtopic": "eating-more"
   },
@@ -16259,7 +17025,10 @@
     "word": "Waitress",
     "topic": "eating",
     "subtopic": "eating-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/023_waitress",
+    "batch": "B02",
+    "stt": 23
   },
   "wake-up": {
     "word": "Wake up",
@@ -16320,6 +17089,9 @@
     "word": "Warm",
     "lessonId": "weather",
     "hasArt": true,
+    "artPath": "B02/106_warm",
+    "batch": "B02",
+    "stt": 106,
     "topic": "drinking",
     "subtopic": "drinking-more"
   },
@@ -16367,6 +17139,9 @@
     "word": "Water",
     "lessonId": "food",
     "hasArt": true,
+    "artPath": "B02/048_water",
+    "batch": "B02",
+    "stt": 48,
     "topic": "drinking",
     "subtopic": "drinking-cold"
   },
@@ -16384,7 +17159,10 @@
     "word": "Watermelon",
     "topic": "eating",
     "subtopic": "eating-fruits",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/190_watermelon",
+    "batch": "B01",
+    "stt": 190
   },
   "wave": {
     "word": "Wave",
@@ -16399,7 +17177,10 @@
     "word": "Weak",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/118_weak",
+    "batch": "B02",
+    "stt": 118
   },
   "weakness": {
     "word": "Weakness",
@@ -16499,6 +17280,9 @@
     "lessonId": "s1-water",
     "topic": "animal",
     "hasArt": true,
+    "artPath": "B01/044_whale",
+    "batch": "B01",
+    "stt": 44,
     "subtopic": "animals-sea"
   },
   "what": {
@@ -16550,7 +17334,10 @@
     "word": "Whipped cream",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/069_whipped-cream",
+    "batch": "B02",
+    "stt": 69
   },
   "whiskey": {
     "word": "Whiskey",
@@ -16826,13 +17613,20 @@
   "wrinkle": {
     "word": "Wrinkle",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/099_wrinkle",
+    "batch": "B01",
+    "stt": 99
   },
   "wrist": {
     "word": "Wrist",
     "topic": "human",
     "subtopic": "human-body",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B01/063_wrist",
+    "batch": "B01",
+    "stt": 63
   },
   "write": {
     "word": "Write",
@@ -16917,13 +17711,19 @@
     "word": "Yogurt",
     "topic": "drinking",
     "subtopic": "drinking-dairy",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/064_yogurt",
+    "batch": "B02",
+    "stt": 64
   },
   "yogurt-drink": {
     "word": "Yogurt drink",
     "topic": "drinking",
     "subtopic": "drinking-more",
-    "hasArt": true
+    "hasArt": true,
+    "artPath": "B02/093_yogurt-drink",
+    "batch": "B02",
+    "stt": 93
   },
   "you": {
     "word": "You",

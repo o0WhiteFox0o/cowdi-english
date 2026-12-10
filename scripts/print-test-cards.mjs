@@ -84,9 +84,10 @@ function buildLookup() {
   return map;
 }
 
-async function readCardArtDataUri(key) {
-  const smPath = path.join(CARDS_DIR, `${key}@sm.webp`);
-  const lgPath = path.join(CARDS_DIR, `${key}.webp`);
+async function readCardArtDataUri(key, artPath) {
+  const rel = artPath || key;
+  const smPath = path.join(CARDS_DIR, `${rel}@sm.webp`);
+  const lgPath = path.join(CARDS_DIR, `${rel}.webp`);
   const src = fs.existsSync(smPath) ? smPath : fs.existsSync(lgPath) ? lgPath : null;
   if (!src) return null;
   const pngBuf = await sharp(src).resize(240, 240, { fit: 'contain', background: '#ffffff' }).png().toBuffer();
@@ -113,7 +114,7 @@ async function renderCardSvg(key, entry, origin, offsetX, offsetY) {
     color: { dark: '#111111', light: '#FFFFFF' },
   });
 
-  const thumbUri = await readCardArtDataUri(key);
+  const thumbUri = await readCardArtDataUri(key, entry?.artPath);
   const pad = 44;
   const border = 44;
   const cardX = offsetX + pad;

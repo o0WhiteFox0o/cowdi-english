@@ -14,6 +14,48 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'public', 'cards');
 const CARD_KEYS_PATH = path.join(ROOT, 'shared', 'card-keys.json');
 const MISSING_CSV_PATH = path.join(ROOT, 'image', 'vocab-flashcards', 'MISSING_CARDS.csv');
+const CSV_BATCH_DIR = path.join(ROOT, 'image', 'vocab-flashcards', 'csv-batches');
+
+function loadBatchLookup() {
+  const lookup = new Map();
+  if (!fs.existsSync(CSV_BATCH_DIR)) return lookup;
+  const files = fs.readdirSync(CSV_BATCH_DIR).filter((f) => /^flashcard_B\d+\.csv$/i.test(f)).sort();
+  for (const file of files) {
+    const batch = file.match(/(B\d+)/i)[1].toUpperCase();
+    const lines = fs.readFileSync(path.join(CSV_BATCH_DIR, file), 'utf8')
+      .replace(/^\uFEFF/, '')
+      .split(/\r?\n/)
+      .filter(Boolean);
+    if (lines.length < 2) continue;
+    const header = lines[0].split(',').map((s) => s.replace(/^\uFEFF/, '').trim().replace(/^"|"$/g, '').toLowerCase());
+    const idxStt = header.indexOf('stt');
+    const idxWord = header.indexOf('word');
+    if (idxWord < 0) continue;
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(',');
+      const rawWord = (cols[idxWord] || '').trim().replace(/^"|"$/g, '');
+      const rawStt = idxStt >= 0 ? (cols[idxStt] || '').trim().replace(/^"|"$/g, '') : String(i);
+      const sttNum = Number.parseInt(rawStt, 10);
+      const sttPad = String(Number.isFinite(sttNum) ? sttNum : i).padStart(3, '0');
+      const key = toCardKey(rawWord);
+      if (key && !lookup.has(key)) lookup.set(key, { batch, sttPad });
+    }
+  }
+  return lookup;
+}
+
+function scanExistingArtRecursive(dir, set = new Set()) {
+  if (!fs.existsSync(dir)) return set;
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) scanExistingArtRecursive(full, set);
+    else if (ent.isFile() && ent.name.endsWith('.webp') && !ent.name.endsWith('@sm.webp')) {
+      const k = filenameToCardKey(ent.name);
+      if (k) set.add(k);
+    }
+  }
+  return set;
+}
 
 const DEFAULT_INPUT_DIRS = [
   path.join(ROOT, 'image', 'vocab-flashcards', 'B01-drive'),
@@ -162,6 +204,7 @@ async function main() {
     errors: [],
   };
 
+  const batchLookup = loadBatchLookup();
   for (const item of files) {
     const key = filenameToCardKey(item.name);
     if (!key || !isValidCardKey(key)) {
@@ -172,8 +215,12 @@ async function main() {
       stats.duplicates.push(`${key} (${item.dir}/${item.name})`);
     }
 
-    const outLarge = path.join(OUT_DIR, `${key}.webp`);
-    const outSmall = path.join(OUT_DIR, `${key}@sm.webp`);
+    const loc = batchLookup.get(key);
+    const targetDir = loc ? path.join(OUT_DIR, loc.batch) : path.join(OUT_DIR, 'extra');
+    fs.mkdirSync(targetDir, { recursive: true });
+    const stem = loc ? `${loc.sttPad}_${key}` : key;
+    const outLarge = path.join(targetDir, `${stem}.webp`);
+    const outSmall = path.join(targetDir, `${stem}@sm.webp`);
     try {
       const res = await processImage(item.fullPath, outLarge, outSmall, { trimBorder });
       stats.processed++;
@@ -192,11 +239,7 @@ async function main() {
 
   // So khớp với toàn bộ card-keys.json để xuất danh sách ảnh còn thiếu
   const allKeys = Object.keys(cardKeys).filter((k) => k !== '_aliases');
-  const existingArt = new Set(
-    fs.readdirSync(OUT_DIR)
-      .filter((f) => f.endsWith('.webp') && !f.endsWith('@sm.webp'))
-      .map((f) => f.slice(0, -5))
-  );
+  const existingArt = scanExistingArtRecursive(OUT_DIR);
 
   const missingRows = [];
   const missingByTopic = new Map();

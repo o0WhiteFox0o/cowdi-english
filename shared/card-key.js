@@ -45,14 +45,19 @@ export function resolveCardKey(rawKey, cardKeysMap) {
 }
 
 /**
- * Chuyển `cardKey` sang đường dẫn ảnh tĩnh WebP (960px & 480px @sm).
+ * Chuyển `cardKey` (và tuỳ chọn `artPath` dạng `B01/001_bowl` hoặc `extra/baby`)
+ * sang đường dẫn ảnh tĩnh WebP (960px & 480px @sm).
  * @param {string} key
+ * @param {string} [artPath]
  */
-export function getCardArtUrls(key) {
+export function getCardArtUrls(key, artPath) {
   if (!isValidCardKey(key)) return null;
+  const rel = typeof artPath === 'string' && artPath.trim()
+    ? artPath.trim().replace(/^\/+/, '').replace(/\.webp$/i, '')
+    : key;
   return {
-    lg: `/cards/${key}.webp`,
-    sm: `/cards/${key}@sm.webp`,
-    srcSet: `/cards/${key}@sm.webp 480w, /cards/${key}.webp 960w`,
+    lg: `/cards/${rel}.webp`,
+    sm: `/cards/${rel}@sm.webp`,
+    srcSet: `/cards/${rel}@sm.webp 480w, /cards/${rel}.webp 960w`,
   };
 }

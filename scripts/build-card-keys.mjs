@@ -31,7 +31,7 @@ function normalizeWordForCompare(word) {
  * Xây bảng card-keys từ danh sách mục { word, lessonId?, topic?, subtopic? }.
  * Ném lỗi nếu 2 từ khác nhau sinh ra cùng một cardKey.
  */
-export function buildCardKeys(entries, { aliases = STATIC_ALIASES, existingArtKeys = null } = {}) {
+export function buildCardKeys(entries, { aliases = STATIC_ALIASES, existingArtKeys = null, existingArtMap = null } = {}) {
   const map = {};
   const owners = new Map();
 
@@ -57,12 +57,17 @@ export function buildCardKeys(entries, { aliases = STATIC_ALIASES, existingArtKe
     }
 
     owners.set(key, { word: rawWord, norm, source: item.source || 'unknown' });
+    const artMeta = existingArtMap ? existingArtMap.get(key) : null;
+    const hasArt = Boolean(artMeta || (existingArtKeys && existingArtKeys.has(key)));
     const record = {
       word: rawWord,
       ...(item.lessonId ? { lessonId: item.lessonId } : {}),
       ...(item.topic ? { topic: item.topic } : {}),
       ...(item.subtopic ? { subtopic: item.subtopic } : {}),
-      ...(existingArtKeys && existingArtKeys.has(key) ? { hasArt: true } : {}),
+      ...(hasArt ? { hasArt: true } : {}),
+      ...(artMeta?.artPath && artMeta.artPath !== key ? { artPath: artMeta.artPath } : {}),
+      ...(artMeta?.batch ? { batch: artMeta.batch } : {}),
+      ...(artMeta?.stt != null ? { stt: artMeta.stt } : {}),
     };
     map[key] = record;
   }
@@ -109,25 +114,52 @@ export function collectAllVocabEntries() {
   return entries;
 }
 
-function scanExistingArtKeys() {
-  const keys = new Set();
-  if (!fs.existsSync(CARDS_DIR)) return keys;
-  for (const f of fs.readdirSync(CARDS_DIR)) {
-    if (f.endsWith('.webp') && !f.endsWith('@sm.webp')) {
-      keys.add(f.slice(0, -5));
+function parseArtFilename(fileName) {
+  const stem = fileName.slice(0, -5); // bỏ '.webp'
+  const sttMatch = stem.match(/^(\d+)[_\-\s]+(.+)$/);
+  const stt = sttMatch ? Number.parseInt(sttMatch[1], 10) : null;
+  const rawName = sttMatch ? sttMatch[2] : stem;
+  const key = toCardKey(rawName.replace(/_/g, ' '));
+  return { stem, key, stt: Number.isFinite(stt) ? stt : null };
+}
+
+function scanExistingArtMap() {
+  const artMap = new Map();
+  if (!fs.existsSync(CARDS_DIR)) return artMap;
+
+  const walk = (dir, relPrefix = '') => {
+    const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+    for (const ent of entries) {
+      const full = path.join(dir, ent.name);
+      const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) {
+        walk(full, rel);
+      } else if (ent.isFile() && ent.name.endsWith('.webp') && !ent.name.endsWith('@sm.webp')) {
+        const { stem, key, stt } = parseArtFilename(ent.name);
+        if (!key) continue;
+        const artPath = relPrefix ? `${relPrefix}/${stem}` : stem;
+        const batchMatch = relPrefix.match(/^(B\d+)$/i);
+        const batch = batchMatch ? batchMatch[1].toUpperCase() : (relPrefix || null);
+        // Ưu tiên ảnh trong thư mục B01..B07 hơn ảnh ngoài
+        const prev = artMap.get(key);
+        if (!prev || (!prev.batch?.startsWith('B') && batch?.startsWith('B'))) {
+          artMap.set(key, { artPath, batch, stt });
+        }
+      }
     }
-  }
-  return keys;
+  };
+  walk(CARDS_DIR);
+  return artMap;
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const entries = collectAllVocabEntries();
-  const artKeys = scanExistingArtKeys();
-  const result = buildCardKeys(entries, { existingArtKeys: artKeys });
+  const artMap = scanExistingArtMap();
+  const result = buildCardKeys(entries, { existingArtMap: artMap });
   const totalKeys = Object.keys(result).filter((k) => k !== '_aliases').length;
   fs.writeFileSync(OUT_FILE, JSON.stringify(result, null, 2) + '\n', 'utf8');
   console.log(
-    `[build-card-keys] Exported ${totalKeys} card keys (${artKeys.size} with art) to shared/card-keys.json`
+    `[build-card-keys] Exported ${totalKeys} card keys (${artMap.size} with art) to shared/card-keys.json`
   );
 }

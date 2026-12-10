@@ -284,9 +284,17 @@ export function resolveWordCardArt(word) {
   if (!cardKey) return null;
   const entry = cardKeys[cardKey];
   if (!entry || !entry.hasArt) return null;
-  const urls = getCardArtUrls(cardKey);
+  const urls = getCardArtUrls(cardKey, entry.artPath);
   if (!urls) return null;
-  return { src: urls.lg, sm: urls.sm, srcSet: urls.srcSet, cardKey };
+  return {
+    src: urls.lg,
+    sm: urls.sm,
+    srcSet: urls.srcSet,
+    cardKey,
+    artPath: entry.artPath || cardKey,
+    batch: entry.batch || null,
+    stt: entry.stt ?? null,
+  };
 }
 
 /** Lấy ảnh WebP override của Icon UI (nếu Admin đã tải lên server). */

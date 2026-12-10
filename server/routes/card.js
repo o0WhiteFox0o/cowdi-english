@@ -93,14 +93,18 @@ function replaceMetaTag(html, attrName, attrVal, newContent) {
   return html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
-export function injectCardOg(baseHtml, { key, word, meaning, hasArt, siteOrigin }) {
+export function injectCardOg(baseHtml, { key, word, meaning, hasArt, artPath, siteOrigin }) {
   const origin = String(siteOrigin || 'https://cowdi.net').replace(/\/+$/, '');
   const title = meaning
     ? `${word} · ${meaning} — Cowdi English`
     : `${word} — Cowdi English`;
   const description = 'Quét thẻ để nghe Cowdi đọc và lưu từ vào sổ tay.';
+  const relArt = (artPath || key)
+    .split('/')
+    .map((seg) => encodeURIComponent(seg))
+    .join('/');
   const imageUrl = hasArt
-    ? `${origin}/cards/${encodeURIComponent(key)}.webp`
+    ? `${origin}/cards/${relArt}.webp`
     : `${origin}/pwa-512x512.webp`;
   const canonicalUrl = `${origin}/w/${encodeURIComponent(key)}`;
 
@@ -217,17 +221,19 @@ export function createCardLandingRouter({
 
     const word = resolved.entry.word;
     const meaning = meaningsMap.get(word.toLowerCase()) || '';
+    const artRel = resolved.entry.artPath || resolved.key;
     const artFileExists =
       Boolean(resolved.entry.hasArt) ||
-      fs.existsSync(path.join(repoRoot, 'cards', `${resolved.key}.webp`)) ||
-      fs.existsSync(path.join(repoRoot, 'public', 'cards', `${resolved.key}.webp`)) ||
-      fs.existsSync(path.join(repoRoot, 'dist', 'cards', `${resolved.key}.webp`));
+      fs.existsSync(path.join(repoRoot, 'cards', `${artRel}.webp`)) ||
+      fs.existsSync(path.join(repoRoot, 'public', 'cards', `${artRel}.webp`)) ||
+      fs.existsSync(path.join(repoRoot, 'dist', 'cards', `${artRel}.webp`));
 
     const html = injectCardOg(baseHtml, {
       key: resolved.key,
       word,
       meaning,
       hasArt: artFileExists,
+      artPath: resolved.entry.artPath || null,
       siteOrigin,
     });
     res.set('Cache-Control', 'public, max-age=300');
