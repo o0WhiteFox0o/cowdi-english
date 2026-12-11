@@ -1143,7 +1143,11 @@
   "bald": {
     "word": "Bald",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/094_bald",
+    "batch": "B01",
+    "stt": 94
   },
   "ball": {
     "word": "Ball",
@@ -1368,7 +1372,11 @@
   "beard": {
     "word": "Beard",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/097_beard",
+    "batch": "B01",
+    "stt": 97
   },
   "beat-around-the-bush": {
     "word": "Beat around the bush",
@@ -1654,7 +1662,11 @@
   "blonde": {
     "word": "Blonde",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/096_blonde",
+    "batch": "B01",
+    "stt": 96
   },
   "blood": {
     "word": "Blood",
@@ -1838,7 +1850,11 @@
   "boy": {
     "word": "boy",
     "lessonId": "s1-me",
-    "topic": "person"
+    "topic": "person",
+    "hasArt": true,
+    "artPath": "B01/005_boy",
+    "batch": "B01",
+    "stt": 5
   },
   "boyfriend": {
     "word": "Boyfriend",
@@ -2934,7 +2950,11 @@
   "chubby": {
     "word": "Chubby",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/088_chubby",
+    "batch": "B01",
+    "stt": 88
   },
   "chug": {
     "word": "Chug",
@@ -5902,7 +5922,11 @@
   "fat": {
     "word": "Fat",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/084_fat",
+    "batch": "B01",
+    "stt": 84
   },
   "father": {
     "word": "Father",
@@ -6892,7 +6916,11 @@
   "girl": {
     "word": "girl",
     "lessonId": "s1-me",
-    "topic": "person"
+    "topic": "person",
+    "hasArt": true,
+    "artPath": "B01/006_girl",
+    "batch": "B01",
+    "stt": 6
   },
   "girlfriend": {
     "word": "Girlfriend",
@@ -7276,7 +7304,11 @@
   "handsome": {
     "word": "Handsome",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/089_handsome",
+    "batch": "B01",
+    "stt": 89
   },
   "hangover": {
     "word": "Hangover",
@@ -10672,7 +10704,11 @@
   "old": {
     "word": "Old",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/093_old",
+    "batch": "B01",
+    "stt": 93
   },
   "olympics": {
     "word": "Olympics",
@@ -14079,7 +14115,11 @@
   "slim": {
     "word": "Slim",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/086_slim",
+    "batch": "B01",
+    "stt": 86
   },
   "slogan": {
     "word": "Slogan",
@@ -15520,12 +15560,20 @@
   "tall": {
     "word": "Tall",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/083_tall",
+    "batch": "B01",
+    "stt": 83
   },
   "tan": {
     "word": "Tan",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/102_tan",
+    "batch": "B01",
+    "stt": 102
   },
   "tangential": {
     "word": "Tangential",
@@ -17732,7 +17780,11 @@
   "young": {
     "word": "Young",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/092_young",
+    "batch": "B01",
+    "stt": 92
   },
   "your": {
     "word": "Your",
