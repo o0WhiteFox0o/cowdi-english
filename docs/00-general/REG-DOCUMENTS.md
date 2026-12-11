@@ -38,6 +38,7 @@
 |---|---|---|---|---|---|---|
 | LOG | **Bảng điều khiển tiến độ toàn dự án** (workstream, quyết định chờ, rủi ro, nhật ký mốc) | [LOG-PROGRESS.md](../01-project-management/LOG-PROGRESS.md) | COWDI | sống | Approved | — |
 | CHK | **Checklist kiểm kê các phân hệ Cowdi English (chốt 05/12/2026)** | [CHECKLIST-PHAN-HE-2026-12-05.md](../01-project-management/CHECKLIST-PHAN-HE-2026-12-05.md) | COWDI | 2026-12-05 | Approved | (mới 2026-12-05) |
+| TASK | **Kế hoạch sản xuất 6.000 ảnh Flashcard B01–B07 & Handoff đa thiết bị** | [TASK-FLASHCARD-ART-BATCH-2026-12.md](../05-implementation/TASK-FLASHCARD-ART-BATCH-2026-12.md) | VOCAB, FLASHCARD | 2026-12-11 | Active | (mới 2026-12-11) |
 | CHG | **Nhật ký thay đổi theo ngày toàn dự án** + tài liệu sửa gần nhất (tự động) | [changelog/CHG-INDEX.md](../01-project-management/changelog/CHG-INDEX.md) | DOCS | sống | Approved | (mới 2026-11-28) |
 | CHG | Nhật ký thay đổi từng chức năng (15 file `CHG-<MÃ>.md`) | [changelog/](../01-project-management/changelog/CHG-INDEX.md) | từng FT | sống | Approved | (mới 2026-11-28) |
 | TASK | **Checklist Kinh tế v2 GĐ0–GĐ9 + quyết định đã chốt `D1–D17`** | [TASK.md](../../TASK.md) | ECONOMY, ARENA, GACHA | sống | Approved (GĐ0–4 xong, GĐ5–6 gần xong) | — |
