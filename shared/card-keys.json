@@ -520,6 +520,10 @@
   "angry": {
     "word": "Angry",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/122_angry",
+    "batch": "B01",
+    "stt": 122,
     "topic": "human",
     "subtopic": "human-emotions"
   },
@@ -835,7 +839,11 @@
   "ashamed": {
     "word": "Ashamed",
     "topic": "human",
-    "subtopic": "human-emotions"
+    "subtopic": "human-emotions",
+    "hasArt": true,
+    "artPath": "B01/129_ashamed",
+    "batch": "B01",
+    "stt": 129
   },
   "asia": {
     "word": "Asia",
@@ -1116,7 +1124,11 @@
   "bake": {
     "word": "Bake",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/244_bake",
+    "batch": "B01",
+    "stt": 244
   },
   "bakery": {
     "word": "Bakery",
@@ -1344,7 +1356,11 @@
   "bean": {
     "word": "Bean",
     "topic": "eating",
-    "subtopic": "eating-vegetables"
+    "subtopic": "eating-vegetables",
+    "hasArt": true,
+    "artPath": "B01/218_bean",
+    "batch": "B01",
+    "stt": 218
   },
   "bean-bag": {
     "word": "Bean bag",
@@ -1368,7 +1384,11 @@
   "beard": {
     "word": "Beard",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/097_beard",
+    "batch": "B01",
+    "stt": 97
   },
   "beat-around-the-bush": {
     "word": "Beat around the bush",
@@ -1586,7 +1606,11 @@
   "bitter": {
     "word": "Bitter",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/282_bitter",
+    "batch": "B01",
+    "stt": 282
   },
   "black": {
     "word": "black",
@@ -1654,7 +1678,11 @@
   "blonde": {
     "word": "Blonde",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/096_blonde",
+    "batch": "B01",
+    "stt": 96
   },
   "blood": {
     "word": "Blood",
@@ -1779,13 +1807,21 @@
   "bored": {
     "word": "Bored",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/126_bored",
+    "batch": "B01",
+    "stt": 126,
     "topic": "human",
     "subtopic": "human-emotions"
   },
   "born": {
     "word": "Born",
     "topic": "human",
-    "subtopic": "human-lifecycle"
+    "subtopic": "human-lifecycle",
+    "hasArt": true,
+    "artPath": "B01/153_born",
+    "batch": "B01",
+    "stt": 153
   },
   "both": {
     "word": "Both",
@@ -1838,7 +1874,11 @@
   "boy": {
     "word": "boy",
     "lessonId": "s1-me",
-    "topic": "person"
+    "topic": "person",
+    "hasArt": true,
+    "artPath": "B01/005_boy",
+    "batch": "B01",
+    "stt": 5
   },
   "boyfriend": {
     "word": "Boyfriend",
@@ -1879,7 +1919,11 @@
   "brave": {
     "word": "Brave",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/105_brave",
+    "batch": "B01",
+    "stt": 105
   },
   "brazil": {
     "word": "Brazil",
@@ -1893,6 +1937,10 @@
   "bread": {
     "word": "Bread",
     "lessonId": "food",
+    "hasArt": true,
+    "artPath": "B01/266_bread",
+    "batch": "B01",
+    "stt": 266,
     "topic": "eating",
     "subtopic": "eating-meals"
   },
@@ -2126,7 +2174,11 @@
   "butter": {
     "word": "Butter",
     "topic": "eating",
-    "subtopic": "eating-meals"
+    "subtopic": "eating-meals",
+    "hasArt": true,
+    "artPath": "B01/274_butter",
+    "batch": "B01",
+    "stt": 274
   },
   "butterflies": {
     "word": "Butterflies",
@@ -2172,7 +2224,11 @@
   "cabbage": {
     "word": "Cabbage",
     "topic": "eating",
-    "subtopic": "eating-vegetables"
+    "subtopic": "eating-vegetables",
+    "hasArt": true,
+    "artPath": "B01/210_cabbage",
+    "batch": "B01",
+    "stt": 210
   },
   "cabinet": {
     "word": "Cabinet",
@@ -2577,7 +2633,11 @@
   "celery": {
     "word": "Celery",
     "topic": "eating",
-    "subtopic": "eating-vegetables"
+    "subtopic": "eating-vegetables",
+    "hasArt": true,
+    "artPath": "B01/222_celery",
+    "batch": "B01",
+    "stt": 222
   },
   "cell": {
     "word": "Cell",
@@ -2743,6 +2803,10 @@
   "cheese": {
     "word": "Cheese",
     "lessonId": "pronunciation-consonants",
+    "hasArt": true,
+    "artPath": "B01/273_cheese",
+    "batch": "B01",
+    "stt": 273,
     "topic": "eating",
     "subtopic": "eating-meals"
   },
@@ -3004,7 +3068,11 @@
   "classmate": {
     "word": "Classmate",
     "topic": "human",
-    "subtopic": "human-family"
+    "subtopic": "human-family",
+    "hasArt": true,
+    "artPath": "B01/147_classmate",
+    "batch": "B01",
+    "stt": 147
   },
   "classroom": {
     "word": "Classroom",
@@ -3034,7 +3102,11 @@
   "clever": {
     "word": "Clever",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/113_clever",
+    "batch": "B01",
+    "stt": 113
   },
   "client": {
     "word": "Client",
@@ -3526,7 +3598,11 @@
   "confused": {
     "word": "Confused",
     "topic": "human",
-    "subtopic": "human-emotions"
+    "subtopic": "human-emotions",
+    "hasArt": true,
+    "artPath": "B01/130_confused",
+    "batch": "B01",
+    "stt": 130
   },
   "congestion": {
     "word": "Congestion",
@@ -3716,6 +3792,10 @@
   "cook": {
     "word": "Cook",
     "lessonId": "daily-routine",
+    "hasArt": true,
+    "artPath": "B01/240_cook",
+    "batch": "B01",
+    "stt": 240,
     "topic": "eating",
     "subtopic": "eating-cooking"
   },
@@ -3759,7 +3839,11 @@
   "corn": {
     "word": "Corn",
     "topic": "eating",
-    "subtopic": "eating-vegetables"
+    "subtopic": "eating-vegetables",
+    "hasArt": true,
+    "artPath": "B01/215_corn",
+    "batch": "B01",
+    "stt": 215
   },
   "corner": {
     "word": "Corner",
@@ -3956,7 +4040,11 @@
   "crispy": {
     "word": "Crispy",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/288_crispy",
+    "batch": "B01",
+    "stt": 288
   },
   "criteria": {
     "word": "Criteria",
@@ -4024,7 +4112,11 @@
   "crunchy": {
     "word": "Crunchy",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/292_crunchy",
+    "batch": "B01",
+    "stt": 292
   },
   "crush": {
     "word": "Crush",
@@ -4320,7 +4412,11 @@
   "death": {
     "word": "Death",
     "topic": "human",
-    "subtopic": "human-more"
+    "subtopic": "human-more",
+    "hasArt": true,
+    "artPath": "B01/185_death",
+    "batch": "B01",
+    "stt": 185
   },
   "debate": {
     "word": "Debate",
@@ -4528,6 +4624,10 @@
   "dessert": {
     "word": "Dessert",
     "lessonId": "at-restaurant",
+    "hasArt": true,
+    "artPath": "B01/276_dessert",
+    "batch": "B01",
+    "stt": 276,
     "topic": "eating",
     "subtopic": "eating-meals"
   },
@@ -5161,12 +5261,20 @@
   "egg": {
     "word": "Egg",
     "topic": "eating",
-    "subtopic": "eating-meals"
+    "subtopic": "eating-meals",
+    "hasArt": true,
+    "artPath": "B01/272_egg",
+    "batch": "B01",
+    "stt": 272
   },
   "eggplant": {
     "word": "Eggplant",
     "topic": "eating",
-    "subtopic": "eating-vegetables"
+    "subtopic": "eating-vegetables",
+    "hasArt": true,
+    "artPath": "B01/223_eggplant",
+    "batch": "B01",
+    "stt": 223
   },
   "egypt": {
     "word": "Egypt",
@@ -5310,6 +5418,10 @@
   "embarrassed": {
     "word": "Embarrassed",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/133_embarrassed",
+    "batch": "B01",
+    "stt": 133,
     "topic": "human",
     "subtopic": "human-emotions"
   },
@@ -6000,7 +6112,11 @@
   "fianc": {
     "word": "Fiancé",
     "topic": "human",
-    "subtopic": "human-family"
+    "subtopic": "human-family",
+    "hasArt": true,
+    "artPath": "B01/150_fianc",
+    "batch": "B01",
+    "stt": 150
   },
   "fiance": {
     "word": "Fiancée",
@@ -6624,7 +6740,11 @@
   "fry": {
     "word": "Fry",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/242_fry",
+    "batch": "B01",
+    "stt": 242
   },
   "fuel": {
     "word": "Fuel",
@@ -6892,12 +7012,20 @@
   "girl": {
     "word": "girl",
     "lessonId": "s1-me",
-    "topic": "person"
+    "topic": "person",
+    "hasArt": true,
+    "artPath": "B01/006_girl",
+    "batch": "B01",
+    "stt": 6
   },
   "girlfriend": {
     "word": "Girlfriend",
     "topic": "human",
-    "subtopic": "human-family"
+    "subtopic": "human-family",
+    "hasArt": true,
+    "artPath": "B01/149_girlfriend",
+    "batch": "B01",
+    "stt": 149
   },
   "gist": {
     "word": "Gist",
@@ -7140,7 +7268,11 @@
   "grill": {
     "word": "Grill",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/243_grill",
+    "batch": "B01",
+    "stt": 243
   },
   "grocery": {
     "word": "Grocery",
@@ -7155,7 +7287,11 @@
   "grow-up": {
     "word": "Grow up",
     "topic": "human",
-    "subtopic": "human-lifecycle"
+    "subtopic": "human-lifecycle",
+    "hasArt": true,
+    "artPath": "B01/154_grow-up",
+    "batch": "B01",
+    "stt": 154
   },
   "guava": {
     "word": "Guava",
@@ -7239,7 +7375,11 @@
   "ham": {
     "word": "Ham",
     "topic": "eating",
-    "subtopic": "eating-meat-seafood"
+    "subtopic": "eating-meat-seafood",
+    "hasArt": true,
+    "artPath": "B01/236_ham",
+    "batch": "B01",
+    "stt": 236
   },
   "hammock": {
     "word": "Hammock",
@@ -7291,6 +7431,10 @@
   "happy": {
     "word": "Happy",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/120_happy",
+    "batch": "B01",
+    "stt": 120,
     "topic": "human",
     "subtopic": "human-emotions"
   },
@@ -7370,7 +7514,11 @@
   "health": {
     "word": "Health",
     "topic": "human",
-    "subtopic": "human-more"
+    "subtopic": "human-more",
+    "hasArt": true,
+    "artPath": "B01/183_health",
+    "batch": "B01",
+    "stt": 183
   },
   "healthy": {
     "word": "Healthy",
@@ -7631,7 +7779,11 @@
   "honest": {
     "word": "Honest",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/106_honest",
+    "batch": "B01",
+    "stt": 106
   },
   "honey": {
     "word": "Honey",
@@ -7763,7 +7915,11 @@
   "hug": {
     "word": "Hug",
     "topic": "human",
-    "subtopic": "human-lifecycle"
+    "subtopic": "human-lifecycle",
+    "hasArt": true,
+    "artPath": "B01/170_hug",
+    "batch": "B01",
+    "stt": 170
   },
   "huge": {
     "word": "Huge",
@@ -7773,7 +7929,11 @@
   "humble": {
     "word": "Humble",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/117_humble",
+    "batch": "B01",
+    "stt": 117
   },
   "humid": {
     "word": "Humid",
@@ -8756,7 +8916,11 @@
   "lamb": {
     "word": "Lamb",
     "topic": "eating",
-    "subtopic": "eating-meat-seafood"
+    "subtopic": "eating-meat-seafood",
+    "hasArt": true,
+    "artPath": "B01/227_lamb",
+    "batch": "B01",
+    "stt": 227
   },
   "lamp": {
     "word": "Lamp",
@@ -9588,7 +9752,11 @@
   "meal": {
     "word": "Meal",
     "topic": "eating",
-    "subtopic": "eating-more"
+    "subtopic": "eating-more",
+    "hasArt": true,
+    "artPath": "B01/299_meal",
+    "batch": "B01",
+    "stt": 299
   },
   "meanwhile": {
     "word": "Meanwhile",
@@ -9751,7 +9919,11 @@
   "mild": {
     "word": "Mild",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/284_mild",
+    "batch": "B01",
+    "stt": 284
   },
   "mile": {
     "word": "Mile",
@@ -9795,7 +9967,11 @@
   "mind": {
     "word": "Mind",
     "topic": "human",
-    "subtopic": "human-more"
+    "subtopic": "human-more",
+    "hasArt": true,
+    "artPath": "B01/173_mind",
+    "batch": "B01",
+    "stt": 173
   },
   "mine": {
     "word": "Mine",
@@ -9868,7 +10044,11 @@
   "mix": {
     "word": "Mix",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/251_mix",
+    "batch": "B01",
+    "stt": 251
   },
   "mixed-conditional": {
     "word": "Mixed conditional",
@@ -10239,7 +10419,11 @@
   "neighbor": {
     "word": "Neighbor",
     "topic": "human",
-    "subtopic": "human-family"
+    "subtopic": "human-family",
+    "hasArt": true,
+    "artPath": "B01/145_neighbor",
+    "batch": "B01",
+    "stt": 145
   },
   "neighborhood": {
     "word": "Neighborhood",
@@ -10444,6 +10628,10 @@
   "noodle": {
     "word": "Noodle",
     "lessonId": "food",
+    "hasArt": true,
+    "artPath": "B01/265_noodle",
+    "batch": "B01",
+    "stt": 265,
     "topic": "eating",
     "subtopic": "eating-meals"
   },
@@ -10672,7 +10860,11 @@
   "old": {
     "word": "Old",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/093_old",
+    "batch": "B01",
+    "stt": 93
   },
   "olympics": {
     "word": "Olympics",
@@ -10859,7 +11051,11 @@
   "orphan": {
     "word": "Orphan",
     "topic": "human",
-    "subtopic": "human-family"
+    "subtopic": "human-family",
+    "hasArt": true,
+    "artPath": "B01/152_orphan",
+    "batch": "B01",
+    "stt": 152
   },
   "ostensibly": {
     "word": "Ostensibly",
@@ -11119,7 +11315,11 @@
   "parent": {
     "word": "Parent",
     "topic": "human",
-    "subtopic": "human-family"
+    "subtopic": "human-family",
+    "hasArt": true,
+    "artPath": "B01/137_parent",
+    "batch": "B01",
+    "stt": 137
   },
   "parents": {
     "word": "Parents",
@@ -11211,7 +11411,11 @@
   "patient": {
     "word": "Patient",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/111_patient",
+    "batch": "B01",
+    "stt": 111
   },
   "patriarchal": {
     "word": "Patriarchal",
@@ -11253,7 +11457,11 @@
   "pea": {
     "word": "Pea",
     "topic": "eating",
-    "subtopic": "eating-vegetables"
+    "subtopic": "eating-vegetables",
+    "hasArt": true,
+    "artPath": "B01/219_pea",
+    "batch": "B01",
+    "stt": 219
   },
   "peach": {
     "word": "Peach",
@@ -11625,7 +11833,11 @@
   "plate": {
     "word": "Plate",
     "topic": "eating",
-    "subtopic": "eating-more"
+    "subtopic": "eating-more",
+    "hasArt": true,
+    "artPath": "B01/300_plate",
+    "batch": "B01",
+    "stt": 300
   },
   "plateau": {
     "word": "Plateau",
@@ -11761,7 +11973,11 @@
   "polite": {
     "word": "Polite",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/114_polite",
+    "batch": "B01",
+    "stt": 114
   },
   "politely": {
     "word": "Politely",
@@ -11809,12 +12025,20 @@
   "pork": {
     "word": "Pork",
     "topic": "eating",
-    "subtopic": "eating-meat-seafood"
+    "subtopic": "eating-meat-seafood",
+    "hasArt": true,
+    "artPath": "B01/226_pork",
+    "batch": "B01",
+    "stt": 226
   },
   "porridge": {
     "word": "Porridge",
     "topic": "eating",
-    "subtopic": "eating-meals"
+    "subtopic": "eating-meals",
+    "hasArt": true,
+    "artPath": "B01/277_porridge",
+    "batch": "B01",
+    "stt": 277
   },
   "port": {
     "word": "Port",
@@ -12323,6 +12547,10 @@
   "quiet": {
     "word": "Quiet",
     "lessonId": "ielts-foundation-vocab",
+    "hasArt": true,
+    "artPath": "B01/119_quiet",
+    "batch": "B01",
+    "stt": 119,
     "topic": "human",
     "subtopic": "human-personality"
   },
@@ -12421,7 +12649,11 @@
   "raw": {
     "word": "Raw",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/287_raw",
+    "batch": "B01",
+    "stt": 287
   },
   "raw-materials": {
     "word": "Raw materials",
@@ -12496,6 +12728,10 @@
   "recipe": {
     "word": "Recipe",
     "lessonId": "food",
+    "hasArt": true,
+    "artPath": "B01/259_recipe",
+    "batch": "B01",
+    "stt": 259,
     "topic": "eating",
     "subtopic": "eating-cooking"
   },
@@ -13051,7 +13287,11 @@
   "roast": {
     "word": "Roast",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/246_roast",
+    "batch": "B01",
+    "stt": 246
   },
   "robin": {
     "word": "Robin",
@@ -13207,7 +13447,11 @@
   "run": {
     "word": "Run",
     "topic": "human",
-    "subtopic": "human-lifecycle"
+    "subtopic": "human-lifecycle",
+    "hasArt": true,
+    "artPath": "B01/161_run",
+    "batch": "B01",
+    "stt": 161
   },
   "run-by": {
     "word": "Run by",
@@ -13262,6 +13506,10 @@
   "sad": {
     "word": "Sad",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/121_sad",
+    "batch": "B01",
+    "stt": 121,
     "topic": "human",
     "subtopic": "human-emotions"
   },
@@ -13287,7 +13535,11 @@
   "salad": {
     "word": "Salad",
     "topic": "eating",
-    "subtopic": "eating-meals"
+    "subtopic": "eating-meals",
+    "hasArt": true,
+    "artPath": "B01/268_salad",
+    "batch": "B01",
+    "stt": 268
   },
   "salamander": {
     "word": "Salamander",
@@ -13305,7 +13557,11 @@
   "salmon": {
     "word": "Salmon",
     "topic": "eating",
-    "subtopic": "eating-meat-seafood"
+    "subtopic": "eating-meat-seafood",
+    "hasArt": true,
+    "artPath": "B01/232_salmon",
+    "batch": "B01",
+    "stt": 232
   },
   "salon": {
     "word": "Salon",
@@ -13561,7 +13817,11 @@
   "selfish": {
     "word": "Selfish",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/110_selfish",
+    "batch": "B01",
+    "stt": 110
   },
   "semantic-shift": {
     "word": "Semantic shift",
@@ -13963,6 +14223,10 @@
   "sit": {
     "word": "Sit",
     "lessonId": "pronunciation-vowels",
+    "hasArt": true,
+    "artPath": "B01/162_sit",
+    "batch": "B01",
+    "stt": 162,
     "topic": "human",
     "subtopic": "human-lifecycle"
   },
@@ -14068,7 +14332,11 @@
   "slice": {
     "word": "Slice",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/249_slice",
+    "batch": "B01",
+    "stt": 249
   },
   "slide": {
     "word": "Slide",
@@ -14079,7 +14347,11 @@
   "slim": {
     "word": "Slim",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/086_slim",
+    "batch": "B01",
+    "stt": 86
   },
   "slogan": {
     "word": "Slogan",
@@ -14273,7 +14545,11 @@
   "soft": {
     "word": "Soft",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/289_soft",
+    "batch": "B01",
+    "stt": 289
   },
   "soft-drink": {
     "word": "Soft drink",
@@ -14423,7 +14699,11 @@
   "soy-sauce": {
     "word": "Soy sauce",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/254_soy-sauce",
+    "batch": "B01",
+    "stt": 254
   },
   "spa": {
     "word": "Spa",
@@ -14551,7 +14831,11 @@
   "spinach": {
     "word": "Spinach",
     "topic": "eating",
-    "subtopic": "eating-vegetables"
+    "subtopic": "eating-vegetables",
+    "hasArt": true,
+    "artPath": "B01/214_spinach",
+    "batch": "B01",
+    "stt": 214
   },
   "spirit": {
     "word": "Spirit",
@@ -14690,7 +14974,11 @@
   "stale": {
     "word": "Stale",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/297_stale",
+    "batch": "B01",
+    "stt": 297
   },
   "stalemate": {
     "word": "Stalemate",
@@ -14793,7 +15081,11 @@
   "steam": {
     "word": "Steam",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/245_steam",
+    "batch": "B01",
+    "stt": 245
   },
   "steep": {
     "word": "Steep",
@@ -14988,7 +15280,11 @@
   "stubborn": {
     "word": "Stubborn",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/112_stubborn",
+    "batch": "B01",
+    "stt": 112
   },
   "student": {
     "word": "Student",
@@ -15106,7 +15402,11 @@
   "sugar": {
     "word": "Sugar",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/253_sugar",
+    "batch": "B01",
+    "stt": 253
   },
   "sugar-cane-juice": {
     "word": "Sugar cane juice",
@@ -15266,6 +15566,10 @@
   "surprised": {
     "word": "Surprised",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/124_surprised",
+    "batch": "B01",
+    "stt": 124,
     "topic": "human",
     "subtopic": "human-emotions"
   },
@@ -15319,7 +15623,11 @@
   "sweat": {
     "word": "Sweat",
     "topic": "human",
-    "subtopic": "human-more"
+    "subtopic": "human-more",
+    "hasArt": true,
+    "artPath": "B01/177_sweat",
+    "batch": "B01",
+    "stt": 177
   },
   "sweden": {
     "word": "Sweden",
@@ -15334,6 +15642,10 @@
   "sweet": {
     "word": "Sweet",
     "lessonId": "food",
+    "hasArt": true,
+    "artPath": "B01/279_sweet",
+    "batch": "B01",
+    "stt": 279,
     "topic": "eating",
     "subtopic": "eating-taste"
   },
@@ -15525,7 +15837,11 @@
   "tan": {
     "word": "Tan",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/102_tan",
+    "batch": "B01",
+    "stt": 102
   },
   "tangential": {
     "word": "Tangential",
@@ -15639,7 +15955,11 @@
   "teenager": {
     "word": "Teenager",
     "topic": "human",
-    "subtopic": "human-lifecycle"
+    "subtopic": "human-lifecycle",
+    "hasArt": true,
+    "artPath": "B01/155_teenager",
+    "batch": "B01",
+    "stt": 155
   },
   "telescope": {
     "word": "Telescope",
@@ -16914,7 +17234,11 @@
   "vinegar": {
     "word": "Vinegar",
     "topic": "eating",
-    "subtopic": "eating-cooking"
+    "subtopic": "eating-cooking",
+    "hasArt": true,
+    "artPath": "B01/256_vinegar",
+    "batch": "B01",
+    "stt": 256
   },
   "viper": {
     "word": "Viper",
@@ -17460,7 +17784,11 @@
   "wing": {
     "word": "Wing",
     "topic": "eating",
-    "subtopic": "eating-meat-seafood"
+    "subtopic": "eating-meat-seafood",
+    "hasArt": true,
+    "artPath": "B01/238_wing",
+    "batch": "B01",
+    "stt": 238
   },
   "winter": {
     "word": "Winter",
@@ -17511,7 +17839,11 @@
   "woman": {
     "word": "woman",
     "lessonId": "s1-me",
-    "topic": "person"
+    "topic": "person",
+    "hasArt": true,
+    "artPath": "B01/009_woman",
+    "batch": "B01",
+    "stt": 9
   },
   "womens-day": {
     "word": "Women's Day",
@@ -17749,7 +18081,11 @@
   "yummy": {
     "word": "Yummy",
     "topic": "eating",
-    "subtopic": "eating-taste"
+    "subtopic": "eating-taste",
+    "hasArt": true,
+    "artPath": "B01/298_yummy",
+    "batch": "B01",
+    "stt": 298
   },
   "zebra": {
     "word": "Zebra",
