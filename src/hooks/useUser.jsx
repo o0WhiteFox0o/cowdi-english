@@ -14,11 +14,13 @@ import {
 } from '../features/vocab/wordProgress';
 import { useAuth } from './useAuth';
 import {
+  mergeBookPages,
   mergeNotebookState,
   recordSeen as notebookRecordSeen,
   rememberByLevel as notebookRememberByLevel,
   todayDateStr as notebookToday,
   normalizeWordKey as notebookKey,
+  upsertBookPage,
 } from '../../shared/notebook-core.js';
 import { wordTier } from '../../shared/word-tier.js';
 import { getCowdiWordMap } from '../features/notebook/wordMapHelper';
@@ -1320,10 +1322,49 @@ export function UserProvider({ children }) {
 
   const updateNotebook = useCallback((nextOrUpdater) => {
     updateUserData((prev) => {
-      const current = prev.notebook || { entries: {}, lastQuiz: null, milestonesReached: [] };
+      const current = prev.notebook || { entries: {}, lastQuiz: null, milestonesReached: [], bookPages: [] };
       const nextNotebook = typeof nextOrUpdater === 'function' ? nextOrUpdater(current) : nextOrUpdater;
-      return { ...prev, notebook: nextNotebook };
+      return {
+        ...prev,
+        notebook: nextNotebook,
+        bookPages: Array.isArray(nextNotebook?.bookPages) ? nextNotebook.bookPages : (prev.bookPages || []),
+      };
     });
+  }, [updateUserData]);
+
+  // §4.3: Lưu danh sách từ quét từ sách vào sổ tay (nguồn 'book') và trang bookPages
+  const saveScannedBookPage = useCallback(({ title, items = [] }) => {
+    const today = notebookToday();
+    const nowIso = new Date().toISOString();
+    let savedPage = null;
+    updateUserData((prev) => {
+      const baseNb = prev.notebook && typeof prev.notebook === 'object'
+        ? prev.notebook
+        : { entries: {}, lastQuiz: null, milestonesReached: [], bookPages: [] };
+      let nextNb = baseNb;
+      const wordKeys = [];
+      for (const item of items) {
+        const rawWord = typeof item === 'string' ? item : item?.word;
+        const key = notebookKey(rawWord);
+        if (!key) continue;
+        wordKeys.push(key);
+        const res = notebookRecordSeen(nextNb, String(rawWord).trim(), today, {
+          meaning: (typeof item === 'object' && item?.meaning) || '',
+          source: 'book',
+          nowIso,
+        });
+        nextNb = res.nextState;
+      }
+      const existingPages = mergeBookPages(prev.bookPages, nextNb.bookPages);
+      const { bookPages, page } = upsertBookPage(existingPages, { title, words: wordKeys, nowIso });
+      savedPage = page;
+      return {
+        ...prev,
+        notebook: { ...nextNb, bookPages },
+        bookPages,
+      };
+    });
+    return savedPage;
   }, [updateUserData]);
 
   const setAdultVocab = useCallback((on) => {
@@ -1340,6 +1381,7 @@ export function UserProvider({ children }) {
     userData,
     setUserData: updateUserData,
     updateNotebook,
+    saveScannedBookPage,
     setAdultVocab,
     addXP,
     spendXP,

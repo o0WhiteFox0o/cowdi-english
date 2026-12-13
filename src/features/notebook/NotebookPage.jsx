@@ -1,7 +1,7 @@
 // Trang chính Sổ tay từ (/notebook) — Giao diện tranh v5.0 (§3.1, theo design/Main.dc.html)
 // Bìa sổ và kho từ là một màn duy nhất. Dữ liệu chính lưu trong userData.notebook; localStorage chỉ làm cache.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useUser } from '../../hooks/useUser';
 import { usePet } from '../../hooks/usePet';
@@ -111,9 +111,9 @@ export default function NotebookPage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedGroups, setExpandedGroups] = useState({});
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedWord, setSelectedWord] = useState(null); // { entry, groupItems }
   const [milestoneOpen, setMilestoneOpen] = useState(false);
-  const [scanNotice, setScanNotice] = useState('');
 
   const [quizSession, setQuizSession] = useState(null);
   const [resultData, setResultData] = useState(null);
@@ -173,7 +173,12 @@ export default function NotebookPage() {
 
   const allEntries = useMemo(() => Object.values(nbState.entries || {}), [nbState]);
   const summary = useMemo(() => getNotebookSummary(allEntries, todayDateStr()), [allEntries]);
-  const bookPages = useMemo(() => (Array.isArray(userData?.bookPages) ? userData.bookPages : []), [userData?.bookPages]);
+  const bookPages = useMemo(
+    () => (Array.isArray(nbState.bookPages) && nbState.bookPages.length
+      ? nbState.bookPages
+      : (Array.isArray(userData?.bookPages) ? userData.bookPages : [])),
+    [nbState.bookPages, userData?.bookPages]
+  );
 
   const reviewSelection = useMemo(() => selectReviewBatch(allEntries, 10), [allEntries]);
 
@@ -304,9 +309,24 @@ export default function NotebookPage() {
   }, [persistNotebook, user, authFetch]);
 
   const handleOpenScan = useCallback(() => {
-    setScanNotice('Tính năng Quét sách sẽ mở ở bản cập nhật kế tiếp.');
-    setTimeout(() => setScanNotice(''), 3000);
-  }, []);
+    navigate('/notebook/scan');
+  }, [navigate]);
+
+  // Mở lượt ôn ngay sau khi bấm "Lưu N từ và ôn ngay" ở Quét sách (§4.1)
+  const reviewBookId = searchParams.get('reviewBook');
+  const reviewBookHandledRef = useRef('');
+  useEffect(() => {
+    if (!reviewBookId || reviewBookHandledRef.current === reviewBookId) return;
+    const page = bookPages.find((p) => p.id === reviewBookId);
+    if (!page || !Array.isArray(page.words) || !page.words.length) return;
+    const targets = page.words
+      .map((w) => nbState.entries?.[normalizeWordKey(w)])
+      .filter(Boolean);
+    if (!targets.length) return;
+    reviewBookHandledRef.current = reviewBookId;
+    setSearchParams({}, { replace: true });
+    launchQuiz({ mode: 'self', targetEntries: targets.slice(0, 10), isRetryWrong: false, isSingleWord: false });
+  }, [reviewBookId, bookPages, nbState.entries, setSearchParams, launchQuiz]);
 
   const toggleGroupExpand = useCallback((groupId) => {
     setExpandedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
@@ -405,8 +425,6 @@ export default function NotebookPage() {
               </button>
             </div>
           </section>
-
-          {scanNotice && <div className="nb5-toast" role="status">{scanNotice}</div>}
 
           {allEntries.length === 0 ? (
             <section className="nb5-empty">

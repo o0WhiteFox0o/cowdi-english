@@ -462,6 +462,98 @@ export function migrateNotebookV5(state, { learnerGroup = null, wordTierFn = nul
   };
 }
 
+export const BOOK_PAGES_LIMIT = 50;
+
+function normPageTitle(title) {
+  return String(title || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function slugifyPageTitle(title) {
+  const s = normPageTitle(title)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40);
+  return `book-${s || 'page'}`;
+}
+
+/**
+ * Gộp 2 danh sách trang sách đã quét (§4.3):
+ * - Cùng id hoặc cùng tên trang (không dấu, không hoa thường) -> gộp words theo hợp, updatedAt muộn hơn thắng title.
+ * - Tối đa 50 trang (giữ các trang cập nhật gần nhất).
+ */
+export function mergeBookPages(localPages, remotePages) {
+  const all = [
+    ...(Array.isArray(localPages) ? localPages : []),
+    ...(Array.isArray(remotePages) ? remotePages : []),
+  ];
+  const byNorm = new Map();
+
+  for (const raw of all) {
+    if (!raw || typeof raw !== 'object') continue;
+    const title = String(raw.title || '').trim();
+    if (!title) continue;
+    const normKey = normPageTitle(title);
+    const words = Array.isArray(raw.words)
+      ? raw.words.map((w) => normalizeWordKey(w)).filter(Boolean)
+      : [];
+    const createdAt = raw.createdAt || raw.updatedAt || new Date().toISOString();
+    const updatedAt = raw.updatedAt || createdAt;
+    const id = String(raw.id || slugifyPageTitle(title));
+
+    const existing = byNorm.get(normKey);
+    if (!existing) {
+      byNorm.set(normKey, {
+        id,
+        title,
+        createdAt,
+        updatedAt,
+        words: [...new Set(words)],
+      });
+    } else {
+      const incomingNewer = String(updatedAt) >= String(existing.updatedAt);
+      const wordSet = new Set([...existing.words, ...words]);
+      byNorm.set(normKey, {
+        id: existing.id,
+        title: incomingNewer ? title : existing.title,
+        createdAt: minDateStr(existing.createdAt, createdAt),
+        updatedAt: maxDateStr(existing.updatedAt, updatedAt),
+        words: [...wordSet],
+      });
+    }
+  }
+
+  return [...byNorm.values()]
+    .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))
+    .slice(0, BOOK_PAGES_LIMIT);
+}
+
+/**
+ * Thêm hoặc gộp 1 trang sách mới vào danh sách bookPages (§4.3).
+ */
+export function upsertBookPage(bookPages, { title, words = [], nowIso = new Date().toISOString() } = {}) {
+  const cleanTitle = String(title || '').trim() || 'Trang sách';
+  const cleanWords = [...new Set((Array.isArray(words) ? words : []).map((w) => normalizeWordKey(w)).filter(Boolean))];
+  if (!cleanWords.length) return { bookPages: Array.isArray(bookPages) ? bookPages : [], page: null };
+  const incoming = {
+    id: slugifyPageTitle(cleanTitle),
+    title: cleanTitle,
+    createdAt: nowIso,
+    updatedAt: nowIso,
+    words: cleanWords,
+  };
+  const merged = mergeBookPages(bookPages, [incoming]);
+  const norm = normPageTitle(cleanTitle);
+  const page = merged.find((p) => normPageTitle(p.title) === norm) || merged[0] || null;
+  return { bookPages: merged, page };
+}
+
 /**
  * Quy tắc merge 2 trạng thái Sổ tay từ (client ↔ server) theo v5.0:
  * - Gộp tập từ theo word key.
@@ -577,6 +669,7 @@ export function mergeNotebookState(local, remote) {
     entries: mergedEntries,
     lastQuiz,
     milestonesReached: [...miles].sort((x, y) => x - y),
+    bookPages: mergeBookPages(a.bookPages, b.bookPages),
     notebookV5Migrated: Boolean(a.notebookV5Migrated || b.notebookV5Migrated),
     notebookLevelApplied: Boolean(a.notebookLevelApplied || b.notebookLevelApplied),
     pendingMilestoneCelebration: a.pendingMilestoneCelebration ?? b.pendingMilestoneCelebration ?? null,
