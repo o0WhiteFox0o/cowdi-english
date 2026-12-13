@@ -888,3 +888,618 @@
   font-weight: 700;
   color: #475569;
 }
+
+/* ── Sổ tay từ v5.0 — Giao diện tranh (Main.dc.html & TheTu.dc.html) ───────── */
+.nb5-page {
+  min-height: 100%;
+  font-family: 'Mali', sans-serif;
+  color: #1f3319;
+  background-color: #f7faf9;
+  background-image:
+    linear-gradient(#e3edf5 1px, transparent 1px),
+    linear-gradient(90deg, #e3edf5 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.nb5-cover {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nb5-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nb5-title {
+  margin: 0;
+  font-family: 'Itim', sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #1f3319;
+}
+
+.nb5-search-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #dce8d3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nb5-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nb5-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid #cfe0c2;
+  background: #ffffff;
+  font-family: 'Mali', sans-serif;
+  font-size: 15px;
+  color: #1f3319;
+  outline: none;
+}
+
+.nb5-search-input:focus {
+  border-color: #58a700;
+}
+
+.nb5-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  border: 0;
+  background: #f1f4ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nb5-hero-card {
+  padding: 14px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #dcecc9;
+  box-shadow: 0 6px 18px rgba(47, 94, 30, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nb5-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nb5-hero-pet {
+  width: 54px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nb5-stats {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.nb5-stat {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 14px;
+}
+
+.nb5-stat--done {
+  background: #eef9e5;
+}
+
+.nb5-stat--done .nb5-stat-num {
+  color: #24401c;
+}
+
+.nb5-stat--done .nb5-stat-label {
+  color: #2f5e1e;
+}
+
+.nb5-stat--forget {
+  background: #fff3dc;
+}
+
+.nb5-stat--forget .nb5-stat-num,
+.nb5-stat--forget .nb5-stat-label {
+  color: #7a3d06;
+}
+
+.nb5-stat-num {
+  font-family: 'Itim', sans-serif;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.nb5-stat-label {
+  font-size: 12px;
+}
+
+.nb5-hero-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.nb5-btn {
+  flex: 1;
+  height: 50px;
+  border-radius: 16px;
+  font-family: 'Mali', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.nb5-btn--primary {
+  border: 0;
+  background: #58a700;
+  color: #ffffff;
+}
+
+.nb5-btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nb5-btn--secondary {
+  background: #ffffff;
+  border: 1.5px solid #cfe0c2;
+  color: #2f5e1e;
+}
+
+.nb5-toast {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #eef9e5;
+  border: 1px solid #cfe0c2;
+  font-size: 13px;
+  color: #24401c;
+  text-align: center;
+}
+
+.nb5-empty {
+  padding: 24px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e6eee0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nb5-empty-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #46603e;
+}
+
+.nb5-empty-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.nb5-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nb5-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nb5-group-title {
+  margin: 0;
+  font-family: 'Itim', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #1f3319;
+}
+
+.nb5-group-title--forget {
+  color: #7a3d06;
+}
+
+.nb5-group-meta {
+  font-size: 12px;
+  color: #5a6d55;
+}
+
+.nb5-group-collapsed {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e6eee0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nb5-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nb5-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 8px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e6eee0;
+  cursor: pointer;
+  color: #1f3319;
+}
+
+.nb5-tile.is-forget {
+  border: 2px solid #f0b44c;
+}
+
+.nb5-tile-art {
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nb5-tile-art img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  display: block;
+}
+
+.nb5-tile-letter {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  background: #eef3ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Itim', sans-serif;
+  font-size: 36px;
+  color: #2f5e1e;
+}
+
+.nb5-tile-word {
+  font-family: 'Mali', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nb5-tile-done {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: #58a700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nb5-tile--more {
+  justify-content: center;
+  background: #f3f8ee;
+  border-style: dashed;
+  border-color: #cfe0c2;
+}
+
+.nb5-tile-more-num {
+  font-family: 'Itim', sans-serif;
+  font-size: 26px;
+  color: #2f5e1e;
+  line-height: 1.1;
+}
+
+.nb5-search-empty {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #5a6d55;
+  text-align: center;
+}
+
+/* ── Thẻ từ (WordDetailSheet — TheTu.dc.html) ─────────────────────────────── */
+.nb5-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(31, 51, 25, 0.56);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.nb5-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-radius: 26px 26px 0 0;
+  background: #fffdf8;
+  padding: 10px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Mali', sans-serif;
+  color: #1f3319;
+}
+
+@media (min-width: 640px) {
+  .nb5-sheet-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+  .nb5-sheet {
+    border-radius: 26px;
+  }
+}
+
+.nb5-sheet-handle {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d6ddd2;
+}
+
+.nb5-sheet-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border: 0;
+  background: #f1f4ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nb5-sheet-art {
+  width: 230px;
+  height: 230px;
+  border-radius: 32px;
+  background: #f4f8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.nb5-sheet-art.is-forget {
+  background: #fff6e4;
+}
+
+.nb5-sheet-art img {
+  width: 212px;
+  height: 212px;
+  object-fit: contain;
+}
+
+.nb5-sheet-letter {
+  font-family: 'Itim', sans-serif;
+  font-size: 96px;
+  color: #2f5e1e;
+}
+
+.nb5-sheet-head {
+  text-align: center;
+}
+
+.nb5-sheet-word {
+  margin: 0;
+  font-family: 'Itim', sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.nb5-sheet-ipa {
+  font-size: 15px;
+  color: #5a6d55;
+  margin-top: 2px;
+}
+
+.nb5-sheet-meaning {
+  font-family: 'Itim', sans-serif;
+  font-size: 24px;
+  color: #2c4a22;
+  margin-top: 4px;
+}
+
+.nb5-sheet-audio {
+  display: flex;
+  gap: 10px;
+}
+
+.nb5-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 23px;
+  border: 1px solid #dce8d3;
+  background: #ffffff;
+  font-family: 'Mali', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c4a22;
+  cursor: pointer;
+}
+
+.nb5-sheet-example {
+  align-self: stretch;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f3f8ee;
+  text-align: center;
+}
+
+.nb5-sheet-example-en {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nb5-sheet-example-vi {
+  font-size: 13px;
+  color: #46603e;
+  margin-top: 2px;
+}
+
+.nb5-sheet-status {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f3f6f1;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #2c4a22;
+}
+
+.nb5-sheet-status.is-forget {
+  background: #fff3dc;
+  color: #5c2e05;
+}
+
+.nb5-sheet-status.is-done {
+  background: #eef9e5;
+  color: #24401c;
+}
+
+.nb5-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: #e0901c;
+  flex-shrink: 0;
+}
+
+.nb5-sheet-cta {
+  align-self: stretch;
+  height: 52px;
+  border: 0;
+  border-radius: 16px;
+  background: #58a700;
+  color: #ffffff;
+  font-family: 'Mali', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nb5-sheet-more-wrap {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.nb5-sheet-more-btn {
+  border: 0;
+  background: transparent;
+  color: #5a6d55;
+  font-family: 'Mali', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.nb5-sheet-more-body {
+  align-self: stretch;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f7faf9;
+  border: 1px solid #e6eee0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.nb5-more-label {
+  font-weight: 700;
+  color: #2f5e1e;
+  margin-bottom: 2px;
+}
+
+.nb5-delete-web-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid #f0b44c;
+  background: #fff3dc;
+  color: #7a3d06;
+  font-family: 'Mali', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}

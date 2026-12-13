@@ -8,7 +8,7 @@ import {
   isWordMayForget,
   isWordRemembered,
   todayDateStr,
-} from './notebookStore';
+} from '../notebookStore';
 
 const SOURCE_ICON = {
   lesson: { icon: 'Bài học', label: 'Từ bài học Cowdi' },
