@@ -15,10 +15,15 @@ const REQUIRED_MODULES = [
   'shared/battle-engine.js',
   'shared/game-config.js',
   'shared/card-key.js',
+  'shared/notebook-core.js',
+  'shared/word-tier.js',
+  'shared/lemmatizer.js',
 ];
 const REQUIRED_FILES = [
   'shared/card-keys.json',
-  'cards/mango.webp',
+  'cards/B01/189_mango.webp',
+  'ocr/worker.min.js',
+  'ocr/eng.traineddata.gz',
 ];
 
 let failed = false;
