@@ -3,6 +3,7 @@
 // Dựng bản đồ một lần (memo) và luôn lấy bậc thấp nhất trong mọi bài chứa từ.
 
 import { ALL_LESSONS } from '../src/data/lessons/index.js';
+import { ALL_VOCAB_LEVELS } from '../src/data/vocab/levels/index.js';
 import { normalizeWordKey } from './notebook-core.js';
 
 export const TIERS = [
@@ -82,9 +83,9 @@ function buildTierMap() {
     }
   }
 
-  // 3. Từ chủ đề có bảng trình độ đăng ký (PR 5)
-  for (const lvlMap of extraVocabLevels) {
-    for (const [word, rawCefr] of Object.entries(lvlMap)) {
+  // 3. Từ chủ đề có bảng trình độ (src/data/vocab/levels/<topic>.js — PR 5)
+  for (const lvlMap of [...(ALL_VOCAB_LEVELS || []), ...extraVocabLevels]) {
+    for (const [word, rawCefr] of Object.entries(lvlMap || {})) {
       const cefr = String(rawCefr || '').trim().toUpperCase();
       const tier = cefrToTier(cefr);
       if (tier) record(word, tier, cefr);
