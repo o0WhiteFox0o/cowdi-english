@@ -8,8 +8,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  SEEN_REMEMBER_THRESHOLD,
   recordSeen,
+  rememberByLevel,
   recordQuiz,
+  migrateNotebookV5,
+  selectReviewBatch,
   isWordRemembered,
   isWordMayForget,
   mergeNotebookState,
@@ -18,6 +22,7 @@ import {
   pickTapWord,
   fetchAllSavedWebWords,
 } from './notebookStore.js';
+import { wordTier } from '../../../shared/word-tier.js';
 import {
   buildSelfQuizItems,
   pickDistractors,
@@ -25,8 +30,9 @@ import {
   normalizeMeaning,
 } from './quizGenerator.js';
 
-describe('Sổ tay từ v3.2 — Công thức nhớ (Mục 5)', () => {
-  it('Ca 1: seenCount +1 mỗi ngày tối đa 1 lần; đủ 5 ngày khác nhau (seenCount >= 5) → Đã nhớ', () => {
+describe('Sổ tay từ v5.0 — Công thức nhớ (§1)', () => {
+  it('Ca 1: seenCount +1 mỗi ngày tối đa 1 lần; đủ 3 ngày khác nhau (seenCount >= 3) → Đã nhớ (rememberedBy: seen)', () => {
+    assert.equal(SEEN_REMEMBER_THRESHOLD, 3);
     let state = { entries: {} };
     // Ngày 1 gặp 3 lần -> vẫn chỉ tính 1
     state = recordSeen(state, 'harvest', '2026-12-01', { meaning: 'thu hoạch' }).nextState;
@@ -35,20 +41,20 @@ describe('Sổ tay từ v3.2 — Công thức nhớ (Mục 5)', () => {
     assert.equal(state.entries.harvest.seenCount, 1);
     assert.equal(isWordRemembered(state.entries.harvest), false);
 
-    // Ngày 2, 3, 4 -> seenCount = 2, 3, 4 (chưa nhớ)
-    for (const d of ['2026-12-02', '2026-12-03', '2026-12-04']) {
-      const r = recordSeen(state, 'harvest', d);
-      state = r.nextState;
-      assert.equal(r.justRemembered, false);
-      assert.equal(isWordRemembered(r.entry), false);
-    }
-    assert.equal(state.entries.harvest.seenCount, 4);
+    // Ngày 2 -> seenCount = 2 (chưa nhớ)
+    const r2 = recordSeen(state, 'harvest', '2026-12-02');
+    state = r2.nextState;
+    assert.equal(r2.entry.seenCount, 2);
+    assert.equal(r2.justRemembered, false);
+    assert.equal(isWordRemembered(r2.entry), false);
 
-    // Ngày 5 -> seenCount = 5 -> vừa chuyển sang Đã nhớ
-    const r5 = recordSeen(state, 'harvest', '2026-12-05');
-    assert.equal(r5.entry.seenCount, 5);
-    assert.equal(r5.justRemembered, true);
-    assert.equal(isWordRemembered(r5.entry), true);
+    // Ngày 3 -> seenCount = 3 -> vừa chuyển sang Đã nhớ
+    const r3 = recordSeen(state, 'harvest', '2026-12-03');
+    assert.equal(r3.entry.seenCount, 3);
+    assert.equal(r3.justRemembered, true);
+    assert.equal(isWordRemembered(r3.entry), true);
+    assert.equal(r3.entry.rememberedBy, 'seen');
+    assert.equal(r3.entry.rememberedAt, '2026-12-03');
   });
 
   it('Ca 2: correctCount KHÔNG tính ngày gặp đầu; mỗi ngày khác tối đa +1; correctCount >= 2 → Đã nhớ', () => {
@@ -99,20 +105,89 @@ describe('Sổ tay từ v3.2 — Công thức nhớ (Mục 5)', () => {
     assert.equal(wrong.entry.lastSeenDay, '2026-12-05');
   });
 
-  it('Ca 4: "Có thể quên" CHỈ áp dụng cho từ Đã gặp có lastSeenDay >= 14 ngày; từ Đã nhớ không bao giờ bị nhắc', () => {
-    const seen13d = { word: 'a', meaning: '1', firstSeenDay: '2026-11-22', lastSeenDay: '2026-11-22', seenCount: 2, correctCount: 0 };
-    const seen14d = { word: 'b', meaning: '2', firstSeenDay: '2026-11-21', lastSeenDay: '2026-11-21', seenCount: 2, correctCount: 0 };
-    const remembered30d = { word: 'c', meaning: '3', firstSeenDay: '2026-10-01', lastSeenDay: '2026-11-01', seenCount: 5, correctCount: 2 };
+  it('Ca 4: "Có thể quên" CHỈ do làm sai khi ôn (mayForget); 60 ngày không gặp cũng KHÔNG có nhãn', () => {
+    const oldSeen60d = { word: 'a', meaning: '1', firstSeenDay: '2026-10-01', lastSeenDay: '2026-10-01', seenCount: 2, correctCount: 0, mayForget: false };
+    const wrongOnce = { word: 'tiger', meaning: 'con hổ', firstSeenDay: '2026-12-01', lastSeenDay: '2026-12-04', seenCount: 1, correctCount: 0, mayForget: true };
+    const remembered60d = { word: 'c', meaning: '3', firstSeenDay: '2026-10-01', lastSeenDay: '2026-10-01', seenCount: 3, correctCount: 2, mayForget: false };
 
-    assert.equal(isWordMayForget(seen13d, '2026-12-05'), false);
-    assert.equal(isWordMayForget(seen14d, '2026-12-05'), true);
-    assert.equal(isWordMayForget(remembered30d, '2026-12-05'), false);
+    assert.equal(isWordMayForget(oldSeen60d, '2026-12-05'), false);
+    assert.equal(isWordMayForget(wrongOnce, '2026-12-05'), true);
+    assert.equal(isWordMayForget(remembered60d, '2026-12-05'), false);
 
-    const summary = getNotebookSummary([seen13d, seen14d, remembered30d], '2026-12-05');
+    // Ôn sai -> mayForget = true; ôn đúng hôm sau -> mất mayForget; đúng thêm ngày khác -> Đã nhớ (rememberedBy: 'quiz')
+    let st = { entries: { tiger: { word: 'tiger', meaning: 'con hổ', firstSeenDay: '2026-12-01', lastSeenDay: '2026-12-01', seenCount: 1, correctCount: 0 } } };
+    st = recordQuiz(st, 'tiger', '2026-12-02', false).nextState;
+    assert.equal(st.entries.tiger.mayForget, true);
+    assert.equal(st.entries.tiger.seenCount, 1);
+
+    st = recordQuiz(st, 'tiger', '2026-12-03', true).nextState;
+    assert.equal(st.entries.tiger.mayForget, false);
+    assert.equal(st.entries.tiger.correctCount, 1);
+    assert.equal(isWordRemembered(st.entries.tiger), false);
+
+    st = recordQuiz(st, 'tiger', '2026-12-04', true).nextState;
+    assert.equal(st.entries.tiger.correctCount, 2);
+    assert.equal(isWordRemembered(st.entries.tiger), true);
+    assert.equal(st.entries.tiger.rememberedBy, 'quiz');
+
+    const summary = getNotebookSummary([oldSeen60d, wrongOnce, remembered60d], '2026-12-05');
     assert.equal(summary.remembered, 1);
     assert.equal(summary.seen, 2);
     assert.equal(summary.mayForget, 1);
     assert.equal(summary.notebookState, 'may_forget');
+  });
+
+  it('Ca 4b: rememberByLevel & migrateNotebookV5 idempotent (§1.3, §1.4, §1.6)', () => {
+    let st = { entries: {} };
+    const r1 = rememberByLevel(st, 'Hello', '2026-12-13', { meaning: 'xin chào', source: 'lesson' });
+    assert.equal(r1.justRemembered, true);
+    assert.equal(r1.entry.seenCount, 1);
+    assert.equal(r1.entry.status, 'remembered');
+    assert.equal(r1.entry.rememberedBy, 'level');
+    assert.equal(r1.entry.rememberedAt, '2026-12-13');
+
+    // Ôn sai từ rememberedBy 'level' -> thành Có thể quên, mất rememberedBy
+    const w = recordQuiz(r1.nextState, 'Hello', '2026-12-14', false);
+    assert.equal(isWordRemembered(w.entry), false);
+    assert.equal(w.entry.mayForget, true);
+    assert.equal(w.entry.rememberedBy, null);
+
+    // Chuyển dữ liệu cũ §1.4: seenCount 3, 4 tự thành Đã nhớ; lastResult wrong -> mayForget; tier 1 cho intermediate -> rememberedBy 'level'
+    const legacy = {
+      entries: {
+        w1: { word: 'w1', meaning: 'm1', seenCount: 3, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-05' },
+        w2: { word: 'w2', meaning: 'm2', seenCount: 4, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-06' },
+        w3: { word: 'w3', meaning: 'm3', seenCount: 3, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-07' },
+        w4: { word: 'w4', meaning: 'm4', seenCount: 3, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-08' },
+        hello: { word: 'Hello', meaning: 'xin chào', seenCount: 1, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-01' },
+        wrongword: { word: 'wrongword', meaning: 'sai', seenCount: 1, correctCount: 0, lastResult: 'wrong', firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-02' },
+      },
+      milestonesReached: [],
+    };
+    const m1 = migrateNotebookV5(legacy, { learnerGroup: 'intermediate', wordTierFn: wordTier, today: '2026-12-13' });
+    assert.equal(m1.notebookV5Migrated, true);
+    assert.equal(m1.notebookLevelApplied, true);
+    assert.equal(isWordRemembered(m1.entries.w1), true);
+    assert.equal(isWordRemembered(m1.entries.w2), true);
+    assert.equal(m1.entries.hello.rememberedBy, 'level');
+    assert.equal(m1.entries.wrongword.mayForget, true);
+    assert.ok(m1.milestonesReached.includes(5));
+    assert.equal(m1.pendingMilestoneCelebration, 5);
+
+    // Idempotent: chạy lần 2 cho kết quả giống hệt
+    const m2 = migrateNotebookV5(m1, { learnerGroup: 'intermediate', wordTierFn: wordTier, today: '2026-12-13' });
+    assert.deepEqual(m2, m1);
+
+    // selectReviewBatch (§1.6): Có thể quên trước, rồi không nhãn cũ nhất; khi hết -> Đã nhớ ngẫu nhiên
+    const batch1 = selectReviewBatch(m1.entries, 10);
+    assert.equal(batch1.isRememberedReview, false);
+    assert.equal(batch1.items.length, 1);
+    assert.equal(batch1.items[0].word, 'wrongword');
+
+    const onlyRem = { entries: { w1: m1.entries.w1, w2: m1.entries.w2 } };
+    const batch2 = selectReviewBatch(onlyRem.entries, 10);
+    assert.equal(batch2.isRememberedReview, true);
+    assert.equal(batch2.items.length, 2);
   });
 
   it('Ca 5: mergeNotebookState (v3.2 mục 2) gộp đúng đa thiết bị và tôn trọng dò sai mới hơn', () => {
@@ -271,7 +346,8 @@ describe('Sổ tay từ — hồi quy liên kết (08/12/2026)', () => {
     const userData = { wordProgress: { harvest: { encounterTotal: 9, lastSeenAt: '2026-12-01T03:00:00Z' } } };
     const savedWebWords = [{ word: 'ferry', meaningVi: 'phà', lookupCount: 7, updatedAt: '2026-12-01T03:00:00Z' }];
     const nb = hydrateNotebookState({ baseNotebook: null, cachedNotebook: null, userData, savedWebWords, wordMap, today: '2026-12-01' });
-    assert.equal(nb.entries.harvest.seenCount, 4);
+    assert.equal(nb.entries.harvest.seenCount, SEEN_REMEMBER_THRESHOLD - 1);
+    assert.equal(isWordRemembered(nb.entries.harvest), false);
     assert.equal(nb.entries.ferry.seenCount, 1);
     assert.equal(nb.entries.ferry.source, 'web');
     assert.equal(nb.entries.harvest.source, 'lesson');

@@ -30,7 +30,7 @@ function parseNotebook(raw) {
 /**
  * Sổ tay từ v3.2 × Cowdi Dict: mỗi từ tra/lưu trên web = 1 lần gặp (nguồn 'web'),
  * tính theo NGÀY TRA THẬT trên máy (item.updatedAt), mỗi ngày tối đa 1 lần.
- * Từ mới luôn bắt đầu "Đã gặp 1/5" (tra nhiều lần trong 1 ngày không đẩy lên Đã nhớ).
+ * Từ mới luôn bắt đầu "Đã gặp 1/SEEN_REMEMBER_THRESHOLD" (tra nhiều lần trong 1 ngày không đẩy lên Đã nhớ).
  * @returns {{ notebook: object, changed: boolean }}
  */
 export function applyDictWordsToNotebook(notebook, items, { timeZone = DEFAULT_TIMEZONE, now = Date.now(), legacyKeys = null } = {}) {

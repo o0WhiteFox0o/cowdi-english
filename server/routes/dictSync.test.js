@@ -228,7 +228,7 @@ test('DEC-DICT-06: Trả mã 409 SAVED_LIMIT_REACHED khi vượt 5.000 từ lưu
 const DAY = 86400000;
 const at = (iso) => Date.parse(iso);
 
-test('NB-DICT-01: tra 1 từ 5 lần trong cùng ngày → vẫn Đã gặp 1/5, nguồn web', () => {
+test('NB-DICT-01: tra 1 từ 5 lần trong cùng ngày → vẫn Đã gặp 1/3, nguồn web', () => {
   let nb = { entries: {} };
   const now = at('2026-12-08T10:00:00Z');
   for (let i = 0; i < 5; i += 1) {
@@ -259,8 +259,8 @@ test('NB-DICT-03: ngày tra tính theo giờ Việt Nam (6h sáng VN = 23h hôm 
 test('NB-DICT-04: wordStatusMap ưu tiên Sổ tay từ (known / review / learning)', () => {
   const map = buildWordStatusMapFromProgress({
     notebook: JSON.stringify({ entries: {
-      dog: { word: 'dog', meaning: 'chó', seenCount: 5, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-01' },
-      cat: { word: 'cat', meaning: 'mèo', seenCount: 2, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-01' },
+      dog: { word: 'dog', meaning: 'chó', seenCount: 3, correctCount: 0, firstSeenDay: '2026-11-01', lastSeenDay: '2026-11-01' },
+      cat: { word: 'cat', meaning: 'mèo', seenCount: 1, correctCount: 0, mayForget: true, firstSeenDay: '2026-11-01', lastSeenDay: '2026-12-07' },
       sun: { word: 'sun', meaning: 'mặt trời', seenCount: 2, correctCount: 1, firstSeenDay: '2026-12-01', lastSeenDay: '2026-12-07' },
     } }),
     word_progress: JSON.stringify({ dog: { points: 0, wrongPending: true }, bird: { points: 1 } }),

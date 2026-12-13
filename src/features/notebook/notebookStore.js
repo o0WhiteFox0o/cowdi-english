@@ -1,4 +1,4 @@
-// Lõi lưu trữ & hydrate Sổ tay từ phía client (dùng chung công thức v3.2 từ shared/notebook-core.js).
+// Lõi lưu trữ & hydrate Sổ tay từ phía client (dùng chung công thức v5.0 từ shared/notebook-core.js).
 import {
   NOTEBOOK_MILESTONES,
   SEEN_REMEMBER_THRESHOLD,
@@ -15,13 +15,17 @@ import {
   isWordMayForget,
   normalizeEntry,
   recordSeen,
+  rememberByLevel,
   recordQuiz,
+  migrateNotebookV5,
   mergeNotebookState,
+  selectReviewBatch,
   getNextMilestone,
   crossedMilestone,
   countMayForgetWords,
   getNotebookSummary,
 } from '../../../shared/notebook-core.js';
+import { wordTier } from '../../../shared/word-tier.js';
 
 export {
   NOTEBOOK_MILESTONES,
@@ -39,8 +43,11 @@ export {
   isWordMayForget,
   normalizeEntry,
   recordSeen,
+  rememberByLevel,
   recordQuiz,
+  migrateNotebookV5,
   mergeNotebookState,
+  selectReviewBatch,
   getNextMilestone,
   crossedMilestone,
   countMayForgetWords,
@@ -109,6 +116,9 @@ export function loadNotebookCache(userId, storageBackend) {
         entries: parsed.entries,
         lastQuiz: parsed.lastQuiz || null,
         milestonesReached: Array.isArray(parsed.milestonesReached) ? parsed.milestonesReached : [],
+        notebookV5Migrated: Boolean(parsed.notebookV5Migrated),
+        notebookLevelApplied: Boolean(parsed.notebookLevelApplied),
+        pendingMilestoneCelebration: parsed.pendingMilestoneCelebration ?? null,
       };
     }
   } catch { /* ignore */ }
@@ -181,9 +191,8 @@ export function hydrateNotebookState({
         source: meta.source,
       });
       state = res.nextState;
-      // Nếu nguồn dữ liệu cũ có encounterTotal > 1 hoặc lookupCount > 1, nâng seenCount tối thiểu nhưng vẫn giữ nguyên nguyên tắc v3.2
-      // Chuyển dữ liệu cũ (v3.2 mục 2.3): chỉ thẻ SRS "nhớ lâu" (rememberedLegacy) mới vào thẳng Đã nhớ.
-      // Bộ đếm cũ (encounterTotal, lookup_count) tăng nhiều lần trong 1 ngày nên chỉ nâng tối đa 4/5.
+      // Chuyển dữ liệu cũ: chỉ thẻ SRS "nhớ lâu" (rememberedLegacy) mới vào thẳng Đã nhớ.
+      // Bộ đếm cũ (encounterTotal, lookup_count) tăng nhiều lần trong 1 ngày nên chỉ nâng tối đa SEEN_REMEMBER_THRESHOLD - 1.
       const legacySeen = meta.rememberedLegacy
         ? SEEN_REMEMBER_THRESHOLD
         : Math.min(SEEN_REMEMBER_THRESHOLD - 1, Number(meta.initialSeenCount) || 1);
@@ -250,7 +259,7 @@ export function hydrateNotebookState({
   for (const item of savedWebWords || []) {
     if (!item?.word) continue;
     const day = localDayOf(item.updatedAt || item.savedAt || item.createdAt);
-    // Tra nhiều lần trong 1 ngày chỉ tính 1 lần gặp (v3.2 tiêu chí 1) → từ web mới luôn bắt đầu 1/5.
+    // Tra nhiều lần trong 1 ngày chỉ tính 1 lần gặp → từ web mới luôn bắt đầu 1/SEEN_REMEMBER_THRESHOLD.
     upsertSeen(item.word, day, {
       meaning: item.meaningVi || item.meaning || '',
       pos: item.pos || '',
@@ -259,6 +268,12 @@ export function hydrateNotebookState({
       createOnly: true,
     });
   }
+
+  state = migrateNotebookV5(state, {
+    learnerGroup: userData?.learnerGroup || null,
+    wordTierFn: wordTier,
+    today,
+  });
 
   return state;
 }
@@ -270,10 +285,12 @@ export function hydrateNotebookState({
  */
 export function notebookSignature(state) {
   const entries = state?.entries || {};
-  const parts = [];
+  const parts = [
+    `v5:${state?.notebookV5Migrated ? 1 : 0}|lv:${state?.notebookLevelApplied ? 1 : 0}`,
+  ];
   for (const k of Object.keys(entries).sort()) {
     const e = entries[k] || {};
-    parts.push(`${k}|${e.seenCount || 0}|${e.correctCount || 0}|${e.lastSeenDay || ''}|${e.source || ''}|${e.meaning ? 1 : 0}`);
+    parts.push(`${k}|${e.seenCount || 0}|${e.correctCount || 0}|${e.lastSeenDay || ''}|${e.source || ''}|${e.mayForget ? 1 : 0}|${e.rememberedBy || ''}|${e.meaning ? 1 : 0}`);
   }
   return parts.join(';');
 }

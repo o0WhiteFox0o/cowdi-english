@@ -1,13 +1,14 @@
 // shared/notebook-core.js
 // Lõi thuần JS dùng chung giữa frontend (src/) và backend (server/):
-// - Công thức nhớ Sổ tay từ v3.2 (seenCount, correctCount, dò sai, Có thể quên)
-// - Mốc thành tích
+// - Công thức nhớ Sổ tay từ v5.0 (seenCount >= 3, correctCount >= 2, mayForget chỉ do làm sai,
+//   rememberedBy: 'seen' | 'quiz' | 'level', bỏ hẳn luật 14 ngày)
+// - Mốc thành tích & chuyển dữ liệu v5 idempotent
 // - Quy tắc merge đồng bộ đa thiết bị (PUT /api/progress & useUser)
 
 export const NOTEBOOK_MILESTONES = [5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500];
-export const SEEN_REMEMBER_THRESHOLD = 5;
+export const SEEN_REMEMBER_THRESHOLD = 3;
 export const CORRECT_REMEMBER_THRESHOLD = 2;
-export const MAY_FORGET_DAYS = 14;
+export const MAY_FORGET_DAYS = 14; // giữ export tương thích cũ (v5.0 không còn dùng luật 14 ngày)
 export const TAP_WORD_HISTORY_LIMIT = 10;
 
 export function todayDateStr(now = Date.now()) {
@@ -38,10 +39,15 @@ export function localDayOf(isoOrMs, timeZone) {
   }
 }
 
-export const NOTEBOOK_SOURCES = ['lesson', 'web', 'card'];
+export const NOTEBOOK_SOURCES = ['lesson', 'web', 'card', 'book'];
 
 function cleanSource(src) {
   return NOTEBOOK_SOURCES.includes(src) ? src : null;
+}
+
+const VALID_REMEMBERED_BY = ['seen', 'quiz', 'level'];
+function cleanRememberedBy(val) {
+  return VALID_REMEMBERED_BY.includes(val) ? val : null;
 }
 
 export function normalizeWordKey(word) {
@@ -75,13 +81,15 @@ function maxDateStr(a, b) {
 
 /**
  * Từ ở trạng thái "Đã nhớ" khi:
- * - seenCount >= 5, HOẶC
- * - correctCount >= 2
+ * - seenCount >= 3, HOẶC
+ * - correctCount >= 2, HOẶC
+ * - rememberedBy === 'level' (nhóm Trung bình / Luyện thi gặp từ bậc Cơ bản)
  */
 export function isWordRemembered(entry) {
   if (!entry) return false;
   return (Number(entry.seenCount) || 0) >= SEEN_REMEMBER_THRESHOLD
-    || (Number(entry.correctCount) || 0) >= CORRECT_REMEMBER_THRESHOLD;
+    || (Number(entry.correctCount) || 0) >= CORRECT_REMEMBER_THRESHOLD
+    || entry.rememberedBy === 'level';
 }
 
 /**
@@ -92,20 +100,15 @@ export function getWordStatus(entry) {
 }
 
 /**
- * v3.2: "Có thể quên" CHỈ áp dụng cho từ Đã gặp (!isWordRemembered)
- * có lastSeenDay cách hiện tại >= 14 ngày.
- * Từ Đã nhớ KHÔNG BAO GIỜ bị nhắc "Có thể quên".
+ * v5.0: "Có thể quên" CHỈ do làm sai khi ôn (mayForget === true).
+ * Bỏ hẳn luật 14 ngày; giữ tham số thứ 2 để không vỡ chỗ gọi.
  */
-export function isWordMayForget(entry, today = todayDateStr()) {
-  if (!entry) return false;
-  if (isWordRemembered(entry)) return false;
-  const refDay = entry.lastSeenDay || entry.firstSeenDay || entry.addedAt;
-  if (!refDay) return false;
-  return daysBetween(refDay, today) >= MAY_FORGET_DAYS;
+export function isWordMayForget(entry, _today = todayDateStr()) {
+  return Boolean(entry?.mayForget);
 }
 
 /**
- * Chuẩn hoá một entry (tương thích dữ liệu cũ chưa có seenCount/correctCount/firstSeenDay).
+ * Chuẩn hoá một entry (tương thích dữ liệu cũ chưa có seenCount/correctCount/mayForget/rememberedBy/rememberedAt).
  */
 export function normalizeEntry(raw, fallbackToday = todayDateStr()) {
   if (!raw || typeof raw !== 'object') return null;
@@ -115,6 +118,10 @@ export function normalizeEntry(raw, fallbackToday = todayDateStr()) {
   const lastSeenDay = String(raw.lastSeenDay || raw.addedAt || firstSeenDay).slice(0, 10);
   const seenCount = Math.max(1, Number(raw.seenCount ?? (raw.remembered ? SEEN_REMEMBER_THRESHOLD : 1)) || 1);
   const correctCount = Math.max(0, Number(raw.correctCount ?? raw.correctStreak ?? 0) || 0);
+  const mayForget = Boolean(raw.mayForget);
+  let rememberedBy = cleanRememberedBy(raw.rememberedBy);
+  let rememberedAt = raw.rememberedAt ? String(raw.rememberedAt).slice(0, 10) : null;
+
   const entry = {
     word,
     meaning: String(raw.meaning || '').trim(),
@@ -128,17 +135,29 @@ export function normalizeEntry(raw, fallbackToday = todayDateStr()) {
     lastCorrectDay: raw.lastCorrectDay ? String(raw.lastCorrectDay).slice(0, 10) : null,
     lastQuizDay: raw.lastQuizDay ? String(raw.lastQuizDay).slice(0, 10) : (raw.lastQuizAt ? String(raw.lastQuizAt).slice(0, 10) : null),
     lastQuizAt: raw.lastQuizAt || null,
-    lastResult: raw.lastResult || null,
+    lastResult: raw.lastResult ?? null,
+    mayForget,
+    rememberedBy,
+    rememberedAt,
     updatedAt: raw.updatedAt || null,
   };
   entry.status = getWordStatus(entry);
+  if (entry.status === 'remembered') {
+    if (!entry.rememberedAt) {
+      entry.rememberedAt = fallbackToday;
+      if (!entry.rememberedBy) entry.rememberedBy = 'seen';
+    } else if (!entry.rememberedBy) {
+      entry.rememberedBy = entry.correctCount >= CORRECT_REMEMBER_THRESHOLD ? 'quiz' : 'seen';
+    }
+  }
   return entry;
 }
 
 /**
- * v3.2: Gặp từ trong bài học hoặc tra/lưu trên web.
+ * v5.0: Gặp từ trong bài học, tra web, quét thẻ QR hoặc quét sách.
  * - seenCount +1, mỗi ngày tối đa 1 lần (so với lastSeenDay).
- * - seenCount >= 5 -> Đã nhớ.
+ * - seenCount >= 3 -> Đã nhớ (rememberedBy = 'seen').
+ * - Không đụng tới mayForget.
  */
 export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
   const key = normalizeWordKey(word);
@@ -165,6 +184,9 @@ export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
       lastQuizDay: null,
       lastQuizAt: null,
       lastResult: null,
+      mayForget: false,
+      rememberedBy: null,
+      rememberedAt: null,
       status: 'seen',
       updatedAt: nowIso,
     };
@@ -198,20 +220,71 @@ export function recordSeen(state, word, today = todayDateStr(), meta = {}) {
   nextEntry.status = getWordStatus(nextEntry);
 
   const nextRemembered = isWordRemembered(nextEntry);
+  const justRemembered = !prevRemembered && nextRemembered;
+  if (justRemembered) {
+    nextEntry.rememberedBy = 'seen';
+    nextEntry.rememberedAt = today;
+  }
+
   return {
     nextState: { ...state, entries: { ...entries, [key]: nextEntry } },
     entry: nextEntry,
     prevRemembered,
     nextRemembered,
-    justRemembered: !prevRemembered && nextRemembered,
+    justRemembered,
   };
 }
 
 /**
- * v3.2: Ghi nhận kết quả dò 1 từ (Đúng / Sai).
+ * v5.0: Ghi nhận từ Đã nhớ ngay theo trình độ (nhóm intermediate / exam gặp lần đầu từ bậc Cơ bản).
+ * CHỈ tạo mới khi entry chưa có trong sổ.
+ */
+export function rememberByLevel(state, word, today = todayDateStr(), meta = {}) {
+  const key = normalizeWordKey(word);
+  if (!key) {
+    return { nextState: state, entry: null, prevRemembered: false, nextRemembered: false, justRemembered: false };
+  }
+  const entries = state?.entries || {};
+  if (entries[key]) {
+    const existing = normalizeEntry(entries[key], today);
+    const rem = isWordRemembered(existing);
+    return { nextState: state, entry: existing, prevRemembered: rem, nextRemembered: rem, justRemembered: false };
+  }
+  const nowIso = meta.nowIso || new Date().toISOString();
+  const created = {
+    word: String(word).trim(),
+    meaning: meta.meaning || '',
+    pos: meta.pos || '',
+    illustration: meta.illustration || '',
+    source: cleanSource(meta.source) || 'lesson',
+    firstSeenDay: today,
+    lastSeenDay: today,
+    seenCount: 1,
+    correctCount: 0,
+    lastCorrectDay: null,
+    lastQuizDay: null,
+    lastQuizAt: null,
+    lastResult: null,
+    mayForget: false,
+    rememberedBy: 'level',
+    rememberedAt: today,
+    status: 'remembered',
+    updatedAt: nowIso,
+  };
+  return {
+    nextState: { ...state, entries: { ...entries, [key]: created } },
+    entry: created,
+    prevRemembered: false,
+    nextRemembered: true,
+    justRemembered: true,
+  };
+}
+
+/**
+ * v5.0: Ghi nhận kết quả dò 1 từ (Đúng / Sai).
  * - Đúng: correctCount +1, mỗi ngày tối đa 1 lần, KHÔNG tính ngày gặp đầu (today === firstSeenDay);
- *   correctCount >= 2 -> Đã nhớ.
- * - Sai: về Đã gặp, seenCount = 1, correctCount = 0.
+ *   mayForget = false; correctCount >= 2 -> Đã nhớ (rememberedBy = 'quiz').
+ * - Sai: về Đã gặp, seenCount = 1, correctCount = 0, mayForget = true, rememberedBy = null.
  */
 export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true, meta = {}) {
   const key = normalizeWordKey(word);
@@ -235,6 +308,9 @@ export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true
         lastQuizDay: null,
         lastQuizAt: null,
         lastResult: null,
+        mayForget: false,
+        rememberedBy: null,
+        rememberedAt: null,
         status: 'seen',
         updatedAt: null,
       };
@@ -260,10 +336,11 @@ export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true
       lastQuizDay: today,
       lastQuizAt: nowIso,
       lastResult: 'correct',
+      mayForget: false,
       updatedAt: nowIso,
     };
   } else {
-    // Dò sai → Đã gặp, seenCount = 1, correctCount = 0
+    // Dò sai → Đã gặp, seenCount = 1, correctCount = 0, mayForget = true
     nextEntry = {
       ...existing,
       seenCount: 1,
@@ -273,6 +350,9 @@ export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true
       lastQuizDay: today,
       lastQuizAt: nowIso,
       lastResult: 'wrong',
+      mayForget: true,
+      rememberedBy: null,
+      rememberedAt: null,
       updatedAt: nowIso,
     };
   }
@@ -280,6 +360,10 @@ export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true
   nextEntry.status = getWordStatus(nextEntry);
   const nextRemembered = isWordRemembered(nextEntry);
   const justRemembered = !prevRemembered && nextRemembered;
+  if (justRemembered) {
+    nextEntry.rememberedBy = 'quiz';
+    nextEntry.rememberedAt = today;
+  }
 
   const nextState = {
     ...state,
@@ -293,12 +377,96 @@ export function recordQuiz(state, word, today = todayDateStr(), isCorrect = true
 }
 
 /**
- * Quy tắc merge 2 trạng thái Sổ tay từ (client ↔ server) theo v3.2 mục 2:
+ * Chuyển dữ liệu Sổ tay từ cũ lên v5.0 (§1.4) — chạy 1 lần, idempotent.
+ * - Bước 1: mayForget = (lastResult === 'wrong' || lastResult === false)
+ * - Bước 2: từ seenCount 3–4 tự thành Đã nhớ theo ngưỡng mới; điền rememberedAt/rememberedBy
+ * - Bước 3: nhóm intermediate/exam — từ đang seen, correctCount === 0, không bị sai, tier === 1 → Đã nhớ (rememberedBy: 'level')
+ * - Bước 4: đổi nhóm từ beginner sang nhóm khác -> truyền state có notebookLevelApplied: false để chạy lại Bước 3
+ * - Bước 5: nhiều từ vượt mốc cùng lúc -> ghi hết vào milestonesReached, pet ăn mừng 1 lần (mốc cao nhất)
+ */
+export function migrateNotebookV5(state, { learnerGroup = null, wordTierFn = null, today = todayDateStr() } = {}) {
+  const base = state && typeof state === 'object' ? state : { entries: {}, lastQuiz: null, milestonesReached: [] };
+  const isAdvancedGroup = learnerGroup === 'intermediate' || learnerGroup === 'exam';
+  const needBaseMigration = !base.notebookV5Migrated;
+  const needLevelPass = isAdvancedGroup && !base.notebookLevelApplied && typeof wordTierFn === 'function';
+
+  if (!needBaseMigration && !needLevelPass) {
+    return base;
+  }
+
+  const rawEntries = base.entries && typeof base.entries === 'object' ? base.entries : {};
+  const nextEntries = {};
+  let prevRememberedCount = 0;
+  let nextRememberedCount = 0;
+
+  for (const [key, raw] of Object.entries(rawEntries)) {
+    if (!raw || typeof raw !== 'object') continue;
+    // Đếm trạng thái Đã nhớ trước chuyển đổi (theo ngưỡng cũ 5 nếu chưa migrate, hoặc hiện tại nếu chỉ chạy level pass)
+    const wasRemembered = needBaseMigration
+      ? ((Number(raw.seenCount) || 0) >= 5 || (Number(raw.correctCount) || 0) >= CORRECT_REMEMBER_THRESHOLD || raw.rememberedBy === 'level')
+      : isWordRemembered(normalizeEntry(raw, today));
+    if (wasRemembered) prevRememberedCount += 1;
+
+    const e = normalizeEntry(raw, today);
+    if (!e) continue;
+
+    // Bước 1: mayForget theo lastResult
+    if (needBaseMigration && (raw.lastResult === 'wrong' || raw.lastResult === false)) {
+      e.mayForget = true;
+    }
+
+    // Bước 2: từ seenCount 3–4 đã thành Đã nhớ qua normalizeEntry với SEEN_REMEMBER_THRESHOLD = 3
+    if (e.status === 'remembered' && !e.rememberedAt) {
+      e.rememberedAt = today;
+      e.rememberedBy = e.rememberedBy || 'seen';
+    }
+
+    // Bước 3: intermediate / exam + bậc Cơ bản (tier === 1)
+    if (needLevelPass
+      && e.status === 'seen'
+      && (e.correctCount || 0) === 0
+      && e.lastResult !== 'wrong'
+      && e.lastResult !== false
+      && !e.mayForget) {
+      const tierInfo = wordTierFn(key);
+      if (tierInfo?.tier === 1) {
+        e.status = 'remembered';
+        e.rememberedBy = 'level';
+        e.rememberedAt = today;
+      }
+    }
+
+    if (isWordRemembered(e)) nextRememberedCount += 1;
+    nextEntries[key] = e;
+  }
+
+  // Bước 5: ghi nhận mọi mốc vừa vượt qua, chỉ giữ 1 mốc cao nhất để ăn mừng 1 lần
+  const prevMiles = new Set(Array.isArray(base.milestonesReached) ? base.milestonesReached : []);
+  let highestNewMilestone = null;
+  for (const m of NOTEBOOK_MILESTONES) {
+    if (nextRememberedCount >= m && !prevMiles.has(m)) {
+      prevMiles.add(m);
+      if (nextRememberedCount > prevRememberedCount) {
+        highestNewMilestone = m;
+      }
+    }
+  }
+
+  return {
+    ...base,
+    entries: nextEntries,
+    milestonesReached: [...prevMiles].sort((x, y) => x - y),
+    notebookV5Migrated: true,
+    notebookLevelApplied: isAdvancedGroup ? (typeof wordTierFn === 'function' ? true : Boolean(base.notebookLevelApplied)) : Boolean(base.notebookLevelApplied),
+    pendingMilestoneCelebration: highestNewMilestone ?? base.pendingMilestoneCelebration ?? null,
+  };
+}
+
+/**
+ * Quy tắc merge 2 trạng thái Sổ tay từ (client ↔ server) theo v5.0:
  * - Gộp tập từ theo word key.
- * - Nếu 1 bên có lượt dò sai mới hơn rõ ràng (updatedAt / lastQuizAt lớn hơn) → tôn trọng kết quả mới hơn.
- * - Ngược lại: firstSeenDay = min, lastSeenDay/lastQuizDay/lastCorrectDay = max,
- *   seenCount = max, correctCount = max.
- * - Metadata cấp sổ (lastQuiz) lấy bản có lastQuiz.at mới hơn.
+ * - mayForget lấy theo bản có lastQuizAt muộn hơn.
+ * - rememberedBy / rememberedAt lấy theo bản thắng status.
  */
 export function mergeNotebookState(local, remote) {
   const a = local && typeof local === 'object' ? local : { entries: {} };
@@ -313,6 +481,15 @@ export function mergeNotebookState(local, remote) {
     const t = Date.parse(e?.updatedAt || e?.lastQuizAt || '');
     return Number.isFinite(t) ? t : 0;
   };
+  const quizTsOf = (e) => {
+    const t = Date.parse(e?.lastQuizAt || '');
+    if (Number.isFinite(t)) return t;
+    if (e?.lastQuizDay) {
+      const d = Date.parse(`${e.lastQuizDay}T00:00:00Z`);
+      if (Number.isFinite(d)) return d;
+    }
+    return 0;
+  };
 
   for (const key of allKeys) {
     const ea = normalizeEntry(aEntries[key]);
@@ -326,10 +503,32 @@ export function mergeNotebookState(local, remote) {
     const newer = tb > ta ? eb : ea;
     const older = tb > ta ? ea : eb;
 
+    const qta = quizTsOf(ea);
+    const qtb = quizTsOf(eb);
+    const quizNewer = qtb > qta ? eb : (qta > qtb ? ea : newer);
+
     // Nếu bản mới hơn vừa dò sai sau thời điểm bản cũ cập nhật → giữ trạng thái reset của bản mới
-    const newerIsRecentWrong = newer.lastResult === 'wrong'
+    const newerIsRecentWrong = (newer.lastResult === 'wrong' || newer.lastResult === false)
       && tsOf(newer) > tsOf(older)
       && (newer.lastQuizDay || '') >= (older.lastQuizDay || '');
+
+    const remA = isWordRemembered(ea);
+    const remB = isWordRemembered(eb);
+
+    let rememberedBy = null;
+    let rememberedAt = null;
+    if (!newerIsRecentWrong) {
+      if (remA && remB) {
+        rememberedBy = tb >= ta ? (eb.rememberedBy || ea.rememberedBy) : (ea.rememberedBy || eb.rememberedBy);
+        rememberedAt = minDateStr(ea.rememberedAt, eb.rememberedAt);
+      } else if (remA) {
+        rememberedBy = ea.rememberedBy;
+        rememberedAt = ea.rememberedAt;
+      } else if (remB) {
+        rememberedBy = eb.rememberedBy;
+        rememberedAt = eb.rememberedAt;
+      }
+    }
 
     const merged = {
       word: newer.word || older.word,
@@ -346,9 +545,15 @@ export function mergeNotebookState(local, remote) {
       lastQuizDay: maxDateStr(ea.lastQuizDay, eb.lastQuizDay),
       lastQuizAt: maxDateStr(ea.lastQuizAt, eb.lastQuizAt),
       lastResult: tb >= ta ? eb.lastResult : ea.lastResult,
+      mayForget: newerIsRecentWrong ? true : Boolean(quizNewer.mayForget),
+      rememberedBy,
+      rememberedAt,
       updatedAt: maxDateStr(ea.updatedAt, eb.updatedAt),
     };
     merged.status = getWordStatus(merged);
+    if (merged.status === 'remembered' && !merged.rememberedBy) {
+      merged.rememberedBy = merged.correctCount >= CORRECT_REMEMBER_THRESHOLD ? 'quiz' : 'seen';
+    }
     mergedEntries[key] = merged;
   }
 
@@ -372,7 +577,42 @@ export function mergeNotebookState(local, remote) {
     entries: mergedEntries,
     lastQuiz,
     milestonesReached: [...miles].sort((x, y) => x - y),
+    notebookV5Migrated: Boolean(a.notebookV5Migrated || b.notebookV5Migrated),
+    notebookLevelApplied: Boolean(a.notebookLevelApplied || b.notebookLevelApplied),
+    pendingMilestoneCelebration: a.pendingMilestoneCelebration ?? b.pendingMilestoneCelebration ?? null,
   };
+}
+
+/**
+ * §1.6: Chọn tối đa `limit` từ cho nút "Ôn cùng {pet}":
+ * - Ưu tiên: Có thể quên → không nhãn có lastSeenDay cũ nhất.
+ * - Nếu không có từ nào: chọn ngẫu nhiên tối đa `limit` từ Đã nhớ (isRememberedReview = true).
+ */
+export function selectReviewBatch(entriesList, limit = 10, rng = Math.random) {
+  const list = (Array.isArray(entriesList) ? entriesList : Object.values(entriesList || {}))
+    .map((raw) => normalizeEntry(raw))
+    .filter(Boolean);
+
+  const mayForget = list
+    .filter((e) => isWordMayForget(e))
+    .sort((a, b) => String(a.lastSeenDay || '').localeCompare(String(b.lastSeenDay || '')));
+
+  const unlabeled = list
+    .filter((e) => !isWordMayForget(e) && !isWordRemembered(e))
+    .sort((a, b) => String(a.lastSeenDay || '').localeCompare(String(b.lastSeenDay || '')));
+
+  const active = [...mayForget, ...unlabeled];
+  if (active.length > 0) {
+    return { items: active.slice(0, limit), isRememberedReview: false };
+  }
+
+  const remembered = list.filter((e) => isWordRemembered(e));
+  const shuffled = [...remembered];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return { items: shuffled.slice(0, limit), isRememberedReview: true };
 }
 
 export function getNextMilestone(rememberedCount) {

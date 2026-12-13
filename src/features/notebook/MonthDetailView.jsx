@@ -2,7 +2,13 @@
 // Xem đầy đủ danh sách từ theo tháng, lọc theo trạng thái (Đã nhớ / Đã gặp / Có thể quên), nghe phát âm và mở ôn cả trang.
 import { useMemo, useState } from 'react';
 import { usePetDirector } from '../../pet-director/DirectorContext';
-import { isWordMayForget, isWordRemembered, todayDateStr } from './notebookStore';
+import {
+  CORRECT_REMEMBER_THRESHOLD,
+  SEEN_REMEMBER_THRESHOLD,
+  isWordMayForget,
+  isWordRemembered,
+  todayDateStr,
+} from './notebookStore';
 
 const SOURCE_ICON = {
   lesson: { icon: 'Bài học', label: 'Từ bài học Cowdi' },
@@ -135,7 +141,7 @@ export default function MonthDetailView({
                     )}
                     {rem
                       ? 'Đã nhớ ✓'
-                      : `Đã gặp ${Math.min(item.seenCount || 1, 5)}/5${(item.correctCount || 0) > 0 ? ` · đúng ${item.correctCount}/2` : ''}`}
+                      : `Đã gặp ${Math.min(item.seenCount || 1, SEEN_REMEMBER_THRESHOLD)}/${SEEN_REMEMBER_THRESHOLD}${(item.correctCount || 0) > 0 ? ` · đúng ${item.correctCount}/${CORRECT_REMEMBER_THRESHOLD}` : ''}`}
                   </div>
                 </div>
                 <span className={`nb-badge ${badge.cls}`}>{badge.text}</span>
