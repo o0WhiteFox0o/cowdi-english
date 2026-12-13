@@ -83,6 +83,85 @@ async function updateNotebookFromDict(db, userId, items, timeZone) {
 
 export const MAX_SAVED_WORDS_PER_USER = 5000;
 export const MAX_SYNC_BATCH_SIZE = 100;
+export const MAX_DETAIL_JSON_BYTES = 4096;
+
+/**
+ * Làm sạch & giới hạn detail_json ≤ 4 KB (§5):
+ * { alt[≤5], defs[≤4]{pos,vi,example}, cowdi{topicVi,tip,example,exampleVi}|null, v:1 }
+ * Sai cấu trúc → trả null (vẫn lưu từ bình thường).
+ */
+export function sanitizeDetailJson(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const alt = Array.isArray(raw.alt)
+    ? raw.alt.map((s) => stripHtmlAndTrim(s, 200)).filter(Boolean).slice(0, 5)
+    : [];
+  const defs = Array.isArray(raw.defs)
+    ? raw.defs
+        .filter((d) => d && typeof d === 'object' && !Array.isArray(d))
+        .map((d) => {
+          const item = {
+            pos: stripHtmlAndTrim(d.pos, 40),
+            vi: stripHtmlAndTrim(d.vi, 300),
+          };
+          const ex = stripHtmlAndTrim(d.example, 300);
+          if (ex) item.example = ex;
+          return item;
+        })
+        .filter((d) => d.vi)
+        .slice(0, 4)
+    : [];
+  let cowdi = null;
+  if (raw.cowdi && typeof raw.cowdi === 'object' && !Array.isArray(raw.cowdi)) {
+    const c = {
+      topicVi: stripHtmlAndTrim(raw.cowdi.topicVi, 120),
+      tip: stripHtmlAndTrim(raw.cowdi.tip, 400),
+      example: stripHtmlAndTrim(raw.cowdi.example, 300),
+      exampleVi: stripHtmlAndTrim(raw.cowdi.exampleVi, 300),
+    };
+    if (c.topicVi || c.tip || c.example || c.exampleVi) cowdi = c;
+  }
+
+  if (!alt.length && !defs.length && !cowdi) return null;
+
+  const obj = { alt, defs, cowdi, v: 1 };
+  const byteLen = (o) => Buffer.byteLength(JSON.stringify(o), 'utf8');
+
+  // Quá 4 KB: bước 1 bỏ defs[].example
+  if (byteLen(obj) > MAX_DETAIL_JSON_BYTES) {
+    for (const d of obj.defs) delete d.example;
+  }
+  // Bước 2: cắt bớt defs từ cuối
+  while (byteLen(obj) > MAX_DETAIL_JSON_BYTES && obj.defs.length > 0) {
+    obj.defs.pop();
+  }
+  // Bước 3: cắt bớt alt từ cuối
+  while (byteLen(obj) > MAX_DETAIL_JSON_BYTES && obj.alt.length > 0) {
+    obj.alt.pop();
+  }
+  // Bước 4: cắt ngắn cowdi nếu vẫn vượt
+  if (byteLen(obj) > MAX_DETAIL_JSON_BYTES && obj.cowdi) {
+    obj.cowdi = {
+      topicVi: obj.cowdi.topicVi.slice(0, 80),
+      tip: obj.cowdi.tip.slice(0, 200),
+      example: obj.cowdi.example.slice(0, 150),
+      exampleVi: obj.cowdi.exampleVi.slice(0, 150),
+    };
+  }
+  const jsonStr = JSON.stringify(obj);
+  if (Buffer.byteLength(jsonStr, 'utf8') > MAX_DETAIL_JSON_BYTES) return null;
+  return { obj, jsonStr };
+}
+
+function parseDetailColumn(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'object') return raw;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 export async function ensureSavedWordsSchema(db = pool) {
   await db.query(`
@@ -95,6 +174,7 @@ export async function ensureSavedWordsSchema(db = pool) {
       pos               VARCHAR(64)     NOT NULL DEFAULT '',
       meaning_vi        VARCHAR(500)    NOT NULL,
       context_sentence  TEXT            DEFAULT NULL,
+      detail_json       JSON            NULL,
       source_domain     VARCHAR(191)    NOT NULL DEFAULT '',
       source_title      VARCHAR(255)    NOT NULL DEFAULT '',
       source_type       ENUM('extension', 'web') NOT NULL DEFAULT 'extension',
@@ -108,6 +188,13 @@ export async function ensureSavedWordsSchema(db = pool) {
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
+  try {
+    await db.query('ALTER TABLE user_saved_words ADD COLUMN detail_json JSON NULL AFTER context_sentence');
+  } catch (err) {
+    if (err?.code !== 'ER_DUP_FIELDNAME' && err?.errno !== 1060) {
+      // ignore if already exists or mock DB
+    }
+  }
 }
 
 export function normalizeWordId(raw) {
@@ -163,6 +250,7 @@ function formatSavedWordRow(row) {
     pos: row.pos || '',
     meaningVi: row.meaning_vi || '',
     contextSentence: row.context_sentence || '',
+    detail: parseDetailColumn(row.detail_json),
     sourceDomain: row.source_domain || '',
     sourceTitle: row.source_title || '',
     lookupCount: Number(row.lookup_count || 1),
@@ -329,6 +417,8 @@ export function createDictSyncRouter({
         const phonetic = stripHtmlAndTrim(rawItem.phonetic, 128);
         const pos = stripHtmlAndTrim(rawItem.pos, 64);
         const contextSentence = stripHtmlAndTrim(rawItem.contextSentence, 600) || null;
+        const cleanDetail = sanitizeDetailJson(rawItem.detail);
+        const detailJson = cleanDetail ? cleanDetail.jsonStr : null;
         const sourceDomain = sanitizeDomain(rawItem.sourceDomain);
         const sourceTitle = stripHtmlAndTrim(rawItem.sourceTitle, 255);
         const sourceType = rawItem.sourceType === 'web' ? 'web' : 'extension';
@@ -337,15 +427,16 @@ export function createDictSyncRouter({
 
         await db.execute(
           `INSERT INTO user_saved_words
-             (user_id, word_id, word, phonetic, pos, meaning_vi, context_sentence,
+             (user_id, word_id, word, phonetic, pos, meaning_vi, context_sentence, detail_json,
               source_domain, source_title, source_type, lookup_count, client_saved_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())
            ON DUPLICATE KEY UPDATE
              word = VALUES(word),
              phonetic = IF(VALUES(phonetic) <> '', VALUES(phonetic), phonetic),
              pos = IF(VALUES(pos) <> '', VALUES(pos), pos),
              meaning_vi = VALUES(meaning_vi),
              context_sentence = COALESCE(VALUES(context_sentence), context_sentence),
+             detail_json = COALESCE(VALUES(detail_json), detail_json),
              source_domain = IF(VALUES(source_domain) <> '', VALUES(source_domain), source_domain),
              source_title = IF(VALUES(source_title) <> '', VALUES(source_title), source_title),
              lookup_count = GREATEST(lookup_count, VALUES(lookup_count)),
@@ -358,6 +449,7 @@ export function createDictSyncRouter({
             pos,
             meaningVi,
             contextSentence,
+            detailJson,
             sourceDomain,
             sourceTitle,
             sourceType,
@@ -393,7 +485,7 @@ export function createDictSyncRouter({
       if (lastSyncAtRaw && !Number.isNaN(new Date(lastSyncAtRaw).getTime())) {
         const sinceSql = toMySqlUtcDatetime(lastSyncAtRaw);
         [rows] = await db.execute(
-          `SELECT word_id, word, phonetic, pos, meaning_vi, context_sentence,
+          `SELECT word_id, word, phonetic, pos, meaning_vi, context_sentence, detail_json,
                   source_domain, source_title, lookup_count, client_saved_at, updated_at
              FROM user_saved_words
             WHERE user_id = ? AND updated_at >= ?
@@ -403,7 +495,7 @@ export function createDictSyncRouter({
         );
       } else {
         [rows] = await db.execute(
-          `SELECT word_id, word, phonetic, pos, meaning_vi, context_sentence,
+          `SELECT word_id, word, phonetic, pos, meaning_vi, context_sentence, detail_json,
                   source_domain, source_title, lookup_count, client_saved_at, updated_at
              FROM user_saved_words
             WHERE user_id = ?
@@ -439,6 +531,62 @@ export function createDictSyncRouter({
     }
   });
 
+  // ── POST /api/dict/saved — Lưu / cập nhật 1 từ kèm detail_json (§5) ───────
+  router.post('/saved', authMiddleware, syncLimiter, async (req, res) => {
+    try {
+      const userId = req.user.id;
+      const rawItem = req.body || {};
+      const wordId = normalizeWordId(rawItem.wordId || rawItem.word);
+      const meaningVi = stripHtmlAndTrim(rawItem.meaningVi, 500);
+      if (!wordId || wordId.length > 128 || !/[a-zA-Z]/.test(wordId) || !meaningVi) {
+        return res.status(400).json({ ok: false, code: 'INVALID_PAYLOAD', error: 'Thiếu từ hoặc nghĩa tiếng Việt.' });
+      }
+      const word = stripHtmlAndTrim(rawItem.word || wordId, 128) || wordId;
+      const phonetic = stripHtmlAndTrim(rawItem.phonetic, 128);
+      const pos = stripHtmlAndTrim(rawItem.pos, 64);
+      const contextSentence = stripHtmlAndTrim(rawItem.contextSentence, 600) || null;
+      const cleanDetail = sanitizeDetailJson(rawItem.detail);
+      const detailJson = cleanDetail ? cleanDetail.jsonStr : null;
+      const sourceDomain = sanitizeDomain(rawItem.sourceDomain);
+      const sourceTitle = stripHtmlAndTrim(rawItem.sourceTitle, 255);
+      const sourceType = rawItem.sourceType === 'web' ? 'web' : 'extension';
+      const lookupCount = Math.max(1, Math.min(9999, Number(rawItem.lookupCount) || 1));
+      const clientSavedAt = toMySqlUtcDatetime(rawItem.savedAt);
+
+      await db.execute(
+        `INSERT INTO user_saved_words
+           (user_id, word_id, word, phonetic, pos, meaning_vi, context_sentence, detail_json,
+            source_domain, source_title, source_type, lookup_count, client_saved_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())
+         ON DUPLICATE KEY UPDATE
+           word = VALUES(word),
+           phonetic = IF(VALUES(phonetic) <> '', VALUES(phonetic), phonetic),
+           pos = IF(VALUES(pos) <> '', VALUES(pos), pos),
+           meaning_vi = VALUES(meaning_vi),
+           context_sentence = COALESCE(VALUES(context_sentence), context_sentence),
+           detail_json = COALESCE(VALUES(detail_json), detail_json),
+           source_domain = IF(VALUES(source_domain) <> '', VALUES(source_domain), source_domain),
+           source_title = IF(VALUES(source_title) <> '', VALUES(source_title), source_title),
+           lookup_count = GREATEST(lookup_count, VALUES(lookup_count)),
+           updated_at = UTC_TIMESTAMP()`,
+        [
+          userId, wordId, word, phonetic, pos, meaningVi, contextSentence, detailJson,
+          sourceDomain, sourceTitle, sourceType, lookupCount, clientSavedAt,
+        ]
+      );
+
+      try {
+        const timeZone = String(req.headers['x-timezone'] || DEFAULT_TIMEZONE);
+        await updateNotebookFromDict(db, userId, [{ word, meaningVi, pos, seenAt: rawItem.updatedAt ?? rawItem.savedAt }], timeZone);
+      } catch { /* ignore */ }
+
+      return res.json({ ok: true, wordId, detail: cleanDetail ? cleanDetail.obj : null });
+    } catch (err) {
+      console.error('POST /api/dict/saved error:', err);
+      return res.status(500).json({ ok: false, error: 'Lỗi lưu từ.' });
+    }
+  });
+
   // ── GET /api/dict/saved — Lấy danh sách sổ từ cho Extension & ReviewPage ──
   router.get('/saved', authMiddleware, readLimiter, async (req, res) => {
     try {
@@ -451,7 +599,7 @@ export function createDictSyncRouter({
         [userId]
       );
       const [rows] = await db.query(
-        `SELECT word_id, word, phonetic, pos, meaning_vi, context_sentence,
+        `SELECT word_id, word, phonetic, pos, meaning_vi, context_sentence, detail_json,
                 source_domain, source_title, lookup_count, client_saved_at, updated_at
            FROM user_saved_words
           WHERE user_id = ?

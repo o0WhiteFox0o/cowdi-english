@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import express from 'express';
 import {
+  MAX_DETAIL_JSON_BYTES,
   MAX_SAVED_WORDS_PER_USER,
   applyDictWordsToNotebook,
   buildWordStatusMapFromProgress,
   createDictSyncRouter,
+  sanitizeDetailJson,
   sanitizeDomain,
   stripHtmlAndTrim,
 } from './dictSync.js';
@@ -48,7 +50,7 @@ function createInMemoryDictDb({ forcedCount = null, progressRow = null } = {}) {
 
       if (norm.startsWith('INSERT INTO user_saved_words')) {
         const [
-          uid, wordId, word, phonetic, pos, meaningVi, contextSentence,
+          uid, wordId, word, phonetic, pos, meaningVi, contextSentence, detailJson,
           sourceDomain, sourceTitle, sourceType, lookupCount, clientSavedAt,
         ] = params;
         const map = getUserMap(uid);
@@ -61,6 +63,7 @@ function createInMemoryDictDb({ forcedCount = null, progressRow = null } = {}) {
           pos: pos || prev?.pos || '',
           meaning_vi: meaningVi,
           context_sentence: contextSentence ?? prev?.context_sentence ?? null,
+          detail_json: detailJson ?? prev?.detail_json ?? null,
           source_domain: sourceDomain || prev?.source_domain || '',
           source_title: sourceTitle || prev?.source_title || '',
           source_type: sourceType,
@@ -288,4 +291,89 @@ test('NB-DICT-05: POST /api/dict/sync ghi lần gặp vào user_progress.noteboo
   const nb = JSON.parse(progressRow.notebook);
   assert.equal(nb.entries.resilient.seenCount, 1);
   assert.equal(nb.entries.resilient.source, 'web');
+});
+
+test('PR4-DICT-01: sanitizeDetailJson cắt <= 4 KB, xoá <script> và bỏ qua cấu trúc sai', () => {
+  // 10 KB detail payload
+  const huge = {
+    alt: Array.from({ length: 8 }, (_, i) => `<b>nghĩa ${i}</b> ${'x'.repeat(180)}`),
+    defs: Array.from({ length: 6 }, (_, i) => ({
+      pos: 'noun',
+      vi: `<script>alert(1)</script> nghĩa chi tiết ${i} ${'a'.repeat(280)}`,
+      example: `<img onerror=x> example sentence ${i} ${'b'.repeat(280)}`,
+    })),
+    cowdi: {
+      topicVi: 'Động vật',
+      tip: '<i>mẹo</i> ' + 'c'.repeat(390),
+      example: 'ex ' + 'd'.repeat(290),
+      exampleVi: 'vi ' + 'e'.repeat(290),
+    },
+  };
+  const clean = sanitizeDetailJson(huge);
+  assert.ok(clean);
+  assert.ok(Buffer.byteLength(clean.jsonStr, 'utf8') <= MAX_DETAIL_JSON_BYTES);
+  assert.ok(!clean.jsonStr.includes('<script>'));
+  assert.ok(!clean.jsonStr.includes('<img'));
+  assert.equal(clean.obj.v, 1);
+  assert.ok(clean.obj.alt.length <= 5);
+  assert.ok(clean.obj.defs.length <= 4);
+
+  // Cấu trúc sai -> null
+  assert.equal(sanitizeDetailJson('not-an-object'), null);
+  assert.equal(sanitizeDetailJson([]), null);
+  assert.equal(sanitizeDetailJson({}), null);
+});
+
+test('PR4-DICT-02: POST /api/dict/saved lưu detail_json, bản ghi cũ không có detail_json vẫn trả null an toàn', async () => {
+  const mockDb = createInMemoryDictDb();
+  // Chèn sẵn 1 bản ghi cũ không có detail_json
+  mockDb.rowsByUser.set(9, new Map([
+    ['legacy', {
+      word_id: 'legacy',
+      word: 'legacy',
+      phonetic: '',
+      pos: 'noun',
+      meaning_vi: 'di sản',
+      context_sentence: null,
+      source_domain: 'bbc.com',
+      source_title: '',
+      lookup_count: 1,
+      client_saved_at: '2026-12-01 00:00:00',
+      updated_at: '2026-12-01 00:00:00',
+    }],
+  ]));
+  const router = createDictSyncRouter({
+    db: mockDb,
+    authMiddleware: (req, _res, next) => { req.user = { id: 9 }; next(); },
+  });
+  await withServer(router, async (baseUrl) => {
+    const postRes = await fetch(`${baseUrl}/api/dict/saved`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        wordId: 'lantern',
+        word: 'lantern',
+        meaningVi: 'đèn lồng',
+        detail: {
+          alt: ['lồng đèn', '<b>đèn bão</b>'],
+          defs: [{ pos: 'n', vi: 'đèn lồng <script>bad()</script>', example: 'Hold the lantern.' }],
+          cowdi: null,
+          v: 1,
+        },
+      }),
+    });
+    const postData = await postRes.json();
+    assert.equal(postData.ok, true);
+    assert.equal(postData.detail.alt[1], 'đèn bão');
+    assert.ok(!postData.detail.defs[0].vi.includes('<script>'));
+
+    const getRes = await fetch(`${baseUrl}/api/dict/saved`);
+    const getData = await getRes.json();
+    assert.equal(getData.ok, true);
+    const legacyRow = getData.items.find((x) => x.wordId === 'legacy');
+    const lanternRow = getData.items.find((x) => x.wordId === 'lantern');
+    assert.equal(legacyRow.detail, null);
+    assert.equal(lanternRow.detail.v, 1);
+    assert.equal(lanternRow.detail.defs[0].example, 'Hold the lantern.');
+  });
 });

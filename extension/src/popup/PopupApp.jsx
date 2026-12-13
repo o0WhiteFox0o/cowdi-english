@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { COWDI_WEB_URLS, DEFAULT_SETTINGS, MSG_TYPES } from '../shared/constants.js';
 import { ICON_PATHS } from '../shared/icons.js';
-import { cleanDomain } from '../shared/storage.js';
+import { buildSavedDetail, cleanDomain } from '../shared/storage.js';
 
 function SvgIcon({ name, size = 14 }) {
   const paths = ICON_PATHS[name] || [];
@@ -140,6 +140,7 @@ export default function PopupApp() {
         pos: primaryPos,
         meaningVi: primaryMeaning,
         contextSentence: result.cowdi?.example || result.definitions?.[0]?.example || '',
+        detail: buildSavedDetail(result),
         sourceDomain: 'cowdi-popup',
         sourceTitle: 'Cowdi Dict Popup',
       },

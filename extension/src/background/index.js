@@ -10,6 +10,7 @@ import {
   getRecentLookups,
   getSavedWordsStore,
   getSettings,
+  refreshSavedWordDetail,
   toggleDomainDisabled,
   toggleSaveWord,
   updateSettings,
@@ -74,6 +75,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           sl: msg.sl || 'auto',
           tl: msg.tl || 'vi',
         });
+        if (res?.ok && res?.saved) {
+          refreshSavedWordDetail(res)
+            .then((updated) => { if (updated) syncSavedWordsWithServer().catch(() => {}); })
+            .catch(() => {});
+        }
         sendResponse(res);
         return;
       }

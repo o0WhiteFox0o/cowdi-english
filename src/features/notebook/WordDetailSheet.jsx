@@ -276,12 +276,16 @@ export default function WordDetailSheet({
                     <div>{detail.lessons.map((l) => l.title).join(' · ')}</div>
                   </div>
                 )}
-                {detail.web?.detail?.defs?.length > 0 && (
+                {(detail.web?.detail?.defs?.length > 0 || detail.web?.detail?.alt?.length > 0) && (
                   <div className="nb5-more-row">
                     <div className="nb5-more-label">Nghĩa tham khảo</div>
-                    {detail.web.detail.defs.map((d, i) => (
+                    {detail.web.detail.alt?.length > 0 && (
+                      <div>{detail.web.detail.alt.join(' · ')}</div>
+                    )}
+                    {(detail.web.detail.defs || []).map((d, i) => (
                       <div key={i}>
                         {d.pos ? `(${d.pos}) ` : ''}{d.vi}
+                        {d.example ? ` — ${d.example}` : ''}
                       </div>
                     ))}
                   </div>

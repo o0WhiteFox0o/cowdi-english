@@ -126,6 +126,62 @@ export async function getActiveSavedWordsList() {
     .sort((a, b) => (b.updatedAt || b.savedAt || 0) - (a.updatedAt || a.savedAt || 0));
 }
 
+/**
+ * Dựng object detail chuẩn Sổ tay từ v5.0 (§5) từ kết quả tra cứu của Cowdi Dict:
+ * { alt[≤5], defs[≤4]{pos,vi,example}, cowdi{topicVi,tip,example,exampleVi}|null, v: 1 }
+ */
+export function buildSavedDetail(res) {
+  if (!res || typeof res !== 'object') return null;
+  const alt = Array.isArray(res.alternatives)
+    ? res.alternatives.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 5)
+    : [];
+  const defs = Array.isArray(res.definitions)
+    ? res.definitions
+        .filter((d) => d && (d.meaningVi || d.vi || d.definition))
+        .slice(0, 4)
+        .map((d) => {
+          const item = {
+            pos: String(d.pos || '').trim().slice(0, 40),
+            vi: String(d.meaningVi || d.vi || d.definition || '').trim().slice(0, 300),
+          };
+          const ex = String(d.example || '').trim().slice(0, 300);
+          if (ex) item.example = ex;
+          return item;
+        })
+    : [];
+  const cowdi = res.cowdi && typeof res.cowdi === 'object'
+    ? {
+        topicVi: String(res.cowdi.topicVi || '').trim().slice(0, 120),
+        tip: String(res.cowdi.memoryTip || res.cowdi.tip || '').trim().slice(0, 400),
+        example: String(res.cowdi.example || '').trim().slice(0, 300),
+        exampleVi: String(res.cowdi.exampleVi || '').trim().slice(0, 300),
+      }
+    : null;
+  if (!alt.length && !defs.length && !cowdi) return null;
+  return { alt, defs, cowdi, v: 1 };
+}
+
+/**
+ * Khi người dùng tra lại 1 từ ĐÃ lưu: cập nhật detail và đánh dấu pending để gửi lại lên server (§5).
+ */
+export async function refreshSavedWordDetail(lookupResult) {
+  const wordId = normalizeWordId(lookupResult?.lemma || lookupResult?.q);
+  const detail = buildSavedDetail(lookupResult);
+  if (!wordId || !detail) return false;
+  const store = await getSavedWordsStore();
+  const existing = store.itemsByWordId[wordId];
+  if (!existing || existing.deleted) return false;
+  store.itemsByWordId[wordId] = {
+    ...existing,
+    detail,
+    lookupCount: (existing.lookupCount || 1) + 1,
+    updatedAt: Date.now(),
+    syncStatus: 'pending',
+  };
+  await storageSet(STORAGE_KEYS.SAVED_LOCAL, store);
+  return true;
+}
+
 export async function isWordSaved(rawWord) {
   const wordId = normalizeWordId(rawWord);
   if (!wordId) return false;
@@ -183,6 +239,7 @@ export async function toggleSaveWord(payload) {
     meaningVi: String(payload.meaningVi || '').trim().slice(0, 500),
     pos: String(payload.pos || '').trim().slice(0, 64),
     contextSentence: String(payload.contextSentence || '').trim().slice(0, LIMITS.MAX_CONTEXT_SENTENCE_CHARS),
+    detail: payload.detail || existing?.detail || null,
     sourceDomain: cleanDomain(payload.sourceDomain || '').slice(0, 191),
     sourceTitle: String(payload.sourceTitle || '').trim().slice(0, 255),
     lookupCount: (existing?.lookupCount || 0) + 1,
