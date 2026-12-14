@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kiểm tra giọng đọc · Cowdi English</title>
+<style>
+  body { font: 16px/1.45 -apple-system, system-ui, sans-serif; margin: 0; padding: 16px; background: #FFFDF8; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .muted { color: #777; font-size: 13px; }
+  .box { background: #fff; border: 1px solid #eee; border-radius: 14px; padding: 12px; margin: 12px 0; }
+  .pick { border: 2px solid #F59E2E; }
+  button { font: inherit; border: 0; border-radius: 12px; padding: 10px 14px; background: #F59E2E; color: #fff; min-height: 44px; }
+  button.ghost { background: #f1f1f1; color: #333; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid #f2f2f2; }
+  .row:first-child { border-top: 0; }
+  .bad { color: #b00; font-size: 12px; }
+  code { font-size: 12px; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Kiểm tra giọng đọc</h1>
+<div class="muted">Mở trang này trên máy bị lỗi, bấm nghe thử, rồi chụp màn hình gửi đội Cowdi.</div>
+
+<div class="box pick" id="picked">Đang nạp danh sách giọng…</div>
+<div class="box"><b>Thiết bị</b><br><code id="ua"></code></div>
+<div class="box" id="list"></div>
+
+<script>
+// Cùng luật với src/audio/speak.js (GEMINI-VOICE-IPHONE-FIX v1.0). Sửa luật ở đó thì sửa cả ở đây.
+const BLOCK = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+const PREFER = ['samantha','ava','allison','susan','zoe','nicky','evan','tom','alex','google us english','microsoft aria','microsoft jenny','microsoft guy','daniel','serena','kate','martha','google uk english female','karen','moira','tessa'];
+const KEY = 'cowdi.voice.en';
+const SAMPLE = 'mango. I like mango. Watermelon, dragon fruit.';
+const norm = (l) => String(l || '').toLowerCase().replace('_', '-');
+function score(v) {
+  const lang = norm(v.lang), name = String(v.name || '').toLowerCase();
+  if (!lang.startsWith('en') || BLOCK.test(name)) return -1;
+  let s = 10;
+  const i = PREFER.findIndex((p) => name.startsWith(p) || name.includes(p));
+  if (i >= 0) s += 100 - i;
+  if (/premium|enhanced|natural|neural/.test(name)) s += 20;
+  if (lang === 'en-us') s += 8; else if (lang === 'en-gb') s += 4;
+  if (v.localService) s += 2;
+  return s;
+}
+function say(v, text) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text || SAMPLE);
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+document.getElementById('ua').textContent = navigator.userAgent;
+
+function render() {
+  const voices = speechSynthesis.getVoices();
+  if (!voices.length) return;
+  let override = ''; try { override = localStorage.getItem(KEY) || ''; } catch {}
+  const en = voices.filter((v) => norm(v.lang).startsWith('en')).sort((a, b) => score(b) - score(a));
+  const auto = en.find((v) => score(v) >= 0) || null;
+  const chosen = en.find((v) => v.name === override) || auto;
+  const p = document.getElementById('picked');
+  p.innerHTML = chosen
+    ? `<b>Cowdi sẽ đọc bằng:</b> ${esc(chosen.name)} (${esc(chosen.lang)})${override ? ' · <i>bạn đã chọn tay</i>' : ''}<br><br>
+       <button id="t1">Nghe thử giọng Cowdi</button> <button class="ghost" id="t0">Nghe kiểu cũ (chỉ đặt en-US)</button>
+       ${override ? '<br><br><button class="ghost" id="reset">Bỏ chọn tay</button>' : ''}`
+    : '<b>Máy này không có giọng tiếng Anh dùng được.</b><br>Cowdi sẽ không đọc bằng giọng Việt. Vào Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › English để tải giọng Samantha.';
+  if (chosen) {
+    document.getElementById('t1').onclick = () => say(chosen);
+    document.getElementById('t0').onclick = () => say(null);
+    const r = document.getElementById('reset');
+    if (r) r.onclick = () => { try { localStorage.removeItem(KEY); } catch {} render(); };
+  }
+  const list = document.getElementById('list');
+  list.innerHTML = `<b>Giọng tiếng Anh trên máy (${en.length}/${voices.length} giọng)</b>` + en.map((v, i) => `
+    <div class="row"><div>${esc(v.name)} <span class="muted">${esc(v.lang)}</span>
+      ${score(v) < 0 ? '<div class="bad">bị chặn (giọng vui / giọng máy)</div>' : ''}</div>
+      <div><button class="ghost" data-i="${i}" data-a="play">Nghe</button>
+      ${score(v) >= 0 ? `<button class="ghost" data-i="${i}" data-a="use">Dùng</button>` : ''}</div></div>`).join('');
+  list.querySelectorAll('button').forEach((b) => b.onclick = () => {
+    const v = en[+b.dataset.i];
+    if (b.dataset.a === 'play') say(v);
+    else { try { localStorage.setItem(KEY, v.name); } catch {} render(); say(v); }
+  });
+}
+render();
+speechSynthesis.addEventListener?.('voiceschanged', render);
+setTimeout(render, 600);
+</script>
+</body>
+</html>
