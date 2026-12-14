@@ -54,6 +54,7 @@ function parseArgs(argv) {
     limit: 0,
     model: DEFAULT_MODEL,
     location: DEFAULT_LOCATION,
+    locations: [],
     batchLocation: DEFAULT_BATCH_LOCATION,
     bucket: DEFAULT_BUCKET,
     keyPath: DEFAULT_KEY_PATH,
@@ -77,6 +78,7 @@ function parseArgs(argv) {
     else if (a === '--limit') opts.limit = Number.parseInt(next(), 10) || 0;
     else if (a === '--model') opts.model = next();
     else if (a === '--location') opts.location = next();
+    else if (a === '--locations') opts.locations = next().split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--batch-location') opts.batchLocation = next();
     else if (a === '--bucket') opts.bucket = next();
     else if (a === '--key') opts.keyPath = next();
@@ -368,13 +370,14 @@ function extFromMime(mime) {
 }
 
 // ── Mode 1: Sync Generation ──────────────────────────────────────────────────
-async function generateOneSync(auth, opts, item) {
-  const host = opts.location === 'global' ? 'aiplatform.googleapis.com' : `${opts.location}-aiplatform.googleapis.com`;
-  const url = `https://${host}/v1/projects/${auth.projectId}/locations/${opts.location}/publishers/google/models/${opts.model}:generateContent`;
+async function generateOneSync(auth, opts, item, overrideLocation = '') {
+  const loc = overrideLocation || opts.location;
+  const host = loc === 'global' ? 'aiplatform.googleapis.com' : `${loc}-aiplatform.googleapis.com`;
+  const url = `https://${host}/v1/projects/${auth.projectId}/locations/${loc}/publishers/google/models/${opts.model}:generateContent`;
   const body = JSON.stringify(buildGenerateRequest(item.prompt, item, { useStyleRef: !opts.noStyleRef, model: opts.model }));
 
   let lastStatus = 0;
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 6; attempt++) {
     const token = await auth.getAccessToken();
     const res = await fetch(url, {
       method: 'POST',
@@ -387,11 +390,11 @@ async function generateOneSync(auth, opts, item) {
       if (attempt === 1) {
         try {
           const txt = await res.text();
-          errHint = ` (${txt.replace(/\s+/g, ' ').slice(0, 180)})`;
+          errHint = ` (${txt.replace(/\s+/g, ' ').slice(0, 140)})`;
         } catch {}
       }
-      const waitMs = attempt * 3000;
-      console.warn(`  [retry ${attempt}/4] ${item.key}: HTTP ${res.status}${errHint}, đợi ${waitMs}ms...`);
+      const waitMs = res.status === 429 ? Math.min(30000, attempt * 6000) : attempt * 3000;
+      console.warn(`  [retry ${attempt}/6] ${item.key} @${loc}: HTTP ${res.status}${errHint}, đợi ${waitMs}ms...`);
       await new Promise((r) => setTimeout(r, waitMs));
       continue;
     }
@@ -428,7 +431,9 @@ async function runSync(auth, opts) {
     console.log('Không có thẻ nào cần vẽ (tất cả đã có ảnh).');
     return;
   }
-  console.log(`[SYNC] Model: ${opts.model} (${opts.location}) | Số thẻ: ${items.length} | Concurrency: ${opts.concurrency}${opts.delayMs ? ` | Delay: ${opts.delayMs}ms` : ''}`);
+  const locs = opts.locations.length ? opts.locations : [opts.location];
+  const workerCount = opts.locations.length ? Math.min(locs.length, items.length) : Math.min(opts.concurrency, items.length);
+  console.log(`[SYNC] Model: ${opts.model} (${locs.join(',')}) | Số thẻ: ${items.length} | Workers: ${workerCount}${opts.delayMs ? ` | Delay: ${opts.delayMs}ms` : ''}`);
   if (opts.dryRun) {
     for (const it of items.slice(0, 10)) console.log(`  - [${it.batch}/${it.sttPad}] ${it.key} (${it.word})`);
     if (items.length > 10) console.log(`  ... và ${items.length - 10} thẻ nữa`);
@@ -443,26 +448,27 @@ async function runSync(auth, opts) {
   const touchedBatches = new Set();
 
   let cursor = 0;
-  async function worker() {
+  async function worker(workerIdx) {
+    const workerLoc = locs[workerIdx % locs.length];
     while (cursor < items.length && !abortedForQuota) {
       const idx = cursor++;
       const item = items[idx];
       const t0 = Date.now();
       try {
-        const res = await generateOneSync(auth, opts, item);
+        const res = await generateOneSync(auth, opts, item, workerLoc);
         okCount++;
         consecutive403 = 0;
         touchedRawDirs.add(res.rawDir);
         touchedBatches.add(item.batch);
-        console.log(`  [${idx + 1}/${items.length}] OK  ${item.batch}/${item.sttPad}_${item.key} (${(res.bytes / 1024).toFixed(1)} KB, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+        console.log(`  [${idx + 1}/${items.length}] OK  ${item.batch}/${item.sttPad}_${item.key} @${workerLoc} (${(res.bytes / 1024).toFixed(1)} KB, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
       } catch (err) {
         failed.push({ item, error: err.message });
-        console.error(`  [${idx + 1}/${items.length}] ERR ${item.batch}/${item.sttPad}_${item.key}: ${err.message}`);
-        if (/HTTP (403|429)/.test(err.message)) {
+        console.error(`  [${idx + 1}/${items.length}] ERR ${item.batch}/${item.sttPad}_${item.key} @${workerLoc}: ${err.message}`);
+        if (/HTTP 403/.test(err.message)) {
           consecutive403++;
           if (consecutive403 >= opts.maxConsecutive403) {
             abortedForQuota = true;
-            console.warn(`  [STOP] Dừng sớm sau ${consecutive403} lỗi HTTP 403/429 liên tiếp để chờ hạ nhiệt quota.`);
+            console.warn(`  [STOP] Dừng sớm sau ${consecutive403} lỗi HTTP 403 liên tiếp để chờ hạ nhiệt quota.`);
             break;
           }
         } else {
@@ -475,7 +481,7 @@ async function runSync(auth, opts) {
     }
   }
 
-  await Promise.all(Array.from({ length: Math.min(opts.concurrency, items.length) }, () => worker()));
+  await Promise.all(Array.from({ length: workerCount }, (_, wi) => worker(wi)));
 
   console.log(`\n=== KẾT QUẢ SYNC: ${okCount}/${items.length} thành công, ${failed.length} lỗi ===`);
   if (touchedRawDirs.size > 0) {
