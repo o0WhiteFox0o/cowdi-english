@@ -65,6 +65,8 @@ function parseArgs(argv) {
     jobId: '',
     onlyKeys: [],
     noStyleRef: false,
+    delayMs: 0,
+    maxConsecutive403: 3,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
@@ -86,6 +88,8 @@ function parseArgs(argv) {
     else if (a === '--job') opts.jobId = next();
     else if (a === '--keys') opts.onlyKeys.push(...next().split(',').map((s) => toCardKey(s.trim())).filter(Boolean));
     else if (a === '--no-style-ref') opts.noStyleRef = true;
+    else if (a === '--delay') opts.delayMs = Math.max(0, Number.parseInt(next(), 10) || 0);
+    else if (a === '--max-consecutive-403') opts.maxConsecutive403 = Math.max(1, Number.parseInt(next(), 10) || 3);
   }
   return opts;
 }
@@ -369,6 +373,7 @@ async function generateOneSync(auth, opts, item) {
   const url = `https://${host}/v1/projects/${auth.projectId}/locations/${opts.location}/publishers/google/models/${opts.model}:generateContent`;
   const body = JSON.stringify(buildGenerateRequest(item.prompt, item, { useStyleRef: !opts.noStyleRef, model: opts.model }));
 
+  let lastStatus = 0;
   for (let attempt = 1; attempt <= 4; attempt++) {
     const token = await auth.getAccessToken();
     const res = await fetch(url, {
@@ -376,9 +381,17 @@ async function generateOneSync(auth, opts, item) {
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body,
     });
+    lastStatus = res.status;
     if (res.status === 429 || res.status === 403 || res.status >= 500) {
-      const waitMs = attempt * 2500;
-      console.warn(`  [retry ${attempt}/4] ${item.key}: HTTP ${res.status}, đợi ${waitMs}ms...`);
+      let errHint = '';
+      if (attempt === 1) {
+        try {
+          const txt = await res.text();
+          errHint = ` (${txt.replace(/\s+/g, ' ').slice(0, 180)})`;
+        } catch {}
+      }
+      const waitMs = attempt * 3000;
+      console.warn(`  [retry ${attempt}/4] ${item.key}: HTTP ${res.status}${errHint}, đợi ${waitMs}ms...`);
       await new Promise((r) => setTimeout(r, waitMs));
       continue;
     }
@@ -401,7 +414,7 @@ async function generateOneSync(auth, opts, item) {
     fs.writeFileSync(outPath, img.buffer);
     return { outPath, bytes: img.buffer.length, rawDir };
   }
-  throw new Error('Hết 3 lần thử lại');
+  throw new Error(`Hết 4 lần thử lại (HTTP ${lastStatus})`);
 }
 
 async function runSync(auth, opts) {
@@ -415,7 +428,7 @@ async function runSync(auth, opts) {
     console.log('Không có thẻ nào cần vẽ (tất cả đã có ảnh).');
     return;
   }
-  console.log(`[SYNC] Model: ${opts.model} (${opts.location}) | Số thẻ: ${items.length} | Concurrency: ${opts.concurrency}`);
+  console.log(`[SYNC] Model: ${opts.model} (${opts.location}) | Số thẻ: ${items.length} | Concurrency: ${opts.concurrency}${opts.delayMs ? ` | Delay: ${opts.delayMs}ms` : ''}`);
   if (opts.dryRun) {
     for (const it of items.slice(0, 10)) console.log(`  - [${it.batch}/${it.sttPad}] ${it.key} (${it.word})`);
     if (items.length > 10) console.log(`  ... và ${items.length - 10} thẻ nữa`);
@@ -423,25 +436,41 @@ async function runSync(auth, opts) {
   }
 
   let okCount = 0;
+  let consecutive403 = 0;
+  let abortedForQuota = false;
   const failed = [];
   const touchedRawDirs = new Set();
   const touchedBatches = new Set();
 
   let cursor = 0;
   async function worker() {
-    while (cursor < items.length) {
+    while (cursor < items.length && !abortedForQuota) {
       const idx = cursor++;
       const item = items[idx];
       const t0 = Date.now();
       try {
         const res = await generateOneSync(auth, opts, item);
         okCount++;
+        consecutive403 = 0;
         touchedRawDirs.add(res.rawDir);
         touchedBatches.add(item.batch);
         console.log(`  [${idx + 1}/${items.length}] OK  ${item.batch}/${item.sttPad}_${item.key} (${(res.bytes / 1024).toFixed(1)} KB, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
       } catch (err) {
         failed.push({ item, error: err.message });
         console.error(`  [${idx + 1}/${items.length}] ERR ${item.batch}/${item.sttPad}_${item.key}: ${err.message}`);
+        if (/HTTP (403|429)/.test(err.message)) {
+          consecutive403++;
+          if (consecutive403 >= opts.maxConsecutive403) {
+            abortedForQuota = true;
+            console.warn(`  [STOP] Dừng sớm sau ${consecutive403} lỗi HTTP 403/429 liên tiếp để chờ hạ nhiệt quota.`);
+            break;
+          }
+        } else {
+          consecutive403 = 0;
+        }
+      }
+      if (opts.delayMs > 0 && cursor < items.length && !abortedForQuota) {
+        await new Promise((r) => setTimeout(r, opts.delayMs));
       }
     }
   }

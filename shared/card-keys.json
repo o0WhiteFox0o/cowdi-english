@@ -933,7 +933,11 @@
   "attack": {
     "word": "Attack",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/002_attack",
+    "batch": "B04",
+    "stt": 2
   },
   "attempt": {
     "word": "Attempt",
@@ -1155,7 +1159,11 @@
   "bald": {
     "word": "Bald",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/094_bald",
+    "batch": "B01",
+    "stt": 94
   },
   "ball": {
     "word": "Ball",
@@ -1672,6 +1680,10 @@
   "block": {
     "word": "Block",
     "lessonId": "directions",
+    "hasArt": true,
+    "artPath": "B04/007_block",
+    "batch": "B04",
+    "stt": 7,
     "topic": "sports",
     "subtopic": "sports-more"
   },
@@ -1869,7 +1881,11 @@
   "boxing-day": {
     "word": "Boxing Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/076_boxing-day",
+    "batch": "B04",
+    "stt": 76
   },
   "boy": {
     "word": "boy",
@@ -2622,6 +2638,10 @@
   "celebrate": {
     "word": "Celebrate",
     "lessonId": "culture",
+    "hasArt": true,
+    "artPath": "B04/024_celebrate",
+    "batch": "B04",
+    "stt": 24,
     "topic": "holidays",
     "subtopic": "holidays-activities"
   },
@@ -2989,7 +3009,11 @@
   "christmas-tree": {
     "word": "Christmas tree",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/040_christmas-tree",
+    "batch": "B04",
+    "stt": 40
   },
   "chronic": {
     "word": "Chronic",
@@ -2998,7 +3022,11 @@
   "chubby": {
     "word": "Chubby",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/088_chubby",
+    "batch": "B01",
+    "stt": 88
   },
   "chug": {
     "word": "Chug",
@@ -3481,7 +3509,11 @@
   "concert": {
     "word": "Concert",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/087_concert",
+    "batch": "B04",
+    "stt": 87
   },
   "concert-hall": {
     "word": "Concert hall",
@@ -3568,6 +3600,10 @@
   "confident": {
     "word": "Confident",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/109_confident",
+    "batch": "B01",
+    "stt": 109,
     "topic": "human",
     "subtopic": "human-personality"
   },
@@ -4107,7 +4143,11 @@
   "cruel": {
     "word": "Cruel",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/116_cruel",
+    "batch": "B01",
+    "stt": 116
   },
   "crunchy": {
     "word": "Crunchy",
@@ -5057,7 +5097,11 @@
   "dribble": {
     "word": "Dribble",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/005_dribble",
+    "batch": "B04",
+    "stt": 5
   },
   "drink": {
     "word": "Drink",
@@ -5284,7 +5328,11 @@
   "eid": {
     "word": "Eid",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/058_eid",
+    "batch": "B04",
+    "stt": 58
   },
   "eight": {
     "word": "eight",
@@ -6014,7 +6062,11 @@
   "fat": {
     "word": "Fat",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/084_fat",
+    "batch": "B01",
+    "stt": 84
   },
   "father": {
     "word": "Father",
@@ -6023,7 +6075,11 @@
   "fathers-day": {
     "word": "Father's Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/069_fathers-day",
+    "batch": "B04",
+    "stt": 69
   },
   "fatigue": {
     "word": "Fatigue",
@@ -6764,7 +6820,11 @@
   "funeral": {
     "word": "Funeral",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/035_funeral",
+    "batch": "B04",
+    "stt": 35
   },
   "furnace": {
     "word": "Furnace",
@@ -7416,7 +7476,11 @@
   "handsome": {
     "word": "Handsome",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/089_handsome",
+    "batch": "B01",
+    "stt": 89
   },
   "hangover": {
     "word": "Hangover",
@@ -8854,7 +8918,11 @@
   "knockout": {
     "word": "Knockout",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/011_knockout",
+    "batch": "B04",
+    "stt": 11
   },
   "knowledge": {
     "word": "Knowledge",
@@ -9036,7 +9104,11 @@
   "lazy": {
     "word": "Lazy",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/107_lazy",
+    "batch": "B01",
+    "stt": 107
   },
   "leaf": {
     "word": "Leaf",
@@ -9466,7 +9538,11 @@
   "loyal": {
     "word": "Loyal",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/118_loyal",
+    "batch": "B01",
+    "stt": 118
   },
   "loyalty": {
     "word": "Loyalty",
@@ -9574,7 +9650,11 @@
   "man": {
     "word": "man",
     "lessonId": "s1-me",
-    "topic": "person"
+    "topic": "person",
+    "hasArt": true,
+    "artPath": "B01/008_man",
+    "batch": "B01",
+    "stt": 8
   },
   "manage-to-v": {
     "word": "Manage + to V",
@@ -10035,7 +10115,11 @@
   "mistletoe": {
     "word": "Mistletoe",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/045_mistletoe",
+    "batch": "B04",
+    "stt": 45
   },
   "mitigate": {
     "word": "Mitigate",
@@ -10324,7 +10408,11 @@
   "muscular": {
     "word": "Muscular",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/087_muscular",
+    "batch": "B01",
+    "stt": 87
   },
   "museum": {
     "word": "Museum",
@@ -10831,7 +10919,11 @@
   "offense": {
     "word": "Offense",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/001_offense",
+    "batch": "B04",
+    "stt": 1
   },
   "office": {
     "word": "Office",
@@ -11370,7 +11462,11 @@
   "pass": {
     "word": "Pass",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/003_pass",
+    "batch": "B04",
+    "stt": 3
   },
   "passage": {
     "word": "Passage",
@@ -12307,7 +12403,11 @@
   "prom": {
     "word": "Prom",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/080_prom",
+    "batch": "B04",
+    "stt": 80
   },
   "promise": {
     "word": "Promise",
@@ -12802,7 +12902,11 @@
   "red-envelope": {
     "word": "Red envelope",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/064_red-envelope",
+    "batch": "B04",
+    "stt": 64
   },
   "reduce": {
     "word": "Reduce",
@@ -13266,7 +13370,11 @@
   "rival": {
     "word": "Rival",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/010_rival",
+    "batch": "B04",
+    "stt": 10
   },
   "river": {
     "word": "River",
@@ -13358,7 +13466,11 @@
   "rookie": {
     "word": "Rookie",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/013_rookie",
+    "batch": "B04",
+    "stt": 13
   },
   "rooster": {
     "word": "Rooster",
@@ -13418,7 +13530,11 @@
   "rude": {
     "word": "Rude",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/115_rude",
+    "batch": "B01",
+    "stt": 115
   },
   "rug": {
     "word": "Rug",
@@ -13676,6 +13792,10 @@
   "scared": {
     "word": "Scared",
     "lessonId": "emotions",
+    "hasArt": true,
+    "artPath": "B01/123_scared",
+    "batch": "B01",
+    "stt": 123,
     "topic": "human",
     "subtopic": "human-emotions"
   },
@@ -14023,7 +14143,11 @@
   "shoot": {
     "word": "Shoot",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B04/004_shoot",
+    "batch": "B04",
+    "stt": 4
   },
   "shooting": {
     "word": "Shooting",
@@ -14113,7 +14237,11 @@
   "shy": {
     "word": "Shy",
     "topic": "human",
-    "subtopic": "human-personality"
+    "subtopic": "human-personality",
+    "hasArt": true,
+    "artPath": "B01/108_shy",
+    "batch": "B01",
+    "stt": 108
   },
   "sibling-rivalry": {
     "word": "Sibling rivalry",
@@ -15766,6 +15894,10 @@
   "tackle": {
     "word": "Tackle",
     "lessonId": "b2-writing-essay",
+    "hasArt": true,
+    "artPath": "B04/006_tackle",
+    "batch": "B04",
+    "stt": 6,
     "topic": "sports",
     "subtopic": "sports-more"
   },
@@ -15832,7 +15964,11 @@
   "tall": {
     "word": "Tall",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/083_tall",
+    "batch": "B01",
+    "stt": 83
   },
   "tan": {
     "word": "Tan",
@@ -16101,7 +16237,11 @@
   "thanksgiving": {
     "word": "Thanksgiving",
     "topic": "holidays",
-    "subtopic": "holidays-types"
+    "subtopic": "holidays-types",
+    "hasArt": true,
+    "artPath": "B04/018_thanksgiving",
+    "batch": "B04",
+    "stt": 18
   },
   "that": {
     "word": "That",
@@ -18064,7 +18204,11 @@
   "young": {
     "word": "Young",
     "topic": "human",
-    "subtopic": "human-appearance"
+    "subtopic": "human-appearance",
+    "hasArt": true,
+    "artPath": "B01/092_young",
+    "batch": "B01",
+    "stt": 92
   },
   "your": {
     "word": "Your",
@@ -18101,7 +18245,11 @@
   "zombie": {
     "word": "Zombie",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/052_zombie",
+    "batch": "B04",
+    "stt": 52
   },
   "zoning": {
     "word": "Zoning",
