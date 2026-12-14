@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>QA Flashcard B06 (4 ảnh)</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 16px; }
+  header { position: sticky; top: 0; background: #fff; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; gap: 12px; align-items: center; z-index: 10; }
+  button { background: #dc2626; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+  .card { background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px; cursor: pointer; text-align: center; transition: 0.15s; }
+  .card.bad { border-color: #dc2626; background: #fef2f2; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; }
+  .w { font-weight: 700; font-size: 14px; margin-top: 6px; }
+  .m { font-size: 12px; color: #475569; }
+  .s { font-size: 11px; color: #94a3b8; }
+</style></head><body>
+<header>
+  <strong>QA B06: 4 ảnh</strong>
+  <span>Bấm vào ảnh lỗi (có chữ / sai nghĩa) để đánh dấu đỏ (<b id="cnt">0</b>)</span>
+  <button onclick="exportRetry()">Tải RETRY.csv</button>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+const cards = [{"batch":"B06","stt":"008","key":"a-book","word":"A book","meaning":"Một quyển sách (chưa xác định)","prompt":"a single a book (nghĩa: Một quyển sách (chưa xác định)). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B06/008_a-book@sm.webp"},{"batch":"B06","stt":"093","key":"alarm","word":"Alarm","meaning":"Chuông báo thức","prompt":"a single alarm (nghĩa: Chuông báo thức). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B06/093_alarm@sm.webp"},{"batch":"B06","stt":"114","key":"classroom","word":"Classroom","meaning":"Phòng học","prompt":"a single classroom (nghĩa: Phòng học). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B06/114_classroom@sm.webp"},{"batch":"B06","stt":"282","key":"criteria","word":"Criteria","meaning":"Tiêu chí","prompt":"a single criteria (nghĩa: Tiêu chí). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B06/282_criteria@sm.webp"}];
+const bad = new Set();
+const grid = document.getElementById('grid');
+cards.forEach((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = '<img loading="lazy" src="'+c.img+'"><div class="s">#'+c.stt+'</div><div class="w">'+c.word+'</div><div class="m">'+c.meaning+'</div>';
+  el.onclick = () => {
+    if (bad.has(i)) { bad.delete(i); el.classList.remove('bad'); }
+    else { bad.add(i); el.classList.add('bad'); }
+    document.getElementById('cnt').textContent = bad.size;
+  };
+  grid.appendChild(el);
+});
+function esc(v){ const s = String(v||''); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function exportRetry(){
+  const rows = ['batch,STT,word,meaning,prompt'];
+  [...bad].forEach(i => { const c = cards[i]; rows.push([c.batch,c.stt,c.word,c.meaning,c.prompt].map(esc).join(',')); });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rows.join('\n')+'\n'], {type:'text/csv'}));
+  a.download = 'RETRY-B06.csv';
+  a.click();
+}
+</script></body></html>

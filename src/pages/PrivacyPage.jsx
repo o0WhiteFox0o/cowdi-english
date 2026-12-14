@@ -36,6 +36,9 @@ export default function PrivacyPage() {
               <li>
                 <strong>Sổ từ cá nhân:</strong> Khi bạn chưa đăng nhập, từ vựng đánh dấu lưu chỉ nằm cục bộ trong trình duyệt của bạn (<code>chrome.storage.local</code>). Khi bạn đăng nhập Cowdi English, chỉ các từ bạn chủ động bấm <em>Lưu</em>, câu ví dụ ngữ cảnh và tên miền rút gọn (ví dụ <code>bbc.com</code> — đã cắt bỏ toàn bộ đường dẫn URL và tham số truy vấn nhạy cảm) mới được đồng bộ lên tài khoản của bạn.
               </li>
+              <li>
+                <strong>Quét sách (OCR trên máy):</strong> Ảnh trang sách bạn chụp hoặc chọn chỉ được xử lý tạm trong bộ nhớ trên thiết bị để nhận diện chữ tiếng Anh, giải phóng ngay sau khi đọc và <strong>không bao giờ gửi lên máy chủ hay lưu vào bộ nhớ trình duyệt</strong>. Hệ thống chỉ lưu danh sách từ bạn chủ động chọn lưu vào sổ tay.
+              </li>
             </ul>
           </section>
 

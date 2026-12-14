@@ -13,19 +13,30 @@ import {
   migrateLegacyKnown,
 } from '../features/vocab/wordProgress';
 import { useAuth } from './useAuth';
-import { mergeNotebookState, recordSeen as notebookRecordSeen, todayDateStr as notebookToday, normalizeWordKey as notebookKey } from '../../shared/notebook-core.js';
+import {
+  mergeBookPages,
+  mergeNotebookState,
+  recordSeen as notebookRecordSeen,
+  rememberByLevel as notebookRememberByLevel,
+  todayDateStr as notebookToday,
+  normalizeWordKey as notebookKey,
+  upsertBookPage,
+} from '../../shared/notebook-core.js';
+import { wordTier } from '../../shared/word-tier.js';
 import { getCowdiWordMap } from '../features/notebook/wordMapHelper';
 
 const EMPTY_NOTEBOOK = { entries: {}, lastQuiz: null, milestonesReached: [] };
 
 /**
- * Ghi "gặp từ" vào Sổ tay từ (v3.2): flashcard, màn học, học xong bài.
+ * Ghi "gặp từ" vào Sổ tay từ (v5.0): flashcard, màn học, học xong bài.
+ * Nhóm intermediate / exam gặp lần đầu từ bậc Cơ bản (tier 1) -> rememberByLevel.
  * Mỗi từ tối đa 1 lần/ngày (recordSeen tự chặn). Trả về notebook cũ nếu không đổi gì.
  */
-function applyNotebookSeen(notebook, items, source = 'lesson') {
+function applyNotebookSeen(notebook, items, source = 'lesson', { learnerGroup = null } = {}) {
   const base = notebook && typeof notebook === 'object' && notebook.entries ? notebook : EMPTY_NOTEBOOK;
   const list = Array.isArray(items) ? items : [items];
   const today = notebookToday();
+  const isAdvancedGroup = learnerGroup === 'intermediate' || learnerGroup === 'exam';
   let map = null;
   let state = base;
   for (const item of list) {
@@ -36,12 +47,18 @@ function applyNotebookSeen(notebook, items, source = 'lesson') {
     const info = map[key] || null;
     const meaning = (typeof item === 'object' && (item?.meaning || item?.vi)) || info?.meaning || '';
     if (!meaning) continue;
-    state = notebookRecordSeen(state, info?.word || String(rawWord).trim(), today, {
+    const meta = {
       meaning,
       pos: (typeof item === 'object' && (item?.pos || item?.type)) || info?.pos || '',
       illustration: (typeof item === 'object' && (item?.illustration || item?.emoji)) || info?.illustration || '',
       source,
-    }).nextState;
+    };
+    const wordText = info?.word || String(rawWord).trim();
+    if (source === 'lesson' && isAdvancedGroup && wordTier(key).tier === 1 && !state.entries?.[key]) {
+      state = notebookRememberByLevel(state, wordText, today, meta).nextState;
+    } else {
+      state = notebookRecordSeen(state, wordText, today, meta).nextState;
+    }
   }
   return state;
 }
@@ -865,10 +882,10 @@ export function UserProvider({ children }) {
 
   const markLessonCompleted = useCallback((lessonId) => {
     setUserData((prev) => {
-      // Sổ tay v3.2 mục 2.2: học xong bài (kể cả học lại) → gặp mọi từ của bài
+      // Sổ tay v5.0 §1.3: học xong bài → nhớ ngay từ bậc Cơ bản nếu nhóm intermediate/exam, còn lại recordSeen
       const lessonForNotebook = ALL_LESSONS.find((l) => l.id === lessonId);
       const nextNotebook = lessonForNotebook?.vocabulary?.length
-        ? applyNotebookSeen(prev.notebook, lessonForNotebook.vocabulary, 'lesson')
+        ? applyNotebookSeen(prev.notebook, lessonForNotebook.vocabulary, 'lesson', { learnerGroup: prev.learnerGroup })
         : prev.notebook;
       if (prev.completedLessons.includes(lessonId)) {
         if (nextNotebook === prev.notebook) return prev;
@@ -1011,12 +1028,20 @@ export function UserProvider({ children }) {
 
   // Chọn / đổi nhóm học và lộ trình (không xoá tiến độ — L1)
   const setLearningGroup = useCallback((learnerGroup, activePath) => {
-    setUserData((prev) => ({
-      ...prev,
-      learnerGroup,
-      activePath,
-      _lastModified: new Date().toISOString(),
-    }));
+    setUserData((prev) => {
+      const upgradedFromBeginner = prev.learnerGroup === 'beginner'
+        && (learnerGroup === 'intermediate' || learnerGroup === 'exam');
+      const nextNotebook = upgradedFromBeginner && prev.notebook
+        ? { ...prev.notebook, notebookLevelApplied: false }
+        : prev.notebook;
+      return {
+        ...prev,
+        learnerGroup,
+        activePath,
+        notebook: nextNotebook,
+        _lastModified: new Date().toISOString(),
+      };
+    });
   }, []);
 
   // Lưu kết quả kiểm tra đầu vào (/placement — SDD §5.2)
@@ -1030,12 +1055,18 @@ export function UserProvider({ children }) {
         if (existing && (existing.source ?? 'checkpoint') === 'checkpoint') continue;
         nextCp[uid] = { passed: true, source: 'placement', score: 0, total: 0, date: now };
       }
+      const upgradedFromBeginner = prev.learnerGroup === 'beginner'
+        && (learnerGroup === 'intermediate' || learnerGroup === 'exam');
+      const nextNotebook = upgradedFromBeginner && prev.notebook
+        ? { ...prev.notebook, notebookLevelApplied: false }
+        : prev.notebook;
       return {
         ...prev,
         placement,
         checkpointScores: nextCp,
         learnerGroup,
         activePath,
+        notebook: nextNotebook,
         _lastModified: now,
       };
     });
@@ -1291,10 +1322,49 @@ export function UserProvider({ children }) {
 
   const updateNotebook = useCallback((nextOrUpdater) => {
     updateUserData((prev) => {
-      const current = prev.notebook || { entries: {}, lastQuiz: null, milestonesReached: [] };
+      const current = prev.notebook || { entries: {}, lastQuiz: null, milestonesReached: [], bookPages: [] };
       const nextNotebook = typeof nextOrUpdater === 'function' ? nextOrUpdater(current) : nextOrUpdater;
-      return { ...prev, notebook: nextNotebook };
+      return {
+        ...prev,
+        notebook: nextNotebook,
+        bookPages: Array.isArray(nextNotebook?.bookPages) ? nextNotebook.bookPages : (prev.bookPages || []),
+      };
     });
+  }, [updateUserData]);
+
+  // §4.3: Lưu danh sách từ quét từ sách vào sổ tay (nguồn 'book') và trang bookPages
+  const saveScannedBookPage = useCallback(({ title, items = [] }) => {
+    const today = notebookToday();
+    const nowIso = new Date().toISOString();
+    let savedPage = null;
+    updateUserData((prev) => {
+      const baseNb = prev.notebook && typeof prev.notebook === 'object'
+        ? prev.notebook
+        : { entries: {}, lastQuiz: null, milestonesReached: [], bookPages: [] };
+      let nextNb = baseNb;
+      const wordKeys = [];
+      for (const item of items) {
+        const rawWord = typeof item === 'string' ? item : item?.word;
+        const key = notebookKey(rawWord);
+        if (!key) continue;
+        wordKeys.push(key);
+        const res = notebookRecordSeen(nextNb, String(rawWord).trim(), today, {
+          meaning: (typeof item === 'object' && item?.meaning) || '',
+          source: 'book',
+          nowIso,
+        });
+        nextNb = res.nextState;
+      }
+      const existingPages = mergeBookPages(prev.bookPages, nextNb.bookPages);
+      const { bookPages, page } = upsertBookPage(existingPages, { title, words: wordKeys, nowIso });
+      savedPage = page;
+      return {
+        ...prev,
+        notebook: { ...nextNb, bookPages },
+        bookPages,
+      };
+    });
+    return savedPage;
   }, [updateUserData]);
 
   const setAdultVocab = useCallback((on) => {
@@ -1311,6 +1381,7 @@ export function UserProvider({ children }) {
     userData,
     setUserData: updateUserData,
     updateNotebook,
+    saveScannedBookPage,
     setAdultVocab,
     addXP,
     spendXP,

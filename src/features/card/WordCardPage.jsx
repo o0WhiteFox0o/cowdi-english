@@ -12,6 +12,7 @@ import CowdiWordCard from '../../components/learn/CowdiWordCard';
 import cardKeys from '../../../shared/card-keys.json';
 import { resolveCardKey, toCardKey } from '../../../shared/card-key.js';
 import {
+  SEEN_REMEMBER_THRESHOLD,
   recordSeen,
   todayDateStr,
   normalizeWordKey,
@@ -445,10 +446,10 @@ export default function WordCardPage() {
                 <div className="wcp-saved-box">
                   <p className="wcp-saved-status">
                     {syncedPendingCount > 1
-                      ? `Đã lưu ${syncedPendingCount} thẻ vào sổ tay · Đã gặp ${seenCount}/5`
+                      ? `Đã lưu ${syncedPendingCount} thẻ vào sổ tay · Đã gặp ${seenCount}/${SEEN_REMEMBER_THRESHOLD}`
                       : remembered
                         ? 'Đã lưu vào sổ tay · Đã nhớ ✓'
-                        : `Đã lưu vào sổ tay · Đã gặp ${seenCount}/5`}
+                        : `Đã lưu vào sổ tay · Đã gặp ${seenCount}/${SEEN_REMEMBER_THRESHOLD}`}
                   </p>
                   <div className="wcp-secondary-row">
                     <button

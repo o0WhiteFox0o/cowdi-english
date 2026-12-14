@@ -7,6 +7,7 @@ import { resolveWordImage, resolveWordCardArt } from '../../utils/imageOverrides
 import { resolveCardTopicStyle } from '../../data/config/cardTopics';
 import { toCardKey } from '../../../shared/card-key.js';
 import cardKeys from '../../../shared/card-keys.json';
+import { CORRECT_REMEMBER_THRESHOLD, SEEN_REMEMBER_THRESHOLD } from '../../../shared/notebook-core.js';
 import './flashcard.css';
 
 /**
@@ -247,8 +248,8 @@ export default function CowdiWordCard({
                   <span className="fc-nb-mastered">Đã nhớ ✓</span>
                 ) : (
                   <>
-                    <span>Đã gặp {seenCount}/5</span>
-                    <span>Đúng {correctCount}/2</span>
+                    <span>Đã gặp {seenCount}/{SEEN_REMEMBER_THRESHOLD}</span>
+                    <span>Đúng {correctCount}/{CORRECT_REMEMBER_THRESHOLD}</span>
                   </>
                 )}
               </div>

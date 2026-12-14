@@ -1,11 +1,10 @@
 /**
  * server/jobs/forget-reminder.js
- * Scheduled job: gửi push nhắc nhẹ khi sổ tay có từ "Có thể quên" (v3.1 mục 4 + điều kiện v3.2).
+ * Scheduled job: gửi push nhắc nhẹ khi sổ tay có từ "Có thể quên" (v5.0 §1.5).
  *
- * Điều kiện v3.2 (dùng chung shared/notebook-core.js):
- *   - CHỈ đếm từ ở trạng thái Đã gặp (!isWordRemembered) có lastSeenDay >= 14 ngày.
- *   - Từ Đã nhớ KHÔNG BAO GIỜ bị nhắc.
- *   - Chỉ gửi khi có >= MIN_MAY_FORGET_WORDS từ Có thể quên.
+ * Điều kiện v5.0 (dùng chung shared/notebook-core.js):
+ *   - Đếm bằng isWordMayForget mới (chỉ từ làm sai khi ôn, mayForget === true).
+ *   - Chỉ gửi khi có >= MIN_MAY_FORGET_WORDS (1) từ Có thể quên.
  *   - Dedupe bằng last_forget_reminder_at: tối đa 1 lần / 7 ngày.
  */
 import pool from '../config/database.js';
@@ -14,7 +13,7 @@ import { pickPetIcon } from '../utils/pet-icon.js';
 import { countMayForgetWords, todayDateStr } from '../../shared/notebook-core.js';
 
 const CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 giờ
-export const MIN_MAY_FORGET_WORDS = 3;
+export const MIN_MAY_FORGET_WORDS = 1;
 export const FORGET_REMINDER_COOLDOWN_DAYS = 7;
 
 export function parseNotebookJson(raw) {
@@ -37,7 +36,7 @@ export function evaluateForgetReminder(notebookRaw, today = todayDateStr(), minW
 export function buildForgetReminderPayload({ petName = 'Cowdi', count, icon }) {
   return {
     title: `${petName} nhắc sổ tay từ`,
-    body: `Có ${count} từ mình sắp quên. Bạn hãy mở sổ tay ôn cùng mình nhé!`,
+    body: `Có ${count} từ bạn làm chưa đúng. Bạn hãy ôn lại cùng ${petName}.`,
     icon,
     badge: '/pwa-192x192.png',
     tag: 'notebook-forget-reminder',

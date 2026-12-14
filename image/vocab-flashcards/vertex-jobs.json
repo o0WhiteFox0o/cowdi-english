@@ -1,0 +1,335 @@
+[
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/7902962140737175552",
+    "displayName": "cowdi-cards-B13-2026-12-13T14-06-34",
+    "batches": [
+      "B13"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 142,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B13-2026-12-13T14-06-34.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B13-2026-12-13T14-06-34/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:38.855Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "15",
+      "incompleteCount": "127"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/5860579709724655616",
+    "displayName": "cowdi-cards-B12-2026-12-13T14-06-28",
+    "batches": [
+      "B12"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 300,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B12-2026-12-13T14-06-28.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B12-2026-12-13T14-06-28/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:34.552Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "262",
+      "incompleteCount": "38"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/1847872441737543680",
+    "displayName": "cowdi-cards-B11-2026-12-13T14-06-24",
+    "batches": [
+      "B11"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 300,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B11-2026-12-13T14-06-24.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B11-2026-12-13T14-06-24/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:28.856Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "63",
+      "incompleteCount": "237"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/4336111235859742720",
+    "displayName": "cowdi-cards-B10-2026-12-13T14-06-19",
+    "batches": [
+      "B10"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 300,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B10-2026-12-13T14-06-19.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B10-2026-12-13T14-06-19/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:24.225Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "26",
+      "incompleteCount": "274"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/6206793931078762496",
+    "displayName": "cowdi-cards-B09-2026-12-13T14-06-14",
+    "batches": [
+      "B09"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 300,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B09-2026-12-13T14-06-14.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B09-2026-12-13T14-06-14/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:19.640Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "32",
+      "incompleteCount": "268"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/3804686479830024192",
+    "displayName": "cowdi-cards-B08-2026-12-13T14-06-09",
+    "batches": [
+      "B08"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 300,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B08-2026-12-13T14-06-09.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B08-2026-12-13T14-06-09/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:14.041Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "9",
+      "incompleteCount": "291"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/5365183750713901056",
+    "displayName": "cowdi-cards-B07-2026-12-13T14-06-05",
+    "batches": [
+      "B07"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 180,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B07-2026-12-13T14-06-05.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B07-2026-12-13T14-06-05/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:09.387Z",
+    "collected": false,
+    "completionStats": {
+      "incompleteCount": "180"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/8149534220335710208",
+    "displayName": "cowdi-cards-B06-2026-12-13T14-05-58",
+    "batches": [
+      "B06"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 296,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B06-2026-12-13T14-05-58.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B06-2026-12-13T14-05-58/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:06:05.022Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "40",
+      "incompleteCount": "256"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/8704602874409123840",
+    "displayName": "cowdi-cards-B05-2026-12-13T14-05-52",
+    "batches": [
+      "B05"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 300,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B05-2026-12-13T14-05-52.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B05-2026-12-13T14-05-52/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:05:58.658Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "34",
+      "incompleteCount": "266"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/6666161093070553088",
+    "displayName": "cowdi-cards-B04-2026-12-13T14-05-47",
+    "batches": [
+      "B04"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 278,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B04-2026-12-13T14-05-47.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B04-2026-12-13T14-05-47/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T14:05:52.781Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "12",
+      "incompleteCount": "266"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/8122723728804020224",
+    "displayName": "cowdi-cards-B03-2026-12-13T12-07-03",
+    "batches": [
+      "B03"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 300,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B03-2026-12-13T12-07-03.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B03-2026-12-13T12-07-03/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T12:07:09.979Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "98",
+      "incompleteCount": "202"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/3157786614604759040",
+    "displayName": "cowdi-cards-B02-2026-12-13T11-46-47",
+    "batches": [
+      "B02"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 150,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B02-2026-12-13T11-46-47.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B02-2026-12-13T11-46-47/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T11:46:51.465Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "106",
+      "incompleteCount": "44"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/7883751473576673280",
+    "displayName": "cowdi-cards-B01-2026-12-13T11-29-47",
+    "batches": [
+      "B01"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 20,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B01-2026-12-13T11-29-47.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B01-2026-12-13T11-29-47/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-13T11:29:51.193Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "19",
+      "incompleteCount": "1"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/4861097251797204992",
+    "displayName": "cowdi-cards-B01-2026-12-13T05-49-10",
+    "batches": [
+      "B01"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 102,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B01-2026-12-13T05-49-10.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B01-2026-12-13T05-49-10/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-13T05:49:14.576Z",
+    "collected": false,
+    "completionStats": {
+      "failedCount": "102"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/6550598022944784384",
+    "displayName": "cowdi-cards-B01-2026-12-13T02-58-02",
+    "batches": [
+      "B01"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 155,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B01-2026-12-13T02-58-02.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B01-2026-12-13T02-58-02/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-13T02:58:07.750Z",
+    "collected": false,
+    "completionStats": {
+      "failedCount": "155"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/8297783572132003840",
+    "displayName": "cowdi-cards-B01-2026-12-13T02-47-26",
+    "batches": [
+      "B01"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 268,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B01-2026-12-13T02-47-26.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B01-2026-12-13T02-47-26/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-13T02:47:31.613Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "114",
+      "failedCount": "154"
+    },
+    "error": null
+  }
+]

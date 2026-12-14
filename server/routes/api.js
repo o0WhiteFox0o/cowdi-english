@@ -27,7 +27,7 @@ import {
   claimServerReward,
 } from '../utils/lesson-grader.js';
 import { filterLockedStarterCowdi, protectServerGrantedPets } from '../utils/invite-claims.js';
-import { mergeNotebookState } from '../../shared/notebook-core.js';
+import { mergeBookPages, mergeNotebookState } from '../../shared/notebook-core.js';
 
 const router = express.Router();
 const requirePvp = requireFeature('pvp');
@@ -401,7 +401,7 @@ router.put('/progress', requireAuth, async (req, res) => {
     'srsData','checkpointScores','dailyJournal',
     'learnerGroup','activePath','lessonScores','placement',
     'lessonMixLog','lastMix','recentIntros','lessonStars','lessonStarPaid',
-    'notebook','contentPrefs','timezone','lastAccuracy','lastMilkEarned'
+    'notebook','bookPages','contentPrefs','timezone','lastAccuracy','lastMilkEarned'
   ];
   for (const key of Object.keys(d)) {
     if (!allowed.includes(key)) delete d[key];
@@ -472,10 +472,16 @@ router.put('/progress', requireAuth, async (req, res) => {
       ? mergeStarMap(existingLessonStarPaid, d.lessonStarPaid)
       : existingLessonStarPaid;
 
-    const existingNotebook = parseJSON(existing?.notebook, { entries: {}, lastQuiz: null, milestonesReached: [] });
-    const mergedNotebook = 'notebook' in d && d.notebook && typeof d.notebook === 'object'
+    const existingNotebook = parseJSON(existing?.notebook, { entries: {}, lastQuiz: null, milestonesReached: [], bookPages: [] });
+    let mergedNotebook = 'notebook' in d && d.notebook && typeof d.notebook === 'object'
       ? mergeNotebookState(existingNotebook, d.notebook)
       : existingNotebook;
+    if (Array.isArray(d.bookPages)) {
+      mergedNotebook = {
+        ...mergedNotebook,
+        bookPages: mergeBookPages(mergedNotebook.bookPages, d.bookPages),
+      };
+    }
 
     const normPrefs = (raw) => {
       if (!raw || typeof raw !== 'object') return { adultVocab: false, adultVocabAt: null };

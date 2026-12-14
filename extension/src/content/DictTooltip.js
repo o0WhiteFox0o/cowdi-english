@@ -2,6 +2,7 @@
 // Quản lý nút nổi & Thẻ dịch trong Shadow DOM (Dùng Logo Cowdi + SVG thuần, không emoji, chống XSS)
 
 import { MSG_TYPES, WORD_STATUS_UI } from '../shared/constants.js';
+import { buildSavedDetail } from '../shared/storage.js';
 import { createSvgElement } from '../shared/icons.js';
 import tooltipCss from './tooltip.css?inline';
 
@@ -365,6 +366,7 @@ export class DictTooltipController {
             res.cowdi?.example ||
             res.definitions?.[0]?.example ||
             '',
+          detail: buildSavedDetail(res),
           sourceDomain: window.location.hostname,
           sourceTitle: document.title,
         },
