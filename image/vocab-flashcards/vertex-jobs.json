@@ -1,5 +1,208 @@
 [
   {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/1325871599869493248",
+    "displayName": "cowdi-cards-B07-2026-12-15T04-33-07",
+    "batches": [
+      "B07"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 173,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B07-2026-12-15T04-33-07.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B07-2026-12-15T04-33-07/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-15T04:33:13.227Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "2",
+      "incompleteCount": "171"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/6349636984201281536",
+    "displayName": "cowdi-cards-B06-2026-12-15T04-33-03",
+    "batches": [
+      "B06"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 249,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B06-2026-12-15T04-33-03.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B06-2026-12-15T04-33-03/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-15T04:33:07.831Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "4",
+      "incompleteCount": "245"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/3367128130975170560",
+    "displayName": "cowdi-cards-B05-2026-12-15T04-32-57",
+    "batches": [
+      "B05"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 225,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B05-2026-12-15T04-32-57.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B05-2026-12-15T04-32-57/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_RUNNING",
+    "createdAt": "2026-12-15T04:33:03.318Z",
+    "collected": false,
+    "completionStats": {
+      "successfulCount": "161",
+      "incompleteCount": "64"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/3697667714563702784",
+    "displayName": "cowdi-cards-B11-2026-12-14T14-13-41",
+    "batches": [
+      "B11"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 128,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B11-2026-12-14T14-13-41.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B11-2026-12-14T14-13-41/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-14T14:13:45.922Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "128"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/5962837589642706944",
+    "displayName": "cowdi-cards-B13-2026-12-14T13-11-20",
+    "batches": [
+      "B13"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 103,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B13-2026-12-14T13-11-20.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B13-2026-12-14T13-11-20/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-14T13:11:24.735Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "103"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/7719030338084667392",
+    "displayName": "cowdi-cards-B04-2026-12-14T13-11-16",
+    "batches": [
+      "B04"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 161,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B04-2026-12-14T13-11-16.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B04-2026-12-14T13-11-16/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-14T13:11:20.621Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "161"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/5476448829886693376",
+    "displayName": "cowdi-cards-B03-2026-12-14T13-11-10",
+    "batches": [
+      "B03"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 128,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B03-2026-12-14T13-11-10.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B03-2026-12-14T13-11-10/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-14T13:11:16.235Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "128"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/5683614412745736192",
+    "displayName": "cowdi-cards-B12-2026-12-14T13-11-07",
+    "batches": [
+      "B12"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 8,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B12-2026-12-14T13-11-07.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B12-2026-12-14T13-11-07/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-14T13:11:10.839Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "8"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/4161186632461975552",
+    "displayName": "cowdi-cards-B02-2026-12-14T13-11-05",
+    "batches": [
+      "B02"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 6,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B02-2026-12-14T13-11-05.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B02-2026-12-14T13-11-05/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-14T13:11:07.698Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "6"
+    },
+    "error": null
+  },
+  {
+    "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/986075227886714880",
+    "displayName": "cowdi-cards-B01-2026-12-14T06-33-15",
+    "batches": [
+      "B01"
+    ],
+    "model": "gemini-2.5-flash-image",
+    "location": "us-central1",
+    "count": 70,
+    "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B01-2026-12-14T06-33-15.jsonl",
+    "outputPrefix": "cowdi-cards/output/cowdi-cards-B01-2026-12-14T06-33-15/",
+    "bucket": "cowdi-card-517601",
+    "state": "JOB_STATE_SUCCEEDED",
+    "createdAt": "2026-12-14T06:33:20.377Z",
+    "collected": true,
+    "completionStats": {
+      "successfulCount": "70"
+    },
+    "error": null
+  },
+  {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/7902962140737175552",
     "displayName": "cowdi-cards-B13-2026-12-13T14-06-34",
     "batches": [
@@ -11,14 +214,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B13-2026-12-13T14-06-34.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B13-2026-12-13T14-06-34/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:06:38.855Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "15",
-      "incompleteCount": "127"
+      "successfulCount": "40",
+      "incompleteCount": "102"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/5860579709724655616",
@@ -32,12 +238,11 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B12-2026-12-13T14-06-28.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B12-2026-12-13T14-06-28/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_SUCCEEDED",
     "createdAt": "2026-12-13T14:06:34.552Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "262",
-      "incompleteCount": "38"
+      "successfulCount": "300"
     },
     "error": null
   },
@@ -53,14 +258,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B11-2026-12-13T14-06-24.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B11-2026-12-13T14-06-24/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_FAILED",
     "createdAt": "2026-12-13T14:06:28.856Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "63",
-      "incompleteCount": "237"
+      "successfulCount": "176",
+      "incompleteCount": "124"
     },
-    "error": null
+    "error": {
+      "code": 4,
+      "message": "Deadline exceeded due to job running for maximum allowed duration of 24 hours. Please retry the unprocessed rows or start over with a smaller batch size."
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/4336111235859742720",
@@ -74,14 +282,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B10-2026-12-13T14-06-19.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B10-2026-12-13T14-06-19/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:06:24.225Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "26",
-      "incompleteCount": "274"
+      "successfulCount": "58",
+      "incompleteCount": "242"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/6206793931078762496",
@@ -95,14 +306,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B09-2026-12-13T14-06-14.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B09-2026-12-13T14-06-14/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:06:19.640Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "32",
-      "incompleteCount": "268"
+      "successfulCount": "65",
+      "incompleteCount": "235"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/3804686479830024192",
@@ -116,14 +330,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B08-2026-12-13T14-06-09.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B08-2026-12-13T14-06-09/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:06:14.041Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "9",
-      "incompleteCount": "291"
+      "successfulCount": "28",
+      "incompleteCount": "272"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/5365183750713901056",
@@ -137,13 +354,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B07-2026-12-13T14-06-05.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B07-2026-12-13T14-06-05/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:06:09.387Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "incompleteCount": "180"
+      "successfulCount": "7",
+      "incompleteCount": "173"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/8149534220335710208",
@@ -157,14 +378,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B06-2026-12-13T14-05-58.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B06-2026-12-13T14-05-58/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:06:05.022Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "40",
-      "incompleteCount": "256"
+      "successfulCount": "49",
+      "incompleteCount": "247"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/8704602874409123840",
@@ -178,14 +402,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B05-2026-12-13T14-05-52.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B05-2026-12-13T14-05-52/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:05:58.658Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "34",
-      "incompleteCount": "266"
+      "successfulCount": "67",
+      "incompleteCount": "233"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/6666161093070553088",
@@ -199,14 +426,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B04-2026-12-13T14-05-47.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B04-2026-12-13T14-05-47/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_CANCELLED",
     "createdAt": "2026-12-13T14:05:52.781Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "12",
-      "incompleteCount": "266"
+      "successfulCount": "29",
+      "incompleteCount": "249"
     },
-    "error": null
+    "error": {
+      "code": 1,
+      "message": "CANCELED"
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/8122723728804020224",
@@ -220,14 +450,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B03-2026-12-13T12-07-03.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B03-2026-12-13T12-07-03/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_FAILED",
     "createdAt": "2026-12-13T12:07:09.979Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "98",
-      "incompleteCount": "202"
+      "successfulCount": "175",
+      "incompleteCount": "125"
     },
-    "error": null
+    "error": {
+      "code": 4,
+      "message": "Deadline exceeded due to job running for maximum allowed duration of 24 hours. Please retry the unprocessed rows or start over with a smaller batch size."
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/3157786614604759040",
@@ -241,14 +474,17 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B02-2026-12-13T11-46-47.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B02-2026-12-13T11-46-47/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_FAILED",
     "createdAt": "2026-12-13T11:46:51.465Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "106",
-      "incompleteCount": "44"
+      "successfulCount": "144",
+      "incompleteCount": "6"
     },
-    "error": null
+    "error": {
+      "code": 4,
+      "message": "Deadline exceeded due to job running for maximum allowed duration of 24 hours. Please retry the unprocessed rows or start over with a smaller batch size."
+    }
   },
   {
     "name": "projects/583702398872/locations/us-central1/batchPredictionJobs/7883751473576673280",
@@ -262,12 +498,11 @@
     "inputUri": "gs://cowdi-card-517601/cowdi-cards/input/cowdi-cards-B01-2026-12-13T11-29-47.jsonl",
     "outputPrefix": "cowdi-cards/output/cowdi-cards-B01-2026-12-13T11-29-47/",
     "bucket": "cowdi-card-517601",
-    "state": "JOB_STATE_RUNNING",
+    "state": "JOB_STATE_SUCCEEDED",
     "createdAt": "2026-12-13T11:29:51.193Z",
-    "collected": false,
+    "collected": true,
     "completionStats": {
-      "successfulCount": "19",
-      "incompleteCount": "1"
+      "successfulCount": "20"
     },
     "error": null
   },

@@ -192,7 +192,11 @@
   "adore": {
     "word": "Adore",
     "topic": "love",
-    "subtopic": "love-feelings"
+    "subtopic": "love-feelings",
+    "hasArt": true,
+    "artPath": "B03/088_adore",
+    "batch": "B03",
+    "stt": 88
   },
   "adrenaline": {
     "word": "Adrenaline",
@@ -218,7 +222,11 @@
   "advent": {
     "word": "Advent",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/101_advent",
+    "batch": "B04",
+    "stt": 101
   },
   "advertisement": {
     "word": "Advertisement",
@@ -336,7 +344,11 @@
   "airliner": {
     "word": "Airliner",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/018_airliner",
+    "batch": "B03",
+    "stt": 18
   },
   "airplane": {
     "word": "Airplane",
@@ -350,6 +362,10 @@
   "airport": {
     "word": "Airport",
     "lessonId": "at-airport",
+    "hasArt": true,
+    "artPath": "B03/020_airport",
+    "batch": "B03",
+    "stt": 20,
     "topic": "transportation",
     "subtopic": "transportation-more"
   },
@@ -425,7 +441,11 @@
   "alligator": {
     "word": "Alligator",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/185_alligator",
+    "batch": "B04",
+    "stt": 185
   },
   "alliteration": {
     "word": "Alliteration",
@@ -489,7 +509,11 @@
   "amateur": {
     "word": "Amateur",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/288_amateur",
+    "batch": "B03",
+    "stt": 288
   },
   "ambassador": {
     "word": "Ambassador",
@@ -655,7 +679,11 @@
   "anniversary": {
     "word": "Anniversary",
     "topic": "love",
-    "subtopic": "love-dating"
+    "subtopic": "love-dating",
+    "hasArt": true,
+    "artPath": "B03/102_anniversary",
+    "batch": "B03",
+    "stt": 102
   },
   "announcement": {
     "word": "Announcement",
@@ -680,7 +708,11 @@
   "ant": {
     "word": "Ant",
     "topic": "animals",
-    "subtopic": "animals-sea"
+    "subtopic": "animals-sea",
+    "hasArt": true,
+    "artPath": "B04/156_ant",
+    "batch": "B04",
+    "stt": 156
   },
   "antarctica": {
     "word": "Antarctica",
@@ -698,7 +730,11 @@
   "antelope": {
     "word": "Antelope",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/252_antelope",
+    "batch": "B04",
+    "stt": 252
   },
   "anthem": {
     "word": "Anthem",
@@ -763,7 +799,11 @@
   "ape": {
     "word": "Ape",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/161_ape",
+    "batch": "B04",
+    "stt": 161
   },
   "aperitif": {
     "word": "Aperitif",
@@ -876,7 +916,11 @@
   "april-fools-day": {
     "word": "April Fools' Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/124_april-fools-day",
+    "batch": "B04",
+    "stt": 124
   },
   "aquarium": {
     "word": "Aquarium",
@@ -891,7 +935,11 @@
   "arbor-day": {
     "word": "Arbor Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/125_arbor-day",
+    "batch": "B04",
+    "stt": 125
   },
   "archaeology": {
     "word": "Archaeology",
@@ -904,7 +952,11 @@
   "archery": {
     "word": "Archery",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/226_archery",
+    "batch": "B03",
+    "stt": 226
   },
   "architecture": {
     "word": "Architecture",
@@ -922,7 +974,11 @@
   "arena": {
     "word": "Arena",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/263_arena",
+    "batch": "B03",
+    "stt": 263
   },
   "argentina": {
     "word": "Argentina",
@@ -1102,13 +1158,21 @@
   "athlete": {
     "word": "Athlete",
     "lessonId": "ielts-vocab-sports",
+    "hasArt": true,
+    "artPath": "B03/259_athlete",
+    "batch": "B03",
+    "stt": 259,
     "topic": "sports",
     "subtopic": "sports-more"
   },
   "athletics": {
     "word": "Athletics",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/239_athletics",
+    "batch": "B03",
+    "stt": 239
   },
   "atm": {
     "word": "ATM",
@@ -1288,12 +1352,20 @@
   "baby-shower": {
     "word": "Baby shower",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/082_baby-shower",
+    "batch": "B04",
+    "stt": 82
   },
   "bachelor-party": {
     "word": "Bachelor party",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/083_bachelor-party",
+    "batch": "B04",
+    "stt": 83
   },
   "back": {
     "word": "Back",
@@ -1315,7 +1387,11 @@
   "backpack": {
     "word": "Backpack",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/053_backpack",
+    "batch": "B03",
+    "stt": 53
   },
   "backpacker": {
     "word": "Backpacker",
@@ -1358,12 +1434,20 @@
   "badger": {
     "word": "Badger",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/209_badger",
+    "batch": "B04",
+    "stt": 209
   },
   "badminton": {
     "word": "Badminton",
     "topic": "sports",
-    "subtopic": "sports-types"
+    "subtopic": "sports-types",
+    "hasArt": true,
+    "artPath": "B03/190_badminton",
+    "batch": "B03",
+    "stt": 190
   },
   "bake": {
     "word": "Bake",
@@ -1417,7 +1501,11 @@
   "ballet": {
     "word": "Ballet",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/238_ballet",
+    "batch": "B03",
+    "stt": 238
   },
   "balloon": {
     "word": "Balloon",
@@ -1431,7 +1519,11 @@
   "bamboo": {
     "word": "Bamboo",
     "topic": "nature",
-    "subtopic": "nature-plants"
+    "subtopic": "nature-plants",
+    "hasArt": true,
+    "artPath": "B04/293_bamboo",
+    "batch": "B04",
+    "stt": 293
   },
   "banana": {
     "word": "Banana",
@@ -1563,7 +1655,11 @@
   "basketball": {
     "word": "Basketball",
     "topic": "sports",
-    "subtopic": "sports-types"
+    "subtopic": "sports-types",
+    "hasArt": true,
+    "artPath": "B03/185_basketball",
+    "batch": "B03",
+    "stt": 185
   },
   "bat": {
     "word": "Bat",
@@ -1609,7 +1705,11 @@
   "bbq": {
     "word": "BBQ",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/086_bbq",
+    "batch": "B04",
+    "stt": 86
   },
   "be-approved": {
     "word": "Be approved",
@@ -1718,7 +1818,11 @@
   "beaver": {
     "word": "Beaver",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/206_beaver",
+    "batch": "B04",
+    "stt": 206
   },
   "bed": {
     "word": "Bed",
@@ -1743,7 +1847,11 @@
   "bee": {
     "word": "Bee",
     "topic": "animals",
-    "subtopic": "animals-sea"
+    "subtopic": "animals-sea",
+    "hasArt": true,
+    "artPath": "B04/155_bee",
+    "batch": "B04",
+    "stt": 155
   },
   "beef": {
     "word": "Beef",
@@ -1767,7 +1875,11 @@
   "beetle": {
     "word": "Beetle",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/191_beetle",
+    "batch": "B04",
+    "stt": 191
   },
   "before": {
     "word": "Before",
@@ -1794,7 +1906,11 @@
   "beloved": {
     "word": "Beloved",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/174_beloved",
+    "batch": "B03",
+    "stt": 174
   },
   "below": {
     "word": "Below",
@@ -1913,7 +2029,11 @@
   "billiards": {
     "word": "Billiards",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/218_billiards",
+    "batch": "B03",
+    "stt": 218
   },
   "billion": {
     "word": "Billion",
@@ -1945,7 +2065,11 @@
   "bison": {
     "word": "Bison",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/250_bison",
+    "batch": "B04",
+    "stt": 250
   },
   "bite-the-bullet": {
     "word": "Bite the bullet",
@@ -1972,7 +2096,11 @@
   "black-friday": {
     "word": "Black Friday",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/118_black-friday",
+    "batch": "B04",
+    "stt": 118
   },
   "black-tea": {
     "word": "Black tea",
@@ -2073,12 +2201,20 @@
   "blush": {
     "word": "Blush",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/126_blush",
+    "batch": "B03",
+    "stt": 126
   },
   "boar": {
     "word": "Boar",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/251_boar",
+    "batch": "B04",
+    "stt": 251
   },
   "board": {
     "word": "Board",
@@ -2147,6 +2283,10 @@
   "bond": {
     "word": "Bond",
     "lessonId": "ielts-vocab-family",
+    "hasArt": true,
+    "artPath": "B03/162_bond",
+    "batch": "B03",
+    "stt": 162,
     "topic": "love",
     "subtopic": "love-more"
   },
@@ -2162,7 +2302,11 @@
   "bonfire": {
     "word": "Bonfire",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/100_bonfire",
+    "batch": "B04",
+    "stt": 100
   },
   "book": {
     "word": "Book",
@@ -2253,7 +2397,11 @@
   "bouquet": {
     "word": "Bouquet",
     "topic": "love",
-    "subtopic": "love-dating"
+    "subtopic": "love-dating",
+    "hasArt": true,
+    "artPath": "B03/106_bouquet",
+    "batch": "B03",
+    "stt": 106
   },
   "bowl": {
     "word": "Bowl",
@@ -2276,7 +2424,11 @@
   "boxing": {
     "word": "Boxing",
     "topic": "sports",
-    "subtopic": "sports-types"
+    "subtopic": "sports-types",
+    "hasArt": true,
+    "artPath": "B03/191_boxing",
+    "batch": "B03",
+    "stt": 191
   },
   "boxing-day": {
     "word": "Boxing Day",
@@ -2321,12 +2473,20 @@
   "brake": {
     "word": "Brake",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/041_brake",
+    "batch": "B03",
+    "stt": 41
   },
   "branch": {
     "word": "Branch",
     "topic": "nature",
-    "subtopic": "nature-plants"
+    "subtopic": "nature-plants",
+    "hasArt": true,
+    "artPath": "B04/290_branch",
+    "batch": "B04",
+    "stt": 290
   },
   "brand": {
     "word": "Brand",
@@ -2375,12 +2535,20 @@
   "break-up": {
     "word": "Break up",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/140_break-up",
+    "batch": "B03",
+    "stt": 140
   },
   "breakdown": {
     "word": "Breakdown",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/071_breakdown",
+    "batch": "B03",
+    "stt": 71
   },
   "breakfast": {
     "word": "Breakfast",
@@ -2399,7 +2567,11 @@
   "breakup": {
     "word": "Breakup",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/181_breakup",
+    "batch": "B03",
+    "stt": 181
   },
   "breath": {
     "word": "Breath",
@@ -2422,7 +2594,11 @@
   "breeze": {
     "word": "Breeze",
     "topic": "nature",
-    "subtopic": "nature-weather"
+    "subtopic": "nature-weather",
+    "hasArt": true,
+    "artPath": "B04/270_breeze",
+    "batch": "B04",
+    "stt": 270
   },
   "brew": {
     "word": "Brew",
@@ -2483,7 +2659,11 @@
   "broken-heart": {
     "word": "Broken heart",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/141_broken-heart",
+    "batch": "B03",
+    "stt": 141
   },
   "broom": {
     "word": "Broom",
@@ -2556,7 +2736,11 @@
   "bull": {
     "word": "Bull",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/195_bull",
+    "batch": "B04",
+    "stt": 195
   },
   "bulletin-board": {
     "word": "Bulletin board",
@@ -2655,7 +2839,11 @@
   "butterflies": {
     "word": "Butterflies",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/125_butterflies",
+    "batch": "B03",
+    "stt": 125
   },
   "butterfly": {
     "word": "Butterfly",
@@ -2718,12 +2906,20 @@
   "cable-car": {
     "word": "Cable car",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/012_cable-car",
+    "batch": "B03",
+    "stt": 12
   },
   "cactus": {
     "word": "Cactus",
     "topic": "nature",
-    "subtopic": "nature-plants"
+    "subtopic": "nature-plants",
+    "hasArt": true,
+    "artPath": "B04/294_cactus",
+    "batch": "B04",
+    "stt": 294
   },
   "cadence": {
     "word": "Cadence",
@@ -2773,7 +2969,11 @@
   "calf": {
     "word": "Calf",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/201_calf",
+    "batch": "B04",
+    "stt": 201
   },
   "call": {
     "word": "Call",
@@ -2860,7 +3060,11 @@
   "canary": {
     "word": "Canary",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/216_canary",
+    "batch": "B04",
+    "stt": 216
   },
   "cancel": {
     "word": "Cancel",
@@ -2878,7 +3082,11 @@
   "candy": {
     "word": "Candy",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/054_candy",
+    "batch": "B04",
+    "stt": 54
   },
   "canoe": {
     "word": "Canoe",
@@ -2938,7 +3146,11 @@
   "captain": {
     "word": "Captain",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/048_captain",
+    "batch": "B03",
+    "stt": 48
   },
   "captivate": {
     "word": "Captivate",
@@ -3017,7 +3229,11 @@
   "cargo-plane": {
     "word": "Cargo plane",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/019_cargo-plane",
+    "batch": "B03",
+    "stt": 19
   },
   "caricature": {
     "word": "Caricature",
@@ -3026,7 +3242,11 @@
   "caring": {
     "word": "Caring",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/150_caring",
+    "batch": "B03",
+    "stt": 150
   },
   "carnival": {
     "word": "Carnival",
@@ -3049,7 +3269,11 @@
   "carp": {
     "word": "Carp",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/240_carp",
+    "batch": "B04",
+    "stt": 240
   },
   "carpet": {
     "word": "Carpet",
@@ -3132,12 +3356,20 @@
   "caterpillar": {
     "word": "Caterpillar",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/187_caterpillar",
+    "batch": "B04",
+    "stt": 187
   },
   "catfish": {
     "word": "Catfish",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/239_catfish",
+    "batch": "B04",
+    "stt": 239
   },
   "cathedral": {
     "word": "Cathedral",
@@ -3219,7 +3451,11 @@
   "centipede": {
     "word": "Centipede",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/224_centipede",
+    "batch": "B04",
+    "stt": 224
   },
   "century": {
     "word": "Century",
@@ -3267,7 +3503,11 @@
   "chameleon": {
     "word": "Chameleon",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/231_chameleon",
+    "batch": "B04",
+    "stt": 231
   },
   "champagne": {
     "word": "Champagne",
@@ -3302,7 +3542,11 @@
   },
   "charity": {
     "word": "Charity",
-    "lessonId": "toeic-vocab-csr"
+    "lessonId": "toeic-vocab-csr",
+    "hasArt": true,
+    "artPath": "B11/001_charity",
+    "batch": "B11",
+    "stt": 1
   },
   "charm": {
     "word": "Charm",
@@ -3336,7 +3580,11 @@
   },
   "check-out": {
     "word": "Check out",
-    "lessonId": "toeic-vocab-hotel"
+    "lessonId": "toeic-vocab-hotel",
+    "hasArt": true,
+    "artPath": "B11/002_check-out",
+    "batch": "B11",
+    "stt": 2
   },
   "check-up": {
     "word": "Check-up",
@@ -3437,7 +3685,11 @@
   "cherish": {
     "word": "Cherish",
     "topic": "love",
-    "subtopic": "love-feelings"
+    "subtopic": "love-feelings",
+    "hasArt": true,
+    "artPath": "B03/089_cherish",
+    "batch": "B03",
+    "stt": 89
   },
   "cherry": {
     "word": "Cherry",
@@ -3482,7 +3734,11 @@
   "chick": {
     "word": "Chick",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/198_chick",
+    "batch": "B04",
+    "stt": 198
   },
   "chicken": {
     "word": "chicken",
@@ -3505,12 +3761,20 @@
   },
   "childhood": {
     "word": "Childhood",
-    "lessonId": "ielts-foundation-speaking"
+    "lessonId": "ielts-foundation-speaking",
+    "hasArt": true,
+    "artPath": "B11/003_childhood",
+    "batch": "B11",
+    "stt": 3
   },
   "childrens-day": {
     "word": "Children's Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/072_childrens-day",
+    "batch": "B04",
+    "stt": 72
   },
   "chile": {
     "word": "Chile",
@@ -3529,7 +3793,11 @@
   "chimpanzee": {
     "word": "Chimpanzee",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/163_chimpanzee",
+    "batch": "B04",
+    "stt": 163
   },
   "chin": {
     "word": "Chin",
@@ -3553,7 +3821,11 @@
   "chocolate": {
     "word": "Chocolate",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/130_chocolate",
+    "batch": "B03",
+    "stt": 130
   },
   "chocolate-egg": {
     "word": "Chocolate egg",
@@ -3602,7 +3874,11 @@
   "christmas": {
     "word": "Christmas",
     "topic": "holidays",
-    "subtopic": "holidays-types"
+    "subtopic": "holidays-types",
+    "hasArt": true,
+    "artPath": "B04/014_christmas",
+    "batch": "B04",
+    "stt": 14
   },
   "christmas-day": {
     "word": "Christmas Day",
@@ -3633,7 +3909,11 @@
   },
   "chronic": {
     "word": "Chronic",
-    "lessonId": "ielts-vocab-health"
+    "lessonId": "ielts-vocab-health",
+    "hasArt": true,
+    "artPath": "B11/004_chronic",
+    "batch": "B11",
+    "stt": 4
   },
   "chubby": {
     "word": "Chubby",
@@ -3665,7 +3945,11 @@
   },
   "cinderella-story": {
     "word": "Cinderella story",
-    "lessonId": "adv-c2-cultural-refs"
+    "lessonId": "adv-c2-cultural-refs",
+    "hasArt": true,
+    "artPath": "B11/005_cinderella-story",
+    "batch": "B11",
+    "stt": 5
   },
   "cinema": {
     "word": "Cinema",
@@ -3679,7 +3963,11 @@
   },
   "citation": {
     "word": "Citation",
-    "lessonId": "adv-c1-research-paper"
+    "lessonId": "adv-c1-research-paper",
+    "hasArt": true,
+    "artPath": "B11/006_citation",
+    "batch": "B11",
+    "stt": 6
   },
   "citizen": {
     "word": "Citizen",
@@ -3706,11 +3994,19 @@
   },
   "civilization": {
     "word": "Civilization",
-    "lessonId": "ielts-vocab-history"
+    "lessonId": "ielts-vocab-history",
+    "hasArt": true,
+    "artPath": "B11/007_civilization",
+    "batch": "B11",
+    "stt": 7
   },
   "claim": {
     "word": "Claim",
-    "lessonId": "ielts-pre-reading"
+    "lessonId": "ielts-pre-reading",
+    "hasArt": true,
+    "artPath": "B11/008_claim",
+    "batch": "B11",
+    "stt": 8
   },
   "clam": {
     "word": "Clam",
@@ -3761,11 +4057,19 @@
   },
   "cleft": {
     "word": "Cleft",
-    "lessonId": "adv-c2-mastery-grammar"
+    "lessonId": "adv-c2-mastery-grammar",
+    "hasArt": true,
+    "artPath": "B11/009_cleft",
+    "batch": "B11",
+    "stt": 9
   },
   "cleft-sentence": {
     "word": "Cleft sentence",
-    "lessonId": "adv-c1-complex-grammar"
+    "lessonId": "adv-c1-complex-grammar",
+    "hasArt": true,
+    "artPath": "B11/010_cleft-sentence",
+    "batch": "B11",
+    "stt": 10
   },
   "clever": {
     "word": "Clever",
@@ -3799,7 +4103,11 @@
   "climbing": {
     "word": "Climbing",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/234_climbing",
+    "batch": "B03",
+    "stt": 234
   },
   "clinic": {
     "word": "Clinic",
@@ -3846,6 +4154,10 @@
   "cloudy": {
     "word": "Cloudy",
     "lessonId": "weather",
+    "hasArt": true,
+    "artPath": "B04/260_cloudy",
+    "batch": "B04",
+    "stt": 260,
     "topic": "nature",
     "subtopic": "nature-weather"
   },
@@ -3860,11 +4172,19 @@
   },
   "co-pay": {
     "word": "Co-pay",
-    "lessonId": "toeic-vocab-healthcare"
+    "lessonId": "toeic-vocab-healthcare",
+    "hasArt": true,
+    "artPath": "B11/011_co-pay",
+    "batch": "B11",
+    "stt": 11
   },
   "coach": {
     "word": "Coach",
     "lessonId": "ielts-vocab-sports",
+    "hasArt": true,
+    "artPath": "B03/208_coach",
+    "batch": "B03",
+    "stt": 208,
     "topic": "sports",
     "subtopic": "sports-actions"
   },
@@ -3893,12 +4213,20 @@
   "cobra": {
     "word": "Cobra",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/233_cobra",
+    "batch": "B04",
+    "stt": 233
   },
   "cockroach": {
     "word": "Cockroach",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/222_cockroach",
+    "batch": "B04",
+    "stt": 222
   },
   "cocktail": {
     "word": "Cocktail",
@@ -3935,7 +4263,11 @@
   "cod": {
     "word": "Cod",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/238_cod",
+    "batch": "B04",
+    "stt": 238
   },
   "coffee": {
     "word": "Coffee",
@@ -3963,11 +4295,19 @@
   },
   "cogent": {
     "word": "Cogent",
-    "lessonId": "adv-c1-critical-thinking"
+    "lessonId": "adv-c1-critical-thinking",
+    "hasArt": true,
+    "artPath": "B11/012_cogent",
+    "batch": "B11",
+    "stt": 12
   },
   "cognate": {
     "word": "Cognate",
-    "lessonId": "adv-c2-etymology"
+    "lessonId": "adv-c2-etymology",
+    "hasArt": true,
+    "artPath": "B11/013_cognate",
+    "batch": "B11",
+    "stt": 13
   },
   "coherence": {
     "word": "Coherence",
@@ -3979,7 +4319,11 @@
   },
   "cohesion": {
     "word": "Cohesion",
-    "lessonId": "toeic-part6-text-completion-advanced"
+    "lessonId": "toeic-part6-text-completion-advanced",
+    "hasArt": true,
+    "artPath": "B11/014_cohesion",
+    "batch": "B11",
+    "stt": 14
   },
   "coin": {
     "word": "Coin",
@@ -4063,7 +4407,11 @@
   },
   "comma": {
     "word": "Comma",
-    "lessonId": "ielts-foundation-writing"
+    "lessonId": "ielts-foundation-writing",
+    "hasArt": true,
+    "artPath": "B11/015_comma",
+    "batch": "B11",
+    "stt": 15
   },
   "comment": {
     "word": "Comment",
@@ -4127,7 +4475,11 @@
   },
   "compared": {
     "word": "Compared",
-    "lessonId": "ielts-pre-task1-bar"
+    "lessonId": "ielts-pre-task1-bar",
+    "hasArt": true,
+    "artPath": "B11/016_compared",
+    "batch": "B11",
+    "stt": 16
   },
   "compass": {
     "word": "Compass",
@@ -4140,7 +4492,11 @@
   },
   "compelling": {
     "word": "Compelling",
-    "lessonId": "ielts-task2-essays"
+    "lessonId": "ielts-task2-essays",
+    "hasArt": true,
+    "artPath": "B11/017_compelling",
+    "batch": "B11",
+    "stt": 17
   },
   "competition": {
     "word": "Competition",
@@ -4162,11 +4518,19 @@
   },
   "complementary": {
     "word": "Complementary",
-    "lessonId": "ielts-read-sleep-memory"
+    "lessonId": "ielts-read-sleep-memory",
+    "hasArt": true,
+    "artPath": "B11/018_complementary",
+    "batch": "B11",
+    "stt": 18
   },
   "compliant": {
     "word": "Compliant",
-    "lessonId": "toeic-reading-part7"
+    "lessonId": "toeic-reading-part7",
+    "hasArt": true,
+    "artPath": "B11/019_compliant",
+    "batch": "B11",
+    "stt": 19
   },
   "compliment": {
     "word": "Compliment",
@@ -4176,7 +4540,11 @@
   },
   "complimentary": {
     "word": "Complimentary",
-    "lessonId": "toeic-listening-reading"
+    "lessonId": "toeic-listening-reading",
+    "hasArt": true,
+    "artPath": "B11/020_complimentary",
+    "batch": "B11",
+    "stt": 20
   },
   "comply": {
     "word": "Comply",
@@ -4188,7 +4556,11 @@
   },
   "composure": {
     "word": "Composure",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B11/021_composure",
+    "batch": "B11",
+    "stt": 21
   },
   "comprehension": {
     "word": "Comprehension",
@@ -4196,11 +4568,19 @@
   },
   "comprehensive": {
     "word": "Comprehensive",
-    "lessonId": "toeic-reading-part7"
+    "lessonId": "toeic-reading-part7",
+    "hasArt": true,
+    "artPath": "B11/022_comprehensive",
+    "batch": "B11",
+    "stt": 22
   },
   "comprise": {
     "word": "Comprise",
-    "lessonId": "ielts-task1-practice"
+    "lessonId": "ielts-task1-practice",
+    "hasArt": true,
+    "artPath": "B11/023_comprise",
+    "batch": "B11",
+    "stt": 23
   },
   "compromise": {
     "word": "Compromise",
@@ -4208,7 +4588,11 @@
   },
   "compulsory": {
     "word": "Compulsory",
-    "lessonId": "ielts-vocab-education"
+    "lessonId": "ielts-vocab-education",
+    "hasArt": true,
+    "artPath": "B11/024_compulsory",
+    "batch": "B11",
+    "stt": 24
   },
   "computer": {
     "word": "Computer",
@@ -4234,7 +4618,11 @@
   },
   "concession": {
     "word": "Concession",
-    "lessonId": "toeic-vocab-negotiations"
+    "lessonId": "toeic-vocab-negotiations",
+    "hasArt": true,
+    "artPath": "B11/025_concession",
+    "batch": "B11",
+    "stt": 25
   },
   "concierge": {
     "word": "Concierge",
@@ -4242,7 +4630,11 @@
   },
   "concise": {
     "word": "Concise",
-    "lessonId": "adv-c1-presentations"
+    "lessonId": "adv-c1-presentations",
+    "hasArt": true,
+    "artPath": "B11/026_concise",
+    "batch": "B11",
+    "stt": 26
   },
   "conclude": {
     "word": "Conclude",
@@ -4250,11 +4642,19 @@
   },
   "conclusion": {
     "word": "Conclusion",
-    "lessonId": "ielts-foundation-writing"
+    "lessonId": "ielts-foundation-writing",
+    "hasArt": true,
+    "artPath": "B11/027_conclusion",
+    "batch": "B11",
+    "stt": 27
   },
   "concord": {
     "word": "Concord",
-    "lessonId": "adv-c2-mastery-grammar"
+    "lessonId": "adv-c2-mastery-grammar",
+    "hasArt": true,
+    "artPath": "B11/028_concord",
+    "batch": "B11",
+    "stt": 28
   },
   "concurrent": {
     "word": "Concurrent",
@@ -4262,7 +4662,11 @@
   },
   "condense": {
     "word": "Condense",
-    "lessonId": "adv-c1-summarizing"
+    "lessonId": "adv-c1-summarizing",
+    "hasArt": true,
+    "artPath": "B11/029_condense",
+    "batch": "B11",
+    "stt": 29
   },
   "condensed-milk": {
     "word": "Condensed milk",
@@ -4275,7 +4679,11 @@
   },
   "conducted": {
     "word": "Conducted",
-    "lessonId": "ielts-grammar-passive"
+    "lessonId": "ielts-grammar-passive",
+    "hasArt": true,
+    "artPath": "B11/030_conducted",
+    "batch": "B11",
+    "stt": 30
   },
   "conductor": {
     "word": "Conductor",
@@ -4288,11 +4696,19 @@
   },
   "conference": {
     "word": "Conference",
-    "lessonId": "toeic-vocab-corporate-events"
+    "lessonId": "toeic-vocab-corporate-events",
+    "hasArt": true,
+    "artPath": "B11/031_conference",
+    "batch": "B11",
+    "stt": 31
   },
   "conference-call": {
     "word": "Conference call",
-    "lessonId": "toeic-vocab-telephoning"
+    "lessonId": "toeic-vocab-telephoning",
+    "hasArt": true,
+    "artPath": "B11/032_conference-call",
+    "batch": "B11",
+    "stt": 32
   },
   "conference-room": {
     "word": "Conference room",
@@ -4333,11 +4749,19 @@
   },
   "confidential": {
     "word": "Confidential",
-    "lessonId": "toeic-vocab-emails-business"
+    "lessonId": "toeic-vocab-emails-business",
+    "hasArt": true,
+    "artPath": "B11/033_confidential",
+    "batch": "B11",
+    "stt": 33
   },
   "confidentiality": {
     "word": "Confidentiality",
-    "lessonId": "toeic-vocab-contracts"
+    "lessonId": "toeic-vocab-contracts",
+    "hasArt": true,
+    "artPath": "B11/034_confidentiality",
+    "batch": "B11",
+    "stt": 34
   },
   "confirm": {
     "word": "Confirm",
@@ -4345,15 +4769,27 @@
   },
   "confirmation": {
     "word": "Confirmation",
-    "lessonId": "toeic-part7-double-passages"
+    "lessonId": "toeic-part7-double-passages",
+    "hasArt": true,
+    "artPath": "B11/035_confirmation",
+    "batch": "B11",
+    "stt": 35
   },
   "conflict": {
     "word": "Conflict",
-    "lessonId": "toeic-vocab-schedules"
+    "lessonId": "toeic-vocab-schedules",
+    "hasArt": true,
+    "artPath": "B11/036_conflict",
+    "batch": "B11",
+    "stt": 36
   },
   "conflict-of-interest": {
     "word": "Conflict of interest",
-    "lessonId": "adv-c2-academic-publishing"
+    "lessonId": "adv-c2-academic-publishing",
+    "hasArt": true,
+    "artPath": "B11/037_conflict-of-interest",
+    "batch": "B11",
+    "stt": 37
   },
   "confused": {
     "word": "Confused",
@@ -4366,7 +4802,11 @@
   },
   "congestion": {
     "word": "Congestion",
-    "lessonId": "ielts-vocab-environment"
+    "lessonId": "ielts-vocab-environment",
+    "hasArt": true,
+    "artPath": "B11/038_congestion",
+    "batch": "B11",
+    "stt": 38
   },
   "conjunction": {
     "word": "Conjunction",
@@ -4374,7 +4814,11 @@
   },
   "connected-speech": {
     "word": "Connected speech",
-    "lessonId": "adv-c2-fluency"
+    "lessonId": "adv-c2-fluency",
+    "hasArt": true,
+    "artPath": "B11/039_connected-speech",
+    "batch": "B11",
+    "stt": 39
   },
   "connection": {
     "word": "Connection",
@@ -4383,19 +4827,35 @@
   },
   "connectivity": {
     "word": "Connectivity",
-    "lessonId": "ielts-vocab-technology"
+    "lessonId": "ielts-vocab-technology",
+    "hasArt": true,
+    "artPath": "B11/040_connectivity",
+    "batch": "B11",
+    "stt": 40
   },
   "connotation": {
     "word": "Connotation",
-    "lessonId": "adv-c1-paraphrasing"
+    "lessonId": "adv-c1-paraphrasing",
+    "hasArt": true,
+    "artPath": "B11/041_connotation",
+    "batch": "B11",
+    "stt": 41
   },
   "conquer": {
     "word": "Conquer",
-    "lessonId": "ielts-vocab-history"
+    "lessonId": "ielts-vocab-history",
+    "hasArt": true,
+    "artPath": "B11/042_conquer",
+    "batch": "B11",
+    "stt": 42
   },
   "consciousness": {
     "word": "Consciousness",
-    "lessonId": "adv-c2-philosophy"
+    "lessonId": "adv-c2-philosophy",
+    "hasArt": true,
+    "artPath": "B11/043_consciousness",
+    "batch": "B11",
+    "stt": 43
   },
   "consensus": {
     "word": "Consensus",
@@ -4403,7 +4863,11 @@
   },
   "consequence": {
     "word": "Consequence",
-    "lessonId": "ielts-academic-vocab"
+    "lessonId": "ielts-academic-vocab",
+    "hasArt": true,
+    "artPath": "B11/044_consequence",
+    "batch": "B11",
+    "stt": 44
   },
   "consequently": {
     "word": "Consequently",
@@ -4417,23 +4881,43 @@
   },
   "conserve": {
     "word": "Conserve",
-    "lessonId": "ielts-vocab-energy"
+    "lessonId": "ielts-vocab-energy",
+    "hasArt": true,
+    "artPath": "B11/045_conserve",
+    "batch": "B11",
+    "stt": 45
   },
   "consider-v-ing": {
     "word": "Consider + V-ing",
-    "lessonId": "toeic-grammar-gerund-infinitive"
+    "lessonId": "toeic-grammar-gerund-infinitive",
+    "hasArt": true,
+    "artPath": "B11/046_consider-v-ing",
+    "batch": "B11",
+    "stt": 46
   },
   "considerable": {
     "word": "Considerable",
-    "lessonId": "ielts-read-rooftop-farms"
+    "lessonId": "ielts-read-rooftop-farms",
+    "hasArt": true,
+    "artPath": "B11/047_considerable",
+    "batch": "B11",
+    "stt": 47
   },
   "consignment": {
     "word": "Consignment",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B11/048_consignment",
+    "batch": "B11",
+    "stt": 48
   },
   "consolidate": {
     "word": "Consolidate",
-    "lessonId": "toeic-advanced-reports"
+    "lessonId": "toeic-advanced-reports",
+    "hasArt": true,
+    "artPath": "B11/049_consolidate",
+    "batch": "B11",
+    "stt": 49
   },
   "consonant": {
     "word": "Consonant",
@@ -4449,7 +4933,11 @@
   },
   "construction": {
     "word": "Construction",
-    "lessonId": "ielts-grammar-passive"
+    "lessonId": "ielts-grammar-passive",
+    "hasArt": true,
+    "artPath": "B11/050_construction",
+    "batch": "B11",
+    "stt": 50
   },
   "construction-site": {
     "word": "Construction site",
@@ -4458,7 +4946,11 @@
   },
   "constructive-feedback": {
     "word": "Constructive feedback",
-    "lessonId": "toeic-vocab-performance-review"
+    "lessonId": "toeic-vocab-performance-review",
+    "hasArt": true,
+    "artPath": "B11/051_constructive-feedback",
+    "batch": "B11",
+    "stt": 51
   },
   "consulate": {
     "word": "Consulate",
@@ -4467,15 +4959,27 @@
   },
   "consumerism": {
     "word": "Consumerism",
-    "lessonId": "ielts-vocab-shopping"
+    "lessonId": "ielts-vocab-shopping",
+    "hasArt": true,
+    "artPath": "B11/052_consumerism",
+    "batch": "B11",
+    "stt": 52
   },
   "contaminate": {
     "word": "Contaminate",
-    "lessonId": "ielts-vocab-environment"
+    "lessonId": "ielts-vocab-environment",
+    "hasArt": true,
+    "artPath": "B11/053_contaminate",
+    "batch": "B11",
+    "stt": 53
   },
   "contemporary": {
     "word": "Contemporary",
-    "lessonId": "ielts-vocab-art"
+    "lessonId": "ielts-vocab-art",
+    "hasArt": true,
+    "artPath": "B11/054_contemporary",
+    "batch": "B11",
+    "stt": 54
   },
   "content": {
     "word": "Content",
@@ -4506,7 +5010,11 @@
   },
   "contingency": {
     "word": "Contingency",
-    "lessonId": "toeic-advanced-meetings"
+    "lessonId": "toeic-advanced-meetings",
+    "hasArt": true,
+    "artPath": "B11/055_contingency",
+    "batch": "B11",
+    "stt": 55
   },
   "contract": {
     "word": "Contract",
@@ -4514,7 +5022,11 @@
   },
   "contraction": {
     "word": "Contraction",
-    "lessonId": "adv-c1-register"
+    "lessonId": "adv-c1-register",
+    "hasArt": true,
+    "artPath": "B11/056_contraction",
+    "batch": "B11",
+    "stt": 56
   },
   "contradict": {
     "word": "Contradict",
@@ -4522,7 +5034,11 @@
   },
   "contribute": {
     "word": "Contribute",
-    "lessonId": "ielts-academic-vocab"
+    "lessonId": "ielts-academic-vocab",
+    "hasArt": true,
+    "artPath": "B11/057_contribute",
+    "batch": "B11",
+    "stt": 57
   },
   "controversial": {
     "word": "Controversial",
@@ -4551,7 +5067,11 @@
   },
   "converted-into": {
     "word": "Converted into",
-    "lessonId": "ielts-writing-task1-maps"
+    "lessonId": "ielts-writing-task1-maps",
+    "hasArt": true,
+    "artPath": "B11/058_converted-into",
+    "batch": "B11",
+    "stt": 58
   },
   "convey": {
     "word": "Convey",
@@ -4563,7 +5083,11 @@
   },
   "convict": {
     "word": "Convict",
-    "lessonId": "ielts-vocab-crime"
+    "lessonId": "ielts-vocab-crime",
+    "hasArt": true,
+    "artPath": "B11/059_convict",
+    "batch": "B11",
+    "stt": 59
   },
   "cook": {
     "word": "Cook",
@@ -4594,7 +5118,11 @@
   },
   "cope-with": {
     "word": "Cope with",
-    "lessonId": "ielts-speaking"
+    "lessonId": "ielts-speaking",
+    "hasArt": true,
+    "artPath": "B11/060_cope-with",
+    "batch": "B11",
+    "stt": 60
   },
   "coral": {
     "word": "Coral",
@@ -4631,19 +5159,35 @@
   },
   "corollary": {
     "word": "Corollary",
-    "lessonId": "adv-c1-academic-vocab"
+    "lessonId": "adv-c1-academic-vocab",
+    "hasArt": true,
+    "artPath": "B11/061_corollary",
+    "batch": "B11",
+    "stt": 61
   },
   "correlation": {
     "word": "Correlation",
-    "lessonId": "ielts-reading"
+    "lessonId": "ielts-reading",
+    "hasArt": true,
+    "artPath": "B11/062_correlation",
+    "batch": "B11",
+    "stt": 62
   },
   "correspondence": {
     "word": "Correspondence",
-    "lessonId": "toeic-reading-part6"
+    "lessonId": "toeic-reading-part6",
+    "hasArt": true,
+    "artPath": "B11/063_correspondence",
+    "batch": "B11",
+    "stt": 63
   },
   "corruption": {
     "word": "Corruption",
-    "lessonId": "ielts-vocab-government"
+    "lessonId": "ielts-vocab-government",
+    "hasArt": true,
+    "artPath": "B11/064_corruption",
+    "batch": "B11",
+    "stt": 64
   },
   "costume": {
     "word": "Costume",
@@ -4658,7 +5202,11 @@
   "costume-party": {
     "word": "Costume party",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/132_costume-party",
+    "batch": "B04",
+    "stt": 132
   },
   "cottage": {
     "word": "Cottage",
@@ -4702,19 +5250,35 @@
   },
   "counterargument": {
     "word": "Counterargument",
-    "lessonId": "ielts-task2-essays"
+    "lessonId": "ielts-task2-essays",
+    "hasArt": true,
+    "artPath": "B11/065_counterargument",
+    "batch": "B11",
+    "stt": 65
   },
   "counterfactual": {
     "word": "Counterfactual",
-    "lessonId": "ielts-grammar-conditionals"
+    "lessonId": "ielts-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B11/066_counterfactual",
+    "batch": "B11",
+    "stt": 66
   },
   "counterfeit": {
     "word": "Counterfeit",
-    "lessonId": "ielts-vocab-shopping"
+    "lessonId": "ielts-vocab-shopping",
+    "hasArt": true,
+    "artPath": "B11/067_counterfeit",
+    "batch": "B11",
+    "stt": 67
   },
   "counteroffer": {
     "word": "Counteroffer",
-    "lessonId": "toeic-vocab-negotiations"
+    "lessonId": "toeic-vocab-negotiations",
+    "hasArt": true,
+    "artPath": "B11/068_counteroffer",
+    "batch": "B11",
+    "stt": 68
   },
   "country": {
     "word": "Country",
@@ -4732,12 +5296,20 @@
   },
   "coupon": {
     "word": "Coupon",
-    "lessonId": "toeic-vocab-retail"
+    "lessonId": "toeic-vocab-retail",
+    "hasArt": true,
+    "artPath": "B11/069_coupon",
+    "batch": "B11",
+    "stt": 69
   },
   "court": {
     "word": "Court",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/264_court",
+    "batch": "B03",
+    "stt": 264
   },
   "courthouse": {
     "word": "Courthouse",
@@ -4760,11 +5332,19 @@
   },
   "cover-letter": {
     "word": "Cover letter",
-    "lessonId": "toeic-vocab-interview"
+    "lessonId": "toeic-vocab-interview",
+    "hasArt": true,
+    "artPath": "B11/070_cover-letter",
+    "batch": "B11",
+    "stt": 70
   },
   "coverage": {
     "word": "Coverage",
-    "lessonId": "ielts-vocab-media"
+    "lessonId": "ielts-vocab-media",
+    "hasArt": true,
+    "artPath": "B11/071_coverage",
+    "batch": "B11",
+    "stt": 71
   },
   "cow": {
     "word": "cow",
@@ -4779,7 +5359,11 @@
   "cozy": {
     "word": "Cozy",
     "topic": "house",
-    "subtopic": "house-more"
+    "subtopic": "house-more",
+    "hasArt": true,
+    "artPath": "B02/243_cozy",
+    "batch": "B02",
+    "stt": 243
   },
   "crab": {
     "word": "crab",
@@ -4832,7 +5416,11 @@
   },
   "credit-card": {
     "word": "Credit card",
-    "lessonId": "toeic-vocab-banking"
+    "lessonId": "toeic-vocab-banking",
+    "hasArt": true,
+    "artPath": "B11/072_credit-card",
+    "batch": "B11",
+    "stt": 72
   },
   "creek": {
     "word": "Creek",
@@ -4876,7 +5464,11 @@
   },
   "criterion": {
     "word": "Criterion",
-    "lessonId": "ielts-listening-advanced"
+    "lessonId": "ielts-listening-advanced",
+    "hasArt": true,
+    "artPath": "B11/073_criterion",
+    "batch": "B11",
+    "stt": 73
   },
   "critical-thinking": {
     "word": "Critical thinking",
@@ -4890,7 +5482,11 @@
   "crocodile": {
     "word": "Crocodile",
     "topic": "animals",
-    "subtopic": "animals-wild"
+    "subtopic": "animals-wild",
+    "hasArt": true,
+    "artPath": "B04/147_crocodile",
+    "batch": "B04",
+    "stt": 147
   },
   "cross": {
     "word": "Cross",
@@ -4898,11 +5494,19 @@
   },
   "cross-reference": {
     "word": "Cross-reference",
-    "lessonId": "toeic-part7-double-passages"
+    "lessonId": "toeic-part7-double-passages",
+    "hasArt": true,
+    "artPath": "B11/074_cross-reference",
+    "batch": "B11",
+    "stt": 74
   },
   "crossroads": {
     "word": "Crossroads",
     "lessonId": "directions",
+    "hasArt": true,
+    "artPath": "B03/029_crossroads",
+    "batch": "B03",
+    "stt": 29,
     "topic": "transportation",
     "subtopic": "transportation-more"
   },
@@ -4914,15 +5518,27 @@
   "crow": {
     "word": "Crow",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/177_crow",
+    "batch": "B04",
+    "stt": 177
   },
   "crowded": {
     "word": "Crowded",
-    "lessonId": "ielts-foundation-vocab"
+    "lessonId": "ielts-foundation-vocab",
+    "hasArt": true,
+    "artPath": "B11/075_crowded",
+    "batch": "B11",
+    "stt": 75
   },
   "crucial": {
     "word": "Crucial",
-    "lessonId": "ielts-speaking"
+    "lessonId": "ielts-speaking",
+    "hasArt": true,
+    "artPath": "B11/076_crucial",
+    "batch": "B11",
+    "stt": 76
   },
   "cruel": {
     "word": "Cruel",
@@ -4963,7 +5579,11 @@
   "cub": {
     "word": "Cub",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/204_cub",
+    "batch": "B04",
+    "stt": 204
   },
   "cuba": {
     "word": "Cuba",
@@ -4972,7 +5592,11 @@
   },
   "cubicle": {
     "word": "Cubicle",
-    "lessonId": "toeic-vocab-office-equipment"
+    "lessonId": "toeic-vocab-office-equipment",
+    "hasArt": true,
+    "artPath": "B11/077_cubicle",
+    "batch": "B11",
+    "stt": 77
   },
   "cucumber": {
     "word": "Cucumber",
@@ -4986,7 +5610,11 @@
   "cuddle": {
     "word": "Cuddle",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/118_cuddle",
+    "batch": "B03",
+    "stt": 118
   },
   "cue": {
     "word": "Cue",
@@ -4994,7 +5622,11 @@
   },
   "cue-card": {
     "word": "Cue card",
-    "lessonId": "ielts-speaking-part2-cue"
+    "lessonId": "ielts-speaking-part2-cue",
+    "hasArt": true,
+    "artPath": "B11/078_cue-card",
+    "batch": "B11",
+    "stt": 78
   },
   "cuisine": {
     "word": "Cuisine",
@@ -5012,7 +5644,11 @@
   },
   "cultural-exchange": {
     "word": "Cultural exchange",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B11/079_cultural-exchange",
+    "batch": "B11",
+    "stt": 79
   },
   "cultural-value": {
     "word": "Cultural value",
@@ -5044,7 +5680,11 @@
   },
   "curiosity": {
     "word": "Curiosity",
-    "lessonId": "ielts-vocab-childhood"
+    "lessonId": "ielts-vocab-childhood",
+    "hasArt": true,
+    "artPath": "B11/080_curiosity",
+    "batch": "B11",
+    "stt": 80
   },
   "curious": {
     "word": "Curious",
@@ -5074,7 +5714,11 @@
   },
   "currently": {
     "word": "Currently",
-    "lessonId": "toeic-part5-tenses"
+    "lessonId": "toeic-part5-tenses",
+    "hasArt": true,
+    "artPath": "B11/081_currently",
+    "batch": "B11",
+    "stt": 81
   },
   "curriculum": {
     "word": "Curriculum",
@@ -5083,11 +5727,19 @@
   "curtain": {
     "word": "Curtain",
     "topic": "house",
-    "subtopic": "house-furniture"
+    "subtopic": "house-furniture",
+    "hasArt": true,
+    "artPath": "B02/165_curtain",
+    "batch": "B02",
+    "stt": 165
   },
   "custom": {
     "word": "Custom",
     "lessonId": "culture",
+    "hasArt": true,
+    "artPath": "B04/094_custom",
+    "batch": "B04",
+    "stt": 94,
     "topic": "holidays",
     "subtopic": "holidays-more"
   },
@@ -5103,11 +5755,19 @@
   },
   "cut-corners": {
     "word": "Cut corners",
-    "lessonId": "adv-c2-idioms"
+    "lessonId": "adv-c2-idioms",
+    "hasArt": true,
+    "artPath": "B11/082_cut-corners",
+    "batch": "B11",
+    "stt": 82
   },
   "cut-from-the-same-cloth": {
     "word": "Cut from the same cloth",
-    "lessonId": "adv-c2-advanced-idioms"
+    "lessonId": "adv-c2-advanced-idioms",
+    "hasArt": true,
+    "artPath": "B11/083_cut-from-the-same-cloth",
+    "batch": "B11",
+    "stt": 83
   },
   "cute": {
     "word": "Cute",
@@ -5120,28 +5780,52 @@
   },
   "cutting-edge": {
     "word": "Cutting-edge",
-    "lessonId": "ielts-vocab-technology"
+    "lessonId": "ielts-vocab-technology",
+    "hasArt": true,
+    "artPath": "B11/084_cutting-edge",
+    "batch": "B11",
+    "stt": 84
   },
   "cyber-monday": {
     "word": "Cyber Monday",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/119_cyber-monday",
+    "batch": "B04",
+    "stt": 119
   },
   "cybercrime": {
     "word": "Cybercrime",
-    "lessonId": "ielts-vocab-crime"
+    "lessonId": "ielts-vocab-crime",
+    "hasArt": true,
+    "artPath": "B11/085_cybercrime",
+    "batch": "B11",
+    "stt": 85
   },
   "cybersecurity": {
     "word": "Cybersecurity",
-    "lessonId": "ielts-vocab-education"
+    "lessonId": "ielts-vocab-education",
+    "hasArt": true,
+    "artPath": "B11/086_cybersecurity",
+    "batch": "B11",
+    "stt": 86
   },
   "cycle": {
     "word": "Cycle",
-    "lessonId": "ielts-writing-task1-process"
+    "lessonId": "ielts-writing-task1-process",
+    "hasArt": true,
+    "artPath": "B11/087_cycle",
+    "batch": "B11",
+    "stt": 87
   },
   "cycling": {
     "word": "Cycling",
     "lessonId": "hobbies",
+    "hasArt": true,
+    "artPath": "B03/192_cycling",
+    "batch": "B03",
+    "stt": 192,
     "topic": "sports",
     "subtopic": "sports-types"
   },
@@ -5152,7 +5836,11 @@
   },
   "daily": {
     "word": "Daily",
-    "lessonId": "ielts-foundation-vocab"
+    "lessonId": "ielts-foundation-vocab",
+    "hasArt": true,
+    "artPath": "B11/088_daily",
+    "batch": "B11",
+    "stt": 88
   },
   "daisy": {
     "word": "Daisy",
@@ -5179,7 +5867,11 @@
   },
   "dangling-modifier": {
     "word": "Dangling modifier",
-    "lessonId": "adv-c2-mastery-grammar"
+    "lessonId": "adv-c2-mastery-grammar",
+    "hasArt": true,
+    "artPath": "B11/089_dangling-modifier",
+    "batch": "B11",
+    "stt": 89
   },
   "dark": {
     "word": "Dark",
@@ -5209,11 +5901,19 @@
   },
   "database": {
     "word": "Database",
-    "lessonId": "toeic-vocab-technology"
+    "lessonId": "toeic-vocab-technology",
+    "hasArt": true,
+    "artPath": "B11/090_database",
+    "batch": "B11",
+    "stt": 90
   },
   "date": {
     "word": "Date",
     "lessonId": "ielts-foundation-numbers",
+    "hasArt": true,
+    "artPath": "B03/097_date",
+    "batch": "B03",
+    "stt": 97,
     "topic": "love",
     "subtopic": "love-dating"
   },
@@ -5246,7 +5946,11 @@
   "dawn": {
     "word": "Dawn",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/093_dawn",
+    "batch": "B04",
+    "stt": 93
   },
   "day": {
     "word": "Day",
@@ -5256,6 +5960,10 @@
   "day-off": {
     "word": "Day off",
     "lessonId": "toeic-elementary-convo",
+    "hasArt": true,
+    "artPath": "B04/097_day-off",
+    "batch": "B04",
+    "stt": 97,
     "topic": "holidays",
     "subtopic": "holidays-more"
   },
@@ -5265,15 +5973,27 @@
   },
   "deadlock": {
     "word": "Deadlock",
-    "lessonId": "toeic-vocab-negotiations"
+    "lessonId": "toeic-vocab-negotiations",
+    "hasArt": true,
+    "artPath": "B11/091_deadlock",
+    "batch": "B11",
+    "stt": 91
   },
   "deadpan": {
     "word": "Deadpan",
-    "lessonId": "adv-c2-satire-irony"
+    "lessonId": "adv-c2-satire-irony",
+    "hasArt": true,
+    "artPath": "B11/092_deadpan",
+    "batch": "B11",
+    "stt": 92
   },
   "dear": {
     "word": "Dear",
     "lessonId": "toeic-elementary-emails",
+    "hasArt": true,
+    "artPath": "B03/117_dear",
+    "batch": "B03",
+    "stt": 117,
     "topic": "love",
     "subtopic": "love-more"
   },
@@ -5316,7 +6036,11 @@
   },
   "decide-to-v": {
     "word": "Decide + to V",
-    "lessonId": "toeic-grammar-gerund-infinitive"
+    "lessonId": "toeic-grammar-gerund-infinitive",
+    "hasArt": true,
+    "artPath": "B11/093_decide-to-v",
+    "batch": "B11",
+    "stt": 93
   },
   "decimal": {
     "word": "Decimal",
@@ -5325,7 +6049,11 @@
   },
   "decline": {
     "word": "Decline",
-    "lessonId": "ielts-writing"
+    "lessonId": "ielts-writing",
+    "hasArt": true,
+    "artPath": "B11/094_decline",
+    "batch": "B11",
+    "stt": 94
   },
   "decorate": {
     "word": "Decorate",
@@ -5343,7 +6071,11 @@
   },
   "decrease": {
     "word": "Decrease",
-    "lessonId": "ielts-pre-vocab"
+    "lessonId": "ielts-pre-vocab",
+    "hasArt": true,
+    "artPath": "B11/095_decrease",
+    "batch": "B11",
+    "stt": 95
   },
   "dedicate": {
     "word": "Dedicate",
@@ -5356,25 +6088,45 @@
   },
   "deeply-concerned": {
     "word": "Deeply concerned",
-    "lessonId": "adv-c1-collocations"
+    "lessonId": "adv-c1-collocations",
+    "hasArt": true,
+    "artPath": "B11/096_deeply-concerned",
+    "batch": "B11",
+    "stt": 96
   },
   "deer": {
     "word": "Deer",
     "topic": "animals",
-    "subtopic": "animals-wild"
+    "subtopic": "animals-wild",
+    "hasArt": true,
+    "artPath": "B04/143_deer",
+    "batch": "B04",
+    "stt": 143
   },
   "defeat": {
     "word": "Defeat",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/282_defeat",
+    "batch": "B03",
+    "stt": 282
   },
   "defect": {
     "word": "Defect",
-    "lessonId": "toeic-vocab-manufacturing"
+    "lessonId": "toeic-vocab-manufacturing",
+    "hasArt": true,
+    "artPath": "B11/097_defect",
+    "batch": "B11",
+    "stt": 97
   },
   "defective": {
     "word": "Defective",
-    "lessonId": "toeic-vocab-customer-service"
+    "lessonId": "toeic-vocab-customer-service",
+    "hasArt": true,
+    "artPath": "B11/098_defective",
+    "batch": "B11",
+    "stt": 98
   },
   "defense": {
     "word": "Defense",
@@ -5387,11 +6139,19 @@
   },
   "deficit": {
     "word": "Deficit",
-    "lessonId": "ielts-read-sleep-memory"
+    "lessonId": "ielts-read-sleep-memory",
+    "hasArt": true,
+    "artPath": "B11/099_deficit",
+    "batch": "B11",
+    "stt": 99
   },
   "defining": {
     "word": "Defining",
-    "lessonId": "toeic-grammar-relative-clauses"
+    "lessonId": "toeic-grammar-relative-clauses",
+    "hasArt": true,
+    "artPath": "B11/100_defining",
+    "batch": "B11",
+    "stt": 100
   },
   "deforestation": {
     "word": "Deforestation",
@@ -5411,7 +6171,11 @@
   },
   "delegate": {
     "word": "Delegate",
-    "lessonId": "toeic-business-comm"
+    "lessonId": "toeic-business-comm",
+    "hasArt": true,
+    "artPath": "B11/101_delegate",
+    "batch": "B11",
+    "stt": 101
   },
   "delicious": {
     "word": "Delicious",
@@ -5425,7 +6189,11 @@
   },
   "dementia": {
     "word": "Dementia",
-    "lessonId": "ielts-vocab-aging"
+    "lessonId": "ielts-vocab-aging",
+    "hasArt": true,
+    "artPath": "B11/102_dementia",
+    "batch": "B11",
+    "stt": 102
   },
   "demographic": {
     "word": "Demographic",
@@ -5437,15 +6205,27 @@
   },
   "demolish": {
     "word": "Demolish",
-    "lessonId": "ielts-vocab-architecture"
+    "lessonId": "ielts-vocab-architecture",
+    "hasArt": true,
+    "artPath": "B11/104_demolish",
+    "batch": "B11",
+    "stt": 104
   },
   "demolished": {
     "word": "Demolished",
-    "lessonId": "ielts-writing-task1-maps"
+    "lessonId": "ielts-writing-task1-maps",
+    "hasArt": true,
+    "artPath": "B11/105_demolished",
+    "batch": "B11",
+    "stt": 105
   },
   "demonstrate": {
     "word": "Demonstrate",
-    "lessonId": "ielts-academic-vocab"
+    "lessonId": "ielts-academic-vocab",
+    "hasArt": true,
+    "artPath": "B11/106_demonstrate",
+    "batch": "B11",
+    "stt": 106
   },
   "denmark": {
     "word": "Denmark",
@@ -5478,15 +6258,27 @@
   },
   "depletion": {
     "word": "Depletion",
-    "lessonId": "ielts-vocab-energy"
+    "lessonId": "ielts-vocab-energy",
+    "hasArt": true,
+    "artPath": "B11/107_depletion",
+    "batch": "B11",
+    "stt": 107
   },
   "deposit": {
     "word": "Deposit",
-    "lessonId": "ielts-pre-listening"
+    "lessonId": "ielts-pre-listening",
+    "hasArt": true,
+    "artPath": "B11/108_deposit",
+    "batch": "B11",
+    "stt": 108
   },
   "depreciation": {
     "word": "Depreciation",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B11/109_depreciation",
+    "batch": "B11",
+    "stt": 109
   },
   "derive": {
     "word": "Derive",
@@ -5495,12 +6287,20 @@
   "desert": {
     "word": "Desert",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/277_desert",
+    "batch": "B04",
+    "stt": 277,
     "topic": "nature",
     "subtopic": "nature-landscape"
   },
   "designated": {
     "word": "Designated",
-    "lessonId": "toeic-reading-part6"
+    "lessonId": "toeic-reading-part6",
+    "hasArt": true,
+    "artPath": "B11/110_designated",
+    "batch": "B11",
+    "stt": 110
   },
   "desire": {
     "word": "Desire",
@@ -5541,15 +6341,27 @@
   },
   "detail": {
     "word": "Detail",
-    "lessonId": "ielts-foundation-reading"
+    "lessonId": "ielts-foundation-reading",
+    "hasArt": true,
+    "artPath": "B11/111_detail",
+    "batch": "B11",
+    "stt": 111
   },
   "determinism": {
     "word": "Determinism",
-    "lessonId": "adv-c2-philosophy"
+    "lessonId": "adv-c2-philosophy",
+    "hasArt": true,
+    "artPath": "B11/112_determinism",
+    "batch": "B11",
+    "stt": 112
   },
   "deterrent": {
     "word": "Deterrent",
-    "lessonId": "ielts-vocab-crime"
+    "lessonId": "ielts-vocab-crime",
+    "hasArt": true,
+    "artPath": "B11/113_deterrent",
+    "batch": "B11",
+    "stt": 113
   },
   "detour": {
     "word": "Detour",
@@ -5615,11 +6427,19 @@
   },
   "digital-literacy": {
     "word": "Digital literacy",
-    "lessonId": "ielts-vocab-education"
+    "lessonId": "ielts-vocab-education",
+    "hasArt": true,
+    "artPath": "B11/114_digital-literacy",
+    "batch": "B11",
+    "stt": 114
   },
   "digress": {
     "word": "Digress",
-    "lessonId": "adv-c1-listening"
+    "lessonId": "adv-c1-listening",
+    "hasArt": true,
+    "artPath": "B11/115_digress",
+    "batch": "B11",
+    "stt": 115
   },
   "dilemma": {
     "word": "Dilemma",
@@ -5664,7 +6484,11 @@
   },
   "diplomatic": {
     "word": "Diplomatic",
-    "lessonId": "adv-c1-register"
+    "lessonId": "adv-c1-register",
+    "hasArt": true,
+    "artPath": "B11/116_diplomatic",
+    "batch": "B11",
+    "stt": 116
   },
   "direction": {
     "word": "Direction",
@@ -5682,7 +6506,11 @@
   },
   "disagree": {
     "word": "Disagree",
-    "lessonId": "ielts-pre-vocab"
+    "lessonId": "ielts-pre-vocab",
+    "hasArt": true,
+    "artPath": "B11/117_disagree",
+    "batch": "B11",
+    "stt": 117
   },
   "disappointed": {
     "word": "Disappointed",
@@ -5704,11 +6532,19 @@
   },
   "discerning": {
     "word": "Discerning",
-    "lessonId": "adv-c2-debate"
+    "lessonId": "adv-c2-debate",
+    "hasArt": true,
+    "artPath": "B11/118_discerning",
+    "batch": "B11",
+    "stt": 118
   },
   "discipline": {
     "word": "Discipline",
-    "lessonId": "ielts-vocab-childhood"
+    "lessonId": "ielts-vocab-childhood",
+    "hasArt": true,
+    "artPath": "B11/119_discipline",
+    "batch": "B11",
+    "stt": 119
   },
   "discount": {
     "word": "Discount",
@@ -5716,7 +6552,11 @@
   },
   "discount-voucher": {
     "word": "Discount voucher",
-    "lessonId": "toeic-part7-triple-passages"
+    "lessonId": "toeic-part7-triple-passages",
+    "hasArt": true,
+    "artPath": "B11/120_discount-voucher",
+    "batch": "B11",
+    "stt": 120
   },
   "discourse": {
     "word": "Discourse",
@@ -5736,7 +6576,11 @@
   },
   "discrepancy": {
     "word": "Discrepancy",
-    "lessonId": "toeic-part7-double-passages"
+    "lessonId": "toeic-part7-double-passages",
+    "hasArt": true,
+    "artPath": "B11/121_discrepancy",
+    "batch": "B11",
+    "stt": 121
   },
   "discrimination": {
     "word": "Discrimination",
@@ -5753,31 +6597,59 @@
   },
   "disoriented": {
     "word": "Disoriented",
-    "lessonId": "ielts-read-sleep-memory"
+    "lessonId": "ielts-read-sleep-memory",
+    "hasArt": true,
+    "artPath": "B11/122_disoriented",
+    "batch": "B11",
+    "stt": 122
   },
   "display": {
     "word": "Display",
-    "lessonId": "toeic-listening-part12"
+    "lessonId": "toeic-listening-part12",
+    "hasArt": true,
+    "artPath": "B11/123_display",
+    "batch": "B11",
+    "stt": 123
   },
   "disproportionately": {
     "word": "Disproportionately",
-    "lessonId": "ielts-grammar-advanced"
+    "lessonId": "ielts-grammar-advanced",
+    "hasArt": true,
+    "artPath": "B11/124_disproportionately",
+    "batch": "B11",
+    "stt": 124
   },
   "dispute": {
     "word": "Dispute",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B11/125_dispute",
+    "batch": "B11",
+    "stt": 125
   },
   "disregard": {
     "word": "Disregard",
-    "lessonId": "toeic-part4-talks-advanced"
+    "lessonId": "toeic-part4-talks-advanced",
+    "hasArt": true,
+    "artPath": "B11/126_disregard",
+    "batch": "B11",
+    "stt": 126
   },
   "disruptive": {
     "word": "Disruptive",
-    "lessonId": "ielts-vocab-technology"
+    "lessonId": "ielts-vocab-technology",
+    "hasArt": true,
+    "artPath": "B11/127_disruptive",
+    "batch": "B11",
+    "stt": 127
   },
   "dissertation": {
     "word": "Dissertation",
-    "lessonId": "ielts-listening"
+    "lessonId": "ielts-listening",
+    "hasArt": true,
+    "artPath": "B11/128_dissertation",
+    "batch": "B11",
+    "stt": 128
   },
   "distance": {
     "word": "Distance",
@@ -5786,15 +6658,27 @@
   },
   "distance-learning": {
     "word": "Distance learning",
-    "lessonId": "ielts-vocab-education"
+    "lessonId": "ielts-vocab-education",
+    "hasArt": true,
+    "artPath": "B11/129_distance-learning",
+    "batch": "B11",
+    "stt": 129
   },
   "distill": {
     "word": "Distill",
-    "lessonId": "adv-c1-summarizing"
+    "lessonId": "adv-c1-summarizing",
+    "hasArt": true,
+    "artPath": "B11/130_distill",
+    "batch": "B11",
+    "stt": 130
   },
   "distinguish": {
     "word": "Distinguish",
-    "lessonId": "adv-c1-listening"
+    "lessonId": "adv-c1-listening",
+    "hasArt": true,
+    "artPath": "B11/131_distinguish",
+    "batch": "B11",
+    "stt": 131
   },
   "distractor": {
     "word": "Distractor",
@@ -5802,7 +6686,11 @@
   },
   "distribute": {
     "word": "Distribute",
-    "lessonId": "ielts-writing-task1-process"
+    "lessonId": "ielts-writing-task1-process",
+    "hasArt": true,
+    "artPath": "B11/132_distribute",
+    "batch": "B11",
+    "stt": 132
   },
   "district": {
     "word": "District",
@@ -5845,12 +6733,20 @@
   },
   "dividend": {
     "word": "Dividend",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B11/133_dividend",
+    "batch": "B11",
+    "stt": 133
   },
   "diving": {
     "word": "Diving",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/228_diving",
+    "batch": "B03",
+    "stt": 228
   },
   "divorced": {
     "word": "Divorced",
@@ -5909,7 +6805,11 @@
   },
   "donation": {
     "word": "Donation",
-    "lessonId": "toeic-vocab-csr"
+    "lessonId": "toeic-vocab-csr",
+    "hasArt": true,
+    "artPath": "B11/134_donation",
+    "batch": "B11",
+    "stt": 134
   },
   "dong": {
     "word": "Dong",
@@ -5919,7 +6819,11 @@
   "donkey": {
     "word": "Donkey",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/247_donkey",
+    "batch": "B04",
+    "stt": 247
   },
   "door": {
     "word": "Door",
@@ -5951,7 +6855,11 @@
   },
   "doping": {
     "word": "Doping",
-    "lessonId": "ielts-vocab-sports"
+    "lessonId": "ielts-vocab-sports",
+    "hasArt": true,
+    "artPath": "B11/135_doping",
+    "batch": "B11",
+    "stt": 135
   },
   "dormitory": {
     "word": "Dormitory",
@@ -5966,7 +6874,11 @@
   "dove": {
     "word": "Dove",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/181_dove",
+    "batch": "B04",
+    "stt": 181
   },
   "download": {
     "word": "Download",
@@ -6012,11 +6924,19 @@
   "dragonfly": {
     "word": "Dragonfly",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/189_dragonfly",
+    "batch": "B04",
+    "stt": 189
   },
   "dramatically": {
     "word": "Dramatically",
-    "lessonId": "ielts-writing"
+    "lessonId": "ielts-writing",
+    "hasArt": true,
+    "artPath": "B11/136_dramatically",
+    "batch": "B11",
+    "stt": 136
   },
   "draw": {
     "word": "Draw",
@@ -6115,11 +7035,19 @@
   },
   "drop-by": {
     "word": "Drop by",
-    "lessonId": "toeic-part3-conversations-advanced"
+    "lessonId": "toeic-part3-conversations-advanced",
+    "hasArt": true,
+    "artPath": "B11/137_drop-by",
+    "batch": "B11",
+    "stt": 137
   },
   "drought": {
     "word": "Drought",
     "lessonId": "environment",
+    "hasArt": true,
+    "artPath": "B04/269_drought",
+    "batch": "B04",
+    "stt": 269,
     "topic": "nature",
     "subtopic": "nature-weather"
   },
@@ -6139,7 +7067,11 @@
   },
   "dualism": {
     "word": "Dualism",
-    "lessonId": "adv-c2-philosophy"
+    "lessonId": "adv-c2-philosophy",
+    "hasArt": true,
+    "artPath": "B11/138_dualism",
+    "batch": "B11",
+    "stt": 138
   },
   "duck": {
     "word": "duck",
@@ -6153,11 +7085,19 @@
   },
   "due-date": {
     "word": "Due date",
-    "lessonId": "toeic-vocab-invoicing"
+    "lessonId": "toeic-vocab-invoicing",
+    "hasArt": true,
+    "artPath": "B11/139_due-date",
+    "batch": "B11",
+    "stt": 139
   },
   "due-to": {
     "word": "Due to",
-    "lessonId": "toeic-part5-prepositions"
+    "lessonId": "toeic-part5-prepositions",
+    "hasArt": true,
+    "artPath": "B11/140_due-to",
+    "batch": "B11",
+    "stt": 140
   },
   "duo": {
     "word": "Duo",
@@ -6166,7 +7106,11 @@
   },
   "duration": {
     "word": "Duration",
-    "lessonId": "toeic-listening-reading"
+    "lessonId": "toeic-listening-reading",
+    "hasArt": true,
+    "artPath": "B11/141_duration",
+    "batch": "B11",
+    "stt": 141
   },
   "durian": {
     "word": "Durian",
@@ -6210,7 +7154,11 @@
   },
   "e-commerce": {
     "word": "E-commerce",
-    "lessonId": "ielts-vocab-shopping"
+    "lessonId": "ielts-vocab-shopping",
+    "hasArt": true,
+    "artPath": "B11/142_e-commerce",
+    "batch": "B11",
+    "stt": 142
   },
   "each": {
     "word": "Each",
@@ -6244,7 +7192,11 @@
   "earth-day": {
     "word": "Earth Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/079_earth-day",
+    "batch": "B04",
+    "stt": 79
   },
   "earthquake": {
     "word": "Earthquake",
@@ -6253,7 +7205,11 @@
   },
   "ease": {
     "word": "Ease",
-    "lessonId": "ielts-read-rooftop-farms"
+    "lessonId": "ielts-read-rooftop-farms",
+    "hasArt": true,
+    "artPath": "B11/143_ease",
+    "batch": "B11",
+    "stt": 143
   },
   "east": {
     "word": "East",
@@ -6280,7 +7236,11 @@
   },
   "echo-chamber": {
     "word": "Echo chamber",
-    "lessonId": "ielts-vocab-media"
+    "lessonId": "ielts-vocab-media",
+    "hasArt": true,
+    "artPath": "B11/144_echo-chamber",
+    "batch": "B11",
+    "stt": 144
   },
   "eclipse": {
     "word": "Eclipse",
@@ -6303,7 +7263,11 @@
   },
   "education": {
     "word": "Education",
-    "lessonId": "ielts-pre-vocab"
+    "lessonId": "ielts-pre-vocab",
+    "hasArt": true,
+    "artPath": "B11/145_education",
+    "batch": "B11",
+    "stt": 145
   },
   "eel": {
     "word": "Eel",
@@ -6316,7 +7280,11 @@
   },
   "effect": {
     "word": "Effect",
-    "lessonId": "ielts-pre-grammar"
+    "lessonId": "ielts-pre-grammar",
+    "hasArt": true,
+    "artPath": "B11/146_effect",
+    "batch": "B11",
+    "stt": 146
   },
   "egg": {
     "word": "Egg",
@@ -6390,7 +7358,11 @@
   },
   "either-or": {
     "word": "Either ... or",
-    "lessonId": "toeic-part2-qa"
+    "lessonId": "toeic-part2-qa",
+    "hasArt": true,
+    "artPath": "B11/147_either-or",
+    "batch": "B11",
+    "stt": 147
   },
   "elaborate": {
     "word": "Elaborate",
@@ -6416,7 +7388,11 @@
   },
   "election": {
     "word": "Election",
-    "lessonId": "ielts-vocab-government"
+    "lessonId": "ielts-vocab-government",
+    "hasArt": true,
+    "artPath": "B11/148_election",
+    "batch": "B11",
+    "stt": 148
   },
   "electricity": {
     "word": "Electricity",
@@ -6464,15 +7440,27 @@
   "elf": {
     "word": "Elf",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/044_elf",
+    "batch": "B04",
+    "stt": 44
   },
   "eligibility": {
     "word": "Eligibility",
-    "lessonId": "toeic-part7-triple-passages"
+    "lessonId": "toeic-part7-triple-passages",
+    "hasArt": true,
+    "artPath": "B11/149_eligibility",
+    "batch": "B11",
+    "stt": 149
   },
   "eligible": {
     "word": "Eligible",
-    "lessonId": "toeic-listening-reading"
+    "lessonId": "toeic-listening-reading",
+    "hasArt": true,
+    "artPath": "B11/150_eligible",
+    "batch": "B11",
+    "stt": 150
   },
   "eliminate": {
     "word": "Eliminate",
@@ -6480,7 +7468,11 @@
   },
   "ellipsis": {
     "word": "Ellipsis",
-    "lessonId": "adv-c1-complex-grammar"
+    "lessonId": "adv-c1-complex-grammar",
+    "hasArt": true,
+    "artPath": "B11/151_ellipsis",
+    "batch": "B11",
+    "stt": 151
   },
   "elope": {
     "word": "Elope",
@@ -6489,11 +7481,19 @@
   },
   "eloquence": {
     "word": "Eloquence",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B11/152_eloquence",
+    "batch": "B11",
+    "stt": 152
   },
   "eloquent": {
     "word": "Eloquent",
-    "lessonId": "ielts-vocab-language"
+    "lessonId": "ielts-vocab-language",
+    "hasArt": true,
+    "artPath": "B11/153_eloquent",
+    "batch": "B11",
+    "stt": 153
   },
   "email": {
     "word": "Email",
@@ -6542,11 +7542,19 @@
   },
   "empire": {
     "word": "Empire",
-    "lessonId": "ielts-vocab-history"
+    "lessonId": "ielts-vocab-history",
+    "hasArt": true,
+    "artPath": "B11/154_empire",
+    "batch": "B11",
+    "stt": 154
   },
   "empirical": {
     "word": "Empirical",
-    "lessonId": "ielts-reading"
+    "lessonId": "ielts-reading",
+    "hasArt": true,
+    "artPath": "B11/155_empirical",
+    "batch": "B11",
+    "stt": 155
   },
   "employee": {
     "word": "Employee",
@@ -6558,7 +7566,11 @@
   },
   "encompass": {
     "word": "Encompass",
-    "lessonId": "ielts-reading-advanced"
+    "lessonId": "ielts-reading-advanced",
+    "hasArt": true,
+    "artPath": "B11/156_encompass",
+    "batch": "B11",
+    "stt": 156
   },
   "endangered": {
     "word": "Endangered",
@@ -6568,11 +7580,19 @@
   },
   "ending": {
     "word": "Ending",
-    "lessonId": "ielts-foundation-pronunciation"
+    "lessonId": "ielts-foundation-pronunciation",
+    "hasArt": true,
+    "artPath": "B11/157_ending",
+    "batch": "B11",
+    "stt": 157
   },
   "endorsement": {
     "word": "Endorsement",
-    "lessonId": "toeic-reading-part7"
+    "lessonId": "toeic-reading-part7",
+    "hasArt": true,
+    "artPath": "B11/158_endorsement",
+    "batch": "B11",
+    "stt": 158
   },
   "endurance": {
     "word": "Endurance",
@@ -6582,7 +7602,11 @@
   },
   "energy-consumption": {
     "word": "Energy consumption",
-    "lessonId": "ielts-vocab-energy"
+    "lessonId": "ielts-vocab-energy",
+    "hasArt": true,
+    "artPath": "B11/159_energy-consumption",
+    "batch": "B11",
+    "stt": 159
   },
   "energy-drink": {
     "word": "Energy drink",
@@ -6605,12 +7629,20 @@
   },
   "engaging": {
     "word": "Engaging",
-    "lessonId": "ielts-speaking-part2-cue"
+    "lessonId": "ielts-speaking-part2-cue",
+    "hasArt": true,
+    "artPath": "B11/160_engaging",
+    "batch": "B11",
+    "stt": 160
   },
   "engine": {
     "word": "Engine",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/038_engine",
+    "batch": "B03",
+    "stt": 38
   },
   "engineer": {
     "word": "Engineer",
@@ -6629,11 +7661,19 @@
   },
   "enjoy": {
     "word": "Enjoy",
-    "lessonId": "ielts-foundation-speaking"
+    "lessonId": "ielts-foundation-speaking",
+    "hasArt": true,
+    "artPath": "B11/161_enjoy",
+    "batch": "B11",
+    "stt": 161
   },
   "enjoy-v-ing": {
     "word": "Enjoy + V-ing",
-    "lessonId": "toeic-grammar-gerund-infinitive"
+    "lessonId": "toeic-grammar-gerund-infinitive",
+    "hasArt": true,
+    "artPath": "B11/162_enjoy-v-ing",
+    "batch": "B11",
+    "stt": 162
   },
   "enormous": {
     "word": "Enormous",
@@ -6646,15 +7686,27 @@
   },
   "enquiry": {
     "word": "Enquiry",
-    "lessonId": "ielts-listening"
+    "lessonId": "ielts-listening",
+    "hasArt": true,
+    "artPath": "B11/163_enquiry",
+    "batch": "B11",
+    "stt": 163
   },
   "enriched": {
     "word": "Enriched",
-    "lessonId": "ielts-read-rooftop-farms"
+    "lessonId": "ielts-read-rooftop-farms",
+    "hasArt": true,
+    "artPath": "B11/164_enriched",
+    "batch": "B11",
+    "stt": 164
   },
   "enrolment": {
     "word": "Enrolment",
-    "lessonId": "ielts-listening"
+    "lessonId": "ielts-listening",
+    "hasArt": true,
+    "artPath": "B11/165_enrolment",
+    "batch": "B11",
+    "stt": 165
   },
   "entrance": {
     "word": "Entrance",
@@ -6676,7 +7728,11 @@
   },
   "epistemology": {
     "word": "Epistemology",
-    "lessonId": "adv-c2-philosophy"
+    "lessonId": "adv-c2-philosophy",
+    "hasArt": true,
+    "artPath": "B11/166_epistemology",
+    "batch": "B11",
+    "stt": 166
   },
   "equal": {
     "word": "Equal",
@@ -6686,7 +7742,11 @@
   },
   "equality": {
     "word": "Equality",
-    "lessonId": "adv-c1-abstract-topics"
+    "lessonId": "adv-c1-abstract-topics",
+    "hasArt": true,
+    "artPath": "B11/167_equality",
+    "batch": "B11",
+    "stt": 167
   },
   "equals": {
     "word": "Equals",
@@ -6709,11 +7769,19 @@
   },
   "equivalent": {
     "word": "Equivalent",
-    "lessonId": "adv-c1-paraphrasing"
+    "lessonId": "adv-c1-paraphrasing",
+    "hasArt": true,
+    "artPath": "B11/168_equivalent",
+    "batch": "B11",
+    "stt": 168
   },
   "equivocate": {
     "word": "Equivocate",
-    "lessonId": "adv-c2-debate"
+    "lessonId": "adv-c2-debate",
+    "hasArt": true,
+    "artPath": "B11/169_equivocate",
+    "batch": "B11",
+    "stt": 169
   },
   "era": {
     "word": "Era",
@@ -6721,7 +7789,11 @@
   },
   "erosion": {
     "word": "Erosion",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B11/170_erosion",
+    "batch": "B11",
+    "stt": 170
   },
   "espresso": {
     "word": "Espresso",
@@ -6758,7 +7830,11 @@
   },
   "ethics": {
     "word": "Ethics",
-    "lessonId": "toeic-vocab-csr"
+    "lessonId": "toeic-vocab-csr",
+    "hasArt": true,
+    "artPath": "B11/171_ethics",
+    "batch": "B11",
+    "stt": 171
   },
   "ethiopia": {
     "word": "Ethiopia",
@@ -6767,15 +7843,27 @@
   },
   "ethos": {
     "word": "Ethos",
-    "lessonId": "adv-c2-rhetoric"
+    "lessonId": "adv-c2-rhetoric",
+    "hasArt": true,
+    "artPath": "B11/172_ethos",
+    "batch": "B11",
+    "stt": 172
   },
   "etiquette": {
     "word": "Etiquette",
-    "lessonId": "ielts-vocab-culture"
+    "lessonId": "ielts-vocab-culture",
+    "hasArt": true,
+    "artPath": "B11/173_etiquette",
+    "batch": "B11",
+    "stt": 173
   },
   "etymology": {
     "word": "Etymology",
-    "lessonId": "adv-c2-etymology"
+    "lessonId": "adv-c2-etymology",
+    "hasArt": true,
+    "artPath": "B11/174_etymology",
+    "batch": "B11",
+    "stt": 174
   },
   "euphemism": {
     "word": "Euphemism",
@@ -6802,11 +7890,19 @@
   },
   "evaluate": {
     "word": "Evaluate",
-    "lessonId": "ielts-academic-vocab"
+    "lessonId": "ielts-academic-vocab",
+    "hasArt": true,
+    "artPath": "B11/175_evaluate",
+    "batch": "B11",
+    "stt": 175
   },
   "evaluation": {
     "word": "Evaluation",
-    "lessonId": "toeic-vocab-performance-review"
+    "lessonId": "toeic-vocab-performance-review",
+    "hasArt": true,
+    "artPath": "B11/176_evaluation",
+    "batch": "B11",
+    "stt": 176
   },
   "eve": {
     "word": "Eve",
@@ -6833,12 +7929,20 @@
   },
   "evidence": {
     "word": "Evidence",
-    "lessonId": "ielts-pre-reading"
+    "lessonId": "ielts-pre-reading",
+    "hasArt": true,
+    "artPath": "B11/177_evidence",
+    "batch": "B11",
+    "stt": 177
   },
   "ex": {
     "word": "Ex",
     "topic": "love",
-    "subtopic": "love-relationships"
+    "subtopic": "love-relationships",
+    "hasArt": true,
+    "artPath": "B03/096_ex",
+    "batch": "B03",
+    "stt": 96
   },
   "exacerbate": {
     "word": "Exacerbate",
@@ -6850,11 +7954,19 @@
   },
   "example": {
     "word": "Example",
-    "lessonId": "ielts-foundation-writing"
+    "lessonId": "ielts-foundation-writing",
+    "hasArt": true,
+    "artPath": "B11/179_example",
+    "batch": "B11",
+    "stt": 179
   },
   "excerpt": {
     "word": "Excerpt",
-    "lessonId": "adv-c1-summarizing"
+    "lessonId": "adv-c1-summarizing",
+    "hasArt": true,
+    "artPath": "B11/180_excerpt",
+    "batch": "B11",
+    "stt": 180
   },
   "excessive": {
     "word": "Excessive",
@@ -6884,7 +7996,11 @@
   },
   "excursion": {
     "word": "Excursion",
-    "lessonId": "toeic-part4-talks-advanced"
+    "lessonId": "toeic-part4-talks-advanced",
+    "hasArt": true,
+    "artPath": "B11/181_excursion",
+    "batch": "B11",
+    "stt": 181
   },
   "excuse-me": {
     "word": "Excuse me",
@@ -6892,7 +8008,11 @@
   },
   "exempt": {
     "word": "Exempt",
-    "lessonId": "toeic-reading-part5"
+    "lessonId": "toeic-reading-part5",
+    "hasArt": true,
+    "artPath": "B11/182_exempt",
+    "batch": "B11",
+    "stt": 182
   },
   "exercise": {
     "word": "Exercise",
@@ -6908,11 +8028,19 @@
   },
   "existence": {
     "word": "Existence",
-    "lessonId": "adv-c2-philosophy"
+    "lessonId": "adv-c2-philosophy",
+    "hasArt": true,
+    "artPath": "B11/183_existence",
+    "batch": "B11",
+    "stt": 183
   },
   "expanded": {
     "word": "Expanded",
-    "lessonId": "ielts-writing-task1-maps"
+    "lessonId": "ielts-writing-task1-maps",
+    "hasArt": true,
+    "artPath": "B11/184_expanded",
+    "batch": "B11",
+    "stt": 184
   },
   "expect": {
     "word": "Expect",
@@ -6924,7 +8052,11 @@
   },
   "expenditure": {
     "word": "Expenditure",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B11/185_expenditure",
+    "batch": "B11",
+    "stt": 185
   },
   "expensive": {
     "word": "Expensive",
@@ -6944,7 +8076,11 @@
   },
   "explicitly": {
     "word": "Explicitly",
-    "lessonId": "ielts-grammar-advanced"
+    "lessonId": "ielts-grammar-advanced",
+    "hasArt": true,
+    "artPath": "B11/186_explicitly",
+    "batch": "B11",
+    "stt": 186
   },
   "express": {
     "word": "Express",
@@ -6953,7 +8089,11 @@
   "expressway": {
     "word": "Expressway",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/066_expressway",
+    "batch": "B03",
+    "stt": 66
   },
   "extended-family": {
     "word": "Extended family",
@@ -6961,11 +8101,19 @@
   },
   "extension": {
     "word": "Extension",
-    "lessonId": "toeic-vocab-telephoning"
+    "lessonId": "toeic-vocab-telephoning",
+    "hasArt": true,
+    "artPath": "B11/187_extension",
+    "batch": "B11",
+    "stt": 187
   },
   "extensive": {
     "word": "Extensive",
-    "lessonId": "ielts-speaking"
+    "lessonId": "ielts-speaking",
+    "hasArt": true,
+    "artPath": "B11/188_extensive",
+    "batch": "B11",
+    "stt": 188
   },
   "extinct": {
     "word": "Extinct",
@@ -6982,7 +8130,11 @@
   },
   "extrapolate": {
     "word": "Extrapolate",
-    "lessonId": "adv-c1-academic-vocab"
+    "lessonId": "adv-c1-academic-vocab",
+    "hasArt": true,
+    "artPath": "B11/189_extrapolate",
+    "batch": "B11",
+    "stt": 189
   },
   "eye": {
     "word": "Eye",
@@ -6996,7 +8148,11 @@
   },
   "eye-contact": {
     "word": "Eye contact",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B11/190_eye-contact",
+    "batch": "B11",
+    "stt": 190
   },
   "eyebrow": {
     "word": "Eyebrow",
@@ -7031,7 +8187,11 @@
   },
   "facilitate": {
     "word": "Facilitate",
-    "lessonId": "ielts-task2-essays"
+    "lessonId": "ielts-task2-essays",
+    "hasArt": true,
+    "artPath": "B11/191_facilitate",
+    "batch": "B11",
+    "stt": 191
   },
   "facilities": {
     "word": "Facilities",
@@ -7072,7 +8232,11 @@
   "falcon": {
     "word": "Falcon",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/172_falcon",
+    "batch": "B04",
+    "stt": 172
   },
   "fall": {
     "word": "Fall",
@@ -7082,11 +8246,19 @@
   },
   "fallacy": {
     "word": "Fallacy",
-    "lessonId": "adv-c1-critical-thinking"
+    "lessonId": "adv-c1-critical-thinking",
+    "hasArt": true,
+    "artPath": "B11/192_fallacy",
+    "batch": "B11",
+    "stt": 192
   },
   "false": {
     "word": "False",
-    "lessonId": "ielts-foundation-reading"
+    "lessonId": "ielts-foundation-reading",
+    "hasArt": true,
+    "artPath": "B11/193_false",
+    "batch": "B11",
+    "stt": 193
   },
   "familiar": {
     "word": "Familiar",
@@ -7113,7 +8285,11 @@
   "fan-club": {
     "word": "Fan club",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/291_fan-club",
+    "batch": "B03",
+    "stt": 291
   },
   "far": {
     "word": "Far",
@@ -7179,7 +8355,11 @@
   },
   "fatigue": {
     "word": "Fatigue",
-    "lessonId": "ielts-read-sleep-memory"
+    "lessonId": "ielts-read-sleep-memory",
+    "hasArt": true,
+    "artPath": "B11/195_fatigue",
+    "batch": "B11",
+    "stt": 195
   },
   "faucet": {
     "word": "Faucet",
@@ -7188,7 +8368,11 @@
   },
   "faustian-bargain": {
     "word": "Faustian bargain",
-    "lessonId": "adv-c2-cultural-refs"
+    "lessonId": "adv-c2-cultural-refs",
+    "hasArt": true,
+    "artPath": "B11/196_faustian-bargain",
+    "batch": "B11",
+    "stt": 196
   },
   "favourite": {
     "word": "Favourite",
@@ -7196,16 +8380,28 @@
   },
   "feasibility": {
     "word": "Feasibility",
-    "lessonId": "ielts-listening-advanced"
+    "lessonId": "ielts-listening-advanced",
+    "hasArt": true,
+    "artPath": "B11/197_feasibility",
+    "batch": "B11",
+    "stt": 197
   },
   "feasible": {
     "word": "Feasible",
-    "lessonId": "toeic-reading-part5"
+    "lessonId": "toeic-reading-part5",
+    "hasArt": true,
+    "artPath": "B11/198_feasible",
+    "batch": "B11",
+    "stt": 198
   },
   "feast": {
     "word": "Feast",
     "topic": "holidays",
-    "subtopic": "holidays-activities"
+    "subtopic": "holidays-activities",
+    "hasArt": true,
+    "artPath": "B04/030_feast",
+    "batch": "B04",
+    "stt": 30
   },
   "feedback": {
     "word": "Feedback",
@@ -7289,12 +8485,20 @@
   "fiance": {
     "word": "Fiancée",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/114_fiance",
+    "batch": "B03",
+    "stt": 114
   },
   "field": {
     "word": "Field",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/265_field",
+    "batch": "B03",
+    "stt": 265
   },
   "fieldwork": {
     "word": "Fieldwork",
@@ -7332,7 +8536,11 @@
   },
   "filing-cabinet": {
     "word": "Filing cabinet",
-    "lessonId": "toeic-vocab-office-equipment"
+    "lessonId": "toeic-vocab-office-equipment",
+    "hasArt": true,
+    "artPath": "B11/199_filing-cabinet",
+    "batch": "B11",
+    "stt": 199
   },
   "fill": {
     "word": "Fill",
@@ -7345,7 +8553,11 @@
   },
   "fill-in-for": {
     "word": "Fill in for",
-    "lessonId": "toeic-part3-conversations-advanced"
+    "lessonId": "toeic-part3-conversations-advanced",
+    "hasArt": true,
+    "artPath": "B11/200_fill-in-for",
+    "batch": "B11",
+    "stt": 200
   },
   "filler": {
     "word": "Filler",
@@ -7353,7 +8565,11 @@
   },
   "filter": {
     "word": "Filter",
-    "lessonId": "ielts-writing-task1-process"
+    "lessonId": "ielts-writing-task1-process",
+    "hasArt": true,
+    "artPath": "B11/201_filter",
+    "batch": "B11",
+    "stt": 201
   },
   "findings": {
     "word": "Findings",
@@ -7370,7 +8586,11 @@
   },
   "finish": {
     "word": "Finish",
-    "lessonId": "ielts-foundation-grammar"
+    "lessonId": "ielts-foundation-grammar",
+    "hasArt": true,
+    "artPath": "B11/202_finish",
+    "batch": "B11",
+    "stt": 202
   },
   "finish-line": {
     "word": "Finish line",
@@ -7453,7 +8673,11 @@
   },
   "fiscal-year": {
     "word": "Fiscal year",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B11/203_fiscal-year",
+    "batch": "B11",
+    "stt": 203
   },
   "fish": {
     "word": "fish",
@@ -7505,7 +8729,11 @@
   },
   "flagship": {
     "word": "Flagship",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B11/204_flagship",
+    "batch": "B11",
+    "stt": 204
   },
   "flamingo": {
     "word": "Flamingo",
@@ -7564,6 +8792,10 @@
   "flood": {
     "word": "Flood",
     "lessonId": "environment",
+    "hasArt": true,
+    "artPath": "B04/268_flood",
+    "batch": "B04",
+    "stt": 268,
     "topic": "nature",
     "subtopic": "nature-weather"
   },
@@ -7581,6 +8813,10 @@
   "flower": {
     "word": "Flower",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B03/156_flower",
+    "batch": "B03",
+    "stt": 156,
     "topic": "love",
     "subtopic": "love-more"
   },
@@ -7595,7 +8831,11 @@
   },
   "fluctuate": {
     "word": "Fluctuate",
-    "lessonId": "ielts-writing"
+    "lessonId": "ielts-writing",
+    "hasArt": true,
+    "artPath": "B11/205_fluctuate",
+    "batch": "B11",
+    "stt": 205
   },
   "fluency": {
     "word": "Fluency",
@@ -7661,7 +8901,11 @@
   },
   "folklore": {
     "word": "Folklore",
-    "lessonId": "ielts-vocab-culture"
+    "lessonId": "ielts-vocab-culture",
+    "hasArt": true,
+    "artPath": "B11/206_folklore",
+    "batch": "B11",
+    "stt": 206
   },
   "follow-up": {
     "word": "Follow up",
@@ -7669,7 +8913,11 @@
   },
   "followed-by": {
     "word": "Followed by",
-    "lessonId": "ielts-pre-task1-bar"
+    "lessonId": "ielts-pre-task1-bar",
+    "hasArt": true,
+    "artPath": "B11/207_followed-by",
+    "batch": "B11",
+    "stt": 207
   },
   "follower": {
     "word": "Follower",
@@ -7677,7 +8925,11 @@
   },
   "food-for-thought": {
     "word": "Food for thought",
-    "lessonId": "ielts-speaking-advanced"
+    "lessonId": "ielts-speaking-advanced",
+    "hasArt": true,
+    "artPath": "B11/208_food-for-thought",
+    "batch": "B11",
+    "stt": 208
   },
   "fool": {
     "word": "Fool",
@@ -7696,7 +8948,11 @@
   "football": {
     "word": "Football",
     "topic": "sports",
-    "subtopic": "sports-types"
+    "subtopic": "sports-types",
+    "hasArt": true,
+    "artPath": "B03/184_football",
+    "batch": "B03",
+    "stt": 184
   },
   "for": {
     "word": "For",
@@ -7704,7 +8960,11 @@
   },
   "for-example": {
     "word": "For example",
-    "lessonId": "ielts-pre-writing"
+    "lessonId": "ielts-pre-writing",
+    "hasArt": true,
+    "artPath": "B11/209_for-example",
+    "batch": "B11",
+    "stt": 209
   },
   "for-instance": {
     "word": "For instance",
@@ -7716,11 +8976,19 @@
   },
   "for-two-years": {
     "word": "For two years",
-    "lessonId": "toeic-part5-tenses"
+    "lessonId": "toeic-part5-tenses",
+    "hasArt": true,
+    "artPath": "B11/210_for-two-years",
+    "batch": "B11",
+    "stt": 210
   },
   "forecast": {
     "word": "Forecast",
-    "lessonId": "toeic-vocab-business-news"
+    "lessonId": "toeic-vocab-business-news",
+    "hasArt": true,
+    "artPath": "B11/211_forecast",
+    "batch": "B11",
+    "stt": 211
   },
   "foreground": {
     "word": "Foreground",
@@ -7746,11 +9014,19 @@
   },
   "foreman": {
     "word": "Foreman",
-    "lessonId": "toeic-vocab-manufacturing"
+    "lessonId": "toeic-vocab-manufacturing",
+    "hasArt": true,
+    "artPath": "B11/212_foreman",
+    "batch": "B11",
+    "stt": 212
   },
   "forest": {
     "word": "Forest",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/276_forest",
+    "batch": "B04",
+    "stt": 276,
     "topic": "nature",
     "subtopic": "nature-landscape"
   },
@@ -7770,11 +9046,19 @@
   },
   "formal": {
     "word": "Formal",
-    "lessonId": "adv-c1-register"
+    "lessonId": "adv-c1-register",
+    "hasArt": true,
+    "artPath": "B11/213_formal",
+    "batch": "B11",
+    "stt": 213
   },
   "formal-register": {
     "word": "Formal register",
-    "lessonId": "ielts-grammar-passive"
+    "lessonId": "ielts-grammar-passive",
+    "hasArt": true,
+    "artPath": "B11/214_formal-register",
+    "batch": "B11",
+    "stt": 214
   },
   "formative-years": {
     "word": "Formative years",
@@ -7802,7 +9086,11 @@
   },
   "forward": {
     "word": "Forward",
-    "lessonId": "toeic-elementary-emails"
+    "lessonId": "toeic-elementary-emails",
+    "hasArt": true,
+    "artPath": "B11/215_forward",
+    "batch": "B11",
+    "stt": 215
   },
   "fossil-fuel": {
     "word": "Fossil fuel",
@@ -7810,12 +9098,20 @@
   },
   "foster": {
     "word": "Foster",
-    "lessonId": "ielts-vocab-family"
+    "lessonId": "ielts-vocab-family",
+    "hasArt": true,
+    "artPath": "B11/216_foster",
+    "batch": "B11",
+    "stt": 216
   },
   "foul": {
     "word": "Foul",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/285_foul",
+    "batch": "B03",
+    "stt": 285
   },
   "fountain": {
     "word": "Fountain",
@@ -7865,7 +9161,11 @@
   },
   "fraud": {
     "word": "Fraud",
-    "lessonId": "ielts-vocab-crime"
+    "lessonId": "ielts-vocab-crime",
+    "hasArt": true,
+    "artPath": "B11/217_fraud",
+    "batch": "B11",
+    "stt": 217
   },
   "freckles": {
     "word": "Freckles",
@@ -7894,7 +9194,11 @@
   },
   "freelance": {
     "word": "Freelance",
-    "lessonId": "ielts-vocab-employment"
+    "lessonId": "ielts-vocab-employment",
+    "hasArt": true,
+    "artPath": "B11/218_freelance",
+    "batch": "B11",
+    "stt": 218
   },
   "freeway": {
     "word": "Freeway",
@@ -7962,7 +9266,11 @@
   },
   "fringe-benefit": {
     "word": "Fringe benefit",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B11/219_fringe-benefit",
+    "batch": "B11",
+    "stt": 219
   },
   "frog": {
     "word": "frog",
@@ -7976,11 +9284,19 @@
   },
   "front-desk": {
     "word": "Front desk",
-    "lessonId": "toeic-vocab-hotel"
+    "lessonId": "toeic-vocab-hotel",
+    "hasArt": true,
+    "artPath": "B11/220_front-desk",
+    "batch": "B11",
+    "stt": 220
   },
   "fronting": {
     "word": "Fronting",
-    "lessonId": "adv-c2-mastery-grammar"
+    "lessonId": "adv-c2-mastery-grammar",
+    "hasArt": true,
+    "artPath": "B11/221_fronting",
+    "batch": "B11",
+    "stt": 221
   },
   "frozen": {
     "word": "Frozen",
@@ -8075,7 +9391,11 @@
   "gala": {
     "word": "Gala",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/134_gala",
+    "batch": "B04",
+    "stt": 134
   },
   "galaxy": {
     "word": "Galaxy",
@@ -8099,7 +9419,11 @@
   "game": {
     "word": "Game",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/281_game",
+    "batch": "B03",
+    "stt": 281
   },
   "garage": {
     "word": "Garage",
@@ -8127,7 +9451,11 @@
   "garland": {
     "word": "Garland",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/110_garland",
+    "batch": "B04",
+    "stt": 110
   },
   "garlic": {
     "word": "Garlic",
@@ -8150,7 +9478,11 @@
   "gas-station": {
     "word": "Gas station",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/037_gas-station",
+    "batch": "B03",
+    "stt": 37
   },
   "gate": {
     "word": "Gate",
@@ -8165,7 +9497,11 @@
   "gathering": {
     "word": "Gathering",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/090_gathering",
+    "batch": "B04",
+    "stt": 90
   },
   "gazelle": {
     "word": "Gazelle",
@@ -8178,7 +9514,11 @@
   },
   "gdp-gross-domestic-product": {
     "word": "GDP (Gross Domestic Product)",
-    "lessonId": "ielts-vocab-economy"
+    "lessonId": "ielts-vocab-economy",
+    "hasArt": true,
+    "artPath": "B11/222_gdp-gross-domestic-product",
+    "batch": "B11",
+    "stt": 222
   },
   "gear": {
     "word": "Gear",
@@ -8192,15 +9532,27 @@
   "gecko": {
     "word": "Gecko",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/230_gecko",
+    "batch": "B04",
+    "stt": 230
   },
   "generalize": {
     "word": "Generalize",
-    "lessonId": "ielts-speaking-part3-discussion"
+    "lessonId": "ielts-speaking-part3-discussion",
+    "hasArt": true,
+    "artPath": "B11/223_generalize",
+    "batch": "B11",
+    "stt": 223
   },
   "generation-gap": {
     "word": "Generation gap",
-    "lessonId": "ielts-vocab-family"
+    "lessonId": "ielts-vocab-family",
+    "hasArt": true,
+    "artPath": "B11/224_generation-gap",
+    "batch": "B11",
+    "stt": 224
   },
   "generous": {
     "word": "Generous",
@@ -8209,25 +9561,45 @@
   },
   "genome": {
     "word": "Genome",
-    "lessonId": "ielts-vocab-science"
+    "lessonId": "ielts-vocab-science",
+    "hasArt": true,
+    "artPath": "B11/225_genome",
+    "batch": "B11",
+    "stt": 225
   },
   "genre": {
     "word": "Genre",
-    "lessonId": "ielts-vocab-art"
+    "lessonId": "ielts-vocab-art",
+    "hasArt": true,
+    "artPath": "B11/226_genre",
+    "batch": "B11",
+    "stt": 226
   },
   "gentle": {
     "word": "Gentle",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/152_gentle",
+    "batch": "B03",
+    "stt": 152
   },
   "gentleman": {
     "word": "Gentleman",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/172_gentleman",
+    "batch": "B03",
+    "stt": 172
   },
   "gentrification": {
     "word": "Gentrification",
-    "lessonId": "ielts-vocab-urbanization"
+    "lessonId": "ielts-vocab-urbanization",
+    "hasArt": true,
+    "artPath": "B11/227_gentrification",
+    "batch": "B11",
+    "stt": 227
   },
   "geography": {
     "word": "Geography",
@@ -8245,15 +9617,27 @@
   },
   "gerund-phrase": {
     "word": "Gerund phrase",
-    "lessonId": "adv-c1-complex-grammar"
+    "lessonId": "adv-c1-complex-grammar",
+    "hasArt": true,
+    "artPath": "B11/228_gerund-phrase",
+    "batch": "B11",
+    "stt": 228
   },
   "gesture": {
     "word": "Gesture",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B11/229_gesture",
+    "batch": "B11",
+    "stt": 229
   },
   "get-back-to": {
     "word": "Get back to",
-    "lessonId": "toeic-part3-conversations-advanced"
+    "lessonId": "toeic-part3-conversations-advanced",
+    "hasArt": true,
+    "artPath": "B11/230_get-back-to",
+    "batch": "B11",
+    "stt": 230
   },
   "get-dressed": {
     "word": "Get dressed",
@@ -8274,7 +9658,11 @@
   "get-together": {
     "word": "Get-together",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/091_get-together",
+    "batch": "B04",
+    "stt": 91
   },
   "ghana": {
     "word": "Ghana",
@@ -8284,7 +9672,11 @@
   "ghost": {
     "word": "Ghost",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/049_ghost",
+    "batch": "B04",
+    "stt": 49
   },
   "gift": {
     "word": "Gift",
@@ -8404,7 +9796,11 @@
   },
   "glitch": {
     "word": "Glitch",
-    "lessonId": "toeic-vocab-technology"
+    "lessonId": "toeic-vocab-technology",
+    "hasArt": true,
+    "artPath": "B11/231_glitch",
+    "batch": "B11",
+    "stt": 231
   },
   "globalization": {
     "word": "Globalization",
@@ -8413,11 +9809,19 @@
   "glove": {
     "word": "Glove",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/274_glove",
+    "batch": "B03",
+    "stt": 274
   },
   "gmo": {
     "word": "GMO",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B11/232_gmo",
+    "batch": "B11",
+    "stt": 232
   },
   "go-straight": {
     "word": "Go straight",
@@ -8430,6 +9834,10 @@
   "goal": {
     "word": "Goal",
     "lessonId": "toeic-vocab-performance-review",
+    "hasArt": true,
+    "artPath": "B03/269_goal",
+    "batch": "B03",
+    "stt": 269,
     "topic": "sports",
     "subtopic": "sports-more"
   },
@@ -8445,12 +9853,20 @@
   "goldfish": {
     "word": "Goldfish",
     "topic": "animals",
-    "subtopic": "animals-pets"
+    "subtopic": "animals-pets",
+    "hasArt": true,
+    "artPath": "B04/137_goldfish",
+    "batch": "B04",
+    "stt": 137
   },
   "golf": {
     "word": "Golf",
     "topic": "sports",
-    "subtopic": "sports-types"
+    "subtopic": "sports-types",
+    "hasArt": true,
+    "artPath": "B03/194_golf",
+    "batch": "B03",
+    "stt": 194
   },
   "good-friday": {
     "word": "Good Friday",
@@ -8468,12 +9884,20 @@
   "goose": {
     "word": "Goose",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/217_goose",
+    "batch": "B04",
+    "stt": 217
   },
   "gorilla": {
     "word": "Gorilla",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/162_gorilla",
+    "batch": "B04",
+    "stt": 162
   },
   "government": {
     "word": "Government",
@@ -8483,7 +9907,11 @@
   "gps": {
     "word": "GPS",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/060_gps",
+    "batch": "B03",
+    "stt": 60
   },
   "gradual": {
     "word": "Gradual",
@@ -8491,7 +9919,11 @@
   },
   "gradually": {
     "word": "Gradually",
-    "lessonId": "ielts-speaking"
+    "lessonId": "ielts-speaking",
+    "hasArt": true,
+    "artPath": "B11/233_gradually",
+    "batch": "B11",
+    "stt": 233
   },
   "graduation": {
     "word": "Graduation",
@@ -8546,7 +9978,11 @@
   "grass": {
     "word": "Grass",
     "topic": "nature",
-    "subtopic": "nature-plants"
+    "subtopic": "nature-plants",
+    "hasArt": true,
+    "artPath": "B04/287_grass",
+    "batch": "B04",
+    "stt": 287
   },
   "grasshopper": {
     "word": "Grasshopper",
@@ -8623,7 +10059,11 @@
   "greeting": {
     "word": "Greeting",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/104_greeting",
+    "batch": "B04",
+    "stt": 104
   },
   "gridlock": {
     "word": "Gridlock",
@@ -8673,7 +10113,11 @@
   "guest": {
     "word": "Guest",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/130_guest",
+    "batch": "B04",
+    "stt": 130
   },
   "guide": {
     "word": "Guide",
@@ -8785,7 +10229,11 @@
   "hamster": {
     "word": "Hamster",
     "topic": "animals",
-    "subtopic": "animals-pets"
+    "subtopic": "animals-pets",
+    "hasArt": true,
+    "artPath": "B04/136_hamster",
+    "batch": "B04",
+    "stt": 136
   },
   "hand": {
     "word": "Hand",
@@ -8799,15 +10247,27 @@
   },
   "hand-out": {
     "word": "Hand out",
-    "lessonId": "toeic-part1-photos"
+    "lessonId": "toeic-part1-photos",
+    "hasArt": true,
+    "artPath": "B11/234_hand-out",
+    "batch": "B11",
+    "stt": 234
   },
   "handout": {
     "word": "Handout",
-    "lessonId": "toeic-vocab-meetings"
+    "lessonId": "toeic-vocab-meetings",
+    "hasArt": true,
+    "artPath": "B11/235_handout",
+    "batch": "B11",
+    "stt": 235
   },
   "hands-on": {
     "word": "Hands-on",
-    "lessonId": "toeic-vocab-training"
+    "lessonId": "toeic-vocab-training",
+    "hasArt": true,
+    "artPath": "B11/236_hands-on",
+    "batch": "B11",
+    "stt": 236
   },
   "handsome": {
     "word": "Handsome",
@@ -8886,7 +10346,11 @@
   "hawk": {
     "word": "Hawk",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/171_hawk",
+    "batch": "B04",
+    "stt": 171
   },
   "he": {
     "word": "He",
@@ -8925,7 +10389,11 @@
   },
   "headset": {
     "word": "Headset",
-    "lessonId": "toeic-vocab-office-equipment"
+    "lessonId": "toeic-vocab-office-equipment",
+    "hasArt": true,
+    "artPath": "B11/237_headset",
+    "batch": "B11",
+    "stt": 237
   },
   "health": {
     "word": "Health",
@@ -8962,7 +10430,11 @@
   "heartfelt": {
     "word": "Heartfelt",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/183_heartfelt",
+    "batch": "B03",
+    "stt": 183
   },
   "heater": {
     "word": "Heater",
@@ -8979,20 +10451,36 @@
   },
   "hedge": {
     "word": "Hedge",
-    "lessonId": "adv-c1-writing-essays"
+    "lessonId": "adv-c1-writing-essays",
+    "hasArt": true,
+    "artPath": "B11/238_hedge",
+    "batch": "B11",
+    "stt": 238
   },
   "hedge-word": {
     "word": "Hedge word",
-    "lessonId": "adv-c2-fluency"
+    "lessonId": "adv-c2-fluency",
+    "hasArt": true,
+    "artPath": "B11/239_hedge-word",
+    "batch": "B11",
+    "stt": 239
   },
   "hedgehog": {
     "word": "Hedgehog",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/169_hedgehog",
+    "batch": "B04",
+    "stt": 169
   },
   "hedging": {
     "word": "Hedging",
-    "lessonId": "adv-c1-complex-grammar"
+    "lessonId": "adv-c1-complex-grammar",
+    "hasArt": true,
+    "artPath": "B11/240_hedging",
+    "batch": "B11",
+    "stt": 240
   },
   "height": {
     "word": "Height",
@@ -9024,7 +10512,11 @@
   "helmet": {
     "word": "Helmet",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/045_helmet",
+    "batch": "B03",
+    "stt": 45
   },
   "help": {
     "word": "Help",
@@ -9041,7 +10533,11 @@
   },
   "henceforth": {
     "word": "Henceforth",
-    "lessonId": "ielts-grammar-advanced"
+    "lessonId": "ielts-grammar-advanced",
+    "hasArt": true,
+    "artPath": "B11/241_henceforth",
+    "batch": "B11",
+    "stt": 241
   },
   "her": {
     "word": "Her",
@@ -9112,7 +10608,11 @@
   },
   "high-rise": {
     "word": "High-rise",
-    "lessonId": "ielts-vocab-architecture"
+    "lessonId": "ielts-vocab-architecture",
+    "hasArt": true,
+    "artPath": "B11/242_high-rise",
+    "batch": "B11",
+    "stt": 242
   },
   "high-school": {
     "word": "High school",
@@ -9134,11 +10634,19 @@
   },
   "highest": {
     "word": "Highest",
-    "lessonId": "ielts-pre-task1-bar"
+    "lessonId": "ielts-pre-task1-bar",
+    "hasArt": true,
+    "artPath": "B11/243_highest",
+    "batch": "B11",
+    "stt": 243
   },
   "highlight": {
     "word": "Highlight",
-    "lessonId": "adv-c1-presentations"
+    "lessonId": "adv-c1-presentations",
+    "hasArt": true,
+    "artPath": "B11/244_highlight",
+    "batch": "B11",
+    "stt": 244
   },
   "highly-recommended": {
     "word": "Highly recommended",
@@ -9146,7 +10654,11 @@
   },
   "highly-unlikely": {
     "word": "Highly unlikely",
-    "lessonId": "adv-c1-collocations"
+    "lessonId": "adv-c1-collocations",
+    "hasArt": true,
+    "artPath": "B11/245_highly-unlikely",
+    "batch": "B11",
+    "stt": 245
   },
   "highway": {
     "word": "Highway",
@@ -9170,7 +10682,11 @@
   "hill": {
     "word": "Hill",
     "topic": "nature",
-    "subtopic": "nature-landscape"
+    "subtopic": "nature-landscape",
+    "hasArt": true,
+    "artPath": "B04/283_hill",
+    "batch": "B04",
+    "stt": 283
   },
   "him": {
     "word": "Him",
@@ -9197,7 +10713,11 @@
   "hippo": {
     "word": "Hippo",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/211_hippo",
+    "batch": "B04",
+    "stt": 211
   },
   "his": {
     "word": "His",
@@ -9219,11 +10739,19 @@
   },
   "hit-the-nail-on-the-head": {
     "word": "Hit the nail on the head",
-    "lessonId": "adv-c2-idioms"
+    "lessonId": "adv-c2-idioms",
+    "hasArt": true,
+    "artPath": "B11/246_hit-the-nail-on-the-head",
+    "batch": "B11",
+    "stt": 246
   },
   "hobby": {
     "word": "Hobby",
-    "lessonId": "ielts-foundation-vocab"
+    "lessonId": "ielts-foundation-vocab",
+    "hasArt": true,
+    "artPath": "B11/247_hobby",
+    "batch": "B11",
+    "stt": 247
   },
   "hockey": {
     "word": "Hockey",
@@ -9237,11 +10765,19 @@
   "hold-hands": {
     "word": "Hold hands",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/119_hold-hands",
+    "batch": "B03",
+    "stt": 119
   },
   "hold-the-line": {
     "word": "Hold the line",
-    "lessonId": "toeic-vocab-telephoning"
+    "lessonId": "toeic-vocab-telephoning",
+    "hasArt": true,
+    "artPath": "B11/248_hold-the-line",
+    "batch": "B11",
+    "stt": 248
   },
   "holiday": {
     "word": "Holiday",
@@ -9262,7 +10798,11 @@
   },
   "homogenization": {
     "word": "Homogenization",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B11/249_homogenization",
+    "batch": "B11",
+    "stt": 249
   },
   "honest": {
     "word": "Honest",
@@ -9299,7 +10839,11 @@
   "hope": {
     "word": "Hope",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/113_hope",
+    "batch": "B03",
+    "stt": 113
   },
   "hopeful": {
     "word": "Hopeful",
@@ -9313,7 +10857,11 @@
   "horn": {
     "word": "Horn",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/078_horn",
+    "batch": "B03",
+    "stt": 78
   },
   "horse": {
     "word": "horse",
@@ -9334,7 +10882,11 @@
   "host": {
     "word": "Host",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/129_host",
+    "batch": "B04",
+    "stt": 129
   },
   "hostel": {
     "word": "Hostel",
@@ -9372,7 +10924,11 @@
   },
   "hotline": {
     "word": "Hotline",
-    "lessonId": "toeic-vocab-customer-service"
+    "lessonId": "toeic-vocab-customer-service",
+    "hasArt": true,
+    "artPath": "B11/250_hotline",
+    "batch": "B11",
+    "stt": 250
   },
   "house": {
     "word": "House",
@@ -9450,7 +11006,11 @@
   "humid": {
     "word": "Humid",
     "topic": "nature",
-    "subtopic": "nature-weather"
+    "subtopic": "nature-weather",
+    "hasArt": true,
+    "artPath": "B04/271_humid",
+    "batch": "B04",
+    "stt": 271
   },
   "hummingbird": {
     "word": "Hummingbird",
@@ -9498,20 +11058,36 @@
   },
   "hydroelectric": {
     "word": "Hydroelectric",
-    "lessonId": "ielts-vocab-energy"
+    "lessonId": "ielts-vocab-energy",
+    "hasArt": true,
+    "artPath": "B11/251_hydroelectric",
+    "batch": "B11",
+    "stt": 251
   },
   "hymn": {
     "word": "Hymn",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/107_hymn",
+    "batch": "B04",
+    "stt": 107
   },
   "hyperbole": {
     "word": "Hyperbole",
-    "lessonId": "adv-c2-literary"
+    "lessonId": "adv-c2-literary",
+    "hasArt": true,
+    "artPath": "B11/252_hyperbole",
+    "batch": "B11",
+    "stt": 252
   },
   "hypotaxis": {
     "word": "Hypotaxis",
-    "lessonId": "adv-c2-mastery-grammar"
+    "lessonId": "adv-c2-mastery-grammar",
+    "hasArt": true,
+    "artPath": "B11/253_hypotaxis",
+    "batch": "B11",
+    "stt": 253
   },
   "hypothesis": {
     "word": "Hypothesis",
@@ -9523,7 +11099,11 @@
   },
   "hypothetical": {
     "word": "Hypothetical",
-    "lessonId": "ielts-grammar-conditionals"
+    "lessonId": "ielts-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B11/254_hypothetical",
+    "batch": "B11",
+    "stt": 254
   },
   "i": {
     "word": "I",
@@ -9609,15 +11189,27 @@
   },
   "idealistic": {
     "word": "Idealistic",
-    "lessonId": "adv-c1-abstract-topics"
+    "lessonId": "adv-c1-abstract-topics",
+    "hasArt": true,
+    "artPath": "B11/255_idealistic",
+    "batch": "B11",
+    "stt": 255
   },
   "ideology": {
     "word": "Ideology",
-    "lessonId": "adv-c1-abstract-topics"
+    "lessonId": "adv-c1-abstract-topics",
+    "hasArt": true,
+    "artPath": "B11/256_ideology",
+    "batch": "B11",
+    "stt": 256
   },
   "idiomatic": {
     "word": "Idiomatic",
-    "lessonId": "adv-c1-register"
+    "lessonId": "adv-c1-register",
+    "hasArt": true,
+    "artPath": "B11/257_idiomatic",
+    "batch": "B11",
+    "stt": 257
   },
   "iguana": {
     "word": "Iguana",
@@ -9630,7 +11222,11 @@
   },
   "illustrate": {
     "word": "Illustrate",
-    "lessonId": "ielts-pre-writing"
+    "lessonId": "ielts-pre-writing",
+    "hasArt": true,
+    "artPath": "B11/258_illustrate",
+    "batch": "B11",
+    "stt": 258
   },
   "im-fine-thanks": {
     "word": "I'm fine, thanks",
@@ -9646,7 +11242,11 @@
   },
   "immersion": {
     "word": "Immersion",
-    "lessonId": "ielts-vocab-language"
+    "lessonId": "ielts-vocab-language",
+    "hasArt": true,
+    "artPath": "B11/259_immersion",
+    "batch": "B11",
+    "stt": 259
   },
   "immigrant": {
     "word": "Immigrant",
@@ -9659,19 +11259,35 @@
   },
   "immune-system": {
     "word": "Immune system",
-    "lessonId": "ielts-vocab-health"
+    "lessonId": "ielts-vocab-health",
+    "hasArt": true,
+    "artPath": "B11/260_immune-system",
+    "batch": "B11",
+    "stt": 260
   },
   "impact-factor": {
     "word": "Impact factor",
-    "lessonId": "adv-c2-academic-publishing"
+    "lessonId": "adv-c2-academic-publishing",
+    "hasArt": true,
+    "artPath": "B11/261_impact-factor",
+    "batch": "B11",
+    "stt": 261
   },
   "implement": {
     "word": "Implement",
-    "lessonId": "ielts-task2-essays"
+    "lessonId": "ielts-task2-essays",
+    "hasArt": true,
+    "artPath": "B11/262_implement",
+    "batch": "B11",
+    "stt": 262
   },
   "implemented": {
     "word": "Implemented",
-    "lessonId": "ielts-grammar-passive"
+    "lessonId": "ielts-grammar-passive",
+    "hasArt": true,
+    "artPath": "B11/263_implemented",
+    "batch": "B11",
+    "stt": 263
   },
   "implication": {
     "word": "Implication",
@@ -9679,11 +11295,19 @@
   },
   "imply": {
     "word": "Imply",
-    "lessonId": "toeic-grammar-conditionals"
+    "lessonId": "toeic-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B11/264_imply",
+    "batch": "B11",
+    "stt": 264
   },
   "imposed": {
     "word": "Imposed",
-    "lessonId": "ielts-grammar-passive"
+    "lessonId": "ielts-grammar-passive",
+    "hasArt": true,
+    "artPath": "B11/265_imposed",
+    "batch": "B11",
+    "stt": 265
   },
   "impressive": {
     "word": "Impressive",
@@ -9695,11 +11319,19 @@
   },
   "improvise": {
     "word": "Improvise",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B11/266_improvise",
+    "batch": "B11",
+    "stt": 266
   },
   "impulse-buying": {
     "word": "Impulse buying",
-    "lessonId": "ielts-vocab-shopping"
+    "lessonId": "ielts-vocab-shopping",
+    "hasArt": true,
+    "artPath": "B11/267_impulse-buying",
+    "batch": "B11",
+    "stt": 267
   },
   "in": {
     "word": "In",
@@ -9715,7 +11347,11 @@
   },
   "in-charge-of": {
     "word": "In charge of",
-    "lessonId": "toeic-part5-prepositions"
+    "lessonId": "toeic-part5-prepositions",
+    "hasArt": true,
+    "artPath": "B11/268_in-charge-of",
+    "batch": "B11",
+    "stt": 268
   },
   "in-conclusion": {
     "word": "In conclusion",
@@ -9739,7 +11375,11 @@
   },
   "in-terms-of": {
     "word": "In terms of",
-    "lessonId": "ielts-grammar-advanced"
+    "lessonId": "ielts-grammar-advanced",
+    "hasArt": true,
+    "artPath": "B11/269_in-terms-of",
+    "batch": "B11",
+    "stt": 269
   },
   "in-the-long-run": {
     "word": "In the long run",
@@ -9751,7 +11391,11 @@
   },
   "in-the-vicinity-of": {
     "word": "In the vicinity of",
-    "lessonId": "ielts-writing-task1-maps"
+    "lessonId": "ielts-writing-task1-maps",
+    "hasArt": true,
+    "artPath": "B11/270_in-the-vicinity-of",
+    "batch": "B11",
+    "stt": 270
   },
   "in-time": {
     "word": "In time",
@@ -9768,19 +11412,35 @@
   },
   "inclusion": {
     "word": "Inclusion",
-    "lessonId": "toeic-vocab-csr"
+    "lessonId": "toeic-vocab-csr",
+    "hasArt": true,
+    "artPath": "B11/271_inclusion",
+    "batch": "B11",
+    "stt": 271
   },
   "income-disparity": {
     "word": "Income disparity",
-    "lessonId": "ielts-vocab-economy"
+    "lessonId": "ielts-vocab-economy",
+    "hasArt": true,
+    "artPath": "B11/272_income-disparity",
+    "batch": "B11",
+    "stt": 272
   },
   "increase": {
     "word": "Increase",
-    "lessonId": "ielts-pre-vocab"
+    "lessonId": "ielts-pre-vocab",
+    "hasArt": true,
+    "artPath": "B11/273_increase",
+    "batch": "B11",
+    "stt": 273
   },
   "incur": {
     "word": "Incur",
-    "lessonId": "toeic-reading-part6"
+    "lessonId": "toeic-reading-part6",
+    "hasArt": true,
+    "artPath": "B11/274_incur",
+    "batch": "B11",
+    "stt": 274
   },
   "independence-day": {
     "word": "Independence Day",
@@ -9799,7 +11459,11 @@
   },
   "indicate": {
     "word": "Indicate",
-    "lessonId": "ielts-academic-vocab"
+    "lessonId": "ielts-academic-vocab",
+    "hasArt": true,
+    "artPath": "B11/275_indicate",
+    "batch": "B11",
+    "stt": 275
   },
   "indigenous": {
     "word": "Indigenous",
@@ -9811,7 +11475,11 @@
   },
   "indirect-question": {
     "word": "Indirect question",
-    "lessonId": "toeic-part2-qa"
+    "lessonId": "toeic-part2-qa",
+    "hasArt": true,
+    "artPath": "B11/276_indirect-question",
+    "batch": "B11",
+    "stt": 276
   },
   "indo-european": {
     "word": "Indo-European",
@@ -9832,7 +11500,11 @@
   },
   "inevitable": {
     "word": "Inevitable",
-    "lessonId": "ielts-grammar-conditionals"
+    "lessonId": "ielts-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B11/277_inevitable",
+    "batch": "B11",
+    "stt": 277
   },
   "inevitably": {
     "word": "Inevitably",
@@ -9849,23 +11521,43 @@
   },
   "inflation": {
     "word": "Inflation",
-    "lessonId": "ielts-vocab-economy"
+    "lessonId": "ielts-vocab-economy",
+    "hasArt": true,
+    "artPath": "B11/278_inflation",
+    "batch": "B11",
+    "stt": 278
   },
   "inflection": {
     "word": "Inflection",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B11/279_inflection",
+    "batch": "B11",
+    "stt": 279
   },
   "influence": {
     "word": "Influence",
-    "lessonId": "ielts-speaking"
+    "lessonId": "ielts-speaking",
+    "hasArt": true,
+    "artPath": "B11/280_influence",
+    "batch": "B11",
+    "stt": 280
   },
   "influencer": {
     "word": "Influencer",
-    "lessonId": "ielts-vocab-media"
+    "lessonId": "ielts-vocab-media",
+    "hasArt": true,
+    "artPath": "B11/281_influencer",
+    "batch": "B11",
+    "stt": 281
   },
   "informal": {
     "word": "Informal",
-    "lessonId": "ielts-read-rooftop-farms"
+    "lessonId": "ielts-read-rooftop-farms",
+    "hasArt": true,
+    "artPath": "B11/282_informal",
+    "batch": "B11",
+    "stt": 282
   },
   "infrastructure": {
     "word": "Infrastructure",
@@ -9873,7 +11565,11 @@
   },
   "inherent": {
     "word": "Inherent",
-    "lessonId": "ielts-reading"
+    "lessonId": "ielts-reading",
+    "hasArt": true,
+    "artPath": "B11/283_inherent",
+    "batch": "B11",
+    "stt": 283
   },
   "inherently": {
     "word": "Inherently",
@@ -9885,7 +11581,11 @@
   },
   "initiative": {
     "word": "Initiative",
-    "lessonId": "toeic-vocab-csr"
+    "lessonId": "toeic-vocab-csr",
+    "hasArt": true,
+    "artPath": "B11/284_initiative",
+    "batch": "B11",
+    "stt": 284
   },
   "inn": {
     "word": "Inn",
@@ -9902,7 +11602,11 @@
   },
   "innovative": {
     "word": "Innovative",
-    "lessonId": "ielts-vocab-art"
+    "lessonId": "ielts-vocab-art",
+    "hasArt": true,
+    "artPath": "B11/285_innovative",
+    "batch": "B11",
+    "stt": 285
   },
   "inquire": {
     "word": "Inquire",
@@ -9910,11 +11614,19 @@
   },
   "inquiry": {
     "word": "Inquiry",
-    "lessonId": "toeic-vocab-emails-business"
+    "lessonId": "toeic-vocab-emails-business",
+    "hasArt": true,
+    "artPath": "B11/286_inquiry",
+    "batch": "B11",
+    "stt": 286
   },
   "insert": {
     "word": "Insert",
-    "lessonId": "toeic-part6-text-completion-advanced"
+    "lessonId": "toeic-part6-text-completion-advanced",
+    "hasArt": true,
+    "artPath": "B11/287_insert",
+    "batch": "B11",
+    "stt": 287
   },
   "inside": {
     "word": "Inside",
@@ -9922,15 +11634,27 @@
   },
   "inspect": {
     "word": "Inspect",
-    "lessonId": "toeic-part1-photos"
+    "lessonId": "toeic-part1-photos",
+    "hasArt": true,
+    "artPath": "B11/288_inspect",
+    "batch": "B11",
+    "stt": 288
   },
   "inspiration": {
     "word": "Inspiration",
-    "lessonId": "ielts-vocab-art"
+    "lessonId": "ielts-vocab-art",
+    "hasArt": true,
+    "artPath": "B11/289_inspiration",
+    "batch": "B11",
+    "stt": 289
   },
   "instead-of": {
     "word": "Instead of",
-    "lessonId": "toeic-part5-prepositions"
+    "lessonId": "toeic-part5-prepositions",
+    "hasArt": true,
+    "artPath": "B11/290_instead-of",
+    "batch": "B11",
+    "stt": 290
   },
   "instructions": {
     "word": "Instructions",
@@ -9938,7 +11662,11 @@
   },
   "insulate": {
     "word": "Insulate",
-    "lessonId": "ielts-read-rooftop-farms"
+    "lessonId": "ielts-read-rooftop-farms",
+    "hasArt": true,
+    "artPath": "B11/291_insulate",
+    "batch": "B11",
+    "stt": 291
   },
   "insurance": {
     "word": "Insurance",
@@ -9948,7 +11676,11 @@
   },
   "integrate": {
     "word": "Integrate",
-    "lessonId": "ielts-read-sleep-memory"
+    "lessonId": "ielts-read-sleep-memory",
+    "hasArt": true,
+    "artPath": "B11/292_integrate",
+    "batch": "B11",
+    "stt": 292
   },
   "interact": {
     "word": "Interact",
@@ -9960,11 +11692,19 @@
   },
   "interdependent": {
     "word": "Interdependent",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B11/293_interdependent",
+    "batch": "B11",
+    "stt": 293
   },
   "interest-rate": {
     "word": "Interest rate",
-    "lessonId": "toeic-vocab-banking"
+    "lessonId": "toeic-vocab-banking",
+    "hasArt": true,
+    "artPath": "B11/294_interest-rate",
+    "batch": "B11",
+    "stt": 294
   },
   "internet": {
     "word": "Internet",
@@ -10003,11 +11743,19 @@
   },
   "intrinsic": {
     "word": "Intrinsic",
-    "lessonId": "ielts-reading-advanced"
+    "lessonId": "ielts-reading-advanced",
+    "hasArt": true,
+    "artPath": "B11/295_intrinsic",
+    "batch": "B11",
+    "stt": 295
   },
   "introduction": {
     "word": "Introduction",
-    "lessonId": "ielts-pre-writing"
+    "lessonId": "ielts-pre-writing",
+    "hasArt": true,
+    "artPath": "B11/296_introduction",
+    "batch": "B11",
+    "stt": 296
   },
   "invention": {
     "word": "Invention",
@@ -10015,7 +11763,11 @@
   },
   "inventory": {
     "word": "Inventory",
-    "lessonId": "toeic-vocab-retail"
+    "lessonId": "toeic-vocab-retail",
+    "hasArt": true,
+    "artPath": "B11/297_inventory",
+    "batch": "B11",
+    "stt": 297
   },
   "inversion": {
     "word": "Inversion",
@@ -10029,11 +11781,19 @@
   },
   "invoice": {
     "word": "Invoice",
-    "lessonId": "toeic-elementary-convo"
+    "lessonId": "toeic-elementary-convo",
+    "hasArt": true,
+    "artPath": "B11/299_invoice",
+    "batch": "B11",
+    "stt": 299
   },
   "ipo": {
     "word": "IPO",
-    "lessonId": "toeic-vocab-business-news"
+    "lessonId": "toeic-vocab-business-news",
+    "hasArt": true,
+    "artPath": "B11/300_ipo",
+    "batch": "B11",
+    "stt": 300
   },
   "iran": {
     "word": "Iran",
@@ -10091,6 +11851,10 @@
   "island": {
     "word": "Island",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/278_island",
+    "batch": "B04",
+    "stt": 278,
     "topic": "nature",
     "subtopic": "nature-landscape"
   },
@@ -10187,7 +11951,11 @@
   "javelin": {
     "word": "Javelin",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/246_javelin",
+    "batch": "B03",
+    "stt": 246
   },
   "jealous": {
     "word": "Jealous",
@@ -10198,7 +11966,11 @@
   "jealousy": {
     "word": "Jealousy",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/139_jealousy",
+    "batch": "B03",
+    "stt": 139
   },
   "jeans": {
     "word": "Jeans",
@@ -10216,7 +11988,11 @@
   "jersey": {
     "word": "Jersey",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/276_jersey",
+    "batch": "B03",
+    "stt": 276
   },
   "jet": {
     "word": "Jet",
@@ -10247,7 +12023,11 @@
   "jogging": {
     "word": "Jogging",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/232_jogging",
+    "batch": "B03",
+    "stt": 232
   },
   "jordan": {
     "word": "Jordan",
@@ -10271,7 +12051,11 @@
   "jubilee": {
     "word": "Jubilee",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/099_jubilee",
+    "batch": "B04",
+    "stt": 99
   },
   "judo": {
     "word": "Judo",
@@ -10308,7 +12092,11 @@
   "jungle": {
     "word": "Jungle",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B04/295_jungle",
+    "batch": "B04",
+    "stt": 295
   },
   "junk-food": {
     "word": "Junk food",
@@ -10340,7 +12128,11 @@
   },
   "juxtapose": {
     "word": "Juxtapose",
-    "lessonId": "adv-c2-literary"
+    "lessonId": "adv-c2-literary",
+    "hasArt": true,
+    "artPath": "B12/010_juxtapose",
+    "batch": "B12",
+    "stt": 10
   },
   "kangaroo": {
     "word": "Kangaroo",
@@ -10354,7 +12146,11 @@
   "karate": {
     "word": "Karate",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/221_karate",
+    "batch": "B03",
+    "stt": 221
   },
   "kayak": {
     "word": "Kayak",
@@ -10461,7 +12257,11 @@
   "kindness": {
     "word": "Kindness",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/151_kindness",
+    "batch": "B03",
+    "stt": 151
   },
   "king": {
     "word": "King",
@@ -10551,7 +12351,11 @@
   "koala": {
     "word": "Koala",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/166_koala",
+    "batch": "B04",
+    "stt": 166
   },
   "korea": {
     "word": "Korea",
@@ -10605,7 +12409,11 @@
   "ladybug": {
     "word": "Ladybug",
     "topic": "animals",
-    "subtopic": "animals-sea"
+    "subtopic": "animals-sea",
+    "hasArt": true,
+    "artPath": "B04/159_ladybug",
+    "batch": "B04",
+    "stt": 159
   },
   "lager": {
     "word": "Lager",
@@ -10615,7 +12423,11 @@
   "lake": {
     "word": "Lake",
     "topic": "nature",
-    "subtopic": "nature-landscape"
+    "subtopic": "nature-landscape",
+    "hasArt": true,
+    "artPath": "B04/275_lake",
+    "batch": "B04",
+    "stt": 275
   },
   "lamb": {
     "word": "Lamb",
@@ -10677,6 +12489,10 @@
   "lantern": {
     "word": "Lantern",
     "lessonId": "culture",
+    "hasArt": true,
+    "artPath": "B04/063_lantern",
+    "batch": "B04",
+    "stt": 63,
     "topic": "holidays",
     "subtopic": "holidays-more"
   },
@@ -10848,7 +12664,11 @@
   "leech": {
     "word": "Leech",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/227_leech",
+    "batch": "B04",
+    "stt": 227
   },
   "leftover": {
     "word": "Leftover",
@@ -11207,12 +13027,20 @@
   "lizard": {
     "word": "Lizard",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/184_lizard",
+    "batch": "B04",
+    "stt": 184
   },
   "llama": {
     "word": "Llama",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/245_llama",
+    "batch": "B04",
+    "stt": 245
   },
   "loading-dock": {
     "word": "Loading dock",
@@ -11407,13 +13235,21 @@
   "loyalty": {
     "word": "Loyalty",
     "lessonId": "toeic-vocab-customer-service",
+    "hasArt": true,
+    "artPath": "B03/110_loyalty",
+    "batch": "B03",
+    "stt": 110,
     "topic": "love",
     "subtopic": "love-more"
   },
   "lucky-money": {
     "word": "Lucky money",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/065_lucky-money",
+    "batch": "B04",
+    "stt": 65
   },
   "lucrative": {
     "word": "Lucrative",
@@ -11571,7 +13407,11 @@
   "manatee": {
     "word": "Manatee",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/244_manatee",
+    "batch": "B04",
+    "stt": 244
   },
   "mandatory": {
     "word": "Mandatory",
@@ -11607,7 +13447,11 @@
   "mantis": {
     "word": "Mantis",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/225_mantis",
+    "batch": "B04",
+    "stt": 225
   },
   "manuscript": {
     "word": "Manuscript",
@@ -11684,7 +13528,11 @@
   "married": {
     "word": "Married",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/143_married",
+    "batch": "B03",
+    "stt": 143
   },
   "marsh": {
     "word": "Marsh",
@@ -11703,7 +13551,11 @@
   "mascot": {
     "word": "Mascot",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/292_mascot",
+    "batch": "B03",
+    "stt": 292
   },
   "mask": {
     "word": "Mask",
@@ -11823,7 +13675,11 @@
   "medal": {
     "word": "Medal",
     "topic": "sports",
-    "subtopic": "sports-actions"
+    "subtopic": "sports-actions",
+    "hasArt": true,
+    "artPath": "B03/207_medal",
+    "batch": "B03",
+    "stt": 207
   },
   "median": {
     "word": "Median",
@@ -11856,7 +13712,11 @@
   },
   "memo": {
     "word": "Memo",
-    "lessonId": "toeic-business-comm"
+    "lessonId": "toeic-business-comm",
+    "hasArt": true,
+    "artPath": "B12/053_memo",
+    "batch": "B12",
+    "stt": 53
   },
   "memorable": {
     "word": "Memorable",
@@ -12157,7 +14017,11 @@
   "miss": {
     "word": "Miss",
     "topic": "love",
-    "subtopic": "love-feelings"
+    "subtopic": "love-feelings",
+    "hasArt": true,
+    "artPath": "B03/087_miss",
+    "batch": "B03",
+    "stt": 87
   },
   "miss-the-point": {
     "word": "Miss the point",
@@ -12314,7 +14178,11 @@
   "moon-cake": {
     "word": "Moon cake",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/062_moon-cake",
+    "batch": "B04",
+    "stt": 62
   },
   "moonlight": {
     "word": "Moonlight",
@@ -12328,7 +14196,11 @@
   "moose": {
     "word": "Moose",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/167_moose",
+    "batch": "B04",
+    "stt": 167
   },
   "mop": {
     "word": "Mop",
@@ -12386,7 +14258,11 @@
   "mosquito": {
     "word": "Mosquito",
     "topic": "animals",
-    "subtopic": "animals-sea"
+    "subtopic": "animals-sea",
+    "hasArt": true,
+    "artPath": "B04/158_mosquito",
+    "batch": "B04",
+    "stt": 158
   },
   "moss": {
     "word": "Moss",
@@ -12419,7 +14295,11 @@
   "mothers-day": {
     "word": "Mother's Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/068_mothers-day",
+    "batch": "B04",
+    "stt": 68
   },
   "motif": {
     "word": "Motif",
@@ -12441,6 +14321,10 @@
   "mountain": {
     "word": "Mountain",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/272_mountain",
+    "batch": "B04",
+    "stt": 272,
     "topic": "nature",
     "subtopic": "nature-landscape"
   },
@@ -12806,12 +14690,20 @@
   "new-years-day": {
     "word": "New Year's Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/113_new-years-day",
+    "batch": "B04",
+    "stt": 113
   },
   "new-years-eve": {
     "word": "New Year's Eve",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/112_new-years-eve",
+    "batch": "B04",
+    "stt": 112
   },
   "new-zealand": {
     "word": "New Zealand",
@@ -13173,6 +15065,10 @@
   "ocean": {
     "word": "Ocean",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/274_ocean",
+    "batch": "B04",
+    "stt": 274,
     "topic": "nature",
     "subtopic": "nature-landscape"
   },
@@ -13188,7 +15084,11 @@
   "octopus": {
     "word": "Octopus",
     "topic": "animals",
-    "subtopic": "animals-sea"
+    "subtopic": "animals-sea",
+    "hasArt": true,
+    "artPath": "B04/151_octopus",
+    "batch": "B04",
+    "stt": 151
   },
   "odd": {
     "word": "Odd",
@@ -13277,7 +15177,11 @@
   "olympics": {
     "word": "Olympics",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/290_olympics",
+    "batch": "B03",
+    "stt": 290
   },
   "on": {
     "word": "On",
@@ -13553,7 +15457,11 @@
   "otter": {
     "word": "Otter",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/205_otter",
+    "batch": "B04",
+    "stt": 205
   },
   "ottoman": {
     "word": "Ottoman",
@@ -13615,7 +15523,11 @@
   },
   "outsourcing": {
     "word": "Outsourcing",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B12/109_outsourcing",
+    "batch": "B12",
+    "stt": 109
   },
   "outstanding": {
     "word": "Outstanding",
@@ -13792,7 +15704,11 @@
   "palm-sunday": {
     "word": "Palm Sunday",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/116_palm-sunday",
+    "batch": "B04",
+    "stt": 116
   },
   "palm-tree": {
     "word": "Palm tree",
@@ -13806,7 +15722,11 @@
   "panda": {
     "word": "Panda",
     "topic": "animals",
-    "subtopic": "animals-wild"
+    "subtopic": "animals-wild",
+    "hasArt": true,
+    "artPath": "B04/146_panda",
+    "batch": "B04",
+    "stt": 146
   },
   "pandoras-box": {
     "word": "Pandora's box",
@@ -13828,6 +15748,10 @@
   "parade": {
     "word": "Parade",
     "lessonId": "culture",
+    "hasArt": true,
+    "artPath": "B04/028_parade",
+    "batch": "B04",
+    "stt": 28,
     "topic": "holidays",
     "subtopic": "holidays-activities"
   },
@@ -13841,7 +15765,11 @@
   },
   "paradox": {
     "word": "Paradox",
-    "lessonId": "adv-c1-abstract-topics"
+    "lessonId": "adv-c1-abstract-topics",
+    "hasArt": true,
+    "artPath": "B12/119_paradox",
+    "batch": "B12",
+    "stt": 119
   },
   "paragraph": {
     "word": "Paragraph",
@@ -13923,7 +15851,11 @@
   "parrot": {
     "word": "Parrot",
     "topic": "animals",
-    "subtopic": "animals-pets"
+    "subtopic": "animals-pets",
+    "hasArt": true,
+    "artPath": "B04/138_parrot",
+    "batch": "B04",
+    "stt": 138
   },
   "part-time": {
     "word": "Part-time",
@@ -14115,7 +16047,11 @@
   "peacock": {
     "word": "Peacock",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/173_peacock",
+    "batch": "B04",
+    "stt": 173
   },
   "peak": {
     "word": "Peak",
@@ -14134,6 +16070,10 @@
   "pedestrian": {
     "word": "Pedestrian",
     "lessonId": "ielts-vocab-transport",
+    "hasArt": true,
+    "artPath": "B03/062_pedestrian",
+    "batch": "B03",
+    "stt": 62,
     "topic": "transportation",
     "subtopic": "transportation-more"
   },
@@ -14157,7 +16097,11 @@
   "peephole": {
     "word": "Peephole",
     "topic": "house",
-    "subtopic": "house-more"
+    "subtopic": "house-more",
+    "hasArt": true,
+    "artPath": "B02/248_peephole",
+    "batch": "B02",
+    "stt": 248
   },
   "peer-pressure": {
     "word": "Peer pressure",
@@ -14191,7 +16135,11 @@
   "penguin": {
     "word": "Penguin",
     "topic": "animals",
-    "subtopic": "animals-wild"
+    "subtopic": "animals-wild",
+    "hasArt": true,
+    "artPath": "B04/149_penguin",
+    "batch": "B04",
+    "stt": 149
   },
   "peninsula": {
     "word": "Peninsula",
@@ -14226,7 +16174,11 @@
   },
   "per-diem": {
     "word": "Per diem",
-    "lessonId": "toeic-vocab-business-travel"
+    "lessonId": "toeic-vocab-business-travel",
+    "hasArt": true,
+    "artPath": "B12/138_per-diem",
+    "batch": "B12",
+    "stt": 138
   },
   "percent": {
     "word": "Percent",
@@ -14337,7 +16289,11 @@
   "petrol": {
     "word": "Petrol",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/036_petrol",
+    "batch": "B03",
+    "stt": 36
   },
   "pharmacy": {
     "word": "Pharmacy",
@@ -14407,7 +16363,11 @@
   "picture": {
     "word": "Picture",
     "topic": "house",
-    "subtopic": "house-more"
+    "subtopic": "house-more",
+    "hasArt": true,
+    "artPath": "B02/223_picture",
+    "batch": "B02",
+    "stt": 223
   },
   "piece-of-cake": {
     "word": "Piece of cake",
@@ -14431,7 +16391,11 @@
   "pigeon": {
     "word": "Pigeon",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/180_pigeon",
+    "batch": "B04",
+    "stt": 180
   },
   "piglet": {
     "word": "Piglet",
@@ -14463,6 +16427,10 @@
   "pilot": {
     "word": "Pilot",
     "lessonId": "jobs",
+    "hasArt": true,
+    "artPath": "B03/047_pilot",
+    "batch": "B03",
+    "stt": 47,
     "topic": "transportation",
     "subtopic": "transportation-more"
   },
@@ -14592,7 +16560,11 @@
   "plant": {
     "word": "Plant",
     "topic": "house",
-    "subtopic": "house-more"
+    "subtopic": "house-more",
+    "hasArt": true,
+    "artPath": "B02/225_plant",
+    "batch": "B02",
+    "stt": 225
   },
   "plastic": {
     "word": "Plastic",
@@ -14620,6 +16592,10 @@
   "platform": {
     "word": "Platform",
     "lessonId": "media",
+    "hasArt": true,
+    "artPath": "B03/025_platform",
+    "batch": "B03",
+    "stt": 25,
     "topic": "transportation",
     "subtopic": "transportation-more"
   },
@@ -14717,7 +16693,11 @@
   "poem": {
     "word": "Poem",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/133_poem",
+    "batch": "B03",
+    "stt": 133
   },
   "poignant": {
     "word": "Poignant",
@@ -14749,7 +16729,11 @@
   "polar-bear": {
     "word": "Polar bear",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/164_polar-bear",
+    "batch": "B04",
+    "stt": 164
   },
   "pole-vault": {
     "word": "Pole vault",
@@ -14771,7 +16755,11 @@
   "police-car": {
     "word": "Police car",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/004_police-car",
+    "batch": "B03",
+    "stt": 4
   },
   "police-station": {
     "word": "Police station",
@@ -14842,7 +16830,11 @@
   "pool": {
     "word": "Pool",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/219_pool",
+    "batch": "B03",
+    "stt": 219
   },
   "porch": {
     "word": "Porch",
@@ -14935,7 +16927,11 @@
   "potluck": {
     "word": "Potluck",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/133_potluck",
+    "batch": "B04",
+    "stt": 133
   },
   "pound": {
     "word": "Pound",
@@ -14982,7 +16978,11 @@
   "prayer": {
     "word": "Prayer",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/106_prayer",
+    "batch": "B04",
+    "stt": 106
   },
   "precisely": {
     "word": "Precisely",
@@ -15197,7 +17197,11 @@
   },
   "probation": {
     "word": "Probation",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B12/170_probation",
+    "batch": "B12",
+    "stt": 170
   },
   "processed-food": {
     "word": "Processed food",
@@ -15230,7 +17234,11 @@
   "professional": {
     "word": "Professional",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/287_professional",
+    "batch": "B03",
+    "stt": 287
   },
   "professor": {
     "word": "Professor",
@@ -15416,7 +17424,11 @@
   "puma": {
     "word": "Puma",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/257_puma",
+    "batch": "B04",
+    "stt": 257
   },
   "pumpkin": {
     "word": "Pumpkin",
@@ -15489,7 +17501,11 @@
   "python": {
     "word": "Python",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/234_python",
+    "batch": "B04",
+    "stt": 234
   },
   "qa-session": {
     "word": "Q&A session",
@@ -15677,6 +17693,10 @@
   "rainy": {
     "word": "Rainy",
     "lessonId": "weather",
+    "hasArt": true,
+    "artPath": "B04/259_rainy",
+    "batch": "B04",
+    "stt": 259,
     "topic": "nature",
     "subtopic": "nature-weather"
   },
@@ -15691,7 +17711,11 @@
   "ramadan": {
     "word": "Ramadan",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/057_ramadan",
+    "batch": "B04",
+    "stt": 57
   },
   "ramifications": {
     "word": "Ramifications",
@@ -15899,12 +17923,20 @@
   "reconcile": {
     "word": "Reconcile",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/182_reconcile",
+    "batch": "B03",
+    "stt": 182
   },
   "record": {
     "word": "Record",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/289_record",
+    "batch": "B03",
+    "stt": 289
   },
   "record-n": {
     "word": "Record (n)",
@@ -16008,7 +18040,11 @@
   "referee": {
     "word": "Referee",
     "topic": "sports",
-    "subtopic": "sports-actions"
+    "subtopic": "sports-actions",
+    "hasArt": true,
+    "artPath": "B03/209_referee",
+    "batch": "B03",
+    "stt": 209
   },
   "reference": {
     "word": "Reference",
@@ -16339,7 +18375,11 @@
   "repair": {
     "word": "Repair",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/073_repair",
+    "batch": "B03",
+    "stt": 73
   },
   "repeat": {
     "word": "Repeat",
@@ -16602,7 +18642,11 @@
   "rhinoceros": {
     "word": "Rhinoceros",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/210_rhinoceros",
+    "batch": "B04",
+    "stt": 210
   },
   "rhythm": {
     "word": "Rhythm",
@@ -16660,7 +18704,11 @@
   "rink": {
     "word": "Rink",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/268_rink",
+    "batch": "B03",
+    "stt": 268
   },
   "ripe": {
     "word": "Ripe",
@@ -16754,7 +18802,11 @@
   "rocket": {
     "word": "Rocket",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/011_rocket",
+    "batch": "B03",
+    "stt": 11
   },
   "rocking-chair": {
     "word": "Rocking chair",
@@ -16785,7 +18837,11 @@
   "romance": {
     "word": "Romance",
     "topic": "love",
-    "subtopic": "love-feelings"
+    "subtopic": "love-feelings",
+    "hasArt": true,
+    "artPath": "B03/086_romance",
+    "batch": "B03",
+    "stt": 86
   },
   "romania": {
     "word": "Romania",
@@ -16819,11 +18875,19 @@
   "rooster": {
     "word": "Rooster",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/196_rooster",
+    "batch": "B04",
+    "stt": 196
   },
   "root": {
     "word": "Root",
     "lessonId": "adv-c2-etymology",
+    "hasArt": true,
+    "artPath": "B04/289_root",
+    "batch": "B04",
+    "stt": 289,
     "topic": "nature",
     "subtopic": "nature-plants"
   },
@@ -16859,7 +18923,11 @@
   "route": {
     "word": "Route",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/031_route",
+    "batch": "B03",
+    "stt": 31
   },
   "routine": {
     "word": "Routine",
@@ -16895,12 +18963,20 @@
   "rug": {
     "word": "Rug",
     "topic": "house",
-    "subtopic": "house-more"
+    "subtopic": "house-more",
+    "hasArt": true,
+    "artPath": "B02/201_rug",
+    "batch": "B02",
+    "stt": 201
   },
   "rugby": {
     "word": "Rugby",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/215_rugby",
+    "batch": "B03",
+    "stt": 215
   },
   "ruins": {
     "word": "Ruins",
@@ -16948,7 +19024,11 @@
   "running": {
     "word": "Running",
     "topic": "sports",
-    "subtopic": "sports-types"
+    "subtopic": "sports-types",
+    "hasArt": true,
+    "artPath": "B03/188_running",
+    "batch": "B03",
+    "stt": 188
   },
   "runoff": {
     "word": "Runoff",
@@ -16993,7 +19073,11 @@
   "sacrifice": {
     "word": "Sacrifice",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/138_sacrifice",
+    "batch": "B03",
+    "stt": 138
   },
   "sad": {
     "word": "Sad",
@@ -17007,7 +19091,11 @@
   },
   "safety-gear": {
     "word": "Safety gear",
-    "lessonId": "toeic-vocab-manufacturing"
+    "lessonId": "toeic-vocab-manufacturing",
+    "hasArt": true,
+    "artPath": "B12/256_safety-gear",
+    "batch": "B12",
+    "stt": 256
   },
   "sail": {
     "word": "Sail",
@@ -17048,7 +19136,11 @@
   "salamander": {
     "word": "Salamander",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/229_salamander",
+    "batch": "B04",
+    "stt": 229
   },
   "salary": {
     "word": "Salary",
@@ -17129,7 +19221,11 @@
   "santa-claus": {
     "word": "Santa Claus",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/041_santa-claus",
+    "batch": "B04",
+    "stt": 41
   },
   "sapling": {
     "word": "Sapling",
@@ -17299,7 +19395,11 @@
   "scorpion": {
     "word": "Scorpion",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/223_scorpion",
+    "batch": "B04",
+    "stt": 223
   },
   "scotland": {
     "word": "Scotland",
@@ -17326,7 +19426,11 @@
   "seahorse": {
     "word": "Seahorse",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/182_seahorse",
+    "batch": "B04",
+    "stt": 182
   },
   "seal": {
     "word": "Seal",
@@ -17344,11 +19448,19 @@
   "season": {
     "word": "Season",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/103_season",
+    "batch": "B04",
+    "stt": 103
   },
   "seat": {
     "word": "Seat",
     "lessonId": "pronunciation-vowels",
+    "hasArt": true,
+    "artPath": "B03/043_seat",
+    "batch": "B03",
+    "stt": 43,
     "topic": "transportation",
     "subtopic": "transportation-more"
   },
@@ -17626,6 +19738,10 @@
   "sheep": {
     "word": "Sheep",
     "lessonId": "pronunciation-vowels",
+    "hasArt": true,
+    "artPath": "B04/139_sheep",
+    "batch": "B04",
+    "stt": 139,
     "topic": "animals",
     "subtopic": "animals-pets"
   },
@@ -17708,7 +19824,11 @@
   "shooting": {
     "word": "Shooting",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/227_shooting",
+    "batch": "B03",
+    "stt": 227
   },
   "shop": {
     "word": "Shop",
@@ -17724,7 +19844,11 @@
   "shore": {
     "word": "Shore",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B04/300_shore",
+    "batch": "B04",
+    "stt": 300
   },
   "short": {
     "word": "short",
@@ -17861,7 +19985,11 @@
   "signal": {
     "word": "Signal",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/032_signal",
+    "batch": "B03",
+    "stt": 32
   },
   "significant": {
     "word": "Significant",
@@ -17873,7 +20001,11 @@
   },
   "silent": {
     "word": "Silent",
-    "lessonId": "ielts-foundation-pronunciation"
+    "lessonId": "ielts-foundation-pronunciation",
+    "hasArt": true,
+    "artPath": "B12/280_silent",
+    "batch": "B12",
+    "stt": 280
   },
   "simile": {
     "word": "Simile",
@@ -18061,7 +20193,11 @@
   "skunk": {
     "word": "Skunk",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/208_skunk",
+    "batch": "B04",
+    "stt": 208
   },
   "sky": {
     "word": "Sky",
@@ -18144,7 +20280,11 @@
   "sloth": {
     "word": "Sloth",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/214_sloth",
+    "batch": "B04",
+    "stt": 214
   },
   "slow": {
     "word": "slow",
@@ -18258,7 +20398,11 @@
   "snail": {
     "word": "Snail",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/193_snail",
+    "batch": "B04",
+    "stt": 193
   },
   "snake": {
     "word": "snake",
@@ -18273,7 +20417,11 @@
   "sneakers": {
     "word": "Sneakers",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/277_sneakers",
+    "batch": "B03",
+    "stt": 277
   },
   "snow": {
     "word": "Snow",
@@ -18306,7 +20454,11 @@
   "snowy": {
     "word": "Snowy",
     "topic": "nature",
-    "subtopic": "nature-weather"
+    "subtopic": "nature-weather",
+    "hasArt": true,
+    "artPath": "B04/262_snowy",
+    "batch": "B04",
+    "stt": 262
   },
   "soap": {
     "word": "Soap",
@@ -18611,7 +20763,11 @@
   "sparrow": {
     "word": "Sparrow",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/178_sparrow",
+    "batch": "B04",
+    "stt": 178
   },
   "speak": {
     "word": "Speak",
@@ -18664,7 +20820,11 @@
   "speed": {
     "word": "Speed",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/058_speed",
+    "batch": "B03",
+    "stt": 58
   },
   "speed-limit": {
     "word": "Speed limit",
@@ -18674,7 +20834,11 @@
   "speedometer": {
     "word": "Speedometer",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/074_speedometer",
+    "batch": "B03",
+    "stt": 74
   },
   "spell": {
     "word": "Spell",
@@ -18701,7 +20865,11 @@
   "spider": {
     "word": "Spider",
     "topic": "animals",
-    "subtopic": "animals-sea"
+    "subtopic": "animals-sea",
+    "hasArt": true,
+    "artPath": "B04/157_spider",
+    "batch": "B04",
+    "stt": 157
   },
   "spill": {
     "word": "Spill",
@@ -18796,7 +20964,11 @@
   "spouse": {
     "word": "Spouse",
     "topic": "love",
-    "subtopic": "love-relationships"
+    "subtopic": "love-relationships",
+    "hasArt": true,
+    "artPath": "B03/094_spouse",
+    "batch": "B03",
+    "stt": 94
   },
   "spring": {
     "word": "Spring",
@@ -18811,7 +20983,11 @@
   "sprint": {
     "word": "Sprint",
     "topic": "sports",
-    "subtopic": "sports-actions"
+    "subtopic": "sports-actions",
+    "hasArt": true,
+    "artPath": "B03/205_sprint",
+    "batch": "B03",
+    "stt": 205
   },
   "spurious": {
     "word": "Spurious",
@@ -18877,7 +21053,11 @@
   },
   "stack": {
     "word": "Stack",
-    "lessonId": "toeic-part1-photos"
+    "lessonId": "toeic-part1-photos",
+    "hasArt": true,
+    "artPath": "B13/001_stack",
+    "batch": "B13",
+    "stt": 1
   },
   "stadium": {
     "word": "Stadium",
@@ -18890,7 +21070,11 @@
   },
   "stage": {
     "word": "Stage",
-    "lessonId": "ielts-writing-task1-process"
+    "lessonId": "ielts-writing-task1-process",
+    "hasArt": true,
+    "artPath": "B13/002_stage",
+    "batch": "B13",
+    "stt": 2
   },
   "stage-presence": {
     "word": "Stage presence",
@@ -18898,7 +21082,11 @@
   },
   "stagnation": {
     "word": "Stagnation",
-    "lessonId": "ielts-vocab-economy"
+    "lessonId": "ielts-vocab-economy",
+    "hasArt": true,
+    "artPath": "B13/003_stagnation",
+    "batch": "B13",
+    "stt": 3
   },
   "staircase": {
     "word": "Staircase",
@@ -18943,6 +21131,10 @@
   "stamina": {
     "word": "Stamina",
     "lessonId": "ielts-vocab-sports",
+    "hasArt": true,
+    "artPath": "B03/295_stamina",
+    "batch": "B03",
+    "stt": 295,
     "topic": "sports",
     "subtopic": "sports-more"
   },
@@ -18957,7 +21149,11 @@
   },
   "standpoint": {
     "word": "Standpoint",
-    "lessonId": "ielts-speaking-part3-discussion"
+    "lessonId": "ielts-speaking-part3-discussion",
+    "hasArt": true,
+    "artPath": "B13/005_standpoint",
+    "batch": "B13",
+    "stt": 5
   },
   "staple": {
     "word": "Staple",
@@ -18965,7 +21161,11 @@
   },
   "stapler": {
     "word": "Stapler",
-    "lessonId": "toeic-vocab-office-equipment"
+    "lessonId": "toeic-vocab-office-equipment",
+    "hasArt": true,
+    "artPath": "B13/006_stapler",
+    "batch": "B13",
+    "stt": 6
   },
   "star": {
     "word": "star",
@@ -18980,7 +21180,11 @@
   "starfish": {
     "word": "Starfish",
     "topic": "animals",
-    "subtopic": "animals-sea"
+    "subtopic": "animals-sea",
+    "hasArt": true,
+    "artPath": "B04/153_starfish",
+    "batch": "B04",
+    "stt": 153
   },
   "start": {
     "word": "Start",
@@ -19054,7 +21258,11 @@
   },
   "steadily": {
     "word": "Steadily",
-    "lessonId": "ielts-writing"
+    "lessonId": "ielts-writing",
+    "hasArt": true,
+    "artPath": "B13/011_steadily",
+    "batch": "B13",
+    "stt": 11
   },
   "steak": {
     "word": "Steak",
@@ -19087,7 +21295,11 @@
   "steering-wheel": {
     "word": "Steering wheel",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/042_steering-wheel",
+    "batch": "B03",
+    "stt": 42
   },
   "stem-from": {
     "word": "Stem from",
@@ -19095,7 +21307,11 @@
   },
   "stereotype": {
     "word": "Stereotype",
-    "lessonId": "ielts-vocab-culture"
+    "lessonId": "ielts-vocab-culture",
+    "hasArt": true,
+    "artPath": "B13/012_stereotype",
+    "batch": "B13",
+    "stt": 12
   },
   "stick": {
     "word": "Stick",
@@ -19117,11 +21333,19 @@
   "stingray": {
     "word": "Stingray",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/242_stingray",
+    "batch": "B04",
+    "stt": 242
   },
   "stipulate": {
     "word": "Stipulate",
-    "lessonId": "toeic-reading-part7"
+    "lessonId": "toeic-reading-part7",
+    "hasArt": true,
+    "artPath": "B13/013_stipulate",
+    "batch": "B13",
+    "stt": 13
   },
   "stir": {
     "word": "Stir",
@@ -19162,7 +21386,11 @@
   },
   "stop-to-v": {
     "word": "Stop + to V",
-    "lessonId": "toeic-grammar-gerund-infinitive"
+    "lessonId": "toeic-grammar-gerund-infinitive",
+    "hasArt": true,
+    "artPath": "B13/014_stop-to-v",
+    "batch": "B13",
+    "stt": 14
   },
   "stop-v-ing": {
     "word": "Stop + V-ing",
@@ -19180,7 +21408,11 @@
   "stork": {
     "word": "Stork",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/219_stork",
+    "batch": "B04",
+    "stt": 219
   },
   "storm": {
     "word": "Storm",
@@ -19194,7 +21426,11 @@
   "stormy": {
     "word": "Stormy",
     "topic": "nature",
-    "subtopic": "nature-weather"
+    "subtopic": "nature-weather",
+    "hasArt": true,
+    "artPath": "B04/263_stormy",
+    "batch": "B04",
+    "stt": 263
   },
   "stout": {
     "word": "Stout",
@@ -19221,7 +21457,11 @@
   },
   "straightforward": {
     "word": "Straightforward",
-    "lessonId": "ielts-read-rooftop-farms"
+    "lessonId": "ielts-read-rooftop-farms",
+    "hasArt": true,
+    "artPath": "B13/016_straightforward",
+    "batch": "B13",
+    "stt": 16
   },
   "strategy": {
     "word": "Strategy",
@@ -19351,7 +21591,11 @@
   },
   "subject-line": {
     "word": "Subject line",
-    "lessonId": "toeic-part7-double-passages"
+    "lessonId": "toeic-part7-double-passages",
+    "hasArt": true,
+    "artPath": "B13/018_subject-line",
+    "batch": "B13",
+    "stt": 18
   },
   "subjective": {
     "word": "Subjective",
@@ -19359,16 +21603,28 @@
   },
   "subjunctive": {
     "word": "Subjunctive",
-    "lessonId": "adv-c1-complex-grammar"
+    "lessonId": "adv-c1-complex-grammar",
+    "hasArt": true,
+    "artPath": "B13/019_subjunctive",
+    "batch": "B13",
+    "stt": 19
   },
   "sublet": {
     "word": "Sublet",
-    "lessonId": "toeic-vocab-real-estate"
+    "lessonId": "toeic-vocab-real-estate",
+    "hasArt": true,
+    "artPath": "B13/020_sublet",
+    "batch": "B13",
+    "stt": 20
   },
   "submarine": {
     "word": "Submarine",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/010_submarine",
+    "batch": "B03",
+    "stt": 10
   },
   "submission": {
     "word": "Submission",
@@ -19384,7 +21640,11 @@
   },
   "subsequent": {
     "word": "Subsequent",
-    "lessonId": "ielts-reading"
+    "lessonId": "ielts-reading",
+    "hasArt": true,
+    "artPath": "B13/022_subsequent",
+    "batch": "B13",
+    "stt": 22
   },
   "subsequently": {
     "word": "Subsequently",
@@ -19392,7 +21652,11 @@
   },
   "subsidiary": {
     "word": "Subsidiary",
-    "lessonId": "toeic-listening-part34"
+    "lessonId": "toeic-listening-part34",
+    "hasArt": true,
+    "artPath": "B13/023_subsidiary",
+    "batch": "B13",
+    "stt": 23
   },
   "subsidize": {
     "word": "Subsidize",
@@ -19404,11 +21668,19 @@
   },
   "subsidy": {
     "word": "Subsidy",
-    "lessonId": "ielts-vocab-economy"
+    "lessonId": "ielts-vocab-economy",
+    "hasArt": true,
+    "artPath": "B13/025_subsidy",
+    "batch": "B13",
+    "stt": 25
   },
   "substantial": {
     "word": "Substantial",
-    "lessonId": "ielts-reading"
+    "lessonId": "ielts-reading",
+    "hasArt": true,
+    "artPath": "B13/026_substantial",
+    "batch": "B13",
+    "stt": 26
   },
   "substantially": {
     "word": "Substantially",
@@ -19416,7 +21688,11 @@
   },
   "substantiate": {
     "word": "Substantiate",
-    "lessonId": "adv-c1-academic-vocab"
+    "lessonId": "adv-c1-academic-vocab",
+    "hasArt": true,
+    "artPath": "B13/027_substantiate",
+    "batch": "B13",
+    "stt": 27
   },
   "substitute": {
     "word": "Substitute",
@@ -19500,7 +21776,11 @@
   },
   "suggest-v-ing": {
     "word": "Suggest + V-ing",
-    "lessonId": "toeic-grammar-gerund-infinitive"
+    "lessonId": "toeic-grammar-gerund-infinitive",
+    "hasArt": true,
+    "artPath": "B13/030_suggest-v-ing",
+    "batch": "B13",
+    "stt": 30
   },
   "suggestion": {
     "word": "Suggestion",
@@ -19513,11 +21793,19 @@
   "suitcase": {
     "word": "Suitcase",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/052_suitcase",
+    "batch": "B03",
+    "stt": 52
   },
   "suite": {
     "word": "Suite",
-    "lessonId": "toeic-vocab-hotel"
+    "lessonId": "toeic-vocab-hotel",
+    "hasArt": true,
+    "artPath": "B13/031_suite",
+    "batch": "B13",
+    "stt": 31
   },
   "sum": {
     "word": "Sum",
@@ -19554,11 +21842,19 @@
   "sunflower": {
     "word": "Sunflower",
     "topic": "nature",
-    "subtopic": "nature-plants"
+    "subtopic": "nature-plants",
+    "hasArt": true,
+    "artPath": "B04/292_sunflower",
+    "batch": "B04",
+    "stt": 292
   },
   "sunny": {
     "word": "Sunny",
     "lessonId": "weather",
+    "hasArt": true,
+    "artPath": "B04/258_sunny",
+    "batch": "B04",
+    "stt": 258,
     "topic": "nature",
     "subtopic": "nature-weather"
   },
@@ -19570,7 +21866,11 @@
   "sunset": {
     "word": "Sunset",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/159_sunset",
+    "batch": "B03",
+    "stt": 159
   },
   "superior": {
     "word": "Superior",
@@ -19583,23 +21883,43 @@
   },
   "supervisor": {
     "word": "Supervisor",
-    "lessonId": "toeic-listening-part34"
+    "lessonId": "toeic-listening-part34",
+    "hasArt": true,
+    "artPath": "B13/032_supervisor",
+    "batch": "B13",
+    "stt": 32
   },
   "supplement": {
     "word": "Supplement",
-    "lessonId": "ielts-vocab-health"
+    "lessonId": "ielts-vocab-health",
+    "hasArt": true,
+    "artPath": "B13/033_supplement",
+    "batch": "B13",
+    "stt": 33
   },
   "supply-room": {
     "word": "Supply room",
-    "lessonId": "toeic-vocab-office-equipment"
+    "lessonId": "toeic-vocab-office-equipment",
+    "hasArt": true,
+    "artPath": "B13/034_supply-room",
+    "batch": "B13",
+    "stt": 34
   },
   "support": {
     "word": "Support",
-    "lessonId": "ielts-pre-task2-opinion"
+    "lessonId": "ielts-pre-task2-opinion",
+    "hasArt": true,
+    "artPath": "B13/035_support",
+    "batch": "B13",
+    "stt": 35
   },
   "supporting-detail": {
     "word": "Supporting detail",
-    "lessonId": "adv-c1-summarizing"
+    "lessonId": "adv-c1-summarizing",
+    "hasArt": true,
+    "artPath": "B13/036_supporting-detail",
+    "batch": "B13",
+    "stt": 36
   },
   "suppose": {
     "word": "Suppose",
@@ -19615,7 +21935,11 @@
   },
   "surcharge": {
     "word": "Surcharge",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B13/037_surcharge",
+    "batch": "B13",
+    "stt": 37
   },
   "surfing": {
     "word": "Surfing",
@@ -19632,11 +21956,19 @@
   },
   "surname": {
     "word": "Surname",
-    "lessonId": "ielts-pre-listening"
+    "lessonId": "ielts-pre-listening",
+    "hasArt": true,
+    "artPath": "B13/038_surname",
+    "batch": "B13",
+    "stt": 38
   },
   "surpass": {
     "word": "Surpass",
-    "lessonId": "ielts-task1-practice"
+    "lessonId": "ielts-task1-practice",
+    "hasArt": true,
+    "artPath": "B13/039_surpass",
+    "batch": "B13",
+    "stt": 39
   },
   "surprise": {
     "word": "Surprise",
@@ -19659,11 +21991,19 @@
   },
   "surveillance": {
     "word": "Surveillance",
-    "lessonId": "ielts-vocab-education"
+    "lessonId": "ielts-vocab-education",
+    "hasArt": true,
+    "artPath": "B13/040_surveillance",
+    "batch": "B13",
+    "stt": 40
   },
   "survey": {
     "word": "Survey",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B13/041_survey",
+    "batch": "B13",
+    "stt": 41
   },
   "sustainability": {
     "word": "Sustainability",
@@ -19702,7 +22042,11 @@
   "swan": {
     "word": "Swan",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/174_swan",
+    "batch": "B04",
+    "stt": 174
   },
   "sway": {
     "word": "Sway",
@@ -19803,7 +22147,11 @@
   },
   "syllabus": {
     "word": "Syllabus",
-    "lessonId": "ielts-listening"
+    "lessonId": "ielts-listening",
+    "hasArt": true,
+    "artPath": "B13/043_syllabus",
+    "batch": "B13",
+    "stt": 43
   },
   "symbol": {
     "word": "Symbol",
@@ -19828,7 +22176,11 @@
   },
   "synergy": {
     "word": "Synergy",
-    "lessonId": "toeic-advanced-meetings"
+    "lessonId": "toeic-advanced-meetings",
+    "hasArt": true,
+    "artPath": "B13/045_synergy",
+    "batch": "B13",
+    "stt": 45
   },
   "synonym": {
     "word": "Synonym",
@@ -19836,11 +22188,19 @@
   },
   "synthesis": {
     "word": "Synthesis",
-    "lessonId": "ielts-reading-advanced"
+    "lessonId": "ielts-reading-advanced",
+    "hasArt": true,
+    "artPath": "B13/046_synthesis",
+    "batch": "B13",
+    "stt": 46
   },
   "synthesize": {
     "word": "Synthesize",
-    "lessonId": "adv-c1-paraphrasing"
+    "lessonId": "adv-c1-paraphrasing",
+    "hasArt": true,
+    "artPath": "B13/047_synthesize",
+    "batch": "B13",
+    "stt": 47
   },
   "syria": {
     "word": "Syria",
@@ -19921,7 +22281,11 @@
   },
   "tag-question": {
     "word": "Tag question",
-    "lessonId": "toeic-part2-qa"
+    "lessonId": "toeic-part2-qa",
+    "hasArt": true,
+    "artPath": "B13/049_tag-question",
+    "batch": "B13",
+    "stt": 49
   },
   "tajikistan": {
     "word": "Tajikistan",
@@ -19930,7 +22294,11 @@
   },
   "take-a-message": {
     "word": "Take a message",
-    "lessonId": "toeic-vocab-telephoning"
+    "lessonId": "toeic-vocab-telephoning",
+    "hasArt": true,
+    "artPath": "B13/050_take-a-message",
+    "batch": "B13",
+    "stt": 50
   },
   "take-action": {
     "word": "Take action",
@@ -19942,7 +22310,11 @@
   },
   "take-for-granted": {
     "word": "Take for granted",
-    "lessonId": "ielts-speaking-advanced"
+    "lessonId": "ielts-speaking-advanced",
+    "hasArt": true,
+    "artPath": "B13/051_take-for-granted",
+    "batch": "B13",
+    "stt": 51
   },
   "take-into-account": {
     "word": "Take into account",
@@ -19997,7 +22369,11 @@
   },
   "tantrum": {
     "word": "Tantrum",
-    "lessonId": "ielts-vocab-childhood"
+    "lessonId": "ielts-vocab-childhood",
+    "hasArt": true,
+    "artPath": "B13/054_tantrum",
+    "batch": "B13",
+    "stt": 54
   },
   "tap": {
     "word": "Tap",
@@ -20015,7 +22391,11 @@
   },
   "target-audience": {
     "word": "Target audience",
-    "lessonId": "toeic-vocab-advertising"
+    "lessonId": "toeic-vocab-advertising",
+    "hasArt": true,
+    "artPath": "B13/055_target-audience",
+    "batch": "B13",
+    "stt": 55
   },
   "taste": {
     "word": "Taste",
@@ -20086,7 +22466,11 @@
   "team": {
     "word": "Team",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/260_team",
+    "batch": "B03",
+    "stt": 260
   },
   "teamwork": {
     "word": "Teamwork",
@@ -20126,7 +22510,11 @@
   "technique": {
     "word": "Technique",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/298_technique",
+    "batch": "B03",
+    "stt": 298
   },
   "teenager": {
     "word": "Teenager",
@@ -20180,12 +22568,20 @@
   },
   "tend-to": {
     "word": "Tend to",
-    "lessonId": "ielts-speaking"
+    "lessonId": "ielts-speaking",
+    "hasArt": true,
+    "artPath": "B13/057_tend-to",
+    "batch": "B13",
+    "stt": 57
   },
   "tender": {
     "word": "Tender",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/153_tender",
+    "batch": "B03",
+    "stt": 153
   },
   "tenderly": {
     "word": "Tenderly",
@@ -20204,7 +22600,11 @@
   "tennis": {
     "word": "Tennis",
     "topic": "sports",
-    "subtopic": "sports-types"
+    "subtopic": "sports-types",
+    "hasArt": true,
+    "artPath": "B03/186_tennis",
+    "batch": "B03",
+    "stt": 186
   },
   "tense": {
     "word": "Tense",
@@ -20212,7 +22612,11 @@
   },
   "tentative": {
     "word": "Tentative",
-    "lessonId": "toeic-vocab-schedules"
+    "lessonId": "toeic-vocab-schedules",
+    "hasArt": true,
+    "artPath": "B13/058_tentative",
+    "batch": "B13",
+    "stt": 58
   },
   "tenth": {
     "word": "Tenth",
@@ -20221,7 +22625,11 @@
   },
   "tenure": {
     "word": "Tenure",
-    "lessonId": "toeic-reading-part7"
+    "lessonId": "toeic-reading-part7",
+    "hasArt": true,
+    "artPath": "B13/059_tenure",
+    "batch": "B13",
+    "stt": 59
   },
   "tequila": {
     "word": "Tequila",
@@ -20231,6 +22639,10 @@
   "terminal": {
     "word": "Terminal",
     "lessonId": "at-airport",
+    "hasArt": true,
+    "artPath": "B03/024_terminal",
+    "batch": "B03",
+    "stt": 24,
     "topic": "transportation",
     "subtopic": "transportation-more"
   },
@@ -20249,7 +22661,11 @@
   },
   "terms": {
     "word": "Terms",
-    "lessonId": "toeic-vocab-contracts"
+    "lessonId": "toeic-vocab-contracts",
+    "hasArt": true,
+    "artPath": "B13/060_terms",
+    "batch": "B13",
+    "stt": 60
   },
   "testimonial": {
     "word": "Testimonial",
@@ -20341,7 +22757,11 @@
   },
   "the-vast-majority": {
     "word": "The vast majority",
-    "lessonId": "ielts-speaking-advanced"
+    "lessonId": "ielts-speaking-advanced",
+    "hasArt": true,
+    "artPath": "B13/063_the-vast-majority",
+    "batch": "B13",
+    "stt": 63
   },
   "theater": {
     "word": "Theater",
@@ -20363,11 +22783,19 @@
   },
   "therapy": {
     "word": "Therapy",
-    "lessonId": "ielts-vocab-health"
+    "lessonId": "ielts-vocab-health",
+    "hasArt": true,
+    "artPath": "B13/064_therapy",
+    "batch": "B13",
+    "stt": 64
   },
   "thereafter": {
     "word": "Thereafter",
-    "lessonId": "ielts-task1-practice"
+    "lessonId": "ielts-task1-practice",
+    "hasArt": true,
+    "artPath": "B13/065_thereafter",
+    "batch": "B13",
+    "stt": 65
   },
   "therefore": {
     "word": "Therefore",
@@ -20453,7 +22881,11 @@
   },
   "thoroughly": {
     "word": "Thoroughly",
-    "lessonId": "toeic-reading-part5"
+    "lessonId": "toeic-reading-part5",
+    "hasArt": true,
+    "artPath": "B13/066_thoroughly",
+    "batch": "B13",
+    "stt": 66
   },
   "thought": {
     "word": "Thought",
@@ -20487,7 +22919,11 @@
   },
   "through-thick-and-thin": {
     "word": "Through thick and thin",
-    "lessonId": "adv-c2-advanced-idioms"
+    "lessonId": "adv-c2-advanced-idioms",
+    "hasArt": true,
+    "artPath": "B13/067_through-thick-and-thin",
+    "batch": "B13",
+    "stt": 67
   },
   "throw": {
     "word": "Throw",
@@ -20500,7 +22936,11 @@
   },
   "throw-in-the-towel": {
     "word": "Throw in the towel",
-    "lessonId": "adv-c2-idioms"
+    "lessonId": "adv-c2-idioms",
+    "hasArt": true,
+    "artPath": "B13/068_throw-in-the-towel",
+    "batch": "B13",
+    "stt": 68
   },
   "thumb": {
     "word": "Thumb",
@@ -20514,7 +22954,11 @@
   "thunder": {
     "word": "Thunder",
     "topic": "nature",
-    "subtopic": "nature-weather"
+    "subtopic": "nature-weather",
+    "hasArt": true,
+    "artPath": "B04/265_thunder",
+    "batch": "B04",
+    "stt": 265
   },
   "thursday": {
     "word": "Thursday",
@@ -20606,7 +23050,11 @@
   "tire": {
     "word": "Tire",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/040_tire",
+    "batch": "B03",
+    "stt": 40
   },
   "tired": {
     "word": "Tired",
@@ -20651,7 +23099,11 @@
   "toad": {
     "word": "Toad",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/186_toad",
+    "batch": "B04",
+    "stt": 186
   },
   "toast": {
     "word": "Toast",
@@ -20687,7 +23139,11 @@
   "together": {
     "word": "Together",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/146_together",
+    "batch": "B03",
+    "stt": 146
   },
   "toilet": {
     "word": "Toilet",
@@ -20787,11 +23243,19 @@
   },
   "topic": {
     "word": "Topic",
-    "lessonId": "ielts-foundation-writing"
+    "lessonId": "ielts-foundation-writing",
+    "hasArt": true,
+    "artPath": "B13/071_topic",
+    "batch": "B13",
+    "stt": 71
   },
   "topic-sentence": {
     "word": "Topic sentence",
-    "lessonId": "adv-c1-summarizing"
+    "lessonId": "adv-c1-summarizing",
+    "hasArt": true,
+    "artPath": "B13/072_topic-sentence",
+    "batch": "B13",
+    "stt": 72
   },
   "tornado": {
     "word": "Tornado",
@@ -20911,7 +23375,11 @@
   },
   "tracking-number": {
     "word": "Tracking number",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B13/075_tracking-number",
+    "batch": "B13",
+    "stt": 75
   },
   "trade-barrier": {
     "word": "Trade barrier",
@@ -20967,7 +23435,11 @@
   },
   "trainee": {
     "word": "Trainee",
-    "lessonId": "toeic-vocab-training"
+    "lessonId": "toeic-vocab-training",
+    "hasArt": true,
+    "artPath": "B13/076_trainee",
+    "batch": "B13",
+    "stt": 76
   },
   "trainer": {
     "word": "Trainer",
@@ -20982,25 +23454,45 @@
   "training": {
     "word": "Training",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/253_training",
+    "batch": "B03",
+    "stt": 253
   },
   "tram": {
     "word": "Tram",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/006_tram",
+    "batch": "B03",
+    "stt": 6
   },
   "transfer": {
     "word": "Transfer",
-    "lessonId": "toeic-vocab-banking"
+    "lessonId": "toeic-vocab-banking",
+    "hasArt": true,
+    "artPath": "B13/077_transfer",
+    "batch": "B13",
+    "stt": 77
   },
   "transition": {
     "word": "Transition",
-    "lessonId": "adv-c1-presentations"
+    "lessonId": "adv-c1-presentations",
+    "hasArt": true,
+    "artPath": "B13/078_transition",
+    "batch": "B13",
+    "stt": 78
   },
   "travel": {
     "word": "Travel",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/056_travel",
+    "batch": "B03",
+    "stt": 56
   },
   "traveling": {
     "word": "Traveling",
@@ -21018,12 +23510,20 @@
   "tree": {
     "word": "Tree",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/286_tree",
+    "batch": "B04",
+    "stt": 286,
     "topic": "nature",
     "subtopic": "nature-plants"
   },
   "trend": {
     "word": "Trend",
-    "lessonId": "ielts-pre-writing"
+    "lessonId": "ielts-pre-writing",
+    "hasArt": true,
+    "artPath": "B13/079_trend",
+    "batch": "B13",
+    "stt": 79
   },
   "trending": {
     "word": "Trending",
@@ -21037,7 +23537,11 @@
   "triathlon": {
     "word": "Triathlon",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/241_triathlon",
+    "batch": "B03",
+    "stt": 241
   },
   "trick-or-treat": {
     "word": "Trick or treat",
@@ -21061,7 +23565,11 @@
   "trip": {
     "word": "Trip",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/054_trip",
+    "batch": "B03",
+    "stt": 54
   },
   "triple": {
     "word": "Triple",
@@ -21090,7 +23598,11 @@
   "trout": {
     "word": "Trout",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/237_trout",
+    "batch": "B04",
+    "stt": 237
   },
   "truck": {
     "word": "Truck",
@@ -21103,7 +23615,11 @@
   },
   "true": {
     "word": "True",
-    "lessonId": "ielts-foundation-reading"
+    "lessonId": "ielts-foundation-reading",
+    "hasArt": true,
+    "artPath": "B13/080_true",
+    "batch": "B13",
+    "stt": 80
   },
   "trunk": {
     "word": "Trunk",
@@ -21139,7 +23655,11 @@
   "tt": {
     "word": "Tết",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/060_tt",
+    "batch": "B04",
+    "stt": 60
   },
   "tuesday": {
     "word": "Tuesday",
@@ -21188,7 +23708,11 @@
   "turkey": {
     "word": "Turkey",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/047_turkey",
+    "batch": "B04",
+    "stt": 47
   },
   "turn-left": {
     "word": "Turn left",
@@ -21212,7 +23736,11 @@
   },
   "turnover-rate": {
     "word": "Turnover rate",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B13/082_turnover-rate",
+    "batch": "B13",
+    "stt": 82
   },
   "turtle": {
     "word": "turtle",
@@ -21226,7 +23754,11 @@
   },
   "tutor": {
     "word": "Tutor",
-    "lessonId": "ielts-vocab-education"
+    "lessonId": "ielts-vocab-education",
+    "hasArt": true,
+    "artPath": "B13/083_tutor",
+    "batch": "B13",
+    "stt": 83
   },
   "twelve": {
     "word": "Twelve",
@@ -21263,7 +23795,11 @@
   },
   "twofold": {
     "word": "Twofold",
-    "lessonId": "ielts-task1-practice"
+    "lessonId": "ielts-task1-practice",
+    "hasArt": true,
+    "artPath": "B13/084_twofold",
+    "batch": "B13",
+    "stt": 84
   },
   "uae": {
     "word": "UAE",
@@ -21305,7 +23841,11 @@
   "umpire": {
     "word": "Umpire",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/261_umpire",
+    "batch": "B03",
+    "stt": 261
   },
   "un-day": {
     "word": "UN Day",
@@ -21362,7 +23902,11 @@
   },
   "undergo": {
     "word": "Undergo",
-    "lessonId": "toeic-reading-part6"
+    "lessonId": "toeic-reading-part6",
+    "hasArt": true,
+    "artPath": "B13/086_undergo",
+    "batch": "B13",
+    "stt": 86
   },
   "underline": {
     "word": "Underline",
@@ -21374,7 +23918,11 @@
   },
   "undermine": {
     "word": "Undermine",
-    "lessonId": "ielts-reading"
+    "lessonId": "ielts-reading",
+    "hasArt": true,
+    "artPath": "B13/087_undermine",
+    "batch": "B13",
+    "stt": 87
   },
   "underpass": {
     "word": "Underpass",
@@ -21395,7 +23943,11 @@
   },
   "unemployment-rate": {
     "word": "Unemployment rate",
-    "lessonId": "ielts-vocab-employment"
+    "lessonId": "ielts-vocab-employment",
+    "hasArt": true,
+    "artPath": "B13/088_unemployment-rate",
+    "batch": "B13",
+    "stt": 88
   },
   "unfaithful": {
     "word": "Unfaithful",
@@ -21413,6 +23965,10 @@
   "uniform": {
     "word": "Uniform",
     "lessonId": "clothing",
+    "hasArt": true,
+    "artPath": "B03/275_uniform",
+    "batch": "B03",
+    "stt": 275,
     "topic": "sports",
     "subtopic": "sports-more"
   },
@@ -21438,7 +23994,11 @@
   },
   "unload": {
     "word": "Unload",
-    "lessonId": "toeic-part1-photos"
+    "lessonId": "toeic-part1-photos",
+    "hasArt": true,
+    "artPath": "B13/089_unload",
+    "batch": "B13",
+    "stt": 89
   },
   "unprecedented": {
     "word": "Unprecedented",
@@ -21470,7 +24030,11 @@
   },
   "upgrade": {
     "word": "Upgrade",
-    "lessonId": "toeic-vocab-technology"
+    "lessonId": "toeic-vocab-technology",
+    "hasArt": true,
+    "artPath": "B13/092_upgrade",
+    "batch": "B13",
+    "stt": 92
   },
   "upload": {
     "word": "Upload",
@@ -21482,7 +24046,11 @@
   },
   "urbanization": {
     "word": "Urbanization",
-    "lessonId": "ielts-vocab-environment"
+    "lessonId": "ielts-vocab-environment",
+    "hasArt": true,
+    "artPath": "B13/093_urbanization",
+    "batch": "B13",
+    "stt": 93
   },
   "urgent": {
     "word": "Urgent",
@@ -21495,7 +24063,11 @@
   },
   "useful": {
     "word": "Useful",
-    "lessonId": "ielts-foundation-vocab"
+    "lessonId": "ielts-foundation-vocab",
+    "hasArt": true,
+    "artPath": "B13/094_useful",
+    "batch": "B13",
+    "stt": 94
   },
   "usually": {
     "word": "Usually",
@@ -21507,7 +24079,11 @@
   },
   "utilities": {
     "word": "Utilities",
-    "lessonId": "toeic-vocab-real-estate"
+    "lessonId": "toeic-vocab-real-estate",
+    "hasArt": true,
+    "artPath": "B13/096_utilities",
+    "batch": "B13",
+    "stt": 96
   },
   "uzbekistan": {
     "word": "Uzbekistan",
@@ -21528,7 +24104,11 @@
   },
   "vacate": {
     "word": "Vacate",
-    "lessonId": "toeic-vocab-real-estate"
+    "lessonId": "toeic-vocab-real-estate",
+    "hasArt": true,
+    "artPath": "B13/098_vacate",
+    "batch": "B13",
+    "stt": 98
   },
   "vacation": {
     "word": "Vacation",
@@ -21542,7 +24122,11 @@
   },
   "vaccination": {
     "word": "Vaccination",
-    "lessonId": "ielts-vocab-science"
+    "lessonId": "ielts-vocab-science",
+    "hasArt": true,
+    "artPath": "B13/099_vaccination",
+    "batch": "B13",
+    "stt": 99
   },
   "vacuum": {
     "word": "Vacuum",
@@ -21565,18 +24149,30 @@
   "valentine": {
     "word": "Valentine",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/128_valentine",
+    "batch": "B03",
+    "stt": 128
   },
   "valley": {
     "word": "Valley",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/281_valley",
+    "batch": "B04",
+    "stt": 281,
     "topic": "nature",
     "subtopic": "nature-landscape"
   },
   "vampire": {
     "word": "Vampire",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/051_vampire",
+    "batch": "B04",
+    "stt": 51
   },
   "van": {
     "word": "Van",
@@ -21589,7 +24185,11 @@
   },
   "variable": {
     "word": "Variable",
-    "lessonId": "ielts-listening-advanced"
+    "lessonId": "ielts-listening-advanced",
+    "hasArt": true,
+    "artPath": "B13/100_variable",
+    "batch": "B13",
+    "stt": 100
   },
   "vase": {
     "word": "Vase",
@@ -21634,15 +24234,27 @@
   },
   "verb": {
     "word": "Verb",
-    "lessonId": "ielts-foundation-writing"
+    "lessonId": "ielts-foundation-writing",
+    "hasArt": true,
+    "artPath": "B13/101_verb",
+    "batch": "B13",
+    "stt": 101
   },
   "verbatim": {
     "word": "Verbatim",
-    "lessonId": "adv-c1-paraphrasing"
+    "lessonId": "adv-c1-paraphrasing",
+    "hasArt": true,
+    "artPath": "B13/102_verbatim",
+    "batch": "B13",
+    "stt": 102
   },
   "verbose": {
     "word": "Verbose",
-    "lessonId": "adv-c1-paraphrasing"
+    "lessonId": "adv-c1-paraphrasing",
+    "hasArt": true,
+    "artPath": "B13/103_verbose",
+    "batch": "B13",
+    "stt": 103
   },
   "very": {
     "word": "Very",
@@ -21650,7 +24262,11 @@
   },
   "vested-interest": {
     "word": "Vested interest",
-    "lessonId": "adv-c1-collocations"
+    "lessonId": "adv-c1-collocations",
+    "hasArt": true,
+    "artPath": "B13/104_vested-interest",
+    "batch": "B13",
+    "stt": 104
   },
   "vet": {
     "word": "Vet",
@@ -21717,11 +24333,19 @@
   },
   "vindicate": {
     "word": "Vindicate",
-    "lessonId": "adv-c2-debate"
+    "lessonId": "adv-c2-debate",
+    "hasArt": true,
+    "artPath": "B13/106_vindicate",
+    "batch": "B13",
+    "stt": 106
   },
   "vindictive": {
     "word": "Vindictive",
-    "lessonId": "adv-c2-debate"
+    "lessonId": "adv-c2-debate",
+    "hasArt": true,
+    "artPath": "B13/107_vindictive",
+    "batch": "B13",
+    "stt": 107
   },
   "vinegar": {
     "word": "Vinegar",
@@ -21735,7 +24359,11 @@
   "viper": {
     "word": "Viper",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/236_viper",
+    "batch": "B04",
+    "stt": 236
   },
   "viral": {
     "word": "Viral",
@@ -21761,15 +24389,27 @@
   },
   "vivid": {
     "word": "Vivid",
-    "lessonId": "ielts-speaking-part2-cue"
+    "lessonId": "ielts-speaking-part2-cue",
+    "hasArt": true,
+    "artPath": "B13/109_vivid",
+    "batch": "B13",
+    "stt": 109
   },
   "vocabulary": {
     "word": "Vocabulary",
-    "lessonId": "ielts-vocab-language"
+    "lessonId": "ielts-vocab-language",
+    "hasArt": true,
+    "artPath": "B13/110_vocabulary",
+    "batch": "B13",
+    "stt": 110
   },
   "vocational": {
     "word": "Vocational",
-    "lessonId": "ielts-vocab-education"
+    "lessonId": "ielts-vocab-education",
+    "hasArt": true,
+    "artPath": "B13/111_vocational",
+    "batch": "B13",
+    "stt": 111
   },
   "vodka": {
     "word": "Vodka",
@@ -21795,11 +24435,19 @@
   },
   "voicemail-greeting": {
     "word": "Voicemail greeting",
-    "lessonId": "toeic-part4-talks-advanced"
+    "lessonId": "toeic-part4-talks-advanced",
+    "hasArt": true,
+    "artPath": "B13/113_voicemail-greeting",
+    "batch": "B13",
+    "stt": 113
   },
   "volcano": {
     "word": "Volcano",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B04/284_volcano",
+    "batch": "B04",
+    "stt": 284,
     "topic": "nature",
     "subtopic": "nature-landscape"
   },
@@ -21823,7 +24471,11 @@
   },
   "voucher": {
     "word": "Voucher",
-    "lessonId": "toeic-listening-reading"
+    "lessonId": "toeic-listening-reading",
+    "hasArt": true,
+    "artPath": "B13/114_voucher",
+    "batch": "B13",
+    "stt": 114
   },
   "voucher-code": {
     "word": "Voucher code",
@@ -21901,7 +24553,11 @@
   },
   "walk-away": {
     "word": "Walk away",
-    "lessonId": "toeic-vocab-negotiations"
+    "lessonId": "toeic-vocab-negotiations",
+    "hasArt": true,
+    "artPath": "B13/116_walk-away",
+    "batch": "B13",
+    "stt": 116
   },
   "walking": {
     "word": "Walking",
@@ -21982,11 +24638,19 @@
   },
   "warranty-claim": {
     "word": "Warranty claim",
-    "lessonId": "toeic-listening-part34"
+    "lessonId": "toeic-listening-part34",
+    "hasArt": true,
+    "artPath": "B13/118_warranty-claim",
+    "batch": "B13",
+    "stt": 118
   },
   "warranty-extension": {
     "word": "Warranty extension",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B13/119_warranty-extension",
+    "batch": "B13",
+    "stt": 119
   },
   "wash": {
     "word": "Wash",
@@ -22080,7 +24744,11 @@
   },
   "weakness": {
     "word": "Weakness",
-    "lessonId": "toeic-vocab-performance-review"
+    "lessonId": "toeic-vocab-performance-review",
+    "hasArt": true,
+    "artPath": "B13/120_weakness",
+    "batch": "B13",
+    "stt": 120
   },
   "weather": {
     "word": "Weather",
@@ -22124,6 +24792,10 @@
   "weekend": {
     "word": "Weekend",
     "lessonId": "ielts-foundation-speaking",
+    "hasArt": true,
+    "artPath": "B04/098_weekend",
+    "batch": "B04",
+    "stt": 98,
     "topic": "holidays",
     "subtopic": "holidays-more"
   },
@@ -22152,7 +24824,11 @@
   },
   "welfare": {
     "word": "Welfare",
-    "lessonId": "ielts-vocab-government"
+    "lessonId": "ielts-vocab-government",
+    "hasArt": true,
+    "artPath": "B13/121_welfare",
+    "batch": "B13",
+    "stt": 121
   },
   "well-being": {
     "word": "Well-being",
@@ -22168,11 +24844,19 @@
   },
   "wellness-program": {
     "word": "Wellness program",
-    "lessonId": "toeic-vocab-healthcare"
+    "lessonId": "toeic-vocab-healthcare",
+    "hasArt": true,
+    "artPath": "B13/123_wellness-program",
+    "batch": "B13",
+    "stt": 123
   },
   "were": {
     "word": "Were",
-    "lessonId": "toeic-grammar-conditionals"
+    "lessonId": "toeic-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B13/124_were",
+    "batch": "B13",
+    "stt": 124
   },
   "west": {
     "word": "West",
@@ -22185,7 +24869,11 @@
   },
   "westernization": {
     "word": "Westernization",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B13/125_westernization",
+    "batch": "B13",
+    "stt": 125
   },
   "wet": {
     "word": "Wet",
@@ -22228,7 +24916,11 @@
   "wheel": {
     "word": "Wheel",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/039_wheel",
+    "batch": "B03",
+    "stt": 39
   },
   "when": {
     "word": "When",
@@ -22292,7 +24984,11 @@
   },
   "whiteboard": {
     "word": "Whiteboard",
-    "lessonId": "toeic-vocab-office-equipment"
+    "lessonId": "toeic-vocab-office-equipment",
+    "hasArt": true,
+    "artPath": "B13/127_whiteboard",
+    "batch": "B13",
+    "stt": 127
   },
   "who": {
     "word": "Who",
@@ -22308,7 +25004,11 @@
   },
   "whom": {
     "word": "Whom",
-    "lessonId": "ielts-pre-grammar"
+    "lessonId": "ielts-pre-grammar",
+    "hasArt": true,
+    "artPath": "B13/128_whom",
+    "batch": "B13",
+    "stt": 128
   },
   "whose": {
     "word": "Whose",
@@ -22371,7 +25071,11 @@
   },
   "win-win": {
     "word": "Win-win",
-    "lessonId": "toeic-vocab-negotiations"
+    "lessonId": "toeic-vocab-negotiations",
+    "hasArt": true,
+    "artPath": "B13/129_win-win",
+    "batch": "B13",
+    "stt": 129
   },
   "wind": {
     "word": "Wind",
@@ -22404,6 +25108,10 @@
   "windy": {
     "word": "Windy",
     "lessonId": "weather",
+    "hasArt": true,
+    "artPath": "B04/261_windy",
+    "batch": "B04",
+    "stt": 261,
     "topic": "nature",
     "subtopic": "nature-weather"
   },
@@ -22439,7 +25147,11 @@
   "wiper": {
     "word": "Wiper",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/080_wiper",
+    "batch": "B03",
+    "stt": 80
   },
   "wire-transfer": {
     "word": "Wire transfer",
@@ -22451,7 +25163,11 @@
   },
   "wisdom": {
     "word": "Wisdom",
-    "lessonId": "ielts-vocab-aging"
+    "lessonId": "ielts-vocab-aging",
+    "hasArt": true,
+    "artPath": "B13/131_wisdom",
+    "batch": "B13",
+    "stt": 131
   },
   "wish": {
     "word": "Wish",
@@ -22464,12 +25180,20 @@
   },
   "wit": {
     "word": "Wit",
-    "lessonId": "adv-c2-satire-irony"
+    "lessonId": "adv-c2-satire-irony",
+    "hasArt": true,
+    "artPath": "B13/132_wit",
+    "batch": "B13",
+    "stt": 132
   },
   "witch": {
     "word": "Witch",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/050_witch",
+    "batch": "B04",
+    "stt": 50
   },
   "with-regard-to": {
     "word": "With regard to",
@@ -22481,12 +25205,20 @@
   },
   "withdraw": {
     "word": "Withdraw",
-    "lessonId": "toeic-vocab-banking"
+    "lessonId": "toeic-vocab-banking",
+    "hasArt": true,
+    "artPath": "B13/134_withdraw",
+    "batch": "B13",
+    "stt": 134
   },
   "wolf": {
     "word": "Wolf",
     "topic": "animals",
-    "subtopic": "animals-wild"
+    "subtopic": "animals-wild",
+    "hasArt": true,
+    "artPath": "B04/141_wolf",
+    "batch": "B04",
+    "stt": 141
   },
   "woman": {
     "word": "woman",
@@ -22500,7 +25232,11 @@
   "womens-day": {
     "word": "Women's Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/071_womens-day",
+    "batch": "B04",
+    "stt": 71
   },
   "woodpecker": {
     "word": "Woodpecker",
@@ -22514,7 +25250,11 @@
   "woods": {
     "word": "Woods",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B04/296_woods",
+    "batch": "B04",
+    "stt": 296
   },
   "word": {
     "word": "Word",
@@ -22534,16 +25274,28 @@
   },
   "workaholic": {
     "word": "Workaholic",
-    "lessonId": "ielts-vocab-employment"
+    "lessonId": "ielts-vocab-employment",
+    "hasArt": true,
+    "artPath": "B13/136_workaholic",
+    "batch": "B13",
+    "stt": 136
   },
   "workforce": {
     "word": "Workforce",
-    "lessonId": "ielts-vocab-economy"
+    "lessonId": "ielts-vocab-economy",
+    "hasArt": true,
+    "artPath": "B13/137_workforce",
+    "batch": "B13",
+    "stt": 137
   },
   "workout": {
     "word": "Workout",
     "topic": "sports",
-    "subtopic": "sports-more"
+    "subtopic": "sports-more",
+    "hasArt": true,
+    "artPath": "B03/252_workout",
+    "batch": "B03",
+    "stt": 252
   },
   "workplace": {
     "word": "Workplace",
@@ -22551,7 +25303,11 @@
   },
   "workshop": {
     "word": "Workshop",
-    "lessonId": "toeic-vocab-training"
+    "lessonId": "toeic-vocab-training",
+    "hasArt": true,
+    "artPath": "B13/138_workshop",
+    "batch": "B13",
+    "stt": 138
   },
   "world": {
     "word": "World",
@@ -22560,12 +25316,20 @@
   "world-book-day": {
     "word": "World Book Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/126_world-book-day",
+    "batch": "B04",
+    "stt": 126
   },
   "world-health-day": {
     "word": "World Health Day",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/127_world-health-day",
+    "batch": "B04",
+    "stt": 127
   },
   "worm": {
     "word": "Worm",
@@ -22603,7 +25367,11 @@
   "wreath": {
     "word": "Wreath",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/109_wreath",
+    "batch": "B04",
+    "stt": 109
   },
   "wrestling": {
     "word": "Wrestling",
@@ -22638,17 +25406,29 @@
   },
   "wrong-number": {
     "word": "Wrong number",
-    "lessonId": "toeic-vocab-telephoning"
+    "lessonId": "toeic-vocab-telephoning",
+    "hasArt": true,
+    "artPath": "B13/139_wrong-number",
+    "batch": "B13",
+    "stt": 139
   },
   "yacht": {
     "word": "Yacht",
     "topic": "transportation",
-    "subtopic": "transportation-more"
+    "subtopic": "transportation-more",
+    "hasArt": true,
+    "artPath": "B03/008_yacht",
+    "batch": "B03",
+    "stt": 8
   },
   "yak": {
     "word": "Yak",
     "topic": "animals",
-    "subtopic": "animals-more"
+    "subtopic": "animals-more",
+    "hasArt": true,
+    "artPath": "B04/249_yak",
+    "batch": "B04",
+    "stt": 249
   },
   "yard": {
     "word": "Yard",
@@ -22703,7 +25483,11 @@
   },
   "yes-no-question": {
     "word": "Yes-no question",
-    "lessonId": "toeic-part2-qa"
+    "lessonId": "toeic-part2-qa",
+    "hasArt": true,
+    "artPath": "B13/140_yes-no-question",
+    "batch": "B13",
+    "stt": 140
   },
   "yesterday": {
     "word": "Yesterday",
@@ -22724,6 +25508,10 @@
   "yoga": {
     "word": "Yoga",
     "lessonId": "hobbies",
+    "hasArt": true,
+    "artPath": "B03/196_yoga",
+    "batch": "B03",
+    "stt": 196,
     "topic": "sports",
     "subtopic": "sports-types"
   },
@@ -22786,7 +25574,11 @@
   "zebra": {
     "word": "Zebra",
     "topic": "animals",
-    "subtopic": "animals-wild"
+    "subtopic": "animals-wild",
+    "hasArt": true,
+    "artPath": "B04/145_zebra",
+    "batch": "B04",
+    "stt": 145
   },
   "zero": {
     "word": "Zero",
@@ -22805,7 +25597,11 @@
   },
   "zoning": {
     "word": "Zoning",
-    "lessonId": "ielts-vocab-architecture"
+    "lessonId": "ielts-vocab-architecture",
+    "hasArt": true,
+    "artPath": "B13/142_zoning",
+    "batch": "B13",
+    "stt": 142
   },
   "zoo": {
     "word": "Zoo",

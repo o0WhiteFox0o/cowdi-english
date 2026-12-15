@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>QA Flashcard B07 (7 ảnh)</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 16px; }
+  header { position: sticky; top: 0; background: #fff; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: flex; gap: 12px; align-items: center; z-index: 10; }
+  button { background: #dc2626; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+  .card { background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px; cursor: pointer; text-align: center; transition: 0.15s; }
+  .card.bad { border-color: #dc2626; background: #fef2f2; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; }
+  .w { font-weight: 700; font-size: 14px; margin-top: 6px; }
+  .m { font-size: 12px; color: #475569; }
+  .s { font-size: 11px; color: #94a3b8; }
+</style></head><body>
+<header>
+  <strong>QA B07: 7 ảnh</strong>
+  <span>Bấm vào ảnh lỗi (có chữ / sai nghĩa) để đánh dấu đỏ (<b id="cnt">0</b>)</span>
+  <button onclick="exportRetry()">Tải RETRY.csv</button>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+const cards = [{"batch":"B07","stt":"015","key":"fluency","word":"Fluency","meaning":"Sự trôi chảy","prompt":"a single fluency (nghĩa: Sự trôi chảy). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B07/015_fluency@sm.webp"},{"batch":"B07","stt":"040","key":"indigenous","word":"Indigenous","meaning":"Bản địa","prompt":"a single indigenous (nghĩa: Bản địa). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B07/040_indigenous@sm.webp"},{"batch":"B07","stt":"057","key":"rural","word":"Rural","meaning":"Nông thôn","prompt":"a single rural (nghĩa: Nông thôn). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B07/057_rural@sm.webp"},{"batch":"B07","stt":"097","key":"refine","word":"Refine","meaning":"Tinh chế","prompt":"a single refine (nghĩa: Tinh chế). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B07/097_refine@sm.webp"},{"batch":"B07","stt":"126","key":"wholesale","word":"Wholesale","meaning":"Bán sỉ","prompt":"a single wholesale (nghĩa: Bán sỉ). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B07/126_wholesale@sm.webp"},{"batch":"B07","stt":"153","key":"tour-guide","word":"Tour guide","meaning":"Hướng dẫn viên","prompt":"a single tour guide (nghĩa: Hướng dẫn viên). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B07/153_tour-guide@sm.webp"},{"batch":"B07","stt":"164","key":"euphemism","word":"Euphemism","meaning":"Lối nói giảm nhẹ","prompt":"a single euphemism (nghĩa: Lối nói giảm nhẹ). Flat 2D vector sticker for a kids' English app, centered on plain white background, thick uniform black outline, flat muted pastel colors, one hard cel-shade on left and bottom, light from top right, lavender shadows, small grey ellipse ground shadow. No text, no letters, no numbers, no frame, no gradient, no 3D.","img":"../../public/cards/B07/164_euphemism@sm.webp"}];
+const bad = new Set();
+const grid = document.getElementById('grid');
+cards.forEach((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = '<img loading="lazy" src="'+c.img+'"><div class="s">#'+c.stt+'</div><div class="w">'+c.word+'</div><div class="m">'+c.meaning+'</div>';
+  el.onclick = () => {
+    if (bad.has(i)) { bad.delete(i); el.classList.remove('bad'); }
+    else { bad.add(i); el.classList.add('bad'); }
+    document.getElementById('cnt').textContent = bad.size;
+  };
+  grid.appendChild(el);
+});
+function esc(v){ const s = String(v||''); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function exportRetry(){
+  const rows = ['batch,STT,word,meaning,prompt'];
+  [...bad].forEach(i => { const c = cards[i]; rows.push([c.batch,c.stt,c.word,c.meaning,c.prompt].map(esc).join(',')); });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rows.join('\n')+'\n'], {type:'text/csv'}));
+  a.download = 'RETRY-B07.csv';
+  a.click();
+}
+</script></body></html>
