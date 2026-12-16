@@ -1,4 +1,5 @@
 import Emoji from '../../components/Emoji';
+import Icon from '../../components/Icon';
 import { getMilestoneProgress } from '../../../shared/cosmetics-data.js';
 
 export default function CosmeticMilestoneModal({
@@ -50,7 +51,7 @@ export default function CosmeticMilestoneModal({
         {/* Thông tin vật phẩm */}
         <div className="d-flex align-items-center gap-3 p-3 rounded-3 mb-3" style={{ backgroundColor: '#FAFBFB', border: '1.5px solid #E5E7EB' }}>
           <div
-            className="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0"
+            className="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0 overflow-hidden"
             style={{
               width: '64px',
               height: '64px',
@@ -58,7 +59,20 @@ export default function CosmeticMilestoneModal({
               border: '1.5px solid #ECEFF1',
             }}
           >
-            <Emoji e={item.emoji} size={40} />
+            {(item.bgImage || item.iconImage) ? (
+              <img
+                src={item.bgImage || item.iconImage}
+                alt={item.name}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: item.bgImage ? 'cover' : 'contain',
+                  padding: item.bgImage ? 0 : '6px',
+                }}
+              />
+            ) : (
+              <Emoji e={item.emoji} size={40} />
+            )}
           </div>
           <div className="min-w-0 flex-grow-1">
             <div className="d-flex align-items-center gap-2 mb-1">
@@ -117,7 +131,7 @@ export default function CosmeticMilestoneModal({
 
         {/* Giải thích rõ ràng */}
         <div className="alert alert-light border small text-muted mb-3 d-flex align-items-start gap-2" style={{ borderRadius: '12px', fontSize: '0.9rem' }}>
-          <span style={{ fontSize: '1.15rem' }}>💡</span>
+          <Icon name="bulb" size={18} className="flex-shrink-0 mt-1" />
           <div>
             Đồ <strong>Mốc học tập</strong> là phần thưởng vinh danh <strong>hoàn toàn MIỄN PHÍ</strong> (0 Sữa, 0 Gem).
             Chỉ cần chăm chỉ rèn luyện và đạt mốc mục tiêu là bạn có thể trang bị ngay cho thú cưng!
@@ -136,7 +150,7 @@ export default function CosmeticMilestoneModal({
                 onClose?.();
               }}
             >
-              {isEquipped ? '✓ Đang mặc trên Pet' : '👗 Mặc cho thú cưng ngay'}
+              {isEquipped ? '✓ Đang mặc trên Pet' : <><Icon name="ui_wardrobe" size={18} className="me-1" /> Mặc cho thú cưng ngay</>}
             </button>
           ) : (
             <button

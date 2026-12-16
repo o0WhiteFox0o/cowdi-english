@@ -1,5 +1,8 @@
 import { PET_REGISTRY, getEvolutionInfo } from '../../data/pets';
+import { COSMETIC_MAP } from '../../../shared/cosmetics-data.js';
 import PetPreview from '../../components/pet/PetPreview';
+import Icon from '../../components/Icon';
+import Emoji from '../../components/Emoji';
 
 export default function PetDressingModal({
   open,
@@ -32,7 +35,7 @@ export default function PetDressingModal({
       >
         <div className="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
           <div className="d-flex align-items-center gap-2">
-            <span style={{ fontSize: '1.35rem' }}>👗</span>
+            <Icon name="ui_wardrobe" size={24} />
             <h4 className="mb-0 fw-bold" style={{ fontSize: '1.25rem' }}>Phòng thử đồ thú cưng</h4>
           </div>
           <button
@@ -89,21 +92,41 @@ export default function PetDressingModal({
 
         {/* Trạng thái xem thử */}
         <div className="text-center text-muted mb-3" style={{ fontSize: '0.95rem', lineHeight: 1.4 }}>
-          {previewItem ? (
-            <div>
-              Đang ướm thử: <strong className="text-dark">{previewItem.emoji} {previewItem.name}</strong>
-              <div className="mt-2">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 fw-bold"
-                  style={{ fontSize: '0.92rem' }}
-                  onClick={onClearPreview}
-                >
-                  ✕ Bỏ ướm thử
-                </button>
+          {previewItem ? (() => {
+            const thumb = previewItem.bgImage || previewItem.iconImage || COSMETIC_MAP[previewItem.id]?.bgImage || COSMETIC_MAP[previewItem.id]?.iconImage;
+            return (
+              <div>
+                <div className="d-inline-flex align-items-center gap-2">
+                  <span>Đang ướm thử:</span>
+                  {thumb ? (
+                    <img
+                      src={thumb}
+                      alt={previewItem.name}
+                      style={{
+                        width: previewItem.category === 'room' ? '28px' : '22px',
+                        height: '22px',
+                        objectFit: previewItem.category === 'room' ? 'cover' : 'contain',
+                        borderRadius: previewItem.category === 'room' ? '5px' : 0,
+                      }}
+                    />
+                  ) : (
+                    <Emoji e={previewItem.emoji} size={18} />
+                  )}
+                  <strong className="text-dark">{previewItem.name}</strong>
+                </div>
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 fw-bold"
+                    style={{ fontSize: '0.92rem' }}
+                    onClick={onClearPreview}
+                  >
+                    ✕ Bỏ ướm thử
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : (
+            );
+          })() : (
             <span><strong className="text-dark">{currentPet.customName || species?.name}</strong> đang hiển thị đồ hiện có. Bấm một món đồ trong shop để xem thử lên pet.</span>
           )}
         </div>

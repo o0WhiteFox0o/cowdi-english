@@ -338,7 +338,7 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
             style={{ fontSize: '0.95rem', height: '36px', lineHeight: 1 }}
             onClick={() => setDressingModalOpen(true)}
           >
-            <span style={{ fontSize: '1.1rem' }}>👗</span> Phòng thử đồ
+            <Icon name="ui_wardrobe" size={18} /> Phòng thử đồ
           </button>
         </div>
       )}
@@ -365,14 +365,14 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
             className={`shop-toolbar-filter ${activeFilterCount > 0 ? 'active' : ''}`}
             onClick={() => setFilterSheetOpen(true)}
           >
-            <span>🔍</span> Lọc {activeFilterCount > 0 && `(${activeFilterCount})`}
+            <Icon name="ui_search" size={16} /> Lọc {activeFilterCount > 0 && `(${activeFilterCount})`}
           </button>
 
           <span
             className="shop-toolbar-badge d-none d-sm-inline-flex"
             title="Mua combo Nền + Hào quang cùng chủ đề giảm 20%"
           >
-            ✨ Combo -20%
+            <Icon name="tab_cosmetics" size={16} className="me-1" /> Combo -20%
           </span>
         </div>
       </div>
@@ -429,9 +429,11 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
             const isMilestoneUnlocked = isMilestone && (isOwned || checkCosmeticUnlocked(item, userStats || {}));
 
             const isRoom = item.category === 'room';
+            const fallbackMeta = COSMETIC_MAP[item.id];
             // Ảnh do Admin tải lên (imageOverrides) được ưu tiên hơn ảnh mặc định
             const customImg = resolveCosmeticImage(item.id, null);
-            const previewImg = customImg || item.bgImage;
+            const previewImg = customImg || item.bgImage || fallbackMeta?.bgImage;
+            const effectImg = customImg || item.iconImage || fallbackMeta?.iconImage;
             const roomPreviewBg = previewImg
               ? `url('${previewImg}') center / cover no-repeat, ${item.bgStyle || '#E8F5E9'}`
               : (item.bgStyle || 'linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%)');
@@ -484,14 +486,14 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
                         )}
                       </div>
 
-                      {/* Icon Hào quang 48px, không khung trắng; ưu tiên ảnh Admin tải lên */}
+                      {/* Icon Hào quang 48px, không khung trắng; ưu tiên ảnh Admin tải lên rồi đến iconImage mặc định */}
                       <div className="d-flex align-items-center justify-content-center mx-auto my-2" style={{ height: '56px' }}>
-                        {customImg ? (
+                        {effectImg ? (
                           <img
-                            src={customImg}
+                            src={effectImg}
                             alt={item.name}
                             loading="lazy"
-                            style={{ width: '48px', height: '48px', objectFit: 'contain' }}
+                            style={{ width: '52px', height: '52px', objectFit: 'contain' }}
                           />
                         ) : (
                           <Emoji e={item.emoji} size={48} />
@@ -527,7 +529,7 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
                         {isMilestoneUnlocked ? (
                           <span>🟢 Mặc ngay</span>
                         ) : (
-                          <span className="text-truncate">🔒 {item.note || 'Mốc học'}</span>
+                          <span className="text-truncate d-inline-flex align-items-center gap-1"><Icon name="ui_lock" size={14} /> {item.note || 'Mốc học'}</span>
                         )}
                       </button>
                     ) : item.rarity === 'season' ? (
@@ -541,7 +543,7 @@ export default function CosmeticsTab({ selectedPetId, onSelectPetId, wallet: pro
                         }}
                         title="Vật phẩm nhận qua Thẻ Mùa"
                       >
-                        🎫 Thẻ Mùa
+                        <Icon name="ui_ticket" size={16} className="me-1" /> Thẻ Mùa
                       </button>
                     ) : (
                       <button

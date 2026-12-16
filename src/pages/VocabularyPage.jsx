@@ -914,6 +914,8 @@ export default function VocabularyPage() {
           )}
           <Flashcard
             cards={fcOrderedCards.length > 0 ? fcOrderedCards : filteredWords}
+            topicId={selectedTopic?.id || null}
+            subtopicId={selectedSub?.id || null}
             ttsRate={groupRules?.ttsRate || 0.85}
             muted={muted}
             onEncounter={handleTopicEncounter}

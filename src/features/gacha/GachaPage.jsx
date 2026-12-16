@@ -228,7 +228,7 @@ export default function GachaPage() {
   if (!user) {
     return (
       <div className="text-center py-5">
-        <div className="fs-1 mb-2">🎰</div>
+        <div className="mb-2"><Icon name="ui_gacha" size={56} /></div>
         <h4 className="fw-bold">Gacha Pet Cowdi</h4>
         <p className="text-muted">Vui lòng đăng nhập để sử dụng máy quay Gacha.</p>
       </div>
@@ -294,7 +294,7 @@ export default function GachaPage() {
             ←
           </button>
           <div>
-            <h4 className="fw-bold mb-0">🎰 Máy Quay Gacha Pet</h4>
+            <h4 className="fw-bold mb-0 d-flex align-items-center gap-2"><Icon name="ui_gacha" size={26} /> Máy Quay Gacha Pet</h4>
             <div className="text-muted small">Tỉ lệ 67/22/8/3 · Bảo hiểm: Sử thi+ mỗi 10 lượt, Giới hạn ở lượt 60</div>
           </div>
         </div>
@@ -344,7 +344,7 @@ export default function GachaPage() {
                   🎫 <strong>{tickets}</strong> Vé Gacha
                 </span>
                 <span className="badge bg-white text-dark border px-3 py-2 fs-6 shadow-sm">
-                  💎 <strong>{gems}</strong> Gem
+                  <Icon name="res_gem" size={18} className="me-1" /> <strong>{gems}</strong> Gem
                 </span>
               </div>
               <div className="d-flex align-items-center gap-2 flex-wrap">
@@ -413,7 +413,7 @@ export default function GachaPage() {
           {info?.giftCards?.heldCards?.length > 0 && (
             <div className="alert alert-warning d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-3 rounded-4">
               <div className="small">
-                🎁 Bạn đang giữ <strong>{info.giftCards.heldCards.length} Thẻ tặng pet</strong> (còn {info.giftCards.remainingMonthlySends}/{info.giftCards.monthlyLimit} lượt gửi tháng này). Hết hạn 60 ngày tự đổi +10 💎.
+                <Icon name="ui_gift" size={18} className="me-1" /> Bạn đang giữ <strong>{info.giftCards.heldCards.length} Thẻ tặng pet</strong> (còn {info.giftCards.remainingMonthlySends}/{info.giftCards.monthlyLimit} lượt gửi tháng này). Hết hạn 60 ngày tự đổi +10 <Icon name="res_gem" size={15} />.
               </div>
               <button type="button" className="btn btn-sm btn-dark rounded-pill text-nowrap" onClick={() => navigate('/friends')}>
                 Tặng bạn →
@@ -428,7 +428,7 @@ export default function GachaPage() {
               className={`btn btn-sm fw-bold ${tab === 'machine' ? 'btn-dark' : 'btn-outline-secondary'}`}
               onClick={() => setTab('machine')}
             >
-              🎰 Quay thưởng
+              <Icon name="ui_gacha" size={18} className="me-1" /> Quay thưởng
             </button>
             <button
               type="button"
@@ -757,7 +757,7 @@ export default function GachaPage() {
                         return (
                           <div key={grp.batchRef} className="border rounded-3 p-2 mb-2 bg-light">
                             <div className="d-flex justify-content-between align-items-center mb-1">
-                              <span className="fw-bold">🎰 Quay {grp.items.length}</span>
+                              <span className="fw-bold d-inline-flex align-items-center gap-1"><Icon name="ui_gacha" size={16} /> Quay {grp.items.length}</span>
                               <span className="text-muted" style={{ fontSize: '0.72rem' }}>
                                 {new Date(grp.createdAt).toLocaleDateString('vi-VN')}
                               </span>

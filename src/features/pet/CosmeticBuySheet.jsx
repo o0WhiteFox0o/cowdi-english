@@ -55,7 +55,7 @@ export default function CosmeticBuySheet({
         <div className="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
           <div className="d-flex align-items-center gap-2">
             <span
-              className="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+              className="d-flex align-items-center justify-content-center rounded-3 shadow-sm overflow-hidden"
               style={{
                 width: '48px',
                 height: '48px',
@@ -66,7 +66,20 @@ export default function CosmeticBuySheet({
                 border: '1px solid #e9ecef',
               }}
             >
-              <Emoji e={item.emoji} size={30} />
+              {(item.bgImage || item.iconImage) ? (
+                <img
+                  src={item.bgImage || item.iconImage}
+                  alt={item.name}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: item.bgImage ? 'cover' : 'contain',
+                    padding: item.bgImage ? 0 : '4px',
+                  }}
+                />
+              ) : (
+                <Emoji e={item.emoji} size={30} />
+              )}
             </span>
             <div>
               <div className="d-flex align-items-center gap-1">

@@ -221,7 +221,7 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
               <button className="btn btn-sm btn-light" onClick={onClose} aria-label="Đóng">✕</button>
             </div>
             <p className="text-muted small mb-2">
-              Một mã/QR dùng được cho nhiều bạn mới — mỗi bạn được chọn 🐮 Nhận Cowdi hoặc 🎰 Quay pet khởi đầu. Khi bạn mới học thật 3 bài (trong ít nhất 2 ngày), bạn nhận 💎 +3 Gem và bạn mới nhận 🥛 +500 Sữa!
+              Một mã/QR dùng được cho nhiều bạn mới — mỗi bạn được chọn <strong>Nhận Cowdi</strong> hoặc <Icon name="ui_gacha" size={16} /> <strong>Quay pet khởi đầu</strong>. Khi bạn mới học thật 3 bài (trong ít nhất 2 ngày), bạn nhận <Icon name="res_gem" size={15} /> +3 Gem và bạn mới nhận <Icon name="res_milk" size={15} /> +500 Sữa!
             </p>
             <div className="alert alert-light border small py-2 px-3 mb-3">
               💡 Mời bạn cùng lớp hoặc cùng mục tiêu học để gặp nhau trên lộ trình.
@@ -390,7 +390,7 @@ export default function InviteSheet({ open, onClose, prefilledMessage }) {
                   </div>
                 ) : (
                   <div className="text-success fw-semibold mb-2">
-                    🏆 Bạn đã hoàn thành toàn bộ các mốc Đại sứ Cowdi!
+                    <Icon name="trophy" size={18} className="me-1" /> Bạn đã hoàn thành toàn bộ các mốc Đại sứ Cowdi!
                   </div>
                 )}
 

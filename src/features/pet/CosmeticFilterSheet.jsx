@@ -59,7 +59,7 @@ export default function CosmeticFilterSheet({
       >
         <div className="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
           <div className="d-flex align-items-center gap-2">
-            <span style={{ fontSize: '1.35rem' }}>🔍</span>
+            <Icon name="ui_search" size={22} />
             <h4 className="mb-0 fw-bold" style={{ fontSize: '1.25rem' }}>Bộ lọc & Phân loại</h4>
           </div>
           <button

@@ -627,6 +627,18 @@ export const EFFECT_ITEMS = [
   },
 ];
 
+// Chuẩn hoá đường dẫn ảnh mặc định đồng bộ storybook pastel cho toàn bộ 26 Nền & 15 Hào quang
+for (const bg of BACKGROUND_ITEMS) {
+  bg.bgImage = `/image/shop/backgrounds/${bg.id}.webp`;
+}
+for (const eff of EFFECT_ITEMS) {
+  eff.iconImage = `/image/shop/effects/${eff.id}.webp`;
+  eff.auraRingImage = `/image/shop/auras/${eff.id}_ring.webp`;
+  if (eff.aura && !eff.aura.image) {
+    eff.aura.image = eff.iconImage;
+  }
+}
+
 // Tất cả đồ trang trí gộp chung
 export const ALL_COSMETIC_ITEMS = [...BACKGROUND_ITEMS, ...EFFECT_ITEMS];
 

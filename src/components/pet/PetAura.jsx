@@ -19,6 +19,8 @@ export default function PetAura({
   configOverride = null,
 }) {
   const item = auraItem || (effectId ? COSMETIC_MAP[effectId] : null);
+  const fallbackItem = item?.id ? COSMETIC_MAP[item.id] : null;
+  const ringImg = item?.auraRingImage || fallbackItem?.auraRingImage || null;
 
   const cfg = useMemo(() => {
     if (!item && !configOverride) return null;
@@ -29,10 +31,14 @@ export default function PetAura({
   if (!cfg) return null;
   if (layer === 'front' && cfg.layer !== 'both') return null;
 
+  const particleImg = cfg.image || item?.iconImage || fallbackItem?.iconImage || null;
+
   const count = Math.max(1, Math.min(16, Number(cfg.count) || 6));
   const radiusPx = Math.round(petSize * (Number(cfg.radius) || 0.62));
+  const ringSizePx = Math.round(petSize * 1.92);
   const durationSec = Math.max(1.2, 6 / Math.max(0.25, Number(cfg.speed) || 1));
-  const particleSize = Math.max(16, Math.round(petSize * 0.16));
+  const particleSize = Math.max(20, Math.round(petSize * 0.19));
+  const spinRing = cfg.type === 'orbit' || cfg.type === 'ring' || item?.id === 'effect_galaxy_spin' || item?.id === 'effect_golden_dragon' || item?.id === 'effect_leaves' || item?.id === 'effect_cherry_petals';
 
   // Chia hạt cho lớp sau & lớp trước (nếu layer === 'both')
   const indices = [];
@@ -58,26 +64,43 @@ export default function PetAura({
       style={centerStyle}
       aria-hidden="true"
     >
-      {/* Vòng sáng nền (chỉ vẽ ở lớp behind) */}
+      {/* Vòng sáng nền + Ảnh Vòng Hào Quang vẽ riêng (chỉ vẽ ở lớp behind) */}
       {layer === 'behind' && (
-        <div
-          className="pet-aura-glow"
-          style={{
-            width: `${Math.round(radiusPx * 1.9)}px`,
-            height: `${Math.round(radiusPx * 1.9)}px`,
-            background: `radial-gradient(circle, ${cfg.glowColor || 'rgba(255,215,0,0.42)'} 0%, transparent 70%)`,
-            borderColor: cfg.type === 'ring' ? (cfg.glowColor || 'rgba(255,215,0,0.55)') : 'transparent',
-            animationDuration: `${durationSec}s`,
-          }}
-        />
+        <>
+          <div
+            className="pet-aura-glow"
+            style={{
+              width: `${Math.round(radiusPx * 2.0)}px`,
+              height: `${Math.round(radiusPx * 2.0)}px`,
+              background: `radial-gradient(circle, ${cfg.glowColor || 'rgba(255,215,0,0.42)'} 0%, transparent 72%)`,
+              borderColor: 'transparent',
+              animationDuration: `${durationSec}s`,
+            }}
+          />
+          {ringImg && (
+            <img
+              src={ringImg}
+              alt=""
+              className={`pet-aura-ring-art ${spinRing ? 'is-spin' : 'is-breathe'}`}
+              style={{
+                width: `${ringSizePx}px`,
+                height: `${ringSizePx}px`,
+                animationDuration: spinRing ? `${Math.max(12, durationSec * 3.2)}s` : `${Math.max(2.6, durationSec * 0.75)}s`,
+              }}
+            />
+          )}
+        </>
       )}
 
-      {/* Các hạt bay quanh tâm pet */}
+      {/* Các hạt bay quanh tâm pet (đẩy rộng ra 2 bên khi rơi/bay để không bị thân Pet che) */}
       {cfg.type !== 'glow' && indices.map((i) => {
         const angleDeg = (360 / count) * i;
         const angleRad = (angleDeg * Math.PI) / 180;
-        const x = Math.round(Math.cos(angleRad) * radiusPx);
-        const y = Math.round(Math.sin(angleRad) * radiusPx * (cfg.type === 'ring' ? 0.82 : 0.9));
+        let x = Math.round(Math.cos(angleRad) * radiusPx);
+        if ((cfg.type === 'fall' || cfg.type === 'rise') && Math.abs(x) < radiusPx * 0.48) {
+          x = Math.round((x >= 0 ? 1 : -1) * radiusPx * 0.68);
+        }
+        const y = Math.round(Math.sin(angleRad) * radiusPx * (cfg.type === 'ring' ? 0.84 : 0.92));
         const delay = `${((i / count) * -durationSec).toFixed(2)}s`;
 
         return (
@@ -93,9 +116,9 @@ export default function PetAura({
               animationDelay: delay,
             }}
           >
-            {cfg.image ? (
+            {particleImg ? (
               <img
-                src={cfg.image}
+                src={particleImg}
                 alt=""
                 style={{ width: particleSize, height: particleSize, objectFit: 'contain' }}
               />
@@ -121,6 +144,21 @@ export default function PetAura({
           border-radius: 50%;
           border: 2px solid transparent;
           animation: petAuraGlowPulse 3s ease-in-out infinite;
+        }
+        .pet-aura-ring-art {
+          position: absolute;
+          left: 0;
+          top: 0;
+          transform: translate(-50%, -50%);
+          object-fit: contain;
+          pointer-events: none;
+          filter: drop-shadow(0 2px 10px rgba(0,0,0,0.08));
+        }
+        .pet-aura-ring-art.is-spin {
+          animation: petAuraSpin 18s linear infinite;
+        }
+        .pet-aura-ring-art.is-breathe {
+          animation: petAuraGlowPulse 3.2s ease-in-out infinite;
         }
         .pet-aura-type-ring .pet-aura-glow {
           border-style: dashed;

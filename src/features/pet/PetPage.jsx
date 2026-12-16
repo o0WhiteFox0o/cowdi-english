@@ -399,12 +399,12 @@ export default function PetPage() {
             <div className="d-flex flex-column gap-2">
               {evoCheck.checks.map((chk, idx) => (
                 <div key={idx} className="d-flex justify-content-between align-items-center small p-2 rounded border bg-light">
-                  <span>
-                    {chk.key === 'milk' && '🥛 Sữa'}
-                    {chk.key === 'gem' && '💎 Gem'}
-                    {chk.key === 'stone' && '🪨 Đá nguyên tố'}
-                    {chk.key === 'totalSkills' && '📚 Tổng điểm 4 kỹ năng'}
-                    {chk.kind === 'skill' && `🎯 Kỹ năng ${chk.key}`}
+                  <span className="d-inline-flex align-items-center gap-1">
+                    {chk.key === 'milk' && <><Icon name="res_milk" size={18} /> Sữa</>}
+                    {chk.key === 'gem' && <><Icon name="res_gem" size={18} /> Gem</>}
+                    {chk.key === 'stone' && <><Icon name="res_stone" size={18} /> Đá nguyên tố</>}
+                    {chk.key === 'totalSkills' && <><Icon name="ui_library" size={18} /> Tổng điểm 4 kỹ năng</>}
+                    {chk.kind === 'skill' && <><Icon name="target" size={18} /> Kỹ năng {chk.key}</>}
                   </span>
                   <span className={chk.ok ? 'text-success fw-bold' : 'text-danger fw-bold'}>
                     {chk.have} / {chk.need} {chk.ok ? '✓' : '✗'}
@@ -420,12 +420,12 @@ export default function PetPage() {
             disabled={!evoCheck.ok || evolving}
             onClick={handleEvolve}
           >
-            {evolving ? 'Đang tiến hóa...' : evoCheck.ok ? '✨ Tiến hóa ngay!' : 'Chưa đủ điều kiện'}
+            {evolving ? 'Đang tiến hóa...' : evoCheck.ok ? <><Icon name="tab_cosmetics" size={18} className="me-1" /> Tiến hóa ngay!</> : 'Chưa đủ điều kiện'}
           </button>
         </div>
       ) : (
         <div className="pet-section-card mb-3 text-center py-3">
-          <span className="badge bg-warning text-dark fs-6">👑 Pet đã đạt cấp tối đa</span>
+          <span className="badge bg-warning text-dark fs-6 d-inline-flex align-items-center gap-1"><Icon name="ui_crown" size={18} /> Pet đã đạt cấp tối đa</span>
         </div>
       )}
 
@@ -524,10 +524,10 @@ export default function PetPage() {
             </div>
             {q.canClaim ? (
               <button className="pet-quest-claim" onClick={() => completeDailyQuest(q.id)}>
-                +{q.reward} 🥛 Sữa
+                +{q.reward} <Icon name="res_milk" size={15} className="ms-1" /> Sữa
               </button>
             ) : (
-              <span className="pet-quest-reward">+{q.reward} 🥛</span>
+              <span className="pet-quest-reward">+{q.reward} <Icon name="res_milk" size={15} /></span>
             )}
           </div>
         ))}
@@ -553,7 +553,7 @@ export default function PetPage() {
         <Link to={`/shop?from=pet&pet=${petData.activePetId || ''}`} className="pet-action-card">
           <div className="pet-action-icon"><Icon name="bag" size={36} /></div>
           <div className="pet-action-label">Cửa hàng</div>
-          <div className="pet-action-hint">🥛 {(userData.wallet?.milk || userData.availableXP || 0).toLocaleString('vi-VN')}</div>
+          <div className="pet-action-hint"><Icon name="res_milk" size={16} className="me-1" /> {(userData.wallet?.milk || userData.availableXP || 0).toLocaleString('vi-VN')}</div>
         </Link>
       </div>
 
