@@ -71,7 +71,11 @@
   },
   "accommodate": {
     "word": "Accommodate",
-    "lessonId": "toeic-reading-part6"
+    "lessonId": "toeic-reading-part6",
+    "hasArt": true,
+    "artPath": "B07/145_accommodate",
+    "batch": "B07",
+    "stt": 145
   },
   "accommodation": {
     "word": "Accommodation",
@@ -91,7 +95,11 @@
   },
   "account-for": {
     "word": "Account for",
-    "lessonId": "ielts-pre-task1-bar"
+    "lessonId": "ielts-pre-task1-bar",
+    "hasArt": true,
+    "artPath": "B07/028_account-for",
+    "batch": "B07",
+    "stt": 28
   },
   "accountability": {
     "word": "Accountability",
@@ -140,7 +148,11 @@
   },
   "address": {
     "word": "Address",
-    "lessonId": "ielts-foundation-listening"
+    "lessonId": "ielts-foundation-listening",
+    "hasArt": true,
+    "artPath": "B07/021_address",
+    "batch": "B07",
+    "stt": 21
   },
   "adhere-to": {
     "word": "Adhere to",
@@ -148,7 +160,11 @@
   },
   "adjacent": {
     "word": "Adjacent",
-    "lessonId": "toeic-listening-reading"
+    "lessonId": "toeic-listening-reading",
+    "hasArt": true,
+    "artPath": "B07/117_adjacent",
+    "batch": "B07",
+    "stt": 117
   },
   "adjacent-to": {
     "word": "Adjacent to",
@@ -156,7 +172,11 @@
   },
   "adjourn": {
     "word": "Adjourn",
-    "lessonId": "toeic-vocab-meetings"
+    "lessonId": "toeic-vocab-meetings",
+    "hasArt": true,
+    "artPath": "B07/129_adjourn",
+    "batch": "B07",
+    "stt": 129
   },
   "adjust": {
     "word": "Adjust",
@@ -200,7 +220,11 @@
   },
   "adrenaline": {
     "word": "Adrenaline",
-    "lessonId": "ielts-vocab-sports"
+    "lessonId": "ielts-vocab-sports",
+    "hasArt": true,
+    "artPath": "B07/072_adrenaline",
+    "batch": "B07",
+    "stt": 72
   },
   "adult": {
     "word": "Adult",
@@ -255,7 +279,11 @@
   },
   "aesthetic": {
     "word": "Aesthetic",
-    "lessonId": "ielts-vocab-art"
+    "lessonId": "ielts-vocab-art",
+    "hasArt": true,
+    "artPath": "B07/062_aesthetic",
+    "batch": "B07",
+    "stt": 62
   },
   "aesthetic-appeal": {
     "word": "Aesthetic appeal",
@@ -279,7 +307,11 @@
   "africa": {
     "word": "Africa",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/230_africa",
+    "batch": "B05",
+    "stt": 230
   },
   "african": {
     "word": "African",
@@ -371,7 +403,11 @@
   },
   "aisle": {
     "word": "Aisle",
-    "lessonId": "toeic-vocab-retail"
+    "lessonId": "toeic-vocab-retail",
+    "hasArt": true,
+    "artPath": "B07/116_aisle",
+    "batch": "B07",
+    "stt": 116
   },
   "alarm": {
     "word": "Alarm",
@@ -384,7 +420,11 @@
   "alaska": {
     "word": "Alaska",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/256_alaska",
+    "batch": "B05",
+    "stt": 256
   },
   "albeit": {
     "word": "Albeit",
@@ -407,7 +447,11 @@
   "algae": {
     "word": "Algae",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/084_algae",
+    "batch": "B05",
+    "stt": 84
   },
   "algorithm": {
     "word": "Algorithm",
@@ -518,7 +562,11 @@
   "ambassador": {
     "word": "Ambassador",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/238_ambassador",
+    "batch": "B05",
+    "stt": 238
   },
   "ambiguous": {
     "word": "Ambiguous",
@@ -602,7 +650,11 @@
   "amusement-park": {
     "word": "Amusement park",
     "topic": "public-places",
-    "subtopic": "places-entertainment"
+    "subtopic": "places-entertainment",
+    "hasArt": true,
+    "artPath": "B05/120_amusement-park",
+    "batch": "B05",
+    "stt": 120
   },
   "an-apple": {
     "word": "An apple",
@@ -651,7 +703,11 @@
   },
   "ancient": {
     "word": "Ancient",
-    "lessonId": "ielts-vocab-history"
+    "lessonId": "ielts-vocab-history",
+    "hasArt": true,
+    "artPath": "B07/073_ancient",
+    "batch": "B07",
+    "stt": 73
   },
   "anecdote": {
     "word": "Anecdote",
@@ -757,7 +813,11 @@
   "antique-shop": {
     "word": "Antique shop",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/198_antique-shop",
+    "batch": "B05",
+    "stt": 198
   },
   "antithesis": {
     "word": "Antithesis",
@@ -865,7 +925,11 @@
   },
   "appliance": {
     "word": "Appliance",
-    "lessonId": "b1-vocab-daily-life"
+    "lessonId": "b1-vocab-daily-life",
+    "hasArt": true,
+    "artPath": "B07/009_appliance",
+    "batch": "B07",
+    "stt": 9
   },
   "applicant": {
     "word": "Applicant",
@@ -925,7 +989,11 @@
   "aquarium": {
     "word": "Aquarium",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/134_aquarium",
+    "batch": "B05",
+    "stt": 134
   },
   "arabic": {
     "word": "Arabic",
@@ -969,7 +1037,11 @@
   "arctic": {
     "word": "Arctic",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/094_arctic",
+    "batch": "B05",
+    "stt": 94
   },
   "arena": {
     "word": "Arena",
@@ -1037,7 +1109,11 @@
   "art-studio": {
     "word": "Art studio",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/199_art-studio",
+    "batch": "B05",
+    "stt": 199
   },
   "article": {
     "word": "Article",
@@ -1101,7 +1177,11 @@
   "asian": {
     "word": "Asian",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/252_asian",
+    "batch": "B05",
+    "stt": 252
   },
   "aspect": {
     "word": "Aspect",
@@ -1177,12 +1257,20 @@
   "atm": {
     "word": "ATM",
     "lessonId": "toeic-vocab-banking",
+    "hasArt": true,
+    "artPath": "B05/126_atm",
+    "batch": "B05",
+    "stt": 126,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
   "atmosphere": {
     "word": "Atmosphere",
     "lessonId": "ielts-pre-speaking",
+    "hasArt": true,
+    "artPath": "B05/071_atmosphere",
+    "batch": "B05",
+    "stt": 71,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -1263,7 +1351,11 @@
   "aurora": {
     "word": "Aurora",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/078_aurora",
+    "batch": "B05",
+    "stt": 78
   },
   "australia": {
     "word": "Australia",
@@ -1293,12 +1385,20 @@
   },
   "autonomy": {
     "word": "Autonomy",
-    "lessonId": "b2-advanced-topics"
+    "lessonId": "b2-advanced-topics",
+    "hasArt": true,
+    "artPath": "B07/010_autonomy",
+    "batch": "B07",
+    "stt": 10
   },
   "autumn": {
     "word": "Autumn",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/033_autumn",
+    "batch": "B05",
+    "stt": 33
   },
   "available": {
     "word": "Available",
@@ -1378,11 +1478,19 @@
   },
   "background": {
     "word": "Background",
-    "lessonId": "b1-speaking-1"
+    "lessonId": "b1-speaking-1",
+    "hasArt": true,
+    "artPath": "B07/006_background",
+    "batch": "B07",
+    "stt": 6
   },
   "backorder": {
     "word": "Backorder",
-    "lessonId": "toeic-vocab-shipping"
+    "lessonId": "toeic-vocab-shipping",
+    "hasArt": true,
+    "artPath": "B07/135_backorder",
+    "batch": "B07",
+    "stt": 135
   },
   "backpack": {
     "word": "Backpack",
@@ -1461,7 +1569,11 @@
   "bakery": {
     "word": "Bakery",
     "topic": "public-places",
-    "subtopic": "places-shopping"
+    "subtopic": "places-shopping",
+    "hasArt": true,
+    "artPath": "B05/109_bakery",
+    "batch": "B05",
+    "stt": 109
   },
   "balance": {
     "word": "Balance",
@@ -1558,7 +1670,11 @@
   "bank": {
     "word": "Bank",
     "topic": "public-places",
-    "subtopic": "places-services"
+    "subtopic": "places-services",
+    "hasArt": true,
+    "artPath": "B05/099_bank",
+    "batch": "B05",
+    "stt": 99
   },
   "banner-ad": {
     "word": "Banner ad",
@@ -1586,12 +1702,20 @@
   "barber": {
     "word": "Barber",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/150_barber",
+    "batch": "B05",
+    "stt": 150
   },
   "barbershop": {
     "word": "Barbershop",
     "topic": "public-places",
-    "subtopic": "places-shopping"
+    "subtopic": "places-shopping",
+    "hasArt": true,
+    "artPath": "B05/114_barbershop",
+    "batch": "B05",
+    "stt": 114
   },
   "bargain": {
     "word": "Bargain",
@@ -1931,12 +2055,20 @@
   "berry": {
     "word": "Berry",
     "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/049_berry",
+    "batch": "B05",
+    "stt": 49,
     "topic": "nature",
     "subtopic": "nature-more"
   },
   "bet": {
     "word": "Bet",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/282_bet",
+    "batch": "B05",
+    "stt": 282
   },
   "betray": {
     "word": "Betray",
@@ -2010,7 +2142,11 @@
   },
   "bilingual": {
     "word": "Bilingual",
-    "lessonId": "ielts-vocab-language"
+    "lessonId": "ielts-vocab-language",
+    "hasArt": true,
+    "artPath": "B07/070_bilingual",
+    "batch": "B07",
+    "stt": 70
   },
   "bill": {
     "word": "Bill",
@@ -2042,7 +2178,11 @@
   },
   "biodiversity": {
     "word": "Biodiversity",
-    "lessonId": "ielts-vocab-environment"
+    "lessonId": "ielts-vocab-environment",
+    "hasArt": true,
+    "artPath": "B07/034_biodiversity",
+    "batch": "B07",
+    "stt": 34
   },
   "bird": {
     "word": "bird",
@@ -2354,7 +2494,11 @@
   "border": {
     "word": "Border",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/236_border",
+    "batch": "B05",
+    "stt": 236
   },
   "bored": {
     "word": "Bored",
@@ -2494,7 +2638,11 @@
   },
   "brand-loyalty": {
     "word": "Brand loyalty",
-    "lessonId": "ielts-vocab-shopping"
+    "lessonId": "ielts-vocab-shopping",
+    "hasArt": true,
+    "artPath": "B07/086_brand-loyalty",
+    "batch": "B07",
+    "stt": 86
   },
   "brave": {
     "word": "Brave",
@@ -2526,11 +2674,19 @@
   },
   "break": {
     "word": "Break",
-    "lessonId": "toeic-basics-office"
+    "lessonId": "toeic-basics-office",
+    "hasArt": true,
+    "artPath": "B07/112_break",
+    "batch": "B07",
+    "stt": 112
   },
   "break-down": {
     "word": "Break down",
-    "lessonId": "b2-use-of-english"
+    "lessonId": "b2-use-of-english",
+    "hasArt": true,
+    "artPath": "B07/013_break-down",
+    "batch": "B07",
+    "stt": 13
   },
   "break-up": {
     "word": "Break up",
@@ -2562,7 +2718,11 @@
   },
   "breakthrough": {
     "word": "Breakthrough",
-    "lessonId": "ielts-vocab-technology"
+    "lessonId": "ielts-vocab-technology",
+    "hasArt": true,
+    "artPath": "B07/038_breakthrough",
+    "batch": "B07",
+    "stt": 38
   },
   "breakup": {
     "word": "Breakup",
@@ -2775,11 +2935,19 @@
   },
   "burden": {
     "word": "Burden",
-    "lessonId": "ielts-vocab-aging"
+    "lessonId": "ielts-vocab-aging",
+    "hasArt": true,
+    "artPath": "B07/092_burden",
+    "batch": "B07",
+    "stt": 92
   },
   "bureaucracy": {
     "word": "Bureaucracy",
-    "lessonId": "ielts-vocab-government"
+    "lessonId": "ielts-vocab-government",
+    "hasArt": true,
+    "artPath": "B07/012_bureaucracy",
+    "batch": "B07",
+    "stt": 12
   },
   "burger": {
     "word": "Burger",
@@ -2796,7 +2964,11 @@
   },
   "burnout": {
     "word": "Burnout",
-    "lessonId": "ielts-vocab-health"
+    "lessonId": "ielts-vocab-health",
+    "hasArt": true,
+    "artPath": "B07/037_burnout",
+    "batch": "B07",
+    "stt": 37
   },
   "bus": {
     "word": "Bus",
@@ -2811,12 +2983,20 @@
   "bus-station": {
     "word": "Bus station",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/152_bus-station",
+    "batch": "B05",
+    "stt": 152
   },
   "bus-stop": {
     "word": "Bus stop",
     "topic": "public-places",
-    "subtopic": "places-entertainment"
+    "subtopic": "places-entertainment",
+    "hasArt": true,
+    "artPath": "B05/123_bus-stop",
+    "batch": "B05",
+    "stt": 123
   },
   "busy": {
     "word": "Busy",
@@ -2825,7 +3005,11 @@
   "butcher": {
     "word": "Butcher",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/141_butcher",
+    "batch": "B05",
+    "stt": 141
   },
   "butter": {
     "word": "Butter",
@@ -3099,7 +3283,11 @@
   },
   "canopy": {
     "word": "Canopy",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/103_canopy",
+    "batch": "B07",
+    "stt": 103
   },
   "canyon": {
     "word": "Canyon",
@@ -3127,6 +3315,10 @@
   "capital": {
     "word": "Capital",
     "lessonId": "alphabet",
+    "hasArt": true,
+    "artPath": "B05/177_capital",
+    "batch": "B05",
+    "stt": 177,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
@@ -3176,7 +3368,11 @@
   "car-wash": {
     "word": "Car wash",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/186_car-wash",
+    "batch": "B05",
+    "stt": 186
   },
   "carbon": {
     "word": "Carbon",
@@ -3185,7 +3381,11 @@
   "carbon-dioxide": {
     "word": "Carbon dioxide",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/074_carbon-dioxide",
+    "batch": "B05",
+    "stt": 74
   },
   "carbon-emissions": {
     "word": "Carbon emissions",
@@ -3216,7 +3416,11 @@
   },
   "career-path": {
     "word": "Career path",
-    "lessonId": "ielts-vocab-employment"
+    "lessonId": "ielts-vocab-employment",
+    "hasArt": true,
+    "artPath": "B07/059_career-path",
+    "batch": "B07",
+    "stt": 59
   },
   "caregiver": {
     "word": "Caregiver",
@@ -3282,7 +3486,11 @@
   },
   "carrier": {
     "word": "Carrier",
-    "lessonId": "toeic-vocab-shipping"
+    "lessonId": "toeic-vocab-shipping",
+    "hasArt": true,
+    "artPath": "B07/134_carrier",
+    "batch": "B07",
+    "stt": 134
   },
   "carrot": {
     "word": "Carrot",
@@ -3303,7 +3511,11 @@
   },
   "cart": {
     "word": "Cart",
-    "lessonId": "pronunciation-vowels"
+    "lessonId": "pronunciation-vowels",
+    "hasArt": true,
+    "artPath": "B05/267_cart",
+    "batch": "B05",
+    "stt": 267
   },
   "cash": {
     "word": "Cash",
@@ -3316,7 +3528,11 @@
   "castle": {
     "word": "Castle",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/169_castle",
+    "batch": "B05",
+    "stt": 169
   },
   "cat": {
     "word": "cat",
@@ -3351,7 +3567,11 @@
   },
   "catering": {
     "word": "Catering",
-    "lessonId": "toeic-vocab-corporate-events"
+    "lessonId": "toeic-vocab-corporate-events",
+    "hasArt": true,
+    "artPath": "B07/142_catering",
+    "batch": "B07",
+    "stt": 142
   },
   "caterpillar": {
     "word": "Caterpillar",
@@ -3374,7 +3594,11 @@
   "cathedral": {
     "word": "Cathedral",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/162_cathedral",
+    "batch": "B05",
+    "stt": 162
   },
   "cause": {
     "word": "Cause",
@@ -3438,7 +3662,11 @@
   "cemetery": {
     "word": "Cemetery",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/164_cemetery",
+    "batch": "B05",
+    "stt": 164
   },
   "censorship": {
     "word": "Censorship",
@@ -3954,7 +4182,11 @@
   "cinema": {
     "word": "Cinema",
     "topic": "public-places",
-    "subtopic": "places-entertainment"
+    "subtopic": "places-entertainment",
+    "hasArt": true,
+    "artPath": "B05/116_cinema",
+    "batch": "B05",
+    "stt": 116
   },
   "circle": {
     "word": "circle",
@@ -3972,7 +4204,11 @@
   "citizen": {
     "word": "Citizen",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/222_citizen",
+    "batch": "B05",
+    "stt": 222
   },
   "city": {
     "word": "City",
@@ -4097,6 +4333,10 @@
   "climate": {
     "word": "Climate",
     "lessonId": "environment",
+    "hasArt": true,
+    "artPath": "B05/037_climate",
+    "batch": "B05",
+    "stt": 37,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -4282,7 +4522,11 @@
   "coffee-shop": {
     "word": "Coffee shop",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/142_coffee-shop",
+    "batch": "B05",
+    "stt": 142
   },
   "coffee-table": {
     "word": "Coffee table",
@@ -4432,7 +4676,11 @@
   },
   "commitment": {
     "word": "Commitment",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/111_commitment",
+    "batch": "B07",
+    "stt": 111
   },
   "community": {
     "word": "Community",
@@ -4451,11 +4699,19 @@
   },
   "commuter": {
     "word": "Commuter",
-    "lessonId": "ielts-vocab-transport"
+    "lessonId": "ielts-vocab-transport",
+    "hasArt": true,
+    "artPath": "B07/053_commuter",
+    "batch": "B07",
+    "stt": 53
   },
   "compacted": {
     "word": "Compacted",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/107_compacted",
+    "batch": "B07",
+    "stt": 107
   },
   "company": {
     "word": "Company",
@@ -4614,7 +4870,11 @@
   "concert-hall": {
     "word": "Concert hall",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/132_concert-hall",
+    "batch": "B05",
+    "stt": 132
   },
   "concession": {
     "word": "Concession",
@@ -4626,7 +4886,11 @@
   },
   "concierge": {
     "word": "Concierge",
-    "lessonId": "toeic-vocab-hotel"
+    "lessonId": "toeic-vocab-hotel",
+    "hasArt": true,
+    "artPath": "B07/132_concierge",
+    "batch": "B07",
+    "stt": 132
   },
   "concise": {
     "word": "Concise",
@@ -4658,7 +4922,11 @@
   },
   "concurrent": {
     "word": "Concurrent",
-    "lessonId": "ielts-reading-advanced"
+    "lessonId": "ielts-reading-advanced",
+    "hasArt": true,
+    "artPath": "B07/102_concurrent",
+    "batch": "B07",
+    "stt": 102
   },
   "condense": {
     "word": "Condense",
@@ -4712,7 +4980,11 @@
   },
   "conference-room": {
     "word": "Conference room",
-    "lessonId": "toeic-vocab-meetings"
+    "lessonId": "toeic-vocab-meetings",
+    "hasArt": true,
+    "artPath": "B07/130_conference-room",
+    "batch": "B07",
+    "stt": 130
   },
   "confess": {
     "word": "Confess",
@@ -4876,6 +5148,10 @@
   "conservation": {
     "word": "Conservation",
     "lessonId": "environment",
+    "hasArt": true,
+    "artPath": "B05/091_conservation",
+    "batch": "B05",
+    "stt": 91,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -4942,7 +5218,11 @@
   "construction-site": {
     "word": "Construction site",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/203_construction-site",
+    "batch": "B05",
+    "stt": 203
   },
   "constructive-feedback": {
     "word": "Constructive feedback",
@@ -4955,7 +5235,11 @@
   "consulate": {
     "word": "Consulate",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/129_consulate",
+    "batch": "B05",
+    "stt": 129
   },
   "consumerism": {
     "word": "Consumerism",
@@ -5006,7 +5290,11 @@
   "continent": {
     "word": "Continent",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/227_continent",
+    "batch": "B05",
+    "stt": 227
   },
   "contingency": {
     "word": "Contingency",
@@ -5051,7 +5339,11 @@
   "convenience-store": {
     "word": "Convenience store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/139_convenience-store",
+    "batch": "B05",
+    "stt": 139
   },
   "convenient": {
     "word": "Convenient",
@@ -5079,7 +5371,11 @@
   },
   "conveyor-belt": {
     "word": "Conveyor belt",
-    "lessonId": "toeic-listening-part12"
+    "lessonId": "toeic-listening-part12",
+    "hasArt": true,
+    "artPath": "B07/121_conveyor-belt",
+    "batch": "B07",
+    "stt": 121
   },
   "convict": {
     "word": "Convict",
@@ -5127,6 +5423,10 @@
   "coral": {
     "word": "Coral",
     "lessonId": "nature",
+    "hasArt": true,
+    "artPath": "B05/082_coral",
+    "batch": "B05",
+    "stt": 82,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -5283,7 +5583,11 @@
   "country": {
     "word": "Country",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/223_country",
+    "batch": "B05",
+    "stt": 223
   },
   "couple": {
     "word": "Couple",
@@ -5314,12 +5618,20 @@
   "courthouse": {
     "word": "Courthouse",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/128_courthouse",
+    "batch": "B05",
+    "stt": 128
   },
   "courtyard": {
     "word": "Courtyard",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/218_courtyard",
+    "batch": "B05",
+    "stt": 218
   },
   "cousin": {
     "word": "Cousin",
@@ -5390,7 +5702,11 @@
   },
   "cravings": {
     "word": "Cravings",
-    "lessonId": "ielts-vocab-food"
+    "lessonId": "ielts-vocab-food",
+    "hasArt": true,
+    "artPath": "B07/066_cravings",
+    "batch": "B07",
+    "stt": 66
   },
   "cream": {
     "word": "Cream",
@@ -5425,7 +5741,11 @@
   "creek": {
     "word": "Creek",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/006_creek",
+    "batch": "B05",
+    "stt": 6
   },
   "crib": {
     "word": "Crib",
@@ -5640,7 +5960,11 @@
   },
   "cultivate": {
     "word": "Cultivate",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B07/078_cultivate",
+    "batch": "B07",
+    "stt": 78
   },
   "cultural-exchange": {
     "word": "Cultural exchange",
@@ -5652,11 +5976,19 @@
   },
   "cultural-value": {
     "word": "Cultural value",
-    "lessonId": "ielts-vocab-art"
+    "lessonId": "ielts-vocab-art",
+    "hasArt": true,
+    "artPath": "B07/063_cultural-value",
+    "batch": "B07",
+    "stt": 63
   },
   "culture": {
     "word": "Culture",
     "lessonId": "culture",
+    "hasArt": true,
+    "artPath": "B05/249_culture",
+    "batch": "B05",
+    "stt": 249,
     "topic": "countries",
     "subtopic": "countries-more"
   },
@@ -5700,6 +6032,10 @@
   "currency": {
     "word": "Currency",
     "lessonId": "money-prices",
+    "hasArt": true,
+    "artPath": "B05/240_currency",
+    "batch": "B05",
+    "stt": 240,
     "topic": "countries",
     "subtopic": "countries-more"
   },
@@ -5845,7 +6181,11 @@
   "daisy": {
     "word": "Daisy",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/043_daisy",
+    "batch": "B05",
+    "stt": 43
   },
   "dance": {
     "word": "Dance",
@@ -5955,7 +6295,11 @@
   "day": {
     "word": "Day",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/030_day",
+    "batch": "B05",
+    "stt": 30
   },
   "day-off": {
     "word": "Day off",
@@ -6282,7 +6626,11 @@
   },
   "derive": {
     "word": "Derive",
-    "lessonId": "ielts-reading-advanced"
+    "lessonId": "ielts-reading-advanced",
+    "hasArt": true,
+    "artPath": "B07/101_derive",
+    "batch": "B07",
+    "stt": 101
   },
   "desert": {
     "word": "Desert",
@@ -6323,7 +6671,11 @@
   },
   "despite": {
     "word": "Despite",
-    "lessonId": "b1-grammar-essentials"
+    "lessonId": "b1-grammar-essentials",
+    "hasArt": true,
+    "artPath": "B07/002_despite",
+    "batch": "B07",
+    "stt": 2
   },
   "dessert": {
     "word": "Dessert",
@@ -6406,7 +6758,11 @@
   },
   "dialect": {
     "word": "Dialect",
-    "lessonId": "ielts-vocab-language"
+    "lessonId": "ielts-vocab-language",
+    "hasArt": true,
+    "artPath": "B07/071_dialect",
+    "batch": "B07",
+    "stt": 71
   },
   "dialogue": {
     "word": "Dialogue",
@@ -6564,7 +6920,11 @@
   },
   "discourse-marker": {
     "word": "Discourse marker",
-    "lessonId": "adv-c2-fluency"
+    "lessonId": "adv-c2-fluency",
+    "hasArt": true,
+    "artPath": "B07/176_discourse-marker",
+    "batch": "B07",
+    "stt": 176
   },
   "discovery": {
     "word": "Discovery",
@@ -6695,11 +7055,19 @@
   "district": {
     "word": "District",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/180_district",
+    "batch": "B05",
+    "stt": 180
   },
   "diverse": {
     "word": "Diverse",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/108_diverse",
+    "batch": "B07",
+    "stt": 108
   },
   "diversity": {
     "word": "Diversity",
@@ -6711,7 +7079,11 @@
   },
   "divest": {
     "word": "Divest",
-    "lessonId": "toeic-advanced-reports"
+    "lessonId": "toeic-advanced-reports",
+    "hasArt": true,
+    "artPath": "B07/158_divest",
+    "batch": "B07",
+    "stt": 158
   },
   "divide": {
     "word": "Divide",
@@ -6792,7 +7164,11 @@
   "dollar": {
     "word": "Dollar",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/241_dollar",
+    "batch": "B05",
+    "stt": 241
   },
   "dolphin": {
     "word": "Dolphin",
@@ -6814,7 +7190,11 @@
   "dong": {
     "word": "Dong",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/244_dong",
+    "batch": "B05",
+    "stt": 244
   },
   "donkey": {
     "word": "Donkey",
@@ -6891,7 +7271,11 @@
   "downtown": {
     "word": "Downtown",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/179_downtown",
+    "batch": "B05",
+    "stt": 179
   },
   "dozen": {
     "word": "Dozen",
@@ -7187,7 +7571,11 @@
   "earth": {
     "word": "Earth",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/038_earth",
+    "batch": "B05",
+    "stt": 38
   },
   "earth-day": {
     "word": "Earth Day",
@@ -7201,7 +7589,11 @@
   "earthquake": {
     "word": "Earthquake",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/066_earthquake",
+    "batch": "B05",
+    "stt": 66
   },
   "ease": {
     "word": "Ease",
@@ -7245,19 +7637,35 @@
   "eclipse": {
     "word": "Eclipse",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/077_eclipse",
+    "batch": "B05",
+    "stt": 77
   },
   "eco-friendly": {
     "word": "Eco-friendly",
-    "lessonId": "toeic-vocab-csr"
+    "lessonId": "toeic-vocab-csr",
+    "hasArt": true,
+    "artPath": "B07/160_eco-friendly",
+    "batch": "B07",
+    "stt": 160
   },
   "eco-tourism": {
     "word": "Eco-tourism",
-    "lessonId": "ielts-vocab-tourism"
+    "lessonId": "ielts-vocab-tourism",
+    "hasArt": true,
+    "artPath": "B07/039_eco-tourism",
+    "batch": "B07",
+    "stt": 39
   },
   "ecosystem": {
     "word": "Ecosystem",
     "lessonId": "environment",
+    "hasArt": true,
+    "artPath": "B05/085_ecosystem",
+    "batch": "B05",
+    "stt": 85,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -7401,12 +7809,20 @@
   "electronics-store": {
     "word": "Electronics store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/185_electronics-store",
+    "batch": "B05",
+    "stt": 185
   },
   "elementary-school": {
     "word": "Elementary school",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/206_elementary-school",
+    "batch": "B05",
+    "stt": 206
   },
   "elephant": {
     "word": "elephant",
@@ -7435,7 +7851,11 @@
   },
   "eleventh-hour": {
     "word": "Eleventh hour",
-    "lessonId": "adv-c2-cultural-refs"
+    "lessonId": "adv-c2-cultural-refs",
+    "hasArt": true,
+    "artPath": "B07/170_eleventh-hour",
+    "batch": "B07",
+    "stt": 170
   },
   "elf": {
     "word": "Elf",
@@ -7575,6 +7995,10 @@
   "endangered": {
     "word": "Endangered",
     "lessonId": "environment",
+    "hasArt": true,
+    "artPath": "B05/090_endangered",
+    "batch": "B05",
+    "stt": 90,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -7724,7 +8148,11 @@
   },
   "epidemic": {
     "word": "Epidemic",
-    "lessonId": "ielts-vocab-health"
+    "lessonId": "ielts-vocab-health",
+    "hasArt": true,
+    "artPath": "B07/036_epidemic",
+    "batch": "B07",
+    "stt": 36
   },
   "epistemology": {
     "word": "Epistemology",
@@ -7761,7 +8189,11 @@
   "equator": {
     "word": "Equator",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/096_equator",
+    "batch": "B05",
+    "stt": 96
   },
   "equipment": {
     "word": "Equipment",
@@ -7785,7 +8217,11 @@
   },
   "era": {
     "word": "Era",
-    "lessonId": "ielts-vocab-history"
+    "lessonId": "ielts-vocab-history",
+    "hasArt": true,
+    "artPath": "B07/074_era",
+    "batch": "B07",
+    "stt": 74
   },
   "erosion": {
     "word": "Erosion",
@@ -7876,17 +8312,29 @@
   "euro": {
     "word": "Euro",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/242_euro",
+    "batch": "B05",
+    "stt": 242
   },
   "europe": {
     "word": "Europe",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/229_europe",
+    "batch": "B05",
+    "stt": 229
   },
   "european": {
     "word": "European",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/253_european",
+    "batch": "B05",
+    "stt": 253
   },
   "evaluate": {
     "word": "Evaluate",
@@ -8048,7 +8496,11 @@
   },
   "expedite": {
     "word": "Expedite",
-    "lessonId": "toeic-reading-part5"
+    "lessonId": "toeic-reading-part5",
+    "hasArt": true,
+    "artPath": "B07/123_expedite",
+    "batch": "B07",
+    "stt": 123
   },
   "expenditure": {
     "word": "Expenditure",
@@ -8084,7 +8536,11 @@
   },
   "express": {
     "word": "Express",
-    "lessonId": "toeic-vocab-shipping"
+    "lessonId": "toeic-vocab-shipping",
+    "hasArt": true,
+    "artPath": "B07/136_express",
+    "batch": "B07",
+    "stt": 136
   },
   "expressway": {
     "word": "Expressway",
@@ -8097,7 +8553,11 @@
   },
   "extended-family": {
     "word": "Extended family",
-    "lessonId": "ielts-vocab-family"
+    "lessonId": "ielts-vocab-family",
+    "hasArt": true,
+    "artPath": "B07/050_extended-family",
+    "batch": "B07",
+    "stt": 50
   },
   "extension": {
     "word": "Extension",
@@ -8118,7 +8578,11 @@
   "extinct": {
     "word": "Extinct",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/089_extinct",
+    "batch": "B05",
+    "stt": 89
   },
   "extract": {
     "word": "Extract",
@@ -8174,7 +8638,11 @@
   },
   "facade": {
     "word": "Facade",
-    "lessonId": "ielts-vocab-architecture"
+    "lessonId": "ielts-vocab-architecture",
+    "hasArt": true,
+    "artPath": "B07/076_facade",
+    "batch": "B07",
+    "stt": 76
   },
   "face": {
     "word": "Face",
@@ -8195,7 +8663,11 @@
   },
   "facilities": {
     "word": "Facilities",
-    "lessonId": "ielts-listening"
+    "lessonId": "ielts-listening",
+    "hasArt": true,
+    "artPath": "B07/030_facilities",
+    "batch": "B07",
+    "stt": 30
   },
   "factory": {
     "word": "Factory",
@@ -8241,6 +8713,10 @@
   "fall": {
     "word": "Fall",
     "lessonId": "pronunciation-stress",
+    "hasArt": true,
+    "artPath": "B05/034_fall",
+    "batch": "B05",
+    "stt": 34,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -8307,7 +8783,11 @@
   "farm": {
     "word": "Farm",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/173_farm",
+    "batch": "B05",
+    "stt": 173
   },
   "farmer": {
     "word": "Farmer",
@@ -8376,7 +8856,11 @@
   },
   "favourite": {
     "word": "Favourite",
-    "lessonId": "ielts-foundation-speaking"
+    "lessonId": "ielts-foundation-speaking",
+    "hasArt": true,
+    "artPath": "B07/024_favourite",
+    "batch": "B07",
+    "stt": 24
   },
   "feasibility": {
     "word": "Feasibility",
@@ -8433,7 +8917,11 @@
   "fern": {
     "word": "Fern",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/051_fern",
+    "batch": "B05",
+    "stt": 51
   },
   "ferry": {
     "word": "Ferry",
@@ -8502,7 +8990,11 @@
   },
   "fieldwork": {
     "word": "Fieldwork",
-    "lessonId": "ielts-listening-advanced"
+    "lessonId": "ielts-listening-advanced",
+    "hasArt": true,
+    "artPath": "B07/100_fieldwork",
+    "batch": "B07",
+    "stt": 100
   },
   "fifteen": {
     "word": "Fifteen",
@@ -8605,12 +9097,20 @@
   "fire": {
     "word": "Fire",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/063_fire",
+    "batch": "B05",
+    "stt": 63
   },
   "fire-station": {
     "word": "Fire station",
     "topic": "public-places",
-    "subtopic": "places-services"
+    "subtopic": "places-services",
+    "hasArt": true,
+    "artPath": "B05/102_fire-station",
+    "batch": "B05",
+    "stt": 102
   },
   "fire-truck": {
     "word": "Fire truck",
@@ -8808,7 +9308,11 @@
   "florist": {
     "word": "Florist",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/182_florist",
+    "batch": "B05",
+    "stt": 182
   },
   "flower": {
     "word": "Flower",
@@ -8875,7 +9379,11 @@
   "fog": {
     "word": "Fog",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/024_fog",
+    "batch": "B05",
+    "stt": 24
   },
   "foggy": {
     "word": "Foggy",
@@ -8933,7 +9441,11 @@
   },
   "fool": {
     "word": "Fool",
-    "lessonId": "pronunciation-vowels"
+    "lessonId": "pronunciation-vowels",
+    "hasArt": true,
+    "artPath": "B05/268_fool",
+    "batch": "B05",
+    "stt": 268
   },
   "foot": {
     "word": "Foot",
@@ -9062,7 +9574,11 @@
   },
   "formative-years": {
     "word": "Formative years",
-    "lessonId": "ielts-vocab-childhood"
+    "lessonId": "ielts-vocab-childhood",
+    "hasArt": true,
+    "artPath": "B07/087_formative-years",
+    "batch": "B07",
+    "stt": 87
   },
   "formula": {
     "word": "Formula",
@@ -9072,7 +9588,11 @@
   "fort": {
     "word": "Fort",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/171_fort",
+    "batch": "B05",
+    "stt": 171
   },
   "forthcoming": {
     "word": "Forthcoming",
@@ -9116,6 +9636,10 @@
   "fountain": {
     "word": "Fountain",
     "lessonId": "toeic-listening-part12",
+    "hasArt": true,
+    "artPath": "B05/167_fountain",
+    "batch": "B05",
+    "stt": 167,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
@@ -9178,19 +9702,35 @@
   },
   "free-time": {
     "word": "Free time",
-    "lessonId": "ielts-pre-speaking"
+    "lessonId": "ielts-pre-speaking",
+    "hasArt": true,
+    "artPath": "B07/027_free-time",
+    "batch": "B07",
+    "stt": 27
   },
   "free-trade": {
     "word": "Free trade",
-    "lessonId": "ielts-vocab-economy"
+    "lessonId": "ielts-vocab-economy",
+    "hasArt": true,
+    "artPath": "B07/048_free-trade",
+    "batch": "B07",
+    "stt": 48
   },
   "free-will": {
     "word": "Free will",
-    "lessonId": "adv-c2-philosophy"
+    "lessonId": "adv-c2-philosophy",
+    "hasArt": true,
+    "artPath": "B07/179_free-will",
+    "batch": "B07",
+    "stt": 179
   },
   "freedom": {
     "word": "Freedom",
-    "lessonId": "adv-c1-abstract-topics"
+    "lessonId": "adv-c1-abstract-topics",
+    "hasArt": true,
+    "artPath": "B07/167_freedom",
+    "batch": "B07",
+    "stt": 167
   },
   "freelance": {
     "word": "Freelance",
@@ -9220,7 +9760,11 @@
   },
   "freight": {
     "word": "Freight",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B07/128_freight",
+    "batch": "B07",
+    "stt": 128
   },
   "french": {
     "word": "French",
@@ -9310,6 +9854,10 @@
   "fruit": {
     "word": "Fruit",
     "lessonId": "food",
+    "hasArt": true,
+    "artPath": "B05/048_fruit",
+    "batch": "B05",
+    "stt": 48,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -9370,7 +9918,11 @@
   "furniture-store": {
     "word": "Furniture store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/189_furniture-store",
+    "batch": "B05",
+    "stt": 189
   },
   "further": {
     "word": "Further",
@@ -9400,7 +9952,11 @@
   "galaxy": {
     "word": "Galaxy",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/040_galaxy",
+    "batch": "B05",
+    "stt": 40
   },
   "gallery": {
     "word": "Gallery",
@@ -9690,7 +10246,11 @@
   "gift-shop": {
     "word": "Gift shop",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/196_gift-shop",
+    "batch": "B05",
+    "stt": 196
   },
   "gin": {
     "word": "Gin",
@@ -9775,7 +10335,11 @@
   "glacier": {
     "word": "Glacier",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/015_glacier",
+    "batch": "B05",
+    "stt": 15
   },
   "glass": {
     "word": "Glass",
@@ -9788,7 +10352,11 @@
   },
   "glass-ceiling": {
     "word": "Glass ceiling",
-    "lessonId": "ielts-vocab-employment"
+    "lessonId": "ielts-vocab-employment",
+    "hasArt": true,
+    "artPath": "B07/061_glass-ceiling",
+    "batch": "B07",
+    "stt": 61
   },
   "glasses": {
     "word": "Glasses",
@@ -9915,7 +10483,11 @@
   },
   "gradual": {
     "word": "Gradual",
-    "lessonId": "ielts-pre-vocab"
+    "lessonId": "ielts-pre-vocab",
+    "hasArt": true,
+    "artPath": "B07/025_gradual",
+    "batch": "B07",
+    "stt": 25
   },
   "gradually": {
     "word": "Gradually",
@@ -10002,7 +10574,11 @@
   "graveyard": {
     "word": "Graveyard",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/165_graveyard",
+    "batch": "B05",
+    "stt": 165
   },
   "gravity": {
     "word": "Gravity",
@@ -10054,7 +10630,11 @@
   "greenland": {
     "word": "Greenland",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/257_greenland",
+    "batch": "B05",
+    "stt": 257
   },
   "greeting": {
     "word": "Greeting",
@@ -10067,7 +10647,11 @@
   },
   "gridlock": {
     "word": "Gridlock",
-    "lessonId": "ielts-vocab-transport"
+    "lessonId": "ielts-vocab-transport",
+    "hasArt": true,
+    "artPath": "B07/054_gridlock",
+    "batch": "B07",
+    "stt": 54
   },
   "grill": {
     "word": "Grill",
@@ -10081,7 +10665,11 @@
   "grocery": {
     "word": "Grocery",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/140_grocery",
+    "batch": "B05",
+    "stt": 140
   },
   "groundhog-day": {
     "word": "Groundhog Day",
@@ -10126,7 +10714,11 @@
   "gulf": {
     "word": "Gulf",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/003_gulf",
+    "batch": "B05",
+    "stt": 3
   },
   "gulp": {
     "word": "Gulp",
@@ -10163,13 +10755,21 @@
   "habitat": {
     "word": "Habitat",
     "lessonId": "environment",
+    "hasArt": true,
+    "artPath": "B05/086_habitat",
+    "batch": "B05",
+    "stt": 86,
     "topic": "nature",
     "subtopic": "nature-more"
   },
   "hail": {
     "word": "Hail",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/023_hail",
+    "batch": "B05",
+    "stt": 23
   },
   "half": {
     "word": "Half",
@@ -10332,7 +10932,11 @@
   "hardware-store": {
     "word": "Hardware store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/190_hardware-store",
+    "batch": "B05",
+    "stt": 190
   },
   "hat": {
     "word": "Hat",
@@ -10341,7 +10945,11 @@
   "hawaii": {
     "word": "Hawaii",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/255_hawaii",
+    "batch": "B05",
+    "stt": 255
   },
   "hawk": {
     "word": "Hawk",
@@ -10354,7 +10962,11 @@
   },
   "he": {
     "word": "He",
-    "lessonId": "pronouns"
+    "lessonId": "pronouns",
+    "hasArt": true,
+    "artPath": "B05/300_he",
+    "batch": "B05",
+    "stt": 300
   },
   "head": {
     "word": "Head",
@@ -10570,7 +11182,11 @@
   },
   "heritage-site": {
     "word": "Heritage site",
-    "lessonId": "ielts-vocab-tourism"
+    "lessonId": "ielts-vocab-tourism",
+    "hasArt": true,
+    "artPath": "B07/042_heritage-site",
+    "batch": "B07",
+    "stt": 42
   },
   "heron": {
     "word": "Heron",
@@ -10650,7 +11266,11 @@
   },
   "highly-recommended": {
     "word": "Highly recommended",
-    "lessonId": "b2-writing-review-report"
+    "lessonId": "b2-writing-review-report",
+    "hasArt": true,
+    "artPath": "B07/017_highly-recommended",
+    "batch": "B07",
+    "stt": 17
   },
   "highly-unlikely": {
     "word": "Highly unlikely",
@@ -10726,7 +11346,11 @@
   "historic-site": {
     "word": "Historic site",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/213_historic-site",
+    "batch": "B05",
+    "stt": 213
   },
   "hit": {
     "word": "Hit",
@@ -10790,7 +11414,11 @@
   },
   "hometown": {
     "word": "Hometown",
-    "lessonId": "ielts-foundation-speaking"
+    "lessonId": "ielts-foundation-speaking",
+    "hasArt": true,
+    "artPath": "B07/022_hometown",
+    "batch": "B07",
+    "stt": 22
   },
   "homework": {
     "word": "Homework",
@@ -10852,7 +11480,11 @@
   "horizon": {
     "word": "Horizon",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/070_horizon",
+    "batch": "B05",
+    "stt": 70
   },
   "horn": {
     "word": "Horn",
@@ -10876,6 +11508,10 @@
   "hospital": {
     "word": "Hospital",
     "lessonId": "jobs",
+    "hasArt": true,
+    "artPath": "B05/097_hospital",
+    "batch": "B05",
+    "stt": 97,
     "topic": "public-places",
     "subtopic": "places-services"
   },
@@ -10919,6 +11555,10 @@
   "hotel": {
     "word": "Hotel",
     "lessonId": "travel",
+    "hasArt": true,
+    "artPath": "B05/113_hotel",
+    "batch": "B05",
+    "stt": 113,
     "topic": "public-places",
     "subtopic": "places-shopping"
   },
@@ -10932,7 +11572,11 @@
   },
   "house": {
     "word": "House",
-    "lessonId": "pronunciation-vowels"
+    "lessonId": "pronunciation-vowels",
+    "hasArt": true,
+    "artPath": "B05/270_house",
+    "batch": "B05",
+    "stt": 270
   },
   "housekeeper": {
     "word": "Housekeeper",
@@ -10978,7 +11622,11 @@
   },
   "hub": {
     "word": "Hub",
-    "lessonId": "ielts-vocab-transport"
+    "lessonId": "ielts-vocab-transport",
+    "hasArt": true,
+    "artPath": "B07/055_hub",
+    "batch": "B07",
+    "stt": 55
   },
   "hug": {
     "word": "Hug",
@@ -11045,7 +11693,11 @@
   "hurricane": {
     "word": "Hurricane",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/068_hurricane",
+    "batch": "B05",
+    "stt": 68
   },
   "husband": {
     "word": "Husband",
@@ -11107,7 +11759,11 @@
   },
   "i": {
     "word": "I",
-    "lessonId": "pronouns"
+    "lessonId": "pronouns",
+    "hasArt": true,
+    "artPath": "B05/293_i",
+    "batch": "B05",
+    "stt": 293
   },
   "i-agree": {
     "word": "I agree",
@@ -11343,7 +11999,11 @@
   },
   "in-case": {
     "word": "In case",
-    "lessonId": "toeic-grammar-conditionals"
+    "lessonId": "toeic-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B07/156_in-case",
+    "batch": "B07",
+    "stt": 156
   },
   "in-charge-of": {
     "word": "In charge of",
@@ -11399,7 +12059,11 @@
   },
   "in-time": {
     "word": "In time",
-    "lessonId": "toeic-part5-prepositions"
+    "lessonId": "toeic-part5-prepositions",
+    "hasArt": true,
+    "artPath": "B07/139_in-time",
+    "batch": "B07",
+    "stt": 139
   },
   "inch": {
     "word": "Inch",
@@ -11483,7 +12147,11 @@
   },
   "indo-european": {
     "word": "Indo-European",
-    "lessonId": "adv-c2-etymology"
+    "lessonId": "adv-c2-etymology",
+    "hasArt": true,
+    "artPath": "B07/177_indo-european",
+    "batch": "B07",
+    "stt": 177
   },
   "indonesia": {
     "word": "Indonesia",
@@ -11492,7 +12160,11 @@
   },
   "indulge": {
     "word": "Indulge",
-    "lessonId": "ielts-vocab-food"
+    "lessonId": "ielts-vocab-food",
+    "hasArt": true,
+    "artPath": "B07/067_indulge",
+    "batch": "B07",
+    "stt": 67
   },
   "inequality": {
     "word": "Inequality",
@@ -11561,7 +12233,11 @@
   },
   "infrastructure": {
     "word": "Infrastructure",
-    "lessonId": "ielts-vocab-environment"
+    "lessonId": "ielts-vocab-environment",
+    "hasArt": true,
+    "artPath": "B07/035_infrastructure",
+    "batch": "B07",
+    "stt": 35
   },
   "inherent": {
     "word": "Inherent",
@@ -11577,7 +12253,11 @@
   },
   "initially": {
     "word": "Initially",
-    "lessonId": "ielts-writing-task1-process"
+    "lessonId": "ielts-writing-task1-process",
+    "hasArt": true,
+    "artPath": "B07/096_initially",
+    "batch": "B07",
+    "stt": 96
   },
   "initiative": {
     "word": "Initiative",
@@ -11688,7 +12368,11 @@
   },
   "intercept": {
     "word": "Intercept",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/104_intercept",
+    "batch": "B07",
+    "stt": 104
   },
   "interdependent": {
     "word": "Interdependent",
@@ -12100,7 +12784,11 @@
   },
   "junk-food": {
     "word": "Junk food",
-    "lessonId": "ielts-vocab-food"
+    "lessonId": "ielts-vocab-food",
+    "hasArt": true,
+    "artPath": "B07/065_junk-food",
+    "batch": "B07",
+    "stt": 65
   },
   "just": {
     "word": "Just",
@@ -12252,7 +12940,11 @@
   "kindergarten": {
     "word": "Kindergarten",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/205_kindergarten",
+    "batch": "B05",
+    "stt": 205
   },
   "kindness": {
     "word": "Kindness",
@@ -12266,7 +12958,11 @@
   "king": {
     "word": "King",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/247_king",
+    "batch": "B05",
+    "stt": 247
   },
   "kiss": {
     "word": "Kiss",
@@ -12468,6 +13164,10 @@
   "landmark": {
     "word": "Landmark",
     "lessonId": "travel",
+    "hasArt": true,
+    "artPath": "B05/217_landmark",
+    "batch": "B05",
+    "stt": 217,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
@@ -12483,6 +13183,10 @@
   "language": {
     "word": "Language",
     "lessonId": "culture",
+    "hasArt": true,
+    "artPath": "B05/250_language",
+    "batch": "B05",
+    "stt": 250,
     "topic": "countries",
     "subtopic": "countries-more"
   },
@@ -12522,15 +13226,27 @@
   },
   "late": {
     "word": "Late",
-    "lessonId": "toeic-basics-daily"
+    "lessonId": "toeic-basics-daily",
+    "hasArt": true,
+    "artPath": "B07/113_late",
+    "batch": "B07",
+    "stt": 113
   },
   "late-fee": {
     "word": "Late fee",
-    "lessonId": "toeic-vocab-invoicing"
+    "lessonId": "toeic-vocab-invoicing",
+    "hasArt": true,
+    "artPath": "B07/137_late-fee",
+    "batch": "B07",
+    "stt": 137
   },
   "latinate": {
     "word": "Latinate",
-    "lessonId": "adv-c2-etymology"
+    "lessonId": "adv-c2-etymology",
+    "hasArt": true,
+    "artPath": "B07/178_latinate",
+    "batch": "B07",
+    "stt": 178
   },
   "latte": {
     "word": "Latte",
@@ -12562,7 +13278,11 @@
   "laundromat": {
     "word": "Laundromat",
     "topic": "public-places",
-    "subtopic": "places-shopping"
+    "subtopic": "places-shopping",
+    "hasArt": true,
+    "artPath": "B05/115_laundromat",
+    "batch": "B05",
+    "stt": 115
   },
   "laundry-room": {
     "word": "Laundry room",
@@ -12591,7 +13311,11 @@
   },
   "layover": {
     "word": "Layover",
-    "lessonId": "toeic-vocab-business-travel"
+    "lessonId": "toeic-vocab-business-travel",
+    "hasArt": true,
+    "artPath": "B07/131_layover",
+    "batch": "B07",
+    "stt": 131
   },
   "lazy": {
     "word": "Lazy",
@@ -12711,7 +13435,11 @@
   },
   "leisure": {
     "word": "Leisure",
-    "lessonId": "b1-listening-2"
+    "lessonId": "b1-listening-2",
+    "hasArt": true,
+    "artPath": "B07/004_leisure",
+    "batch": "B07",
+    "stt": 4
   },
   "lemon": {
     "word": "Lemon",
@@ -12738,7 +13466,11 @@
   },
   "lenient": {
     "word": "Lenient",
-    "lessonId": "ielts-vocab-crime"
+    "lessonId": "ielts-vocab-crime",
+    "hasArt": true,
+    "artPath": "B07/047_lenient",
+    "batch": "B07",
+    "stt": 47
   },
   "lent": {
     "word": "Lent",
@@ -12811,7 +13543,11 @@
   },
   "lice": {
     "word": "Lice",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/276_lice",
+    "batch": "B05",
+    "stt": 276
   },
   "license": {
     "word": "License",
@@ -12860,7 +13596,11 @@
   "lighthouse": {
     "word": "Lighthouse",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/211_lighthouse",
+    "batch": "B05",
+    "stt": 211
   },
   "lightning": {
     "word": "Lightning",
@@ -12895,7 +13635,11 @@
   "lily": {
     "word": "Lily",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/044_lily",
+    "batch": "B05",
+    "stt": 44
   },
   "lime": {
     "word": "Lime",
@@ -13012,7 +13756,11 @@
   },
   "livestock": {
     "word": "Livestock",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B07/080_livestock",
+    "batch": "B07",
+    "stt": 80
   },
   "living-room": {
     "word": "Living room",
@@ -13044,7 +13792,11 @@
   },
   "loading-dock": {
     "word": "Loading dock",
-    "lessonId": "toeic-listening-part12"
+    "lessonId": "toeic-listening-part12",
+    "hasArt": true,
+    "artPath": "B07/119_loading-dock",
+    "batch": "B07",
+    "stt": 119
   },
   "loan": {
     "word": "Loan",
@@ -13065,7 +13817,11 @@
   "lobby": {
     "word": "Lobby",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/219_lobby",
+    "batch": "B05",
+    "stt": 219
   },
   "lobster": {
     "word": "Lobster",
@@ -13124,7 +13880,11 @@
   },
   "longevity": {
     "word": "Longevity",
-    "lessonId": "ielts-vocab-aging"
+    "lessonId": "ielts-vocab-aging",
+    "hasArt": true,
+    "artPath": "B07/090_longevity",
+    "batch": "B07",
+    "stt": 90
   },
   "longing": {
     "word": "Longing",
@@ -13159,7 +13919,11 @@
   "lotus": {
     "word": "Lotus",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/046_lotus",
+    "batch": "B05",
+    "stt": 46
   },
   "loud": {
     "word": "Loud",
@@ -13381,7 +14145,11 @@
   "mall": {
     "word": "Mall",
     "topic": "public-places",
-    "subtopic": "places-shopping"
+    "subtopic": "places-shopping",
+    "hasArt": true,
+    "artPath": "B05/112_mall",
+    "batch": "B05",
+    "stt": 112
   },
   "man": {
     "word": "man",
@@ -13484,7 +14252,11 @@
   "maple": {
     "word": "Maple",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/055_maple",
+    "batch": "B05",
+    "stt": 55
   },
   "marathon": {
     "word": "Marathon",
@@ -13514,7 +14286,11 @@
   "market": {
     "word": "Market",
     "topic": "public-places",
-    "subtopic": "places-shopping"
+    "subtopic": "places-shopping",
+    "hasArt": true,
+    "artPath": "B05/107_market",
+    "batch": "B05",
+    "stt": 107
   },
   "marriage": {
     "word": "Marriage",
@@ -13537,7 +14313,11 @@
   "marsh": {
     "word": "Marsh",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/014_marsh",
+    "batch": "B05",
+    "stt": 14
   },
   "martial-arts": {
     "word": "Martial arts",
@@ -13625,7 +14405,11 @@
   "mausoleum": {
     "word": "Mausoleum",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/215_mausoleum",
+    "batch": "B05",
+    "stt": 215
   },
   "maximum": {
     "word": "Maximum",
@@ -13634,7 +14418,11 @@
   },
   "me": {
     "word": "Me",
-    "lessonId": "pronouns"
+    "lessonId": "pronouns",
+    "hasArt": true,
+    "artPath": "B05/294_me",
+    "batch": "B05",
+    "stt": 294
   },
   "meadow": {
     "word": "Meadow",
@@ -13873,7 +14661,11 @@
   "middle-school": {
     "word": "Middle school",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/207_middle-school",
+    "batch": "B05",
+    "stt": 207
   },
   "midnight": {
     "word": "Midnight",
@@ -14120,7 +14912,11 @@
   "monastery": {
     "word": "Monastery",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/163_monastery",
+    "batch": "B05",
+    "stt": 163
   },
   "monday": {
     "word": "Monday",
@@ -14133,7 +14929,11 @@
   "mongolia": {
     "word": "Mongolia",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/259_mongolia",
+    "batch": "B05",
+    "stt": 259
   },
   "monkey": {
     "word": "monkey",
@@ -14173,7 +14973,11 @@
   "moon": {
     "word": "Moon",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/018_moon",
+    "batch": "B05",
+    "stt": 18
   },
   "moon-cake": {
     "word": "Moon cake",
@@ -14267,7 +15071,11 @@
   "moss": {
     "word": "Moss",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/050_moss",
+    "batch": "B05",
+    "stt": 50
   },
   "most": {
     "word": "Most",
@@ -14278,11 +15086,19 @@
   "motel": {
     "word": "Motel",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/144_motel",
+    "batch": "B05",
+    "stt": 144
   },
   "mother": {
     "word": "Mother",
-    "lessonId": "pronunciation-consonants"
+    "lessonId": "pronunciation-consonants",
+    "hasArt": true,
+    "artPath": "B05/274_mother",
+    "batch": "B05",
+    "stt": 274
   },
   "mother-tongue": {
     "word": "Mother tongue",
@@ -14369,12 +15185,20 @@
   "movie-theater": {
     "word": "Movie theater",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/131_movie-theater",
+    "batch": "B05",
+    "stt": 131
   },
   "mud": {
     "word": "Mud",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/061_mud",
+    "batch": "B05",
+    "stt": 61
   },
   "mug": {
     "word": "Mug",
@@ -14404,7 +15228,11 @@
   },
   "multinational": {
     "word": "Multinational",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B07/043_multinational",
+    "batch": "B07",
+    "stt": 43
   },
   "multiple": {
     "word": "Multiple",
@@ -14445,7 +15273,11 @@
   "museum": {
     "word": "Museum",
     "topic": "public-places",
-    "subtopic": "places-entertainment"
+    "subtopic": "places-entertainment",
+    "hasArt": true,
+    "artPath": "B05/118_museum",
+    "batch": "B05",
+    "stt": 118
   },
   "mushroom": {
     "word": "Mushroom",
@@ -14463,7 +15295,11 @@
   "music-store": {
     "word": "Music store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/192_music-store",
+    "batch": "B05",
+    "stt": 192
   },
   "mutual-respect": {
     "word": "Mutual respect",
@@ -14656,11 +15492,19 @@
   },
   "network": {
     "word": "Network",
-    "lessonId": "toeic-vocab-technology"
+    "lessonId": "toeic-vocab-technology",
+    "hasArt": true,
+    "artPath": "B07/133_network",
+    "batch": "B07",
+    "stt": 133
   },
   "networking": {
     "word": "Networking",
-    "lessonId": "toeic-vocab-corporate-events"
+    "lessonId": "toeic-vocab-corporate-events",
+    "hasArt": true,
+    "artPath": "B07/141_networking",
+    "batch": "B07",
+    "stt": 141
   },
   "neutral": {
     "word": "Neutral",
@@ -14748,7 +15592,11 @@
   "night": {
     "word": "Night",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/031_night",
+    "batch": "B05",
+    "stt": 31
   },
   "nightcap": {
     "word": "Nightcap",
@@ -14758,7 +15606,11 @@
   "nightclub": {
     "word": "Nightclub",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/143_nightclub",
+    "batch": "B05",
+    "stt": 143
   },
   "nightstand": {
     "word": "Nightstand",
@@ -14871,7 +15723,11 @@
   "north-america": {
     "word": "North America",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/231_north-america",
+    "batch": "B05",
+    "stt": 231
   },
   "north-korea": {
     "word": "North Korea",
@@ -14971,7 +15827,11 @@
   },
   "nuclear-family": {
     "word": "Nuclear family",
-    "lessonId": "ielts-vocab-family"
+    "lessonId": "ielts-vocab-family",
+    "hasArt": true,
+    "artPath": "B07/049_nuclear-family",
+    "batch": "B07",
+    "stt": 49
   },
   "number": {
     "word": "Number",
@@ -14985,15 +15845,27 @@
   "nursery": {
     "word": "Nursery",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/204_nursery",
+    "batch": "B05",
+    "stt": 204
   },
   "nursing-home": {
     "word": "Nursing home",
-    "lessonId": "ielts-vocab-aging"
+    "lessonId": "ielts-vocab-aging",
+    "hasArt": true,
+    "artPath": "B07/091_nursing-home",
+    "batch": "B07",
+    "stt": 91
   },
   "nurture": {
     "word": "Nurture",
-    "lessonId": "ielts-vocab-childhood"
+    "lessonId": "ielts-vocab-childhood",
+    "hasArt": true,
+    "artPath": "B07/089_nurture",
+    "batch": "B07",
+    "stt": 89
   },
   "nutrition": {
     "word": "Nutrition",
@@ -15002,7 +15874,11 @@
   "oak": {
     "word": "Oak",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/054_oak",
+    "batch": "B05",
+    "stt": 54
   },
   "oat-milk": {
     "word": "Oat milk",
@@ -15075,7 +15951,11 @@
   "oceania": {
     "word": "Oceania",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/233_oceania",
+    "batch": "B05",
+    "stt": 233
   },
   "oclock": {
     "word": "O'clock",
@@ -15114,7 +15994,11 @@
   },
   "offender": {
     "word": "Offender",
-    "lessonId": "ielts-vocab-crime"
+    "lessonId": "ielts-vocab-crime",
+    "hasArt": true,
+    "artPath": "B07/046_offender",
+    "batch": "B07",
+    "stt": 46
   },
   "offense": {
     "word": "Offense",
@@ -15128,6 +16012,10 @@
   "office": {
     "word": "Office",
     "lessonId": "jobs",
+    "hasArt": true,
+    "artPath": "B05/155_office",
+    "batch": "B05",
+    "stt": 155,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
@@ -15225,7 +16113,11 @@
   },
   "on-time": {
     "word": "On time",
-    "lessonId": "toeic-part5-prepositions"
+    "lessonId": "toeic-part5-prepositions",
+    "hasArt": true,
+    "artPath": "B07/138_on-time",
+    "batch": "B07",
+    "stt": 138
   },
   "onboarding": {
     "word": "Onboarding",
@@ -15305,7 +16197,11 @@
   "opera-house": {
     "word": "Opera house",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/133_opera-house",
+    "batch": "B05",
+    "stt": 133
   },
   "opinion": {
     "word": "Opinion",
@@ -15346,7 +16242,11 @@
   "optician": {
     "word": "Optician",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/191_optician",
+    "batch": "B05",
+    "stt": 191
   },
   "optimistic": {
     "word": "Optimistic",
@@ -15380,7 +16280,11 @@
   "orchid": {
     "word": "Orchid",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/045_orchid",
+    "batch": "B05",
+    "stt": 45
   },
   "order": {
     "word": "Order",
@@ -15412,7 +16316,11 @@
   },
   "organic-farming": {
     "word": "Organic farming",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B07/081_organic-farming",
+    "batch": "B07",
+    "stt": 81
   },
   "organize": {
     "word": "Organize",
@@ -15519,7 +16427,11 @@
   },
   "outsource": {
     "word": "Outsource",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B07/125_outsource",
+    "batch": "B07",
+    "stt": 125
   },
   "outsourcing": {
     "word": "Outsourcing",
@@ -15580,7 +16492,11 @@
   },
   "overhead": {
     "word": "Overhead",
-    "lessonId": "toeic-vocab-hr-finance"
+    "lessonId": "toeic-vocab-hr-finance",
+    "hasArt": true,
+    "artPath": "B07/124_overhead",
+    "batch": "B07",
+    "stt": 124
   },
   "overpass": {
     "word": "Overpass",
@@ -15593,7 +16509,11 @@
   },
   "overtime": {
     "word": "Overtime",
-    "lessonId": "toeic-listening-part34"
+    "lessonId": "toeic-listening-part34",
+    "hasArt": true,
+    "artPath": "B07/143_overtime",
+    "batch": "B07",
+    "stt": 143
   },
   "overturn": {
     "word": "Overturn",
@@ -15627,7 +16547,11 @@
   "oxygen": {
     "word": "Oxygen",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/073_oxygen",
+    "batch": "B05",
+    "stt": 73
   },
   "oxymoron": {
     "word": "Oxymoron",
@@ -15649,7 +16573,11 @@
   "ozone": {
     "word": "Ozone",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/072_ozone",
+    "batch": "B05",
+    "stt": 72
   },
   "pace": {
     "word": "Pace",
@@ -15658,7 +16586,11 @@
   "pagoda": {
     "word": "Pagoda",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/158_pagoda",
+    "batch": "B05",
+    "stt": 158
   },
   "painting": {
     "word": "Painting",
@@ -15681,7 +16613,11 @@
   "palace": {
     "word": "Palace",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/170_palace",
+    "batch": "B05",
+    "stt": 170
   },
   "pale": {
     "word": "Pale",
@@ -15713,11 +16649,19 @@
   "palm-tree": {
     "word": "Palm tree",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/052_palm-tree",
+    "batch": "B05",
+    "stt": 52
   },
   "pan": {
     "word": "Pan",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/280_pan",
+    "batch": "B05",
+    "stt": 280
   },
   "panda": {
     "word": "Panda",
@@ -15859,7 +16803,11 @@
   },
   "part-time": {
     "word": "Part-time",
-    "lessonId": "b1-work-study"
+    "lessonId": "b1-work-study",
+    "hasArt": true,
+    "artPath": "B07/001_part-time",
+    "batch": "B07",
+    "stt": 1
   },
   "participle-clause": {
     "word": "Participle clause",
@@ -16055,7 +17003,11 @@
   },
   "peak": {
     "word": "Peak",
-    "lessonId": "ielts-writing"
+    "lessonId": "ielts-writing",
+    "hasArt": true,
+    "artPath": "B07/032_peak",
+    "batch": "B07",
+    "stt": 32
   },
   "pebble": {
     "word": "Pebble",
@@ -16144,7 +17096,11 @@
   "peninsula": {
     "word": "Peninsula",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/008_peninsula",
+    "batch": "B05",
+    "stt": 8
   },
   "pension": {
     "word": "Pension",
@@ -16192,7 +17148,11 @@
   },
   "perhaps": {
     "word": "Perhaps",
-    "lessonId": "b1-speaking-1"
+    "lessonId": "b1-speaking-1",
+    "hasArt": true,
+    "artPath": "B07/007_perhaps",
+    "batch": "B07",
+    "stt": 7
   },
   "period": {
     "word": "Period",
@@ -16204,7 +17164,11 @@
   },
   "periodic": {
     "word": "Periodic",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/110_periodic",
+    "batch": "B07",
+    "stt": 110
   },
   "periodically": {
     "word": "Periodically",
@@ -16275,16 +17239,28 @@
   },
   "pesticide": {
     "word": "Pesticide",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B07/079_pesticide",
+    "batch": "B07",
+    "stt": 79
   },
   "pet": {
     "word": "Pet",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/281_pet",
+    "batch": "B05",
+    "stt": 281
   },
   "pet-shop": {
     "word": "Pet shop",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/181_pet-shop",
+    "batch": "B05",
+    "stt": 181
   },
   "petrol": {
     "word": "Petrol",
@@ -16298,6 +17274,10 @@
   "pharmacy": {
     "word": "Pharmacy",
     "lessonId": "health",
+    "hasArt": true,
+    "artPath": "B05/110_pharmacy",
+    "batch": "B05",
+    "stt": 110,
     "topic": "public-places",
     "subtopic": "places-shopping"
   },
@@ -16327,7 +17307,11 @@
   },
   "phenomenon": {
     "word": "Phenomenon",
-    "lessonId": "ielts-academic-vocab"
+    "lessonId": "ielts-academic-vocab",
+    "hasArt": true,
+    "artPath": "B07/029_phenomenon",
+    "batch": "B07",
+    "stt": 29
   },
   "philippines": {
     "word": "Philippines",
@@ -16341,7 +17325,11 @@
   "photo-studio": {
     "word": "Photo studio",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/201_photo-studio",
+    "batch": "B05",
+    "stt": 201
   },
   "photocopier": {
     "word": "Photocopier",
@@ -16376,7 +17364,11 @@
   "pier": {
     "word": "Pier",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/154_pier",
+    "batch": "B05",
+    "stt": 154
   },
   "pig": {
     "word": "pig",
@@ -16724,7 +17716,11 @@
   "polar": {
     "word": "Polar",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/095_polar",
+    "batch": "B05",
+    "stt": 95
   },
   "polar-bear": {
     "word": "Polar bear",
@@ -16764,7 +17760,11 @@
   "police-station": {
     "word": "Police station",
     "topic": "public-places",
-    "subtopic": "places-services"
+    "subtopic": "places-services",
+    "hasArt": true,
+    "artPath": "B05/101_police-station",
+    "batch": "B05",
+    "stt": 101
   },
   "policy": {
     "word": "Policy",
@@ -16901,7 +17901,11 @@
   "post-office": {
     "word": "Post office",
     "topic": "public-places",
-    "subtopic": "places-services"
+    "subtopic": "places-services",
+    "hasArt": true,
+    "artPath": "B05/100_post-office",
+    "batch": "B05",
+    "stt": 100
   },
   "postcode": {
     "word": "Postcode",
@@ -17006,7 +18010,11 @@
   },
   "prefer": {
     "word": "Prefer",
-    "lessonId": "ielts-foundation-speaking"
+    "lessonId": "ielts-foundation-speaking",
+    "hasArt": true,
+    "artPath": "B07/023_prefer",
+    "batch": "B07",
+    "stt": 23
   },
   "prefix": {
     "word": "Prefix",
@@ -17038,7 +18046,11 @@
   },
   "premises": {
     "word": "Premises",
-    "lessonId": "toeic-listening-reading"
+    "lessonId": "toeic-listening-reading",
+    "hasArt": true,
+    "artPath": "B07/118_premises",
+    "batch": "B07",
+    "stt": 118
   },
   "premium": {
     "word": "Premium",
@@ -17092,7 +18104,11 @@
   "president": {
     "word": "President",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/245_president",
+    "batch": "B05",
+    "stt": 245
   },
   "presidents-day": {
     "word": "Presidents Day",
@@ -17205,7 +18221,11 @@
   },
   "processed-food": {
     "word": "Processed food",
-    "lessonId": "ielts-vocab-food"
+    "lessonId": "ielts-vocab-food",
+    "hasArt": true,
+    "artPath": "B07/064_processed-food",
+    "batch": "B07",
+    "stt": 64
   },
   "procurement": {
     "word": "Procurement",
@@ -17292,7 +18312,11 @@
   },
   "promised-land": {
     "word": "Promised Land",
-    "lessonId": "adv-c2-cultural-refs"
+    "lessonId": "adv-c2-cultural-refs",
+    "hasArt": true,
+    "artPath": "B07/171_promised-land",
+    "batch": "B07",
+    "stt": 171
   },
   "promotion": {
     "word": "Promotion",
@@ -17324,7 +18348,11 @@
   },
   "property": {
     "word": "Property",
-    "lessonId": "toeic-vocab-real-estate"
+    "lessonId": "toeic-vocab-real-estate",
+    "hasArt": true,
+    "artPath": "B07/149_property",
+    "batch": "B07",
+    "stt": 149
   },
   "proponent": {
     "word": "Proponent",
@@ -17401,7 +18429,11 @@
   "province": {
     "word": "Province",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/225_province",
+    "batch": "B05",
+    "stt": 225
   },
   "pub": {
     "word": "Pub",
@@ -17419,7 +18451,11 @@
   },
   "public-services": {
     "word": "Public services",
-    "lessonId": "ielts-vocab-government"
+    "lessonId": "ielts-vocab-government",
+    "hasArt": true,
+    "artPath": "B07/069_public-services",
+    "batch": "B07",
+    "stt": 69
   },
   "puma": {
     "word": "Puma",
@@ -17556,7 +18592,11 @@
   },
   "quality-time": {
     "word": "Quality time",
-    "lessonId": "ielts-vocab-family"
+    "lessonId": "ielts-vocab-family",
+    "hasArt": true,
+    "artPath": "B07/051_quality-time",
+    "batch": "B07",
+    "stt": 51
   },
   "quantity": {
     "word": "Quantity",
@@ -17593,7 +18633,11 @@
   "queen": {
     "word": "Queen",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/248_queen",
+    "batch": "B05",
+    "stt": 248
   },
   "quench": {
     "word": "Quench",
@@ -17678,7 +18722,11 @@
   "rain": {
     "word": "Rain",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/021_rain",
+    "batch": "B05",
+    "stt": 21
   },
   "rainbow": {
     "word": "Rainbow",
@@ -17719,12 +18767,20 @@
   },
   "ramifications": {
     "word": "Ramifications",
-    "lessonId": "ielts-speaking-part3-discussion"
+    "lessonId": "ielts-speaking-part3-discussion",
+    "hasArt": true,
+    "artPath": "B07/099_ramifications",
+    "batch": "B07",
+    "stt": 99
   },
   "ranch": {
     "word": "Ranch",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/174_ranch",
+    "batch": "B05",
+    "stt": 174
   },
   "range": {
     "word": "Range",
@@ -17742,7 +18798,11 @@
   },
   "rarely": {
     "word": "Rarely",
-    "lessonId": "ielts-foundation-grammar"
+    "lessonId": "ielts-foundation-grammar",
+    "hasArt": true,
+    "artPath": "B07/019_rarely",
+    "batch": "B07",
+    "stt": 19
   },
   "rat": {
     "word": "Rat",
@@ -17769,11 +18829,19 @@
   },
   "raw-materials": {
     "word": "Raw materials",
-    "lessonId": "toeic-vocab-manufacturing"
+    "lessonId": "toeic-vocab-manufacturing",
+    "hasArt": true,
+    "artPath": "B07/148_raw-materials",
+    "batch": "B07",
+    "stt": 148
   },
   "reach": {
     "word": "Reach",
-    "lessonId": "toeic-vocab-advertising"
+    "lessonId": "toeic-vocab-advertising",
+    "hasArt": true,
+    "artPath": "B07/150_reach",
+    "batch": "B07",
+    "stt": 150
   },
   "reach-an-agreement": {
     "word": "Reach an agreement",
@@ -17825,7 +18893,11 @@
   },
   "real-condition": {
     "word": "Real condition",
-    "lessonId": "toeic-grammar-conditionals"
+    "lessonId": "toeic-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B07/154_real-condition",
+    "batch": "B07",
+    "stt": 154
   },
   "reason": {
     "word": "Reason",
@@ -18019,7 +19091,11 @@
   "reef": {
     "word": "Reef",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/081_reef",
+    "batch": "B05",
+    "stt": 81
   },
   "refer-back": {
     "word": "Refer back",
@@ -18160,7 +19236,11 @@
   "region": {
     "word": "Region",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/226_region",
+    "batch": "B05",
+    "stt": 226
   },
   "register": {
     "word": "Register",
@@ -18333,7 +19413,11 @@
   },
   "remote-work": {
     "word": "Remote work",
-    "lessonId": "ielts-vocab-employment"
+    "lessonId": "ielts-vocab-employment",
+    "hasArt": true,
+    "artPath": "B07/060_remote-work",
+    "batch": "B07",
+    "stt": 60
   },
   "renew": {
     "word": "Renew",
@@ -18353,7 +19437,11 @@
   },
   "renewable-energy": {
     "word": "Renewable energy",
-    "lessonId": "ielts-vocab-energy"
+    "lessonId": "ielts-vocab-energy",
+    "hasArt": true,
+    "artPath": "B07/084_renewable-energy",
+    "batch": "B07",
+    "stt": 84
   },
   "renovation": {
     "word": "Renovation",
@@ -18485,7 +19573,11 @@
   "resort": {
     "word": "Resort",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/147_resort",
+    "batch": "B05",
+    "stt": 147
   },
   "respectively": {
     "word": "Respectively",
@@ -18518,6 +19610,10 @@
   "restaurant": {
     "word": "Restaurant",
     "lessonId": "travel",
+    "hasArt": true,
+    "artPath": "B05/108_restaurant",
+    "batch": "B05",
+    "stt": 108,
     "topic": "public-places",
     "subtopic": "places-shopping"
   },
@@ -18527,7 +19623,11 @@
   },
   "retail": {
     "word": "Retail",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B07/127_retail",
+    "batch": "B07",
+    "stt": 127
   },
   "retail-therapy": {
     "word": "Retail therapy",
@@ -18650,7 +19750,11 @@
   },
   "rhythm": {
     "word": "Rhythm",
-    "lessonId": "pronunciation-stress"
+    "lessonId": "pronunciation-stress",
+    "hasArt": true,
+    "artPath": "B05/289_rhythm",
+    "batch": "B05",
+    "stt": 289
   },
   "rib": {
     "word": "Rib",
@@ -18725,7 +19829,11 @@
   },
   "ritual": {
     "word": "Ritual",
-    "lessonId": "ielts-vocab-culture"
+    "lessonId": "ielts-vocab-culture",
+    "hasArt": true,
+    "artPath": "B07/052_ritual",
+    "batch": "B07",
+    "stt": 52
   },
   "rival": {
     "word": "Rival",
@@ -18797,7 +19905,11 @@
   "rock": {
     "word": "Rock",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/056_rock",
+    "batch": "B05",
+    "stt": 56
   },
   "rocket": {
     "word": "Rocket",
@@ -18819,11 +19931,19 @@
   },
   "role-model": {
     "word": "Role model",
-    "lessonId": "ielts-vocab-childhood"
+    "lessonId": "ielts-vocab-childhood",
+    "hasArt": true,
+    "artPath": "B07/088_role-model",
+    "batch": "B07",
+    "stt": 88
   },
   "roll-out": {
     "word": "Roll out",
-    "lessonId": "adv-c1-phrasal-verbs"
+    "lessonId": "adv-c1-phrasal-verbs",
+    "hasArt": true,
+    "artPath": "B07/163_roll-out",
+    "batch": "B07",
+    "stt": 163
   },
   "rollerblade": {
     "word": "Rollerblade",
@@ -18931,7 +20051,11 @@
   },
   "routine": {
     "word": "Routine",
-    "lessonId": "ielts-foundation-vocab"
+    "lessonId": "ielts-foundation-vocab",
+    "hasArt": true,
+    "artPath": "B07/018_routine",
+    "batch": "B07",
+    "stt": 18
   },
   "rsum": {
     "word": "Résumé",
@@ -18981,7 +20105,11 @@
   "ruins": {
     "word": "Ruins",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/212_ruins",
+    "batch": "B05",
+    "stt": 212
   },
   "rule-out": {
     "word": "Rule out",
@@ -19015,7 +20143,11 @@
   },
   "run-late": {
     "word": "Run late",
-    "lessonId": "toeic-part3-conversations-advanced"
+    "lessonId": "toeic-part3-conversations-advanced",
+    "hasArt": true,
+    "artPath": "B07/151_run-late",
+    "batch": "B07",
+    "stt": 151
   },
   "run-out-of": {
     "word": "Run out of",
@@ -19032,7 +20164,11 @@
   },
   "runoff": {
     "word": "Runoff",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/106_runoff",
+    "batch": "B07",
+    "stt": 106
   },
   "runway": {
     "word": "Runway",
@@ -19198,7 +20334,11 @@
   "sand": {
     "word": "Sand",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/059_sand",
+    "batch": "B05",
+    "stt": 59
   },
   "sandbox": {
     "word": "Sandbox",
@@ -19229,7 +20369,11 @@
   },
   "sapling": {
     "word": "Sapling",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/109_sapling",
+    "batch": "B07",
+    "stt": 109
   },
   "sarcasm": {
     "word": "Sarcasm",
@@ -19341,7 +20485,11 @@
   },
   "scenery": {
     "word": "Scenery",
-    "lessonId": "b1-listening-2"
+    "lessonId": "b1-listening-2",
+    "hasArt": true,
+    "artPath": "B07/005_scenery",
+    "batch": "B07",
+    "stt": 5
   },
   "schedule": {
     "word": "Schedule",
@@ -19421,7 +20569,11 @@
   "sea": {
     "word": "Sea",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/001_sea",
+    "batch": "B05",
+    "stt": 1
   },
   "seahorse": {
     "word": "Seahorse",
@@ -19476,7 +20628,11 @@
   "seaweed": {
     "word": "Seaweed",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/083_seaweed",
+    "batch": "B05",
+    "stt": 83
   },
   "second": {
     "word": "Second",
@@ -19524,7 +20680,11 @@
   },
   "self-sufficient": {
     "word": "Self-sufficient",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B07/082_self-sufficient",
+    "batch": "B07",
+    "stt": 82
   },
   "selfish": {
     "word": "Selfish",
@@ -19626,7 +20786,11 @@
   },
   "set-up": {
     "word": "Set up",
-    "lessonId": "b2-use-of-english"
+    "lessonId": "b2-use-of-english",
+    "hasArt": true,
+    "artPath": "B07/014_set-up",
+    "batch": "B07",
+    "stt": 14
   },
   "seven": {
     "word": "seven",
@@ -19668,7 +20832,11 @@
   },
   "shade": {
     "word": "Shade",
-    "lessonId": "toeic-listening-part12"
+    "lessonId": "toeic-listening-part12",
+    "hasArt": true,
+    "artPath": "B07/122_shade",
+    "batch": "B07",
+    "stt": 122
   },
   "shake": {
     "word": "Shake",
@@ -19766,7 +20934,11 @@
   },
   "shift": {
     "word": "Shift",
-    "lessonId": "toeic-vocab-manufacturing"
+    "lessonId": "toeic-vocab-manufacturing",
+    "hasArt": true,
+    "artPath": "B07/147_shift",
+    "batch": "B07",
+    "stt": 147
   },
   "ship": {
     "word": "Ship",
@@ -19784,7 +20956,11 @@
   },
   "shipping": {
     "word": "Shipping",
-    "lessonId": "toeic-listening-part34"
+    "lessonId": "toeic-listening-part34",
+    "hasArt": true,
+    "artPath": "B07/144_shipping",
+    "batch": "B07",
+    "stt": 144
   },
   "shirt": {
     "word": "Shirt",
@@ -19802,7 +20978,11 @@
   "shoe-store": {
     "word": "Shoe store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/195_shoe-store",
+    "batch": "B05",
+    "stt": 195
   },
   "shoes": {
     "word": "Shoes",
@@ -19833,13 +21013,21 @@
   "shop": {
     "word": "Shop",
     "lessonId": "pronunciation-consonants",
+    "hasArt": true,
+    "artPath": "B05/138_shop",
+    "batch": "B05",
+    "stt": 138,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
   "shopping-center": {
     "word": "Shopping center",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/136_shopping-center",
+    "batch": "B05",
+    "stt": 136
   },
   "shore": {
     "word": "Shore",
@@ -19924,7 +21112,11 @@
   "shrine": {
     "word": "Shrine",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/160_shrine",
+    "batch": "B05",
+    "stt": 160
   },
   "shy": {
     "word": "Shy",
@@ -20009,7 +21201,11 @@
   },
   "simile": {
     "word": "Simile",
-    "lessonId": "adv-c2-literary"
+    "lessonId": "adv-c2-literary",
+    "hasArt": true,
+    "artPath": "B07/168_simile",
+    "batch": "B07",
+    "stt": 168
   },
   "simultaneously": {
     "word": "Simultaneously",
@@ -20211,11 +21407,19 @@
   },
   "skyline": {
     "word": "Skyline",
-    "lessonId": "ielts-vocab-architecture"
+    "lessonId": "ielts-vocab-architecture",
+    "hasArt": true,
+    "artPath": "B07/075_skyline",
+    "batch": "B07",
+    "stt": 75
   },
   "skyscraper": {
     "word": "Skyscraper",
     "lessonId": "ielts-vocab-urbanization",
+    "hasArt": true,
+    "artPath": "B05/157_skyscraper",
+    "batch": "B05",
+    "stt": 157,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
@@ -20315,7 +21519,11 @@
   },
   "slum": {
     "word": "Slum",
-    "lessonId": "ielts-vocab-urbanization"
+    "lessonId": "ielts-vocab-urbanization",
+    "hasArt": true,
+    "artPath": "B07/056_slum",
+    "batch": "B07",
+    "stt": 56
   },
   "slurp": {
     "word": "Slurp",
@@ -20365,7 +21573,11 @@
   "smoke": {
     "word": "Smoke",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/065_smoke",
+    "batch": "B05",
+    "stt": 65
   },
   "smooth": {
     "word": "Smooth",
@@ -20471,7 +21683,11 @@
   },
   "soar": {
     "word": "Soar",
-    "lessonId": "ielts-task1-practice"
+    "lessonId": "ielts-task1-practice",
+    "hasArt": true,
+    "artPath": "B07/093_soar",
+    "batch": "B07",
+    "stt": 93
   },
   "sober": {
     "word": "Sober",
@@ -20543,7 +21759,11 @@
   },
   "soil-erosion": {
     "word": "Soil erosion",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B07/083_soil-erosion",
+    "batch": "B07",
+    "stt": 83
   },
   "soju": {
     "word": "Soju",
@@ -20684,7 +21904,11 @@
   "south-america": {
     "word": "South America",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/232_south-america",
+    "batch": "B05",
+    "stt": 232
   },
   "souvenir": {
     "word": "Souvenir",
@@ -20693,11 +21917,19 @@
   "souvenir-shop": {
     "word": "Souvenir shop",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/197_souvenir-shop",
+    "batch": "B05",
+    "stt": 197
   },
   "sovereignty": {
     "word": "Sovereignty",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B07/045_sovereignty",
+    "batch": "B07",
+    "stt": 45
   },
   "soy-milk": {
     "word": "Soy milk",
@@ -20720,7 +21952,11 @@
   "spa": {
     "word": "Spa",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/148_spa",
+    "batch": "B05",
+    "stt": 148
   },
   "spaceship": {
     "word": "Spaceship",
@@ -20793,7 +22029,11 @@
   "species": {
     "word": "Species",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/088_species",
+    "batch": "B05",
+    "stt": 88
   },
   "specification": {
     "word": "Specification",
@@ -20842,7 +22082,11 @@
   },
   "spell": {
     "word": "Spell",
-    "lessonId": "alphabet"
+    "lessonId": "alphabet",
+    "hasArt": true,
+    "artPath": "B05/262_spell",
+    "batch": "B05",
+    "stt": 262
   },
   "spell-out": {
     "word": "Spell out",
@@ -20951,7 +22195,11 @@
   "sports-store": {
     "word": "Sports store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/193_sports-store",
+    "batch": "B05",
+    "stt": 193
   },
   "sportsmanship": {
     "word": "Sportsmanship",
@@ -21078,7 +22326,11 @@
   },
   "stage-presence": {
     "word": "Stage presence",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B07/175_stage-presence",
+    "batch": "B07",
+    "stt": 175
   },
   "stagnation": {
     "word": "Stagnation",
@@ -21126,7 +22378,11 @@
   },
   "stalemate": {
     "word": "Stalemate",
-    "lessonId": "toeic-vocab-negotiations"
+    "lessonId": "toeic-vocab-negotiations",
+    "hasArt": true,
+    "artPath": "B07/159_stalemate",
+    "batch": "B07",
+    "stt": 159
   },
   "stamina": {
     "word": "Stamina",
@@ -21157,7 +22413,11 @@
   },
   "staple": {
     "word": "Staple",
-    "lessonId": "ielts-vocab-food"
+    "lessonId": "ielts-vocab-food",
+    "hasArt": true,
+    "artPath": "B07/068_staple",
+    "batch": "B07",
+    "stt": 68
   },
   "stapler": {
     "word": "Stapler",
@@ -21246,7 +22506,11 @@
   "statue": {
     "word": "Statue",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/166_statue",
+    "batch": "B05",
+    "stt": 166
   },
   "stay-tuned": {
     "word": "Stay tuned",
@@ -21378,11 +22642,19 @@
   "stone": {
     "word": "Stone",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/057_stone",
+    "batch": "B05",
+    "stt": 57
   },
   "stop": {
     "word": "Stop",
-    "lessonId": "ielts-foundation-grammar"
+    "lessonId": "ielts-foundation-grammar",
+    "hasArt": true,
+    "artPath": "B07/020_stop",
+    "batch": "B07",
+    "stt": 20
   },
   "stop-to-v": {
     "word": "Stop + to V",
@@ -21403,7 +22675,11 @@
   "store": {
     "word": "Store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/137_store",
+    "batch": "B05",
+    "stt": 137
   },
   "stork": {
     "word": "Stork",
@@ -21493,12 +22769,20 @@
   },
   "strawman": {
     "word": "Strawman",
-    "lessonId": "adv-c2-debate"
+    "lessonId": "adv-c2-debate",
+    "hasArt": true,
+    "artPath": "B07/173_strawman",
+    "batch": "B07",
+    "stt": 173
   },
   "stream": {
     "word": "Stream",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/005_stream",
+    "batch": "B05",
+    "stt": 5
   },
   "street": {
     "word": "Street",
@@ -21521,7 +22805,11 @@
   },
   "stress": {
     "word": "Stress",
-    "lessonId": "pronunciation-stress"
+    "lessonId": "pronunciation-stress",
+    "hasArt": true,
+    "artPath": "B05/288_stress",
+    "batch": "B05",
+    "stt": 288
   },
   "stretch": {
     "word": "Stretch",
@@ -21722,6 +23010,10 @@
   "suburb": {
     "word": "Suburb",
     "lessonId": "ielts-pre-speaking",
+    "hasArt": true,
+    "artPath": "B05/178_suburb",
+    "batch": "B05",
+    "stt": 178,
     "topic": "public-places",
     "subtopic": "public-places-more"
   },
@@ -21737,7 +23029,11 @@
   "subway-station": {
     "word": "Subway station",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/153_subway-station",
+    "batch": "B05",
+    "stt": 153
   },
   "suffix": {
     "word": "Suffix",
@@ -21827,13 +23123,21 @@
   "summer": {
     "word": "Summer",
     "lessonId": "weather",
+    "hasArt": true,
+    "artPath": "B05/032_summer",
+    "batch": "B05",
+    "stt": 32,
     "topic": "nature",
     "subtopic": "nature-more"
   },
   "sun": {
     "word": "Sun",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/017_sun",
+    "batch": "B05",
+    "stt": 17
   },
   "sunday": {
     "word": "Sunday",
@@ -21879,7 +23183,11 @@
   "supermarket": {
     "word": "Supermarket",
     "topic": "public-places",
-    "subtopic": "places-shopping"
+    "subtopic": "places-shopping",
+    "hasArt": true,
+    "artPath": "B05/106_supermarket",
+    "batch": "B05",
+    "stt": 106
   },
   "supervisor": {
     "word": "Supervisor",
@@ -21952,7 +23260,11 @@
   },
   "surge": {
     "word": "Surge",
-    "lessonId": "toeic-advanced-reports"
+    "lessonId": "toeic-advanced-reports",
+    "hasArt": true,
+    "artPath": "B07/157_surge",
+    "batch": "B07",
+    "stt": 157
   },
   "surname": {
     "word": "Surname",
@@ -22015,7 +23327,11 @@
   },
   "sustainable-design": {
     "word": "Sustainable design",
-    "lessonId": "ielts-vocab-architecture"
+    "lessonId": "ielts-vocab-architecture",
+    "hasArt": true,
+    "artPath": "B07/077_sustainable-design",
+    "batch": "B07",
+    "stt": 77
   },
   "sustainable-transport": {
     "word": "Sustainable transport",
@@ -22037,7 +23353,11 @@
   "swamp": {
     "word": "Swamp",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/013_swamp",
+    "batch": "B05",
+    "stt": 13
   },
   "swan": {
     "word": "Swan",
@@ -22050,7 +23370,11 @@
   },
   "sway": {
     "word": "Sway",
-    "lessonId": "adv-c2-rhetoric"
+    "lessonId": "adv-c2-rhetoric",
+    "hasArt": true,
+    "artPath": "B07/174_sway",
+    "batch": "B07",
+    "stt": 174
   },
   "sweat": {
     "word": "Sweat",
@@ -22116,7 +23440,11 @@
   "swimming-pool": {
     "word": "Swimming pool",
     "topic": "public-places",
-    "subtopic": "places-entertainment"
+    "subtopic": "places-entertainment",
+    "hasArt": true,
+    "artPath": "B05/122_swimming-pool",
+    "batch": "B05",
+    "stt": 122
   },
   "swing-set": {
     "word": "Swing set",
@@ -22172,7 +23500,11 @@
   "synagogue": {
     "word": "Synagogue",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/161_synagogue",
+    "batch": "B05",
+    "stt": 161
   },
   "synergy": {
     "word": "Synergy",
@@ -22263,7 +23595,11 @@
   },
   "tactful": {
     "word": "Tactful",
-    "lessonId": "adv-c1-register"
+    "lessonId": "adv-c1-register",
+    "hasArt": true,
+    "artPath": "B07/165_tactful",
+    "batch": "B07",
+    "stt": 165
   },
   "tactic": {
     "word": "Tactic",
@@ -22290,7 +23626,11 @@
   "tajikistan": {
     "word": "Tajikistan",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/261_tajikistan",
+    "batch": "B05",
+    "stt": 261
   },
   "take-a-message": {
     "word": "Take a message",
@@ -22302,7 +23642,11 @@
   },
   "take-action": {
     "word": "Take action",
-    "lessonId": "adv-c1-collocations"
+    "lessonId": "adv-c1-collocations",
+    "hasArt": true,
+    "artPath": "B07/161_take-action",
+    "batch": "B07",
+    "stt": 161
   },
   "take-advantage-of": {
     "word": "Take advantage of",
@@ -22365,7 +23709,11 @@
   },
   "tangential": {
     "word": "Tangential",
-    "lessonId": "adv-c1-listening"
+    "lessonId": "adv-c1-listening",
+    "hasArt": true,
+    "artPath": "B07/166_tangential",
+    "batch": "B07",
+    "stt": 166
   },
   "tantrum": {
     "word": "Tantrum",
@@ -22537,7 +23885,11 @@
   "temperate": {
     "word": "Temperate",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/092_temperate",
+    "batch": "B05",
+    "stt": 92
   },
   "temperature": {
     "word": "Temperature",
@@ -22548,7 +23900,11 @@
   "temple": {
     "word": "Temple",
     "topic": "public-places",
-    "subtopic": "places-services"
+    "subtopic": "places-services",
+    "hasArt": true,
+    "artPath": "B05/104_temple",
+    "batch": "B05",
+    "stt": 104
   },
   "ten": {
     "word": "ten",
@@ -22648,7 +24004,11 @@
   },
   "terminate": {
     "word": "Terminate",
-    "lessonId": "toeic-vocab-contracts"
+    "lessonId": "toeic-vocab-contracts",
+    "hasArt": true,
+    "artPath": "B07/146_terminate",
+    "batch": "B07",
+    "stt": 146
   },
   "termite": {
     "word": "Termite",
@@ -22725,7 +24085,11 @@
   },
   "that": {
     "word": "That",
-    "lessonId": "pronunciation-consonants"
+    "lessonId": "pronunciation-consonants",
+    "hasArt": true,
+    "artPath": "B05/272_that",
+    "batch": "B05",
+    "stt": 272
   },
   "thats-a-good-point": {
     "word": "That's a good point",
@@ -22766,7 +24130,11 @@
   "theater": {
     "word": "Theater",
     "topic": "public-places",
-    "subtopic": "places-entertainment"
+    "subtopic": "places-entertainment",
+    "hasArt": true,
+    "artPath": "B05/117_theater",
+    "batch": "B05",
+    "stt": 117
   },
   "theme-park": {
     "word": "Theme park",
@@ -22877,7 +24245,11 @@
   },
   "this": {
     "word": "This",
-    "lessonId": "pronunciation-consonants"
+    "lessonId": "pronunciation-consonants",
+    "hasArt": true,
+    "artPath": "B05/271_this",
+    "batch": "B05",
+    "stt": 271
   },
   "thoroughly": {
     "word": "Thoroughly",
@@ -22981,7 +24353,11 @@
   "tide": {
     "word": "Tide",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/079_tide",
+    "batch": "B05",
+    "stt": 79
   },
   "tidy": {
     "word": "Tidy",
@@ -23017,7 +24393,11 @@
   },
   "time": {
     "word": "Time",
-    "lessonId": "pronunciation-vowels"
+    "lessonId": "pronunciation-vowels",
+    "hasArt": true,
+    "artPath": "B05/269_time",
+    "batch": "B05",
+    "stt": 269
   },
   "time-management": {
     "word": "Time management",
@@ -23185,7 +24565,11 @@
   "tomb": {
     "word": "Tomb",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/214_tomb",
+    "batch": "B05",
+    "stt": 214
   },
   "tomorrow": {
     "word": "Tomorrow",
@@ -23260,7 +24644,11 @@
   "tornado": {
     "word": "Tornado",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/069_tornado",
+    "batch": "B05",
+    "stt": 69
   },
   "tortoise": {
     "word": "Tortoise",
@@ -23352,17 +24740,29 @@
   "tower": {
     "word": "Tower",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/172_tower",
+    "batch": "B05",
+    "stt": 172
   },
   "town": {
     "word": "Town",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/176_town",
+    "batch": "B05",
+    "stt": 176
   },
   "toy-store": {
     "word": "Toy store",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/184_toy-store",
+    "batch": "B05",
+    "stt": 184
   },
   "track": {
     "word": "Track",
@@ -23383,7 +24783,11 @@
   },
   "trade-barrier": {
     "word": "Trade barrier",
-    "lessonId": "ielts-vocab-globalization"
+    "lessonId": "ielts-vocab-globalization",
+    "hasArt": true,
+    "artPath": "B07/044_trade-barrier",
+    "batch": "B07",
+    "stt": 44
   },
   "tradition": {
     "word": "Tradition",
@@ -23431,7 +24835,11 @@
   "train-station": {
     "word": "Train station",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/151_train-station",
+    "batch": "B05",
+    "stt": 151
   },
   "trainee": {
     "word": "Trainee",
@@ -23579,7 +24987,11 @@
   },
   "trojan-horse": {
     "word": "Trojan horse",
-    "lessonId": "adv-c2-cultural-refs"
+    "lessonId": "adv-c2-cultural-refs",
+    "hasArt": true,
+    "artPath": "B07/169_trojan-horse",
+    "batch": "B07",
+    "stt": 169
   },
   "trophy": {
     "word": "Trophy",
@@ -23593,7 +25005,11 @@
   "tropical": {
     "word": "Tropical",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/093_tropical",
+    "batch": "B05",
+    "stt": 93
   },
   "trout": {
     "word": "Trout",
@@ -23676,7 +25092,11 @@
   "tulip": {
     "word": "Tulip",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/042_tulip",
+    "batch": "B05",
+    "stt": 42
   },
   "tumbler": {
     "word": "Tumbler",
@@ -23768,7 +25188,11 @@
   },
   "twentieth": {
     "word": "Twentieth",
-    "lessonId": "numbers-basic"
+    "lessonId": "numbers-basic",
+    "hasArt": true,
+    "artPath": "B05/292_twentieth",
+    "batch": "B05",
+    "stt": 292
   },
   "twenty": {
     "word": "Twenty",
@@ -23935,11 +25359,19 @@
   },
   "underpin": {
     "word": "Underpin",
-    "lessonId": "ielts-task2-essays"
+    "lessonId": "ielts-task2-essays",
+    "hasArt": true,
+    "artPath": "B07/098_underpin",
+    "batch": "B07",
+    "stt": 98
   },
   "underwent": {
     "word": "Underwent",
-    "lessonId": "ielts-writing-task1-maps"
+    "lessonId": "ielts-writing-task1-maps",
+    "hasArt": true,
+    "artPath": "B07/095_underwent",
+    "batch": "B07",
+    "stt": 95
   },
   "unemployment-rate": {
     "word": "Unemployment rate",
@@ -23975,7 +25407,11 @@
   "universe": {
     "word": "Universe",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/041_universe",
+    "batch": "B05",
+    "stt": 41
   },
   "university": {
     "word": "University",
@@ -24010,7 +25446,11 @@
   },
   "unreal-condition": {
     "word": "Unreal condition",
-    "lessonId": "toeic-grammar-conditionals"
+    "lessonId": "toeic-grammar-conditionals",
+    "hasArt": true,
+    "artPath": "B07/155_unreal-condition",
+    "batch": "B07",
+    "stt": 155
   },
   "until": {
     "word": "Until",
@@ -24042,7 +25482,11 @@
   },
   "urban-sprawl": {
     "word": "Urban sprawl",
-    "lessonId": "ielts-vocab-urbanization"
+    "lessonId": "ielts-vocab-urbanization",
+    "hasArt": true,
+    "artPath": "B07/058_urban-sprawl",
+    "batch": "B07",
+    "stt": 58
   },
   "urbanization": {
     "word": "Urbanization",
@@ -24054,7 +25498,11 @@
   },
   "urgent": {
     "word": "Urgent",
-    "lessonId": "toeic-elementary-emails"
+    "lessonId": "toeic-elementary-emails",
+    "hasArt": true,
+    "artPath": "B07/114_urgent",
+    "batch": "B07",
+    "stt": 114
   },
   "usa": {
     "word": "USA",
@@ -24230,7 +25678,11 @@
   },
   "venue": {
     "word": "Venue",
-    "lessonId": "toeic-vocab-corporate-events"
+    "lessonId": "toeic-vocab-corporate-events",
+    "hasArt": true,
+    "artPath": "B07/140_venue",
+    "batch": "B07",
+    "stt": 140
   },
   "verb": {
     "word": "Verb",
@@ -24258,7 +25710,11 @@
   },
   "very": {
     "word": "Very",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/277_very",
+    "batch": "B05",
+    "stt": 277
   },
   "vested-interest": {
     "word": "Vested interest",
@@ -24270,7 +25726,11 @@
   },
   "vet": {
     "word": "Vet",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/279_vet",
+    "batch": "B05",
+    "stt": 279
   },
   "veterans": {
     "word": "Veterans",
@@ -24329,7 +25789,11 @@
   "village": {
     "word": "Village",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/175_village",
+    "batch": "B05",
+    "stt": 175
   },
   "vindicate": {
     "word": "Vindicate",
@@ -24597,7 +26061,11 @@
   "war-memorial": {
     "word": "War memorial",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/216_war-memorial",
+    "batch": "B05",
+    "stt": 216
   },
   "wardrobe": {
     "word": "Wardrobe",
@@ -24611,7 +26079,11 @@
   "warehouse": {
     "word": "Warehouse",
     "topic": "public-places",
-    "subtopic": "public-places-more"
+    "subtopic": "public-places-more",
+    "hasArt": true,
+    "artPath": "B05/202_warehouse",
+    "batch": "B05",
+    "stt": 202
   },
   "warm": {
     "word": "Warm",
@@ -24685,7 +26157,11 @@
   },
   "watch": {
     "word": "Watch",
-    "lessonId": "pronunciation-consonants"
+    "lessonId": "pronunciation-consonants",
+    "hasArt": true,
+    "artPath": "B05/275_watch",
+    "batch": "B05",
+    "stt": 275
   },
   "water": {
     "word": "Water",
@@ -24709,7 +26185,11 @@
   },
   "waterfront": {
     "word": "Waterfront",
-    "lessonId": "toeic-listening-part12"
+    "lessonId": "toeic-listening-part12",
+    "hasArt": true,
+    "artPath": "B07/120_waterfront",
+    "batch": "B07",
+    "stt": 120
   },
   "watermelon": {
     "word": "Watermelon",
@@ -24762,7 +26242,11 @@
   },
   "weather-report": {
     "word": "Weather report",
-    "lessonId": "toeic-part4-talks-advanced"
+    "lessonId": "toeic-part4-talks-advanced",
+    "hasArt": true,
+    "artPath": "B07/152_weather-report",
+    "batch": "B07",
+    "stt": 152
   },
   "website": {
     "word": "Website",
@@ -24877,7 +26361,11 @@
   },
   "wet": {
     "word": "Wet",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/278_wet",
+    "batch": "B05",
+    "stt": 278
   },
   "wh-question": {
     "word": "Wh-question",
@@ -24980,7 +26468,11 @@
   },
   "white-elephant": {
     "word": "White elephant",
-    "lessonId": "adv-c2-cultural-refs"
+    "lessonId": "adv-c2-cultural-refs",
+    "hasArt": true,
+    "artPath": "B07/172_white-elephant",
+    "batch": "B07",
+    "stt": 172
   },
   "whiteboard": {
     "word": "Whiteboard",
@@ -25057,6 +26549,10 @@
   "wildlife": {
     "word": "Wildlife",
     "lessonId": "b1-vocab-daily-life",
+    "hasArt": true,
+    "artPath": "B05/087_wildlife",
+    "batch": "B05",
+    "stt": 87,
     "topic": "nature",
     "subtopic": "nature-more"
   },
@@ -25080,11 +26576,19 @@
   "wind": {
     "word": "Wind",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/027_wind",
+    "batch": "B05",
+    "stt": 27
   },
   "wind-turbine": {
     "word": "Wind turbine",
-    "lessonId": "ielts-vocab-energy"
+    "lessonId": "ielts-vocab-energy",
+    "hasArt": true,
+    "artPath": "B07/085_wind-turbine",
+    "batch": "B07",
+    "stt": 85
   },
   "window": {
     "word": "Window",
@@ -25258,7 +26762,11 @@
   },
   "word": {
     "word": "Word",
-    "lessonId": "alphabet"
+    "lessonId": "alphabet",
+    "hasArt": true,
+    "artPath": "B05/263_word",
+    "batch": "B05",
+    "stt": 263
   },
   "work": {
     "word": "Work",
@@ -25299,7 +26807,11 @@
   },
   "workplace": {
     "word": "Workplace",
-    "lessonId": "ielts-pre-speaking"
+    "lessonId": "ielts-pre-speaking",
+    "hasArt": true,
+    "artPath": "B07/026_workplace",
+    "batch": "B07",
+    "stt": 26
   },
   "workshop": {
     "word": "Workshop",
@@ -25311,7 +26823,11 @@
   },
   "world": {
     "word": "World",
-    "lessonId": "pronunciation-tricky"
+    "lessonId": "pronunciation-tricky",
+    "hasArt": true,
+    "artPath": "B05/283_world",
+    "batch": "B05",
+    "stt": 283
   },
   "world-book-day": {
     "word": "World Book Day",
@@ -25402,7 +26918,11 @@
   },
   "write": {
     "word": "Write",
-    "lessonId": "alphabet"
+    "lessonId": "alphabet",
+    "hasArt": true,
+    "artPath": "B05/266_write",
+    "batch": "B05",
+    "stt": 266
   },
   "wrong-number": {
     "word": "Wrong number",
@@ -25474,7 +26994,11 @@
   "yen": {
     "word": "Yen",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/243_yen",
+    "batch": "B05",
+    "stt": 243
   },
   "yes": {
     "word": "yes",
@@ -25552,7 +27076,11 @@
   },
   "your": {
     "word": "Your",
-    "lessonId": "pronouns"
+    "lessonId": "pronouns",
+    "hasArt": true,
+    "artPath": "B05/298_your",
+    "batch": "B05",
+    "stt": 298
   },
   "youre-welcome": {
     "word": "You're welcome",
@@ -25560,7 +27088,11 @@
   },
   "yours": {
     "word": "Yours",
-    "lessonId": "pronouns"
+    "lessonId": "pronouns",
+    "hasArt": true,
+    "artPath": "B05/299_yours",
+    "batch": "B05",
+    "stt": 299
   },
   "yummy": {
     "word": "Yummy",
@@ -25606,7 +27138,11 @@
   "zoo": {
     "word": "Zoo",
     "topic": "public-places",
-    "subtopic": "places-entertainment"
+    "subtopic": "places-entertainment",
+    "hasArt": true,
+    "artPath": "B05/119_zoo",
+    "batch": "B05",
+    "stt": 119
   },
   "_aliases": {
     "watermelons": "watermelon"
