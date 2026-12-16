@@ -4,8 +4,10 @@ server/node_modules/
 
 # Build output
 dist/
+dist-prod/
 dist-ssr/
 dist-extension/
+deploy-package/
 
 # Environment variables (NEVER commit secrets)
 .env
@@ -40,5 +42,14 @@ server/storage/
 
 # Archives
 *.zip
+
+# Local raw AI art, QA previews & old-art backups (stay on disk only)
+image/vocab-flashcards/
+image/backup-old-ui-art-*/
+image/ui-art-new/
+image/shop-art-new/
+image/ui-icons-new/
+image/aura-rings-new/
+image/vocab-topics-new/
 
 
