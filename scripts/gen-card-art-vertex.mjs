@@ -317,6 +317,13 @@ function adaptPromptToStorybookStyle(rawPrompt, item) {
     forehead: 'A large close-up of a cute chibi child\'s face parting bangs slightly and pointing gently to their forehead, clearly highlighting the forehead.',
     eyebrow: 'A large close-up of a cute chibi child\'s face raising one expressive eyebrow and pointing gently to the eyebrow, clearly highlighting the eyebrow.',
     eyelash: 'A large close-up of a cute chibi child\'s face with eyes gently closed/blinking to show long delicate curved eyelashes clearly, finger pointing near the eyelashes.',
+    drawing: 'A cute chibi child sitting happily at a small wooden table drawing a colorful flower on a sketchbook with colored pencils.',
+    screenshot: 'A cute pastel tablet computer screen with a tiny dotted camera frame corner icon capturing a picture of a cute smiling cow wallpaper on the screen.',
+    schedule: 'A charming pastel wall planner calendar with colorful little time blocks, tiny clock icon, and cute star stickers representing a daily timetable.',
+    controversial: 'Two cute chibi children facing each other in a friendly debate with two contrasting speech bubbles (one showing a smiling sun icon, one showing a cute moon icon) and a question mark between them.',
+    slot: 'A cute pastel wooden desk organizer calendar showing a highlighted empty time slot with a tiny clock and a little bookmark arrow pointing to it.',
+    'predatory-journal': 'A sneaky cartoon wolf wearing glasses holding a fake shiny magazine booklet with a tiny red warning magnifying glass hovering over it, children storybook metaphor.',
+    famine: 'An empty ceramic rice bowl resting on a dry cracked golden field with a single wilted wheat stalk and a warm dry sun above, gentle educational children picture-book illustration.',
   };
   if (item && faceCloseUpMap[item.key]) {
     subject = faceCloseUpMap[item.key];

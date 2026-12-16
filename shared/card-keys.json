@@ -1481,7 +1481,11 @@
   },
   "artist": {
     "word": "Artist",
-    "lessonId": "jobs"
+    "lessonId": "jobs",
+    "hasArt": true,
+    "artPath": "B06/126_artist",
+    "batch": "B06",
+    "stt": 126
   },
   "as-a-matter-of-fact": {
     "word": "As a matter of fact",
@@ -1664,7 +1668,11 @@
   },
   "attach": {
     "word": "Attach",
-    "lessonId": "toeic-elementary-emails"
+    "lessonId": "toeic-elementary-emails",
+    "hasArt": true,
+    "artPath": "B10/236_attach",
+    "batch": "B10",
+    "stt": 236
   },
   "attachment": {
     "word": "Attachment",
@@ -1797,7 +1805,11 @@
   },
   "authentic": {
     "word": "Authentic",
-    "lessonId": "ielts-vocab-tourism"
+    "lessonId": "ielts-vocab-tourism",
+    "hasArt": true,
+    "artPath": "B07/041_authentic",
+    "batch": "B07",
+    "stt": 41
   },
   "authorship": {
     "word": "Authorship",
@@ -3266,7 +3278,11 @@
   },
   "brand": {
     "word": "Brand",
-    "lessonId": "shopping"
+    "lessonId": "shopping",
+    "hasArt": true,
+    "artPath": "B08/058_brand",
+    "batch": "B08",
+    "stt": 58
   },
   "brand-loyalty": {
     "word": "Brand loyalty",
@@ -3982,7 +3998,11 @@
   },
   "can-you-repeat": {
     "word": "Can you repeat",
-    "lessonId": "daily-phrases"
+    "lessonId": "daily-phrases",
+    "hasArt": true,
+    "artPath": "B08/059_can-you-repeat",
+    "batch": "B08",
+    "stt": 59
   },
   "canada": {
     "word": "Canada",
@@ -4084,7 +4104,11 @@
   },
   "capital-punishment": {
     "word": "Capital punishment",
-    "lessonId": "ielts-vocab-crime"
+    "lessonId": "ielts-vocab-crime",
+    "hasArt": true,
+    "artPath": "B10/286_capital-punishment",
+    "batch": "B10",
+    "stt": 286
   },
   "cappuccino": {
     "word": "Cappuccino",
@@ -4106,7 +4130,11 @@
   },
   "captivate": {
     "word": "Captivate",
-    "lessonId": "adv-c2-public-speaking"
+    "lessonId": "adv-c2-public-speaking",
+    "hasArt": true,
+    "artPath": "B10/287_captivate",
+    "batch": "B10",
+    "stt": 287
   },
   "captivating": {
     "word": "Captivating",
@@ -4307,7 +4335,11 @@
   },
   "cash": {
     "word": "Cash",
-    "lessonId": "money-prices"
+    "lessonId": "money-prices",
+    "hasArt": true,
+    "artPath": "B06/064_cash",
+    "batch": "B06",
+    "stt": 64
   },
   "cashier": {
     "word": "Cashier",
@@ -4406,7 +4438,11 @@
   },
   "cause": {
     "word": "Cause",
-    "lessonId": "ielts-pre-grammar"
+    "lessonId": "ielts-pre-grammar",
+    "hasArt": true,
+    "artPath": "B10/295_cause",
+    "batch": "B10",
+    "stt": 295
   },
   "cause-and-effect": {
     "word": "Cause and effect",
@@ -6237,7 +6273,11 @@
   },
   "constructed": {
     "word": "Constructed",
-    "lessonId": "ielts-writing-task1-maps"
+    "lessonId": "ielts-writing-task1-maps",
+    "hasArt": true,
+    "artPath": "B07/094_constructed",
+    "batch": "B07",
+    "stt": 94
   },
   "construction": {
     "word": "Construction",
@@ -6374,11 +6414,19 @@
   },
   "controversial": {
     "word": "Controversial",
-    "lessonId": "ielts-reading"
+    "lessonId": "ielts-reading",
+    "hasArt": true,
+    "artPath": "B07/031_controversial",
+    "batch": "B07",
+    "stt": 31
   },
   "controversy": {
     "word": "Controversy",
-    "lessonId": "b2-advanced-topics"
+    "lessonId": "b2-advanced-topics",
+    "hasArt": true,
+    "artPath": "B07/011_controversy",
+    "batch": "B07",
+    "stt": 11
   },
   "convenience-store": {
     "word": "Convenience store",
@@ -7721,7 +7769,11 @@
   },
   "demographics": {
     "word": "Demographics",
-    "lessonId": "toeic-vocab-marketing-logistics"
+    "lessonId": "toeic-vocab-marketing-logistics",
+    "hasArt": true,
+    "artPath": "B11/103_demographics",
+    "batch": "B11",
+    "stt": 103
   },
   "demolish": {
     "word": "Demolish",
@@ -7915,7 +7967,11 @@
   },
   "detrimental": {
     "word": "Detrimental",
-    "lessonId": "ielts-task2-essays"
+    "lessonId": "ielts-task2-essays",
+    "hasArt": true,
+    "artPath": "B09/225_detrimental",
+    "batch": "B09",
+    "stt": 225
   },
   "devoted": {
     "word": "Devoted",
@@ -8602,7 +8658,11 @@
   },
   "drawing": {
     "word": "Drawing",
-    "lessonId": "hobbies"
+    "lessonId": "hobbies",
+    "hasArt": true,
+    "artPath": "B06/143_drawing",
+    "batch": "B06",
+    "stt": 143
   },
   "dream": {
     "word": "Dream",
@@ -8775,7 +8835,11 @@
   },
   "during": {
     "word": "During",
-    "lessonId": "tenses"
+    "lessonId": "tenses",
+    "hasArt": true,
+    "artPath": "B06/110_during",
+    "batch": "B06",
+    "stt": 110
   },
   "dusk": {
     "word": "Dusk",
@@ -9798,7 +9862,11 @@
   },
   "exacerbate": {
     "word": "Exacerbate",
-    "lessonId": "ielts-task2-essays"
+    "lessonId": "ielts-task2-essays",
+    "hasArt": true,
+    "artPath": "B11/178_exacerbate",
+    "batch": "B11",
+    "stt": 178
   },
   "exam": {
     "word": "Exam",
@@ -9826,7 +9894,11 @@
   },
   "excessive": {
     "word": "Excessive",
-    "lessonId": "ielts-read-urban-trees"
+    "lessonId": "ielts-read-urban-trees",
+    "hasArt": true,
+    "artPath": "B07/105_excessive",
+    "batch": "B07",
+    "stt": 105
   },
   "exchange": {
     "word": "Exchange",
@@ -10202,7 +10274,11 @@
   },
   "famine": {
     "word": "Famine",
-    "lessonId": "ielts-vocab-agriculture"
+    "lessonId": "ielts-vocab-agriculture",
+    "hasArt": true,
+    "artPath": "B11/194_famine",
+    "batch": "B11",
+    "stt": 194
   },
   "fan": {
     "word": "Fan",
@@ -11823,7 +11899,11 @@
   },
   "geography": {
     "word": "Geography",
-    "lessonId": "b1-listening-2"
+    "lessonId": "b1-listening-2",
+    "hasArt": true,
+    "artPath": "B07/003_geography",
+    "batch": "B07",
+    "stt": 3
   },
   "german": {
     "word": "German",
@@ -13717,7 +13797,11 @@
   },
   "id-prefer": {
     "word": "I'd prefer",
-    "lessonId": "b1-speaking-2"
+    "lessonId": "b1-speaking-2",
+    "hasArt": true,
+    "artPath": "B07/008_id-prefer",
+    "batch": "B07",
+    "stt": 8
   },
   "idealistic": {
     "word": "Idealistic",
@@ -14463,7 +14547,11 @@
   },
   "inversion": {
     "word": "Inversion",
-    "lessonId": "adv-c1-complex-grammar"
+    "lessonId": "adv-c1-complex-grammar",
+    "hasArt": true,
+    "artPath": "B11/298_inversion",
+    "batch": "B11",
+    "stt": 298
   },
   "invitation": {
     "word": "Invitation",
@@ -16093,7 +16181,11 @@
   },
   "look-forward-to": {
     "word": "Look forward to",
-    "lessonId": "b2-use-of-english"
+    "lessonId": "b2-use-of-english",
+    "hasArt": true,
+    "artPath": "B10/005_look-forward-to",
+    "batch": "B10",
+    "stt": 5
   },
   "look-into": {
     "word": "Look into",
@@ -19109,7 +19201,11 @@
   },
   "overwhelming": {
     "word": "Overwhelming",
-    "lessonId": "b2-writing-essay"
+    "lessonId": "b2-writing-essay",
+    "hasArt": true,
+    "artPath": "B07/016_overwhelming",
+    "batch": "B07",
+    "stt": 16
   },
   "owl": {
     "word": "Owl",
@@ -19174,7 +19270,11 @@
   },
   "painting": {
     "word": "Painting",
-    "lessonId": "hobbies"
+    "lessonId": "hobbies",
+    "hasArt": true,
+    "artPath": "B06/151_painting",
+    "batch": "B06",
+    "stt": 151
   },
   "pair": {
     "word": "Pair",
@@ -20726,7 +20826,11 @@
   },
   "predatory-journal": {
     "word": "Predatory journal",
-    "lessonId": "adv-c2-academic-publishing"
+    "lessonId": "adv-c2-academic-publishing",
+    "hasArt": true,
+    "artPath": "B07/180_predatory-journal",
+    "batch": "B07",
+    "stt": 180
   },
   "predict": {
     "word": "Predict",
@@ -21404,7 +21508,11 @@
   },
   "quality": {
     "word": "Quality",
-    "lessonId": "shopping"
+    "lessonId": "shopping",
+    "hasArt": true,
+    "artPath": "B08/086_quality",
+    "batch": "B08",
+    "stt": 86
   },
   "quality-control": {
     "word": "Quality control",
@@ -23557,7 +23665,11 @@
   },
   "schedule": {
     "word": "Schedule",
-    "lessonId": "communication-skills"
+    "lessonId": "communication-skills",
+    "hasArt": true,
+    "artPath": "B06/285_schedule",
+    "batch": "B06",
+    "stt": 285
   },
   "scholarship": {
     "word": "Scholarship",
@@ -23640,7 +23752,11 @@
   },
   "screenshot": {
     "word": "Screenshot",
-    "lessonId": "technology"
+    "lessonId": "technology",
+    "hasArt": true,
+    "artPath": "B06/168_screenshot",
+    "batch": "B06",
+    "stt": 168
   },
   "sculpture": {
     "word": "Sculpture",
@@ -24239,7 +24355,11 @@
   "show": {
     "word": "Show",
     "topic": "holidays",
-    "subtopic": "holidays-more"
+    "subtopic": "holidays-more",
+    "hasArt": true,
+    "artPath": "B04/088_show",
+    "batch": "B04",
+    "stt": 88
   },
   "shower": {
     "word": "Shower",
@@ -24373,7 +24493,11 @@
   },
   "since": {
     "word": "Since",
-    "lessonId": "tenses"
+    "lessonId": "tenses",
+    "hasArt": true,
+    "artPath": "B06/107_since",
+    "batch": "B06",
+    "stt": 107
   },
   "since-2019": {
     "word": "Since 2019",
@@ -24492,7 +24616,11 @@
   "sixth": {
     "word": "Sixth",
     "topic": "numbers",
-    "subtopic": "numbers-more"
+    "subtopic": "numbers-more",
+    "hasArt": true,
+    "artPath": "B09/138_sixth",
+    "batch": "B09",
+    "stt": 138
   },
   "sixty": {
     "word": "Sixty",
@@ -24675,7 +24803,11 @@
   },
   "slot": {
     "word": "Slot",
-    "lessonId": "toeic-vocab-schedules"
+    "lessonId": "toeic-vocab-schedules",
+    "hasArt": true,
+    "artPath": "B07/115_slot",
+    "batch": "B07",
+    "stt": 115
   },
   "sloth": {
     "word": "Sloth",
@@ -24975,7 +25107,11 @@
   "soil": {
     "word": "Soil",
     "topic": "nature",
-    "subtopic": "nature-more"
+    "subtopic": "nature-more",
+    "hasArt": true,
+    "artPath": "B05/060_soil",
+    "batch": "B05",
+    "stt": 60
   },
   "soil-erosion": {
     "word": "Soil erosion",
@@ -25049,7 +25185,11 @@
   "song": {
     "word": "Song",
     "topic": "love",
-    "subtopic": "love-more"
+    "subtopic": "love-more",
+    "hasArt": true,
+    "artPath": "B03/134_song",
+    "batch": "B03",
+    "stt": 134
   },
   "soon": {
     "word": "Soon",
@@ -25762,7 +25902,11 @@
   "state": {
     "word": "State",
     "topic": "countries",
-    "subtopic": "countries-more"
+    "subtopic": "countries-more",
+    "hasArt": true,
+    "artPath": "B05/224_state",
+    "batch": "B05",
+    "stt": 224
   },
   "state-of-the-art": {
     "word": "State-of-the-art",
@@ -25871,7 +26015,11 @@
   },
   "stem-from": {
     "word": "Stem from",
-    "lessonId": "adv-c1-phrasal-verbs"
+    "lessonId": "adv-c1-phrasal-verbs",
+    "hasArt": true,
+    "artPath": "B07/162_stem-from",
+    "batch": "B07",
+    "stt": 162
   },
   "stereotype": {
     "word": "Stereotype",
@@ -26920,7 +27068,11 @@
   },
   "synonym": {
     "word": "Synonym",
-    "lessonId": "test-practice"
+    "lessonId": "test-practice",
+    "hasArt": true,
+    "artPath": "B06/292_synonym",
+    "batch": "B06",
+    "stt": 292
   },
   "synthesis": {
     "word": "Synthesis",
@@ -28158,7 +28310,11 @@
   },
   "tongue-in-cheek": {
     "word": "Tongue-in-cheek",
-    "lessonId": "adv-c2-satire-irony"
+    "lessonId": "adv-c2-satire-irony",
+    "hasArt": true,
+    "artPath": "B13/070_tongue-in-cheek",
+    "batch": "B13",
+    "stt": 70
   },
   "tonic": {
     "word": "Tonic",
@@ -30203,7 +30359,11 @@
   },
   "what-time-is-it": {
     "word": "What time is it?",
-    "lessonId": "time-and-date"
+    "lessonId": "time-and-date",
+    "hasArt": true,
+    "artPath": "B08/106_what-time-is-it",
+    "batch": "B08",
+    "stt": 106
   },
   "wheel": {
     "word": "Wheel",
@@ -30638,7 +30798,11 @@
   },
   "work": {
     "word": "Work",
-    "lessonId": "daily-routine"
+    "lessonId": "daily-routine",
+    "hasArt": true,
+    "artPath": "B06/096_work",
+    "batch": "B06",
+    "stt": 96
   },
   "work-life-balance": {
     "word": "Work-life balance",
@@ -30750,7 +30914,11 @@
   },
   "worthwhile": {
     "word": "Worthwhile",
-    "lessonId": "ielts-speaking"
+    "lessonId": "ielts-speaking",
+    "hasArt": true,
+    "artPath": "B07/033_worthwhile",
+    "batch": "B07",
+    "stt": 33
   },
   "wrap-up": {
     "word": "Wrap up",
