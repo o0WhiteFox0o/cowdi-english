@@ -383,8 +383,85 @@ async function collectAllBatchAudit() {
   console.log(`=== COLLECT BATCH AUDIT XONG: ${results.length} ảnh | Cần vẽ lại (<=3 điểm): ${redraw.length} ===`);
 }
 
+async function runSyncAllAudit() {
+  const artIndex = buildArtIndex();
+  const items = buildAllCardsMetadata(artIndex);
+  const progressFile = path.join(DOCS_ART, 'AUDIT-ALL-4390.json');
+  const existingMap = new Map();
+  if (fs.existsSync(progressFile)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(progressFile, 'utf8'));
+      for (const r of (prev.results || [])) {
+        if (r?.key && r.issue !== 'PARSE_ERR') existingMap.set(r.key, r);
+      }
+    } catch { /* ignore */ }
+  }
+
+  const todo = items.filter((it) => !existingMap.has(it.key));
+  console.log(`[SYNC VISION ALL] Tổng ${items.length} ảnh | Đã có: ${existingMap.size} | Cần quét: ${todo.length} (gemini-3-flash-preview, concurrency=12)...`);
+
+  let token = await getAccessToken();
+  let tokenAt = Date.now();
+  const refreshTokenIfNeeded = async () => {
+    if (Date.now() - tokenAt > 45 * 60 * 1000) {
+      token = await getAccessToken();
+      tokenAt = Date.now();
+    }
+    return token;
+  };
+
+  let cursor = 0;
+  let doneNow = 0;
+  const t0 = Date.now();
+  const saveProgress = () => {
+    const all = [...existingMap.values()].sort((a, b) => a.score - b.score || a.key.localeCompare(b.key));
+    const redraw = all.filter((r) => r.score <= 3 && r.issue !== 'PARSE_ERR');
+    fs.writeFileSync(progressFile, JSON.stringify({
+      collectedAt: new Date().toISOString(),
+      total: all.length,
+      scoreDist: {
+        1: all.filter((r) => r.score === 1).length,
+        2: all.filter((r) => r.score === 2).length,
+        3: all.filter((r) => r.score === 3).length,
+        4: all.filter((r) => r.score === 4).length,
+        5: all.filter((r) => r.score === 5).length,
+      },
+      needsRedraw: redraw.length,
+      results: all,
+    }, null, 2), 'utf8');
+    fs.writeFileSync(path.join(DOCS_ART, 'AUDIT-REDRAW-LIST.json'), JSON.stringify({
+      collectedAt: new Date().toISOString(),
+      count: redraw.length,
+      words: redraw,
+    }, null, 2), 'utf8');
+  };
+
+  const CONCURRENCY = 12;
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (cursor < todo.length) {
+      const item = todo[cursor++];
+      const tok = await refreshTokenIfNeeded();
+      const res = await auditOneSync(tok, item);
+      existingMap.set(item.key, res);
+      doneNow++;
+      if (doneNow % 200 === 0) {
+        saveProgress();
+        const mins = ((Date.now() - t0) / 60000).toFixed(1);
+        const rate = (doneNow / Math.max(0.1, (Date.now() - t0) / 60000)).toFixed(0);
+        console.log(`  ... ${existingMap.size}/${items.length} ảnh (${rate} ảnh/phút, ${mins}p)`);
+      }
+    }
+  }));
+
+  saveProgress();
+  const finalAll = [...existingMap.values()];
+  const redraw = finalAll.filter((r) => r.score <= 3 && r.issue !== 'PARSE_ERR');
+  console.log(`=== SYNC VISION ALL XONG: ${finalAll.length}/${items.length} ảnh | Cần vẽ lại (<=3 điểm): ${redraw.length} ===`);
+}
+
 const mode = getArg('mode', 'starter');
 if (mode === 'starter') await runStarterAudit();
+else if (mode === 'sync-all') await runSyncAllAudit();
 else if (mode === 'submit-all') await submitAllBatchAudit();
 else if (mode === 'collect-all') await collectAllBatchAudit();
-else throw new Error('Dùng --mode starter | submit-all | collect-all');
+else throw new Error('Dùng --mode starter | sync-all | submit-all | collect-all');
