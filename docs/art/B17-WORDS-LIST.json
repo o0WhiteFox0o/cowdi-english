@@ -1,0 +1,841 @@
+{
+  "batch": "B17",
+  "stage": "Chặng 4: Society + Environment + Core B1-C1",
+  "createdAt": "2026-12-16",
+  "totalNewWords": 104,
+  "skippedAlreadyInApp": 36,
+  "words": [
+    {
+      "stt": 1,
+      "key": "donation-box",
+      "word": "Donation box",
+      "meaning": "Hộp quyên góp từ thiện",
+      "topic": "society",
+      "subtopic": "society-community"
+    },
+    {
+      "stt": 2,
+      "key": "town-hall",
+      "word": "Town hall",
+      "meaning": "Tòa thị chính",
+      "topic": "society",
+      "subtopic": "society-community"
+    },
+    {
+      "stt": 3,
+      "key": "streetlamp",
+      "word": "Streetlamp",
+      "meaning": "Đèn đường",
+      "topic": "society",
+      "subtopic": "society-community"
+    },
+    {
+      "stt": 4,
+      "key": "park-bench",
+      "word": "Park bench",
+      "meaning": "Ghế đá công viên",
+      "topic": "society",
+      "subtopic": "society-community"
+    },
+    {
+      "stt": 5,
+      "key": "festival-parade",
+      "word": "Festival parade",
+      "meaning": "Đoàn diễu hành lễ hội",
+      "topic": "society",
+      "subtopic": "society-community"
+    },
+    {
+      "stt": 6,
+      "key": "gavel",
+      "word": "Gavel",
+      "meaning": "Búa gỗ thẩm phán",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 7,
+      "key": "scales-of-justice",
+      "word": "Scales of justice",
+      "meaning": "Cán cân công lý",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 8,
+      "key": "courtroom",
+      "word": "Courtroom",
+      "meaning": "Phòng xử án",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 9,
+      "key": "constitution",
+      "word": "Constitution",
+      "meaning": "Hiến pháp",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 10,
+      "key": "ballot-box",
+      "word": "Ballot box",
+      "meaning": "Thùng phiếu bầu cử",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 11,
+      "key": "visa-stamp",
+      "word": "Visa stamp",
+      "meaning": "Dấu thị thực nhập cảnh",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 12,
+      "key": "witness",
+      "word": "Witness",
+      "meaning": "Nhân chứng",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 13,
+      "key": "jury",
+      "word": "Jury",
+      "meaning": "Bồi thẩm đoàn",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 14,
+      "key": "verdict",
+      "word": "Verdict",
+      "meaning": "Phán quyết tòa án",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 15,
+      "key": "peace-dove",
+      "word": "Peace dove",
+      "meaning": "Chim bồ câu hòa bình",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 16,
+      "key": "olive-branch",
+      "word": "Olive branch",
+      "meaning": "Nhành ô-liu hòa bình",
+      "topic": "society",
+      "subtopic": "society-law-justice"
+    },
+    {
+      "stt": 17,
+      "key": "newspaper",
+      "word": "Newspaper",
+      "meaning": "Tờ báo giấy",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 18,
+      "key": "magazine",
+      "word": "Magazine",
+      "meaning": "Tạp chí",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 19,
+      "key": "news-anchor",
+      "word": "News anchor",
+      "meaning": "Biên tập viên thời sự",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 20,
+      "key": "press-badge",
+      "word": "Press badge",
+      "meaning": "Thẻ nhà báo",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 21,
+      "key": "radio-tower",
+      "word": "Radio tower",
+      "meaning": "Tháp phát sóng radio",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 22,
+      "key": "satellite-dish",
+      "word": "Satellite dish",
+      "meaning": "Chảo thu phát vệ tinh",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 23,
+      "key": "documentary",
+      "word": "Documentary",
+      "meaning": "Phim tài liệu",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 24,
+      "key": "editorial",
+      "word": "Editorial",
+      "meaning": "Bài xã luận",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 25,
+      "key": "fact-check",
+      "word": "Fact-check",
+      "meaning": "Kiểm chứng thông tin",
+      "topic": "society",
+      "subtopic": "society-media-news"
+    },
+    {
+      "stt": 26,
+      "key": "unity",
+      "word": "Unity",
+      "meaning": "Sự đoàn kết",
+      "topic": "society",
+      "subtopic": "society-global-issues"
+    },
+    {
+      "stt": 27,
+      "key": "literacy",
+      "word": "Literacy",
+      "meaning": "Khả năng đọc viết",
+      "topic": "society",
+      "subtopic": "society-global-issues"
+    },
+    {
+      "stt": 28,
+      "key": "clean-water",
+      "word": "Clean water",
+      "meaning": "Nước sạch",
+      "topic": "society",
+      "subtopic": "society-global-issues"
+    },
+    {
+      "stt": 29,
+      "key": "food-bank",
+      "word": "Food bank",
+      "meaning": "Ngân hàng thực phẩm cứu trợ",
+      "topic": "society",
+      "subtopic": "society-global-issues"
+    },
+    {
+      "stt": 30,
+      "key": "shelter",
+      "word": "Shelter",
+      "meaning": "Nơi trú ẩn an toàn",
+      "topic": "society",
+      "subtopic": "society-global-issues"
+    },
+    {
+      "stt": 31,
+      "key": "greenhouse",
+      "word": "Greenhouse",
+      "meaning": "Nhà kính trồng cây",
+      "topic": "environment",
+      "subtopic": "environment-climate"
+    },
+    {
+      "stt": 32,
+      "key": "ozone-layer",
+      "word": "Ozone layer",
+      "meaning": "Tầng ô-zôn bảo vệ",
+      "topic": "environment",
+      "subtopic": "environment-climate"
+    },
+    {
+      "stt": 33,
+      "key": "smog",
+      "word": "Smog",
+      "meaning": "Khói bụi ô nhiễm",
+      "topic": "environment",
+      "subtopic": "environment-climate"
+    },
+    {
+      "stt": 34,
+      "key": "air-purifier",
+      "word": "Air purifier",
+      "meaning": "Máy lọc không khí",
+      "topic": "environment",
+      "subtopic": "environment-climate"
+    },
+    {
+      "stt": 35,
+      "key": "rain-gauge",
+      "word": "Rain gauge",
+      "meaning": "Dụng cụ đo lượng mưa",
+      "topic": "environment",
+      "subtopic": "environment-climate"
+    },
+    {
+      "stt": 36,
+      "key": "wind-vane",
+      "word": "Wind vane",
+      "meaning": "Chong chóng đo hướng gió",
+      "topic": "environment",
+      "subtopic": "environment-climate"
+    },
+    {
+      "stt": 37,
+      "key": "barometer",
+      "word": "Barometer",
+      "meaning": "Khí áp kế",
+      "topic": "environment",
+      "subtopic": "environment-climate"
+    },
+    {
+      "stt": 38,
+      "key": "solar-panel",
+      "word": "Solar panel",
+      "meaning": "Tấm pin mặt trời",
+      "topic": "environment",
+      "subtopic": "environment-green-energy"
+    },
+    {
+      "stt": 39,
+      "key": "hydroelectric-dam",
+      "word": "Hydroelectric dam",
+      "meaning": "Đập thủy điện",
+      "topic": "environment",
+      "subtopic": "environment-green-energy"
+    },
+    {
+      "stt": 40,
+      "key": "electric-car",
+      "word": "Electric car",
+      "meaning": "Xe ô tô điện",
+      "topic": "environment",
+      "subtopic": "environment-green-energy"
+    },
+    {
+      "stt": 41,
+      "key": "charging-station",
+      "word": "Charging station",
+      "meaning": "Trạm sạc xe điện",
+      "topic": "environment",
+      "subtopic": "environment-green-energy"
+    },
+    {
+      "stt": 42,
+      "key": "led-bulb",
+      "word": "LED bulb",
+      "meaning": "Bóng đèn LED tiết kiệm điện",
+      "topic": "environment",
+      "subtopic": "environment-green-energy"
+    },
+    {
+      "stt": 43,
+      "key": "smart-meter",
+      "word": "Smart meter",
+      "meaning": "Đồng hồ đo điện thông minh",
+      "topic": "environment",
+      "subtopic": "environment-green-energy"
+    },
+    {
+      "stt": 44,
+      "key": "biomass",
+      "word": "Biomass",
+      "meaning": "Năng lượng sinh khối",
+      "topic": "environment",
+      "subtopic": "environment-green-energy"
+    },
+    {
+      "stt": 45,
+      "key": "recycle-bin",
+      "word": "Recycle bin",
+      "meaning": "Thùng rác tái chế",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 46,
+      "key": "compost",
+      "word": "Compost",
+      "meaning": "Phân hữu cơ ủ từ rác",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 47,
+      "key": "reusable-bag",
+      "word": "Reusable bag",
+      "meaning": "Túi vải dùng nhiều lần",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 48,
+      "key": "bamboo-straw",
+      "word": "Bamboo straw",
+      "meaning": "Ống hút tre thân thiện",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 49,
+      "key": "reforestation",
+      "word": "Reforestation",
+      "meaning": "Trồng lại rừng xanh",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 50,
+      "key": "wildlife-reserve",
+      "word": "Wildlife reserve",
+      "meaning": "Khu bảo tồn thiên nhiên",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 51,
+      "key": "birdhouse",
+      "word": "Birdhouse",
+      "meaning": "Nhà gỗ cho chim",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 52,
+      "key": "beehive",
+      "word": "Beehive",
+      "meaning": "Tổ ong thụ phấn",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 53,
+      "key": "seed-bank",
+      "word": "Seed bank",
+      "meaning": "Ngân hàng hạt giống",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 54,
+      "key": "organic-farm",
+      "word": "Organic farm",
+      "meaning": "Nông trại hữu cơ",
+      "topic": "environment",
+      "subtopic": "environment-conservation"
+    },
+    {
+      "stt": 55,
+      "key": "life-vest",
+      "word": "Life vest",
+      "meaning": "Áo phao cứu sinh",
+      "topic": "environment",
+      "subtopic": "environment-disasters"
+    },
+    {
+      "stt": 56,
+      "key": "flashlight",
+      "word": "Flashlight",
+      "meaning": "Đèn pin dự phòng",
+      "topic": "environment",
+      "subtopic": "environment-disasters"
+    },
+    {
+      "stt": 57,
+      "key": "emergency-whistle",
+      "word": "Emergency whistle",
+      "meaning": "Còi báo hiệu khẩn cấp",
+      "topic": "environment",
+      "subtopic": "environment-disasters"
+    },
+    {
+      "stt": 58,
+      "key": "sandbag",
+      "word": "Sandbag",
+      "meaning": "Bao cát chắn lũ",
+      "topic": "environment",
+      "subtopic": "environment-disasters"
+    },
+    {
+      "stt": 59,
+      "key": "avalanche",
+      "word": "Avalanche",
+      "meaning": "Tuyết lở",
+      "topic": "environment",
+      "subtopic": "environment-disasters"
+    },
+    {
+      "stt": 60,
+      "key": "accelerate",
+      "word": "Accelerate",
+      "meaning": "Tăng tốc",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 61,
+      "key": "bloom",
+      "word": "Bloom",
+      "meaning": "Nở hoa rực rỡ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 62,
+      "key": "carve",
+      "word": "Carve",
+      "meaning": "Chạm khắc gỗ đá",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 63,
+      "key": "collaborate",
+      "word": "Collaborate",
+      "meaning": "Cộng tác cùng nhau",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 64,
+      "key": "construct",
+      "word": "Construct",
+      "meaning": "Xây dựng công trình",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 65,
+      "key": "deliver",
+      "word": "Deliver",
+      "meaning": "Giao hàng tận nơi",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 66,
+      "key": "discover",
+      "word": "Discover",
+      "meaning": "Khám phá điều mới",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 67,
+      "key": "elevate",
+      "word": "Elevate",
+      "meaning": "Nâng cao lên",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 68,
+      "key": "explore",
+      "word": "Explore",
+      "meaning": "Thám hiểm khám phá",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 69,
+      "key": "flourish",
+      "word": "Flourish",
+      "meaning": "Phát triển thịnh vượng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 70,
+      "key": "gather",
+      "word": "Gather",
+      "meaning": "Thu thập gom lại",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 71,
+      "key": "harvest",
+      "word": "Harvest",
+      "meaning": "Thu hoạch mùa màng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 72,
+      "key": "illuminate",
+      "word": "Illuminate",
+      "meaning": "Chiếu sáng rọi đường",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 73,
+      "key": "launch",
+      "word": "Launch",
+      "meaning": "Phóng lên / ra mắt",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 74,
+      "key": "mend",
+      "word": "Mend",
+      "meaning": "Sửa chữa vá lại",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 75,
+      "key": "polish",
+      "word": "Polish",
+      "meaning": "Đánh bóng sáng đẹp",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 76,
+      "key": "preserve",
+      "word": "Preserve",
+      "meaning": "Bảo tồn gìn giữ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 77,
+      "key": "restore",
+      "word": "Restore",
+      "meaning": "Khôi phục nguyên trạng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 78,
+      "key": "sculpt",
+      "word": "Sculpt",
+      "meaning": "Tạo hình điêu khắc",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 79,
+      "key": "sparkle",
+      "word": "Sparkle",
+      "meaning": "Lấp lánh tỏa sáng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 80,
+      "key": "transform",
+      "word": "Transform",
+      "meaning": "Biến đổi hoàn toàn",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 81,
+      "key": "unwrap",
+      "word": "Unwrap",
+      "meaning": "Mở gói quà",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 82,
+      "key": "weave",
+      "word": "Weave",
+      "meaning": "Dệt vải đan lát",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 83,
+      "key": "abundant",
+      "word": "Abundant",
+      "meaning": "Dồi dào phong phú",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 84,
+      "key": "delicate",
+      "word": "Delicate",
+      "meaning": "Tinh tế mỏng manh",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 85,
+      "key": "fragile",
+      "word": "Fragile",
+      "meaning": "Dễ vỡ mỏng manh",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 86,
+      "key": "gleaming",
+      "word": "Gleaming",
+      "meaning": "Sáng bóng lấp lánh",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 87,
+      "key": "harmonious",
+      "word": "Harmonious",
+      "meaning": "Hài hòa êm dịu",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 88,
+      "key": "luminous",
+      "word": "Luminous",
+      "meaning": "Phát sáng rạng rỡ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 89,
+      "key": "miniature",
+      "word": "Miniature",
+      "meaning": "Thu nhỏ tý hon",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 90,
+      "key": "serene",
+      "word": "Serene",
+      "meaning": "Thanh bình yên ả",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 91,
+      "key": "sturdy",
+      "word": "Sturdy",
+      "meaning": "Cứng cáp vững chắc",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 92,
+      "key": "transparent",
+      "word": "Transparent",
+      "meaning": "Trong suốt nhìn xuyên qua",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 93,
+      "key": "vibrant",
+      "word": "Vibrant",
+      "meaning": "Rực rỡ đầy sức sống",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 94,
+      "key": "whimsical",
+      "word": "Whimsical",
+      "meaning": "Kỳ diệu giàu trí tưởng tượng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 95,
+      "key": "break-through",
+      "word": "Break through",
+      "meaning": "Đột phá vượt rào cản",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 96,
+      "key": "cheer-up",
+      "word": "Cheer up",
+      "meaning": "Vui lên phấn chấn",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 97,
+      "key": "hand-over",
+      "word": "Hand over",
+      "meaning": "Trao tận tay",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 98,
+      "key": "look-ahead",
+      "word": "Look ahead",
+      "meaning": "Hướng về phía trước",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 99,
+      "key": "pick-up",
+      "word": "Pick up",
+      "meaning": "Nhặt lên / học nhanh",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 100,
+      "key": "set-off",
+      "word": "Set off",
+      "meaning": "Khởi hành lên đường",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 101,
+      "key": "show-up",
+      "word": "Show up",
+      "meaning": "Xuất hiện có mặt",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 102,
+      "key": "stand-out",
+      "word": "Stand out",
+      "meaning": "Nổi bật giữa đám đông",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 103,
+      "key": "take-off",
+      "word": "Take off",
+      "meaning": "Cất cánh bay lên",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    },
+    {
+      "stt": 104,
+      "key": "team-up",
+      "word": "Team up",
+      "meaning": "Hợp sức lập đội",
+      "topic": "core-b1-c1",
+      "subtopic": "core-phrasal-verbs"
+    }
+  ]
+}

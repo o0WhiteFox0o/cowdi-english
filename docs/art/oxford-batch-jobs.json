@@ -1,0 +1,49 @@
+{
+  "createdAt": "2026-12-16T23:01:00+07:00",
+  "jobs": [
+    {
+      "id": "UI-72",
+      "mode": "collect-ui",
+      "count": 72,
+      "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/5444259527471923200",
+      "collected": true,
+      "collectedAt": "2026-12-17T00:49:09.654Z"
+    },
+    {
+      "id": "B14",
+      "mode": "collect-cards",
+      "list": "docs/art/B14-WORDS-LIST.json",
+      "count": 221,
+      "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/990199496002502656",
+      "collected": true,
+      "collectedAt": "2026-12-17T00:49:42.458Z"
+    },
+    {
+      "id": "B15",
+      "mode": "collect-cards",
+      "list": "docs/art/B15-WORDS-LIST.json",
+      "count": 136,
+      "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/3413751822039384064",
+      "collected": true,
+      "collectedAt": "2026-12-17T00:50:04.373Z"
+    },
+    {
+      "id": "B16",
+      "mode": "collect-cards",
+      "list": "docs/art/B16-WORDS-LIST.json",
+      "count": 120,
+      "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/6368113177594429440",
+      "collected": true,
+      "collectedAt": "2026-12-17T00:17:00.476Z"
+    },
+    {
+      "id": "B17",
+      "mode": "collect-cards",
+      "list": "docs/art/B17-WORDS-LIST.json",
+      "count": 104,
+      "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/8270884020158464000",
+      "collected": true,
+      "collectedAt": "2026-12-17T00:17:20.412Z"
+    }
+  ]
+}

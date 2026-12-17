@@ -1,0 +1,1777 @@
+{
+  "batch": "B14",
+  "stage": "Chặng 1: Clothing + Education + Jobs",
+  "createdAt": "2026-12-16",
+  "totalNewWords": 221,
+  "skippedAlreadyInApp": 64,
+  "words": [
+    {
+      "stt": 1,
+      "key": "blouse",
+      "word": "Blouse",
+      "meaning": "Áo sơ mi nữ",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 2,
+      "key": "cardigan",
+      "word": "Cardigan",
+      "meaning": "Áo len cài cúc",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 3,
+      "key": "hoodie",
+      "word": "Hoodie",
+      "meaning": "Áo nỉ có mũ",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 4,
+      "key": "vest",
+      "word": "Vest",
+      "meaning": "Áo ghi-lê",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 5,
+      "key": "turtleneck",
+      "word": "Turtleneck",
+      "meaning": "Áo cổ lọ",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 6,
+      "key": "polo-shirt",
+      "word": "Polo shirt",
+      "meaning": "Áo polo có cổ",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 7,
+      "key": "tank-top",
+      "word": "Tank top",
+      "meaning": "Áo ba lỗ",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 8,
+      "key": "blazer",
+      "word": "Blazer",
+      "meaning": "Áo khoác vest công sở",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 9,
+      "key": "trench-coat",
+      "word": "Trench coat",
+      "meaning": "Áo măng tô",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 10,
+      "key": "raincoat",
+      "word": "Raincoat",
+      "meaning": "Áo mưa",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 11,
+      "key": "windbreaker",
+      "word": "Windbreaker",
+      "meaning": "Áo khoác gió",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 12,
+      "key": "parka",
+      "word": "Parka",
+      "meaning": "Áo khoác phao dày",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 13,
+      "key": "trousers",
+      "word": "Trousers",
+      "meaning": "Quần tây dài",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 14,
+      "key": "leggings",
+      "word": "Leggings",
+      "meaning": "Quần legging ôm",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 15,
+      "key": "overalls",
+      "word": "Overalls",
+      "meaning": "Quần yếm",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 16,
+      "key": "jumpsuit",
+      "word": "Jumpsuit",
+      "meaning": "Bộ đồ liền thân",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 17,
+      "key": "tracksuit",
+      "word": "Tracksuit",
+      "meaning": "Bộ đồ thể thao",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 18,
+      "key": "pajamas",
+      "word": "Pajamas",
+      "meaning": "Đồ ngủ pyjama",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 19,
+      "key": "bathrobe",
+      "word": "Bathrobe",
+      "meaning": "Áo choàng tắm",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 20,
+      "key": "swimsuit",
+      "word": "Swimsuit",
+      "meaning": "Đồ bơi",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 21,
+      "key": "apron",
+      "word": "Apron",
+      "meaning": "Tạp dề",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 22,
+      "key": "tuxedo",
+      "word": "Tuxedo",
+      "meaning": "Bộ lễ phục tuxedo",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 23,
+      "key": "gown",
+      "word": "Gown",
+      "meaning": "Váy dạ hội",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 24,
+      "key": "kimono",
+      "word": "Kimono",
+      "meaning": "Áo kimono",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 25,
+      "key": "poncho",
+      "word": "Poncho",
+      "meaning": "Áo choàng poncho",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 26,
+      "key": "denim-jacket",
+      "word": "Denim jacket",
+      "meaning": "Áo khoác bò",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 27,
+      "key": "sweatpants",
+      "word": "Sweatpants",
+      "meaning": "Quần nỉ thể thao",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 28,
+      "key": "miniskirt",
+      "word": "Miniskirt",
+      "meaning": "Chân váy ngắn",
+      "topic": "clothing",
+      "subtopic": "clothing-tops-bottoms"
+    },
+    {
+      "stt": 29,
+      "key": "sandals",
+      "word": "Sandals",
+      "meaning": "Dép quai hậu",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 30,
+      "key": "flip-flops",
+      "word": "Flip-flops",
+      "meaning": "Dép xỏ ngón",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 31,
+      "key": "slippers",
+      "word": "Slippers",
+      "meaning": "Dép đi trong nhà",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 32,
+      "key": "high-heels",
+      "word": "High heels",
+      "meaning": "Giày cao gót",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 33,
+      "key": "loafers",
+      "word": "Loafers",
+      "meaning": "Giày lười",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 34,
+      "key": "rain-boots",
+      "word": "Rain boots",
+      "meaning": "Ủng đi mưa",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 35,
+      "key": "shoelace",
+      "word": "Shoelace",
+      "meaning": "Dây giày",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 36,
+      "key": "beanie",
+      "word": "Beanie",
+      "meaning": "Mũ len tròn",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 37,
+      "key": "beret",
+      "word": "Beret",
+      "meaning": "Mũ nồi",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 38,
+      "key": "sun-hat",
+      "word": "Sun hat",
+      "meaning": "Mũ rộng vành che nắng",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 39,
+      "key": "mittens",
+      "word": "Mittens",
+      "meaning": "Găng tay hở ngón ấm",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 40,
+      "key": "bow-tie",
+      "word": "Bow tie",
+      "meaning": "Nơ đeo cổ",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 41,
+      "key": "necktie",
+      "word": "Necktie",
+      "meaning": "Cà vạt",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 42,
+      "key": "suspenders",
+      "word": "Suspenders",
+      "meaning": "Dây đeo quần",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 43,
+      "key": "sunglasses",
+      "word": "Sunglasses",
+      "meaning": "Kính râm",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 44,
+      "key": "wristwatch",
+      "word": "Wristwatch",
+      "meaning": "Đồng hồ đeo tay",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 45,
+      "key": "bracelet",
+      "word": "Bracelet",
+      "meaning": "Vòng tay",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 46,
+      "key": "necklace",
+      "word": "Necklace",
+      "meaning": "Dây chuyền",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 47,
+      "key": "earrings",
+      "word": "Earrings",
+      "meaning": "Hoa tai",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 48,
+      "key": "brooch",
+      "word": "Brooch",
+      "meaning": "Trâm cài áo",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 49,
+      "key": "hairpin",
+      "word": "Hairpin",
+      "meaning": "Kẹp tóc",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 50,
+      "key": "headband",
+      "word": "Headband",
+      "meaning": "Băng đô cài tóc",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 51,
+      "key": "handbag",
+      "word": "Handbag",
+      "meaning": "Túi xách tay",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 52,
+      "key": "tote-bag",
+      "word": "Tote bag",
+      "meaning": "Túi vải tote",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 53,
+      "key": "briefcase",
+      "word": "Briefcase",
+      "meaning": "Cặp công sở",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 54,
+      "key": "belt-buckle",
+      "word": "Belt buckle",
+      "meaning": "Khóa thắt lưng",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 55,
+      "key": "handkerchief",
+      "word": "Handkerchief",
+      "meaning": "Khăn mùi xoa",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 56,
+      "key": "earmuffs",
+      "word": "Earmuffs",
+      "meaning": "Chụp tai giữ ấm",
+      "topic": "clothing",
+      "subtopic": "clothing-shoes-accessories"
+    },
+    {
+      "stt": 57,
+      "key": "cotton",
+      "word": "Cotton",
+      "meaning": "Vải bông cotton",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 58,
+      "key": "wool",
+      "word": "Wool",
+      "meaning": "Len lông cừu",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 59,
+      "key": "silk",
+      "word": "Silk",
+      "meaning": "Lụa tơ tằm",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 60,
+      "key": "linen",
+      "word": "Linen",
+      "meaning": "Vải lanh",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 61,
+      "key": "velvet",
+      "word": "Velvet",
+      "meaning": "Vải nhung",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 62,
+      "key": "leather",
+      "word": "Leather",
+      "meaning": "Chất liệu da",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 63,
+      "key": "denim",
+      "word": "Denim",
+      "meaning": "Vải bò denim",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 64,
+      "key": "lace",
+      "word": "Lace",
+      "meaning": "Vải ren",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 65,
+      "key": "suede",
+      "word": "Suede",
+      "meaning": "Da lộn",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 66,
+      "key": "striped",
+      "word": "Striped",
+      "meaning": "Họa tiết kẻ sọc",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 67,
+      "key": "plaid",
+      "word": "Plaid",
+      "meaning": "Họa tiết ca-rô",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 68,
+      "key": "polka-dot",
+      "word": "Polka dot",
+      "meaning": "Họa tiết chấm bi",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 69,
+      "key": "floral",
+      "word": "Floral",
+      "meaning": "Họa tiết hoa",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 70,
+      "key": "collar",
+      "word": "Collar",
+      "meaning": "Cổ áo",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 71,
+      "key": "sleeve",
+      "word": "Sleeve",
+      "meaning": "Tay áo",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 72,
+      "key": "cuff",
+      "word": "Cuff",
+      "meaning": "Cổ tay áo",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 73,
+      "key": "zipper",
+      "word": "Zipper",
+      "meaning": "Khóa kéo",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 74,
+      "key": "seam",
+      "word": "Seam",
+      "meaning": "Đường may",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 75,
+      "key": "hem",
+      "word": "Hem",
+      "meaning": "Gấu áo / gấu quần",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 76,
+      "key": "embroidery",
+      "word": "Embroidery",
+      "meaning": "Thêu tay",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 77,
+      "key": "sewing-machine",
+      "word": "Sewing machine",
+      "meaning": "Máy khâu",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 78,
+      "key": "thread-spool",
+      "word": "Thread spool",
+      "meaning": "Cuộn chỉ may",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 79,
+      "key": "safety-pin",
+      "word": "Safety pin",
+      "meaning": "Kim băng",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 80,
+      "key": "mannequin",
+      "word": "Mannequin",
+      "meaning": "Ma-nơ-canh",
+      "topic": "clothing",
+      "subtopic": "clothing-fabrics-style"
+    },
+    {
+      "stt": 81,
+      "key": "fitting-room",
+      "word": "Fitting room",
+      "meaning": "Phòng thử đồ",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 82,
+      "key": "hanger",
+      "word": "Hanger",
+      "meaning": "Móc treo quần áo",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 83,
+      "key": "price-tag",
+      "word": "Price tag",
+      "meaning": "Nhãn giá",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 84,
+      "key": "tailor",
+      "word": "Tailor",
+      "meaning": "Thợ may",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 85,
+      "key": "measuring-tape",
+      "word": "Measuring tape",
+      "meaning": "Thước dây đo đồ",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 86,
+      "key": "dry-cleaning",
+      "word": "Dry cleaning",
+      "meaning": "Giặt khô",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 87,
+      "key": "ironing-board",
+      "word": "Ironing board",
+      "meaning": "Cầu là quần áo",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 88,
+      "key": "clothesline",
+      "word": "Clothesline",
+      "meaning": "Dây phơi quần áo",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 89,
+      "key": "clothespin",
+      "word": "Clothespin",
+      "meaning": "Kẹp phơi đồ",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 90,
+      "key": "wrinkled",
+      "word": "Wrinkled",
+      "meaning": "Nhăn nhúm",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 91,
+      "key": "tight",
+      "word": "Tight",
+      "meaning": "Chật bó",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 92,
+      "key": "baggy",
+      "word": "Baggy",
+      "meaning": "Rộng thùng thình",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 93,
+      "key": "casual",
+      "word": "Casual",
+      "meaning": "Phong cách thường ngày",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 94,
+      "key": "vintage",
+      "word": "Vintage",
+      "meaning": "Phong cách cổ điển",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 95,
+      "key": "trendy",
+      "word": "Trendy",
+      "meaning": "Hợp thời trang",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 96,
+      "key": "outfit",
+      "word": "Outfit",
+      "meaning": "Trang phục phối bộ",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 97,
+      "key": "boutique",
+      "word": "Boutique",
+      "meaning": "Cửa hàng thời trang nhỏ",
+      "topic": "clothing",
+      "subtopic": "clothing-shopping-fitting"
+    },
+    {
+      "stt": 98,
+      "key": "chalkboard",
+      "word": "Chalkboard",
+      "meaning": "Bảng đen viết phấn",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 99,
+      "key": "chalk",
+      "word": "Chalk",
+      "meaning": "Phấn viết bảng",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 100,
+      "key": "eraser",
+      "word": "Eraser",
+      "meaning": "Cục tẩy / gôm",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 101,
+      "key": "sharpener",
+      "word": "Sharpener",
+      "meaning": "Gọt bút chì",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 102,
+      "key": "highlighter",
+      "word": "Highlighter",
+      "meaning": "Bút dạ quang",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 103,
+      "key": "crayon",
+      "word": "Crayon",
+      "meaning": "Bút sáp màu",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 104,
+      "key": "marker",
+      "word": "Marker",
+      "meaning": "Bút lông bảng",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 105,
+      "key": "glue-stick",
+      "word": "Glue stick",
+      "meaning": "Hồ dán thỏi",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 106,
+      "key": "paperclip",
+      "word": "Paperclip",
+      "meaning": "Kẹp giấy",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 107,
+      "key": "binder",
+      "word": "Binder",
+      "meaning": "Bìa còng lưu tài liệu",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 108,
+      "key": "folder",
+      "word": "Folder",
+      "meaning": "Bìa hồ sơ",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 109,
+      "key": "clipboard",
+      "word": "Clipboard",
+      "meaning": "Bảng kẹp giấy",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 110,
+      "key": "protractor",
+      "word": "Protractor",
+      "meaning": "Thước đo góc",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 111,
+      "key": "compass-tool",
+      "word": "Compass tool",
+      "meaning": "Com-pa vẽ tròn",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 112,
+      "key": "calculator",
+      "word": "Calculator",
+      "meaning": "Máy tính bỏ túi",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 113,
+      "key": "pencil-case",
+      "word": "Pencil case",
+      "meaning": "Hộp đựng bút",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 114,
+      "key": "schoolbag",
+      "word": "Schoolbag",
+      "meaning": "Cặp sách đi học",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 115,
+      "key": "workbook",
+      "word": "Workbook",
+      "meaning": "Sách bài tập",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 116,
+      "key": "atlas",
+      "word": "Atlas",
+      "meaning": "Tập bản đồ địa lý",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 117,
+      "key": "encyclopedia",
+      "word": "Encyclopedia",
+      "meaning": "Bách khoa toàn thư",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 118,
+      "key": "projector",
+      "word": "Projector",
+      "meaning": "Máy chiếu lớp học",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 119,
+      "key": "podium",
+      "word": "Podium",
+      "meaning": "Bục giảng",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 120,
+      "key": "bulletin",
+      "word": "Bulletin",
+      "meaning": "Bảng thông báo lớp",
+      "topic": "education",
+      "subtopic": "education-classroom"
+    },
+    {
+      "stt": 121,
+      "key": "geometry",
+      "word": "Geometry",
+      "meaning": "Hình học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 122,
+      "key": "algebra",
+      "word": "Algebra",
+      "meaning": "Đại số",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 123,
+      "key": "physics",
+      "word": "Physics",
+      "meaning": "Vật lý",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 124,
+      "key": "biology",
+      "word": "Biology",
+      "meaning": "Sinh học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 125,
+      "key": "literature",
+      "word": "Literature",
+      "meaning": "Văn học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 126,
+      "key": "philosophy",
+      "word": "Philosophy",
+      "meaning": "Triết học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 127,
+      "key": "psychology",
+      "word": "Psychology",
+      "meaning": "Tâm lý học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 128,
+      "key": "economics",
+      "word": "Economics",
+      "meaning": "Kinh tế học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 129,
+      "key": "sociology",
+      "word": "Sociology",
+      "meaning": "Xã hội học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 130,
+      "key": "astronomy",
+      "word": "Astronomy",
+      "meaning": "Thiên văn học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 131,
+      "key": "botany",
+      "word": "Botany",
+      "meaning": "Thực vật học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 132,
+      "key": "civics",
+      "word": "Civics",
+      "meaning": "Giáo dục công dân",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 133,
+      "key": "linguistics",
+      "word": "Linguistics",
+      "meaning": "Ngôn ngữ học",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 134,
+      "key": "journalism",
+      "word": "Journalism",
+      "meaning": "Báo chí",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 135,
+      "key": "law-school",
+      "word": "Law school",
+      "meaning": "Ngành luật",
+      "topic": "education",
+      "subtopic": "education-subjects"
+    },
+    {
+      "stt": 136,
+      "key": "midterm",
+      "word": "Midterm",
+      "meaning": "Kỳ thi giữa kỳ",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 137,
+      "key": "final-exam",
+      "word": "Final exam",
+      "meaning": "Kỳ thi cuối kỳ",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 138,
+      "key": "pop-quiz",
+      "word": "Pop quiz",
+      "meaning": "Bài kiểm tra đột xuất",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 139,
+      "key": "report-card",
+      "word": "Report card",
+      "meaning": "Sổ liên lạc / bảng điểm",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 140,
+      "key": "diploma",
+      "word": "Diploma",
+      "meaning": "Bằng tốt nghiệp",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 141,
+      "key": "essay",
+      "word": "Essay",
+      "meaning": "Bài tiểu luận",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 142,
+      "key": "flashcard",
+      "word": "Flashcard",
+      "meaning": "Thẻ học từ vựng",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 143,
+      "key": "detention",
+      "word": "Detention",
+      "meaning": "Phạt ở lại trường",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 144,
+      "key": "memorize",
+      "word": "Memorize",
+      "meaning": "Học thuộc lòng",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 145,
+      "key": "cramming",
+      "word": "Cramming",
+      "meaning": "Học nhồi nhét trước thi",
+      "topic": "education",
+      "subtopic": "education-exams-study"
+    },
+    {
+      "stt": 146,
+      "key": "primary-school",
+      "word": "Primary school",
+      "meaning": "Trường tiểu học",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 147,
+      "key": "auditorium",
+      "word": "Auditorium",
+      "meaning": "Hội trường lớn",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 148,
+      "key": "gymnasium",
+      "word": "Gymnasium",
+      "meaning": "Nhà thể chất",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 149,
+      "key": "locker",
+      "word": "Locker",
+      "meaning": "Tủ khóa cá nhân",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 150,
+      "key": "school-bus",
+      "word": "School bus",
+      "meaning": "Xe buýt đưa đón học sinh",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 151,
+      "key": "recess",
+      "word": "Recess",
+      "meaning": "Giờ ra chơi",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 152,
+      "key": "field-trip",
+      "word": "Field trip",
+      "meaning": "Chuyến đi thực tế",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 153,
+      "key": "science-fair",
+      "word": "Science fair",
+      "meaning": "Hội chợ khoa học",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 154,
+      "key": "principal",
+      "word": "Principal",
+      "meaning": "Hiệu trưởng",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 155,
+      "key": "librarian",
+      "word": "Librarian",
+      "meaning": "Thủ thư",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 156,
+      "key": "counselor",
+      "word": "Counselor",
+      "meaning": "Cố vấn học đường",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 157,
+      "key": "dean",
+      "word": "Dean",
+      "meaning": "Trưởng khoa",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 158,
+      "key": "alumni",
+      "word": "Alumni",
+      "meaning": "Cựu sinh viên",
+      "topic": "education",
+      "subtopic": "education-campus"
+    },
+    {
+      "stt": 159,
+      "key": "architect",
+      "word": "Architect",
+      "meaning": "Kiến trúc sư",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 160,
+      "key": "accountant",
+      "word": "Accountant",
+      "meaning": "Kế toán viên",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 161,
+      "key": "pharmacist",
+      "word": "Pharmacist",
+      "meaning": "Dược sĩ",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 162,
+      "key": "veterinarian",
+      "word": "Veterinarian",
+      "meaning": "Bác sĩ thú y",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 163,
+      "key": "surgeon",
+      "word": "Surgeon",
+      "meaning": "Bác sĩ phẫu thuật",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 164,
+      "key": "paramedic",
+      "word": "Paramedic",
+      "meaning": "Nhân viên cấp cứu",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 165,
+      "key": "detective",
+      "word": "Detective",
+      "meaning": "Thám tử",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 166,
+      "key": "judge",
+      "word": "Judge",
+      "meaning": "Thẩm phán",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 167,
+      "key": "lawyer",
+      "word": "Lawyer",
+      "meaning": "Luật sư",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 168,
+      "key": "journalist",
+      "word": "Journalist",
+      "meaning": "Nhà báo",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 169,
+      "key": "photographer",
+      "word": "Photographer",
+      "meaning": "Nhiếp ảnh gia",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 170,
+      "key": "illustrator",
+      "word": "Illustrator",
+      "meaning": "Họa sĩ minh họa",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 171,
+      "key": "sculptor",
+      "word": "Sculptor",
+      "meaning": "Nhà điêu khắc",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 172,
+      "key": "musician",
+      "word": "Musician",
+      "meaning": "Nhạc sĩ",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 173,
+      "key": "baker",
+      "word": "Baker",
+      "meaning": "Thợ làm bánh",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 174,
+      "key": "carpenter",
+      "word": "Carpenter",
+      "meaning": "Thợ mộc",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 175,
+      "key": "plumber",
+      "word": "Plumber",
+      "meaning": "Thợ sửa ống nước",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 176,
+      "key": "electrician",
+      "word": "Electrician",
+      "meaning": "Thợ điện",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 177,
+      "key": "gardener",
+      "word": "Gardener",
+      "meaning": "Người làm vườn",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 178,
+      "key": "astronaut",
+      "word": "Astronaut",
+      "meaning": "Phi hành gia",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 179,
+      "key": "sailor",
+      "word": "Sailor",
+      "meaning": "Thủy thủ",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 180,
+      "key": "flight-attendant",
+      "word": "Flight attendant",
+      "meaning": "Tiếp viên hàng không",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 181,
+      "key": "translator",
+      "word": "Translator",
+      "meaning": "Biên dịch viên",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 182,
+      "key": "programmer",
+      "word": "Programmer",
+      "meaning": "Lập trình viên",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 183,
+      "key": "postman",
+      "word": "Postman",
+      "meaning": "Người đưa thư",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 184,
+      "key": "hairdresser",
+      "word": "Hairdresser",
+      "meaning": "Thợ làm tóc",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 185,
+      "key": "lifeguard",
+      "word": "Lifeguard",
+      "meaning": "Nhân viên cứu hộ bể bơi",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 186,
+      "key": "archaeologist",
+      "word": "Archaeologist",
+      "meaning": "Nhà khảo cổ học",
+      "topic": "jobs",
+      "subtopic": "jobs-professions"
+    },
+    {
+      "stt": 187,
+      "key": "workstation",
+      "word": "Workstation",
+      "meaning": "Trạm làm việc",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 188,
+      "key": "shredder",
+      "word": "Shredder",
+      "meaning": "Máy hủy tài liệu",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 189,
+      "key": "id-badge",
+      "word": "ID badge",
+      "meaning": "Thẻ nhân viên",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 190,
+      "key": "sticky-note",
+      "word": "Sticky note",
+      "meaning": "Giấy ghi chú dán",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 191,
+      "key": "calendar-desk",
+      "word": "Calendar desk",
+      "meaning": "Lịch để bàn",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 192,
+      "key": "meeting-room",
+      "word": "Meeting room",
+      "meaning": "Phòng họp",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 193,
+      "key": "secretary",
+      "word": "Secretary",
+      "meaning": "Thư ký",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 194,
+      "key": "intern",
+      "word": "Intern",
+      "meaning": "Thực tập sinh",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 195,
+      "key": "briefing",
+      "word": "Briefing",
+      "meaning": "Cuộc họp giao ban ngắn",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 196,
+      "key": "shift-work",
+      "word": "Shift work",
+      "meaning": "Làm việc theo ca",
+      "topic": "jobs",
+      "subtopic": "jobs-office"
+    },
+    {
+      "stt": 197,
+      "key": "job-interview",
+      "word": "Job interview",
+      "meaning": "Phỏng vấn xin việc",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 198,
+      "key": "recruiter",
+      "word": "Recruiter",
+      "meaning": "Nhà tuyển dụng",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 199,
+      "key": "internship",
+      "word": "Internship",
+      "meaning": "Kỳ thực tập",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 200,
+      "key": "apprentice",
+      "word": "Apprentice",
+      "meaning": "Người học việc",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 201,
+      "key": "paycheck",
+      "word": "Paycheck",
+      "meaning": "Phiếu lương",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 202,
+      "key": "bonus",
+      "word": "Bonus",
+      "meaning": "Tiền thưởng",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 203,
+      "key": "resignation",
+      "word": "Resignation",
+      "meaning": "Đơn xin nghỉ việc",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 204,
+      "key": "freelancer",
+      "word": "Freelancer",
+      "meaning": "Người làm nghề tự do",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 205,
+      "key": "entrepreneur",
+      "word": "Entrepreneur",
+      "meaning": "Doanh nhân khởi nghiệp",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 206,
+      "key": "portfolio",
+      "word": "Portfolio",
+      "meaning": "Hồ sơ năng lực sản phẩm",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 207,
+      "key": "contract-work",
+      "word": "Contract work",
+      "meaning": "Hợp đồng lao động",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 208,
+      "key": "career-ladder",
+      "word": "Career ladder",
+      "meaning": "Nấc thang sự nghiệp",
+      "topic": "jobs",
+      "subtopic": "jobs-career"
+    },
+    {
+      "stt": 209,
+      "key": "leadership",
+      "word": "Leadership",
+      "meaning": "Kỹ năng lãnh đạo",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 210,
+      "key": "negotiation",
+      "word": "Negotiation",
+      "meaning": "Đàm phán thương lượng",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 211,
+      "key": "problem-solving",
+      "word": "Problem solving",
+      "meaning": "Giải quyết vấn đề",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 212,
+      "key": "multitasking",
+      "word": "Multitasking",
+      "meaning": "Làm nhiều việc cùng lúc",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 213,
+      "key": "punctual",
+      "word": "Punctual",
+      "meaning": "Đúng giờ",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 214,
+      "key": "diligent",
+      "word": "Diligent",
+      "meaning": "Chăm chỉ siêng năng",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 215,
+      "key": "creative",
+      "word": "Creative",
+      "meaning": "Sáng tạo",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 216,
+      "key": "cooperative",
+      "word": "Cooperative",
+      "meaning": "Hợp tác tốt",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 217,
+      "key": "efficiency",
+      "word": "Efficiency",
+      "meaning": "Hiệu suất công việc",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 218,
+      "key": "mentoring",
+      "word": "Mentoring",
+      "meaning": "Hướng dẫn kèm cặp",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 219,
+      "key": "delegation",
+      "word": "Delegation",
+      "meaning": "Phân công giao việc",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 220,
+      "key": "adaptability",
+      "word": "Adaptability",
+      "meaning": "Khả năng thích nghi",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    },
+    {
+      "stt": 221,
+      "key": "reliability",
+      "word": "Reliability",
+      "meaning": "Độ tin cậy",
+      "topic": "jobs",
+      "subtopic": "jobs-work-skills"
+    }
+  ]
+}

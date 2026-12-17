@@ -1,0 +1,1097 @@
+{
+  "batch": "B15",
+  "stage": "Chặng 2: Health + Technology + Business",
+  "createdAt": "2026-12-16",
+  "totalNewWords": 136,
+  "skippedAlreadyInApp": 46,
+  "words": [
+    {
+      "stt": 1,
+      "key": "toothache",
+      "word": "Toothache",
+      "meaning": "Đau răng",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 2,
+      "key": "stomachache",
+      "word": "Stomachache",
+      "meaning": "Đau bụng",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 3,
+      "key": "backache",
+      "word": "Backache",
+      "meaning": "Đau lưng",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 4,
+      "key": "sore-throat",
+      "word": "Sore throat",
+      "meaning": "Đau họng",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 5,
+      "key": "runny-nose",
+      "word": "Runny nose",
+      "meaning": "Sổ mũi",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 6,
+      "key": "sneeze",
+      "word": "Sneeze",
+      "meaning": "Hắt hơi",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 7,
+      "key": "chills",
+      "word": "Chills",
+      "meaning": "Ớn lạnh",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 8,
+      "key": "dizzy",
+      "word": "Dizzy",
+      "meaning": "Chóng mặt",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 9,
+      "key": "nausea",
+      "word": "Nausea",
+      "meaning": "Buồn nôn",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 10,
+      "key": "rash",
+      "word": "Rash",
+      "meaning": "Phát ban",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 11,
+      "key": "bruise",
+      "word": "Bruise",
+      "meaning": "Vết bầm tím",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 12,
+      "key": "sprain",
+      "word": "Sprain",
+      "meaning": "Bong gân",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 13,
+      "key": "insomnia",
+      "word": "Insomnia",
+      "meaning": "Mất ngủ",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 14,
+      "key": "sunburn",
+      "word": "Sunburn",
+      "meaning": "Cháy nắng",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 15,
+      "key": "hiccup",
+      "word": "Hiccup",
+      "meaning": "Nấc cụt",
+      "topic": "health",
+      "subtopic": "health-symptoms"
+    },
+    {
+      "stt": 16,
+      "key": "stethoscope",
+      "word": "Stethoscope",
+      "meaning": "Ống nghe bác sĩ",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 17,
+      "key": "thermometer",
+      "word": "Thermometer",
+      "meaning": "Nhiệt kế",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 18,
+      "key": "plaster",
+      "word": "Plaster",
+      "meaning": "Băng dán cá nhân",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 19,
+      "key": "syringe",
+      "word": "Syringe",
+      "meaning": "Ống tiêm",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 20,
+      "key": "capsule",
+      "word": "Capsule",
+      "meaning": "Viên thuốc con nhộng",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 21,
+      "key": "ointment",
+      "word": "Ointment",
+      "meaning": "Thuốc mỡ bôi",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 22,
+      "key": "eye-drops",
+      "word": "Eye drops",
+      "meaning": "Thuốc nhỏ mắt",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 23,
+      "key": "first-aid-kit",
+      "word": "First aid kit",
+      "meaning": "Hộp sơ cứu",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 24,
+      "key": "wheelchair",
+      "word": "Wheelchair",
+      "meaning": "Xe lăn",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 25,
+      "key": "crutches",
+      "word": "Crutches",
+      "meaning": "Nạng chống",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 26,
+      "key": "x-ray",
+      "word": "X-ray",
+      "meaning": "Ảnh chụp X-quang",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 27,
+      "key": "vaccine",
+      "word": "Vaccine",
+      "meaning": "Vắc-xin tiêm phòng",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 28,
+      "key": "checkup",
+      "word": "Checkup",
+      "meaning": "Khám sức khỏe định kỳ",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 29,
+      "key": "stretcher",
+      "word": "Stretcher",
+      "meaning": "Cáng cứu thương",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 30,
+      "key": "blood-pressure",
+      "word": "Blood pressure",
+      "meaning": "Huyết áp",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 31,
+      "key": "heartbeat",
+      "word": "Heartbeat",
+      "meaning": "Nhịp tim",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 32,
+      "key": "waiting-room",
+      "word": "Waiting room",
+      "meaning": "Phòng chờ khám",
+      "topic": "health",
+      "subtopic": "health-clinic"
+    },
+    {
+      "stt": 33,
+      "key": "yoga-mat",
+      "word": "Yoga mat",
+      "meaning": "Thảm tập yoga",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 34,
+      "key": "dumbbell",
+      "word": "Dumbbell",
+      "meaning": "Tạ tay nhỏ",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 35,
+      "key": "treadmill",
+      "word": "Treadmill",
+      "meaning": "Máy chạy bộ",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 36,
+      "key": "jump-rope",
+      "word": "Jump rope",
+      "meaning": "Dây nhảy thể dục",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 37,
+      "key": "push-up",
+      "word": "Push-up",
+      "meaning": "Chống đẩy",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 38,
+      "key": "sit-up",
+      "word": "Sit-up",
+      "meaning": "Gập bụng",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 39,
+      "key": "stretching",
+      "word": "Stretching",
+      "meaning": "Giãn cơ",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 40,
+      "key": "hydration",
+      "word": "Hydration",
+      "meaning": "Bổ sung nước cho cơ thể",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 41,
+      "key": "vitamins",
+      "word": "Vitamins",
+      "meaning": "Vitamin bổ dưỡng",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 42,
+      "key": "protein",
+      "word": "Protein",
+      "meaning": "Chất đạm",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 43,
+      "key": "posture",
+      "word": "Posture",
+      "meaning": "Tư thế ngồi đứng thẳng",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 44,
+      "key": "flexibility",
+      "word": "Flexibility",
+      "meaning": "Độ dẻo dai",
+      "topic": "health",
+      "subtopic": "health-fitness"
+    },
+    {
+      "stt": 45,
+      "key": "meditation",
+      "word": "Meditation",
+      "meaning": "Thiền định thư giãn",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 46,
+      "key": "mindfulness",
+      "word": "Mindfulness",
+      "meaning": "Chánh niệm tập trung",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 47,
+      "key": "deep-breath",
+      "word": "Deep breath",
+      "meaning": "Hít thở sâu",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 48,
+      "key": "relaxation",
+      "word": "Relaxation",
+      "meaning": "Sự thư giãn",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 49,
+      "key": "journaling",
+      "word": "Journaling",
+      "meaning": "Viết nhật ký cảm xúc",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 50,
+      "key": "gratitude",
+      "word": "Gratitude",
+      "meaning": "Lòng biết ơn",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 51,
+      "key": "self-care",
+      "word": "Self-care",
+      "meaning": "Tự chăm sóc bản thân",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 52,
+      "key": "resilience",
+      "word": "Resilience",
+      "meaning": "Khả năng phục hồi tinh thần",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 53,
+      "key": "peace-of-mind",
+      "word": "Peace of mind",
+      "meaning": "Sự bình yên trong tâm trí",
+      "topic": "health",
+      "subtopic": "health-mental-health"
+    },
+    {
+      "stt": 54,
+      "key": "smartphone",
+      "word": "Smartphone",
+      "meaning": "Điện thoại thông minh",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 55,
+      "key": "tablet",
+      "word": "Tablet",
+      "meaning": "Máy tính bảng",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 56,
+      "key": "smartwatch",
+      "word": "Smartwatch",
+      "meaning": "Đồng hồ thông minh",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 57,
+      "key": "earbuds",
+      "word": "Earbuds",
+      "meaning": "Tai nghe nhét tai không dây",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 58,
+      "key": "webcam",
+      "word": "Webcam",
+      "meaning": "Camera gắn máy tính",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 59,
+      "key": "monitor",
+      "word": "Monitor",
+      "meaning": "Màn hình máy tính",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 60,
+      "key": "touchpad",
+      "word": "Touchpad",
+      "meaning": "Bàn di chuột cảm ứng",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 61,
+      "key": "usb-drive",
+      "word": "USB drive",
+      "meaning": "Ổ nhớ USB",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 62,
+      "key": "power-bank",
+      "word": "Power bank",
+      "meaning": "Sạc dự phòng",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 63,
+      "key": "charger",
+      "word": "Charger",
+      "meaning": "Cục sạc pin",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 64,
+      "key": "adapter",
+      "word": "Adapter",
+      "meaning": "Bộ chuyển đổi nguồn",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 65,
+      "key": "router",
+      "word": "Router",
+      "meaning": "Bộ phát Wi-Fi",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 66,
+      "key": "drone",
+      "word": "Drone",
+      "meaning": "Thiết bị bay không người lái",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 67,
+      "key": "vr-headset",
+      "word": "VR headset",
+      "meaning": "Kính thực tế ảo",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 68,
+      "key": "e-reader",
+      "word": "E-reader",
+      "meaning": "Máy đọc sách điện tử",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 69,
+      "key": "microphone",
+      "word": "Microphone",
+      "meaning": "Mic thu âm",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 70,
+      "key": "tripod",
+      "word": "Tripod",
+      "meaning": "Chân máy ảnh",
+      "topic": "technology",
+      "subtopic": "technology-devices"
+    },
+    {
+      "stt": 71,
+      "key": "browser",
+      "word": "Browser",
+      "meaning": "Trình duyệt web",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 72,
+      "key": "bookmark",
+      "word": "Bookmark",
+      "meaning": "Dấu trang yêu thích",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 73,
+      "key": "livestream",
+      "word": "Livestream",
+      "meaning": "Phát trực tiếp",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 74,
+      "key": "playlist",
+      "word": "Playlist",
+      "meaning": "Danh sách phát nhạc",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 75,
+      "key": "hashtag",
+      "word": "Hashtag",
+      "meaning": "Thẻ gắn từ khóa hashtag",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 76,
+      "key": "avatar",
+      "word": "Avatar",
+      "meaning": "Ảnh đại diện",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 77,
+      "key": "emoji",
+      "word": "Emoji",
+      "meaning": "Biểu tượng cảm xúc",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 78,
+      "key": "qr-code",
+      "word": "QR code",
+      "meaning": "Mã quét QR",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 79,
+      "key": "wi-fi-signal",
+      "word": "Wi-Fi signal",
+      "meaning": "Sóng Wi-Fi",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 80,
+      "key": "hotspot",
+      "word": "Hotspot",
+      "meaning": "Điểm phát sóng di động",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 81,
+      "key": "cloud-storage",
+      "word": "Cloud storage",
+      "meaning": "Lưu trữ đám mây",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 82,
+      "key": "inbox",
+      "word": "Inbox",
+      "meaning": "Hộp thư đến",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 83,
+      "key": "spam-mail",
+      "word": "Spam mail",
+      "meaning": "Thư rác",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 84,
+      "key": "search-bar",
+      "word": "Search bar",
+      "meaning": "Thanh tìm kiếm",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 85,
+      "key": "link",
+      "word": "Link",
+      "meaning": "Đường liên kết",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 86,
+      "key": "video-call",
+      "word": "Video call",
+      "meaning": "Cuộc gọi video",
+      "topic": "technology",
+      "subtopic": "technology-internet"
+    },
+    {
+      "stt": 87,
+      "key": "chatbot",
+      "word": "Chatbot",
+      "meaning": "Trợ lý trò chuyện AI",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 88,
+      "key": "microchip",
+      "word": "Microchip",
+      "meaning": "Vi mạch điện tử",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 89,
+      "key": "circuit-board",
+      "word": "Circuit board",
+      "meaning": "Bảng mạch điện tử",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 90,
+      "key": "sensor",
+      "word": "Sensor",
+      "meaning": "Cảm biến thông minh",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 91,
+      "key": "smart-home",
+      "word": "Smart home",
+      "meaning": "Nhà thông minh",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 92,
+      "key": "3d-printer",
+      "word": "3D printer",
+      "meaning": "Máy in 3D",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 93,
+      "key": "coding",
+      "word": "Coding",
+      "meaning": "Lập trình viết mã",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 94,
+      "key": "debugging",
+      "word": "Debugging",
+      "meaning": "Sửa lỗi phần mềm",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 95,
+      "key": "spreadsheet",
+      "word": "Spreadsheet",
+      "meaning": "Bảng tính điện tử",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 96,
+      "key": "slideshow",
+      "word": "Slideshow",
+      "meaning": "Bài trình chiếu slide",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 97,
+      "key": "dashboard",
+      "word": "Dashboard",
+      "meaning": "Bảng điều khiển số liệu",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 98,
+      "key": "pixel",
+      "word": "Pixel",
+      "meaning": "Điểm ảnh",
+      "topic": "technology",
+      "subtopic": "technology-ai-digital"
+    },
+    {
+      "stt": 99,
+      "key": "fingerprint",
+      "word": "Fingerprint",
+      "meaning": "Quét vân tay",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 100,
+      "key": "face-id",
+      "word": "Face ID",
+      "meaning": "Nhận diện khuôn mặt",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 101,
+      "key": "firewall",
+      "word": "Firewall",
+      "meaning": "Tường lửa bảo mật",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 102,
+      "key": "antivirus",
+      "word": "Antivirus",
+      "meaning": "Phần mềm diệt vi-rút",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 103,
+      "key": "encryption",
+      "word": "Encryption",
+      "meaning": "Mã hóa dữ liệu",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 104,
+      "key": "phishing",
+      "word": "Phishing",
+      "meaning": "Lừa đảo giả mạo mạng",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 105,
+      "key": "two-factor",
+      "word": "Two-factor",
+      "meaning": "Xác thực hai lớp",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 106,
+      "key": "safe-lock",
+      "word": "Safe lock",
+      "meaning": "Khóa an toàn kỹ thuật số",
+      "topic": "technology",
+      "subtopic": "technology-security"
+    },
+    {
+      "stt": 107,
+      "key": "piggy-bank",
+      "word": "Piggy bank",
+      "meaning": "Ống heo tiết kiệm",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 108,
+      "key": "banknote",
+      "word": "Banknote",
+      "meaning": "Tiền giấy",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 109,
+      "key": "coin-jar",
+      "word": "Coin jar",
+      "meaning": "Hũ đựng tiền xu",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 110,
+      "key": "debit-card",
+      "word": "Debit card",
+      "meaning": "Thẻ ghi nợ",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 111,
+      "key": "atm-machine",
+      "word": "ATM machine",
+      "meaning": "Máy rút tiền ATM",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 112,
+      "key": "vault",
+      "word": "Vault",
+      "meaning": "Két sắt ngân hàng",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 113,
+      "key": "checkbook",
+      "word": "Checkbook",
+      "meaning": "Sổ séc ngân hàng",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 114,
+      "key": "savings",
+      "word": "Savings",
+      "meaning": "Tiền tiết kiệm",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 115,
+      "key": "tax",
+      "word": "Tax",
+      "meaning": "Thuế",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 116,
+      "key": "tip-jar",
+      "word": "Tip jar",
+      "meaning": "Hũ tiền thưởng phục vụ",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 117,
+      "key": "wallet",
+      "word": "Wallet",
+      "meaning": "Ví tiền",
+      "topic": "business",
+      "subtopic": "business-money-banking"
+    },
+    {
+      "stt": 118,
+      "key": "logo",
+      "word": "Logo",
+      "meaning": "Biểu trưng thương hiệu",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 119,
+      "key": "poster",
+      "word": "Poster",
+      "meaning": "Áp phích quảng cáo",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 120,
+      "key": "flyer",
+      "word": "Flyer",
+      "meaning": "Tờ rơi quảng bá",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 121,
+      "key": "loyalty-card",
+      "word": "Loyalty card",
+      "meaning": "Thẻ khách hàng thân thiết",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 122,
+      "key": "packaging",
+      "word": "Packaging",
+      "meaning": "Bao bì sản phẩm",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 123,
+      "key": "showcase",
+      "word": "Showcase",
+      "meaning": "Kệ trưng bày sản phẩm",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 124,
+      "key": "megaphone",
+      "word": "Megaphone",
+      "meaning": "Loa cầm tay quảng bá",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 125,
+      "key": "review-stars",
+      "word": "Review stars",
+      "meaning": "Đánh giá sao sản phẩm",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 126,
+      "key": "unboxing",
+      "word": "Unboxing",
+      "meaning": "Mở hộp sản phẩm mới",
+      "topic": "business",
+      "subtopic": "business-marketing"
+    },
+    {
+      "stt": 127,
+      "key": "startup",
+      "word": "Startup",
+      "meaning": "Công ty khởi nghiệp",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 128,
+      "key": "co-founder",
+      "word": "Co-founder",
+      "meaning": "Đồng sáng lập",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 129,
+      "key": "boardroom",
+      "word": "Boardroom",
+      "meaning": "Phòng họp hội đồng",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 130,
+      "key": "blueprint",
+      "word": "Blueprint",
+      "meaning": "Bản kế hoạch chi tiết",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 131,
+      "key": "milestone",
+      "word": "Milestone",
+      "meaning": "Cột mốc dự án",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 132,
+      "key": "expense",
+      "word": "Expense",
+      "meaning": "Chi phí",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 133,
+      "key": "stock-market",
+      "word": "Stock market",
+      "meaning": "Thị trường chứng khoán",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 134,
+      "key": "import",
+      "word": "Import",
+      "meaning": "Nhập khẩu hàng hóa",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 135,
+      "key": "export",
+      "word": "Export",
+      "meaning": "Xuất khẩu hàng hóa",
+      "topic": "business",
+      "subtopic": "business-management"
+    },
+    {
+      "stt": 136,
+      "key": "shipping-box",
+      "word": "Shipping box",
+      "meaning": "Thùng hàng vận chuyển",
+      "topic": "business",
+      "subtopic": "business-management"
+    }
+  ]
+}

@@ -1,0 +1,969 @@
+{
+  "batch": "B16",
+  "stage": "Chặng 3: Arts + Science + Daily Life",
+  "createdAt": "2026-12-16",
+  "totalNewWords": 120,
+  "skippedAlreadyInApp": 24,
+  "words": [
+    {
+      "stt": 1,
+      "key": "guitar",
+      "word": "Guitar",
+      "meaning": "Đàn ghi-ta",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 2,
+      "key": "piano",
+      "word": "Piano",
+      "meaning": "Đàn dương cầm piano",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 3,
+      "key": "violin",
+      "word": "Violin",
+      "meaning": "Đàn vĩ cầm violin",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 4,
+      "key": "cello",
+      "word": "Cello",
+      "meaning": "Đàn trung hồ cầm cello",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 5,
+      "key": "flute",
+      "word": "Flute",
+      "meaning": "Ống sáo",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 6,
+      "key": "trumpet",
+      "word": "Trumpet",
+      "meaning": "Kèn đồng trumpet",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 7,
+      "key": "saxophone",
+      "word": "Saxophone",
+      "meaning": "Kèn saxophone",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 8,
+      "key": "drum-set",
+      "word": "Drum set",
+      "meaning": "Bộ trống",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 9,
+      "key": "tambourine",
+      "word": "Tambourine",
+      "meaning": "Trống lục lạc",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 10,
+      "key": "xylophone",
+      "word": "Xylophone",
+      "meaning": "Đàn phiến gỗ xylophone",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 11,
+      "key": "harp",
+      "word": "Harp",
+      "meaning": "Đàn hạc",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 12,
+      "key": "accordion",
+      "word": "Accordion",
+      "meaning": "Đàn phong cầm",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 13,
+      "key": "ukulele",
+      "word": "Ukulele",
+      "meaning": "Đàn ukulele nhỏ",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 14,
+      "key": "harmonica",
+      "word": "Harmonica",
+      "meaning": "Kèn ác-mô-ni-ca",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 15,
+      "key": "metronome",
+      "word": "Metronome",
+      "meaning": "Máy đếm nhịp",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 16,
+      "key": "sheet-music",
+      "word": "Sheet music",
+      "meaning": "Bản nhạc giấy",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 17,
+      "key": "treble-clef",
+      "word": "Treble clef",
+      "meaning": "Khóa son âm nhạc",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 18,
+      "key": "choir",
+      "word": "Choir",
+      "meaning": "Dàn hợp xướng",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 19,
+      "key": "orchestra",
+      "word": "Orchestra",
+      "meaning": "Dàn nhạc giao hưởng",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 20,
+      "key": "vinyl-record",
+      "word": "Vinyl record",
+      "meaning": "Đĩa than nghe nhạc",
+      "topic": "arts",
+      "subtopic": "arts-music"
+    },
+    {
+      "stt": 21,
+      "key": "easel",
+      "word": "Easel",
+      "meaning": "Giá vẽ tranh",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 22,
+      "key": "canvas",
+      "word": "Canvas",
+      "meaning": "Khung vải vẽ tranh",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 23,
+      "key": "palette",
+      "word": "Palette",
+      "meaning": "Bảng pha màu",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 24,
+      "key": "paintbrush",
+      "word": "Paintbrush",
+      "meaning": "Cọ vẽ",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 25,
+      "key": "watercolor",
+      "word": "Watercolor",
+      "meaning": "Màu nước",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 26,
+      "key": "oil-paint",
+      "word": "Oil paint",
+      "meaning": "Sơn dầu",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 27,
+      "key": "sketchbook",
+      "word": "Sketchbook",
+      "meaning": "Sổ phác thảo",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 28,
+      "key": "charcoal-stick",
+      "word": "Charcoal stick",
+      "meaning": "Bút than vẽ",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 29,
+      "key": "pottery-wheel",
+      "word": "Pottery wheel",
+      "meaning": "Bàn xoay làm gốm",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 30,
+      "key": "clay-vase",
+      "word": "Clay vase",
+      "meaning": "Bình gốm đất sét",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 31,
+      "key": "origami",
+      "word": "Origami",
+      "meaning": "Nghệ thuật gấp giấy origami",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 32,
+      "key": "mosaic",
+      "word": "Mosaic",
+      "meaning": "Tranh ghép mảnh mosaic",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 33,
+      "key": "portrait",
+      "word": "Portrait",
+      "meaning": "Tranh chân dung",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 34,
+      "key": "still-life",
+      "word": "Still life",
+      "meaning": "Tranh tĩnh vật",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 35,
+      "key": "mural",
+      "word": "Mural",
+      "meaning": "Tranh vẽ tường lớn",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 36,
+      "key": "picture-frame",
+      "word": "Picture frame",
+      "meaning": "Khung tranh",
+      "topic": "arts",
+      "subtopic": "arts-visual-art"
+    },
+    {
+      "stt": 37,
+      "key": "clapperboard",
+      "word": "Clapperboard",
+      "meaning": "Bảng đánh dấu cảnh quay",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 38,
+      "key": "film-reel",
+      "word": "Film reel",
+      "meaning": "Cuộn phim điện ảnh",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 39,
+      "key": "popcorn-tub",
+      "word": "Popcorn tub",
+      "meaning": "Hộp bỏng ngô rạp phim",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 40,
+      "key": "movie-ticket",
+      "word": "Movie ticket",
+      "meaning": "Vé xem phim",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 41,
+      "key": "spotlight",
+      "word": "Spotlight",
+      "meaning": "Đèn rọi sân khấu",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 42,
+      "key": "stage-curtain",
+      "word": "Stage curtain",
+      "meaning": "Màn nhung sân khấu",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 43,
+      "key": "ballet-shoes",
+      "word": "Ballet shoes",
+      "meaning": "Giày múa ba-lê",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 44,
+      "key": "puppet",
+      "word": "Puppet",
+      "meaning": "Con rối sân khấu",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 45,
+      "key": "opera-glasses",
+      "word": "Opera glasses",
+      "meaning": "Ống nhòm xem kịch",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 46,
+      "key": "novel",
+      "word": "Novel",
+      "meaning": "Cuốn tiểu thuyết",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 47,
+      "key": "comic-book",
+      "word": "Comic book",
+      "meaning": "Truyện tranh",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 48,
+      "key": "poetry",
+      "word": "Poetry",
+      "meaning": "Thơ ca",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 49,
+      "key": "fable",
+      "word": "Fable",
+      "meaning": "Truyện ngụ ngôn",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 50,
+      "key": "bookmark-ribbon",
+      "word": "Bookmark ribbon",
+      "meaning": "Dây đánh dấu trang sách",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 51,
+      "key": "magic-wand",
+      "word": "Magic wand",
+      "meaning": "Đũa phép ảo thuật",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 52,
+      "key": "juggling-balls",
+      "word": "Juggling balls",
+      "meaning": "Bóng tung hứng xiếc",
+      "topic": "arts",
+      "subtopic": "arts-cinema-books"
+    },
+    {
+      "stt": 53,
+      "key": "test-tube",
+      "word": "Test tube",
+      "meaning": "Ống nghiệm thủy tinh",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 54,
+      "key": "beaker",
+      "word": "Beaker",
+      "meaning": "Cốc đong thí nghiệm",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 55,
+      "key": "pipette",
+      "word": "Pipette",
+      "meaning": "Ống nhỏ giọt",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 56,
+      "key": "petri-dish",
+      "word": "Petri dish",
+      "meaning": "Đĩa nuôi cấy thí nghiệm",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 57,
+      "key": "magnet",
+      "word": "Magnet",
+      "meaning": "Nam châm",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 58,
+      "key": "prism",
+      "word": "Prism",
+      "meaning": "Lăng kính tán sắc ánh sáng",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 59,
+      "key": "lightbulb",
+      "word": "Lightbulb",
+      "meaning": "Bóng đèn điện",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 60,
+      "key": "atom",
+      "word": "Atom",
+      "meaning": "Nguyên tử",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 61,
+      "key": "molecule",
+      "word": "Molecule",
+      "meaning": "Phân tử",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 62,
+      "key": "crystal",
+      "word": "Crystal",
+      "meaning": "Tinh thể pha lê",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 63,
+      "key": "pendulum",
+      "word": "Pendulum",
+      "meaning": "Con lắc đồng hồ",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 64,
+      "key": "pulley",
+      "word": "Pulley",
+      "meaning": "Ròng rọc nâng vật",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 65,
+      "key": "gear-wheel",
+      "word": "Gear wheel",
+      "meaning": "Bánh răng cơ khí",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 66,
+      "key": "lab-coat",
+      "word": "Lab coat",
+      "meaning": "Áo choàng phòng thí nghiệm",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 67,
+      "key": "safety-goggles",
+      "word": "Safety goggles",
+      "meaning": "Kính bảo hộ thí nghiệm",
+      "topic": "science",
+      "subtopic": "science-physics-chem"
+    },
+    {
+      "stt": 68,
+      "key": "dna-helix",
+      "word": "DNA helix",
+      "meaning": "Chuỗi xoắn ADN",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 69,
+      "key": "fossil",
+      "word": "Fossil",
+      "meaning": "Hóa thạch cổ đại",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 70,
+      "key": "dinosaur-bone",
+      "word": "Dinosaur bone",
+      "meaning": "Xương khủng long hóa thạch",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 71,
+      "key": "seedling",
+      "word": "Seedling",
+      "meaning": "Cây mầm nảy hạt",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 72,
+      "key": "photosynthesis",
+      "word": "Photosynthesis",
+      "meaning": "Quá trình quang hợp",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 73,
+      "key": "cocoon",
+      "word": "Cocoon",
+      "meaning": "Kén tằm",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 74,
+      "key": "hive",
+      "word": "Hive",
+      "meaning": "Tổ ong",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 75,
+      "key": "coral-reef",
+      "word": "Coral reef",
+      "meaning": "Rạn san hô",
+      "topic": "science",
+      "subtopic": "science-biology-lab"
+    },
+    {
+      "stt": 76,
+      "key": "saturn",
+      "word": "Saturn",
+      "meaning": "Sao Thổ có vành đai",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 77,
+      "key": "comet",
+      "word": "Comet",
+      "meaning": "Sao chổi",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 78,
+      "key": "meteor",
+      "word": "Meteor",
+      "meaning": "Sao băng",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 79,
+      "key": "asteroid",
+      "word": "Asteroid",
+      "meaning": "Tiểu hành tinh",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 80,
+      "key": "constellation",
+      "word": "Constellation",
+      "meaning": "Chòm sao",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 81,
+      "key": "nebula",
+      "word": "Nebula",
+      "meaning": "Tinh vân vũ trụ",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 82,
+      "key": "black-hole",
+      "word": "Black hole",
+      "meaning": "Hố đen vũ trụ",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 83,
+      "key": "space-station",
+      "word": "Space station",
+      "meaning": "Trạm vũ trụ",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 84,
+      "key": "spacesuit",
+      "word": "Spacesuit",
+      "meaning": "Bộ đồ phi hành gia",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 85,
+      "key": "rover",
+      "word": "Rover",
+      "meaning": "Xe tự hành khám phá sao Hỏa",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 86,
+      "key": "lunar-eclipse",
+      "word": "Lunar eclipse",
+      "meaning": "Nguyệt thực",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 87,
+      "key": "solar-eclipse",
+      "word": "Solar eclipse",
+      "meaning": "Nhật thực",
+      "topic": "science",
+      "subtopic": "science-space"
+    },
+    {
+      "stt": 88,
+      "key": "hairbrush",
+      "word": "Hairbrush",
+      "meaning": "Lược chải tóc",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 89,
+      "key": "soap-bar",
+      "word": "Soap bar",
+      "meaning": "Bánh xà phòng",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 90,
+      "key": "alarm-clock",
+      "word": "Alarm clock",
+      "meaning": "Đồng hồ báo thức",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 91,
+      "key": "slipper",
+      "word": "Slipper",
+      "meaning": "Dép đi trong phòng",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 92,
+      "key": "lunchbox",
+      "word": "Lunchbox",
+      "meaning": "Hộp cơm trưa",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 93,
+      "key": "water-bottle",
+      "word": "Water bottle",
+      "meaning": "Bình nước cá nhân",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 94,
+      "key": "keychain",
+      "word": "Keychain",
+      "meaning": "Móc chìa khóa",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 95,
+      "key": "umbrella",
+      "word": "Umbrella",
+      "meaning": "Cái ô che mưa nắng",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 96,
+      "key": "shopping-bag",
+      "word": "Shopping bag",
+      "meaning": "Túi đi chợ",
+      "topic": "daily-life",
+      "subtopic": "daily-life-routine"
+    },
+    {
+      "stt": 97,
+      "key": "chessboard",
+      "word": "Chessboard",
+      "meaning": "Bàn cờ vua",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 98,
+      "key": "puzzle-piece",
+      "word": "Puzzle piece",
+      "meaning": "Mảnh ghép hình",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 99,
+      "key": "kite",
+      "word": "Kite",
+      "meaning": "Con diều giấy",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 100,
+      "key": "fishing-rod",
+      "word": "Fishing rod",
+      "meaning": "Cần câu cá",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 101,
+      "key": "camping-tent",
+      "word": "Camping tent",
+      "meaning": "Lều cắm trại",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 102,
+      "key": "campfire",
+      "word": "Campfire",
+      "meaning": "Lửa trại",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 103,
+      "key": "binoculars",
+      "word": "Binoculars",
+      "meaning": "Ống nhòm dã ngoại",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 104,
+      "key": "roller-skates",
+      "word": "Roller skates",
+      "meaning": "Giày trượt patin",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 105,
+      "key": "gardening-pot",
+      "word": "Gardening pot",
+      "meaning": "Chậu trồng cây",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 106,
+      "key": "watering-can",
+      "word": "Watering can",
+      "meaning": "Bình tưới cây",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 107,
+      "key": "scrapbook",
+      "word": "Scrapbook",
+      "meaning": "Sổ dán ảnh kỷ niệm",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 108,
+      "key": "stamp-album",
+      "word": "Stamp album",
+      "meaning": "Tập sưu tầm tem",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 109,
+      "key": "board-game",
+      "word": "Board game",
+      "meaning": "Trò chơi cờ bàn",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 110,
+      "key": "yarn-ball",
+      "word": "Yarn ball",
+      "meaning": "Cuộn len đan",
+      "topic": "daily-life",
+      "subtopic": "daily-life-hobbies"
+    },
+    {
+      "stt": 111,
+      "key": "hourglass",
+      "word": "Hourglass",
+      "meaning": "Đồng hồ cát",
+      "topic": "daily-life",
+      "subtopic": "daily-life-time-calendar"
+    },
+    {
+      "stt": 112,
+      "key": "stopwatch",
+      "word": "Stopwatch",
+      "meaning": "Đồng hồ bấm giờ",
+      "topic": "daily-life",
+      "subtopic": "daily-life-time-calendar"
+    },
+    {
+      "stt": 113,
+      "key": "pocket-watch",
+      "word": "Pocket watch",
+      "meaning": "Đồng hồ quả quýt",
+      "topic": "daily-life",
+      "subtopic": "daily-life-time-calendar"
+    },
+    {
+      "stt": 114,
+      "key": "wall-calendar",
+      "word": "Wall calendar",
+      "meaning": "Lịch treo tường",
+      "topic": "daily-life",
+      "subtopic": "daily-life-time-calendar"
+    },
+    {
+      "stt": 115,
+      "key": "planner",
+      "word": "Planner",
+      "meaning": "Sổ lập kế hoạch",
+      "topic": "daily-life",
+      "subtopic": "daily-life-time-calendar"
+    },
+    {
+      "stt": 116,
+      "key": "handshake",
+      "word": "Handshake",
+      "meaning": "Bắt tay chào hỏi",
+      "topic": "daily-life",
+      "subtopic": "daily-life-etiquette"
+    },
+    {
+      "stt": 117,
+      "key": "bow",
+      "word": "Bow",
+      "meaning": "Cúi chào lễ phép",
+      "topic": "daily-life",
+      "subtopic": "daily-life-etiquette"
+    },
+    {
+      "stt": 118,
+      "key": "applause",
+      "word": "Applause",
+      "meaning": "Vỗ tay tán thưởng",
+      "topic": "daily-life",
+      "subtopic": "daily-life-etiquette"
+    },
+    {
+      "stt": 119,
+      "key": "thank-you-note",
+      "word": "Thank-you note",
+      "meaning": "Thiệp cảm ơn",
+      "topic": "daily-life",
+      "subtopic": "daily-life-etiquette"
+    },
+    {
+      "stt": 120,
+      "key": "gift-wrap",
+      "word": "Gift wrap",
+      "meaning": "Gói quà tặng",
+      "topic": "daily-life",
+      "subtopic": "daily-life-etiquette"
+    }
+  ]
+}
