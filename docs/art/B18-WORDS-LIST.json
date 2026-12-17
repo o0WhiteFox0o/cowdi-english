@@ -1,0 +1,921 @@
+{
+  "batch": "B18",
+  "stage": "Oxford 5000 B2 — Mở rộng đời sống, ẩm thực, thiên nhiên & du lịch",
+  "createdAt": "2026-12-17",
+  "totalNewWords": 114,
+  "skippedAlreadyInApp": 47,
+  "words": [
+    {
+      "stt": 1,
+      "key": "cinnamon",
+      "word": "Cinnamon",
+      "meaning": "Quế thơm",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 2,
+      "key": "turmeric",
+      "word": "Turmeric",
+      "meaning": "Củ nghệ",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 3,
+      "key": "basil",
+      "word": "Basil",
+      "meaning": "Lá húng quế",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 4,
+      "key": "mint-leaf",
+      "word": "Mint leaf",
+      "meaning": "Lá bạc hà",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 5,
+      "key": "cilantro",
+      "word": "Cilantro",
+      "meaning": "Rau mùi ngò rí",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 6,
+      "key": "sesame",
+      "word": "Sesame",
+      "meaning": "Hạt mè vừng",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 7,
+      "key": "almond",
+      "word": "Almond",
+      "meaning": "Hạt hạnh nhân",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 8,
+      "key": "walnut",
+      "word": "Walnut",
+      "meaning": "Quả óc chó",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 9,
+      "key": "cashew",
+      "word": "Cashew",
+      "meaning": "Hạt điều",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 10,
+      "key": "pistachio",
+      "word": "Pistachio",
+      "meaning": "Hạt dẻ cười",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 11,
+      "key": "chestnut",
+      "word": "Chestnut",
+      "meaning": "Hạt dẻ",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 12,
+      "key": "oatmeal",
+      "word": "Oatmeal",
+      "meaning": "Cháo yến mạch",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 13,
+      "key": "granola",
+      "word": "Granola",
+      "meaning": "Ngũ cốc granola",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 14,
+      "key": "bagel",
+      "word": "Bagel",
+      "meaning": "Bánh mì vòng bagel",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 15,
+      "key": "pretzel",
+      "word": "Pretzel",
+      "meaning": "Bánh quy xoắn pretzel",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 16,
+      "key": "waffle",
+      "word": "Waffle",
+      "meaning": "Bánh quế waffle",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 17,
+      "key": "muffin",
+      "word": "Muffin",
+      "meaning": "Bánh nướng muffin",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 18,
+      "key": "tiramisu",
+      "word": "Tiramisu",
+      "meaning": "Bánh tiramisu",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 19,
+      "key": "macaron",
+      "word": "Macaron",
+      "meaning": "Bánh macaron",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 20,
+      "key": "churro",
+      "word": "Churro",
+      "meaning": "Bánh quẩy churro",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 21,
+      "key": "ramen",
+      "word": "Ramen",
+      "meaning": "Mì ramen",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 22,
+      "key": "sushi-roll",
+      "word": "Sushi roll",
+      "meaning": "Cuộn sushi",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 23,
+      "key": "taco",
+      "word": "Taco",
+      "meaning": "Bánh kẹp taco",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 24,
+      "key": "burrito",
+      "word": "Burrito",
+      "meaning": "Bánh cuộn burrito",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 25,
+      "key": "lasagna",
+      "word": "Lasagna",
+      "meaning": "Mì nướng lasagna",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 26,
+      "key": "risotto",
+      "word": "Risotto",
+      "meaning": "Cơm Ý risotto",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 27,
+      "key": "hummus",
+      "word": "Hummus",
+      "meaning": "Sốt đậu gà hummus",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 28,
+      "key": "guacamole",
+      "word": "Guacamole",
+      "meaning": "Sốt bơ guacamole",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 29,
+      "key": "pesto",
+      "word": "Pesto",
+      "meaning": "Sốt húng quế pesto",
+      "topic": "eating",
+      "subtopic": "eating-more"
+    },
+    {
+      "stt": 30,
+      "key": "pomegranate",
+      "word": "Pomegranate",
+      "meaning": "Quả lựu",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 31,
+      "key": "persimmon",
+      "word": "Persimmon",
+      "meaning": "Quả hồng",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 32,
+      "key": "rambutan",
+      "word": "Rambutan",
+      "meaning": "Quả chôm chôm",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 33,
+      "key": "passion-fruit",
+      "word": "Passion fruit",
+      "meaning": "Quả chanh dây",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 34,
+      "key": "starfruit",
+      "word": "Starfruit",
+      "meaning": "Quả khế",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 35,
+      "key": "jackfruit",
+      "word": "Jackfruit",
+      "meaning": "Quả mít",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 36,
+      "key": "fig",
+      "word": "Fig",
+      "meaning": "Quả sung",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 37,
+      "key": "apricot",
+      "word": "Apricot",
+      "meaning": "Quả mơ",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 38,
+      "key": "plum",
+      "word": "Plum",
+      "meaning": "Quả mận",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 39,
+      "key": "blackberry",
+      "word": "Blackberry",
+      "meaning": "Quả mâm xôi đen",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 40,
+      "key": "cranberry",
+      "word": "Cranberry",
+      "meaning": "Quả nam việt quất",
+      "topic": "eating",
+      "subtopic": "eating-fruits"
+    },
+    {
+      "stt": 41,
+      "key": "artichoke",
+      "word": "Artichoke",
+      "meaning": "Hoa atisô",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 42,
+      "key": "asparagus",
+      "word": "Asparagus",
+      "meaning": "Măng tây",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 43,
+      "key": "leek",
+      "word": "Leek",
+      "meaning": "Tỏi tây",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 44,
+      "key": "radish",
+      "word": "Radish",
+      "meaning": "Củ cải đỏ",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 45,
+      "key": "turnip",
+      "word": "Turnip",
+      "meaning": "Củ cải trắng",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 46,
+      "key": "beetroot",
+      "word": "Beetroot",
+      "meaning": "Củ dền đỏ",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 47,
+      "key": "zucchini",
+      "word": "Zucchini",
+      "meaning": "Bí ngòi xanh",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 48,
+      "key": "cauliflower",
+      "word": "Cauliflower",
+      "meaning": "Súp lơ trắng",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 49,
+      "key": "kale",
+      "word": "Kale",
+      "meaning": "Cải xoăn kale",
+      "topic": "eating",
+      "subtopic": "eating-vegetables"
+    },
+    {
+      "stt": 50,
+      "key": "toucan",
+      "word": "Toucan",
+      "meaning": "Chim mỏ lớn toucan",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 51,
+      "key": "pelican",
+      "word": "Pelican",
+      "meaning": "Chim bồ nông",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 52,
+      "key": "albatross",
+      "word": "Albatross",
+      "meaning": "Chim hải âu lớn",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 53,
+      "key": "kingfisher",
+      "word": "Kingfisher",
+      "meaning": "Chim bói cá",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 54,
+      "key": "meerkat",
+      "word": "Meerkat",
+      "meaning": "Cầy vằn meerkat",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 55,
+      "key": "porcupine",
+      "word": "Porcupine",
+      "meaning": "Nhím lông gai",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 56,
+      "key": "armadillo",
+      "word": "Armadillo",
+      "meaning": "Tatu có mai",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 57,
+      "key": "panther",
+      "word": "Panther",
+      "meaning": "Báo đen",
+      "topic": "animals",
+      "subtopic": "animals-wild"
+    },
+    {
+      "stt": 58,
+      "key": "narwhal",
+      "word": "Narwhal",
+      "meaning": "Kỳ lân biển",
+      "topic": "animals",
+      "subtopic": "animals-sea"
+    },
+    {
+      "stt": 59,
+      "key": "swordfish",
+      "word": "Swordfish",
+      "meaning": "Cá kiếm",
+      "topic": "animals",
+      "subtopic": "animals-sea"
+    },
+    {
+      "stt": 60,
+      "key": "clownfish",
+      "word": "Clownfish",
+      "meaning": "Cá hề",
+      "topic": "animals",
+      "subtopic": "animals-sea"
+    },
+    {
+      "stt": 61,
+      "key": "pufferfish",
+      "word": "Pufferfish",
+      "meaning": "Cá nóc",
+      "topic": "animals",
+      "subtopic": "animals-sea"
+    },
+    {
+      "stt": 62,
+      "key": "hermit-crab",
+      "word": "Hermit crab",
+      "meaning": "Ốc mượn hồn",
+      "topic": "animals",
+      "subtopic": "animals-sea"
+    },
+    {
+      "stt": 63,
+      "key": "sea-urchin",
+      "word": "Sea urchin",
+      "meaning": "Cầu gai biển",
+      "topic": "animals",
+      "subtopic": "animals-sea"
+    },
+    {
+      "stt": 64,
+      "key": "anemone",
+      "word": "Anemone",
+      "meaning": "Hải quỳ biển",
+      "topic": "animals",
+      "subtopic": "animals-sea"
+    },
+    {
+      "stt": 65,
+      "key": "firefly",
+      "word": "Firefly",
+      "meaning": "Đom đóm",
+      "topic": "animals",
+      "subtopic": "animals-more"
+    },
+    {
+      "stt": 66,
+      "key": "cricket-insect",
+      "word": "Cricket insect",
+      "meaning": "Con dế",
+      "topic": "animals",
+      "subtopic": "animals-more"
+    },
+    {
+      "stt": 67,
+      "key": "praying-mantis",
+      "word": "Praying mantis",
+      "meaning": "Bọ ngựa",
+      "topic": "animals",
+      "subtopic": "animals-more"
+    },
+    {
+      "stt": 68,
+      "key": "bumblebee",
+      "word": "Bumblebee",
+      "meaning": "Ong nghệ",
+      "topic": "animals",
+      "subtopic": "animals-more"
+    },
+    {
+      "stt": 69,
+      "key": "lavender",
+      "word": "Lavender",
+      "meaning": "Hoa oải hương",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 70,
+      "key": "jasmine",
+      "word": "Jasmine",
+      "meaning": "Hoa nhài",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 71,
+      "key": "hibiscus",
+      "word": "Hibiscus",
+      "meaning": "Hoa dâm bụt",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 72,
+      "key": "peony",
+      "word": "Peony",
+      "meaning": "Hoa mẫu đơn",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 73,
+      "key": "daffodil",
+      "word": "Daffodil",
+      "meaning": "Hoa thủy tiên vàng",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 74,
+      "key": "marigold",
+      "word": "Marigold",
+      "meaning": "Hoa cúc vạn thọ",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 75,
+      "key": "chrysanthemum",
+      "word": "Chrysanthemum",
+      "meaning": "Hoa cúc",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 76,
+      "key": "dandelion",
+      "word": "Dandelion",
+      "meaning": "Hoa bồ công anh",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 77,
+      "key": "hydrangea",
+      "word": "Hydrangea",
+      "meaning": "Hoa cẩm tú cầu",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 78,
+      "key": "camellia",
+      "word": "Camellia",
+      "meaning": "Hoa trà mi",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 79,
+      "key": "magnolia",
+      "word": "Magnolia",
+      "meaning": "Hoa mộc lan",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 80,
+      "key": "bonsai",
+      "word": "Bonsai",
+      "meaning": "Cây cảnh bonsai",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 81,
+      "key": "willow-tree",
+      "word": "Willow tree",
+      "meaning": "Cây liễu rủ",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 82,
+      "key": "maple-leaf",
+      "word": "Maple leaf",
+      "meaning": "Lá phong đỏ",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 83,
+      "key": "acorn",
+      "word": "Acorn",
+      "meaning": "Quả sồi",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 84,
+      "key": "pinecone",
+      "word": "Pinecone",
+      "meaning": "Quả thông",
+      "topic": "nature",
+      "subtopic": "nature-plants"
+    },
+    {
+      "stt": 85,
+      "key": "fjord",
+      "word": "Fjord",
+      "meaning": "Vịnh hẹp băng hà",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 86,
+      "key": "lagoon",
+      "word": "Lagoon",
+      "meaning": "Đầm phá ven biển",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 87,
+      "key": "oasis",
+      "word": "Oasis",
+      "meaning": "Ốc đảo sa mạc",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 88,
+      "key": "orchard",
+      "word": "Orchard",
+      "meaning": "Vườn cây ăn quả",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 89,
+      "key": "vineyard",
+      "word": "Vineyard",
+      "meaning": "Vườn nho",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 90,
+      "key": "terrace-field",
+      "word": "Terrace field",
+      "meaning": "Ruộng bậc thang",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 91,
+      "key": "geyser",
+      "word": "Geyser",
+      "meaning": "Mạch nước phun nóng",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 92,
+      "key": "hot-spring",
+      "word": "Hot spring",
+      "meaning": "Suối nước nóng",
+      "topic": "nature",
+      "subtopic": "nature-landscape"
+    },
+    {
+      "stt": 93,
+      "key": "bunk-bed",
+      "word": "Bunk bed",
+      "meaning": "Giường tầng",
+      "topic": "house",
+      "subtopic": "house-furniture"
+    },
+    {
+      "stt": 94,
+      "key": "beanbag",
+      "word": "Beanbag",
+      "meaning": "Ghế lười hạt xốp",
+      "topic": "house",
+      "subtopic": "house-furniture"
+    },
+    {
+      "stt": 95,
+      "key": "chandelier",
+      "word": "Chandelier",
+      "meaning": "Đèn chùm trần",
+      "topic": "house",
+      "subtopic": "house-furniture"
+    },
+    {
+      "stt": 96,
+      "key": "wind-chime",
+      "word": "Wind chime",
+      "meaning": "Chuông gió",
+      "topic": "house",
+      "subtopic": "house-furniture"
+    },
+    {
+      "stt": 97,
+      "key": "espresso-maker",
+      "word": "Espresso maker",
+      "meaning": "Máy pha cà phê espresso",
+      "topic": "house",
+      "subtopic": "house-appliances"
+    },
+    {
+      "stt": 98,
+      "key": "rice-cooker",
+      "word": "Rice cooker",
+      "meaning": "Nồi cơm điện",
+      "topic": "house",
+      "subtopic": "house-appliances"
+    },
+    {
+      "stt": 99,
+      "key": "air-fryer",
+      "word": "Air fryer",
+      "meaning": "Nồi chiên không dầu",
+      "topic": "house",
+      "subtopic": "house-appliances"
+    },
+    {
+      "stt": 100,
+      "key": "dishwasher",
+      "word": "Dishwasher",
+      "meaning": "Máy rửa bát",
+      "topic": "house",
+      "subtopic": "house-appliances"
+    },
+    {
+      "stt": 101,
+      "key": "humidifier",
+      "word": "Humidifier",
+      "meaning": "Máy tạo độ ẩm",
+      "topic": "house",
+      "subtopic": "house-appliances"
+    },
+    {
+      "stt": 102,
+      "key": "thermostat",
+      "word": "Thermostat",
+      "meaning": "Bộ điều nhiệt phòng",
+      "topic": "house",
+      "subtopic": "house-appliances"
+    },
+    {
+      "stt": 103,
+      "key": "gondola",
+      "word": "Gondola",
+      "meaning": "Thuyền gondola",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 104,
+      "key": "catamaran",
+      "word": "Catamaran",
+      "meaning": "Thuyền hai thân",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 105,
+      "key": "rickshaw",
+      "word": "Rickshaw",
+      "meaning": "Xe kéo / xích lô",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 106,
+      "key": "tricycle",
+      "word": "Tricycle",
+      "meaning": "Xe đạp ba bánh",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 107,
+      "key": "unicycle",
+      "word": "Unicycle",
+      "meaning": "Xe đạp một bánh",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 108,
+      "key": "tractor",
+      "word": "Tractor",
+      "meaning": "Máy kéo nông nghiệp",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 109,
+      "key": "bulldozer",
+      "word": "Bulldozer",
+      "meaning": "Xe ủi đất",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 110,
+      "key": "excavator",
+      "word": "Excavator",
+      "meaning": "Máy xúc đất",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 111,
+      "key": "crane-truck",
+      "word": "Crane truck",
+      "meaning": "Xe cần cẩu",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 112,
+      "key": "forklift",
+      "word": "Forklift",
+      "meaning": "Xe nâng hàng",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 113,
+      "key": "glider",
+      "word": "Glider",
+      "meaning": "Tàu lượn không động cơ",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    },
+    {
+      "stt": 114,
+      "key": "blimp",
+      "word": "Blimp",
+      "meaning": "Khí cầu bay",
+      "topic": "transportation",
+      "subtopic": "transport-vehicles"
+    }
+  ]
+}

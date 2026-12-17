@@ -6,6 +6,11 @@
 // Luật gọi: truyền NGUYÊN giá trị trường dữ liệu (word, example, audioText…). Mọi làm sạch nằm trong shared/voice-text.js.
 
 import { voiceText } from '../../shared/voice-text.js';
+import { wordAudioKey, sentenceAudioKey } from '../../shared/audio-key.js';
+import { AUDIO_MANIFEST as audioManifest } from '../../shared/audio-manifest.js';
+
+const WORD_AUDIO_SET = new Set(audioManifest?.words || []);
+const SENT_AUDIO_SET = new Set(audioManifest?.sentences || []);
 
 const LANG_BCP = { en: 'en-US', vi: 'vi-VN' };
 const VN_RE = /[ăâđêôơưĂÂĐÊÔƠƯáàảãạÁÀẢÃẠắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/;
@@ -15,6 +20,71 @@ export const VI_TTS_ENABLED = false;
 
 let token = 0;                 // tăng mỗi lần speak/stop → hàng đợi cũ tự dừng
 let currentUtterance = null;   // giữ tham chiếu: Chrome có thể GC utterance và không bắn onend
+let currentAudio = null;       // HTML5 Audio đang phát file giọng chuẩn Cowdi (Chirp 3 HD)
+
+export function resolveAudioFileUrl(cleanText) {
+  if (!cleanText) return null;
+  const wk = wordAudioKey(cleanText);
+  if (wk && WORD_AUDIO_SET.has(wk)) return `/audio/words/${wk}.mp3`;
+  const sk = sentenceAudioKey(cleanText);
+  if (sk && SENT_AUDIO_SET.has(sk)) return `/audio/sentences/${sk}.mp3`;
+  return null;
+}
+
+function stopAudioFile() {
+  if (!currentAudio) return;
+  try {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio.onended = null;
+    currentAudio.onerror = null;
+  } catch { /* bỏ qua */ }
+  currentAudio = null;
+}
+
+function playAudioFile(url, { rate = 0.85, slow = false, onStart, onEnd, eagerStart = false, myToken }) {
+  if (typeof Audio === 'undefined') return Promise.resolve(false);
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      if (ok) onEnd?.();
+      resolve(ok);
+    };
+    try {
+      stopAudioFile();
+      const a = new Audio(url);
+      a.preload = 'auto';
+      // File MP3 đã render sẵn ở tốc độ 0.94 → bình thường phát 1.0x, chế độ chậm phát 0.78x
+      a.playbackRate = slow ? 0.78 : Math.min(1.25, Math.max(0.7, Number(rate) ? Number(rate) / 0.88 : 1.0));
+      currentAudio = a;
+      a.onended = () => {
+        if (currentAudio === a) currentAudio = null;
+        finish(true);
+      };
+      a.onerror = () => {
+        if (currentAudio === a) currentAudio = null;
+        finish(false);
+      };
+      if (eagerStart) onStart?.();
+      const p = a.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (myToken !== token) { stopAudioFile(); finish(true); return; }
+          if (!eagerStart) onStart?.();
+        }).catch(() => {
+          if (currentAudio === a) currentAudio = null;
+          finish(false);
+        });
+      } else if (!eagerStart) {
+        onStart?.();
+      }
+    } catch {
+      finish(false);
+    }
+  });
+}
 
 /* ── Khả năng của thiết bị ─────────────────────────────────────────── */
 
@@ -222,6 +292,7 @@ export function splitByLanguage(clean) {
 
 export function stopSpeaking() {
   token += 1;
+  stopAudioFile();
   if (!ttsSupported()) return;
   try { synth().cancel(); } catch { /* bỏ qua */ }
 }
@@ -264,6 +335,26 @@ export async function speak(text, opts = {}) {
 
   const isEn = normLang(bcp).startsWith('en');
   if (isEn) {
+    // Ưu tiên phát file MP3 giọng chuẩn Cowdi (Chirp 3: HD) — 100% giống nhau trên mọi máy!
+    const audioUrl = resolveAudioFileUrl(clean);
+    if (audioUrl) {
+      token += 1;
+      const myToken = token;
+      if (ttsSupported()) {
+        try { synth().cancel(); } catch { /* bỏ qua */ }
+      }
+      const played = await playAudioFile(audioUrl, {
+        rate,
+        slow: Boolean(opts.slow),
+        onStart,
+        onEnd,
+        eagerStart,
+        myToken,
+      });
+      if (played) return 'file';
+      if (myToken !== token) return 'none';
+    }
+
     let enVoice = pickEnglishVoice();
     if (enVoice === undefined) {
       await waitForVoices(1500);

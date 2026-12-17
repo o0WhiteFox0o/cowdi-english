@@ -1,0 +1,593 @@
+{
+  "batch": "B19",
+  "stage": "Oxford 5000 C1 — Kiến trúc, văn hóa, học thuật & IELTS/TOEIC",
+  "createdAt": "2026-12-17",
+  "totalNewWords": 73,
+  "skippedAlreadyInApp": 45,
+  "words": [
+    {
+      "stt": 1,
+      "key": "observatory-dome",
+      "word": "Observatory dome",
+      "meaning": "Đài quan sát thiên văn",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 2,
+      "key": "botanical-garden",
+      "word": "Botanical garden",
+      "meaning": "Vườn bách thảo",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 3,
+      "key": "amphitheater",
+      "word": "Amphitheater",
+      "meaning": "Nhà hát vòng tròn ngoài trời",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 4,
+      "key": "pavilion",
+      "word": "Pavilion",
+      "meaning": "Đình nghỉ mát",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 5,
+      "key": "windmill",
+      "word": "Windmill",
+      "meaning": "Cối xay gió",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 6,
+      "key": "watermill",
+      "word": "Watermill",
+      "meaning": "Cối xay nước",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 7,
+      "key": "aqueduct",
+      "word": "Aqueduct",
+      "meaning": "Cầu dẫn nước cổ",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 8,
+      "key": "archway",
+      "word": "Archway",
+      "meaning": "Cổng vòm đá",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 9,
+      "key": "skylight",
+      "word": "Skylight",
+      "meaning": "Cửa sổ mái lấy sáng",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 10,
+      "key": "spiral-staircase",
+      "word": "Spiral staircase",
+      "meaning": "Cầu thang xoắn ốc",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 11,
+      "key": "bell-tower",
+      "word": "Bell tower",
+      "meaning": "Tháp chuông",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 12,
+      "key": "clock-tower",
+      "word": "Clock tower",
+      "meaning": "Tháp đồng hồ",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 13,
+      "key": "marina",
+      "word": "Marina",
+      "meaning": "Bến du thuyền",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 14,
+      "key": "boardwalk",
+      "word": "Boardwalk",
+      "meaning": "Lối đi gỗ ven biển",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 15,
+      "key": "greenway",
+      "word": "Greenway",
+      "meaning": "Đường đi bộ xanh",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 16,
+      "key": "kiosk",
+      "word": "Kiosk",
+      "meaning": "Quầy hàng nhỏ",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 17,
+      "key": "bookshop",
+      "word": "Bookshop",
+      "meaning": "Hiệu sách nhỏ",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 18,
+      "key": "tea-house",
+      "word": "Tea house",
+      "meaning": "Quán trà truyền thống",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 19,
+      "key": "artisan-studio",
+      "word": "Artisan studio",
+      "meaning": "Xưởng nghệ nhân thủ công",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 20,
+      "key": "greenhouse-cafe",
+      "word": "Greenhouse cafe",
+      "meaning": "Quán cà phê nhà kính",
+      "topic": "public-places",
+      "subtopic": "places-services"
+    },
+    {
+      "stt": 21,
+      "key": "lantern-festival",
+      "word": "Lantern festival",
+      "meaning": "Lễ hội đèn lồng",
+      "topic": "holidays",
+      "subtopic": "holidays-types"
+    },
+    {
+      "stt": 22,
+      "key": "mooncake",
+      "word": "Mooncake",
+      "meaning": "Bánh trung thu",
+      "topic": "holidays",
+      "subtopic": "holidays-types"
+    },
+    {
+      "stt": 23,
+      "key": "snow-globe",
+      "word": "Snow globe",
+      "meaning": "Quả cầu tuyết lưu niệm",
+      "topic": "holidays",
+      "subtopic": "holidays-types"
+    },
+    {
+      "stt": 24,
+      "key": "pinata",
+      "word": "Pinata",
+      "meaning": "Hình nộm kẹo pinata",
+      "topic": "holidays",
+      "subtopic": "holidays-types"
+    },
+    {
+      "stt": 25,
+      "key": "sparkler",
+      "word": "Sparkler",
+      "meaning": "Pháo bông cầm tay",
+      "topic": "holidays",
+      "subtopic": "holidays-types"
+    },
+    {
+      "stt": 26,
+      "key": "ribbon-bow",
+      "word": "Ribbon bow",
+      "meaning": "Nơ ruy băng",
+      "topic": "holidays",
+      "subtopic": "holidays-types"
+    },
+    {
+      "stt": 27,
+      "key": "greeting-card",
+      "word": "Greeting card",
+      "meaning": "Thiệp chúc mừng",
+      "topic": "holidays",
+      "subtopic": "holidays-types"
+    },
+    {
+      "stt": 28,
+      "key": "rowing",
+      "word": "Rowing",
+      "meaning": "Chèo thuyền thể thao",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 29,
+      "key": "ice-skating",
+      "word": "Ice skating",
+      "meaning": "Trượt băng nghệ thuật",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 30,
+      "key": "rock-climbing",
+      "word": "Rock climbing",
+      "meaning": "Leo núi nhân tạo",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 31,
+      "key": "golf-club",
+      "word": "Golf club",
+      "meaning": "Gậy đánh gôn",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 32,
+      "key": "baseball-glove",
+      "word": "Baseball glove",
+      "meaning": "Găng tay bóng chày",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 33,
+      "key": "shuttlecock",
+      "word": "Shuttlecock",
+      "meaning": "Quả cầu lông",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 34,
+      "key": "podium-stand",
+      "word": "Podium stand",
+      "meaning": "Bục trao huy chương",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 35,
+      "key": "scoreboard",
+      "word": "Scoreboard",
+      "meaning": "Bảng điểm thi đấu",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 36,
+      "key": "stopwatch-timer",
+      "word": "Stopwatch timer",
+      "meaning": "Đồng hồ bấm giờ thi đấu",
+      "topic": "sports",
+      "subtopic": "sports-types"
+    },
+    {
+      "stt": 37,
+      "key": "accomplish",
+      "word": "Accomplish",
+      "meaning": "Hoàn thành xuất sắc",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 38,
+      "key": "anticipate",
+      "word": "Anticipate",
+      "meaning": "Dự đoán mong chờ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 39,
+      "key": "appreciate",
+      "word": "Appreciate",
+      "meaning": "Trân trọng biết ơn",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 40,
+      "key": "concentrate",
+      "word": "Concentrate",
+      "meaning": "Tập trung cao độ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 41,
+      "key": "coordinate",
+      "word": "Coordinate",
+      "meaning": "Phối hợp điều phối",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 42,
+      "key": "encourage",
+      "word": "Encourage",
+      "meaning": "Khích lệ động viên",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 43,
+      "key": "enhance",
+      "word": "Enhance",
+      "meaning": "Nâng cao cải thiện",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 44,
+      "key": "expand",
+      "word": "Expand",
+      "meaning": "Mở rộng phát triển",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 45,
+      "key": "formulate",
+      "word": "Formulate",
+      "meaning": "Xây dựng công thức kế hoạch",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 46,
+      "key": "generate",
+      "word": "Generate",
+      "meaning": "Tạo ra sản sinh",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 47,
+      "key": "innovate",
+      "word": "Innovate",
+      "meaning": "Đổi mới sáng tạo",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 48,
+      "key": "investigate",
+      "word": "Investigate",
+      "meaning": "Điều tra nghiên cứu",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 49,
+      "key": "maintain",
+      "word": "Maintain",
+      "meaning": "Duy trì bảo dưỡng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 50,
+      "key": "motivate",
+      "word": "Motivate",
+      "meaning": "Truyền động lực",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 51,
+      "key": "observe",
+      "word": "Observe",
+      "meaning": "Quan sát theo dõi",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 52,
+      "key": "optimize",
+      "word": "Optimize",
+      "meaning": "Tối ưu hóa",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 53,
+      "key": "overcome",
+      "word": "Overcome",
+      "meaning": "Vượt qua thử thách",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 54,
+      "key": "participate",
+      "word": "Participate",
+      "meaning": "Tham gia góp mặt",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 55,
+      "key": "persevere",
+      "word": "Persevere",
+      "meaning": "Kiên trì bền bỉ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 56,
+      "key": "reflect",
+      "word": "Reflect",
+      "meaning": "Suy ngẫm chiêm nghiệm",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 57,
+      "key": "reinforce",
+      "word": "Reinforce",
+      "meaning": "Củng cố tăng cường",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 58,
+      "key": "simplify",
+      "word": "Simplify",
+      "meaning": "Đơn giản hóa",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 59,
+      "key": "strategize",
+      "word": "Strategize",
+      "meaning": "Hoạch định chiến lược",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 60,
+      "key": "sustain",
+      "word": "Sustain",
+      "meaning": "Duy trì bền vững",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 61,
+      "key": "visualize",
+      "word": "Visualize",
+      "meaning": "Hình dung trực quan",
+      "topic": "core-b1-c1",
+      "subtopic": "core-action-verbs"
+    },
+    {
+      "stt": 62,
+      "key": "brilliant",
+      "word": "Brilliant",
+      "meaning": "Xuất sắc rực rỡ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 63,
+      "key": "compassionate",
+      "word": "Compassionate",
+      "meaning": "Giàu lòng trắc ẩn",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 64,
+      "key": "consistent",
+      "word": "Consistent",
+      "meaning": "Nhất quán đều đặn",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 65,
+      "key": "courageous",
+      "word": "Courageous",
+      "meaning": "Dũng cảm gan dạ",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 66,
+      "key": "dedicated",
+      "word": "Dedicated",
+      "meaning": "Tận tụy hết lòng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 67,
+      "key": "empathetic",
+      "word": "Empathetic",
+      "meaning": "Thấu cảm sẻ chia",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 68,
+      "key": "enthusiastic",
+      "word": "Enthusiastic",
+      "meaning": "Nhiệt huyết hào hứng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 69,
+      "key": "imaginative",
+      "word": "Imaginative",
+      "meaning": "Giàu trí tưởng tượng",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 70,
+      "key": "ingenious",
+      "word": "Ingenious",
+      "meaning": "Khéo léo tài tình",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 71,
+      "key": "meticulous",
+      "word": "Meticulous",
+      "meaning": "Tỉ mỉ cẩn thận",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 72,
+      "key": "resourceful",
+      "word": "Resourceful",
+      "meaning": "Tháo vát nhanh trí",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    },
+    {
+      "stt": 73,
+      "key": "thoughtful",
+      "word": "Thoughtful",
+      "meaning": "Chu đáo sâu sắc",
+      "topic": "core-b1-c1",
+      "subtopic": "core-adjectives"
+    }
+  ]
+}

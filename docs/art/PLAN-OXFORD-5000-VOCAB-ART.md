@@ -55,8 +55,8 @@ Mọi từ mới đều được **lọc trùng tự động với `shared/card-
 | **B15** | Chặng 2: `health` + `technology` + `business` | 136 từ mới | `docs/art/B15-WORDS-LIST.json` | ✅ **Đã thu 136/136 (0 lỗi)** |
 | **B16** | Chặng 3: `arts` + `science` + `daily-life` | 120 từ mới | `docs/art/B16-WORDS-LIST.json` | ✅ **Đã thu 120/120 (0 lỗi)** |
 | **B17** | Chặng 4: `society` + `environment` + `core-b1-c1` | 104 từ mới | `docs/art/B17-WORDS-LIST.json` | ✅ **Đã thu 104/104 (0 lỗi)** |
-| **B18** | Oxford 5000 mở rộng (B2 Academic + Everyday Collocations) | ~300 từ | Kế tiếp sau B17 | Chưa chạy |
-| **B19** | Oxford 5000 mở rộng (C1 IELTS/TOEIC + Phrasal Verbs) | ~300 từ | Kế tiếp sau B18 | Chưa chạy |
+| **B18** | Oxford 5000 B2 (ẩm thực, thiên nhiên, du lịch, nội thất) | 114 từ mới | `docs/art/B18-WORDS-LIST.json` | **Đang chạy Batch** (`4076968439820845056`) |
+| **B19** | Oxford 5000 C1 (kiến trúc, văn hóa, học thuật, IELTS/TOEIC) | 73 từ mới | `docs/art/B19-WORDS-LIST.json` | **Đang chạy Batch** (`8842902745485672448`) |
 
 - **Tổng ảnh mới (72 UI + ~1,800 Flashcard):** ~**1,872 ảnh**.
 - **Chi phí dự kiến (Vertex AI Batch API -50%):** ~**₫900,000 – ₫950,000 credit** (còn dư > ₫5 triệu credit miễn phí).

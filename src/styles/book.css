@@ -44,6 +44,7 @@ body {
   background: var(--tex-sky);
   background-attachment: fixed;
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
 }
 
@@ -184,6 +185,7 @@ h5,
    ============================================ */
 .book-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   min-height: 100dvh;
   padding: 10px 34px 28px;
   display: flex;
@@ -1305,6 +1307,7 @@ hr {
   .book-shell {
     padding: 0;
     min-height: 100vh;
+  min-height: 100dvh;
     min-height: 100dvh;
   }
 
@@ -1332,6 +1335,7 @@ hr {
     margin: 0;
     padding: calc(66px + env(safe-area-inset-top, 0px)) 14px calc(var(--bottom-nav-h, 78px) + env(safe-area-inset-bottom, 0px) + 28px);
     min-height: 100vh;
+  min-height: 100dvh;
     min-height: 100dvh;
     box-shadow: none;
   }
@@ -1803,11 +1807,13 @@ hr {
   padding: 0;
   min-block-size: 100vh;
   min-block-size: 100dvh;
+  min-block-size: 100dvh;
 }
 
 .book-shell.book-shell--focus .book {
   max-width: 100%;
   min-block-size: 100vh;
+  min-block-size: 100dvh;
   min-block-size: 100dvh;
   padding: 0;
   border-radius: 0;
@@ -1819,6 +1825,7 @@ hr {
   margin: 0;
   border-radius: 0;
   min-block-size: 100vh;
+  min-block-size: 100dvh;
   min-block-size: 100dvh;
   padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
   box-shadow: none;
