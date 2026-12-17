@@ -141,6 +141,41 @@ export default function AccountPage() {
   const [achieveFilter, setAchieveFilter] = useState('all');
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [ffLogoTaps, setFfLogoTaps] = useState(0);
+  const [pwaUpdateState, setPwaUpdateState] = useState({ busy: false, msg: '' });
+
+  const handleForcePwaUpdate = async () => {
+    if (pwaUpdateState.busy) return;
+    setPwaUpdateState({ busy: true, msg: 'Đang kiểm tra & tải bản mới nhất…' });
+    try {
+      const currentBuild = typeof __BUILD_ID__ !== 'undefined' ? __BUILD_ID__ : 'dev';
+      let remoteBuild = '';
+      try {
+        const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          remoteBuild = data?.build || '';
+        }
+      } catch { /* vẫn tiếp tục xóa cache */ }
+
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister().catch(() => {})));
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k).catch(() => {})));
+      }
+      const nextLabel = remoteBuild && remoteBuild !== currentBuild
+        ? `Đang nâng cấp lên bản ${remoteBuild}…`
+        : 'Đã làm sạch bộ nhớ đệm, đang tải lại…';
+      setPwaUpdateState({ busy: true, msg: nextLabel });
+      setTimeout(() => {
+        window.location.replace(`${window.location.pathname}?v=${Date.now()}`);
+      }, 350);
+    } catch {
+      setPwaUpdateState({ busy: false, msg: 'Không kiểm tra được mạng, vui lòng thử lại.' });
+    }
+  };
   const [ffScreenSystem, setFfScreenSystem] = useState(() => isScreenSystemEnabled());
   const [ready, setReady] = useState(false);
   const [walletActionLoading, setWalletActionLoading] = useState(false);
@@ -1024,7 +1059,34 @@ export default function AccountPage() {
               </div>
             )}
           </div>
-          {/* 5. Mục thử nghiệm ẩn (chạm logo Cowdi 5 lần — PHASE1 §9) */}
+          {/* 5. Cập nhật PWA & Phiên bản ứng dụng */}
+          <div className="acc-settings-card mt-3">
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <div className="fw-bold small">📲 Cập nhật ứng dụng (PWA)</div>
+                <div className="text-muted" style={{ fontSize: '0.78rem' }}>
+                  Bấm để tải bản mới nhất và xóa cache cũ (không mất tiến độ hay đăng nhập).
+                </div>
+                {pwaUpdateState.msg && (
+                  <div className="text-primary fw-semibold mt-1" style={{ fontSize: '0.8rem' }}>
+                    {pwaUpdateState.msg}
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline-primary btn-sm fw-semibold d-inline-flex align-items-center gap-2"
+                onClick={handleForcePwaUpdate}
+                disabled={pwaUpdateState.busy}
+                style={{ borderRadius: 999 }}
+              >
+                <i className={`fas fa-sync-alt${pwaUpdateState.busy ? ' fa-spin' : ''}`}></i>
+                {pwaUpdateState.busy ? 'Đang cập nhật…' : 'Cập nhật bản mới'}
+              </button>
+            </div>
+          </div>
+
+          {/* 6. Mục thử nghiệm ẩn (chạm logo Cowdi 5 lần — PHASE1 §9) */}
           <div className="text-center mt-2">
             <button
               type="button"

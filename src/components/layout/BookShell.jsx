@@ -589,13 +589,7 @@ export default function BookShell({ children }) {
       </nav>
       )}
 
-      {/* Floating invite button (mobile, logged in) — ẩn ở Focus mode (B5) */}
-      {user && !isFocusMode && (
-        <button type="button" onClick={() => setInviteOpen(true)} className="d-lg-none cowdi-invite-fab"
-          aria-label="Mời bạn học cùng" title="Mời bạn học cùng">
-          <Icon name="gift" size={28} />
-        </button>
-      )}
+      {/* Đã bỏ nút nổi tặng quà trên điện thoại để đỡ chiếm chỗ (vẫn mời bạn được trong trang Bạn bè / Tài khoản) */}
 
       <InviteSheet open={inviteOpen} onClose={() => setInviteOpen(false)} />
     </div>

@@ -1,0 +1,8 @@
+{
+  "submittedAt": "2026-12-17T13:13:14.463Z",
+  "count": 4390,
+  "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/9070791923505037312",
+  "inputUri": "gs://cowdi-card-517601/audit-clarity/input-2026-12-17T13-12-43.jsonl",
+  "outputPrefix": "gs://cowdi-card-517601/audit-clarity/output-2026-12-17T13-12-43/",
+  "collected": false
+}
