@@ -55,9 +55,15 @@ export function getCardArtUrls(key, artPath) {
   const rel = typeof artPath === 'string' && artPath.trim()
     ? artPath.trim().replace(/^\/+/, '').replace(/\.webp$/i, '')
     : key;
+  // Tự gắn ?v=<commit> trên bản build web để phá cache 30 ngày của trình duyệt/SW khi vẽ lại thẻ mới
+  /* global __BUILD_ID__ */
+  const rev = typeof __BUILD_ID__ !== 'undefined'
+    ? encodeURIComponent(String(__BUILD_ID__).split('·').pop().trim())
+    : '';
+  const q = rev ? `?v=${rev}` : '';
   return {
-    lg: `/cards/${rel}.webp`,
-    sm: `/cards/${rel}@sm.webp`,
-    srcSet: `/cards/${rel}@sm.webp 480w, /cards/${rel}.webp 960w`,
+    lg: `/cards/${rel}.webp${q}`,
+    sm: `/cards/${rel}@sm.webp${q}`,
+    srcSet: `/cards/${rel}@sm.webp${q} 480w, /cards/${rel}.webp${q} 960w`,
   };
 }
