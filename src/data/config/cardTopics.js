@@ -15,6 +15,18 @@ export const CARD_TOPIC_COLORS = {
   nature: '#2E9E8F',
   places: '#5C7C99',
   countries: '#3B82C4',
+  clothing: '#EC4899',
+  education: '#3B82F6',
+  jobs: '#0EA5E9',
+  health: '#10B981',
+  technology: '#6366F1',
+  business: '#F59E0B',
+  arts: '#A855F7',
+  science: '#06B6D4',
+  'daily-life': '#FB923C',
+  society: '#64748B',
+  environment: '#16A34A',
+  'core-b1-c1': '#EF4444',
   default: '#F59E2E',
 };
 
@@ -44,6 +56,17 @@ const TOPIC_MAP = {
   sports: 'sports',
   holidays: 'holidays',
   countries: 'countries',
+  clothing: 'clothing',
+  education: 'education',
+  jobs: 'jobs',
+  technology: 'technology',
+  business: 'business',
+  arts: 'arts',
+  science: 'science',
+  'daily-life': 'daily-life',
+  society: 'society',
+  environment: 'environment',
+  'core-b1-c1': 'core-b1-c1',
 };
 
 const TOPIC_LABELS = {
@@ -63,6 +86,19 @@ const TOPIC_LABELS = {
   nature: 'Thiên nhiên · Nature',
   'public-places': 'Địa điểm · Places',
   countries: 'Quốc gia · Countries',
+  // 12 chủ đề mới (Oxford 5000+)
+  clothing: 'Quần áo · Clothing',
+  education: 'Giáo dục · Education',
+  jobs: 'Nghề nghiệp · Jobs',
+  health: 'Sức khỏe · Health',
+  technology: 'Công nghệ · Tech',
+  business: 'Kinh doanh · Business',
+  arts: 'Nghệ thuật · Arts',
+  science: 'Khoa học · Science',
+  'daily-life': 'Sinh hoạt · Daily Life',
+  society: 'Xã hội · Society',
+  environment: 'Môi trường · Environment',
+  'core-b1-c1': 'Cốt lõi · Core B1–C1',
   // Nhóm màu / chủ đề tổng quát
   fruits: 'Trái cây · Fruits',
   body: 'Con người · Human',
@@ -151,6 +187,66 @@ const SUBTOPIC_LABELS = {
   'countries-language': 'Ngôn ngữ · Languages',
   'countries-languages': 'Ngôn ngữ · Languages',
   'countries-more': 'Quốc gia · Countries',
+  // Clothing
+  'clothing-tops-bottoms': 'Áo & Quần · Tops & Bottoms',
+  'clothing-shoes-accessories': 'Giày & Phụ kiện · Shoes',
+  'clothing-fabrics-style': 'Chất liệu & Phong cách · Style',
+  'clothing-shopping-fitting': 'Mua sắm & Thử đồ · Shopping',
+  // Education
+  'education-classroom': 'Lớp học · Classroom',
+  'education-subjects': 'Môn học · Subjects',
+  'education-exams-study': 'Thi cử & Ôn luyện · Exams',
+  'education-campus': 'Đại học · Campus',
+  // Jobs
+  'jobs-professions': 'Nghề nghiệp · Professions',
+  'jobs-office': 'Văn phòng · Office',
+  'jobs-career': 'Sự nghiệp · Career',
+  'jobs-work-skills': 'Kỹ năng · Work Skills',
+  // Health
+  'health-symptoms': 'Triệu chứng · Symptoms',
+  'health-clinic': 'Khám chữa bệnh · Clinic',
+  'health-fitness': 'Thể chất · Fitness',
+  'health-mental-health': 'Tinh thần · Mental Health',
+  // Technology
+  'technology-devices': 'Thiết bị · Devices',
+  'technology-internet': 'Mạng & Ứng dụng · Internet',
+  'technology-ai-digital': 'AI & Số hóa · AI & Digital',
+  'technology-security': 'Bảo mật · Security',
+  // Business
+  'business-money-banking': 'Tiền tệ · Banking',
+  'business-marketing': 'Tiếp thị · Marketing',
+  'business-management': 'Quản trị · Management',
+  'business-economy': 'Kinh tế · Economy',
+  // Arts
+  'arts-music': 'Âm nhạc · Music',
+  'arts-visual-art': 'Hội họa · Visual Art',
+  'arts-cinema-books': 'Điện ảnh & Sách · Cinema',
+  'arts-performing': 'Biểu diễn · Performing',
+  // Science
+  'science-physics-chem': 'Vật lý & Hóa học · Physics',
+  'science-biology-lab': 'Sinh học · Biology & Lab',
+  'science-space': 'Vũ trụ · Space',
+  'science-innovation': 'Phát minh · Innovation',
+  // Daily Life
+  'daily-life-routine': 'Thói quen · Routine',
+  'daily-life-hobbies': 'Sở thích · Hobbies',
+  'daily-life-time-calendar': 'Thời gian · Time',
+  'daily-life-etiquette': 'Phép lịch sự · Etiquette',
+  // Society
+  'society-community': 'Cộng đồng · Community',
+  'society-law-justice': 'Pháp luật · Law',
+  'society-media-news': 'Truyền thông · Media',
+  'society-global-issues': 'Toàn cầu · Global Issues',
+  // Environment
+  'environment-climate': 'Khí hậu · Climate',
+  'environment-green-energy': 'Năng lượng xanh · Energy',
+  'environment-conservation': 'Bảo tồn · Conservation',
+  'environment-disasters': 'Thiên tai · Disasters',
+  // Core B1-C1
+  'core-action-verbs': 'Động từ · Action Verbs',
+  'core-thinking-feeling': 'Tư duy · Thinking',
+  'core-adjectives': 'Tính từ · Adjectives',
+  'core-phrasal-verbs': 'Cụm động từ · Phrasal Verbs',
 };
 
 /**

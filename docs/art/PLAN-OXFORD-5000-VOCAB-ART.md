@@ -55,8 +55,8 @@ Mọi từ mới đều được **lọc trùng tự động với `shared/card-
 | **B15** | Chặng 2: `health` + `technology` + `business` | 136 từ mới | `docs/art/B15-WORDS-LIST.json` | ✅ **Đã thu 136/136 (0 lỗi)** |
 | **B16** | Chặng 3: `arts` + `science` + `daily-life` | 120 từ mới | `docs/art/B16-WORDS-LIST.json` | ✅ **Đã thu 120/120 (0 lỗi)** |
 | **B17** | Chặng 4: `society` + `environment` + `core-b1-c1` | 104 từ mới | `docs/art/B17-WORDS-LIST.json` | ✅ **Đã thu 104/104 (0 lỗi)** |
-| **B18** | Oxford 5000 B2 (ẩm thực, thiên nhiên, du lịch, nội thất) | 114 từ mới | `docs/art/B18-WORDS-LIST.json` | **Đang chạy Batch** (`4076968439820845056`) |
-| **B19** | Oxford 5000 C1 (kiến trúc, văn hóa, học thuật, IELTS/TOEIC) | 73 từ mới | `docs/art/B19-WORDS-LIST.json` | **Đang chạy Batch** (`8842902745485672448`) |
+| **B18** | Oxford 5000 B2 (ẩm thực, thiên nhiên, du lịch, nội thất) | 114 từ mới | `docs/art/B18-WORDS-LIST.json` | ✅ **Đã thu 114/114 (0 lỗi)** |
+| **B19** | Oxford 5000 C1 (kiến trúc, văn hóa, học thuật, IELTS/TOEIC) | 73 từ mới | `docs/art/B19-WORDS-LIST.json` | ✅ **Đã thu 73/73 (0 lỗi)** |
 
 - **Tổng ảnh mới (72 UI + ~1,800 Flashcard):** ~**1,872 ảnh**.
 - **Chi phí dự kiến (Vertex AI Batch API -50%):** ~**₫900,000 – ₫950,000 credit** (còn dư > ₫5 triệu credit miễn phí).
@@ -81,13 +81,15 @@ Mọi từ mới đều được **lọc trùng tự động với `shared/card-
 
 ## 5. Lệnh thu kết quả & Bàn giao (Cập nhật 2026-12-17)
 
-### ✅ Trạng thái thu ảnh đợt 1 (Đã hoàn tất 653/653 ảnh, 0 lỗi)
+### ✅ Trạng thái thu ảnh đợt 1 & 2 (Đã hoàn tất 840/840 ảnh, 0 lỗi)
 - **`UI-72`:** ✅ **72/72 ảnh UI** cho 12 chủ đề mới (`public/image/topics/*.webp`, `public/image/subtopics/*/*.webp`, `public/image/icons/*-icon.webp` nền trong suốt).
 - **`B14` (`Clothing` + `Education` + `Jobs`):** ✅ **221/221 từ** (`442` file WebP trong `public/cards/B14/`).
 - **`B15` (`Health` + `Technology` + `Business`):** ✅ **136/136 từ** (`272` file WebP trong `public/cards/B15/`).
 - **`B16` (`Arts` + `Science` + `Daily Life`):** ✅ **120/120 từ** (`240` file WebP trong `public/cards/B16/`).
 - **`B17` (`Society` + `Environment` + `Core B1–C1`):** ✅ **104/104 từ** (`208` file WebP trong `public/cards/B17/`).
-- **Tổng ảnh thẻ hiện có trên máy:** **4,203 từ duy nhất** (`8,406` file WebP, `B01–B17`).
+- **`B18` (Oxford 5000 B2):** ✅ **114/114 từ** (`228` file WebP trong `public/cards/B18/`).
+- **`B19` (Oxford 5000 C1):** ✅ **73/73 từ** (`146` file WebP trong `public/cards/B19/` — 72 từ Batch + vét Sync 1 từ `050_motivate`).
+- **Tổng ảnh thẻ hiện có trên máy:** **4,390 từ duy nhất** (`8,780` file WebP, `B01–B19`).
 
 ### 📋 Việc làm tiếp theo (trên bất kỳ máy nào)
 1. **Giai đoạn C — Đưa 12 chủ đề mới lên `/vocabulary` (nâng từ 13 → 25 chủ đề):**

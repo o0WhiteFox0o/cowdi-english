@@ -51,7 +51,8 @@
       "list": "docs/art/B18-WORDS-LIST.json",
       "count": 114,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/4076968439820845056",
-      "collected": false
+      "collected": true,
+      "collectedAt": "2026-12-17T12:06:52.000Z"
     },
     {
       "id": "B19",
@@ -59,7 +60,8 @@
       "list": "docs/art/B19-WORDS-LIST.json",
       "count": 73,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/8842902745485672448",
-      "collected": false
+      "collected": true,
+      "collectedAt": "2026-12-17T12:06:57.000Z"
     }
   ]
 }

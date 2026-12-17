@@ -41,7 +41,19 @@ const TOPIC_HEADER_ICONS = {
   animals: '/image/icons/animals-icon.webp',
   nature: '/image/icons/nature-icon.webp',
   'public-places': '/image/icons/public-places-icon.webp',
-  countries: '/image/icons/countries-icon.webp'
+  countries: '/image/icons/countries-icon.webp',
+  clothing: '/image/icons/clothing-icon.webp',
+  education: '/image/icons/education-icon.webp',
+  jobs: '/image/icons/jobs-icon.webp',
+  health: '/image/icons/health-icon.webp',
+  technology: '/image/icons/technology-icon.webp',
+  business: '/image/icons/business-icon.webp',
+  arts: '/image/icons/arts-icon.webp',
+  science: '/image/icons/science-icon.webp',
+  'daily-life': '/image/icons/daily-life-icon.webp',
+  society: '/image/icons/society-icon.webp',
+  environment: '/image/icons/environment-icon.webp',
+  'core-b1-c1': '/image/icons/core-b1-c1-icon.webp',
 };
 
 const TOPIC_DISPLAY_NAMES = {
@@ -63,6 +75,18 @@ const TOPIC_ART_IMAGES = {
   nature: '/image/topics/nature.webp',
   'public-places': '/image/topics/public-places.webp',
   countries: '/image/topics/countries.webp',
+  clothing: '/image/topics/clothing.webp',
+  education: '/image/topics/education.webp',
+  jobs: '/image/topics/jobs.webp',
+  health: '/image/topics/health.webp',
+  technology: '/image/topics/technology.webp',
+  business: '/image/topics/business.webp',
+  arts: '/image/topics/arts.webp',
+  science: '/image/topics/science.webp',
+  'daily-life': '/image/topics/daily-life.webp',
+  society: '/image/topics/society.webp',
+  environment: '/image/topics/environment.webp',
+  'core-b1-c1': '/image/topics/core-b1-c1.webp',
 };
 
 const TOPIC_PALETTES = {
@@ -79,6 +103,18 @@ const TOPIC_PALETTES = {
   nature: { bg: '#B2DFDB', border: '#00897B', banner: '#005B52' },
   'public-places': { bg: '#CFD8DC', border: '#455A64', banner: '#263238' },
   countries: { bg: '#B3E5FC', border: '#0288D1', banner: '#01579B' },
+  clothing: { bg: '#FCE7F3', border: '#DB2777', banner: '#9D174D' },
+  education: { bg: '#DBEAFE', border: '#2563EB', banner: '#1E40AF' },
+  jobs: { bg: '#E0F2FE', border: '#0284C7', banner: '#075985' },
+  health: { bg: '#D1FAE5', border: '#059669', banner: '#065F46' },
+  technology: { bg: '#E0E7FF', border: '#4F46E5', banner: '#3730A3' },
+  business: { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+  arts: { bg: '#F3E8FF', border: '#9333EA', banner: '#6B21A8' },
+  science: { bg: '#CFFAFE', border: '#0891B2', banner: '#155E75' },
+  'daily-life': { bg: '#FFEDD5', border: '#EA580C', banner: '#9A3412' },
+  society: { bg: '#E2E8F0', border: '#475569', banner: '#1E293B' },
+  environment: { bg: '#DCFCE7', border: '#16A34A', banner: '#166534' },
+  'core-b1-c1': { bg: '#FEE2E2', border: '#DC2626', banner: '#991B1B' },
 };
 
 const SUBTOPIC_ART_IMAGES = {
@@ -165,6 +201,78 @@ const SUBTOPIC_ART_IMAGES = {
   'countries-world': '/image/subtopics/countries/world.webp',
   'countries-language': '/image/subtopics/countries/languages.webp',
   'countries-more': '/image/subtopics/countries/more.webp',
+
+  // Clothing
+  'clothing-tops-bottoms': '/image/subtopics/clothing/tops-bottoms.webp',
+  'clothing-shoes-accessories': '/image/subtopics/clothing/shoes-accessories.webp',
+  'clothing-fabrics-style': '/image/subtopics/clothing/fabrics-style.webp',
+  'clothing-shopping-fitting': '/image/subtopics/clothing/shopping-fitting.webp',
+
+  // Education
+  'education-classroom': '/image/subtopics/education/classroom.webp',
+  'education-subjects': '/image/subtopics/education/subjects.webp',
+  'education-exams-study': '/image/subtopics/education/exams-study.webp',
+  'education-campus': '/image/subtopics/education/campus.webp',
+
+  // Jobs
+  'jobs-professions': '/image/subtopics/jobs/professions.webp',
+  'jobs-office': '/image/subtopics/jobs/office.webp',
+  'jobs-career': '/image/subtopics/jobs/career.webp',
+  'jobs-work-skills': '/image/subtopics/jobs/work-skills.webp',
+
+  // Health
+  'health-symptoms': '/image/subtopics/health/symptoms.webp',
+  'health-clinic': '/image/subtopics/health/clinic.webp',
+  'health-fitness': '/image/subtopics/health/fitness.webp',
+  'health-mental-health': '/image/subtopics/health/mental-health.webp',
+
+  // Technology
+  'technology-devices': '/image/subtopics/technology/devices.webp',
+  'technology-internet': '/image/subtopics/technology/internet.webp',
+  'technology-ai-digital': '/image/subtopics/technology/ai-digital.webp',
+  'technology-security': '/image/subtopics/technology/security.webp',
+
+  // Business
+  'business-money-banking': '/image/subtopics/business/money-banking.webp',
+  'business-marketing': '/image/subtopics/business/marketing.webp',
+  'business-management': '/image/subtopics/business/management.webp',
+  'business-economy': '/image/subtopics/business/economy.webp',
+
+  // Arts
+  'arts-music': '/image/subtopics/arts/music.webp',
+  'arts-visual-art': '/image/subtopics/arts/visual-art.webp',
+  'arts-cinema-books': '/image/subtopics/arts/cinema-books.webp',
+  'arts-performing': '/image/subtopics/arts/performing.webp',
+
+  // Science
+  'science-physics-chem': '/image/subtopics/science/physics-chem.webp',
+  'science-biology-lab': '/image/subtopics/science/biology-lab.webp',
+  'science-space': '/image/subtopics/science/space.webp',
+  'science-innovation': '/image/subtopics/science/innovation.webp',
+
+  // Daily Life
+  'daily-life-routine': '/image/subtopics/daily-life/routine.webp',
+  'daily-life-hobbies': '/image/subtopics/daily-life/hobbies.webp',
+  'daily-life-time-calendar': '/image/subtopics/daily-life/time-calendar.webp',
+  'daily-life-etiquette': '/image/subtopics/daily-life/etiquette.webp',
+
+  // Society
+  'society-community': '/image/subtopics/society/community.webp',
+  'society-law-justice': '/image/subtopics/society/law-justice.webp',
+  'society-media-news': '/image/subtopics/society/media-news.webp',
+  'society-global-issues': '/image/subtopics/society/global-issues.webp',
+
+  // Environment
+  'environment-climate': '/image/subtopics/environment/climate.webp',
+  'environment-green-energy': '/image/subtopics/environment/green-energy.webp',
+  'environment-conservation': '/image/subtopics/environment/conservation.webp',
+  'environment-disasters': '/image/subtopics/environment/disasters.webp',
+
+  // Core B1-C1
+  'core-action-verbs': '/image/subtopics/core-b1-c1/action-verbs.webp',
+  'core-thinking-feeling': '/image/subtopics/core-b1-c1/thinking-feeling.webp',
+  'core-adjectives': '/image/subtopics/core-b1-c1/adjectives.webp',
+  'core-phrasal-verbs': '/image/subtopics/core-b1-c1/phrasal-verbs.webp',
 };
 
 const SUBTOPIC_PALETTES = {
@@ -251,6 +359,67 @@ const SUBTOPIC_PALETTES = {
   'countries-world': { bg: '#B3E5FC', border: '#0288D1', banner: '#01579B' },
   'countries-language': { bg: '#E0E7FF', border: '#4F46E5', banner: '#4338CA' },
   'countries-more': { bg: '#FEF08A', border: '#CA8A04', banner: '#A16207' },
+
+  // 12 chủ đề mới (Oxford 5000+)
+  'clothing-tops-bottoms': { bg: '#FCE7F3', border: '#DB2777', banner: '#9D174D' },
+  'clothing-shoes-accessories': { bg: '#FED7AA', border: '#EA580C', banner: '#C2410C' },
+  'clothing-fabrics-style': { bg: '#F3E8FF', border: '#9333EA', banner: '#6B21A8' },
+  'clothing-shopping-fitting': { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+
+  'education-classroom': { bg: '#DBEAFE', border: '#2563EB', banner: '#1E40AF' },
+  'education-subjects': { bg: '#E0E7FF', border: '#4F46E5', banner: '#3730A3' },
+  'education-exams-study': { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+  'education-campus': { bg: '#CCFBF1', border: '#0D9488', banner: '#115E59' },
+
+  'jobs-professions': { bg: '#E0F2FE', border: '#0284C7', banner: '#075985' },
+  'jobs-office': { bg: '#E2E8F0', border: '#475569', banner: '#1E293B' },
+  'jobs-career': { bg: '#D1FAE5', border: '#059669', banner: '#065F46' },
+  'jobs-work-skills': { bg: '#EDE9FE', border: '#7C3AED', banner: '#5B21B6' },
+
+  'health-symptoms': { bg: '#FEE2E2', border: '#DC2626', banner: '#991B1B' },
+  'health-clinic': { bg: '#CFFAFE', border: '#0891B2', banner: '#155E75' },
+  'health-fitness': { bg: '#DCFCE7', border: '#16A34A', banner: '#166534' },
+  'health-mental-health': { bg: '#E0E7FF', border: '#4F46E5', banner: '#3730A3' },
+
+  'technology-devices': { bg: '#E0E7FF', border: '#4F46E5', banner: '#3730A3' },
+  'technology-internet': { bg: '#DBEAFE', border: '#2563EB', banner: '#1E40AF' },
+  'technology-ai-digital': { bg: '#F3E8FF', border: '#9333EA', banner: '#6B21A8' },
+  'technology-security': { bg: '#CCFBF1', border: '#0D9488', banner: '#115E59' },
+
+  'business-money-banking': { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+  'business-marketing': { bg: '#FCE7F3', border: '#DB2777', banner: '#9D174D' },
+  'business-management': { bg: '#DBEAFE', border: '#2563EB', banner: '#1E40AF' },
+  'business-economy': { bg: '#D1FAE5', border: '#059669', banner: '#065F46' },
+
+  'arts-music': { bg: '#F3E8FF', border: '#9333EA', banner: '#6B21A8' },
+  'arts-visual-art': { bg: '#FCE7F3', border: '#DB2777', banner: '#9D174D' },
+  'arts-cinema-books': { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+  'arts-performing': { bg: '#FFEDD5', border: '#EA580C', banner: '#9A3412' },
+
+  'science-physics-chem': { bg: '#CFFAFE', border: '#0891B2', banner: '#155E75' },
+  'science-biology-lab': { bg: '#D1FAE5', border: '#059669', banner: '#065F46' },
+  'science-space': { bg: '#E0E7FF', border: '#4F46E5', banner: '#3730A3' },
+  'science-innovation': { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+
+  'daily-life-routine': { bg: '#FFEDD5', border: '#EA580C', banner: '#9A3412' },
+  'daily-life-hobbies': { bg: '#FCE7F3', border: '#DB2777', banner: '#9D174D' },
+  'daily-life-time-calendar': { bg: '#DBEAFE', border: '#2563EB', banner: '#1E40AF' },
+  'daily-life-etiquette': { bg: '#D1FAE5', border: '#059669', banner: '#065F46' },
+
+  'society-community': { bg: '#E0F2FE', border: '#0284C7', banner: '#075985' },
+  'society-law-justice': { bg: '#E2E8F0', border: '#475569', banner: '#1E293B' },
+  'society-media-news': { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+  'society-global-issues': { bg: '#CCFBF1', border: '#0D9488', banner: '#115E59' },
+
+  'environment-climate': { bg: '#CFFAFE', border: '#0891B2', banner: '#155E75' },
+  'environment-green-energy': { bg: '#DCFCE7', border: '#16A34A', banner: '#166534' },
+  'environment-conservation': { bg: '#D1FAE5', border: '#059669', banner: '#065F46' },
+  'environment-disasters': { bg: '#FEE2E2', border: '#DC2626', banner: '#991B1B' },
+
+  'core-action-verbs': { bg: '#FEE2E2', border: '#DC2626', banner: '#991B1B' },
+  'core-thinking-feeling': { bg: '#E0E7FF', border: '#4F46E5', banner: '#3730A3' },
+  'core-adjectives': { bg: '#FEF3C7', border: '#D97706', banner: '#92400E' },
+  'core-phrasal-verbs': { bg: '#F3E8FF', border: '#9333EA', banner: '#6B21A8' },
 };
 
 const SUBTOPIC_DISPLAY_NAMES = {
