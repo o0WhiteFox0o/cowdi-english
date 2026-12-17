@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ALL_LESSONS, getGroup, getGroupOfPath } from '../../data/lessons';
 import { getLessonAccess, getNextPathLesson } from '../../data/path';
 import { generateQuizFromLesson } from '../../utils/quiz-gen';
@@ -37,6 +37,7 @@ function loadStepDone(lessonId) {
   try { return JSON.parse(localStorage.getItem(stepStorageKey(lessonId))) || {}; } catch { return {}; }
 }
 import { useUser } from '../../hooks/useUser';
+import { useAuth } from '../../hooks/useAuth';
 import { useScreenConfig } from '../../hooks/useScreenConfig';
 import { usePet } from '../../hooks/usePet';
 import { PET_REGISTRY, getEvolutionInfo, getSkillLevel } from '../../data/pets';
@@ -343,8 +344,11 @@ function ReadingPassage({ lesson, onSpeak, onSpeakSlow, addXP, showToast, play }
 export default function LessonDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const practiceSlot = searchParams.get('practice') || null;
+  const { isAdmin } = useAuth();
   const { userData, addXP, addSkillXP, markLessonCompleted, recordLessonScore, recordLessonStars, incrementQuizzes, setWordStatus, getWordStatus, recordWordEncounter, recordQuestionResult, refreshWallet, completeLessonServer, claimServerReward } = useUser();
-  const { config: screenConfig, isTester: isScreenTester } = useScreenConfig();
+  const { config: screenConfig, isTester: isScreenTester, ready: screenConfigReady } = useScreenConfig();
   const { getActivePetWithDecay, onLessonComplete } = usePet();
   const showToast = useToast();
   const { play, muted } = useSound();
@@ -700,16 +704,16 @@ export default function LessonDetailPage() {
   );
 
   const pictureProbeMix = useMemo(() => {
-    if (!adaptedPictureLesson) return null;
+    if (!adaptedPictureLesson || !screenConfigReady) return null;
     return mixLesson({
       lesson: adaptedPictureLesson,
       group: 'beginner',
-      lastMix: lastMixRef.current,
+      lastMix: {},
       config: screenConfig,
       isTester: isScreenTester,
       seed: hashString(`stage:${adaptedPictureLesson.id}`),
     });
-  }, [adaptedPictureLesson, screenConfig, isScreenTester]);
+  }, [adaptedPictureLesson, screenConfig, isScreenTester, screenConfigReady]);
 
   if (!lesson) {
     return (
@@ -2196,13 +2200,23 @@ export default function LessonDetailPage() {
   );
   };
 
+  // U3 §3.2: Chưa nhận cấu hình màn từ server (tối đa 3s) thì chưa quyết định ScreenHost/PictureLesson và chưa trộn màn
+  if (!screenConfigReady) {
+    return (
+      <div className="d-flex flex-column align-items-center justify-content-center py-5" style={{ minHeight: '50vh' }}>
+        <div className="spinner-border text-cowdi-primary mb-3" role="status" />
+        <div className="text-muted small">Đang chuẩn bị bài học…</div>
+      </div>
+    );
+  }
+
   // P1.3: Bài `picture` chuyển qua pictureAdapter + mixer(group='beginner');
   // nếu đủ Màn 1 + Boss + ≥2 màn kỹ năng (toàn màn F) → chạy ScreenHost; ngược lại → PictureLesson (đã sửa P0.2, P0.3)
   let useScreenSystem = false;
   let screenHostLesson = lesson;
   let screenHostGroup = group.id;
 
-  if (isScreenSystemEnabled()) {
+  if (isScreenSystemEnabled(isAdmin)) {
     if (lesson.format === 'picture') {
       if (adaptedPictureLesson && canUseMixedScreensForPicture(pictureProbeMix)) {
         useScreenSystem = true;
@@ -2225,6 +2239,7 @@ export default function LessonDetailPage() {
         onFinishLessonAttempt={finishLessonAttempt}
         pathNext={pathNext}
         pathQuerySuffix={pathQuerySuffix}
+        initialPracticeSlot={practiceSlot}
       />
     );
   }

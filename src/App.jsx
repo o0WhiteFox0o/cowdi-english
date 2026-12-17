@@ -123,6 +123,7 @@ export default function App() {
             <Route path="/lessons" element={<LessonsPage />} />
             <Route path="/lessons/category/:categoryId" element={<LessonsPage />} />
             <Route path="/lessons/:id" element={<LessonDetailPage />} />
+            <Route path="/lesson/:id" element={<LessonDetailPage />} />
             <Route path="/vocabulary" element={<VocabularyPage />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/review" element={<ReviewRedirect />} />

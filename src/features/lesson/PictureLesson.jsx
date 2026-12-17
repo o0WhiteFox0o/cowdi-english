@@ -52,7 +52,8 @@ export default function PictureLesson({
 }) {
   const navigate = useNavigate();
   const { dispatch } = usePetDirector();
-  const { recordQuestionResult } = useUser();
+  const { userData: ctxUserData, recordQuestionResult, addSkillXP } = useUser();
+  const isLessonCompletedBefore = Boolean((userData || ctxUserData)?.completedLessons?.includes(lesson?.id));
   const { getActivePetWithDecay } = usePet();
 
   const activePet = getActivePetWithDecay?.();
@@ -100,6 +101,7 @@ export default function PictureLesson({
   const [paused, setPaused] = useState(false);
   const [exitModal, setExitModal] = useState(false);
   const [showOverview, setShowOverview] = useState(false);
+  const [practiceStepMode, setPracticeStepMode] = useState(false);
 
   const step = activeSteps[stepIdx] || activeSteps[0];
 
@@ -271,10 +273,17 @@ export default function PictureLesson({
       const total = challengeQs.length;
       const pct = total > 0 ? scoreNow / total : 0;
       const passed = pct >= passRate;
-      const info = onComplete?.({ score: scoreNow, total, passed });
-      setRewardInfo(info || null);
+      if (practiceStepMode) {
+        // U4 §4.2: Luyện lại 1 bước — cộng điểm kỹ năng Pet, không cộng thêm Sữa/Gem/sao
+        addSkillXP?.('listen', Math.max(2, scoreNow));
+        setRewardInfo(null);
+        setPracticeStepMode(false);
+      } else {
+        const info = onComplete?.({ score: scoreNow, total, passed });
+        setRewardInfo(info || null);
+      }
     }
-  }, [chIdx, challengeQs.length, passRate, onComplete]);
+  }, [chIdx, challengeQs.length, passRate, onComplete, practiceStepMode, addSkillXP]);
 
   const handleChallengePick = (optIdx) => {
     if (chPicked !== null) return;
@@ -339,6 +348,28 @@ export default function PictureLesson({
                 <div>{lesson.parentTip}</div>
               </div>
             )}
+            {/* U4 §4.2: Chạm bước bất kỳ để luyện lại (cộng điểm kỹ năng, giữ nguyên Sữa/Gem/sao) */}
+            <div className="mt-3 pt-2 border-top text-start">
+              <div className="small text-muted mb-2">Chạm 1 bước để luyện lại:</div>
+              <div className="d-flex flex-wrap gap-2">
+                {activeSteps.map((s, i) => (
+                  <button
+                    key={s.key}
+                    type="button"
+                    className="btn btn-sm btn-outline-primary"
+                    style={{ borderRadius: 999 }}
+                    onClick={() => {
+                      setPracticeStepMode(true);
+                      setChFinished(false);
+                      setStepIdx(i);
+                      if (s.key === 'challenge') startChallenge();
+                    }}
+                  >
+                    {i + 1}. {s.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -384,18 +415,26 @@ export default function PictureLesson({
               </div>
             </div>
             <div className="d-flex flex-wrap gap-2">
-              {activeSteps.map((s, i) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  disabled={i > stepIdx}
-                  onClick={() => { setStepIdx(i); setShowOverview(false); }}
-                  className={`btn btn-sm ${i === stepIdx ? 'btn-cowdi-primary' : i < stepIdx ? 'btn-success' : 'btn-outline-secondary'}`}
-                  style={{ borderRadius: 999 }}
-                >
-                  {i + 1}. {s.label}
-                </button>
-              ))}
+              {activeSteps.map((s, i) => {
+                const canJump = isLessonCompletedBefore || chFinished || i <= stepIdx;
+                return (
+                  <button
+                    key={s.key}
+                    type="button"
+                    disabled={!canJump}
+                    onClick={() => {
+                      if (isLessonCompletedBefore || chFinished) setPracticeStepMode(true);
+                      setStepIdx(i);
+                      setChFinished(false);
+                      setShowOverview(false);
+                    }}
+                    className={`btn btn-sm ${i === stepIdx ? 'btn-cowdi-primary' : i < stepIdx || isLessonCompletedBefore ? 'btn-success' : 'btn-outline-secondary'}`}
+                    style={{ borderRadius: 999 }}
+                  >
+                    {i + 1}. {s.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

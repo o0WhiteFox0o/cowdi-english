@@ -273,7 +273,7 @@ export default function F10NpcDialog({
       if (cancelled) return;
       if (!SpeechRecognitionAPI) {
         setPhase('nomic');
-        setPetText('Chạm chọn câu trả lời phù hợp bên dưới nhé!');
+        setPetText('Máy chưa hỗ trợ chấm giọng nói, bạn hãy nghe và nhắc lại.');
         return;
       }
       startMic(false);

@@ -196,7 +196,7 @@ export default function T06Speak({ items = [], rules, onEvent, onDone, play }) {
         <div className="alert alert-warning d-flex align-items-center gap-2 mb-3">
           <i className="fas fa-exclamation-triangle"></i>
           <div>
-            <strong>Chế độ nghe và nhắc lại (không dùng micro).</strong><br />
+            <strong>Máy chưa hỗ trợ chấm giọng nói, bạn hãy nghe và nhắc lại.</strong><br />
             <small>Bấm Nghe mẫu, đọc to theo rồi nhấn Câu tiếp để đi tiếp nhé.</small>
           </div>
         </div>

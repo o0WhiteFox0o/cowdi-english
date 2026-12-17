@@ -85,18 +85,21 @@ export const SCREEN_PLAY_RULES = {
 export const SCREEN_SYSTEM_FF_KEY = 'cowdi_ff_screenSystemV1';
 
 /**
- * Đọc cờ bật/tắt screenSystemV1 (mở công khai cho toàn bộ người dùng từ 28/11/2026):
- * localStorage.cowdi_ff_screenSystemV1 → import.meta.env.VITE_FF_SCREEN_SYSTEM_V1 → true.
- * Vẫn hỗ trợ đặt '0' / 'false' để quay về giao diện cũ khi cần rollback khẩn cấp (trước Đợt 4c).
+ * Đọc cờ bật/tắt screenSystemV1 (U3 §3.2):
+ * - Cờ localStorage (`cowdi_ff_screenSystemV1`) CHỈ có tác dụng khi tài khoản là staff/admin;
+ *   người dùng thường bỏ qua localStorage để tránh lệch giao diện giữa các máy.
+ * - Fallback: import.meta.env.VITE_FF_SCREEN_SYSTEM_V1 → true.
  */
-export function isScreenSystemEnabled() {
-  try {
-    if (typeof localStorage !== 'undefined') {
-      const raw = localStorage.getItem(SCREEN_SYSTEM_FF_KEY);
-      if (raw === '1' || raw === 'true') return true;
-      if (raw === '0' || raw === 'false') return false;
-    }
-  } catch { /* bỏ qua */ }
+export function isScreenSystemEnabled(isStaff = false) {
+  if (isStaff) {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem(SCREEN_SYSTEM_FF_KEY);
+        if (raw === '1' || raw === 'true') return true;
+        if (raw === '0' || raw === 'false') return false;
+      }
+    } catch { /* bỏ qua */ }
+  }
   try {
     const envVal = typeof import.meta !== 'undefined' ? import.meta.env?.VITE_FF_SCREEN_SYSTEM_V1 : undefined;
     if (envVal === '1' || envVal === 'true') return true;

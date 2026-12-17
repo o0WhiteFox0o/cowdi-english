@@ -21,6 +21,7 @@ import {
 import { buildCheckpointQuestions } from '../utils/quiz-gen';
 import { PET_REGISTRY, getEvolutionInfo } from '../data/pets';
 import { useUser } from '../hooks/useUser';
+import { useAuth } from '../hooks/useAuth';
 import { usePet } from '../hooks/usePet';
 import { useToast } from '../components/layout/Toast';
 import { useFocusMode } from '../components/layout/BookShell';
@@ -94,6 +95,68 @@ export default function LearningPathPage() {
       ? userData.activePath
       : 'intermediate';
   }, [searchParams, userData.activePath]);
+
+  const { authFetch, isLoggedIn } = useAuth();
+  const [completedSheet, setCompletedSheet] = useState(null);
+
+  const SLOT_META = {
+    intro:  { label: 'Từ mới', icon: 'book' },
+    listen: { label: 'Nghe',   icon: 'ear' },
+    speak:  { label: 'Nói',    icon: 'speak' },
+    read:   { label: 'Đọc',    icon: 'redbook' },
+    write:  { label: 'Viết',   icon: 'pencil' },
+    boss:   { label: 'Boss',   icon: 'trophy' },
+  };
+  const DEFAULT_SLOTS = ['intro', 'listen', 'speak', 'read', 'write', 'boss'];
+
+  const openCompletedSheet = useCallback((node, label) => {
+    const lessonId = node.lessonId;
+    const localLog = [...(userData?.lessonMixLog || [])].reverse().find((x) => x.lessonId === lessonId);
+    if (localLog?.order?.length) {
+      const screens = localLog.order.map((slot, i) => ({
+        slot,
+        code: localLog.screens?.[i] || slot,
+      }));
+      setCompletedSheet({
+        lessonId,
+        label,
+        loading: false,
+        screens,
+        results: Array.isArray(localLog.results) ? localLog.results : [],
+      });
+      return;
+    }
+
+    const fallbackScreens = DEFAULT_SLOTS.map((slot) => ({ slot, code: slot }));
+    setCompletedSheet({
+      lessonId,
+      label,
+      loading: Boolean(isLoggedIn),
+      screens: fallbackScreens,
+      results: [],
+    });
+
+    if (isLoggedIn) {
+      authFetch(`/api/lessons/${encodeURIComponent(lessonId)}/latest-attempt`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const att = data?.attempt;
+          if (!att?.mix?.screens?.length) {
+            setCompletedSheet((prev) => (prev?.lessonId === lessonId ? { ...prev, loading: false } : prev));
+            return;
+          }
+          setCompletedSheet((prev) => (prev?.lessonId === lessonId ? {
+            ...prev,
+            loading: false,
+            screens: att.mix.screens,
+            results: Array.isArray(att.results) ? att.results : [],
+          } : prev));
+        })
+        .catch(() => {
+          setCompletedSheet((prev) => (prev?.lessonId === lessonId ? { ...prev, loading: false } : prev));
+        });
+    }
+  }, [userData?.lessonMixLog, isLoggedIn, authFetch]);
 
   const [pathTab, setPathTab] = useState(resolveTabFromUrl);
 
@@ -947,6 +1010,10 @@ export default function LearningPathPage() {
                         <button type="button" className={cls} onClick={() => onLockedClick(node)} aria-label={`${label} (đã khoá)`}>
                           {inner}
                         </button>
+                      ) : node.type === 'lesson' && node.status === 'done' ? (
+                        <button type="button" className={cls} onClick={() => openCompletedSheet(node, label)}>
+                          {inner}
+                        </button>
                       ) : node.type === 'lesson' ? (
                         <Link to={`/lessons/${node.lessonId}`} className={cls}>{inner}</Link>
                       ) : (
@@ -1049,6 +1116,76 @@ export default function LearningPathPage() {
           )}
         </div>
       )}
+      {completedSheet && (
+        <div
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
+          style={{ background: 'rgba(0,0,0,0.45)', zIndex: 1095 }}
+          onClick={() => setCompletedSheet(null)}
+        >
+          <div className="bg-white rounded-4 p-3 p-sm-4 shadow" style={{ maxWidth: 440, width: '100%' }} onClick={(e) => e.stopPropagation()}>
+            <div className="d-flex justify-content-between align-items-center mb-2">
+              <div>
+                <h6 className="fw-bold mb-0">{completedSheet.label}</h6>
+                <small className="text-muted">Chạm 1 màn để luyện lại (cộng điểm kỹ năng Pet)</small>
+              </div>
+              <button type="button" className="btn btn-sm btn-light" onClick={() => setCompletedSheet(null)} aria-label="Đóng">✕</button>
+            </div>
+
+            {completedSheet.loading ? (
+              <div className="text-center py-3">
+                <div className="spinner-border spinner-border-sm text-cowdi-primary" role="status" />
+              </div>
+            ) : (
+              <div className="d-grid gap-2 my-3" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+                {(completedSheet.screens || []).map((scr, idx) => {
+                  const meta = SLOT_META[scr.slot] || { label: scr.slot, icon: 'star' };
+                  const res = completedSheet.results?.[idx];
+                  const total = Number(res?.total) || 0;
+                  const correct = Number(res?.firstTryCorrect) || 0;
+                  const isLow = total > 0 && (correct / total) < 0.7;
+                  return (
+                    <button
+                      key={`${scr.slot}-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        const targetId = completedSheet.lessonId;
+                        setCompletedSheet(null);
+                        navigate(`/lessons/${targetId}?practice=${encodeURIComponent(scr.slot)}`);
+                      }}
+                      className="btn btn-light d-flex flex-column align-items-center justify-content-center py-2 px-1"
+                      style={{
+                        borderRadius: 14,
+                        border: isLow ? '2px solid #f59e0b' : '1.5px solid #e2e8f0',
+                        minHeight: 78,
+                      }}
+                    >
+                      <Icon name={meta.icon} size={22} />
+                      <span className="small fw-semibold mt-1">{meta.label}</span>
+                      <span className="text-muted" style={{ fontSize: 11 }}>
+                        {total > 0 ? `${correct}/${total}` : '✓'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="btn btn-cowdi-primary w-100 fw-semibold"
+              style={{ minHeight: 44 }}
+              onClick={() => {
+                const targetId = completedSheet.lessonId;
+                setCompletedSheet(null);
+                navigate(`/lessons/${targetId}`);
+              }}
+            >
+              Học lại cả bài
+            </button>
+          </div>
+        </div>
+      )}
+
       {nodeFriendsModal && (
         <div
           className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"

@@ -19,6 +19,11 @@ import {
   recordScreenStat,
   getAdminScreenStats,
 } from '../utils/screen-config-manager.js';
+import {
+  getOrCreateLessonAttempt,
+  updateLessonAttempt,
+  getLatestCompletedAttempt,
+} from '../utils/lesson-attempts-manager.js';
 
 /**
  * Routes cấu hình Hệ thống Màn học Đợt 2 (PROMPT-SCREEN-SYSTEM-PHASE2 §2).
@@ -241,7 +246,11 @@ export function createScreensRouter({
   // ── 14. Client: POST /api/screen-stats (ẩn danh, không lưu user_id) ────────
   router.post('/screen-stats', authMiddleware, async (req, res) => {
     try {
-      const { code, group, outcome, items, firstTryCorrect, durationMs, sandbox } = req.body || {};
+      const { code, group, outcome, items, firstTryCorrect, durationMs, sandbox, mode } = req.body || {};
+      // U4 §4.3: chế độ 'practice' không cộng lẫn vào thống kê lượt học chính
+      if (mode === 'practice') {
+        return res.json({ ok: true, skipped: true, mode: 'practice' });
+      }
       const result = await recordScreenStat(pool, {
         code,
         group,
@@ -256,6 +265,82 @@ export function createScreensRouter({
       const st = err.status || 500;
       if (st >= 500) console.error('POST /api/screen-stats error:', err);
       return res.status(st).json({ error: err.message || 'Không ghi được thống kê màn.' });
+    }
+  });
+
+  // ── 16. Client: POST /api/lessons/:id/attempt (U3 §3.3) ────────────────────
+  router.post('/lessons/:id/attempt', authMiddleware, async (req, res) => {
+    try {
+      const lessonId = String(req.params.id || '').trim();
+      const { fresh, seed, mix } = req.body || {};
+      const attempt = await getOrCreateLessonAttempt(pool, {
+        userId: req.user.id,
+        lessonId,
+        fresh: Boolean(fresh),
+        seed,
+        mix,
+      });
+      return res.json(attempt);
+    } catch (err) {
+      const st = err.status || 500;
+      if (st >= 500) console.error('POST /api/lessons/:id/attempt error:', err);
+      return res.status(st).json({ error: err.message || 'Không khởi tạo được lượt học.' });
+    }
+  });
+
+  // ── 17. Client: PATCH /api/lesson-attempts/:attemptId (U3 §3.3) ────────────
+  router.patch('/lesson-attempts/:attemptId', authMiddleware, async (req, res) => {
+    try {
+      const { currentIndex, results, status } = req.body || {};
+      const updated = await updateLessonAttempt(pool, {
+        userId: req.user.id,
+        attemptId: req.params.attemptId,
+        currentIndex,
+        results,
+        status,
+      });
+      return res.json(updated);
+    } catch (err) {
+      const st = err.status || 500;
+      if (st >= 500) console.error('PATCH /api/lesson-attempts/:attemptId error:', err);
+      return res.status(st).json({ error: err.message || 'Không lưu được tiến độ lượt học.' });
+    }
+  });
+
+  // ── 18. Client: GET /api/lessons/:id/latest-attempt (U4) ───────────────────
+  router.get('/lessons/:id/latest-attempt', authMiddleware, async (req, res) => {
+    try {
+      const lessonId = String(req.params.id || '').trim();
+      const attempt = await getLatestCompletedAttempt(pool, {
+        userId: req.user.id,
+        lessonId,
+      });
+      return res.json({ attempt });
+    } catch (err) {
+      console.error('GET /api/lessons/:id/latest-attempt error:', err);
+      return res.status(500).json({ error: 'Không tải được lượt học gần nhất.' });
+    }
+  });
+
+  // ── 19. Client: POST /api/telemetry/tts-voice (P2 §5.2 — 1 lần/phiên) ──────
+  router.post('/telemetry/tts-voice', async (req, res) => {
+    try {
+      const body = req.body || {};
+      const props = {
+        voiceName: String(body.voiceName || 'unknown').slice(0, 120),
+        lang: String(body.lang || '').slice(0, 24),
+        platform: String(body.platform || 'unknown').slice(0, 40),
+        build: String(body.build || 'unknown').slice(0, 48),
+      };
+      await pool.query(
+        `INSERT INTO app_events (user_id, name, props) VALUES (?, 'tts_voice', ?)`,
+        [req.user?.id || null, JSON.stringify(props)],
+      );
+      return res.json({ ok: true });
+    } catch (err) {
+      // Không bao giờ làm hỏng luồng học vì lỗi telemetry
+      console.warn('[telemetry/tts-voice] không thể ghi app_events:', err.message);
+      return res.json({ ok: false });
     }
   });
 

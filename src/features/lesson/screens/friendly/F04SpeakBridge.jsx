@@ -300,7 +300,7 @@ export default function F04SpeakBridge({
 
       if (!SpeechRecognitionAPI) {
         setPhase('nomic');
-        setPetText('Trình duyệt không có mic tự chấm. Con nghe rồi nhắc lại theo mẫu nhé!');
+        setPetText('Máy chưa hỗ trợ chấm giọng nói, bạn hãy nghe và nhắc lại.');
         return;
       }
 

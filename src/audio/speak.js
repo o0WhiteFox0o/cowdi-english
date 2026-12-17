@@ -160,6 +160,47 @@ export function scoreEnglishVoice(v) {
   return score;
 }
 
+// ── P2 §5.2: Ghi nhận giọng thực tế + mã bản build 1 lần/phiên ────────────
+let ttsVoiceLogged = false;
+const TTS_VOICE_LOG_KEY = 'cowdi_tts_voice_logged';
+
+function detectPlatformTag() {
+  if (typeof navigator === 'undefined') return 'node';
+  const ua = navigator.userAgent || '';
+  const isIos = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const base = isIos ? 'ios' : isAndroid ? 'android' : 'desktop';
+  const isPwa = Boolean(
+    window.matchMedia?.('(display-mode: standalone)')?.matches ||
+    window.navigator?.standalone === true,
+  );
+  return isPwa ? `${base}-pwa` : base;
+}
+
+function reportTtsVoiceOnce(voiceName, lang) {
+  if (ttsVoiceLogged || typeof fetch !== 'function' || typeof window === 'undefined') return;
+  try {
+    if (window.sessionStorage?.getItem(TTS_VOICE_LOG_KEY) === '1') {
+      ttsVoiceLogged = true;
+      return;
+    }
+    window.sessionStorage?.setItem(TTS_VOICE_LOG_KEY, '1');
+  } catch { /* bỏ qua */ }
+  ttsVoiceLogged = true;
+  const build = typeof __BUILD_ID__ !== 'undefined' ? __BUILD_ID__ : 'dev';
+  fetch('/api/telemetry/tts-voice', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      voiceName: String(voiceName || 'unknown'),
+      lang: String(lang || ''),
+      platform: detectPlatformTag(),
+      build,
+    }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 let enVoiceCache;
 /**
  * @returns {SpeechSynthesisVoice|null|undefined}
@@ -351,7 +392,10 @@ export async function speak(text, opts = {}) {
         eagerStart,
         myToken,
       });
-      if (played) return 'file';
+      if (played) {
+        reportTtsVoiceOnce('en-US-Chirp3-HD-Leda', 'en-US');
+        return 'file';
+      }
       if (myToken !== token) return 'none';
     }
 
@@ -396,6 +440,7 @@ export async function speak(text, opts = {}) {
       u.lang = bcp;
       u.rate = rate;
       applyVoice(u, bcp);
+      reportTtsVoiceOnce(u.voice?.name || 'system-default', u.lang || bcp);
       u.onstart = () => {
         started = true;
         if (startWatchdog) { clearTimeout(startWatchdog); startWatchdog = null; }

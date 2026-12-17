@@ -16,7 +16,7 @@ import PetStage from '../../../pet-director/PetStage';
 import { ScreenPetGuideContext } from './friendly/FriendlyFrame';
 import { speakWord } from '../../../utils/speech';
 import { SCREEN_CONFIG } from '../../../data/config/screens';
-import { createRng, hashString } from './seededRandom';
+import { createRng, hashString, buildAttemptSeed } from './seededRandom';
 import { mixLesson, computeMiddleOrder } from './mixer';
 import { pictureToScreenLesson, isPictureLesson } from './pictureAdapter';
 import { getScreen } from './registry';
@@ -83,6 +83,7 @@ export default function ScreenHost({
   pathQuerySuffix = '',
   onSandboxEvent,
   onExitOverride,
+  initialPracticeSlot = null,
 }) {
   const lesson = useMemo(
     () => (rawLesson?.format === 'picture' && rawLesson?.variant !== 'picture' ? pictureToScreenLesson(rawLesson) : rawLesson),
@@ -176,7 +177,7 @@ export default function ScreenHost({
       seed,
       avoidOrder,
     });
-    const created = { seed, mix, currentIndex: 0, results: [] };
+    const created = { attemptId: null, attemptNo: Math.max(1, attemptCount + 1), seed, mix, currentIndex: 0, results: [] };
     return created;
   };
 
@@ -200,7 +201,8 @@ export default function ScreenHost({
   const reportScreenStat = useCallback((payload) => {
     // Q7: Không gửi thống kê khi sandbox = true hoặc chưa đăng nhập
     if (sandbox || !isLoggedIn || !payload?.code) return;
-    const dedupeKey = `${session.seed}:${session.currentIndex}:${payload.code}`;
+    const mode = payload.mode || 'lesson';
+    const dedupeKey = `${session.seed}:${session.currentIndex}:${payload.code}:${mode}`;
     if (statSentKeyRef.current === dedupeKey) return;
     statSentKeyRef.current = dedupeKey;
     authFetch('/api/screen-stats', {
@@ -208,6 +210,7 @@ export default function ScreenHost({
       body: JSON.stringify({
         code: payload.code,
         group,
+        mode,
         outcome: payload.outcome === 'quit' ? 'quit' : 'done',
         items: Number(payload.items) || 0,
         firstTryCorrect: Number(payload.firstTryCorrect) || 0,
@@ -239,6 +242,114 @@ export default function ScreenHost({
     usedIntroIdsRef.current = [];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson?.id, seedOverride, sandbox]);
+
+  // U3 §3.3: Đồng bộ lượt học từ server (`POST /api/lessons/:id/attempt`) — khi online, server thắng
+  useEffect(() => {
+    if (sandbox || !isLoggedIn || !lesson?.id || initialPracticeSlot) return undefined;
+    let active = true;
+    const localSeed = session.seed;
+    const localMix = session.mix;
+    authFetch(`/api/lessons/${encodeURIComponent(lesson.id)}/attempt`, {
+      method: 'POST',
+      body: JSON.stringify({
+        fresh: false,
+        seed: localSeed,
+        mix: localMix,
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((srv) => {
+        if (!active || !srv || !srv.attemptId || !srv.mix?.screens?.length) return;
+        const synced = {
+          attemptId: srv.attemptId,
+          attemptNo: srv.attemptNo || 1,
+          seed: srv.seed,
+          mix: srv.mix,
+          currentIndex: Math.min(Number(srv.currentIndex) || 0, Math.max(0, srv.mix.screens.length - 1)),
+          results: Array.isArray(srv.results) ? srv.results : [],
+        };
+        setSession(synced);
+        saveLessonSession(userId, lesson.id, synced);
+        if (synced.currentIndex > 0) {
+          setPhase((prev) => (prev === 'stage_intro' ? 'intro' : prev));
+        }
+      })
+      .catch(() => { /* offline: giữ localStorage */ });
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson?.id, isLoggedIn, sandbox, initialPracticeSlot]);
+
+  // U4 §4.3: Hỗ trợ mở thẳng 1 màn từ route `/lesson/:id?practice=<slot>`
+  useEffect(() => {
+    if (!initialPracticeSlot || !lesson?.id) return undefined;
+    let active = true;
+
+    const applyPracticeMix = (mixObj, seedVal, resultsArr) => {
+      if (!active || !mixObj?.screens?.length) return;
+      const targetIdx = mixObj.screens.findIndex(
+        (s) => s.slot === initialPracticeSlot || s.code === initialPracticeSlot,
+      );
+      const idx = targetIdx >= 0 ? targetIdx : 0;
+      setSession((prev) => ({
+        ...prev,
+        seed: seedVal ?? prev.seed,
+        mix: mixObj,
+        currentIndex: idx,
+        results: Array.isArray(resultsArr) ? resultsArr : prev.results,
+      }));
+      setSummaryData({
+        bossScore: 0,
+        bossTotal: 0,
+        passed: true,
+        stars: 0,
+        accuracy: 1,
+        bossPerfect: false,
+        milk: 0,
+        gem: 0,
+        stone: 0,
+        wrongAnswers: [],
+        results: Array.isArray(resultsArr) ? resultsArr : [],
+      });
+      setPracticeIndex(idx);
+      setPhase('play');
+    };
+
+    const localLog = [...(userData?.lessonMixLog || [])].reverse().find((x) => x.lessonId === lesson.id);
+    if (localLog?.screens?.length) {
+      const rebuiltMix = {
+        screens: localLog.screens.map((code, i) => {
+          const meta = getScreen(code);
+          return {
+            slot: localLog.order?.[i] || meta?.slot || 'intro',
+            code,
+            level: meta?.level || (code.startsWith('F-') ? 'friendly' : 'focus'),
+          };
+        }),
+        order: localLog.order || [],
+        skipped: localLog.skipped || [],
+      };
+      applyPracticeMix(rebuiltMix, localLog.seed, localLog.results);
+      return () => { active = false; };
+    }
+
+    if (isLoggedIn) {
+      authFetch(`/api/lessons/${encodeURIComponent(lesson.id)}/latest-attempt`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.attempt?.mix?.screens?.length) {
+            applyPracticeMix(data.attempt.mix, data.attempt.seed, data.attempt.results);
+          } else {
+            applyPracticeMix(session.mix, session.seed, session.results);
+          }
+        })
+        .catch(() => applyPracticeMix(session.mix, session.seed, session.results));
+    } else {
+      applyPracticeMix(session.mix, session.seed, session.results);
+    }
+
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPracticeSlot, lesson?.id]);
 
   // Nếu user.id đăng nhập mới nạp xong sau mount mà phiên đang ở Màn 1, tự khôi phục tiến độ đã lưu của user đó
   useEffect(() => {
@@ -461,6 +572,16 @@ export default function ScreenHost({
         currentIndex: nextIdx,
         results: nextResults,
       }));
+      if (!sandbox && isLoggedIn && session.attemptId) {
+        authFetch(`/api/lesson-attempts/${session.attemptId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            currentIndex: nextIdx,
+            results: nextResults,
+            status: 'open',
+          }),
+        }).catch(() => {});
+      }
       setPhase('intro');
       if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -510,6 +631,16 @@ export default function ScreenHost({
       }
       clearLessonSession(userId, lesson?.id);
       if (userId !== 'local') clearLessonSession('local', lesson?.id);
+      if (isLoggedIn && session.attemptId) {
+        authFetch(`/api/lesson-attempts/${session.attemptId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            currentIndex: screens.length,
+            results: nextResults,
+            status: 'completed',
+          }),
+        }).catch(() => {});
+      }
     }
 
     setSummaryData({
@@ -549,9 +680,20 @@ export default function ScreenHost({
     if (!sandbox) {
       clearLessonSession(userId, lesson?.id);
       if (userId !== 'local') clearLessonSession('local', lesson?.id);
+      if (isLoggedIn && session.attemptId) {
+        authFetch(`/api/lesson-attempts/${session.attemptId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            currentIndex: screens.length,
+            results: nextResults,
+            status: 'completed',
+          }),
+        }).catch(() => {});
+      }
     }
-    // §3.2: seed cố định theo lượt học (bỏ Date.now() và lastMix để 2 máy ra cùng bộ màn)
-    const nextSeed = hashString(`${userId}:${lesson?.id}:${attemptCount + 2}`);
+    // §3.2 & §3.3: seed cố định theo lượt học (bỏ Date.now() và lastMix để 2 máy ra cùng bộ màn)
+    const nextAttemptNo = Math.max((session.attemptNo || 1) + 1, attemptCount + 2);
+    const nextSeed = buildAttemptSeed(lesson?.id, nextAttemptNo);
     const mix = mixLesson({
       lesson,
       group,
@@ -560,12 +702,29 @@ export default function ScreenHost({
       isTester,
       seed: nextSeed,
     });
-    const fresh = { seed: nextSeed, mix, currentIndex: 0, results: [] };
+    const fresh = { attemptId: null, attemptNo: nextAttemptNo, seed: nextSeed, mix, currentIndex: 0, results: [] };
     if (!sandbox) saveLessonSession(userId, lesson?.id, fresh);
     setSession(fresh);
     setSummaryData(null);
     setPracticeIndex(null);
     setPhase('stage_intro');
+
+    if (!sandbox && isLoggedIn && lesson?.id) {
+      authFetch(`/api/lessons/${encodeURIComponent(lesson.id)}/attempt`, {
+        method: 'POST',
+        body: JSON.stringify({ fresh: true, seed: nextSeed, mix }),
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((srv) => {
+          if (!srv?.attemptId) return;
+          setSession((prev) => {
+            const updated = { ...prev, attemptId: srv.attemptId, attemptNo: srv.attemptNo || nextAttemptNo };
+            saveLessonSession(userId, lesson.id, updated);
+            return updated;
+          });
+        })
+        .catch(() => {});
+    }
   };
 
   // §4 (U4): Luyện lại đúng 1 màn bất kỳ từ màn Tổng kết (bỏ lời dẫn truyện & màn chuyển tiếp)
