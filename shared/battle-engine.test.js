@@ -262,14 +262,16 @@ describe('5.1/5.5/5.6 — mô phỏng trận', () => {
     assert.equal(draw.winner, 'draw');
   });
 
-  test('trả lời nhanh (< 3s) luôn crit; HP không xuống dưới 0 và vẫn chấm hết câu', () => {
+  test('trả lời nhanh (< 3s) luôn crit; mặc định KO dừng ngay khi HP về 0, stopAtZero=false vẫn chấm hết câu', () => {
     const strong = cowdi(4, { skills: sk(0, 5000, 0, 0) });
-    const r = simulateBattle(strong, cowdi(), times(10, () => right(1000)), times(10, () => right()), 's');
-    for (const e of attacks(r, 'challenger')) assert.equal(e.crit, true);
-    assert.equal(r.opponent.hp, 0);
-    assert.equal(attacks(r, 'opponent').length, 10, 'opponent vẫn đánh đủ 10 câu');
-    const stop = simulateBattle(strong, cowdi(), times(10, () => right(1000)), times(10, () => right()), 's', { stopAtZero: true });
-    assert.ok(attacks(stop, 'opponent').length < 10);
+    const stopDefault = simulateBattle(strong, cowdi(), times(15, () => right(1000)), times(15, () => right()), 's');
+    for (const e of attacks(stopDefault, 'challenger')) assert.equal(e.crit, true);
+    assert.equal(stopDefault.opponent.hp, 0);
+    assert.ok(attacks(stopDefault, 'opponent').length < 15, 'mặc định KO dừng ngay khi hết máu');
+
+    const fullRun = simulateBattle(strong, cowdi(), times(10, () => right(1000)), times(10, () => right()), 's', { stopAtZero: false });
+    assert.equal(fullRun.opponent.hp, 0);
+    assert.equal(attacks(fullRun, 'opponent').length, 10, 'stopAtZero=false vẫn đánh đủ 10 câu');
   });
 
   test('Lôi: crit gây choáng → đòn kế tiếp của đối thủ không crit', () => {

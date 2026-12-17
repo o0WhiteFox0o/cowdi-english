@@ -1254,14 +1254,14 @@ router.post('/duel/:id/join', requireAuth, requirePvp, async (req, res) => {
       timeMs: Math.round((Number(cleanOppQTimes[i]) || 0) * 1000),
     }));
 
-    // Chạy engine trận đấu thuần túy trên server (D9: đánh đủ 10 câu, stopAtZero = false)
+    // Chạy engine trận đấu thuần túy trên server (KO ngay khi 1 bên hết HP)
     const battleRes = simulateBattle(
       challengerPetSnap,
       opponentPetSnap,
       answersA,
       answersB,
       String(challengeId),
-      { stopAtZero: false }
+      { stopAtZero: true }
     );
 
     let winnerId = null;

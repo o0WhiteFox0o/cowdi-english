@@ -314,10 +314,10 @@ export const GROUP_SKILLS = deepFreeze({
 
 // ---------- Chiến đấu (5.1, 5.3) ----------
 export const BATTLE = deepFreeze({
-  // [MỞ] 0.5.6 — trận mới cố định 10 câu. Engine vẫn chạy được N câu bất kỳ.
-  DUEL_QUESTIONS: 10,
-  // [MỞ] 5.1 — HP về 0 giữa trận vẫn chấm hết các câu (HP kẹp ở 0).
-  STOP_AT_ZERO: false,
+  // Luật Đấu trường / Bản sao số: tối đa 15 câu; hết 15 câu cả 2 còn máu → tính % HP còn lại
+  DUEL_QUESTIONS: 15,
+  // Luật KO: 1 bên hết máu (HP <= 0) → kết thúc trận ngay
+  STOP_AT_ZERO: true,
   // 5.1 — ghép trận chênh tối đa 1 cấp tiến hoá.
   MATCH_MAX_STAGE_DIFF: 1,
   // 5.3 — trả lời nhanh (< 3 giây) luôn crit.

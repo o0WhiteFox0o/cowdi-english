@@ -1509,7 +1509,7 @@ export default function DuelPage() {
       const oppSpecies = PET_REGISTRY[oppSnap.speciesId] || PET_REGISTRY.mushroom;
       const oppEvo = Math.max(0, Number(oppSnap.evolution ?? 0) || 0);
       const oppImg = resolvePetImage(oppSnap.speciesId, oppEvo);
-      const totalQ = Number(startData.totalQuestions || 10);
+      const totalQ = Number(startData.totalQuestions || 15);
       const initialQuestions = new Array(totalQ).fill(null);
       if (startData.question) initialQuestions[0] = startData.question;
 
@@ -1857,6 +1857,10 @@ export default function DuelPage() {
       if (ansData.hp) {
         setMyHp(ansData.hp.me);
         setOpponentHp(ansData.hp.opp);
+        if (ansData.finished && !ansData.boss) {
+          if (ansData.hp.opp <= 0) showToast('🏆 Hạ gục đối thủ (KO)! Đang tổng kết trận...', 'success');
+          else if (ansData.hp.me <= 0) showToast('💥 Pet của bạn đã hết HP! Đang tổng kết trận...', 'warning');
+        }
       }
       if (ansData.boss) {
         const prevReached = bossBattleState?.reachedMilestones || [];

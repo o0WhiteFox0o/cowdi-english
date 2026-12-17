@@ -18,14 +18,22 @@ export default function PetAura({
   overrides = null,
   configOverride = null,
 }) {
-  const item = auraItem || (effectId ? COSMETIC_MAP[effectId] : null);
-  const fallbackItem = item?.id ? COSMETIC_MAP[item.id] : null;
+  const rawItem = auraItem || (effectId ? COSMETIC_MAP[effectId] : null);
+  const fallbackItem = rawItem?.id ? COSMETIC_MAP[rawItem.id] : null;
+  const item = fallbackItem
+    ? { ...fallbackItem, ...rawItem, aura: rawItem?.aura || fallbackItem.aura }
+    : rawItem;
   const ringImg = item?.auraRingImage || fallbackItem?.auraRingImage || null;
 
   const cfg = useMemo(() => {
     if (!item && !configOverride) return null;
     const base = resolveAuraConfig(item, speciesId, stage, overrides);
-    return configOverride ? { ...base, ...configOverride } : base;
+    const merged = configOverride ? { ...base, ...configOverride } : base;
+    // Luôn chia hạt ra cả lớp trước & sau pet (trừ kiểu glow) để hào quang nổi bật rõ trên mọi nền phòng
+    if (merged.type !== 'glow' && merged.layer !== 'both') {
+      return { ...merged, layer: 'both' };
+    }
+    return merged;
   }, [item, speciesId, stage, overrides, configOverride]);
 
   if (!cfg) return null;
@@ -210,8 +218,9 @@ export default function PetAura({
           100% { transform: translate(calc(-50% + var(--aura-x) * 0.65), calc(-50% + var(--aura-r) * 0.85)) rotate(16deg); opacity: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .pet-aura-particle { display: none !important; }
-          .pet-aura-glow { animation: none !important; opacity: 0.85 !important; }
+          /* Không ẩn hào quang khi điện thoại bật Tiết kiệm pin — giữ hạt & vòng sáng hiển thị dịu */
+          .pet-aura-particle { animation-duration: 9s !important; opacity: 0.9 !important; }
+          .pet-aura-glow { opacity: 0.85 !important; }
         }
       `}</style>
     </div>

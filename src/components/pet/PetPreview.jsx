@@ -44,16 +44,14 @@ export default function PetPreview({
   }
 
   // 2. Hào quang (Effects / Auras)
-  const isAuraPreview = previewItem && (previewType === 'effect' || previewItem.emoji);
+  const isAuraPreview = previewItem && (previewType === 'effect' || previewItem.category === 'effect');
   const activeAura = isAuraPreview
     ? previewItem
     : (pet.cosmetics?.effect
         ? (COSMETIC_MAP[pet.cosmetics.effect] || SHOP_ITEMS.find((i) => i.id === pet.cosmetics.effect))
         : null);
 
-  // 3. Mũ & Trang phục đang mặc
-  const activeHat = pet.cosmetics?.hat ? SHOP_ITEMS.find((i) => i.id === pet.cosmetics.hat) : null;
-  const activeOutfit = pet.cosmetics?.outfit ? SHOP_ITEMS.find((i) => i.id === pet.cosmetics.outfit) : null;
+  // Đã ẩn mũ & áo trong Shop / Phòng thử đồ (chỉ giữ Nền + Hào quang)
 
   return (
     <div
@@ -79,22 +77,6 @@ export default function PetPreview({
         <div className="position-absolute w-100 h-100 pointer-events-none opacity-35" style={{ zIndex: 1 }}>
           <span style={{ position: 'absolute', top: '15px', left: '10%', animation: 'petPetalDrift 4s ease-in-out infinite' }}>🌸</span>
           <span style={{ position: 'absolute', top: '40px', right: '12%', animation: 'petPetalDrift 3.5s ease-in-out infinite 1s' }}>🌸</span>
-        </div>
-      )}
-
-      {/* 2. Mũ đang mặc (z-index 5) */}
-      {activeHat && (
-        <div
-          className="position-absolute"
-          style={{
-            top: '8px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 5,
-            pointerEvents: 'none',
-          }}
-        >
-          <Emoji e={activeHat.emoji} size={38} />
         </div>
       )}
 
@@ -140,20 +122,6 @@ export default function PetPreview({
           />
         )}
       </div>
-
-      {/* 4. Trang phục đang mặc (z-index 5) */}
-      {activeOutfit && (
-        <div
-          className="position-relative"
-          style={{
-            zIndex: 5,
-            marginTop: '-10px',
-            pointerEvents: 'none',
-          }}
-        >
-          <Emoji e={activeOutfit.emoji} size={26} />
-        </div>
-      )}
 
       <style>{`
         @keyframes petAuraSparkle {

@@ -186,14 +186,16 @@ export function writeItems(lesson, limit = 4) {
   return limit > 0 ? combined.slice(0, limit) : combined;
 }
 
-/** Nguồn câu hỏi Boss (T-07 / F-06): dùng generateQuizFromLesson có sẵn (hỗ trợ rng có seed). */
+/** Nguồn câu hỏi Boss bài học (F-06): chốt tối đa 10 câu (dùng generateQuizFromLesson có seed). */
+export const LESSON_BOSS_QUESTIONS = 10;
+
 export function bossItems(lesson, rng) {
   if (!lesson) return [];
   try {
     const qs = generateQuizFromLesson(lesson, rng ? { rng } : undefined);
-    if (Array.isArray(qs) && qs.length > 0) return qs;
+    if (Array.isArray(qs) && qs.length > 0) return qs.slice(0, LESSON_BOSS_QUESTIONS);
   } catch { /* fallback */ }
-  return Array.isArray(lesson.quiz) ? lesson.quiz : [];
+  return Array.isArray(lesson.quiz) ? lesson.quiz.slice(0, LESSON_BOSS_QUESTIONS) : [];
 }
 
 /** Lấy mẹo ngữ pháp 1 câu đúng với điểm ngữ pháp của câu đang học ở T-08 (thay T-03, PHASE1 §7). */

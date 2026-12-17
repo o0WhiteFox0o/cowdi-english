@@ -4,7 +4,7 @@
 // ============================================================
 
 import pool from '../config/database.js';
-import { ARENA_CONFIG, PET_BATTLE_DATA, ticketsEnforced } from '../../shared/game-config.js';
+import { ARENA_CONFIG, BATTLE, PET_BATTLE_DATA, ticketsEnforced } from '../../shared/game-config.js';
 import { simulateBattle } from '../../shared/battle-engine.js';
 import { generateDuelQuiz } from '../../src/data/quiz/duel-quiz-pool.js';
 import { grantMilkLedger, getWallet } from './wallet.js';
@@ -193,7 +193,7 @@ async function buildExistingMatchResponse(matchRow, db) {
     hasTicket: Boolean(matchRow.has_ticket),
     isBot: Boolean(matchRow.is_bot),
     isDigitalTwin,
-    totalQuestions: qRows.length || 10,
+    totalQuestions: qRows.length || BATTLE.DUEL_QUESTIONS,
     myPetSnapshot: myPetSnap,
     opponent: {
       userId: matchRow.opponent_id ? Number(matchRow.opponent_id) : null,
@@ -228,7 +228,8 @@ export async function startArenaMatch(userId, params = {}, db = pool) {
   const clientRequestId = (typeof params.clientRequestId === 'string' && params.clientRequestId.trim())
     ? params.clientRequestId.trim().slice(0, 64)
     : null;
-  const questionCount = mode === 'practice' ? 15 : 10;
+  // Luật Đấu trường / Bản sao số / Boss đấu trường: tối đa 15 câu, KO ngay khi 1 bên hết máu
+  const questionCount = BATTLE.DUEL_QUESTIONS || 15;
 
   if (clientRequestId) {
     const [[existing]] = await db.execute(
@@ -692,7 +693,7 @@ export async function answerArenaMatch(userId, matchId, { questionIndex, choice 
     const oppHpPct = Math.round((battleResult.opponent?.hpPct ?? 1) * 100);
 
     const nextQRow = qRows.find((r) => Number(r.question_index) === qIdx + 1);
-    const koEnded = matchRow.mode === 'practice' && (meHpPct <= 0 || oppHpPct <= 0);
+    const koEnded = !isBossMode && (meHpPct <= 0 || oppHpPct <= 0);
     const bossDefeated = isBossMode && Boolean(battleResult.bossDefeated) && (ARENA_CONFIG.BOSS?.STOP_ON_BOSS_DEFEAT !== false);
     const playerDefeated = isBossMode && stopOnPlayerDefeat && (battleResult.challenger?.hp ?? 0) <= 0;
     const finished = !nextQRow || koEnded || bossDefeated || playerDefeated;
