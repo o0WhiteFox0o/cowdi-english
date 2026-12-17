@@ -46,6 +46,7 @@ server/storage/
 # Local raw AI art, QA previews & old-art backups (stay on disk only)
 image/vocab-flashcards/
 image/backup-old-ui-art-*/
+image/backup-redraw-clarity-*/
 image/ui-art-new/
 image/shop-art-new/
 image/ui-icons-new/
