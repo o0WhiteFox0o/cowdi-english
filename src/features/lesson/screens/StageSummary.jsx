@@ -59,6 +59,7 @@ export default function StageSummary({
   play,
   onNextLesson,
   onReplay,
+  onPracticeScreen = null,
   onOpenGrammar,
   onExit,
 }) {
@@ -145,28 +146,48 @@ export default function StageSummary({
         {/* Phần thưởng: Sữa theo sao + Gem + Đá */}
         {!sandbox && (
           <div className="d-flex justify-content-center align-items-center gap-2 flex-wrap mt-3">
-            <span className="badge bg-primary fs-6 px-3 py-2">🥛 +{summaryData.milk} Sữa</span>
-            {summaryData.gem > 0 && <span className="badge bg-info text-dark fs-6 px-3 py-2">💎 +{summaryData.gem} Gem</span>}
-            {summaryData.stone > 0 && <span className="badge bg-success fs-6 px-3 py-2">💠 +{summaryData.stone} Đá</span>}
+            <span className="badge bg-primary fs-6 px-3 py-2 d-inline-flex align-items-center gap-1"><Icon name="res_milk" size={16} /> +{summaryData.milk} Sữa</span>
+            {summaryData.gem > 0 && <span className="badge bg-info text-dark fs-6 px-3 py-2 d-inline-flex align-items-center gap-1"><Icon name="res_gem" size={16} /> +{summaryData.gem} Gem</span>}
+            {summaryData.stone > 0 && <span className="badge bg-success fs-6 px-3 py-2 d-inline-flex align-items-center gap-1"><Icon name="res_stone" size={16} /> +{summaryData.stone} Đá</span>}
           </div>
         )}
 
-        {/* Vòng kết quả các màn */}
-        <div className="ss-summary-circles mt-3" aria-label="Kết quả từng màn kỹ năng">
+        {/* Vòng kết quả 6 màn — chạm vào từng màn để luyện lại (§4 U4) */}
+        {onPracticeScreen && screens.length > 0 && (
+          <div className="small text-muted mt-3 mb-1">Chạm vào từng màn để luyện lại:</div>
+        )}
+        <div className={`ss-summary-circles ${onPracticeScreen ? 'mt-1' : 'mt-3'}`} aria-label="Kết quả từng màn kỹ năng">
           {screens.map((sc, i) => {
             const res = summaryData.results?.[i];
             const meta = SLOT_META[sc.slot] || SLOT_META.intro;
+            const lowScore = res && res.total > 0 && (res.firstTryCorrect / res.total) < 0.8;
             return (
-              <div key={`${sc.slot}-${i}`} className="ss-summary-circle-item">
+              <button
+                key={`${sc.slot}-${i}`}
+                type="button"
+                className="ss-summary-circle-item border-0 bg-transparent p-1"
+                style={{ cursor: onPracticeScreen ? 'pointer' : 'default' }}
+                disabled={!onPracticeScreen}
+                onClick={() => onPracticeScreen?.(i)}
+                title={onPracticeScreen ? `Luyện lại màn ${meta.label} (${res?.firstTryCorrect ?? 0}/${res?.total ?? 0})` : `${meta.label}: ${res?.firstTryCorrect ?? 0}/${res?.total ?? 0}`}
+              >
                 <div
                   className="ss-summary-circle"
-                  style={{ background: resultCircleColor(res) }}
-                  title={`${meta.label} (${sc.code}): ${res?.firstTryCorrect ?? 0}/${res?.total ?? 0}`}
+                  style={{
+                    background: resultCircleColor(res),
+                    outline: lowScore ? '2px solid #E67E22' : 'none',
+                    outlineOffset: 2,
+                  }}
                 >
                   <Icon name={meta.icon} size={15} />
                 </div>
-                <small className="text-muted" style={{ fontSize: '0.72rem' }}>{meta.label}</small>
-              </div>
+                <small className="text-muted d-block" style={{ fontSize: '0.72rem' }}>{meta.label}</small>
+                {res && res.total > 0 && (
+                  <small className="fw-bold d-block" style={{ fontSize: '0.68rem', color: lowScore ? '#D35400' : '#27AE60' }}>
+                    {res.firstTryCorrect}/{res.total}
+                  </small>
+                )}
+              </button>
             );
           })}
         </div>
@@ -224,7 +245,7 @@ export default function StageSummary({
       {/* 5. Điểm kỹ năng pet vừa cộng */}
       {totalSkillGains > 0 && (
         <div className="ff-card py-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
-          <span className="small fw-bold">🐾 Điểm kỹ năng Pet vừa cộng:</span>
+          <span className="small fw-bold d-inline-flex align-items-center gap-1"><Icon name="ui_paw" size={16} /> Điểm kỹ năng Pet vừa cộng:</span>
           <div className="d-flex gap-2 flex-wrap small">
             {Object.entries(skillGains).filter(([, v]) => v > 0).map(([sk, val]) => (
               <span key={sk} className="badge rounded-pill text-bg-light border">
@@ -275,7 +296,7 @@ export default function StageSummary({
           className="btn btn-warning ff-tap-btn px-3 d-inline-flex align-items-center gap-2"
           onClick={onReplay}
         >
-          <Icon name="refresh" size={16} /> Làm lại (xáo mới)
+          <Icon name="refresh" size={16} /> Học lại cả bài
         </button>
 
         {hasGrammar && (

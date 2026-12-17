@@ -190,6 +190,7 @@ export default function ScreenHost({
   const [introPetLine, setIntroPetLine] = useState('');
   const [introEnLine, setIntroEnLine] = useState('');
   const [summaryData, setSummaryData] = useState(null);
+  const [practiceIndex, setPracticeIndex] = useState(null);
   const [streakCount, setStreakCount] = useState(0);
   const [skillGains, setSkillGains] = useState({ listen: 0, read: 0, write: 0, speak: 0 });
   const usedIntroIdsRef = useRef([]);
@@ -428,11 +429,28 @@ export default function ScreenHost({
     reportScreenStat({
       code: normalized.code,
       outcome: 'done',
+      mode: practiceIndex !== null ? 'practice' : 'lesson',
       items: normalized.total,
       firstTryCorrect: normalized.firstTryCorrect,
       durationMs: normalized.durationMs,
       audioOff: normalized.audioOff,
     });
+
+    // §4 (U4): Chế độ luyện lại 1 màn — giữ nguyên Sữa/Gem/sao, đã cộng điểm kỹ năng Pet & Sổ tay từ, quay về Tổng kết
+    if (practiceIndex !== null) {
+      const doneIdx = practiceIndex;
+      setPracticeIndex(null);
+      setSummaryData((prev) => {
+        if (!prev) return prev;
+        const updatedResults = [...(prev.results || [])];
+        updatedResults[doneIdx] = normalized;
+        return { ...prev, results: updatedResults };
+      });
+      setPhase('summary');
+      showToast?.('Đã luyện lại màn xong! (+điểm kỹ năng Pet)', 'success');
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     const nextResults = [...(session.results || []), normalized];
     const nextIdx = session.currentIndex + 1;
@@ -546,7 +564,19 @@ export default function ScreenHost({
     if (!sandbox) saveLessonSession(userId, lesson?.id, fresh);
     setSession(fresh);
     setSummaryData(null);
+    setPracticeIndex(null);
     setPhase('stage_intro');
+  };
+
+  // §4 (U4): Luyện lại đúng 1 màn bất kỳ từ màn Tổng kết (bỏ lời dẫn truyện & màn chuyển tiếp)
+  const handlePracticeScreen = (slotIdx) => {
+    if (slotIdx < 0 || slotIdx >= screens.length) return;
+    setPracticeIndex(slotIdx);
+    setSession((prev) => ({ ...prev, currentIndex: slotIdx }));
+    setScreenRetryNonce((n) => n + 1);
+    setPaused(false);
+    setPhase('play');
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleConfirmExit = () => {
@@ -782,6 +812,7 @@ export default function ScreenHost({
               play={play}
               onNextLesson={() => pathNext?.lessonId && navigate(`/lessons/${pathNext.lessonId}`)}
               onReplay={handleReplay}
+              onPracticeScreen={handlePracticeScreen}
               onOpenGrammar={() => setGrammarOpen(true)}
               onExit={handleConfirmExit}
             />

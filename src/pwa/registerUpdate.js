@@ -87,20 +87,22 @@ export function initPwaUpdate() {
     scheduleUpdateReload();
   });
 
-  import('virtual:pwa-register')
-    .then(({ registerSW }) => {
-      registerSW({
-        immediate: true,
-        onRegisteredSW(_url, reg) {
-          swReg = reg || null;
-          if (swReg) {
-            swReg.update().catch(() => {});
-          }
-        },
-        onNeedRefresh() {
-          scheduleUpdateReload();
-        },
-      });
+  navigator.serviceWorker
+    .register('/sw.js', { scope: '/' })
+    .then((reg) => {
+      swReg = reg || null;
+      if (swReg) {
+        swReg.addEventListener('updatefound', () => {
+          const installing = swReg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', () => {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              scheduleUpdateReload();
+            }
+          });
+        });
+        swReg.update().catch(() => {});
+      }
     })
     .catch(() => {});
 
