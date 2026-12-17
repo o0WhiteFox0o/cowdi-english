@@ -46,7 +46,7 @@ export const DEFAULT_SEED_SCREENS = [
   ['T-04', 'on',      null],
   ['T-05', 'on',      null],
   ['T-06', 'on',      null],
-  ['T-07', 'on',      null],
+  ['T-07', 'off',     'Tắt Quiz cũ — dùng màn Đấu Boss mới F-06'],
   ['T-08', 'on',      null],
   ['F-01', 'on',      'Mở đại trà (17/12/2026)'],
   ['F-02', 'on',      'Mở đại trà (17/12/2026)'],
@@ -183,6 +183,13 @@ export async function ensureScreenSystemTables(pool, { force = false } = {}) {
     `UPDATE screen_config
      SET status = 'on', note = 'Mở đại trà (17/12/2026)', updated_at = NOW()
      WHERE code LIKE 'F-%' AND status = 'test' AND (note LIKE '%chỉ tài khoản thử%' OR note IS NULL)`,
+  ).catch(() => {});
+
+  // Tắt màn Quiz cũ T-07 để tất cả nhóm dùng màn Đấu Boss mới F-06
+  await pool.execute(
+    `UPDATE screen_config
+     SET status = 'off', note = 'Tắt Quiz cũ — dùng màn Đấu Boss mới F-06', updated_at = NOW()
+     WHERE code = 'T-07' AND status = 'on' AND updated_by IS NULL`,
   ).catch(() => {});
 
   for (const [groupId, level, weight] of DEFAULT_SEED_WEIGHTS) {

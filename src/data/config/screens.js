@@ -10,7 +10,7 @@ export const SCREEN_CONFIG = {
     'T-04': 'on',
     'T-05': 'on',
     'T-06': 'on',
-    'T-07': 'on',
+    'T-07': 'off',     // Tắt Quiz cũ — dùng màn Đấu Boss mới F-06 cho tất cả nhóm
     'T-08': 'on',
     'F-01': 'on',
     'F-02': 'on',

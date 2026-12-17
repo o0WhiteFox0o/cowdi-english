@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Icon from '../../../../components/Icon';
 import Emoji from '../../../../components/Emoji';
+import { resolveWordImage } from '../../../../utils/imageOverrides';
 import { speakWord, stopSpeaking } from '../../../../utils/speech';
 import { getWordId } from '../../../vocab/wordProgress';
 import ScreenActionModal from '../ScreenActionModal';
@@ -85,12 +86,33 @@ export default function T01Vocab({ lesson, rules, onEvent, onDone }) {
         <div className="progress-bar progress-bar-cowdi" style={{ width: `${pct}%` }} />
       </div>
 
-      {/* Thẻ từ đơn gọn — vừa khít 360×640, không tràn nút loa */}
-      <div className="ss-t01-card shadow-sm">
-        <div className="ss-t01-top">
-          <div className="ss-t01-word-wrap">
-            <Emoji e={current.illustration || lesson.icon || '📖'} size={34} />
-            <div style={{ minWidth: 0 }}>
+      {/* Thẻ từ đơn gọn — hiển thị ảnh thẻ minh họa lớn giống F-01 */}
+      {(() => {
+        const wordImgSrc = current.image || resolveWordImage(current.word);
+        return (
+          <div className="ss-t01-card shadow-sm">
+            {wordImgSrc && (
+              <div className="d-flex justify-content-center mb-2">
+                <img
+                  src={wordImgSrc}
+                  alt={current.word}
+                  width="136"
+                  height="136"
+                  loading="eager"
+                  style={{
+                    width: 136,
+                    height: 136,
+                    objectFit: 'contain',
+                    borderRadius: 16,
+                    background: '#FFFDF7',
+                  }}
+                />
+              </div>
+            )}
+            <div className="ss-t01-top">
+              <div className="ss-t01-word-wrap">
+                {!wordImgSrc && <Emoji e={current.illustration || lesson.icon || '📖'} size={34} />}
+                <div style={{ minWidth: 0 }}>
               <div className="d-flex align-items-center gap-1 flex-wrap">
                 <h5 className="ss-t01-word">{current.word}</h5>
                 {current.pos && (
@@ -148,8 +170,10 @@ export default function T01Vocab({ lesson, rules, onEvent, onDone }) {
               <Icon name="sound" size={14} />
             </button>
           </div>
-        )}
-      </div>
+            )}
+          </div>
+        );
+      })()}
 
       {/* Điều hướng Trước / Tiếp gọn 1 dòng */}
       <div className="ss-t01-nav">

@@ -120,14 +120,6 @@ export function mixLessonCore({
   const skipped = [];
 
   for (const slot of initialOrder) {
-    if (slot === 'boss' && group === 'exam') {
-      const t07 = registry.find((s) => s.code === 'T-07') || { code: 'T-07', level: 'focus', slot: 'boss' };
-      chosenBySlot.set(slot, t07);
-      candidatesBySlot.set(slot, [t07]);
-      log.push('boss: nhóm exam ép chọn T-07');
-      continue;
-    }
-
     const { eligible, reasons } = getEligible(registry, slot, lesson, statusMap, isTester, weightsForGroup);
     let pool = eligible;
     if (pool.length > 1 && lastMix?.[slot]) {
@@ -139,12 +131,18 @@ export function mixLessonCore({
     }
 
     if (pool.length === 0) {
+      const canBossF06 = slot === 'boss' && (statusMap?.['F-06'] ?? 'on') === 'on';
       const canFocusFallback =
         !isPictureLessonFn(lesson) &&
         (weightsForGroup?.focus ?? 0) > 0 &&
-        (slot === 'intro' || slot === 'boss');
-      if (canFocusFallback) {
-        const fallbackCode = slot === 'intro' ? 'T-01' : 'T-07';
+        slot === 'intro';
+      if (canBossF06) {
+        const fb = registry.find((s) => s.code === 'F-06') || { code: 'F-06', level: 'friendly', slot: 'boss' };
+        chosenBySlot.set(slot, fb);
+        candidatesBySlot.set(slot, [fb]);
+        log.push(`boss: fallback F-06 (${reasons.join('; ') || 'dùng màn Đấu Boss mới'})`);
+      } else if (canFocusFallback) {
+        const fallbackCode = 'T-01';
         const fb = registry.find((s) => s.code === fallbackCode) || { code: fallbackCode, level: 'focus', slot };
         chosenBySlot.set(slot, fb);
         candidatesBySlot.set(slot, [fb]);

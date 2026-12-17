@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Icon from '../../../../components/Icon';
 import Emoji from '../../../../components/Emoji';
+import { resolveWordImage } from '../../../../utils/imageOverrides';
 import ExamReading from '../../ExamReading';
 import { speakWord, stopSpeaking } from '../../../../utils/speech';
 import { getWordId } from '../../../vocab/wordProgress';
@@ -221,11 +222,23 @@ export default function T04Reading({ lesson, rules, onEvent, onDone, sandbox, pl
         </div>
       </div>
 
-      {/* Active word popup gốc */}
-      {activeWord && (
-        <div className="card shadow-sm border-warning mb-3">
-          <div className="card-body d-flex align-items-center gap-3 flex-wrap">
-            <div style={{ fontSize: '2rem' }} className="emoji-big"><Emoji e={activeWord.illustration || '📖'} size={36} /></div>
+      {/* Active word popup — hiển thị ảnh thẻ minh họa lớn */}
+      {activeWord && (() => {
+        const activeImg = activeWord.image || resolveWordImage(activeWord.word);
+        return (
+          <div className="card shadow-sm border-warning mb-3">
+            <div className="card-body d-flex align-items-center gap-3 flex-wrap">
+              {activeImg ? (
+                <img
+                  src={activeImg}
+                  alt={activeWord.word}
+                  width="76"
+                  height="76"
+                  style={{ width: 76, height: 76, objectFit: 'contain', borderRadius: 12, background: '#FFFDF7', flexShrink: 0 }}
+                />
+              ) : (
+                <div style={{ fontSize: '2rem' }} className="emoji-big"><Emoji e={activeWord.illustration || '📖'} size={36} /></div>
+              )}
             <div className="flex-grow-1">
               <div className="fw-bold fs-5">
                 {activeWord.word}{' '}
@@ -239,10 +252,11 @@ export default function T04Reading({ lesson, rules, onEvent, onDone, sandbox, pl
             <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => speakWord(activeWord.word, { rate: ttsRate }).catch(() => {})}>
               <Icon name="sound" size={14} />
             </button>
-            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => setActiveWord(null)}>✕</button>
+              <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => setActiveWord(null)}>✕</button>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {showTranslation && reading.translation && (
         <div className="alert alert-light border" style={{ whiteSpace: 'pre-line' }}>

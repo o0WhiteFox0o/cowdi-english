@@ -21,6 +21,43 @@ export const VI_TTS_ENABLED = false;
 let token = 0;                 // tăng mỗi lần speak/stop → hàng đợi cũ tự dừng
 let currentUtterance = null;   // giữ tham chiếu: Chrome có thể GC utterance và không bắn onend
 let currentAudio = null;       // HTML5 Audio đang phát file giọng chuẩn Cowdi (Chirp 3 HD)
+let sharedAudioEl = null;      // Phần tử Audio dùng chung (unlock 1 lần trên iOS Safari/PWA)
+let iosAudioUnlocked = false;
+
+function getSharedAudio() {
+  if (typeof Audio === 'undefined') return null;
+  if (!sharedAudioEl) {
+    sharedAudioEl = new Audio();
+    sharedAudioEl.preload = 'auto';
+    sharedAudioEl.playsInline = true;
+  }
+  return sharedAudioEl;
+}
+
+// iOS Safari / PWA yêu cầu mở khóa HTMLAudioElement ngay trong cử chỉ chạm đầu tiên của người dùng
+if (typeof window !== 'undefined' && typeof Audio !== 'undefined') {
+  const unlockOnce = () => {
+    if (iosAudioUnlocked) return;
+    iosAudioUnlocked = true;
+    try {
+      const a = getSharedAudio();
+      if (a && a.paused && !a.src) {
+        // Silent 1-frame WAV (44 bytes) để mở khóa autoplay cho toàn phiên iOS PWA
+        a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { try { a.pause(); a.currentTime = 0; } catch {} }).catch(() => {});
+        }
+      }
+    } catch { /* bỏ qua */ }
+    window.removeEventListener('touchstart', unlockOnce, true);
+    window.removeEventListener('pointerdown', unlockOnce, true);
+    window.removeEventListener('click', unlockOnce, true);
+  };
+  window.addEventListener('touchstart', unlockOnce, { capture: true, passive: true });
+  window.addEventListener('pointerdown', unlockOnce, { capture: true, passive: true });
+  window.addEventListener('click', unlockOnce, { capture: true, passive: true });
+}
 
 export function resolveAudioFileUrl(cleanText) {
   if (!cleanText) return null;
@@ -43,45 +80,48 @@ function stopAudioFile() {
 }
 
 function playAudioFile(url, { rate = 0.85, slow = false, onStart, onEnd, eagerStart = false, myToken }) {
-  if (typeof Audio === 'undefined') return Promise.resolve(false);
+  const a = getSharedAudio();
+  if (!a) return Promise.resolve('error');
   return new Promise((resolve) => {
     let settled = false;
-    const finish = (ok) => {
+    const finish = (status) => {
       if (settled) return;
       settled = true;
-      if (ok) onEnd?.();
-      resolve(ok);
+      if (status === 'played' || status === 'blocked') onEnd?.();
+      resolve(status);
     };
     try {
       stopAudioFile();
-      const a = new Audio(url);
-      a.preload = 'auto';
+      a.src = url;
+      a.load();
       // File MP3 đã render sẵn ở tốc độ 0.94 → bình thường phát 1.0x, chế độ chậm phát 0.78x
       a.playbackRate = slow ? 0.78 : Math.min(1.25, Math.max(0.7, Number(rate) ? Number(rate) / 0.88 : 1.0));
       currentAudio = a;
       a.onended = () => {
         if (currentAudio === a) currentAudio = null;
-        finish(true);
+        finish('played');
       };
       a.onerror = () => {
         if (currentAudio === a) currentAudio = null;
-        finish(false);
+        finish('error');
       };
       if (eagerStart) onStart?.();
       const p = a.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
-          if (myToken !== token) { stopAudioFile(); finish(true); return; }
+          if (myToken !== token) { stopAudioFile(); finish('played'); return; }
           if (!eagerStart) onStart?.();
-        }).catch(() => {
+        }).catch((err) => {
           if (currentAudio === a) currentAudio = null;
-          finish(false);
+          // Nếu bị iOS chặn autoplay (NotAllowedError) → KHÔNG rơi về giọng máy speechSynthesis!
+          const isBlocked = err?.name === 'NotAllowedError' || err?.name === 'AbortError';
+          finish(isBlocked ? 'blocked' : 'error');
         });
       } else if (!eagerStart) {
         onStart?.();
       }
     } catch {
-      finish(false);
+      finish('error');
     }
   });
 }
@@ -384,7 +424,7 @@ export async function speak(text, opts = {}) {
       if (ttsSupported()) {
         try { synth().cancel(); } catch { /* bỏ qua */ }
       }
-      const played = await playAudioFile(audioUrl, {
+      const status = await playAudioFile(audioUrl, {
         rate,
         slow: Boolean(opts.slow),
         onStart,
@@ -392,11 +432,11 @@ export async function speak(text, opts = {}) {
         eagerStart,
         myToken,
       });
-      if (played) {
+      if (status === 'played') {
         reportTtsVoiceOnce('en-US-Chirp3-HD-Leda', 'en-US');
         return 'file';
       }
-      if (myToken !== token) return 'none';
+      if (status === 'blocked' || myToken !== token) return 'none';
     }
 
     let enVoice = pickEnglishVoice();
