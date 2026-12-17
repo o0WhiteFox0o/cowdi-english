@@ -72,9 +72,9 @@ export default function RouteHeader({
             <span className="ss-skill-chip" style={{ background: curMeta.color }}>
               {curMeta.label.toUpperCase()}
             </span>
-            <span className="ss-screen-name">
-              {currentTitle || currentScreenMeta?.name || curMeta.label} · Màn {currentIndex + 1}/{screens.length}
-              {landmark ? ` · 📍 ${landmark}` : (lesson?.title ? ` · ${lesson.title}` : '')}
+            <span className="ss-screen-name d-inline-flex align-items-center gap-1">
+              <span>{currentTitle || currentScreenMeta?.name || curMeta.label} · Màn {currentIndex + 1}/{screens.length}</span>
+              {landmark ? <><span>·</span> <Icon name="pin" size={13} /> <span>{landmark}</span></> : (lesson?.title ? <span>· {lesson.title}</span> : null)}
             </span>
           </div>
 

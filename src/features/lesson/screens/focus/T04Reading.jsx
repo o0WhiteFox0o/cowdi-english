@@ -4,6 +4,7 @@ import Emoji from '../../../../components/Emoji';
 import { resolveWordImage } from '../../../../utils/imageOverrides';
 import ExamReading from '../../ExamReading';
 import { speakWord, stopSpeaking } from '../../../../utils/speech';
+import { playReadingAudio, resolveReadingAudioUrl } from '../../../../audio/speak';
 import { getWordId } from '../../../vocab/wordProgress';
 import ScreenActionModal from '../ScreenActionModal';
 
@@ -17,6 +18,35 @@ export default function T04Reading({ lesson, rules, onEvent, onDone, sandbox, pl
   const ttsRate = rules?.ttsRate ?? 0.85;
 
   const [showTranslation, setShowTranslation] = useState(false);
+  const [readingPlaying, setReadingPlaying] = useState(null); // null | 'normal' | 'slow'
+
+  const handlePlayPassage = async (slowMode = false) => {
+    const modeKey = slowMode ? 'slow' : 'normal';
+    if (readingPlaying === modeKey) {
+      stopSpeaking();
+      setReadingPlaying(null);
+      return;
+    }
+    stopSpeaking();
+    setReadingPlaying(modeKey);
+    if (lesson?.id && resolveReadingAudioUrl(lesson.id, { slow: slowMode })) {
+      await playReadingAudio(lesson.id, {
+        slow: slowMode,
+        onEnd: () => setReadingPlaying((cur) => (cur === modeKey ? null : cur)),
+      });
+      return;
+    }
+    // Dự phòng nếu bài chưa có file đọc riêng: đọc từng câu có nghỉ 500ms, bỏ tên người nói "Minh:"
+    const lines = String(reading?.passage || '')
+      .split(/\n+/)
+      .map((l) => l.replace(/^[A-Z][a-zA-Z\s]{0,18}:\s*/, '').trim())
+      .filter(Boolean);
+    for (const line of lines) {
+      await speakWord(line, { rate: slowMode ? 0.6 : ttsRate, slow: slowMode }).catch(() => {});
+      await new Promise((r) => setTimeout(r, 450));
+    }
+    setReadingPlaying((cur) => (cur === modeKey ? null : cur));
+  };
   const [activeWord, setActiveWord] = useState(null);
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -189,11 +219,11 @@ export default function T04Reading({ lesson, rules, onEvent, onDone, sandbox, pl
 
       {/* Toolbar gốc */}
       <div className="d-flex gap-2 mb-3 flex-wrap">
-        <button type="button" className="btn btn-sm btn-cowdi-primary" onClick={() => speakWord(reading.passage, { rate: ttsRate }).catch(() => {})}>
-          <Icon name="sound" size={14} /> Nghe toàn bộ
+        <button type="button" className="btn btn-sm btn-cowdi-primary d-inline-flex align-items-center gap-1" onClick={() => handlePlayPassage(false)}>
+          <Icon name={readingPlaying === 'normal' ? 'stop' : 'sound'} size={14} /> {readingPlaying === 'normal' ? 'Dừng' : 'Nghe toàn bộ'}
         </button>
-        <button type="button" className="btn btn-sm btn-outline-cowdi" onClick={() => speakWord(reading.passage, { rate: 0.55 }).catch(() => {})}>
-          <Icon name="snail" size={14} /> Nghe chậm
+        <button type="button" className="btn btn-sm btn-outline-cowdi d-inline-flex align-items-center gap-1" onClick={() => handlePlayPassage(true)}>
+          <Icon name={readingPlaying === 'slow' ? 'stop' : 'snail'} size={14} /> {readingPlaying === 'slow' ? 'Dừng' : 'Nghe chậm'}
         </button>
         {reading.translation && (
           <button

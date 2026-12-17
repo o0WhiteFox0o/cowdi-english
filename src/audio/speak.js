@@ -10,7 +10,9 @@ import { wordAudioKey, sentenceAudioKey } from '../../shared/audio-key.js';
 import { AUDIO_MANIFEST as audioManifest } from '../../shared/audio-manifest.js';
 
 const WORD_AUDIO_SET = new Set(audioManifest?.words || []);
+const WORD_SLOW_AUDIO_SET = new Set(audioManifest?.wordsSlow || []);
 const SENT_AUDIO_SET = new Set(audioManifest?.sentences || []);
+const READING_AUDIO_SET = new Set(audioManifest?.readings || []);
 
 const LANG_BCP = { en: 'en-US', vi: 'vi-VN' };
 const VN_RE = /[ăâđêôơưĂÂĐÊÔƠƯáàảãạÁÀẢÃẠắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/;
@@ -59,13 +61,45 @@ if (typeof window !== 'undefined' && typeof Audio !== 'undefined') {
   window.addEventListener('click', unlockOnce, { capture: true, passive: true });
 }
 
-export function resolveAudioFileUrl(cleanText) {
+export function resolveAudioFileUrl(cleanText, { slow = false } = {}) {
   if (!cleanText) return null;
   const wk = wordAudioKey(cleanText);
-  if (wk && WORD_AUDIO_SET.has(wk)) return `/audio/words/${wk}.mp3`;
+  if (wk) {
+    if (slow && WORD_SLOW_AUDIO_SET.has(wk)) return { url: `/audio/words-slow/${wk}.mp3`, nativeSlow: true };
+    if (WORD_AUDIO_SET.has(wk)) return { url: `/audio/words/${wk}.mp3`, nativeSlow: false };
+  }
   const sk = sentenceAudioKey(cleanText);
-  if (sk && SENT_AUDIO_SET.has(sk)) return `/audio/sentences/${sk}.mp3`;
+  if (sk && SENT_AUDIO_SET.has(sk)) return { url: `/audio/sentences/${sk}.mp3`, nativeSlow: false };
   return null;
+}
+
+export function resolveReadingAudioUrl(lessonId, { slow = false } = {}) {
+  if (!lessonId || !READING_AUDIO_SET.has(lessonId)) return null;
+  return slow ? `/audio/readings/${lessonId}@slow.mp3` : `/audio/readings/${lessonId}.mp3`;
+}
+
+export async function playReadingAudio(lessonId, { slow = false, onStart, onEnd } = {}) {
+  const url = resolveReadingAudioUrl(lessonId, { slow });
+  if (!url) return false;
+  token += 1;
+  const myToken = token;
+  if (ttsSupported()) {
+    try { synth().cancel(); } catch { /* bỏ qua */ }
+  }
+  const status = await playAudioFile(url, {
+    rate: 1.0,
+    slow: false,
+    nativeSlow: true,
+    onStart,
+    onEnd,
+    eagerStart: true,
+    myToken,
+  });
+  if (status === 'played') {
+    reportTtsVoiceOnce('en-US-Studio-O', 'en-US');
+    return true;
+  }
+  return status === 'blocked';
 }
 
 function stopAudioFile() {
@@ -79,7 +113,7 @@ function stopAudioFile() {
   currentAudio = null;
 }
 
-function playAudioFile(url, { rate = 0.85, slow = false, onStart, onEnd, eagerStart = false, myToken }) {
+function playAudioFile(url, { rate = 0.85, slow = false, nativeSlow = false, onStart, onEnd, eagerStart = false, myToken }) {
   const a = getSharedAudio();
   if (!a) return Promise.resolve('error');
   return new Promise((resolve) => {
@@ -94,8 +128,10 @@ function playAudioFile(url, { rate = 0.85, slow = false, onStart, onEnd, eagerSt
       stopAudioFile();
       a.src = url;
       a.load();
-      // File MP3 đã render sẵn ở tốc độ 0.94 → bình thường phát 1.0x, chế độ chậm phát 0.78x
-      a.playbackRate = slow ? 0.78 : Math.min(1.25, Math.max(0.7, Number(rate) ? Number(rate) / 0.88 : 1.0));
+      // Khóa playbackRate = 1.0 trên file đã render sẵn để tránh rè/méo tiếng của time-stretcher trên iOS Safari!
+      // Chỉ giảm nhẹ 0.84x cho câu chưa có bản slow gốc khi người dùng chủ động bấm nút chậm.
+      const wantSlow = slow || Number(rate) < 0.72;
+      a.playbackRate = (!nativeSlow && wantSlow) ? 0.84 : 1.0;
       currentAudio = a;
       a.onended = () => {
         if (currentAudio === a) currentAudio = null;
@@ -416,24 +452,26 @@ export async function speak(text, opts = {}) {
 
   const isEn = normLang(bcp).startsWith('en');
   if (isEn) {
-    // Ưu tiên phát file MP3 giọng chuẩn Cowdi (Chirp 3: HD) — 100% giống nhau trên mọi máy!
-    const audioUrl = resolveAudioFileUrl(clean);
-    if (audioUrl) {
+    // Ưu tiên phát file MP3 giọng chuẩn Cowdi (Studio / Chirp 3 HD) — 100% giống nhau trên mọi máy!
+    const wantSlow = Boolean(opts.slow) || Number(rate) < 0.72;
+    const resolvedAudio = resolveAudioFileUrl(clean, { slow: wantSlow });
+    if (resolvedAudio) {
       token += 1;
       const myToken = token;
       if (ttsSupported()) {
         try { synth().cancel(); } catch { /* bỏ qua */ }
       }
-      const status = await playAudioFile(audioUrl, {
+      const status = await playAudioFile(resolvedAudio.url, {
         rate,
-        slow: Boolean(opts.slow),
+        slow: wantSlow,
+        nativeSlow: resolvedAudio.nativeSlow,
         onStart,
         onEnd,
         eagerStart,
         myToken,
       });
       if (status === 'played') {
-        reportTtsVoiceOnce('en-US-Chirp3-HD-Leda', 'en-US');
+        reportTtsVoiceOnce(audioManifest?.voice || 'en-US-Studio-O', 'en-US');
         return 'file';
       }
       if (status === 'blocked' || myToken !== token) return 'none';

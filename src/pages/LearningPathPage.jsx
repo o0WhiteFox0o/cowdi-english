@@ -615,7 +615,7 @@ export default function LearningPathPage() {
             isLastUnit ? (
               <>Bạn đã hoàn thành lộ trình! <Icon name="party" size={20} /></>
             ) : testIsTestOut && !allUnitLessonsDone ? (
-              <>Đã mở unit tiếp theo. Học xong các bài trong unit này để nhận 💎!</>
+              <>Đã mở unit tiếp theo. Học xong các bài trong unit này để nhận <Icon name="res_gem" size={16} />!</>
             ) : (
               <>Đạt! Unit tiếp theo đã mở! <Icon name="party" size={20} /></>
             )
@@ -963,17 +963,17 @@ export default function LearningPathPage() {
                   const willGiveGem = !isDone && (newLessonCount % 2 === 0);
                   const willGiveStone = !isDone && (newLessonCount % 10 === 0);
                   const estMilk = lesson ? estimateLessonMilk(lesson, { isRepeat: isDone, prevStarsPaid: Number(userData.lessonStarPaid?.[node.lessonId] || 0) }) : 0;
-                  const rewardHint = isDone ? `🥛 ~+${estMilk} (ôn lại 1/3)` : `🥛 ~+${estMilk} Sữa`;
+                  const rewardLabel = isDone ? `~+${estMilk} (ôn lại 1/3)` : `~+${estMilk} Sữa`;
 
                   const inner = (
                     <>
                       {isCur && (
-                        <span className="path-node-tip">
+                        <span className="path-node-tip d-inline-flex align-items-center gap-1">
                           {node.type === 'lesson' ? (
                             <>
-                              BẮT ĐẦU · {rewardHint}
-                              {willGiveGem && ' +💎'}
-                              {willGiveStone && ' +💠'}
+                              BẮT ĐẦU · <Icon name="res_milk" size={15} /> {rewardLabel}
+                              {willGiveGem && <> + <Icon name="res_gem" size={15} /></>}
+                              {willGiveStone && <> + <Icon name="res_stone" size={15} /></>}
                             </>
                           ) : 'KIỂM TRA'}
                         </span>
@@ -1102,8 +1102,8 @@ export default function LearningPathPage() {
             <Link to={`/lessons/${currentNode.lessonId}`} className="btn btn-cowdi-primary d-inline-flex align-items-center gap-2">
               <Icon name="play" size={20} />
               <span>Học tiếp: {lessonMap[currentNode.lessonId]?.title}</span>
-              <span className="badge bg-warning text-dark ms-1">
-                🥛 ~+{estimateLessonMilk(lessonMap[currentNode.lessonId], {
+              <span className="badge bg-warning text-dark ms-1 d-inline-flex align-items-center gap-1">
+                <Icon name="res_milk" size={14} /> ~+{estimateLessonMilk(lessonMap[currentNode.lessonId], {
                   isRepeat: Boolean(userData.completedLessons?.includes(currentNode.lessonId)),
                   prevStarsPaid: Number(userData.lessonStarPaid?.[currentNode.lessonId] || 0),
                 })}
