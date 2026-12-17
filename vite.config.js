@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   base: '/', // Đổi từ '/cowdi/' thành '/'
+  define: {
+    __BUILD_ID__: JSON.stringify('dev'),
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,

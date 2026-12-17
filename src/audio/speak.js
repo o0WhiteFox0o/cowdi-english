@@ -10,6 +10,9 @@ import { voiceText } from '../../shared/voice-text.js';
 const LANG_BCP = { en: 'en-US', vi: 'vi-VN' };
 const VN_RE = /[ăâđêôơưĂÂĐÊÔƠƯáàảãạÁÀẢÃẠắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/;
 
+// §2.2 (GEMINI-MULTI-DEVICE v1.1): Tắt đọc tiếng Việt bằng giọng máy (tránh giọng chị miền Bắc trên iPhone)
+export const VI_TTS_ENABLED = false;
+
 let token = 0;                 // tăng mỗi lần speak/stop → hàng đợi cũ tự dừng
 let currentUtterance = null;   // giữ tham chiếu: Chrome có thể GC utterance và không bắn onend
 
@@ -144,14 +147,52 @@ export function onVoicesChanged(cb) {
 }
 
 /**
+ * Chờ danh sách giọng của trình duyệt nạp xong (đặc biệt trên iOS Safari, §2.2).
+ * Trả mảng voices hiện có (hoặc [] nếu hết timeoutMs).
+ */
+export function waitForVoices(timeoutMs = 1500) {
+  if (!ttsSupported()) return Promise.resolve([]);
+  const existing = getVoices();
+  if (existing.length > 0) return Promise.resolve(existing);
+  return new Promise((resolve) => {
+    let settled = false;
+    let unsub = () => {};
+    let timer = null;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      unsub();
+      resolve(getVoices());
+    };
+    unsub = onVoicesChanged(() => {
+      if (getVoices().length > 0) done();
+    });
+    timer = setTimeout(done, Math.max(50, Number(timeoutMs) || 1500));
+  });
+}
+
+// §5.5: Xả hàng đợi speechSynthesis hay bị treo sau khi app ra nền trên iPhone
+if (typeof document !== 'undefined' && ttsSupported()) {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      stopSpeaking();
+    } else if (document.visibilityState === 'visible') {
+      try { synth().cancel(); } catch { /* bỏ qua */ }
+    }
+  });
+}
+
+/**
  * Máy có đọc được không (Addendum §3.4).
- * - 'vi': có giọng vi-VN.
- * - 'en': có speechSynthesis (giữ đúng kiểm tra cũ `'speechSynthesis' in window`).
- *   A2b: thêm "hoặc (cờ voice_files bật và scope có chỉ mục)".
+ * - 'vi': false khi VI_TTS_ENABLED === false (§2.2).
+ * - 'en': có speechSynthesis (hoặc file audio khi Lớp 2 bật).
  */
 // eslint-disable-next-line no-unused-vars
 export function canSpeak(lang = 'en', scope) {
-  if (String(lang).toLowerCase().startsWith('vi')) return hasVoice('vi');
+  if (String(lang).toLowerCase().startsWith('vi')) {
+    return VI_TTS_ENABLED && hasVoice('vi');
+  }
   if (!ttsSupported()) return false;
   return pickEnglishVoice() !== null;   // chưa nạp danh sách → coi là đọc được
 }
@@ -200,26 +241,42 @@ export function stopSpeaking() {
  * @param {number}   [opts.timeoutMs]
  * @returns {Promise<'file'|'tts'|'none'>}  reject khi trình duyệt chặn / lỗi phát (trừ canceled/interrupted)
  */
-export function speak(text, opts = {}) {
+export async function speak(text, opts = {}) {
   const {
     lang = 'en', rate = 0.85, onStart, onEnd,
     eagerStart = false, watchdog = false, timeoutMs,
   } = opts;
 
-  if (!ttsSupported()) return Promise.reject(new Error('speechSynthesis-unavailable'));
+  if (!ttsSupported()) throw new Error('speechSynthesis-unavailable');
   const clean = voiceText(text);
   if (!clean) {
     onEnd?.();
-    return Promise.resolve('none');
+    return 'none';
   }
   if (lang === 'auto') return speakAuto(clean, { rate, onStart, onEnd, eagerStart });
 
   const bcp = LANG_BCP[lang] || lang;
-  // Máy không có giọng tiếng Việt → không đọc (F2), thay vì giọng Tây đọc tiếng Việt
-  const noVoice = normLang(bcp).startsWith('en') ? pickEnglishVoice() === null : pickVoice(bcp) === null;
-  if (noVoice) {
+  const isVi = normLang(bcp).startsWith('vi');
+  if (isVi && !VI_TTS_ENABLED) {
     onEnd?.();
-    return Promise.resolve('none');
+    return 'none';
+  }
+
+  const isEn = normLang(bcp).startsWith('en');
+  if (isEn) {
+    let enVoice = pickEnglishVoice();
+    if (enVoice === undefined) {
+      await waitForVoices(1500);
+      enVoice = pickEnglishVoice();
+    }
+    // Hết 1.5s vẫn chưa có giọng tiếng Anh hợp lệ → KHÔNG đọc để tránh rơi về giọng Việt mặc định của iOS (§2.2)
+    if (!enVoice) {
+      onEnd?.();
+      return 'none';
+    }
+  } else if (pickVoice(bcp) === null) {
+    onEnd?.();
+    return 'none';
   }
   token += 1;
 
@@ -282,10 +339,22 @@ export function speak(text, opts = {}) {
   });
 }
 
-function speakAuto(clean, { rate, onStart, onEnd, eagerStart }) {
+async function speakAuto(clean, { rate, onStart, onEnd, eagerStart }) {
   token += 1;
   const my = token;
-  const queue = splitByLanguage(clean);
+  const rawQueue = splitByLanguage(clean);
+  const queue = VI_TTS_ENABLED ? rawQueue : rawQueue.filter((s) => !normLang(s.lang).startsWith('vi'));
+  if (!queue.length) {
+    onEnd?.();
+    return 'none';
+  }
+  if (pickEnglishVoice() === undefined) {
+    await waitForVoices(1500);
+    if (my !== token || !pickEnglishVoice()) {
+      onEnd?.();
+      return 'none';
+    }
+  }
   return new Promise((resolve) => {
     let ended = false;
     let startedOnce = false;

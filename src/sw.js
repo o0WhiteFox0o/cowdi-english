@@ -15,6 +15,7 @@ import { registerRoute, NavigationRoute } from 'workbox-routing';
 import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategies';
 import { ExpirationPlugin } from 'workbox-expiration';
 import { BackgroundSyncPlugin } from 'workbox-background-sync';
+import { RangeRequestsPlugin } from 'workbox-range-requests';
 
 const sw = /** @type {ServiceWorkerGlobalScope} */ (self);
 
@@ -23,14 +24,19 @@ sw.skipWaiting();
 clientsClaim();
 
 // ── 1. Precache (injected by vite-plugin-pwa) ────────────────────────────────
-// IMPORTANT: must reference `self.__WB_MANIFEST` literally for Workbox to inject
-precacheAndRoute(self.__WB_MANIFEST || []);
+// IMPORTANT: must reference `self.__WB_MANIFEST` literally for Workbox to inject.
+// directoryIndex: null + cleanURLs: false để `/` luôn đi qua NavigationRoute (NetworkFirst),
+// không bao giờ trả index.html cũ từ precache khi mở PWA từ màn hình chính iPhone (§1.2a2).
+precacheAndRoute(self.__WB_MANIFEST || [], {
+  directoryIndex: null,
+  cleanURLs: false,
+});
 cleanupOutdatedCaches();
 
 // ── 2. SPA navigation fallback ───────────────────────────────────────────────
 const navNetworkFirst = new NetworkFirst({
   cacheName: 'cowdi-pages',
-  networkTimeoutSeconds: 4,
+  networkTimeoutSeconds: 3,
 });
 
 registerRoute(
@@ -49,7 +55,7 @@ registerRoute(
       );
     },
     {
-      denylist: [/^\/api\//, /^\/voice-check/, /^\/auth\//, /^\/health/, /\/sw\.js$/, /\/manifest\.webmanifest$/],
+      denylist: [/^\/api\//, /^\/voice-check/, /^\/reset/, /^\/version\.json$/, /^\/auth\//, /^\/health/, /\/sw\.js$/, /\/manifest\.webmanifest$/],
     }
   )
 );
@@ -106,15 +112,39 @@ registerRoute(
   })
 );
 
-// Pet/Icon images — cache lazily
+// Toàn bộ ảnh tĩnh (/image/**, /assets/images/**, /cards/**) — cache runtime để giữ precache < 8 MB (§1.2c)
 registerRoute(
   ({ url, request }) =>
     request.destination === 'image' &&
     url.origin === self.location.origin &&
-    /\/assets\/images\/(pets|Icons|events)\//.test(url.pathname),
+    /^\/(image|assets\/images|cards)\//.test(url.pathname),
   new CacheFirst({
     cacheName: 'cowdi-images',
-    plugins: [new ExpirationPlugin({ maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 })],
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 600,
+        maxAgeSeconds: 60 * 60 * 24 * 30,
+        purgeOnQuotaError: true,
+      }),
+    ],
+  })
+);
+
+// Âm thanh phát âm (/audio/**) — CacheFirst + RangeRequestsPlugin cho iOS Safari (§2.3)
+registerRoute(
+  ({ url }) =>
+    url.origin === self.location.origin &&
+    url.pathname.startsWith('/audio/'),
+  new CacheFirst({
+    cacheName: 'cowdi-audio',
+    plugins: [
+      new RangeRequestsPlugin(),
+      new ExpirationPlugin({
+        maxEntries: 800,
+        maxAgeSeconds: 60 * 60 * 24 * 90,
+        purgeOnQuotaError: true,
+      }),
+    ],
   })
 );
 

@@ -20,6 +20,7 @@ import { createRng, hashString } from './seededRandom';
 import { mixLesson, computeMiddleOrder } from './mixer';
 import { pictureToScreenLesson, isPictureLesson } from './pictureAdapter';
 import { getScreen } from './registry';
+import { setActiveLessonReloadLock, flushPendingPwaReload } from '../../../pwa/registerUpdate';
 import { listenItems, speakItems, writeItems, bossItems } from './items';
 import { useScreenEvents } from './screenEvents';
 import { pickGuestWords } from './guestWords';
@@ -168,7 +169,8 @@ export default function ScreenHost({
     const mix = mixLesson({
       lesson,
       group,
-      lastMix: sandbox ? {} : (userData?.lastMix || {}),
+      // §3.2: bỏ lastMix (phụ thuộc từng máy) khỏi đầu vào trộn để iPhone & Android ra cùng 6 màn
+      lastMix: {},
       config,
       isTester,
       seed,
@@ -215,9 +217,13 @@ export default function ScreenHost({
   }, [sandbox, isLoggedIn, session.seed, session.currentIndex, authFetch, group]);
 
   useEffect(() => {
+    setActiveLessonReloadLock(phase === 'play');
     if (phase === 'play') {
       screenStartedAtRef.current = Date.now();
+    } else {
+      flushPendingPwaReload();
     }
+    return () => setActiveLessonReloadLock(false);
   }, [phase, session.currentIndex, session.seed]);
 
   useEffect(() => {
@@ -526,11 +532,12 @@ export default function ScreenHost({
       clearLessonSession(userId, lesson?.id);
       if (userId !== 'local') clearLessonSession('local', lesson?.id);
     }
-    const nextSeed = hashString(`${userId}:${lesson?.id}:${attemptCount + 2}:${Date.now()}`);
+    // §3.2: seed cố định theo lượt học (bỏ Date.now() và lastMix để 2 máy ra cùng bộ màn)
+    const nextSeed = hashString(`${userId}:${lesson?.id}:${attemptCount + 2}`);
     const mix = mixLesson({
       lesson,
       group,
-      lastMix: sandbox ? {} : (userData?.lastMix || {}),
+      lastMix: {},
       config,
       isTester,
       seed: nextSeed,

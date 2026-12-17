@@ -11,8 +11,23 @@ function getAudioCtx() {
   if (!_ctx || _ctx.state === 'closed') {
     _ctx = new (window.AudioContext || window.webkitAudioContext)();
   }
-  if (_ctx.state === 'suspended') _ctx.resume();
+  // §5.4: iOS Safari đặt AudioContext sang 'interrupted' khi ra nền / có cuộc gọi → resume khi !== 'running'
+  if (_ctx.state !== 'running') {
+    _ctx.resume().catch(() => {});
+  }
   return _ctx;
+}
+
+if (typeof document !== 'undefined') {
+  const resumeIfAlive = () => {
+    if (_ctx && _ctx.state !== 'closed' && _ctx.state !== 'running') {
+      _ctx.resume().catch(() => {});
+    }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') resumeIfAlive();
+  });
+  document.addEventListener('pointerdown', resumeIfAlive, { passive: true });
 }
 
 /* ── Helpers ── */

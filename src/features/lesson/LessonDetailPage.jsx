@@ -534,8 +534,8 @@ export default function LessonDetailPage() {
     // PR-A2a: logic đọc (làm sạch, tách đoạn Anh/Việt) chuyển vào src/audio/speak.js — không đổi hành vi.
     if (!canSpeak('en') || !text || !voiceText(text)) return Promise.resolve();
     return speakQuiet(text, {
-      // Không chỉ định lang → tự tách đoạn tiếng Anh ↔ tiếng Việt
-      lang: opts.lang || 'auto',
+      // §2.2: mặc định 'en' để không vô tình đọc câu hỏi tiếng Việt bằng giọng máy trên iPhone
+      lang: opts.lang || 'en',
       rate,
       eagerStart: true,
       onStart: () => {

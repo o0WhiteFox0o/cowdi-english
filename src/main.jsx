@@ -13,6 +13,12 @@ import './styles/pet.css';
 import './styles/book.css';
 import './styles/path.css';
 import './styles/dex.css';
+import { initPwaUpdate } from './pwa/registerUpdate';
+import { waitForVoices } from './audio/speak';
+
+// Kích hoạt cập nhật PWA êm ái + nạp sẵn danh sách giọng trên iOS (§1.2b, §2.2)
+initPwaUpdate();
+waitForVoices(1500).catch(() => {});
 
 // ── Fix: Nginx có thể thêm # vào URL callback ──────────────────────────────
 // Chuyển /#/auth-callback?token=... thành /auth-callback?token=...

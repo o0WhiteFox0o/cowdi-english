@@ -1032,7 +1032,7 @@ export default function AccountPage() {
               onClick={() => setFfLogoTaps((n) => n + 1)}
               aria-label="Phiên bản ứng dụng Cowdi"
             >
-              🐮 Cowdi English v2.1
+              🐮 Cowdi English v2.1 · Bản {typeof __BUILD_ID__ !== 'undefined' ? __BUILD_ID__ : 'dev'}
             </button>
             {ffLogoTaps >= 5 && (
               <div className="acc-settings-card text-start mt-2">

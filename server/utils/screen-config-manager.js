@@ -48,17 +48,17 @@ export const DEFAULT_SEED_SCREENS = [
   ['T-06', 'on',      null],
   ['T-07', 'on',      null],
   ['T-08', 'on',      null],
-  ['F-01', 'test',    'Đợt 3 · chỉ tài khoản thử'],
-  ['F-02', 'test',    'Đợt 4a · chỉ tài khoản thử'],
-  ['F-03', 'test',    'Đợt 3 · chỉ tài khoản thử'],
-  ['F-04', 'test',    'Đợt 4a · chỉ tài khoản thử'],
-  ['F-05', 'test',    'Đợt 4a · chỉ tài khoản thử'],
-  ['F-06', 'test',    'Đợt 3 · chỉ tài khoản thử'],
-  ['F-07', 'test',    'Đợt 4b · chỉ tài khoản thử'],
-  ['F-08', 'test',    'Đợt 3 · chỉ tài khoản thử'],
-  ['F-09', 'test',    'Đợt 3 · chỉ tài khoản thử'],
-  ['F-10', 'test',    'Đợt 4b · chỉ tài khoản thử'],
-  ['F-11', 'test',    'Đợt 4b · chỉ tài khoản thử'],
+  ['F-01', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-02', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-03', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-04', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-05', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-06', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-07', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-08', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-09', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-10', 'on',      'Mở đại trà (17/12/2026)'],
+  ['F-11', 'on',      'Mở đại trà (17/12/2026)'],
 ];
 
 export const DEFAULT_SEED_WEIGHTS = [
@@ -177,6 +177,13 @@ export async function ensureScreenSystemTables(pool, { force = false } = {}) {
       [code, status, note],
     );
   }
+
+  // Nâng các màn F-01..F-11 đang ở seed 'test' cũ lên 'on' (mở đại trà) — không đụng màn admin đã tắt 'off'
+  await pool.execute(
+    `UPDATE screen_config
+     SET status = 'on', note = 'Mở đại trà (17/12/2026)', updated_at = NOW()
+     WHERE code LIKE 'F-%' AND status = 'test' AND (note LIKE '%chỉ tài khoản thử%' OR note IS NULL)`,
+  ).catch(() => {});
 
   for (const [groupId, level, weight] of DEFAULT_SEED_WEIGHTS) {
     await pool.execute(

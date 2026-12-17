@@ -3,6 +3,7 @@ import Icon from '../../../components/Icon';
 import { SLOT_META, SCREEN_PLAY_RULES } from '../../../data/config/screens';
 import { getScreenTitle } from '../../../../shared/screen-scenarios';
 import { speakWord, stopSpeaking } from '../../../utils/speech';
+import { canSpeak } from '../../../audio/speak';
 
 /**
  * ScreenIntro — Màn chuyển ngắn trước mỗi màn (PHASE1 §5.3 + PROMPT-STORY-S2-INTRO §1).
@@ -42,10 +43,11 @@ export default function ScreenIntro({
     if (muted) return;
     if (enText) {
       speakWord(enText, { rate: ttsRate, lang: 'en-US' }).catch(() => {});
-    } else if (viText) {
+    } else if (viText && canSpeak('vi')) {
       speakWord(viText, { rate: 1.0, lang: 'vi-VN' }).catch(() => {});
     }
   }, [muted, enText, viText, ttsRate]);
+  const showSpeakBtn = Boolean(enText || (viText && canSpeak('vi')));
 
   return (
     <div
@@ -75,7 +77,7 @@ export default function ScreenIntro({
                 </div>
               )}
             </div>
-            <span
+            {showSpeakBtn && <span
               role="button"
               tabIndex={0}
               onClick={handleSpeak}
@@ -97,7 +99,7 @@ export default function ScreenIntro({
               }}
             >
               <Icon name="sound" size={14} />
-            </span>
+            </span>}
           </div>
         </div>
       )}

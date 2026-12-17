@@ -1,6 +1,56 @@
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+
+function computeBuildId() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mi = String(now.getMinutes()).padStart(2, '0');
+  let hash = 'local';
+  try {
+    hash = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+  } catch { /* ignore */ }
+  return `${dd}/${mm} ${hh}:${mi} · ${hash}`;
+}
+
+const BUILD_ID = computeBuildId();
+const MAX_PRECACHE_BYTES = 8 * 1024 * 1024;
+
+function emitVersionAndCheckPrecache() {
+  return {
+    name: 'cowdi-version-and-precache-guard',
+    closeBundle() {
+      const outDir = path.resolve(process.cwd(), 'dist-prod');
+      if (!fs.existsSync(outDir)) return;
+      fs.writeFileSync(
+        path.join(outDir, 'version.json'),
+        JSON.stringify({ build: BUILD_ID, generatedAt: new Date().toISOString() }, null, 2) + '\n',
+        'utf8'
+      );
+      // Kiểm tra tổng dung lượng precache trong sw.js (fail build nếu > 8 MB, §1.2c)
+      const swPath = path.join(outDir, 'sw.js');
+      if (fs.existsSync(swPath)) {
+        const swText = fs.readFileSync(swPath, 'utf8');
+        const urls = [...swText.matchAll(/"url":"([^"]+)"/g)].map((m) => m[1]);
+        let total = 0;
+        for (const u of urls) {
+          const fp = path.join(outDir, u.replace(/^\//, ''));
+          if (fs.existsSync(fp)) total += fs.statSync(fp).size;
+        }
+        const mb = (total / (1024 * 1024)).toFixed(2);
+        console.log(`[cowdi-build] BUILD_ID="${BUILD_ID}" | precache: ${urls.length} files (${mb} MB)`);
+        if (total > MAX_PRECACHE_BYTES) {
+          throw new Error(`[cowdi-build] Precache quá 8 MB (${mb} MB)! Kiểm tra lại globPatterns.`);
+        }
+      }
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
@@ -10,7 +60,7 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.js',
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      injectRegister: false,
       includeAssets: ['assets/images/logo/MiniLogoCowdi.svg', 'assets/images/logo/Logo_Cowdi.svg'],
       manifest: {
         name: 'Cowdi English',
@@ -45,17 +95,20 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,ico,png,webp,woff2}'],
-        globIgnores: ['**/assets/images/Icons/**', '**/assets/images/pets/**', '**/pets/**', '**/cards/**', '**/ocr/**'],
+        // Chỉ precache app shell (< 8 MB); mọi ảnh /image/**, /cards/**, /audio/** dùng runtime CacheFirst (§1.2c)
+        globPatterns: ['**/*.{js,css,html,woff2}', 'pwa-*.{png,webp}', 'assets/images/logo/**'],
+        globIgnores: ['**/reset.html', '**/voice-check.html', '**/cards/**', '**/ocr/**', '**/audio/**', '**/image/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
       devOptions: {
         enabled: false,
       },
     }),
+    emitVersionAndCheckPrecache(),
   ],
   base: '/',
   define: {
+    __BUILD_ID__: JSON.stringify(BUILD_ID),
     'import.meta.env.VITE_API_URL': JSON.stringify('https://cowdi.net'),
   },
   build: {
