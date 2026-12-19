@@ -6,6 +6,8 @@
 
 ---
 
+> Kinh nghiệm vận hành tổng hợp (ảnh, âm thanh, từ vựng, deploy): [LESSONS-LEARNED-2026-12.md](../05-implementation/LESSONS-LEARNED-2026-12.md).
+
 ## 1. Vì sao bắt buộc dùng Quy trình 2 bước v2.0? (Số liệu thực chứng)
 
 Trong đợt kiểm định 4.390 thẻ và vẽ lại 1.714 thẻ (12/2026), việc so sánh trực tiếp hai cách viết prompt trên cùng model `gemini-2.5-flash-image` cho kết quả khác biệt rõ rệt:
