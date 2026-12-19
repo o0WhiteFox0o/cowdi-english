@@ -66,6 +66,8 @@ Mọi từ mới đều được **lọc trùng tự động với `shared/card-
 
 ## 4. Quy trình chuẩn thu ảnh từng lô (Dùng lại được trên mọi máy)
 
+> **[CẬP NHẬT CHUẨN MỚI v2.0 — 2026-12-19]:** Mọi đợt vẽ mới hoặc vẽ lại từ nay bắt buộc áp dụng **[GUIDE-ART-PIPELINE-v2.0.md](./GUIDE-ART-PIPELINE-v2.0.md)** (tách 2 bước *Đạo diễn cảnh không chữ → Hoạ sĩ vẽ*, chia Batch `100–120` thẻ/job + chạy kép Sync điều tốc + kiểm định Vision tự động với chốt chặn `isBetter`, giúp giảm tỉ lệ lọt chữ từ `25%` xuống **`0%`**).
+
 1. **Chuẩn bị danh sách & lọc trùng:** Kiểm tra `docs/art/B<XX>-WORDS-LIST.json` không trùng với `shared/card-keys.json` và các lô trước.
 2. **Submit Batch Job (-50%):**
    - Dùng model `gemini-2.5-flash-image` tại `us-central1`, đính kèm 2 ảnh mẫu `001_hello@sm.webp` + `002_please@sm.webp`.

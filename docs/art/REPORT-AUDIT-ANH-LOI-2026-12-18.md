@@ -78,7 +78,7 @@
 | 59 | **Benchmark** | Tiêu chuẩn đánh giá | `HAS_TEXT` | `public/cards/B10/261_benchmark.webp` | Hình ảnh chứa chữ Hán tự không liên quan và không thể hiện rõ nghĩa tiêu chuẩn đánh giá. |
 | 60 | **Benefit** | Lợi ích | `HAS_TEXT` | `public/cards/B10/262_benefit.webp` | Hình ảnh mơ hồ, giống chủ đề học tập hơn là 'lợi ích'. Có chứa chữ vô nghĩa trên bìa sách. |
 | 61 | **Between** | Ở giữa (2 đối tượng) | `WRONG_MEANING` | `public/cards/B06/026_between.webp` | Hình ảnh chỉ có một người, không thể hiện được khái niệm 'ở giữa' hai đối tượng khác. |
-| 62 | **Bias** | Thiên vị | `HAS_TEXT` | `public/cards/B10/263_bias.webp` | Hình ảnh chứa chữ 'NEWS' và không thể hiện rõ nghĩa 'thiên vị' một cách trực quan. |
+| 62 | **Bias** | Thiên vị | `HAS_TEXT` | `public/cards/B10/263_                      bias.webp` | Hình ảnh chứa chữ 'NEWS' và không thể hiện rõ nghĩa 'thiên vị' một cách trực quan. |
 | 63 | **Bigger** | Lớn hơn | `VAGUE` | `public/cards/B06/191_bigger.webp` | Hình ảnh chỉ có một nhân vật, không thể hiện được khái niệm so sánh lớn hơn. |
 | 64 | **Bilingual** | Song ngữ | `HAS_TEXT` | `public/cards/B07/070_bilingual.webp` | Hình ảnh chứa chữ và dễ bị hiểu lầm thành nghĩa 'Chào mừng' thay vì 'Song ngữ'. |
 | 65 | **Bill** | Tờ tiền giấy / hoá đơn tính tiền | `HAS_TEXT` | `public/cards/B02/020_bill.webp` | Hình ảnh chứa chữ 'BILL' vi phạm quy tắc và thiếu hình ảnh tờ tiền giấy để minh họa đủ nghĩa. |

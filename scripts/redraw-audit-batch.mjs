@@ -175,7 +175,8 @@ async function collectRedrawJobs() {
     });
     const st = await stRes.json();
     console.log(`[REDRAW ${job.id}] ${st.state}`);
-    if (st.state !== 'JOB_STATE_SUCCEEDED') {
+    const isTerminal = ['JOB_STATE_SUCCEEDED', 'JOB_STATE_FAILED', 'JOB_STATE_PARTIALLY_SUCCEEDED', 'JOB_STATE_CANCELLED'].includes(st.state);
+    if (!isTerminal) {
       allDone = false;
       continue;
     }
@@ -190,7 +191,7 @@ async function collectRedrawJobs() {
     const byKey = new Map(job.keys.map((k) => [k.key, k]));
 
     let ok = 0;
-    const failed = [];
+    const savedSet = new Set();
     for (const pf of predFiles) {
       const dl = await fetch(`https://storage.googleapis.com/storage/v1/b/${BUCKET}/o/${encodeURIComponent(pf.name)}?alt=media`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -202,7 +203,7 @@ async function collectRedrawJobs() {
         const info = byKey.get(row.key);
         if (!info) continue;
         const part = (row?.response?.candidates?.[0]?.content?.parts || []).find((p) => p?.inlineData?.data);
-        if (!part) { failed.push(row.key); continue; }
+        if (!part) continue;
         const buf = Buffer.from(part.inlineData.data, 'base64');
         const absFile = path.join(ROOT, info.relPath);
         const absSm = absFile.replace(/\.webp$/, '@sm.webp');
@@ -212,16 +213,20 @@ async function collectRedrawJobs() {
         }
         await sharp(buf).resize(512, 512, { fit: 'cover' }).webp({ quality: 86, effort: 5 }).toFile(absFile);
         await sharp(buf).resize(256, 256, { fit: 'cover' }).webp({ quality: 84, effort: 5 }).toFile(absSm);
+        savedSet.add(row.key);
         ok++;
       }
     }
+    const failed = job.keys.filter((k) => !savedSet.has(k.key)).map((k) => k.key);
     job.collected = true;
+    job.finalState = st.state;
     job.collectedAt = new Date().toISOString();
     job.savedCount = ok;
     job.failedKeys = failed;
     totalOk += ok;
     totalFailed.push(...failed);
-    console.log(`  ✅ Thu xong ${job.id}: ${ok}/${job.count} thẻ, ${failed.length} lỗi`);
+    fs.writeFileSync(JOBS_FILE, JSON.stringify(meta, null, 2), 'utf8');
+    console.log(`  ✅ Thu xong ${job.id} (${st.state}): ${ok}/${job.count} thẻ, ${failed.length} thiếu/lỗi`);
   }
 
   fs.writeFileSync(JOBS_FILE, JSON.stringify(meta, null, 2), 'utf8');

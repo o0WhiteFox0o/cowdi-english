@@ -7,7 +7,7 @@
       "count": 300,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/331644807522811904",
       "outputPrefix": "gs://cowdi-card-517601/redraw-clarity/output-2026-12-17T19-04-09-p1/",
-      "collected": false,
+      "collected": true,
       "keys": [
         {
           "key": "absolute",
@@ -1809,14 +1809,17 @@
           "word": "Kale",
           "meaning": "Cải xoăn kale"
         }
-      ]
+      ],
+      "collectedAt": "2026-12-18T23:53:30.120Z",
+      "savedCount": 300,
+      "failedKeys": []
     },
     {
       "id": "REDRAW-P2",
       "count": 300,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/3856837415847067648",
       "outputPrefix": "gs://cowdi-card-517601/redraw-clarity/output-2026-12-17T19-04-09-p2/",
-      "collected": false,
+      "collected": true,
       "keys": [
         {
           "key": "lake",
@@ -3618,14 +3621,17 @@
           "word": "Unreal condition",
           "meaning": "Điều kiện không có thật"
         }
-      ]
+      ],
+      "collectedAt": "2026-12-18T10:14:46.756Z",
+      "savedCount": 300,
+      "failedKeys": []
     },
     {
       "id": "REDRAW-P3",
       "count": 300,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/7294772781391020032",
       "outputPrefix": "gs://cowdi-card-517601/redraw-clarity/output-2026-12-17T19-04-09-p3/",
-      "collected": false,
+      "collected": true,
       "keys": [
         {
           "key": "until",
@@ -5427,6 +5433,12 @@
           "word": "Digress",
           "meaning": "Lạc đề"
         }
+      ],
+      "finalState": "JOB_STATE_FAILED",
+      "collectedAt": "2026-12-18T23:55:02.406Z",
+      "savedCount": 299,
+      "failedKeys": [
+        "cruel"
       ]
     },
     {
@@ -5434,7 +5446,7 @@
       "count": 300,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/7931469178710523904",
       "outputPrefix": "gs://cowdi-card-517601/redraw-clarity/output-2026-12-17T19-04-09-p4/",
-      "collected": false,
+      "collected": true,
       "keys": [
         {
           "key": "disadvantage",
@@ -7236,6 +7248,30 @@
           "word": "Lover",
           "meaning": "Người yêu"
         }
+      ],
+      "finalState": "JOB_STATE_FAILED",
+      "collectedAt": "2026-12-18T23:55:45.597Z",
+      "savedCount": 281,
+      "failedKeys": [
+        "eloquent",
+        "formative-years",
+        "fronting",
+        "gentleman",
+        "gin",
+        "giving-tuesday",
+        "guide",
+        "help",
+        "highlight",
+        "highly-recommended",
+        "hold-the-line",
+        "im-fine-thanks",
+        "implement",
+        "india",
+        "javelin",
+        "juvenile",
+        "kilogram",
+        "kindergarten",
+        "knowledge"
       ]
     },
     {
@@ -7243,7 +7279,7 @@
       "count": 300,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/7863915184299966464",
       "outputPrefix": "gs://cowdi-card-517601/redraw-clarity/output-2026-12-17T19-04-09-p5/",
-      "collected": false,
+      "collected": true,
       "keys": [
         {
           "key": "loyal",
@@ -9045,6 +9081,110 @@
           "word": "Size",
           "meaning": "Kích cỡ"
         }
+      ],
+      "finalState": "JOB_STATE_FAILED",
+      "collectedAt": "2026-12-18T23:56:18.599Z",
+      "savedCount": 201,
+      "failedKeys": [
+        "loyal",
+        "mausoleum",
+        "mentor",
+        "minus",
+        "mixed-conditional",
+        "modern",
+        "morocco",
+        "motif",
+        "multinational",
+        "multiple",
+        "nation",
+        "native",
+        "nepal",
+        "nephew",
+        "net-30",
+        "network",
+        "networking",
+        "nevertheless",
+        "norm",
+        "not-given",
+        "notably",
+        "nuanced",
+        "nursery",
+        "nursing-home",
+        "oak",
+        "obsolete",
+        "occasionally",
+        "odd",
+        "offset",
+        "on",
+        "on-behalf-of",
+        "opportunity",
+        "orphan",
+        "otherwise",
+        "outnumber",
+        "oxygen",
+        "oxymoron",
+        "pace",
+        "parallelism",
+        "paraphrase",
+        "patriarchal",
+        "peephole",
+        "per-diem",
+        "period",
+        "periodically",
+        "perspective",
+        "phenomenon",
+        "pilates",
+        "plausible",
+        "plus",
+        "poetry",
+        "politely-decline",
+        "politeness-marker",
+        "porch",
+        "portfolio",
+        "poster",
+        "predatory-journal",
+        "predominantly",
+        "preliminary",
+        "premises",
+        "preservation",
+        "prior-to",
+        "prioritize",
+        "professional",
+        "project",
+        "promise",
+        "promptly",
+        "pronunciation",
+        "proofread",
+        "punctual",
+        "purpose",
+        "qualify",
+        "quarter",
+        "rank",
+        "ratio",
+        "raw",
+        "recruit",
+        "reduce",
+        "reference",
+        "reign",
+        "reliability",
+        "remedy",
+        "rephrase",
+        "replicate",
+        "responsible-for",
+        "restate",
+        "rigorous",
+        "rink",
+        "ripe",
+        "role-model",
+        "rule-out",
+        "sarcasm",
+        "scan",
+        "seed",
+        "sequence",
+        "several",
+        "she",
+        "shortlist",
+        "single"
       ]
     },
     {
@@ -9052,7 +9192,7 @@
       "count": 214,
       "jobName": "projects/583702398872/locations/us-central1/batchPredictionJobs/692495727665872896",
       "outputPrefix": "gs://cowdi-card-517601/redraw-clarity/output-2026-12-17T19-04-09-p6/",
-      "collected": false,
+      "collected": true,
       "keys": [
         {
           "key": "skill",
@@ -10338,7 +10478,51 @@
           "word": "Zipper",
           "meaning": "Khóa kéo"
         }
+      ],
+      "finalState": "JOB_STATE_FAILED",
+      "collectedAt": "2026-12-18T23:56:46.430Z",
+      "savedCount": 176,
+      "failedKeys": [
+        "slice",
+        "smallest",
+        "software",
+        "sort-out",
+        "south-africa",
+        "spanish",
+        "spell-out",
+        "standpoint",
+        "stay-tuned",
+        "stronger",
+        "subjective",
+        "subsequent",
+        "substantially",
+        "suburb",
+        "summary",
+        "superior",
+        "suppose",
+        "tax",
+        "tend-to",
+        "than",
+        "the-vast-majority",
+        "thousand",
+        "tight",
+        "times",
+        "topic",
+        "tourism-boom",
+        "transform",
+        "trust",
+        "twice",
+        "ugly",
+        "unemployment-rate",
+        "unprecedented",
+        "viable",
+        "vow",
+        "waiting-room",
+        "warranty-extension",
+        "wildlife",
+        "yield"
       ]
     }
-  ]
+  ],
+  "syncMissingAt": "2026-12-19T00:39:18.969Z"
 }
