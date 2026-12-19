@@ -9,16 +9,16 @@ export const IELTS_VOCAB_URBANIZATION_LESSON = {
   icon: "🏙️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Urbanization", phonetic: "/ˌɜːbənaɪˈzeɪʃən/", meaning: "Đô thị hóa", example: "Rapid urbanization strains city services.", illustration: "🏗️" },
-    { word: "Megacity", phonetic: "/ˈmeɡəsɪti/", meaning: "Siêu đô thị", example: "Tokyo is one of the world's biggest megacities.", illustration: "🌆" },
-    { word: "Slum", phonetic: "/slʌm/", meaning: "Khu ổ chuột", example: "Many migrants end up in slums.", illustration: "🏚️" },
-    { word: "Overcrowded", phonetic: "/ˌəʊvəˈkraʊdɪd/", meaning: "Quá tải, đông nghẹt", example: "The buses are overcrowded at rush hour.", illustration: "👥" },
-    { word: "Suburb", phonetic: "/ˈsʌbɜːb/", meaning: "Vùng ngoại ô", example: "Many families move to the suburbs.", illustration: "🏡" },
-    { word: "Rural", phonetic: "/ˈrʊərəl/", meaning: "Nông thôn", example: "Rural areas suffer from depopulation.", illustration: "🌾" },
-    { word: "Migration", phonetic: "/maɪˈɡreɪʃən/", meaning: "Di cư", example: "Internal migration drives urban growth.", illustration: "↗️" },
-    { word: "Skyscraper", phonetic: "/ˈskaɪskreɪpər/", meaning: "Nhà chọc trời", example: "Skyscrapers define modern skylines.", illustration: "🏢" },
-    { word: "Gentrification", phonetic: "/ˌdʒentrɪfɪˈkeɪʃən/", meaning: "Cao cấp hóa khu phố", example: "Gentrification displaces low-income residents.", illustration: "🏘️" },
-    { word: "Urban sprawl", phonetic: "/ˈɜːbən sprɔːl/", meaning: "Mở rộng đô thị tràn lan", example: "Urban sprawl harms the environment.", illustration: "🗺️" }
+    { word: "Urbanization", phonetic: "/ˌɜːbənaɪˈzeɪʃən/", pos: "noun", meaning: "Đô thị hóa", example: "Rapid urbanization strains city services.", illustration: "🏗️" },
+    { word: "Megacity", phonetic: "/ˈmeɡəsɪti/", pos: "noun", meaning: "Siêu đô thị", example: "Tokyo is one of the world's biggest megacities.", illustration: "🌆" },
+    { word: "Slum", phonetic: "/slʌm/", pos: "noun", meaning: "Khu ổ chuột", example: "Many migrants end up in slums.", illustration: "🏚️" },
+    { word: "Overcrowded", phonetic: "/ˌəʊvəˈkraʊdɪd/", pos: "adjective", meaning: "Quá tải, đông nghẹt", example: "The buses are overcrowded at rush hour.", illustration: "👥" },
+    { word: "Suburb", phonetic: "/ˈsʌbɜːb/", pos: "noun", meaning: "Vùng ngoại ô", example: "Many families move to the suburbs.", illustration: "🏡" },
+    { word: "Rural", phonetic: "/ˈrʊərəl/", pos: "adjective", meaning: "Nông thôn", example: "Rural areas suffer from depopulation.", illustration: "🌾" },
+    { word: "Migration", phonetic: "/maɪˈɡreɪʃən/", pos: "noun", meaning: "Di cư", example: "Internal migration drives urban growth.", illustration: "↗️" },
+    { word: "Skyscraper", phonetic: "/ˈskaɪskreɪpər/", pos: "noun", meaning: "Nhà chọc trời", example: "Skyscrapers define modern skylines.", illustration: "🏢" },
+    { word: "Gentrification", phonetic: "/ˌdʒentrɪfɪˈkeɪʃən/", pos: "noun", meaning: "Cao cấp hóa khu phố", example: "Gentrification displaces low-income residents.", illustration: "🏘️" },
+    { word: "Urban sprawl", phonetic: "/ˈɜːbən sprɔːl/", pos: "noun", meaning: "Mở rộng đô thị tràn lan", example: "Urban sprawl harms the environment.", illustration: "🗺️" }
   ],
   grammar: [
     {

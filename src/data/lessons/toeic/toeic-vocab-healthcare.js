@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_HEALTHCARE_LESSON = {
   icon: "🏥",
   examTag: "toeic",
   vocabulary: [
-    { word: "Appointment", phonetic: "/əˈpɔɪntmənt/", meaning: "Lịch hẹn", example: "I made an appointment with the doctor.", illustration: "📅" },
-    { word: "Prescription", phonetic: "/prɪˈskrɪpʃən/", meaning: "Đơn thuốc", example: "Pick up your prescription at the pharmacy.", illustration: "💊" },
-    { word: "Insurance", phonetic: "/ɪnˈʃʊərəns/", meaning: "Bảo hiểm", example: "Health insurance covers most costs.", illustration: "🛡️" },
-    { word: "Coverage", phonetic: "/ˈkʌvərɪdʒ/", meaning: "Phạm vi bảo hiểm", example: "Check what your coverage includes.", illustration: "📋" },
-    { word: "Premium", phonetic: "/ˈpriːmiəm/", meaning: "Phí bảo hiểm", example: "The annual premium is $1,200.", illustration: "💵" },
-    { word: "Claim", phonetic: "/kleɪm/", meaning: "Yêu cầu bồi thường", example: "File a claim within 30 days.", illustration: "📑" },
-    { word: "Co-pay", phonetic: "/ˈkəʊpeɪ/", meaning: "Đồng chi trả", example: "There's a $20 co-pay per visit.", illustration: "💳" },
-    { word: "Symptom", phonetic: "/ˈsɪmptəm/", meaning: "Triệu chứng", example: "Describe your symptoms to the doctor.", illustration: "🤒" },
-    { word: "Sick leave", phonetic: "/sɪk liːv/", meaning: "Nghỉ ốm", example: "He's on sick leave this week.", illustration: "🤧" },
-    { word: "Wellness program", phonetic: "/ˈwelnəs ˈprəʊɡræm/", meaning: "Chương trình chăm sóc sức khỏe", example: "Our company offers a wellness program.", illustration: "🧘" }
+    { word: "Appointment", phonetic: "/əˈpɔɪntmənt/", pos: "noun", meaning: "Lịch hẹn", example: "I made an appointment with the doctor.", illustration: "📅" },
+    { word: "Prescription", phonetic: "/prɪˈskrɪpʃən/", pos: "noun", meaning: "Đơn thuốc", example: "Pick up your prescription at the pharmacy.", illustration: "💊" },
+    { word: "Insurance", phonetic: "/ɪnˈʃʊərəns/", pos: "noun", meaning: "Bảo hiểm", example: "Health insurance covers most costs.", illustration: "🛡️" },
+    { word: "Coverage", phonetic: "/ˈkʌvərɪdʒ/", pos: "noun", meaning: "Phạm vi bảo hiểm", example: "Check what your coverage includes.", illustration: "📋" },
+    { word: "Premium", phonetic: "/ˈpriːmiəm/", pos: "noun", meaning: "Phí bảo hiểm", example: "The annual premium is $1,200.", illustration: "💵" },
+    { word: "Claim", phonetic: "/kleɪm/", pos: "noun", meaning: "Yêu cầu bồi thường", example: "File a claim within 30 days.", illustration: "📑" },
+    { word: "Co-pay", phonetic: "/ˈkəʊpeɪ/", pos: "noun", meaning: "Đồng chi trả", example: "There's a $20 co-pay per visit.", illustration: "💳" },
+    { word: "Symptom", phonetic: "/ˈsɪmptəm/", pos: "noun", meaning: "Triệu chứng", example: "Describe your symptoms to the doctor.", illustration: "🤒" },
+    { word: "Sick leave", phonetic: "/sɪk liːv/", pos: "noun", meaning: "Nghỉ ốm", example: "He's on sick leave this week.", illustration: "🤧" },
+    { word: "Wellness program", phonetic: "/ˈwelnəs ˈprəʊɡræm/", pos: "noun", meaning: "Chương trình chăm sóc sức khỏe", example: "Our company offers a wellness program.", illustration: "🧘" }
   ],
   grammar: [
     {

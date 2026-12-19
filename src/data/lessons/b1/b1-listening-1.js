@@ -12,6 +12,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Arrange",
       phonetic: "/əˈreɪndʒ/",
+      pos: "verb",
       meaning: "Sắp xếp",
       example: "Let me arrange a meeting for us.",
       illustration: "📅"
@@ -19,6 +20,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Suggest",
       phonetic: "/səˈdʒɛst/",
+      pos: "verb",
       meaning: "Đề xuất",
       example: "I suggest we take the bus.",
       illustration: "💡"
@@ -26,6 +28,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Refuse",
       phonetic: "/rɪˈfjuːz/",
+      pos: "verb",
       meaning: "Từ chối",
       example: "She refused to help him.",
       illustration: "🚫"
@@ -33,6 +36,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Expect",
       phonetic: "/ɪkˈspɛkt/",
+      pos: "verb",
       meaning: "Mong đợi",
       example: "I expect the package tomorrow.",
       illustration: "📦"
@@ -40,6 +44,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Accept",
       phonetic: "/əkˈsɛpt/",
+      pos: "verb",
       meaning: "Chấp nhận",
       example: "She accepted the invitation.",
       illustration: "✅"
@@ -47,6 +52,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Cancel",
       phonetic: "/ˈkænsəl/",
+      pos: "verb",
       meaning: "Hủy bỏ",
       example: "They had to cancel the trip.",
       illustration: "❌"
@@ -54,6 +60,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Confirm",
       phonetic: "/kənˈfɜːrm/",
+      pos: "verb",
       meaning: "Xác nhận",
       example: "Can you confirm the reservation?",
       illustration: "✔️"
@@ -61,6 +68,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Delay",
       phonetic: "/dɪˈleɪ/",
+      pos: "verb",
       meaning: "Trì hoãn",
       example: "The flight was delayed by two hours.",
       illustration: "⏰"
@@ -68,6 +76,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Disappointed",
       phonetic: "/ˌdɪsəˈpɔɪntɪd/",
+      pos: "adjective",
       meaning: "Thất vọng",
       example: "He was disappointed with the result.",
       illustration: "😞"
@@ -75,6 +84,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Excited",
       phonetic: "/ɪkˈsaɪtɪd/",
+      pos: "adjective",
       meaning: "Hào hứng",
       example: "The children are excited about the trip.",
       illustration: "🤩"
@@ -82,6 +92,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Opportunity",
       phonetic: "/ˌɒpərˈtjuːnɪti/",
+      pos: "noun",
       meaning: "Cơ hội",
       example: "This is a great opportunity to learn.",
       illustration: "🌟"
@@ -89,6 +100,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Permission",
       phonetic: "/pərˈmɪʃən/",
+      pos: "noun",
       meaning: "Sự cho phép",
       example: "You need permission from your parents.",
       illustration: "🔑"
@@ -96,6 +108,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Recommend",
       phonetic: "/ˌrɛkəˈmɛnd/",
+      pos: "verb",
       meaning: "Gợi ý / Khuyên",
       example: "I recommend the seafood here.",
       illustration: "👍"
@@ -103,6 +116,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Relieved",
       phonetic: "/rɪˈliːvd/",
+      pos: "adjective",
       meaning: "Nhẹ nhõm",
       example: "She was relieved to hear the good news.",
       illustration: "😌"
@@ -110,6 +124,7 @@ export const B1_LISTENING_1_LESSON = {
     {
       word: "Suppose",
       phonetic: "/səˈpoʊz/",
+      pos: "verb",
       meaning: "Cho rằng / Giả sử",
       example: "I suppose you're right.",
       illustration: "🤔"

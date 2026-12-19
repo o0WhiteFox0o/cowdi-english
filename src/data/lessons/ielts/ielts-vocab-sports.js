@@ -9,16 +9,16 @@ export const IELTS_VOCAB_SPORTS_LESSON = {
   icon: "⚽",
   examTag: "ielts",
   vocabulary: [
-    { word: "Athlete", phonetic: "/ˈæθliːt/", meaning: "Vận động viên", example: "Olympic athletes train for years.", illustration: "🏃" },
-    { word: "Endurance", phonetic: "/ɪnˈdjʊərəns/", meaning: "Sức bền", example: "Marathon runners need great endurance.", illustration: "💪" },
-    { word: "Stamina", phonetic: "/ˈstæmɪnə/", meaning: "Sức chịu đựng", example: "Cycling improves stamina.", illustration: "🚴" },
-    { word: "Sportsmanship", phonetic: "/ˈspɔːtsmənʃɪp/", meaning: "Tinh thần thể thao", example: "Good sportsmanship matters more than winning.", illustration: "🏅" },
-    { word: "Coach", phonetic: "/kəʊtʃ/", meaning: "Huấn luyện viên", example: "The coach motivated the team.", illustration: "👨‍🏫" },
-    { word: "Spectator", phonetic: "/spekˈteɪtər/", meaning: "Khán giả", example: "Thousands of spectators filled the stadium.", illustration: "👏" },
-    { word: "Tournament", phonetic: "/ˈtʊənəmənt/", meaning: "Giải đấu", example: "She won the tennis tournament.", illustration: "🏆" },
-    { word: "Doping", phonetic: "/ˈdəʊpɪŋ/", meaning: "Sử dụng doping", example: "Doping is banned in all major sports.", illustration: "💊" },
-    { word: "Adrenaline", phonetic: "/əˈdrenəlɪn/", meaning: "Adrenaline (hưng phấn)", example: "Extreme sports give an adrenaline rush.", illustration: "⚡" },
-    { word: "Sedentary lifestyle", phonetic: "/ˈsedəntri ˈlaɪfstaɪl/", meaning: "Lối sống ít vận động", example: "A sedentary lifestyle harms health.", illustration: "🛋️" }
+    { word: "Athlete", phonetic: "/ˈæθliːt/", pos: "noun", meaning: "Vận động viên", example: "Olympic athletes train for years.", illustration: "🏃" },
+    { word: "Endurance", phonetic: "/ɪnˈdjʊərəns/", pos: "noun", meaning: "Sức bền", example: "Marathon runners need great endurance.", illustration: "💪" },
+    { word: "Stamina", phonetic: "/ˈstæmɪnə/", pos: "noun", meaning: "Sức chịu đựng", example: "Cycling improves stamina.", illustration: "🚴" },
+    { word: "Sportsmanship", phonetic: "/ˈspɔːtsmənʃɪp/", pos: "noun", meaning: "Tinh thần thể thao", example: "Good sportsmanship matters more than winning.", illustration: "🏅" },
+    { word: "Coach", phonetic: "/kəʊtʃ/", pos: "noun", meaning: "Huấn luyện viên", example: "The coach motivated the team.", illustration: "👨‍🏫" },
+    { word: "Spectator", phonetic: "/spekˈteɪtər/", pos: "noun", meaning: "Khán giả", example: "Thousands of spectators filled the stadium.", illustration: "👏" },
+    { word: "Tournament", phonetic: "/ˈtʊənəmənt/", pos: "noun", meaning: "Giải đấu", example: "She won the tennis tournament.", illustration: "🏆" },
+    { word: "Doping", phonetic: "/ˈdəʊpɪŋ/", pos: "noun", meaning: "Sử dụng doping", example: "Doping is banned in all major sports.", illustration: "💊" },
+    { word: "Adrenaline", phonetic: "/əˈdrenəlɪn/", pos: "noun", meaning: "Adrenaline (hưng phấn)", example: "Extreme sports give an adrenaline rush.", illustration: "⚡" },
+    { word: "Sedentary lifestyle", phonetic: "/ˈsedəntri ˈlaɪfstaɪl/", pos: "noun", meaning: "Lối sống ít vận động", example: "A sedentary lifestyle harms health.", illustration: "🛋️" }
   ],
   grammar: [
     {

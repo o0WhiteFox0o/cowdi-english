@@ -9,16 +9,16 @@ export const IELTS_SPEAKING_PART3_LESSON = {
   icon: "💬",
   examTag: "ielts",
   vocabulary: [
-    { word: "Perspective", phonetic: "/pəˈspektɪv/", meaning: "Góc nhìn", example: "From my perspective, education is key.", illustration: "👁️" },
-    { word: "Standpoint", phonetic: "/ˈstændpɔɪnt/", meaning: "Quan điểm", example: "From a financial standpoint, it makes sense.", illustration: "📍" },
-    { word: "Justify", phonetic: "/ˈdʒʌstɪfaɪ/", meaning: "Biện minh", example: "Can you justify that decision?", illustration: "⚖️" },
-    { word: "Speculate", phonetic: "/ˈspekjəleɪt/", meaning: "Suy đoán", example: "It's hard to speculate about the future.", illustration: "🔮" },
-    { word: "Analyze", phonetic: "/ˈænəlaɪz/", meaning: "Phân tích", example: "We need to analyze the data.", illustration: "📊" },
-    { word: "Generalize", phonetic: "/ˈdʒenərəlaɪz/", meaning: "Khái quát hóa", example: "It's hard to generalize about cultures.", illustration: "🌐" },
-    { word: "Counter-argument", phonetic: "/ˈkaʊntər ˈɑːɡjumənt/", meaning: "Lập luận phản biện", example: "Consider the counter-argument too.", illustration: "↔️" },
-    { word: "Trend", phonetic: "/trend/", meaning: "Xu hướng", example: "There is a clear trend toward remote work.", illustration: "📈" },
-    { word: "Ramifications", phonetic: "/ˌræmɪfɪˈkeɪʃənz/", meaning: "Hệ quả lan tỏa", example: "Decisions have long-term ramifications.", illustration: "🌊" },
-    { word: "Nuanced", phonetic: "/ˈnjuːɑːnst/", meaning: "Đa chiều, tinh tế", example: "The issue requires a nuanced view.", illustration: "🎭" }
+    { word: "Perspective", phonetic: "/pəˈspektɪv/", pos: "noun", meaning: "Góc nhìn", example: "From my perspective, education is key.", illustration: "👁️" },
+    { word: "Standpoint", phonetic: "/ˈstændpɔɪnt/", pos: "noun", meaning: "Quan điểm", example: "From a financial standpoint, it makes sense.", illustration: "📍" },
+    { word: "Justify", phonetic: "/ˈdʒʌstɪfaɪ/", pos: "verb", meaning: "Biện minh", example: "Can you justify that decision?", illustration: "⚖️" },
+    { word: "Speculate", phonetic: "/ˈspekjəleɪt/", pos: "verb", meaning: "Suy đoán", example: "It's hard to speculate about the future.", illustration: "🔮" },
+    { word: "Analyze", phonetic: "/ˈænəlaɪz/", pos: "verb", meaning: "Phân tích", example: "We need to analyze the data.", illustration: "📊" },
+    { word: "Generalize", phonetic: "/ˈdʒenərəlaɪz/", pos: "verb", meaning: "Khái quát hóa", example: "It's hard to generalize about cultures.", illustration: "🌐" },
+    { word: "Counter-argument", phonetic: "/ˈkaʊntər ˈɑːɡjumənt/", pos: "noun", meaning: "Lập luận phản biện", example: "Consider the counter-argument too.", illustration: "↔️" },
+    { word: "Trend", phonetic: "/trend/", pos: "noun", meaning: "Xu hướng", example: "There is a clear trend toward remote work.", illustration: "📈" },
+    { word: "Ramifications", phonetic: "/ˌræmɪfɪˈkeɪʃənz/", pos: "noun", meaning: "Hệ quả lan tỏa", example: "Decisions have long-term ramifications.", illustration: "🌊" },
+    { word: "Nuanced", phonetic: "/ˈnjuːɑːnst/", pos: "adjective", meaning: "Đa chiều, tinh tế", example: "The issue requires a nuanced view.", illustration: "🎭" }
   ],
   grammar: [
     {

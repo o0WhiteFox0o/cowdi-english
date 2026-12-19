@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_TRAINING_LESSON = {
   icon: "🎓",
   examTag: "toeic",
   vocabulary: [
-    { word: "Workshop", phonetic: "/ˈwɜːkʃɒp/", meaning: "Hội thảo thực hành", example: "Attend the leadership workshop.", illustration: "🛠️" },
-    { word: "Seminar", phonetic: "/ˈsemɪnɑːr/", meaning: "Hội thảo chuyên đề", example: "The seminar was informative.", illustration: "🎤" },
-    { word: "Trainee", phonetic: "/ˌtreɪˈniː/", meaning: "Học viên", example: "Trainees report to the supervisor.", illustration: "👨‍🎓" },
-    { word: "Trainer", phonetic: "/ˈtreɪnər/", meaning: "Người huấn luyện", example: "Our trainer has 10 years of experience.", illustration: "👨‍🏫" },
-    { word: "Curriculum", phonetic: "/kəˈrɪkjʊləm/", meaning: "Giáo trình", example: "Review the curriculum carefully.", illustration: "📚" },
-    { word: "Certification", phonetic: "/ˌsɜːtɪfɪˈkeɪʃən/", meaning: "Chứng chỉ", example: "She earned her certification last week.", illustration: "🏅" },
-    { word: "Hands-on", phonetic: "/ˌhændz ˈɒn/", meaning: "Thực hành", example: "We prefer hands-on training.", illustration: "✋" },
-    { word: "Module", phonetic: "/ˈmɒdjuːl/", meaning: "Học phần", example: "Complete each module in order.", illustration: "📦" },
-    { word: "Mentor", phonetic: "/ˈmentɔːr/", meaning: "Người hướng dẫn", example: "She mentors new employees.", illustration: "🧑‍🤝‍🧑" },
-    { word: "Skills gap", phonetic: "/skɪlz ɡæp/", meaning: "Thiếu hụt kỹ năng", example: "We identified a skills gap in IT.", illustration: "📉" }
+    { word: "Workshop", phonetic: "/ˈwɜːkʃɒp/", pos: "noun", meaning: "Hội thảo thực hành", example: "Attend the leadership workshop.", illustration: "🛠️" },
+    { word: "Seminar", phonetic: "/ˈsemɪnɑːr/", pos: "noun", meaning: "Hội thảo chuyên đề", example: "The seminar was informative.", illustration: "🎤" },
+    { word: "Trainee", phonetic: "/ˌtreɪˈniː/", pos: "noun", meaning: "Học viên", example: "Trainees report to the supervisor.", illustration: "👨‍🎓" },
+    { word: "Trainer", phonetic: "/ˈtreɪnər/", pos: "noun", meaning: "Người huấn luyện", example: "Our trainer has 10 years of experience.", illustration: "👨‍🏫" },
+    { word: "Curriculum", phonetic: "/kəˈrɪkjʊləm/", pos: "noun", meaning: "Giáo trình", example: "Review the curriculum carefully.", illustration: "📚" },
+    { word: "Certification", phonetic: "/ˌsɜːtɪfɪˈkeɪʃən/", pos: "noun", meaning: "Chứng chỉ", example: "She earned her certification last week.", illustration: "🏅" },
+    { word: "Hands-on", phonetic: "/ˌhændz ˈɒn/", pos: "adjective", meaning: "Thực hành", example: "We prefer hands-on training.", illustration: "✋" },
+    { word: "Module", phonetic: "/ˈmɒdjuːl/", pos: "noun", meaning: "Học phần", example: "Complete each module in order.", illustration: "📦" },
+    { word: "Mentor", phonetic: "/ˈmentɔːr/", pos: "verb", meaning: "Người hướng dẫn", example: "She mentors new employees.", illustration: "🧑‍🤝‍🧑" },
+    { word: "Skills gap", phonetic: "/skɪlz ɡæp/", pos: "noun", meaning: "Thiếu hụt kỹ năng", example: "We identified a skills gap in IT.", illustration: "📉" }
   ],
   grammar: [
     {

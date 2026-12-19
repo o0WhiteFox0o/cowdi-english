@@ -9,16 +9,16 @@ export const IELTS_WRITING_TASK1_PROCESS_LESSON = {
   icon: "⚙️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Stage", phonetic: "/steɪdʒ/", meaning: "Giai đoạn", example: "The first stage involves cleaning.", illustration: "1️⃣" },
-    { word: "Sequence", phonetic: "/ˈsiːkwəns/", meaning: "Trình tự", example: "Follow the sequence carefully.", illustration: "🔢" },
-    { word: "Subsequently", phonetic: "/ˈsʌbsɪkwəntli/", meaning: "Sau đó", example: "The mixture is subsequently heated.", illustration: "➡️" },
-    { word: "Initially", phonetic: "/ɪˈnɪʃəli/", meaning: "Ban đầu", example: "Initially, the seeds are planted.", illustration: "🥚" },
-    { word: "Refine", phonetic: "/rɪˈfaɪn/", meaning: "Tinh chế", example: "Crude oil is refined into petrol.", illustration: "🛢️" },
-    { word: "Filter", phonetic: "/ˈfɪltər/", meaning: "Lọc", example: "Water is filtered before bottling.", illustration: "🚰" },
-    { word: "Distribute", phonetic: "/dɪˈstrɪbjuːt/", meaning: "Phân phối", example: "Products are distributed to stores.", illustration: "📦" },
-    { word: "Cycle", phonetic: "/ˈsaɪkl/", meaning: "Chu trình", example: "The water cycle includes evaporation.", illustration: "🔄" },
-    { word: "Phase", phonetic: "/feɪz/", meaning: "Pha, giai đoạn", example: "The final phase is packaging.", illustration: "📊" },
-    { word: "Repeat", phonetic: "/rɪˈpiːt/", meaning: "Lặp lại", example: "The cycle repeats indefinitely.", illustration: "🔁" }
+    { word: "Stage", phonetic: "/steɪdʒ/", pos: "noun", meaning: "Giai đoạn", example: "The first stage involves cleaning.", illustration: "1️⃣" },
+    { word: "Sequence", phonetic: "/ˈsiːkwəns/", pos: "noun", meaning: "Trình tự", example: "Follow the sequence carefully.", illustration: "🔢" },
+    { word: "Subsequently", phonetic: "/ˈsʌbsɪkwəntli/", pos: "adverb", meaning: "Sau đó", example: "The mixture is subsequently heated.", illustration: "➡️" },
+    { word: "Initially", phonetic: "/ɪˈnɪʃəli/", pos: "adverb", meaning: "Ban đầu", example: "Initially, the seeds are planted.", illustration: "🥚" },
+    { word: "Refine", phonetic: "/rɪˈfaɪn/", pos: "verb", meaning: "Tinh chế", example: "Crude oil is refined into petrol.", illustration: "🛢️" },
+    { word: "Filter", phonetic: "/ˈfɪltər/", pos: "verb", meaning: "Lọc", example: "Water is filtered before bottling.", illustration: "🚰" },
+    { word: "Distribute", phonetic: "/dɪˈstrɪbjuːt/", pos: "verb", meaning: "Phân phối", example: "Products are distributed to stores.", illustration: "📦" },
+    { word: "Cycle", phonetic: "/ˈsaɪkl/", pos: "noun", meaning: "Chu trình", example: "The water cycle includes evaporation.", illustration: "🔄" },
+    { word: "Phase", phonetic: "/feɪz/", pos: "noun", meaning: "Pha, giai đoạn", example: "The final phase is packaging.", illustration: "📊" },
+    { word: "Repeat", phonetic: "/rɪˈpiːt/", pos: "verb", meaning: "Lặp lại", example: "The cycle repeats indefinitely.", illustration: "🔁" }
   ],
   grammar: [
     {

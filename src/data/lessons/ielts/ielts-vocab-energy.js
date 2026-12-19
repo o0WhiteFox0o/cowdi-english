@@ -9,16 +9,16 @@ export const IELTS_VOCAB_ENERGY_LESSON = {
   icon: "⚡",
   examTag: "ielts",
   vocabulary: [
-    { word: "Renewable energy", phonetic: "/rɪˈnjuːəbl ˈenədʒi/", meaning: "Năng lượng tái tạo", example: "Renewable energy reduces emissions.", illustration: "☀️" },
-    { word: "Fossil fuel", phonetic: "/ˈfɒsl fjuəl/", meaning: "Nhiên liệu hóa thạch", example: "Fossil fuels are a major pollutant.", illustration: "🛢️" },
-    { word: "Solar power", phonetic: "/ˈsəʊlər ˈpaʊər/", meaning: "Năng lượng mặt trời", example: "Solar power is becoming cheaper.", illustration: "🔆" },
-    { word: "Wind turbine", phonetic: "/wɪnd ˈtɜːbaɪn/", meaning: "Tua-bin gió", example: "Wind turbines line the coast.", illustration: "🌬️" },
-    { word: "Hydroelectric", phonetic: "/ˌhaɪdrəʊɪˈlektrɪk/", meaning: "Thủy điện", example: "Hydroelectric dams generate clean power.", illustration: "🌊" },
-    { word: "Nuclear", phonetic: "/ˈnjuːkliər/", meaning: "Hạt nhân", example: "Nuclear energy is controversial.", illustration: "☢️" },
-    { word: "Energy consumption", phonetic: "/ˈenədʒi kənˈsʌmpʃən/", meaning: "Tiêu thụ năng lượng", example: "Energy consumption rises with population.", illustration: "🔌" },
-    { word: "Conserve", phonetic: "/kənˈsɜːv/", meaning: "Bảo tồn", example: "We must conserve natural resources.", illustration: "♻️" },
-    { word: "Depletion", phonetic: "/dɪˈpliːʃən/", meaning: "Sự cạn kiệt", example: "Resource depletion is a global concern.", illustration: "📉" },
-    { word: "Carbon footprint", phonetic: "/ˈkɑːbən ˈfʊtprɪnt/", meaning: "Dấu chân carbon", example: "Reducing your carbon footprint helps the planet.", illustration: "👣" }
+    { word: "Renewable energy", phonetic: "/rɪˈnjuːəbl ˈenədʒi/", pos: "noun", meaning: "Năng lượng tái tạo", example: "Renewable energy reduces emissions.", illustration: "☀️" },
+    { word: "Fossil fuel", phonetic: "/ˈfɒsl fjuəl/", pos: "noun", meaning: "Nhiên liệu hóa thạch", example: "Fossil fuels are a major pollutant.", illustration: "🛢️" },
+    { word: "Solar power", phonetic: "/ˈsəʊlər ˈpaʊər/", pos: "noun", meaning: "Năng lượng mặt trời", example: "Solar power is becoming cheaper.", illustration: "🔆" },
+    { word: "Wind turbine", phonetic: "/wɪnd ˈtɜːbaɪn/", pos: "noun", meaning: "Tua-bin gió", example: "Wind turbines line the coast.", illustration: "🌬️" },
+    { word: "Hydroelectric", phonetic: "/ˌhaɪdrəʊɪˈlektrɪk/", pos: "adjective", meaning: "Thủy điện", example: "Hydroelectric dams generate clean power.", illustration: "🌊" },
+    { word: "Nuclear", phonetic: "/ˈnjuːkliər/", pos: "adjective", meaning: "Hạt nhân", example: "Nuclear energy is controversial.", illustration: "☢️" },
+    { word: "Energy consumption", phonetic: "/ˈenədʒi kənˈsʌmpʃən/", pos: "noun", meaning: "Tiêu thụ năng lượng", example: "Energy consumption rises with population.", illustration: "🔌" },
+    { word: "Conserve", phonetic: "/kənˈsɜːv/", pos: "verb", meaning: "Bảo tồn", example: "We must conserve natural resources.", illustration: "♻️" },
+    { word: "Depletion", phonetic: "/dɪˈpliːʃən/", pos: "noun", meaning: "Sự cạn kiệt", example: "Resource depletion is a global concern.", illustration: "📉" },
+    { word: "Carbon footprint", phonetic: "/ˈkɑːbən ˈfʊtprɪnt/", pos: "noun", meaning: "Dấu chân carbon", example: "Reducing your carbon footprint helps the planet.", illustration: "👣" }
   ],
   grammar: [
     {

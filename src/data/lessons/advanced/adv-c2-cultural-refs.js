@@ -9,18 +9,18 @@ export const ADV_C2_CULTURAL_REFS_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Pandora's box", phonetic: "/pænˈdɔːrəz/", meaning: "Hộp Pandora — nguồn rắc rối", example: "Opening that file was a Pandora's box.", illustration: "📦" },
-    { word: "Trojan horse", phonetic: "/ˈtrəʊdʒən/", meaning: "Ngựa thành Troy — mối nguy ngụy trang", example: "The deal turned out to be a Trojan horse.", illustration: "🐴" },
-    { word: "Catch-22", phonetic: "/kætʃ twenti tuː/", meaning: "Tình thế tiến thoái", example: "It's a Catch-22 situation.", illustration: "🔄" },
-    { word: "Big Brother", phonetic: "/bɪɡ ˈbrʌðə/", meaning: "Sự giám sát toàn diện (Orwell)", example: "Big Brother is watching.", illustration: "👁️" },
-    { word: "Quixotic", phonetic: "/kwɪkˈsɒtɪk/", meaning: "Lý tưởng hão (Don Quixote)", example: "His quest is quixotic.", illustration: "⚔️" },
-    { word: "Robin Hood", phonetic: "/ˈrɒbɪn hʊd/", meaning: "Lấy của giàu chia người nghèo", example: "A Robin Hood policy of taxation.", illustration: "🏹" },
-    { word: "Cinderella story", phonetic: "/ˌsɪndəˈrelə/", meaning: "Câu chuyện Lọ Lem — chiến thắng bất ngờ", example: "The team had a Cinderella story.", illustration: "👠" },
-    { word: "Eleventh hour", phonetic: "/ɪˈlevnθ/", meaning: "Phút chót", example: "He saved the deal at the eleventh hour.", illustration: "⏰" },
-    { word: "Promised Land", phonetic: "/ˈprɒmɪst/", meaning: "Vùng đất hứa", example: "Silicon Valley is a promised land for techies.", illustration: "🏞️" },
-    { word: "Achilles' heel", phonetic: "/əˈkɪliːz/", meaning: "Điểm yếu chí mạng", example: "Pride was his Achilles' heel.", illustration: "👣" },
-    { word: "Faustian bargain", phonetic: "/ˈfaʊstiən/", meaning: "Bán mình cho quỷ", example: "He made a Faustian bargain for power.", illustration: "📜" },
-    { word: "White elephant", phonetic: "/waɪt ˈelɪfənt/", meaning: "Của vô dụng tốn kém", example: "The new stadium is a white elephant.", illustration: "🐘" }
+    { word: "Pandora's box", phonetic: "/pænˈdɔːrəz/", pos: "noun", meaning: "Hộp Pandora — nguồn rắc rối", example: "Opening that file was a Pandora's box.", illustration: "📦" },
+    { word: "Trojan horse", phonetic: "/ˈtrəʊdʒən/", pos: "noun", meaning: "Ngựa thành Troy — mối nguy ngụy trang", example: "The deal turned out to be a Trojan horse.", illustration: "🐴" },
+    { word: "Catch-22", phonetic: "/kætʃ twenti tuː/", pos: "noun", meaning: "Tình thế tiến thoái", example: "It's a Catch-22 situation.", illustration: "🔄" },
+    { word: "Big Brother", phonetic: "/bɪɡ ˈbrʌðə/", pos: "noun", meaning: "Sự giám sát toàn diện (Orwell)", example: "Big Brother is watching.", illustration: "👁️" },
+    { word: "Quixotic", phonetic: "/kwɪkˈsɒtɪk/", pos: "adjective", meaning: "Lý tưởng hão (Don Quixote)", example: "His quest is quixotic.", illustration: "⚔️" },
+    { word: "Robin Hood", phonetic: "/ˈrɒbɪn hʊd/", pos: "noun", meaning: "Lấy của giàu chia người nghèo", example: "A Robin Hood policy of taxation.", illustration: "🏹" },
+    { word: "Cinderella story", phonetic: "/ˌsɪndəˈrelə/", pos: "noun", meaning: "Câu chuyện Lọ Lem — chiến thắng bất ngờ", example: "The team had a Cinderella story.", illustration: "👠" },
+    { word: "Eleventh hour", phonetic: "/ɪˈlevnθ/", pos: "noun", meaning: "Phút chót", example: "He saved the deal at the eleventh hour.", illustration: "⏰" },
+    { word: "Promised Land", phonetic: "/ˈprɒmɪst/", pos: "noun", meaning: "Vùng đất hứa", example: "Silicon Valley is a promised land for techies.", illustration: "🏞️" },
+    { word: "Achilles' heel", phonetic: "/əˈkɪliːz/", pos: "noun", meaning: "Điểm yếu chí mạng", example: "Pride was his Achilles' heel.", illustration: "👣" },
+    { word: "Faustian bargain", phonetic: "/ˈfaʊstiən/", pos: "noun", meaning: "Bán mình cho quỷ", example: "He made a Faustian bargain for power.", illustration: "📜" },
+    { word: "White elephant", phonetic: "/waɪt ˈelɪfənt/", pos: "noun", meaning: "Của vô dụng tốn kém", example: "The new stadium is a white elephant.", illustration: "🐘" }
   ],
   grammar: [
     {

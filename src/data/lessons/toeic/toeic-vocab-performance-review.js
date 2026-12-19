@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_PERFORMANCE_LESSON = {
   icon: "📈",
   examTag: "toeic",
   vocabulary: [
-    { word: "Evaluation", phonetic: "/ɪˌvæljuˈeɪʃən/", meaning: "Đánh giá", example: "Annual evaluations begin next week.", illustration: "📊" },
-    { word: "KPI", phonetic: "/keɪ piː aɪ/", meaning: "Chỉ số hiệu suất chính", example: "Meet your KPIs this quarter.", illustration: "🎯" },
-    { word: "Goal", phonetic: "/ɡəʊl/", meaning: "Mục tiêu", example: "Set clear goals for the year.", illustration: "🥅" },
-    { word: "Achievement", phonetic: "/əˈtʃiːvmənt/", meaning: "Thành tích", example: "Highlight your achievements.", illustration: "🏆" },
-    { word: "Strength", phonetic: "/streŋθ/", meaning: "Điểm mạnh", example: "What are your strengths?", illustration: "💪" },
-    { word: "Weakness", phonetic: "/ˈwiːknəs/", meaning: "Điểm yếu", example: "Identify your weaknesses to improve.", illustration: "🔻" },
-    { word: "Constructive feedback", phonetic: "/kənˈstrʌktɪv ˈfiːdbæk/", meaning: "Phản hồi xây dựng", example: "Provide constructive feedback.", illustration: "🛠️" },
-    { word: "Promotion", phonetic: "/prəˈməʊʃən/", meaning: "Thăng chức", example: "She received a promotion.", illustration: "⬆️" },
-    { word: "Raise", phonetic: "/reɪz/", meaning: "Tăng lương", example: "He asked for a raise.", illustration: "💰" },
-    { word: "Probation", phonetic: "/prəˈbeɪʃən/", meaning: "Thử việc", example: "He's still on probation.", illustration: "📝" }
+    { word: "Evaluation", phonetic: "/ɪˌvæljuˈeɪʃən/", pos: "noun", meaning: "Đánh giá", example: "Annual evaluations begin next week.", illustration: "📊" },
+    { word: "KPI", phonetic: "/keɪ piː aɪ/", pos: "noun", meaning: "Chỉ số hiệu suất chính", example: "Meet your KPIs this quarter.", illustration: "🎯" },
+    { word: "Goal", phonetic: "/ɡəʊl/", pos: "noun", meaning: "Mục tiêu", example: "Set clear goals for the year.", illustration: "🥅" },
+    { word: "Achievement", phonetic: "/əˈtʃiːvmənt/", pos: "noun", meaning: "Thành tích", example: "Highlight your achievements.", illustration: "🏆" },
+    { word: "Strength", phonetic: "/streŋθ/", pos: "noun", meaning: "Điểm mạnh", example: "What are your strengths?", illustration: "💪" },
+    { word: "Weakness", phonetic: "/ˈwiːknəs/", pos: "noun", meaning: "Điểm yếu", example: "Identify your weaknesses to improve.", illustration: "🔻" },
+    { word: "Constructive feedback", phonetic: "/kənˈstrʌktɪv ˈfiːdbæk/", pos: "noun", meaning: "Phản hồi xây dựng", example: "Provide constructive feedback.", illustration: "🛠️" },
+    { word: "Promotion", phonetic: "/prəˈməʊʃən/", pos: "noun", meaning: "Thăng chức", example: "She received a promotion.", illustration: "⬆️" },
+    { word: "Raise", phonetic: "/reɪz/", pos: "noun", meaning: "Tăng lương", example: "He asked for a raise.", illustration: "💰" },
+    { word: "Probation", phonetic: "/prəˈbeɪʃən/", pos: "noun", meaning: "Thử việc", example: "He's still on probation.", illustration: "📝" }
   ],
   grammar: [
     {

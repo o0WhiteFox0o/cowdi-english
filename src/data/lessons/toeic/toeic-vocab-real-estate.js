@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_REAL_ESTATE_LESSON = {
   icon: "🏢",
   examTag: "toeic",
   vocabulary: [
-    { word: "Lease", phonetic: "/liːs/", meaning: "Hợp đồng thuê", example: "We signed a 5-year lease.", illustration: "📑" },
-    { word: "Tenant", phonetic: "/ˈtenənt/", meaning: "Người thuê", example: "The tenant pays rent monthly.", illustration: "🧑" },
-    { word: "Landlord", phonetic: "/ˈlændlɔːd/", meaning: "Chủ nhà", example: "Contact the landlord for repairs.", illustration: "👨‍💼" },
-    { word: "Property", phonetic: "/ˈprɒpəti/", meaning: "Bất động sản", example: "He owns several properties.", illustration: "🏘️" },
-    { word: "Square meter", phonetic: "/skweər ˈmiːtər/", meaning: "Mét vuông", example: "The office is 200 square meters.", illustration: "📐" },
-    { word: "Utilities", phonetic: "/juːˈtɪlɪtiz/", meaning: "Tiện ích (điện, nước)", example: "Utilities are not included in the rent.", illustration: "💡" },
-    { word: "Premises", phonetic: "/ˈpremɪsɪz/", meaning: "Tòa nhà / cơ sở", example: "Smoking is not allowed on the premises.", illustration: "🏬" },
-    { word: "Sublet", phonetic: "/ˌsʌbˈlet/", meaning: "Cho thuê lại", example: "He sublet the apartment for the summer.", illustration: "🔁" },
-    { word: "Deposit", phonetic: "/dɪˈpɒzɪt/", meaning: "Tiền đặt cọc", example: "A two-month deposit is required.", illustration: "💰" },
-    { word: "Vacate", phonetic: "/vəˈkeɪt/", meaning: "Dọn ra/trả lại nhà", example: "Tenants must vacate by June 1.", illustration: "🚪" }
+    { word: "Lease", phonetic: "/liːs/", pos: "noun", meaning: "Hợp đồng thuê", example: "We signed a 5-year lease.", illustration: "📑" },
+    { word: "Tenant", phonetic: "/ˈtenənt/", pos: "noun", meaning: "Người thuê", example: "The tenant pays rent monthly.", illustration: "🧑" },
+    { word: "Landlord", phonetic: "/ˈlændlɔːd/", pos: "noun", meaning: "Chủ nhà", example: "Contact the landlord for repairs.", illustration: "👨‍💼" },
+    { word: "Property", phonetic: "/ˈprɒpəti/", pos: "noun", meaning: "Bất động sản", example: "He owns several properties.", illustration: "🏘️" },
+    { word: "Square meter", phonetic: "/skweər ˈmiːtər/", pos: "noun", meaning: "Mét vuông", example: "The office is 200 square meters.", illustration: "📐" },
+    { word: "Utilities", phonetic: "/juːˈtɪlɪtiz/", pos: "noun", meaning: "Tiện ích (điện, nước)", example: "Utilities are not included in the rent.", illustration: "💡" },
+    { word: "Premises", phonetic: "/ˈpremɪsɪz/", pos: "noun", meaning: "Tòa nhà / cơ sở", example: "Smoking is not allowed on the premises.", illustration: "🏬" },
+    { word: "Sublet", phonetic: "/ˌsʌbˈlet/", pos: "verb", meaning: "Cho thuê lại", example: "He sublet the apartment for the summer.", illustration: "🔁" },
+    { word: "Deposit", phonetic: "/dɪˈpɒzɪt/", pos: "noun", meaning: "Tiền đặt cọc", example: "A two-month deposit is required.", illustration: "💰" },
+    { word: "Vacate", phonetic: "/vəˈkeɪt/", pos: "verb", meaning: "Dọn ra/trả lại nhà", example: "Tenants must vacate by June 1.", illustration: "🚪" }
   ],
   grammar: [
     {

@@ -9,16 +9,16 @@ export const IELTS_VOCAB_ART_LESSON = {
   icon: "🎨",
   examTag: "ielts",
   vocabulary: [
-    { word: "Masterpiece", phonetic: "/ˈmɑːstərpiːs/", meaning: "Kiệt tác", example: "The Mona Lisa is a true masterpiece.", illustration: "🖼️" },
-    { word: "Aesthetic", phonetic: "/esˈθetɪk/", meaning: "Thẩm mỹ", example: "The building has a unique aesthetic.", illustration: "🌸" },
-    { word: "Contemporary", phonetic: "/kənˈtempəreri/", meaning: "Đương đại", example: "She collects contemporary art.", illustration: "🎭" },
-    { word: "Patron", phonetic: "/ˈpeɪtrən/", meaning: "Người bảo trợ", example: "Wealthy patrons support local artists.", illustration: "💰" },
-    { word: "Exhibition", phonetic: "/ˌeksɪˈbɪʃən/", meaning: "Triển lãm", example: "The exhibition attracted thousands.", illustration: "🏛️" },
-    { word: "Genre", phonetic: "/ˈʒɒnrə/", meaning: "Thể loại", example: "Jazz is my favorite genre.", illustration: "🎶" },
-    { word: "Inspiration", phonetic: "/ˌɪnspəˈreɪʃən/", meaning: "Nguồn cảm hứng", example: "Nature is her main inspiration.", illustration: "💡" },
-    { word: "Sculpture", phonetic: "/ˈskʌlptʃər/", meaning: "Tác phẩm điêu khắc", example: "The park features modern sculptures.", illustration: "🗿" },
-    { word: "Innovative", phonetic: "/ˈɪnəveɪtɪv/", meaning: "Đổi mới, sáng tạo", example: "Her innovative designs won an award.", illustration: "✨" },
-    { word: "Cultural value", phonetic: "/ˈkʌltʃərəl ˈvæljuː/", meaning: "Giá trị văn hóa", example: "Folk songs hold great cultural value.", illustration: "🏵️" }
+    { word: "Masterpiece", phonetic: "/ˈmɑːstərpiːs/", pos: "noun", meaning: "Kiệt tác", example: "The Mona Lisa is a true masterpiece.", illustration: "🖼️" },
+    { word: "Aesthetic", phonetic: "/esˈθetɪk/", pos: "noun", meaning: "Thẩm mỹ", example: "The building has a unique aesthetic.", illustration: "🌸" },
+    { word: "Contemporary", phonetic: "/kənˈtempəreri/", pos: "adjective", meaning: "Đương đại", example: "She collects contemporary art.", illustration: "🎭" },
+    { word: "Patron", phonetic: "/ˈpeɪtrən/", pos: "noun", meaning: "Người bảo trợ", example: "Wealthy patrons support local artists.", illustration: "💰" },
+    { word: "Exhibition", phonetic: "/ˌeksɪˈbɪʃən/", pos: "noun", meaning: "Triển lãm", example: "The exhibition attracted thousands.", illustration: "🏛️" },
+    { word: "Genre", phonetic: "/ˈʒɒnrə/", pos: "noun", meaning: "Thể loại", example: "Jazz is my favorite genre.", illustration: "🎶" },
+    { word: "Inspiration", phonetic: "/ˌɪnspəˈreɪʃən/", pos: "noun", meaning: "Nguồn cảm hứng", example: "Nature is her main inspiration.", illustration: "💡" },
+    { word: "Sculpture", phonetic: "/ˈskʌlptʃər/", pos: "noun", meaning: "Tác phẩm điêu khắc", example: "The park features modern sculptures.", illustration: "🗿" },
+    { word: "Innovative", phonetic: "/ˈɪnəveɪtɪv/", pos: "adjective", meaning: "Đổi mới, sáng tạo", example: "Her innovative designs won an award.", illustration: "✨" },
+    { word: "Cultural value", phonetic: "/ˈkʌltʃərəl ˈvæljuː/", pos: "noun", meaning: "Giá trị văn hóa", example: "Folk songs hold great cultural value.", illustration: "🏵️" }
   ],
   grammar: [
     {

@@ -12,6 +12,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Regarding",
       phonetic: "/rɪˈɡɑːrdɪŋ/",
+      pos: "preposition",
       meaning: "Về vấn đề / Liên quan đến",
       example: "I am writing regarding your recent complaint.",
       illustration: "📌"
@@ -19,6 +20,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Furthermore",
       phonetic: "/ˌfɜːrðərˈmɔːr/",
+      pos: "adverb",
       meaning: "Hơn nữa",
       example: "Furthermore, the project is behind schedule.",
       illustration: "➕"
@@ -26,6 +28,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Hereby",
       phonetic: "/hɪrˈbaɪ/",
+      pos: "adverb",
       meaning: "Theo đây / Bằng văn bản này",
       example: "I hereby confirm my attendance.",
       illustration: "📄"
@@ -33,6 +36,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Enclose",
       phonetic: "/ɪnˈkloʊz/",
+      pos: "verb",
       meaning: "Đính kèm",
       example: "Please find enclosed my CV.",
       illustration: "📎"
@@ -40,6 +44,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Sincerely",
       phonetic: "/sɪnˈsɪərli/",
+      pos: "adverb",
       meaning: "Trân trọng",
       example: "Yours sincerely, Nguyen Van A.",
       illustration: "✉️"
@@ -47,6 +52,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Acknowledge",
       phonetic: "/əkˈnɒlɪdʒ/",
+      pos: "verb",
       meaning: "Xác nhận / Thừa nhận",
       example: "We acknowledge receipt of your letter.",
       illustration: "✅"
@@ -54,6 +60,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Emphasize",
       phonetic: "/ˈɛmfəsaɪz/",
+      pos: "verb",
       meaning: "Nhấn mạnh",
       example: "I would like to emphasize the importance of punctuality.",
       illustration: "❗"
@@ -61,6 +68,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Propose",
       phonetic: "/prəˈpoʊz/",
+      pos: "verb",
       meaning: "Đề xuất",
       example: "I propose we schedule a meeting next week.",
       illustration: "💡"
@@ -68,6 +76,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Conclude",
       phonetic: "/kənˈkluːd/",
+      pos: "verb",
       meaning: "Kết luận",
       example: "To conclude, the evidence supports our hypothesis.",
       illustration: "🏁"
@@ -75,6 +84,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Elaborate",
       phonetic: "/ɪˈlæbəreɪt/",
+      pos: "verb",
       meaning: "Trình bày chi tiết",
       example: "Could you elaborate on your proposal?",
       illustration: "🔍"
@@ -82,6 +92,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Outline",
       phonetic: "/ˈaʊtlaɪn/",
+      pos: "verb",
       meaning: "Phác thảo / Trình bày tóm tắt",
       example: "I will outline the main points below.",
       illustration: "📝"
@@ -89,6 +100,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Comply",
       phonetic: "/kəmˈplaɪ/",
+      pos: "verb",
       meaning: "Tuân thủ",
       example: "All employees must comply with the policy.",
       illustration: "✔️"
@@ -96,6 +108,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Prior to",
       phonetic: "/praɪər tuː/",
+      pos: "preposition",
       meaning: "Trước khi",
       example: "Prior to the meeting, please review the documents.",
       illustration: "⏪"
@@ -103,6 +116,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Inquire",
       phonetic: "/ɪnˈkwaɪər/",
+      pos: "verb",
       meaning: "Hỏi thăm / Tìm hiểu",
       example: "I am writing to inquire about the position.",
       illustration: "❓"
@@ -110,6 +124,7 @@ export const B2_FORMAL_WRITING_LESSON = {
     {
       word: "Forthcoming",
       phonetic: "/ˈfɔːrθˌkʌmɪŋ/",
+      pos: "adjective",
       meaning: "Sắp tới",
       example: "Details of the forthcoming event are below.",
       illustration: "📅"

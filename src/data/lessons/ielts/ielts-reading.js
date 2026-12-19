@@ -12,6 +12,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Skim",
       phonetic: "/skɪm/",
+      pos: "verb",
       meaning: "Đọc lướt",
       example: "Skim the passage to get the main idea.",
       illustration: "👀"
@@ -19,6 +20,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Scan",
       phonetic: "/skæn/",
+      pos: "verb",
       meaning: "Đọc quét / Tìm kiếm",
       example: "Scan for specific dates and names.",
       illustration: "🔎"
@@ -26,6 +28,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Paraphrase",
       phonetic: "/ˈpærəfreɪz/",
+      pos: "verb",
       meaning: "Diễn đạt lại",
       example: "The question paraphrases the passage.",
       illustration: "🔄"
@@ -33,6 +36,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Assertion",
       phonetic: "/əˈsɜːrʃən/",
+      pos: "noun",
       meaning: "Khẳng định",
       example: "The author makes a bold assertion.",
       illustration: "💬"
@@ -40,6 +44,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Implication",
       phonetic: "/ˌɪmplɪˈkeɪʃən/",
+      pos: "noun",
       meaning: "Hàm ý",
       example: "What are the implications of this study?",
       illustration: "🤔"
@@ -47,6 +52,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Undermine",
       phonetic: "/ˌʌndərˈmaɪn/",
+      pos: "verb",
       meaning: "Làm suy yếu",
       example: "This evidence undermines the theory.",
       illustration: "⛏️"
@@ -54,6 +60,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Advocate",
       phonetic: "/ˈædvəkeɪt/",
+      pos: "verb",
       meaning: "Ủng hộ / Người ủng hộ",
       example: "She advocates for environmental protection.",
       illustration: "📢"
@@ -61,6 +68,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Controversial",
       phonetic: "/ˌkɒntrəˈvɜːrʃəl/",
+      pos: "adjective",
       meaning: "Gây tranh cãi",
       example: "This is a controversial topic.",
       illustration: "⚡"
@@ -68,6 +76,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Predominantly",
       phonetic: "/prɪˈdɒmɪnəntli/",
+      pos: "adverb",
       meaning: "Chủ yếu",
       example: "The population is predominantly young.",
       illustration: "📊"
@@ -75,6 +84,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Substantial",
       phonetic: "/səbˈstænʃəl/",
+      pos: "adjective",
       meaning: "Đáng kể",
       example: "There has been a substantial improvement.",
       illustration: "📈"
@@ -82,6 +92,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Correlation",
       phonetic: "/ˌkɒrəˈleɪʃən/",
+      pos: "noun",
       meaning: "Mối tương quan",
       example: "There is a strong correlation between exercise and health.",
       illustration: "🔗"
@@ -89,6 +100,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Subsequent",
       phonetic: "/ˈsʌbsɪkwənt/",
+      pos: "adjective",
       meaning: "Tiếp theo / Về sau",
       example: "Subsequent research confirmed the findings.",
       illustration: "➡️"
@@ -96,6 +108,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Inherent",
       phonetic: "/ɪnˈhɪərənt/",
+      pos: "adjective",
       meaning: "Vốn có / Cố hữu",
       example: "There are inherent risks in this approach.",
       illustration: "🧬"
@@ -103,6 +116,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Mitigate",
       phonetic: "/ˈmɪtɪɡeɪt/",
+      pos: "verb",
       meaning: "Giảm nhẹ",
       example: "Measures to mitigate the effects of flooding.",
       illustration: "🛡️"
@@ -110,6 +124,7 @@ export const IELTS_READING_LESSON = {
     {
       word: "Empirical",
       phonetic: "/ɪmˈpɪrɪkəl/",
+      pos: "adjective",
       meaning: "Thực nghiệm",
       example: "The theory is based on empirical evidence.",
       illustration: "🔬"

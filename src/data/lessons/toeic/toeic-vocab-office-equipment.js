@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_OFFICE_EQUIPMENT_LESSON = {
   icon: "🖨️",
   examTag: "toeic",
   vocabulary: [
-    { word: "Photocopier", phonetic: "/ˈfəʊtəʊˌkɒpiər/", meaning: "Máy photocopy", example: "The photocopier is broken.", illustration: "📠" },
-    { word: "Printer", phonetic: "/ˈprɪntər/", meaning: "Máy in", example: "Add paper to the printer.", illustration: "🖨️" },
-    { word: "Scanner", phonetic: "/ˈskænər/", meaning: "Máy quét", example: "Use the scanner to digitize files.", illustration: "🖥️" },
-    { word: "Stapler", phonetic: "/ˈsteɪplər/", meaning: "Dập ghim", example: "Pass me the stapler, please.", illustration: "📎" },
-    { word: "Filing cabinet", phonetic: "/ˈfaɪlɪŋ ˈkæbɪnət/", meaning: "Tủ đựng hồ sơ", example: "Documents are in the filing cabinet.", illustration: "🗄️" },
-    { word: "Bulletin board", phonetic: "/ˈbʊlətɪn bɔːd/", meaning: "Bảng thông báo", example: "Check the bulletin board for updates.", illustration: "📌" },
-    { word: "Cubicle", phonetic: "/ˈkjuːbɪkl/", meaning: "Bàn làm việc ngăn", example: "Her cubicle is by the window.", illustration: "💼" },
-    { word: "Supply room", phonetic: "/səˈplaɪ ruːm/", meaning: "Kho văn phòng phẩm", example: "Get pens from the supply room.", illustration: "📦" },
-    { word: "Whiteboard", phonetic: "/ˈwaɪtbɔːd/", meaning: "Bảng trắng", example: "Write the agenda on the whiteboard.", illustration: "🖍️" },
-    { word: "Headset", phonetic: "/ˈhedset/", meaning: "Tai nghe có mic", example: "Use a headset for the call.", illustration: "🎧" }
+    { word: "Photocopier", phonetic: "/ˈfəʊtəʊˌkɒpiər/", pos: "noun", meaning: "Máy photocopy", example: "The photocopier is broken.", illustration: "📠" },
+    { word: "Printer", phonetic: "/ˈprɪntər/", pos: "noun", meaning: "Máy in", example: "Add paper to the printer.", illustration: "🖨️" },
+    { word: "Scanner", phonetic: "/ˈskænər/", pos: "noun", meaning: "Máy quét", example: "Use the scanner to digitize files.", illustration: "🖥️" },
+    { word: "Stapler", phonetic: "/ˈsteɪplər/", pos: "noun", meaning: "Dập ghim", example: "Pass me the stapler, please.", illustration: "📎" },
+    { word: "Filing cabinet", phonetic: "/ˈfaɪlɪŋ ˈkæbɪnət/", pos: "noun", meaning: "Tủ đựng hồ sơ", example: "Documents are in the filing cabinet.", illustration: "🗄️" },
+    { word: "Bulletin board", phonetic: "/ˈbʊlətɪn bɔːd/", pos: "noun", meaning: "Bảng thông báo", example: "Check the bulletin board for updates.", illustration: "📌" },
+    { word: "Cubicle", phonetic: "/ˈkjuːbɪkl/", pos: "noun", meaning: "Bàn làm việc ngăn", example: "Her cubicle is by the window.", illustration: "💼" },
+    { word: "Supply room", phonetic: "/səˈplaɪ ruːm/", pos: "noun", meaning: "Kho văn phòng phẩm", example: "Get pens from the supply room.", illustration: "📦" },
+    { word: "Whiteboard", phonetic: "/ˈwaɪtbɔːd/", pos: "noun", meaning: "Bảng trắng", example: "Write the agenda on the whiteboard.", illustration: "🖍️" },
+    { word: "Headset", phonetic: "/ˈhedset/", pos: "noun", meaning: "Tai nghe có mic", example: "Use a headset for the call.", illustration: "🎧" }
   ],
   grammar: [
     {

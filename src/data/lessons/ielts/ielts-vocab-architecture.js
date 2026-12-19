@@ -9,16 +9,16 @@ export const IELTS_VOCAB_ARCHITECTURE_LESSON = {
   icon: "🏛️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Skyline", phonetic: "/ˈskaɪlaɪn/", meaning: "Đường chân trời thành phố", example: "New York's skyline is iconic.", illustration: "🌆" },
-    { word: "Facade", phonetic: "/fəˈsɑːd/", meaning: "Mặt tiền", example: "The building has a glass facade.", illustration: "🏢" },
-    { word: "Renovation", phonetic: "/ˌrenəˈveɪʃən/", meaning: "Cải tạo", example: "The museum is closed for renovation.", illustration: "🔨" },
-    { word: "Preservation", phonetic: "/ˌprezəˈveɪʃən/", meaning: "Bảo tồn", example: "Heritage preservation is important.", illustration: "🛡️" },
-    { word: "Demolish", phonetic: "/dɪˈmɒlɪʃ/", meaning: "Phá dỡ", example: "Old buildings should not be demolished.", illustration: "💥" },
-    { word: "Sustainable design", phonetic: "/səˈsteɪnəbl dɪˈzaɪn/", meaning: "Thiết kế bền vững", example: "Sustainable design saves energy.", illustration: "🌱" },
-    { word: "High-rise", phonetic: "/ˈhaɪraɪz/", meaning: "Nhà cao tầng", example: "High-rise buildings dominate downtown.", illustration: "🏙️" },
-    { word: "Landmark", phonetic: "/ˈlændmɑːk/", meaning: "Công trình biểu tượng", example: "The Eiffel Tower is a landmark.", illustration: "🗼" },
-    { word: "Aesthetic appeal", phonetic: "/esˈθetɪk əˈpiːl/", meaning: "Sức hút thẩm mỹ", example: "The temple has great aesthetic appeal.", illustration: "🎨" },
-    { word: "Zoning", phonetic: "/ˈzəʊnɪŋ/", meaning: "Phân vùng quy hoạch", example: "Zoning laws regulate land use.", illustration: "📐" }
+    { word: "Skyline", phonetic: "/ˈskaɪlaɪn/", pos: "noun", meaning: "Đường chân trời thành phố", example: "New York's skyline is iconic.", illustration: "🌆" },
+    { word: "Facade", phonetic: "/fəˈsɑːd/", pos: "noun", meaning: "Mặt tiền", example: "The building has a glass facade.", illustration: "🏢" },
+    { word: "Renovation", phonetic: "/ˌrenəˈveɪʃən/", pos: "noun", meaning: "Cải tạo", example: "The museum is closed for renovation.", illustration: "🔨" },
+    { word: "Preservation", phonetic: "/ˌprezəˈveɪʃən/", pos: "noun", meaning: "Bảo tồn", example: "Heritage preservation is important.", illustration: "🛡️" },
+    { word: "Demolish", phonetic: "/dɪˈmɒlɪʃ/", pos: "verb", meaning: "Phá dỡ", example: "Old buildings should not be demolished.", illustration: "💥" },
+    { word: "Sustainable design", phonetic: "/səˈsteɪnəbl dɪˈzaɪn/", pos: "noun", meaning: "Thiết kế bền vững", example: "Sustainable design saves energy.", illustration: "🌱" },
+    { word: "High-rise", phonetic: "/ˈhaɪraɪz/", pos: "noun", meaning: "Nhà cao tầng", example: "High-rise buildings dominate downtown.", illustration: "🏙️" },
+    { word: "Landmark", phonetic: "/ˈlændmɑːk/", pos: "noun", meaning: "Công trình biểu tượng", example: "The Eiffel Tower is a landmark.", illustration: "🗼" },
+    { word: "Aesthetic appeal", phonetic: "/esˈθetɪk əˈpiːl/", pos: "noun", meaning: "Sức hút thẩm mỹ", example: "The temple has great aesthetic appeal.", illustration: "🎨" },
+    { word: "Zoning", phonetic: "/ˈzəʊnɪŋ/", pos: "noun", meaning: "Phân vùng quy hoạch", example: "Zoning laws regulate land use.", illustration: "📐" }
   ],
   grammar: [
     {

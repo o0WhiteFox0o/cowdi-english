@@ -18,6 +18,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Head",
           phonetic: "/hɛd/",
+          pos: "noun",
           meaning: "Đầu",
           example: "She nodded her head.",
           illustration: "🗣️",
@@ -34,6 +35,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Face",
           phonetic: "/feɪs/",
+          pos: "noun",
           meaning: "Khuôn mặt",
           example: "She has a beautiful face.",
           illustration: "😊",
@@ -50,6 +52,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Eye",
           phonetic: "/aɪ/",
+          pos: "noun",
           meaning: "Mắt",
           example: "She has blue eyes.",
           illustration: "👁️",
@@ -66,6 +69,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Ear",
           phonetic: "/ɪr/",
+          pos: "noun",
           meaning: "Tai",
           example: "He whispered in my ear.",
           illustration: "👂",
@@ -82,6 +86,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Nose",
           phonetic: "/noʊz/",
+          pos: "noun",
           meaning: "Mũi",
           example: "The dog has a wet nose.",
           illustration: "👃",
@@ -98,6 +103,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Mouth",
           phonetic: "/maʊθ/",
+          pos: "noun",
           meaning: "Miệng",
           example: "Open your mouth wide.",
           illustration: "👄",
@@ -114,6 +120,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Tooth",
           phonetic: "/tuːθ/",
+          pos: "noun",
           meaning: "Răng",
           example: "Brush your teeth twice a day.",
           illustration: "🦷",
@@ -129,6 +136,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Tongue",
           phonetic: "/tʌŋ/",
+          pos: "noun",
           meaning: "Lưỡi",
           example: "The tongue helps us taste food.",
           illustration: "👅",
@@ -143,6 +151,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Lip",
           phonetic: "/lɪp/",
+          pos: "noun",
           meaning: "Môi",
           example: "She put lipstick on her lips.",
           illustration: "💋",
@@ -157,6 +166,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Cheek",
           phonetic: "/tʃiːk/",
+          pos: "noun",
           meaning: "Má",
           example: "The baby has chubby cheeks.",
           illustration: "😊",
@@ -171,6 +181,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Chin",
           phonetic: "/tʃɪn/",
+          pos: "noun",
           meaning: "Cằm",
           example: "He rested his chin on his hand.",
           illustration: "🧔",
@@ -185,6 +196,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Forehead",
           phonetic: "/ˈfɔːrhɛd/",
+          pos: "noun",
           meaning: "Trán",
           example: "She wiped sweat from her forehead.",
           illustration: "😓",
@@ -199,6 +211,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Eyebrow",
           phonetic: "/ˈaɪbraʊ/",
+          pos: "noun",
           meaning: "Lông mày",
           example: "She raised her eyebrow in surprise.",
           illustration: "🤨",
@@ -213,6 +226,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Eyelash",
           phonetic: "/ˈaɪlæʃ/",
+          pos: "noun",
           meaning: "Lông mi",
           example: "She has long eyelashes.",
           illustration: "👁️",
@@ -227,6 +241,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Neck",
           phonetic: "/nɛk/",
+          pos: "noun",
           meaning: "Cổ",
           example: "She wore a necklace around her neck.",
           illustration: "📿",
@@ -241,6 +256,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Shoulder",
           phonetic: "/ˈʃoʊldər/",
+          pos: "noun",
           meaning: "Vai",
           example: "He put his hand on my shoulder.",
           illustration: "💪",
@@ -256,6 +272,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Arm",
           phonetic: "/ɑːrm/",
+          pos: "noun",
           meaning: "Cánh tay",
           example: "She raised her arm to wave.",
           illustration: "💪",
@@ -270,6 +287,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Elbow",
           phonetic: "/ˈɛlboʊ/",
+          pos: "noun",
           meaning: "Khuỷu tay",
           example: "He bumped his elbow on the table.",
           illustration: "🦾",
@@ -284,6 +302,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Wrist",
           phonetic: "/rɪst/",
+          pos: "noun",
           meaning: "Cổ tay",
           example: "She wears a watch on her wrist.",
           illustration: "⌚",
@@ -298,6 +317,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Hand",
           phonetic: "/hænd/",
+          pos: "noun",
           meaning: "Bàn tay",
           example: "Please wash your hands.",
           illustration: "🤚",
@@ -314,6 +334,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Finger",
           phonetic: "/ˈfɪŋɡər/",
+          pos: "noun",
           meaning: "Ngón tay",
           example: "She pointed her finger at the map.",
           illustration: "☝️",
@@ -330,6 +351,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Thumb",
           phonetic: "/θʌm/",
+          pos: "noun",
           meaning: "Ngón cái",
           example: "He gave a thumbs up.",
           illustration: "👍",
@@ -344,6 +366,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Palm",
           phonetic: "/pɑːm/",
+          pos: "noun",
           meaning: "Lòng bàn tay",
           example: "She held the coin in her palm.",
           illustration: "🤲",
@@ -358,6 +381,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Chest",
           phonetic: "/tʃɛst/",
+          pos: "noun",
           meaning: "Ngực",
           example: "He felt pain in his chest.",
           illustration: "🫁",
@@ -372,6 +396,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Back",
           phonetic: "/bæk/",
+          pos: "noun",
           meaning: "Lưng",
           example: "My back hurts from sitting too long.",
           illustration: "🔙",
@@ -388,6 +413,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Stomach",
           phonetic: "/ˈstʌmək/",
+          pos: "noun",
           meaning: "Bụng / Dạ dày",
           example: "My stomach is growling.",
           illustration: "🤰",
@@ -402,6 +428,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Waist",
           phonetic: "/weɪst/",
+          pos: "noun",
           meaning: "Eo",
           example: "She has a slim waist.",
           illustration: "👗",
@@ -416,6 +443,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Hip",
           phonetic: "/hɪp/",
+          pos: "noun",
           meaning: "Hông",
           example: "She put her hands on her hips.",
           illustration: "💃",
@@ -430,6 +458,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Leg",
           phonetic: "/lɛɡ/",
+          pos: "noun",
           meaning: "Chân (cả chân)",
           example: "He broke his leg playing football.",
           illustration: "🦵",
@@ -446,6 +475,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Knee",
           phonetic: "/niː/",
+          pos: "noun",
           meaning: "Đầu gối",
           example: "She fell and hurt her knee.",
           illustration: "🦵",
@@ -461,6 +491,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Ankle",
           phonetic: "/ˈæŋkəl/",
+          pos: "noun",
           meaning: "Mắt cá chân",
           example: "She twisted her ankle while running.",
           illustration: "🦶",
@@ -475,6 +506,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Foot",
           phonetic: "/fʊt/",
+          pos: "noun",
           meaning: "Bàn chân",
           example: "He stepped on my foot.",
           illustration: "🦶",
@@ -491,6 +523,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Toe",
           phonetic: "/toʊ/",
+          pos: "noun",
           meaning: "Ngón chân",
           example: "She painted her toenails red.",
           illustration: "🦶",
@@ -505,6 +538,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Skin",
           phonetic: "/skɪn/",
+          pos: "noun",
           meaning: "Da",
           example: "She has smooth skin.",
           illustration: "✋",
@@ -520,6 +554,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Bone",
           phonetic: "/boʊn/",
+          pos: "noun",
           meaning: "Xương",
           example: "The human body has 206 bones.",
           illustration: "🦴",
@@ -535,6 +570,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Muscle",
           phonetic: "/ˈmʌsəl/",
+          pos: "noun",
           meaning: "Cơ bắp",
           example: "Exercise helps build muscles.",
           illustration: "💪",
@@ -550,6 +586,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Blood",
           phonetic: "/blʌd/",
+          pos: "noun",
           meaning: "Máu",
           example: "Blood carries oxygen to the body.",
           illustration: "🩸",
@@ -565,6 +602,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Heart",
           phonetic: "/hɑːrt/",
+          pos: "noun",
           meaning: "Tim",
           example: "The heart pumps blood through the body.",
           illustration: "❤️",
@@ -581,6 +619,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Brain",
           phonetic: "/breɪn/",
+          pos: "noun",
           meaning: "Não",
           example: "The brain controls all body functions.",
           illustration: "🧠",
@@ -597,6 +636,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Lung",
           phonetic: "/lʌŋ/",
+          pos: "noun",
           meaning: "Phổi",
           example: "We breathe air into our lungs.",
           illustration: "🫁",
@@ -619,6 +659,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Tall",
           phonetic: "/tɔːl/",
+          pos: "adjective",
           meaning: "Cao",
           example: "He is very tall.",
           illustration: "📏",
@@ -635,6 +676,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Short",
           phonetic: "/ʃɔːrt/",
+          pos: "adjective",
           meaning: "Thấp / Ngắn",
           example: "She is short but strong.",
           illustration: "📐",
@@ -651,6 +693,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Fat",
           phonetic: "/fæt/",
+          pos: "adjective",
           meaning: "Béo / Mập",
           example: "The cat is fat and lazy.",
           illustration: "🐱",
@@ -667,6 +710,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Thin",
           phonetic: "/θɪn/",
+          pos: "adjective",
           meaning: "Gầy / Ốm",
           example: "She looks very thin.",
           illustration: "🧍",
@@ -683,6 +727,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Slim",
           phonetic: "/slɪm/",
+          pos: "adjective",
           meaning: "Mảnh mai",
           example: "She has a slim figure.",
           illustration: "💃",
@@ -697,6 +742,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Muscular",
           phonetic: "/ˈmʌskjʊlər/",
+          pos: "adjective",
           meaning: "Cơ bắp",
           example: "He is tall and muscular.",
           illustration: "💪",
@@ -711,6 +757,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Chubby",
           phonetic: "/ˈtʃʌbi/",
+          pos: "adjective",
           meaning: "Mũm mĩm",
           example: "The baby is chubby and cute.",
           illustration: "👶",
@@ -725,6 +772,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Handsome",
           phonetic: "/ˈhænsəm/",
+          pos: "adjective",
           meaning: "Đẹp trai",
           example: "He is a handsome young man.",
           illustration: "🤵",
@@ -741,6 +789,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Beautiful",
           phonetic: "/ˈbjuːtɪfʊl/",
+          pos: "adjective",
           meaning: "Xinh đẹp",
           example: "She is a beautiful woman.",
           illustration: "👸",
@@ -757,6 +806,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Pretty",
           phonetic: "/ˈprɪti/",
+          pos: "adjective",
           meaning: "Xinh xắn",
           example: "What a pretty dress!",
           illustration: "🌸",
@@ -772,6 +822,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Ugly",
           phonetic: "/ˈʌɡli/",
+          pos: "adjective",
           meaning: "Xấu xí",
           example: "The old building looks ugly.",
           illustration: "🏚️",
@@ -786,6 +837,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Cute",
           phonetic: "/kjuːt/",
+          pos: "adjective",
           meaning: "Dễ thương",
           example: "What a cute puppy!",
           illustration: "🐶",
@@ -801,6 +853,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Young",
           phonetic: "/jʌŋ/",
+          pos: "adjective",
           meaning: "Trẻ",
           example: "She looks young for her age.",
           illustration: "👧",
@@ -817,6 +870,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Old",
           phonetic: "/oʊld/",
+          pos: "adjective",
           meaning: "Già",
           example: "My grandfather is very old.",
           illustration: "👴",
@@ -833,6 +887,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Bald",
           phonetic: "/bɔːld/",
+          pos: "adjective",
           meaning: "Hói",
           example: "He went bald in his thirties.",
           illustration: "👨‍🦲",
@@ -847,6 +902,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Curly",
           phonetic: "/ˈkɜːrli/",
+          pos: "adjective",
           meaning: "Xoăn",
           example: "She has curly hair.",
           illustration: "👩‍🦱",
@@ -861,6 +917,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Straight",
           phonetic: "/streɪt/",
+          pos: "adjective",
           meaning: "Thẳng",
           example: "He has straight black hair.",
           illustration: "🧑",
@@ -875,6 +932,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Blonde",
           phonetic: "/blɒnd/",
+          pos: "adjective",
           meaning: "Tóc vàng",
           example: "She has long blonde hair.",
           illustration: "👱‍♀️",
@@ -889,6 +947,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Beard",
           phonetic: "/bɪrd/",
+          pos: "noun",
           meaning: "Râu",
           example: "He grew a long beard.",
           illustration: "🧔",
@@ -903,6 +962,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Freckles",
           phonetic: "/ˈfrɛkəlz/",
+          pos: "noun",
           meaning: "Tàn nhang",
           example: "She has cute freckles on her nose.",
           illustration: "🧒",
@@ -917,6 +977,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Wrinkle",
           phonetic: "/ˈrɪŋkəl/",
+          pos: "noun",
           meaning: "Nếp nhăn",
           example: "She has wrinkles around her eyes.",
           illustration: "👵",
@@ -931,6 +992,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Scar",
           phonetic: "/skɑːr/",
+          pos: "noun",
           meaning: "Sẹo",
           example: "He has a scar on his arm.",
           illustration: "🩹",
@@ -945,6 +1007,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Pale",
           phonetic: "/peɪl/",
+          pos: "adjective",
           meaning: "Nhợt nhạt",
           example: "She looks pale today.",
           illustration: "😶",
@@ -960,6 +1023,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Tan",
           phonetic: "/tæn/",
+          pos: "noun",
           meaning: "Rám nắng",
           example: "He got a nice tan at the beach.",
           illustration: "☀️",
@@ -974,6 +1038,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Plump",
           phonetic: "/plʌmp/",
+          pos: "adjective",
           meaning: "Đầy đặn",
           example: "She has plump cheeks.",
           illustration: "😊",
@@ -998,6 +1063,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Kind",
           phonetic: "/kaɪnd/",
+          pos: "adjective",
           meaning: "Tốt bụng",
           example: "She is a very kind person.",
           illustration: "💖",
@@ -1013,6 +1079,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Brave",
           phonetic: "/breɪv/",
+          pos: "adjective",
           meaning: "Dũng cảm",
           example: "The brave soldier saved the child.",
           illustration: "🦸",
@@ -1028,6 +1095,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Honest",
           phonetic: "/ˈɒnɪst/",
+          pos: "adjective",
           meaning: "Trung thực",
           example: "He is always honest with me.",
           illustration: "🤝",
@@ -1043,6 +1111,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Lazy",
           phonetic: "/ˈleɪzi/",
+          pos: "adjective",
           meaning: "Lười biếng",
           example: "The lazy cat sleeps all day.",
           illustration: "🦥",
@@ -1058,6 +1127,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Shy",
           phonetic: "/ʃaɪ/",
+          pos: "adjective",
           meaning: "Nhút nhát",
           example: "She is too shy to speak in public.",
           illustration: "😳",
@@ -1073,6 +1143,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Confident",
           phonetic: "/ˈkɒnfɪdənt/",
+          pos: "adjective",
           meaning: "Tự tin",
           example: "He is confident in his abilities.",
           illustration: "😎",
@@ -1088,6 +1159,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Generous",
           phonetic: "/ˈdʒɛnərəs/",
+          pos: "adjective",
           meaning: "Hào phóng",
           example: "He is generous with his time.",
           illustration: "🎁",
@@ -1102,6 +1174,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Selfish",
           phonetic: "/ˈsɛlfɪʃ/",
+          pos: "adjective",
           meaning: "Ích kỷ",
           example: "Don't be selfish, share with others.",
           illustration: "😤",
@@ -1117,6 +1190,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Patient",
           phonetic: "/ˈpeɪʃənt/",
+          pos: "adjective",
           meaning: "Kiên nhẫn",
           example: "A good teacher is patient.",
           illustration: "🧘",
@@ -1132,6 +1206,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Stubborn",
           phonetic: "/ˈstʌbərn/",
+          pos: "adjective",
           meaning: "Bướng bỉnh",
           example: "He is too stubborn to change his mind.",
           illustration: "🐂",
@@ -1147,6 +1222,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Cheerful",
           phonetic: "/ˈtʃɪrfʊl/",
+          pos: "adjective",
           meaning: "Vui vẻ",
           example: "She is always cheerful and smiling.",
           illustration: "😄",
@@ -1161,6 +1237,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Serious",
           phonetic: "/ˈsɪriəs/",
+          pos: "adjective",
           meaning: "Nghiêm túc",
           example: "He looks very serious today.",
           illustration: "😐",
@@ -1175,6 +1252,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Clever",
           phonetic: "/ˈklɛvər/",
+          pos: "adjective",
           meaning: "Thông minh",
           example: "She is a clever student.",
           illustration: "🧠",
@@ -1191,6 +1269,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Curious",
           phonetic: "/ˈkjʊriəs/",
+          pos: "adjective",
           meaning: "Tò mò",
           example: "Children are naturally curious.",
           illustration: "🔍",
@@ -1207,6 +1286,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Polite",
           phonetic: "/pəˈlaɪt/",
+          pos: "adjective",
           meaning: "Lịch sự",
           example: "He is always polite to everyone.",
           illustration: "🎩",
@@ -1221,6 +1301,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Rude",
           phonetic: "/ruːd/",
+          pos: "adjective",
           meaning: "Thô lỗ",
           example: "It is rude to interrupt others.",
           illustration: "😡",
@@ -1237,6 +1318,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Friendly",
           phonetic: "/ˈfrɛndli/",
+          pos: "adjective",
           meaning: "Thân thiện",
           example: "The neighbors are very friendly.",
           illustration: "🤗",
@@ -1252,6 +1334,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Cruel",
           phonetic: "/ˈkruːəl/",
+          pos: "adjective",
           meaning: "Tàn nhẫn",
           example: "The cruel king punished everyone.",
           illustration: "👿",
@@ -1267,6 +1350,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Humble",
           phonetic: "/ˈhʌmbəl/",
+          pos: "adjective",
           meaning: "Khiêm tốn",
           example: "Despite his success, he remains humble.",
           illustration: "🙏",
@@ -1281,6 +1365,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Ambitious",
           phonetic: "/æmˈbɪʃəs/",
+          pos: "adjective",
           meaning: "Tham vọng",
           example: "She is ambitious and hardworking.",
           illustration: "🚀",
@@ -1296,6 +1381,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Loyal",
           phonetic: "/ˈlɔɪəl/",
+          pos: "adjective",
           meaning: "Trung thành",
           example: "A dog is a loyal companion.",
           illustration: "🐕",
@@ -1312,6 +1398,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Talkative",
           phonetic: "/ˈtɔːkətɪv/",
+          pos: "adjective",
           meaning: "Hay nói",
           example: "She is very talkative.",
           illustration: "🗣️",
@@ -1326,6 +1413,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Quiet",
           phonetic: "/ˈkwaɪət/",
+          pos: "adjective",
           meaning: "Ít nói / Yên lặng",
           example: "He is a quiet person.",
           illustration: "🤫",
@@ -1340,6 +1428,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Optimistic",
           phonetic: "/ˌɒptɪˈmɪstɪk/",
+          pos: "adjective",
           meaning: "Lạc quan",
           example: "She is optimistic about the future.",
           illustration: "🌟",
@@ -1355,6 +1444,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Pessimistic",
           phonetic: "/ˌpɛsɪˈmɪstɪk/",
+          pos: "adjective",
           meaning: "Bi quan",
           example: "He is too pessimistic about everything.",
           illustration: "😞",
@@ -1378,6 +1468,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Happy",
           phonetic: "/ˈhæpi/",
+          pos: "adjective",
           meaning: "Vui vẻ",
           example: "I am so happy to see you!",
           illustration: "😃",
@@ -1394,6 +1485,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Sad",
           phonetic: "/sæd/",
+          pos: "adjective",
           meaning: "Buồn",
           example: "She felt sad after the movie.",
           illustration: "😢",
@@ -1410,6 +1502,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Angry",
           phonetic: "/ˈæŋɡri/",
+          pos: "adjective",
           meaning: "Tức giận",
           example: "He was angry about the decision.",
           illustration: "😠",
@@ -1426,6 +1519,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Scared",
           phonetic: "/skɛrd/",
+          pos: "adjective",
           meaning: "Sợ hãi",
           example: "The child was scared of the dark.",
           illustration: "😨",
@@ -1442,6 +1536,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Surprised",
           phonetic: "/sərˈpraɪzd/",
+          pos: "adjective",
           meaning: "Ngạc nhiên",
           example: "We were surprised by the news.",
           illustration: "😲",
@@ -1458,6 +1553,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Excited",
           phonetic: "/ɪkˈsaɪtɪd/",
+          pos: "adjective",
           meaning: "Phấn khích",
           example: "The kids are excited about the trip.",
           illustration: "🤩",
@@ -1474,6 +1570,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Bored",
           phonetic: "/bɔːrd/",
+          pos: "adjective",
           meaning: "Chán",
           example: "I am bored with this movie.",
           illustration: "😑",
@@ -1490,6 +1587,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Tired",
           phonetic: "/ˈtaɪərd/",
+          pos: "adjective",
           meaning: "Mệt mỏi",
           example: "I am so tired after work.",
           illustration: "😴",
@@ -1506,6 +1604,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Nervous",
           phonetic: "/ˈnɜːrvəs/",
+          pos: "adjective",
           meaning: "Hồi hộp / Lo lắng",
           example: "She felt nervous before the exam.",
           illustration: "😰",
@@ -1522,6 +1621,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Proud",
           phonetic: "/praʊd/",
+          pos: "adjective",
           meaning: "Tự hào",
           example: "I am proud of my son.",
           illustration: "🥇",
@@ -1537,6 +1637,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Jealous",
           phonetic: "/ˈdʒɛləs/",
+          pos: "adjective",
           meaning: "Ghen tị",
           example: "She was jealous of her friend.",
           illustration: "😒",
@@ -1551,6 +1652,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Ashamed",
           phonetic: "/əˈʃeɪmd/",
+          pos: "adjective",
           meaning: "Xấu hổ",
           example: "He felt ashamed of his mistake.",
           illustration: "😳",
@@ -1566,6 +1668,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Grateful",
           phonetic: "/ˈɡreɪtfʊl/",
+          pos: "adjective",
           meaning: "Biết ơn",
           example: "I am grateful for your help.",
           illustration: "🙏",
@@ -1582,6 +1685,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Lonely",
           phonetic: "/ˈloʊnli/",
+          pos: "adjective",
           meaning: "Cô đơn",
           example: "She felt lonely in the new city.",
           illustration: "😔",
@@ -1597,6 +1701,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Confused",
           phonetic: "/kənˈfjuːzd/",
+          pos: "adjective",
           meaning: "Bối rối",
           example: "I am confused by these instructions.",
           illustration: "😕",
@@ -1611,6 +1716,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Disappointed",
           phonetic: "/ˌdɪsəˈpɔɪntɪd/",
+          pos: "adjective",
           meaning: "Thất vọng",
           example: "I was disappointed with the result.",
           illustration: "😞",
@@ -1625,6 +1731,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Calm",
           phonetic: "/kɑːm/",
+          pos: "adjective",
           meaning: "Bình tĩnh",
           example: "Stay calm during the storm.",
           illustration: "🧘",
@@ -1641,6 +1748,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Anxious",
           phonetic: "/ˈæŋkʃəs/",
+          pos: "adjective",
           meaning: "Lo âu",
           example: "She felt anxious about the interview.",
           illustration: "😟",
@@ -1657,6 +1765,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Embarrassed",
           phonetic: "/ɪmˈbærəst/",
+          pos: "adjective",
           meaning: "Ngượng ngùng",
           example: "He was embarrassed by the mistake.",
           illustration: "🫣",
@@ -1671,6 +1780,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Content",
           phonetic: "/kənˈtɛnt/",
+          pos: "adjective",
           meaning: "Hài lòng",
           example: "She is content with her life.",
           illustration: "☺️",
@@ -1694,6 +1804,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Husband",
           phonetic: "/ˈhʌzbənd/",
+          pos: "noun",
           meaning: "Chồng",
           example: "Her husband is a doctor.",
           illustration: "🤵",
@@ -1709,6 +1820,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Wife",
           phonetic: "/waɪf/",
+          pos: "noun",
           meaning: "Vợ",
           example: "His wife is a teacher.",
           illustration: "👰",
@@ -1724,6 +1836,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Parent",
           phonetic: "/ˈpɛrənt/",
+          pos: "noun",
           meaning: "Phụ huynh",
           example: "Both parents attended the meeting.",
           illustration: "👫",
@@ -1738,6 +1851,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Child",
           phonetic: "/tʃaɪld/",
+          pos: "noun",
           meaning: "Con / Trẻ em",
           example: "The child is playing in the park.",
           illustration: "👧",
@@ -1752,6 +1866,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Baby",
           phonetic: "/ˈbeɪbi/",
+          pos: "noun",
           meaning: "Em bé",
           example: "The baby is sleeping peacefully.",
           illustration: "👶",
@@ -1767,6 +1882,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Uncle",
           phonetic: "/ˈʌŋkəl/",
+          pos: "noun",
           meaning: "Chú / Bác",
           example: "My uncle lives in Hanoi.",
           illustration: "👨",
@@ -1781,6 +1897,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Aunt",
           phonetic: "/ænt/",
+          pos: "noun",
           meaning: "Cô / Dì",
           example: "My aunt makes the best cakes.",
           illustration: "👩",
@@ -1795,6 +1912,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Cousin",
           phonetic: "/ˈkʌzən/",
+          pos: "noun",
           meaning: "Anh chị em họ",
           example: "My cousin is the same age as me.",
           illustration: "👦",
@@ -1809,6 +1927,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Nephew",
           phonetic: "/ˈnɛfjuː/",
+          pos: "noun",
           meaning: "Cháu trai",
           example: "My nephew just started school.",
           illustration: "👦",
@@ -1823,6 +1942,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Niece",
           phonetic: "/niːs/",
+          pos: "noun",
           meaning: "Cháu gái",
           example: "My niece loves drawing.",
           illustration: "👧",
@@ -1837,6 +1957,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Grandchild",
           phonetic: "/ˈɡræntʃaɪld/",
+          pos: "noun",
           meaning: "Cháu (ông bà)",
           example: "They have five grandchildren.",
           illustration: "👶",
@@ -1851,6 +1972,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Relative",
           phonetic: "/ˈrɛlətɪv/",
+          pos: "noun",
           meaning: "Họ hàng",
           example: "We visited our relatives during Tet.",
           illustration: "👪",
@@ -1865,6 +1987,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Neighbor",
           phonetic: "/ˈneɪbər/",
+          pos: "noun",
           meaning: "Hàng xóm",
           example: "Our neighbor is very friendly.",
           illustration: "🏘️",
@@ -1879,6 +2002,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Colleague",
           phonetic: "/ˈkɒliːɡ/",
+          pos: "noun",
           meaning: "Đồng nghiệp",
           example: "She invited her colleagues to the party.",
           illustration: "👔",
@@ -1893,6 +2017,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Classmate",
           phonetic: "/ˈklæsmeɪt/",
+          pos: "noun",
           meaning: "Bạn cùng lớp",
           example: "He is my classmate in math.",
           illustration: "🎓",
@@ -1907,6 +2032,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Boyfriend",
           phonetic: "/ˈbɔɪfrɛnd/",
+          pos: "noun",
           meaning: "Bạn trai",
           example: "Her boyfriend gave her flowers.",
           illustration: "💐",
@@ -1921,6 +2047,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Girlfriend",
           phonetic: "/ˈɡɜːrlfrɛnd/",
+          pos: "noun",
           meaning: "Bạn gái",
           example: "His girlfriend is very smart.",
           illustration: "💝",
@@ -1935,6 +2062,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Fiancé",
           phonetic: "/fiˈɒnseɪ/",
+          pos: "noun",
           meaning: "Hôn phu / Hôn thê",
           example: "She introduced her fiancé to the family.",
           illustration: "💍",
@@ -1949,6 +2077,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Widow",
           phonetic: "/ˈwɪdoʊ/",
+          pos: "noun",
           meaning: "Góa phụ",
           example: "The widow lives alone.",
           illustration: "🖤",
@@ -1963,6 +2092,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Orphan",
           phonetic: "/ˈɔːrfən/",
+          pos: "noun",
           meaning: "Mồ côi",
           example: "The orphan was adopted by a kind family.",
           illustration: "🏠",
@@ -1985,6 +2115,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Born",
           phonetic: "/bɔːrn/",
+          pos: "verb",
           meaning: "Sinh ra",
           example: "She was born in 2005.",
           illustration: "👶",
@@ -1999,6 +2130,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Grow up",
           phonetic: "/ɡroʊ ʌp/",
+          pos: "phrasal verb",
           meaning: "Lớn lên",
           example: "He grew up in a small town.",
           illustration: "📈",
@@ -2013,6 +2145,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Teenager",
           phonetic: "/ˈtiːneɪdʒər/",
+          pos: "noun",
           meaning: "Thiếu niên",
           example: "Teenagers love social media.",
           illustration: "🧑",
@@ -2027,6 +2160,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Adult",
           phonetic: "/əˈdʌlt/",
+          pos: "noun",
           meaning: "Người lớn",
           example: "He became an adult at 18.",
           illustration: "🧑‍💼",
@@ -2041,6 +2175,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Elderly",
           phonetic: "/ˈɛldərli/",
+          pos: "noun",
           meaning: "Người cao tuổi",
           example: "The elderly need more care.",
           illustration: "👴",
@@ -2055,6 +2190,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Breathe",
           phonetic: "/briːð/",
+          pos: "verb",
           meaning: "Thở",
           example: "Take a deep breath and relax.",
           illustration: "🌬️",
@@ -2069,6 +2205,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Sleep",
           phonetic: "/sliːp/",
+          pos: "verb",
           meaning: "Ngủ",
           example: "I sleep eight hours every night.",
           illustration: "😴",
@@ -2083,6 +2220,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Wake up",
           phonetic: "/weɪk ʌp/",
+          pos: "phrase",
           meaning: "Thức dậy",
           example: "I wake up at 6 AM every day.",
           illustration: "⏰",
@@ -2097,6 +2235,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Walk",
           phonetic: "/wɔːk/",
+          pos: "verb",
           meaning: "Đi bộ",
           example: "She walks to school every day.",
           illustration: "🚶",
@@ -2111,6 +2250,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Run",
           phonetic: "/rʌn/",
+          pos: "verb",
           meaning: "Chạy",
           example: "He runs 5 km every morning.",
           illustration: "🏃",
@@ -2125,6 +2265,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Sit",
           phonetic: "/sɪt/",
+          pos: "verb",
           meaning: "Ngồi",
           example: "Please sit down.",
           illustration: "🪑",
@@ -2139,6 +2280,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Stand",
           phonetic: "/stænd/",
+          pos: "verb",
           meaning: "Đứng",
           example: "Stand up straight.",
           illustration: "🧍",
@@ -2153,6 +2295,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Speak",
           phonetic: "/spiːk/",
+          pos: "verb",
           meaning: "Nói",
           example: "She speaks three languages.",
           illustration: "🗣️",
@@ -2167,6 +2310,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Listen",
           phonetic: "/ˈlɪsən/",
+          pos: "verb",
           meaning: "Nghe",
           example: "Listen carefully to the teacher.",
           illustration: "👂",
@@ -2181,6 +2325,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Think",
           phonetic: "/θɪŋk/",
+          pos: "verb",
           meaning: "Suy nghĩ",
           example: "Think before you speak.",
           illustration: "💭",
@@ -2195,6 +2340,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Laugh",
           phonetic: "/læf/",
+          pos: "verb",
           meaning: "Cười (lớn)",
           example: "The joke made everyone laugh.",
           illustration: "😂",
@@ -2209,6 +2355,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Cry",
           phonetic: "/kraɪ/",
+          pos: "verb",
           meaning: "Khóc",
           example: "The baby started to cry.",
           illustration: "😭",
@@ -2223,6 +2370,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Smile",
           phonetic: "/smaɪl/",
+          pos: "noun",
           meaning: "Mỉm cười",
           example: "She gave him a warm smile.",
           illustration: "😊",
@@ -2237,6 +2385,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Hug",
           phonetic: "/hʌɡ/",
+          pos: "verb",
           meaning: "Ôm",
           example: "She hugged her mother tightly.",
           illustration: "🤗",
@@ -2251,6 +2400,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Wave",
           phonetic: "/weɪv/",
+          pos: "verb",
           meaning: "Vẫy tay",
           example: "He waved goodbye to his friends.",
           illustration: "👋",
@@ -2273,6 +2423,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Soul",
           phonetic: "/soʊl/",
+          pos: "noun",
           meaning: "Linh hồn",
           example: "Music touches the soul.",
           illustration: "✨"
@@ -2286,6 +2437,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Mind",
           phonetic: "/maɪnd/",
+          pos: "noun",
           meaning: "Tâm trí",
           example: "Keep an open mind.",
           illustration: "🧠"
@@ -2299,6 +2451,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Spirit",
           phonetic: "/ˈspɪrɪt/",
+          pos: "noun",
           meaning: "Tinh thần",
           example: "She has a strong spirit.",
           illustration: "💫"
@@ -2312,6 +2465,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Voice",
           phonetic: "/vɔɪs/",
+          pos: "noun",
           meaning: "Giọng nói",
           example: "He has a deep voice.",
           illustration: "🗣️"
@@ -2325,6 +2479,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Tear",
           phonetic: "/tɪr/",
+          pos: "noun",
           meaning: "Nước mắt",
           example: "Tears rolled down her cheeks.",
           illustration: "😢"
@@ -2338,6 +2493,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Sweat",
           phonetic: "/swɛt/",
+          pos: "noun",
           meaning: "Mồ hôi",
           example: "Sweat dripped from his face.",
           illustration: "💦"
@@ -2351,6 +2507,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Breath",
           phonetic: "/brɛθ/",
+          pos: "noun",
           meaning: "Hơi thở",
           example: "Take a deep breath.",
           illustration: "💨"
@@ -2364,6 +2521,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Dream",
           phonetic: "/driːm/",
+          pos: "noun",
           meaning: "Giấc mơ",
           example: "I had a strange dream.",
           illustration: "💭"
@@ -2377,6 +2535,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Memory",
           phonetic: "/ˈmɛməri/",
+          pos: "noun",
           meaning: "Trí nhớ / kỷ niệm",
           example: "She has a good memory.",
           illustration: "🧠"
@@ -2390,6 +2549,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Feeling",
           phonetic: "/ˈfiːlɪŋ/",
+          pos: "noun",
           meaning: "Cảm giác",
           example: "What a wonderful feeling!",
           illustration: "💖"
@@ -2403,6 +2563,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Thought",
           phonetic: "/θɔːt/",
+          pos: "noun",
           meaning: "Suy nghĩ",
           example: "Lost in thought.",
           illustration: "💡"
@@ -2416,6 +2577,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Personality",
           phonetic: "/ˌpɜːrsəˈnæləti/",
+          pos: "noun",
           meaning: "Tính cách",
           example: "She has a bright personality.",
           illustration: "😃"
@@ -2429,6 +2591,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Behavior",
           phonetic: "/bɪˈheɪvjər/",
+          pos: "noun",
           meaning: "Hành vi",
           example: "Good behavior is rewarded.",
           illustration: "👍"
@@ -2442,6 +2605,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Habit",
           phonetic: "/ˈhæbɪt/",
+          pos: "noun",
           meaning: "Thói quen",
           example: "Reading is a good habit.",
           illustration: "🔁"
@@ -2455,6 +2619,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Emotion",
           phonetic: "/ɪˈmoʊʃən/",
+          pos: "noun",
           meaning: "Cảm xúc",
           example: "Control your emotions.",
           illustration: "💗"
@@ -2468,6 +2633,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Age",
           phonetic: "/eɪdʒ/",
+          pos: "noun",
           meaning: "Tuổi",
           example: "What is your age?",
           illustration: "🔢"
@@ -2481,6 +2647,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Health",
           phonetic: "/hɛlθ/",
+          pos: "noun",
           meaning: "Sức khỏe",
           example: "Your health is important.",
           illustration: "❤️"
@@ -2494,6 +2661,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Life",
           phonetic: "/laɪf/",
+          pos: "noun",
           meaning: "Cuộc sống",
           example: "Enjoy life every day.",
           illustration: "🌱"
@@ -2507,6 +2675,7 @@ export const HUMAN_TOPIC = {
         {
           word: "Death",
           phonetic: "/dɛθ/",
+          pos: "noun",
           meaning: "Cái chết",
           example: "Life and death are natural.",
           illustration: "🕊️"

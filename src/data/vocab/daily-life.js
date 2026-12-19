@@ -18,6 +18,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Hairbrush",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lược chải tóc",
           "example": "",
           "illustration": "⏰"
@@ -25,6 +26,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Soap bar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bánh xà phòng",
           "example": "",
           "illustration": "⏰"
@@ -32,6 +34,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Alarm clock",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng hồ báo thức",
           "example": "",
           "illustration": "⏰"
@@ -39,6 +42,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Slipper",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dép đi trong phòng",
           "example": "",
           "illustration": "⏰"
@@ -46,6 +50,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Lunchbox",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hộp cơm trưa",
           "example": "",
           "illustration": "⏰"
@@ -53,6 +58,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Water bottle",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bình nước cá nhân",
           "example": "",
           "illustration": "⏰"
@@ -60,6 +66,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Keychain",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Móc chìa khóa",
           "example": "",
           "illustration": "⏰"
@@ -67,6 +74,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Umbrella",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cái ô che mưa nắng",
           "example": "",
           "illustration": "⏰"
@@ -74,6 +82,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Shopping bag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Túi đi chợ",
           "example": "",
           "illustration": "⏰"
@@ -81,6 +90,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Alarm",
           "phonetic": "/əˈlɑːrm/",
+          "pos": "noun",
           "meaning": "Chuông báo thức",
           "example": "My alarm rings before sunrise.",
           "illustration": "⏰",
@@ -89,6 +99,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Brush",
           "phonetic": "/brʌʃ/",
+          "pos": "verb",
           "meaning": "Đánh (răng), chải",
           "example": "I brush my teeth twice a day.",
           "illustration": "⏰",
@@ -97,6 +108,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Get dressed",
           "phonetic": "/ɡet drest/",
+          "pos": "phrase",
           "meaning": "Mặc quần áo",
           "example": "I get dressed before eating breakfast.",
           "illustration": "⏰",
@@ -105,6 +117,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Work",
           "phonetic": "/wɜːrk/",
+          "pos": "verb",
           "meaning": "Làm việc",
           "example": "My parents work from eight to five.",
           "illustration": "⏰",
@@ -113,6 +126,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Nap",
           "phonetic": "/næp/",
+          "pos": "noun",
           "meaning": "Giấc ngủ trưa ngắn",
           "example": "A short nap helps me stay alert.",
           "illustration": "⏰",
@@ -121,6 +135,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Chore",
           "phonetic": "/tʃɔːr/",
+          "pos": "noun",
           "meaning": "Việc nhà",
           "example": "I finish my chores before dinner.",
           "illustration": "⏰",
@@ -129,6 +144,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Relax",
           "phonetic": "/rɪˈlæks/",
+          "pos": "verb",
           "meaning": "Thư giãn",
           "example": "I relax by reading a comic book.",
           "illustration": "⏰",
@@ -137,6 +153,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Tidy up",
           "phonetic": "/ˈtaɪdi ʌp/",
+          "pos": "phrase",
           "meaning": "Dọn dẹp gọn gàng",
           "example": "Please tidy up your desk before bed.",
           "illustration": "⏰",
@@ -145,6 +162,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Arrange",
           "phonetic": "/əˈreɪndʒ/",
+          "pos": "verb",
           "meaning": "Sắp xếp",
           "example": "Can we arrange a meeting for tomorrow?",
           "illustration": "⏰"
@@ -152,6 +170,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Convenient",
           "phonetic": "/kənˈviːniənt/",
+          "pos": "adjective",
           "meaning": "Thuận tiện",
           "example": "Is Saturday convenient for you?",
           "illustration": "⏰"
@@ -159,6 +178,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Recommend",
           "phonetic": "/ˌrɛkəˈmɛnd/",
+          "pos": "verb",
           "meaning": "Gợi ý / Đề nghị",
           "example": "I recommend this restaurant.",
           "illustration": "⏰"
@@ -166,6 +186,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Complain",
           "phonetic": "/kəmˈpleɪn/",
+          "pos": "verb",
           "meaning": "Phàn nàn",
           "example": "He complained about the noise.",
           "illustration": "⏰"
@@ -173,6 +194,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Postpone",
           "phonetic": "/poʊstˈpoʊn/",
+          "pos": "verb",
           "meaning": "Hoãn lại",
           "example": "We had to postpone the party.",
           "illustration": "⏰"
@@ -180,6 +202,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Politely",
           "phonetic": "/pəˈlaɪtli/",
+          "pos": "adverb",
           "meaning": "Lịch sự",
           "example": "She politely declined the offer.",
           "illustration": "⏰"
@@ -187,6 +210,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Request",
           "phonetic": "/rɪˈkwɛst/",
+          "pos": "noun",
           "meaning": "Yêu cầu",
           "example": "I have a special request.",
           "illustration": "⏰"
@@ -194,6 +218,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Suggestion",
           "phonetic": "/səˈdʒɛstʃən/",
+          "pos": "noun",
           "meaning": "Gợi ý",
           "example": "Do you have any suggestions?",
           "illustration": "⏰"
@@ -201,6 +226,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Meanwhile",
           "phonetic": "/ˈmiːnwaɪl/",
+          "pos": "adverb",
           "meaning": "Trong khi đó",
           "example": "Meanwhile, I will prepare the documents.",
           "illustration": "⏰"
@@ -208,6 +234,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Apparently",
           "phonetic": "/əˈpærəntli/",
+          "pos": "adverb",
           "meaning": "Hình như / Có vẻ",
           "example": "Apparently, the show is sold out.",
           "illustration": "⏰"
@@ -215,6 +242,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Unfortunately",
           "phonetic": "/ʌnˈfɔːrtʃənətli/",
+          "pos": "adverb",
           "meaning": "Thật không may",
           "example": "Unfortunately, I can't come.",
           "illustration": "⏰"
@@ -222,6 +250,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Neighbourhood",
           "phonetic": "/ˈneɪbərhʊd/",
+          "pos": "noun",
           "meaning": "Khu phố",
           "example": "We live in a quiet neighbourhood.",
           "illustration": "⏰"
@@ -229,6 +258,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Appliance",
           "phonetic": "/əˈplaɪəns/",
+          "pos": "noun",
           "meaning": "Thiết bị gia dụng",
           "example": "The flat comes with modern appliances.",
           "illustration": "⏰"
@@ -236,6 +266,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Appointment",
           "phonetic": "/əˈpɔɪntmənt/",
+          "pos": "noun",
           "meaning": "Cuộc hẹn (khám)",
           "example": "I have a dental appointment at 3 PM.",
           "illustration": "⏰"
@@ -243,6 +274,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Allergic",
           "phonetic": "/əˈlɜːrdʒɪk/",
+          "pos": "adjective",
           "meaning": "Dị ứng",
           "example": "She is allergic to nuts.",
           "illustration": "⏰"
@@ -258,6 +290,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Chessboard",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bàn cờ vua",
           "example": "",
           "illustration": "🎯"
@@ -265,6 +298,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Puzzle piece",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mảnh ghép hình",
           "example": "",
           "illustration": "🎯"
@@ -272,6 +306,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Kite",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Con diều giấy",
           "example": "",
           "illustration": "🎯"
@@ -279,6 +314,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Fishing rod",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cần câu cá",
           "example": "",
           "illustration": "🎯"
@@ -286,6 +322,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Camping tent",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lều cắm trại",
           "example": "",
           "illustration": "🎯"
@@ -293,6 +330,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Campfire",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lửa trại",
           "example": "",
           "illustration": "🎯"
@@ -300,6 +338,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Binoculars",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống nhòm dã ngoại",
           "example": "",
           "illustration": "🎯"
@@ -307,6 +346,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Roller skates",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giày trượt patin",
           "example": "",
           "illustration": "🎯"
@@ -314,6 +354,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Gardening pot",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chậu trồng cây",
           "example": "",
           "illustration": "🎯"
@@ -321,6 +362,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Watering can",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bình tưới cây",
           "example": "",
           "illustration": "🎯"
@@ -328,6 +370,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Scrapbook",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sổ dán ảnh kỷ niệm",
           "example": "",
           "illustration": "🎯"
@@ -335,6 +378,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Stamp album",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tập sưu tầm tem",
           "example": "",
           "illustration": "🎯"
@@ -342,6 +386,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Board game",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trò chơi cờ bàn",
           "example": "",
           "illustration": "🎯"
@@ -349,6 +394,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Yarn ball",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cuộn len đan",
           "example": "",
           "illustration": "🎯"
@@ -356,6 +402,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Reading",
           "phonetic": "/ˈriːdɪŋ/",
+          "pos": "noun",
           "meaning": "Đọc sách",
           "example": "Reading before bed helps me relax.",
           "illustration": "🎯",
@@ -364,6 +411,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Cooking",
           "phonetic": "/ˈkʊkɪŋ/",
+          "pos": "noun",
           "meaning": "Nấu ăn",
           "example": "I enjoy cooking dinner with Mom.",
           "illustration": "🎯",
@@ -372,6 +420,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Playing",
           "phonetic": "/ˈpleɪɪŋ/",
+          "pos": "verb",
           "meaning": "Chơi (nhạc cụ, thể thao)",
           "example": "Minh likes playing the guitar.",
           "illustration": "🎯",
@@ -380,6 +429,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Drawing",
           "phonetic": "/ˈdrɔːɪŋ/",
+          "pos": "noun",
           "meaning": "Vẽ nét",
           "example": "Lan is very good at drawing.",
           "illustration": "🎯",
@@ -388,6 +438,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Singing",
           "phonetic": "/ˈsɪŋɪŋ/",
+          "pos": "noun",
           "meaning": "Ca hát",
           "example": "Mai loves singing cheerful folk songs.",
           "illustration": "🎯",
@@ -396,6 +447,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Dancing",
           "phonetic": "/ˈdænsɪŋ/",
+          "pos": "noun",
           "meaning": "Nhảy múa",
           "example": "Dancing with friends is great exercise.",
           "illustration": "🎯",
@@ -404,6 +456,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Traveling",
           "phonetic": "/ˈtrævəlɪŋ/",
+          "pos": "noun",
           "meaning": "Du lịch",
           "example": "Our family enjoys traveling every summer.",
           "illustration": "🎯",
@@ -412,6 +465,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Photography",
           "phonetic": "/fəˈtɑːɡrəfi/",
+          "pos": "noun",
           "meaning": "Nhiếp ảnh",
           "example": "Photography teaches you to notice details.",
           "illustration": "🎯",
@@ -420,6 +474,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Gardening",
           "phonetic": "/ˈɡɑːrdənɪŋ/",
+          "pos": "noun",
           "meaning": "Làm vườn",
           "example": "Gardening makes our yard look green.",
           "illustration": "🎯",
@@ -428,6 +483,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Camping",
           "phonetic": "/ˈkæmpɪŋ/",
+          "pos": "noun",
           "meaning": "Cắm trại",
           "example": "Camping under the stars feels peaceful.",
           "illustration": "🎯",
@@ -436,6 +492,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Fishing",
           "phonetic": "/ˈfɪʃɪŋ/",
+          "pos": "noun",
           "meaning": "Câu cá",
           "example": "My grandfather enjoys fishing by the river.",
           "illustration": "🎯",
@@ -444,6 +501,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Painting",
           "phonetic": "/ˈpeɪntɪŋ/",
+          "pos": "noun",
           "meaning": "Vẽ tranh màu",
           "example": "She spends Sunday afternoon painting landscapes.",
           "illustration": "🎯",
@@ -452,6 +510,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Knitting",
           "phonetic": "/ˈnɪtɪŋ/",
+          "pos": "noun",
           "meaning": "Đan len",
           "example": "Grandma enjoys knitting warm wool scarves.",
           "illustration": "🎯",
@@ -460,6 +519,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Collecting",
           "phonetic": "/kəˈlektɪŋ/",
+          "pos": "noun",
           "meaning": "Sưu tầm",
           "example": "He enjoys collecting old postcards.",
           "illustration": "🎯",
@@ -468,6 +528,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Chess",
           "phonetic": "/tʃes/",
+          "pos": "noun",
           "meaning": "Cờ vua",
           "example": "Playing chess sharpens your thinking.",
           "illustration": "🎯",
@@ -476,6 +537,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Skateboarding",
           "phonetic": "/ˈskeɪtbɔːrdɪŋ/",
+          "pos": "noun",
           "meaning": "Trượt ván",
           "example": "Skateboarding requires balance and practice.",
           "illustration": "🎯",
@@ -492,6 +554,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Hourglass",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng hồ cát",
           "example": "",
           "illustration": "📅"
@@ -499,6 +562,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Stopwatch",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng hồ bấm giờ",
           "example": "",
           "illustration": "📅"
@@ -506,6 +570,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Pocket watch",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng hồ quả quýt",
           "example": "",
           "illustration": "📅"
@@ -513,6 +578,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Wall calendar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lịch treo tường",
           "example": "",
           "illustration": "📅"
@@ -520,6 +586,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Planner",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sổ lập kế hoạch",
           "example": "",
           "illustration": "📅"
@@ -527,6 +594,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "What time is it?",
           "phonetic": "/wʌt taɪm ɪz ɪt/",
+          "pos": "phrase",
           "meaning": "Mấy giờ rồi?",
           "example": "Excuse me, what time is it now?",
           "illustration": "📅",
@@ -535,6 +603,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "O'clock",
           "phonetic": "/əˈklɑːk/",
+          "pos": "adverb",
           "meaning": "Đúng giờ (giờ chẵn)",
           "example": "School starts at seven o'clock.",
           "illustration": "📅",
@@ -543,6 +612,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Half past",
           "phonetic": "/hæf pæst/",
+          "pos": "phrase",
           "meaning": "Rưỡi (hơn 30 phút)",
           "example": "It's half past six already.",
           "illustration": "📅",
@@ -551,6 +621,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Quarter past",
           "phonetic": "/ˈkwɔːrtər pæst/",
+          "pos": "phrase",
           "meaning": "Hơn 15 phút",
           "example": "Our break begins at quarter past nine.",
           "illustration": "📅",
@@ -559,6 +630,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Quarter to",
           "phonetic": "/ˈkwɔːrtər tuː/",
+          "pos": "phrase",
           "meaning": "Kém 15 phút",
           "example": "The bus arrives at quarter to eight.",
           "illustration": "📅",
@@ -567,6 +639,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Today",
           "phonetic": "/təˈdeɪ/",
+          "pos": "noun",
           "meaning": "Hôm nay",
           "example": "Today is a sunny Wednesday.",
           "illustration": "📅",
@@ -575,6 +648,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Tomorrow",
           "phonetic": "/təˈmɑːroʊ/",
+          "pos": "noun",
           "meaning": "Ngày mai",
           "example": "We have a quiz tomorrow morning.",
           "illustration": "📅",
@@ -583,6 +657,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Yesterday",
           "phonetic": "/ˈjestərdeɪ/",
+          "pos": "noun",
           "meaning": "Hôm qua",
           "example": "I visited my grandma yesterday.",
           "illustration": "📅",
@@ -591,6 +666,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Week",
           "phonetic": "/wiːk/",
+          "pos": "noun",
           "meaning": "Tuần lễ",
           "example": "This week is full of activities.",
           "illustration": "📅",
@@ -599,6 +675,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Month",
           "phonetic": "/mʌnθ/",
+          "pos": "noun",
           "meaning": "Tháng",
           "example": "Next month is my birthday.",
           "illustration": "📅",
@@ -607,6 +684,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Year",
           "phonetic": "/jɪr/",
+          "pos": "noun",
           "meaning": "Năm",
           "example": "There are twelve months in a year.",
           "illustration": "📅",
@@ -615,6 +693,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Monday",
           "phonetic": "/ˈmʌndeɪ/",
+          "pos": "noun",
           "meaning": "Thứ Hai",
           "example": "We wear our uniform on Monday.",
           "illustration": "📅",
@@ -623,6 +702,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Tuesday",
           "phonetic": "/ˈtuːzdeɪ/",
+          "pos": "noun",
           "meaning": "Thứ Ba",
           "example": "Lan has art class on Tuesday.",
           "illustration": "📅",
@@ -631,6 +711,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Wednesday",
           "phonetic": "/ˈwenzdeɪ/",
+          "pos": "noun",
           "meaning": "Thứ Tư (chữ d câm)",
           "example": "Our club meets every Wednesday.",
           "illustration": "📅",
@@ -639,6 +720,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Thursday",
           "phonetic": "/ˈθɜːrzdeɪ/",
+          "pos": "noun",
           "meaning": "Thứ Năm",
           "example": "Minh plays chess on Thursday.",
           "illustration": "📅",
@@ -647,6 +729,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Friday",
           "phonetic": "/ˈfraɪdeɪ/",
+          "pos": "noun",
           "meaning": "Thứ Sáu",
           "example": "Everyone feels cheerful on Friday.",
           "illustration": "📅",
@@ -655,6 +738,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Saturday",
           "phonetic": "/ˈsætərdeɪ/",
+          "pos": "noun",
           "meaning": "Thứ Bảy",
           "example": "We ride bikes on Saturday morning.",
           "illustration": "📅",
@@ -663,6 +747,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Sunday",
           "phonetic": "/ˈsʌndeɪ/",
+          "pos": "noun",
           "meaning": "Chủ Nhật",
           "example": "Sunday is our family rest day.",
           "illustration": "📅",
@@ -671,6 +756,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Address",
           "phonetic": "/əˈdres/",
+          "pos": "noun",
           "meaning": "Địa chỉ",
           "example": "My address is 12 Tran Hung Dao.",
           "illustration": "📅"
@@ -678,6 +764,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Postcode",
           "phonetic": "/ˈpəʊstkəʊd/",
+          "pos": "noun",
           "meaning": "Mã bưu điện",
           "example": "The postcode is SW1A 2AA.",
           "illustration": "📅"
@@ -685,6 +772,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Reschedule",
           "phonetic": "/riːˈʃedjuːl/",
+          "pos": "verb",
           "meaning": "Đổi lịch",
           "example": "Let's reschedule the meeting.",
           "illustration": "📅"
@@ -692,6 +780,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Available",
           "phonetic": "/əˈveɪləbl/",
+          "pos": "adjective",
           "meaning": "Rảnh/sẵn có",
           "example": "Are you available on Friday?",
           "illustration": "📅"
@@ -699,6 +788,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Conflict",
           "phonetic": "/ˈkɒnflɪkt/",
+          "pos": "noun",
           "meaning": "Xung đột (lịch)",
           "example": "I have a scheduling conflict.",
           "illustration": "📅"
@@ -706,6 +796,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Tentative",
           "phonetic": "/ˈtentətɪv/",
+          "pos": "adjective",
           "meaning": "Tạm thời (chưa chắc)",
           "example": "Let's set a tentative date.",
           "illustration": "📅"
@@ -713,6 +804,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Cancel",
           "phonetic": "/ˈkænsəl/",
+          "pos": "verb",
           "meaning": "Hủy",
           "example": "She had to cancel her trip.",
           "illustration": "📅"
@@ -720,6 +812,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Slot",
           "phonetic": "/slɒt/",
+          "pos": "noun",
           "meaning": "Khoảng thời gian trống",
           "example": "Do you have a free slot at 3 PM?",
           "illustration": "📅"
@@ -735,6 +828,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Handshake",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bắt tay chào hỏi",
           "example": "",
           "illustration": "🙏"
@@ -742,6 +836,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Bow",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cúi chào lễ phép",
           "example": "",
           "illustration": "🙏"
@@ -749,6 +844,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Applause",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vỗ tay tán thưởng",
           "example": "",
           "illustration": "🙏"
@@ -756,6 +852,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Thank-you note",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thiệp cảm ơn",
           "example": "",
           "illustration": "🙏"
@@ -763,6 +860,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Gift wrap",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Gói quà tặng",
           "example": "",
           "illustration": "🙏"
@@ -770,6 +868,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Hello",
           "phonetic": "/həˈloʊ/",
+          "pos": "interjection",
           "meaning": "Xin chào",
           "example": "Hello! Welcome to our café.",
           "illustration": "🙏",
@@ -778,6 +877,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "How are you?",
           "phonetic": "/haʊ ɑːr juː/",
+          "pos": "phrase",
           "meaning": "Bạn khoẻ không?",
           "example": "Hi, Alex! How are you today?",
           "illustration": "🙏",
@@ -786,6 +886,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "I'm fine, thanks",
           "phonetic": "/aɪm faɪn θæŋks/",
+          "pos": "phrase",
           "meaning": "Mình khoẻ, cảm ơn",
           "example": "I'm fine, thanks. And you?",
           "illustration": "🙏",
@@ -794,6 +895,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Nice to meet you",
           "phonetic": "/naɪs tə miːt juː/",
+          "pos": "phrase",
           "meaning": "Rất vui được gặp bạn",
           "example": "Nice to meet you, Lan!",
           "illustration": "🙏",
@@ -802,6 +904,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Thank you",
           "phonetic": "/ˈθæŋk juː/",
+          "pos": "phrase",
           "meaning": "Cảm ơn",
           "example": "Thank you very much for helping.",
           "illustration": "🙏",
@@ -810,6 +913,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "You're welcome",
           "phonetic": "/jʊr ˈwelkəm/",
+          "pos": "phrase",
           "meaning": "Không có gì",
           "example": "You're welcome! Enjoy your drink.",
           "illustration": "🙏",
@@ -818,6 +922,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Sorry",
           "phonetic": "/ˈsɑːri/",
+          "pos": "adjective",
           "meaning": "Xin lỗi",
           "example": "Sorry, I didn't catch that word.",
           "illustration": "🙏",
@@ -826,6 +931,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Excuse me",
           "phonetic": "/ɪkˈskjuːz miː/",
+          "pos": "phrase",
           "meaning": "Cho mình hỏi / xin lỗi (gây chú ý)",
           "example": "Excuse me, is this seat free?",
           "illustration": "🙏",
@@ -834,6 +940,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Please",
           "phonetic": "/pliːz/",
+          "pos": "adverb",
           "meaning": "Làm ơn, vui lòng",
           "example": "Could you speak slowly, please?",
           "illustration": "🙏",
@@ -842,6 +949,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "See you later",
           "phonetic": "/siː juː ˈleɪtər/",
+          "pos": "phrase",
           "meaning": "Hẹn gặp lại sau",
           "example": "Have a nice day. See you later!",
           "illustration": "🙏",
@@ -850,6 +958,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Goodbye",
           "phonetic": "/ɡʊdˈbaɪ/",
+          "pos": "interjection",
           "meaning": "Tạm biệt",
           "example": "Goodbye, and safe travels!",
           "illustration": "🙏",
@@ -858,6 +967,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "I don't understand",
           "phonetic": "/aɪ doʊnt ˌʌndərˈstænd/",
+          "pos": "phrase",
           "meaning": "Mình không hiểu",
           "example": "Sorry, I don't understand that phrase.",
           "illustration": "🙏",
@@ -866,6 +976,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Can you repeat",
           "phonetic": "/kæn juː rɪˈpiːt/",
+          "pos": "phrase",
           "meaning": "Bạn có thể nhắc lại không",
           "example": "Can you repeat your order, please?",
           "illustration": "🙏",
@@ -874,6 +985,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Speak slowly",
           "phonetic": "/spiːk ˈsloʊli/",
+          "pos": "phrase",
           "meaning": "Nói chậm lại",
           "example": "Please speak slowly for me.",
           "illustration": "🙏",
@@ -882,6 +994,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "How much is it?",
           "phonetic": "/haʊ mʌtʃ ɪz ɪt/",
+          "pos": "phrase",
           "meaning": "Cái này giá bao nhiêu?",
           "example": "I like this cup. How much is it?",
           "illustration": "🙏",
@@ -890,6 +1003,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "I would like",
           "phonetic": "/aɪ wʊd laɪk/",
+          "pos": "phrase",
           "meaning": "Mình muốn (lịch sự)",
           "example": "I would like an iced coffee, please.",
           "illustration": "🙏",
@@ -898,6 +1012,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Help",
           "phonetic": "/help/",
+          "pos": "verb",
           "meaning": "Giúp đỡ",
           "example": "Can I help you find something?",
           "illustration": "🙏",
@@ -906,6 +1021,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "No problem",
           "phonetic": "/noʊ ˈprɑːbləm/",
+          "pos": "phrase",
           "meaning": "Không sao đâu / Không có gì",
           "example": "No problem! Take your time.",
           "illustration": "🙏",
@@ -914,6 +1030,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Presentation",
           "phonetic": "/ˌprezənˈteɪʃən/",
+          "pos": "noun",
           "meaning": "Bài thuyết trình",
           "example": "Lan prepared clear slides for her presentation.",
           "illustration": "🙏",
@@ -922,6 +1039,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Negotiate",
           "phonetic": "/nɪˈɡoʊʃieɪt/",
+          "pos": "verb",
           "meaning": "Thương lượng, đàm phán",
           "example": "Both teams negotiated a fair timeline.",
           "illustration": "🙏",
@@ -930,6 +1048,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Clarify",
           "phonetic": "/ˈklerəfaɪ/",
+          "pos": "verb",
           "meaning": "Làm rõ",
           "example": "Could you clarify the second point, please?",
           "illustration": "🙏",
@@ -938,6 +1057,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Confirm",
           "phonetic": "/kənˈfɜːrm/",
+          "pos": "verb",
           "meaning": "Xác nhận",
           "example": "Please confirm our meeting time by email.",
           "illustration": "🙏",
@@ -946,6 +1066,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Apologize",
           "phonetic": "/əˈpɑːlədʒaɪz/",
+          "pos": "verb",
           "meaning": "Xin lỗi (trang trọng)",
           "example": "I apologize for the short delay today.",
           "illustration": "🙏",
@@ -954,6 +1075,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Schedule",
           "phonetic": "/ˈskedʒuːl/",
+          "pos": "verb",
           "meaning": "Lên lịch, sắp xếp lịch",
           "example": "Let us schedule a brief call tomorrow.",
           "illustration": "🙏",
@@ -962,6 +1084,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Agenda",
           "phonetic": "/əˈdʒendə/",
+          "pos": "noun",
           "meaning": "Chương trình cuộc họp",
           "example": "Minh sent today's agenda before class.",
           "illustration": "🙏",
@@ -970,6 +1093,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Follow up",
           "phonetic": "/ˈfɑːloʊ ʌp/",
+          "pos": "phrase",
           "meaning": "Theo dõi tiếp, gửi phản hồi sau đó",
           "example": "I will follow up with a short email.",
           "illustration": "🙏",
@@ -978,6 +1102,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Summarize",
           "phonetic": "/ˈsʌməraɪz/",
+          "pos": "verb",
           "meaning": "Tóm tắt",
           "example": "Let me summarize our three main decisions.",
           "illustration": "🙏",
@@ -986,6 +1111,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Persuade",
           "phonetic": "/pərˈsweɪd/",
+          "pos": "verb",
           "meaning": "Thuyết phục",
           "example": "Good examples help persuade your listeners.",
           "illustration": "🙏",
@@ -994,6 +1120,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Small talk",
           "phonetic": "/smɔːl tɔːk/",
+          "pos": "noun",
           "meaning": "Trò chuyện xã giao mở đầu",
           "example": "Brief small talk helps everyone feel relaxed.",
           "illustration": "🙏",
@@ -1002,6 +1129,7 @@ export const DAILY_LIFE_TOPIC = {
         {
           "word": "Politely decline",
           "phonetic": "/pəˈlaɪtli dɪˈklaɪn/",
+          "pos": "phrase",
           "meaning": "Từ chối lịch sự",
           "example": "I have to politely decline because of exams.",
           "illustration": "🙏",

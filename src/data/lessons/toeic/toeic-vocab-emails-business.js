@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_EMAILS_LESSON = {
   icon: "📧",
   examTag: "toeic",
   vocabulary: [
-    { word: "Attachment", phonetic: "/əˈtætʃmənt/", meaning: "Tệp đính kèm", example: "Please find the attachment for details.", illustration: "📎" },
-    { word: "Recipient", phonetic: "/rɪˈsɪpiənt/", meaning: "Người nhận", example: "Add the recipient's email to the To field.", illustration: "📨" },
-    { word: "Forward", phonetic: "/ˈfɔːwəd/", meaning: "Chuyển tiếp", example: "Could you forward this email to John?", illustration: "↪️" },
-    { word: "Confidential", phonetic: "/ˌkɒnfɪˈdenʃəl/", meaning: "Bảo mật", example: "This email contains confidential information.", illustration: "🔐" },
-    { word: "Reply", phonetic: "/rɪˈplaɪ/", meaning: "Trả lời", example: "I'll reply by the end of the day.", illustration: "↩️" },
-    { word: "Inquiry", phonetic: "/ɪnˈkwaɪəri/", meaning: "Yêu cầu thông tin", example: "Thank you for your inquiry.", illustration: "❓" },
-    { word: "Acknowledge", phonetic: "/əkˈnɒlɪdʒ/", meaning: "Xác nhận đã nhận", example: "Please acknowledge receipt of this email.", illustration: "✅" },
-    { word: "Sincerely", phonetic: "/sɪnˈsɪəli/", meaning: "Trân trọng (kết thư)", example: "Sincerely, John Smith.", illustration: "✍️" },
-    { word: "Regards", phonetic: "/rɪˈɡɑːdz/", meaning: "Trân trọng (thân thiện hơn)", example: "Best regards, Mary.", illustration: "📝" },
-    { word: "Follow up", phonetic: "/ˈfɒləʊ ʌp/", meaning: "Theo dõi tiếp", example: "I'll follow up next week.", illustration: "🔁" }
+    { word: "Attachment", phonetic: "/əˈtætʃmənt/", pos: "noun", meaning: "Tệp đính kèm", example: "Please find the attachment for details.", illustration: "📎" },
+    { word: "Recipient", phonetic: "/rɪˈsɪpiənt/", pos: "noun", meaning: "Người nhận", example: "Add the recipient's email to the To field.", illustration: "📨" },
+    { word: "Forward", phonetic: "/ˈfɔːwəd/", pos: "verb", meaning: "Chuyển tiếp", example: "Could you forward this email to John?", illustration: "↪️" },
+    { word: "Confidential", phonetic: "/ˌkɒnfɪˈdenʃəl/", pos: "adjective", meaning: "Bảo mật", example: "This email contains confidential information.", illustration: "🔐" },
+    { word: "Reply", phonetic: "/rɪˈplaɪ/", pos: "verb", meaning: "Trả lời", example: "I'll reply by the end of the day.", illustration: "↩️" },
+    { word: "Inquiry", phonetic: "/ɪnˈkwaɪəri/", pos: "noun", meaning: "Yêu cầu thông tin", example: "Thank you for your inquiry.", illustration: "❓" },
+    { word: "Acknowledge", phonetic: "/əkˈnɒlɪdʒ/", pos: "verb", meaning: "Xác nhận đã nhận", example: "Please acknowledge receipt of this email.", illustration: "✅" },
+    { word: "Sincerely", phonetic: "/sɪnˈsɪəli/", pos: "adverb", meaning: "Trân trọng (kết thư)", example: "Sincerely, John Smith.", illustration: "✍️" },
+    { word: "Regards", phonetic: "/rɪˈɡɑːdz/", pos: "noun", meaning: "Trân trọng (thân thiện hơn)", example: "Best regards, Mary.", illustration: "📝" },
+    { word: "Follow up", phonetic: "/ˈfɒləʊ ʌp/", pos: "phrasal verb", meaning: "Theo dõi tiếp", example: "I'll follow up next week.", illustration: "🔁" }
   ],
   grammar: [
     {

@@ -11,6 +11,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Multiple choice",
       phonetic: "/ˈmʌltɪpəl tʃɔɪs/",
+      pos: "noun",
       meaning: "Trắc nghiệm",
       example: "The test has 50 multiple choice questions.",
       illustration: "📝"
@@ -18,6 +19,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Eliminate",
       phonetic: "/ɪˈlɪmɪneɪt/",
+      pos: "verb",
       meaning: "Loại trừ",
       example: "Eliminate the wrong answers first.",
       illustration: "❌"
@@ -25,6 +27,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Time management",
       phonetic: "/taɪm ˈmænɪdʒmənt/",
+      pos: "noun",
       meaning: "Quản lý thời gian",
       example: "Good time management is essential in exams.",
       illustration: "⏰"
@@ -32,6 +35,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Scan",
       phonetic: "/skæn/",
+      pos: "verb",
       meaning: "Đọc lướt tìm thông tin",
       example: "Scan the text for keywords.",
       illustration: "👁️"
@@ -39,6 +43,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Underline",
       phonetic: "/ˌʌndərˈlaɪn/",
+      pos: "verb",
       meaning: "Gạch chân",
       example: "Underline the key words in the question.",
       illustration: "📏"
@@ -46,6 +51,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Proofread",
       phonetic: "/ˈpruːfriːd/",
+      pos: "verb",
       meaning: "Soát lỗi",
       example: "Always proofread your answers before submitting.",
       illustration: "🔍"
@@ -53,6 +59,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Attempt",
       phonetic: "/əˈtɛmpt/",
+      pos: "verb",
       meaning: "Cố gắng / Thử",
       example: "Attempt every question, even if unsure.",
       illustration: "💪"
@@ -60,6 +67,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Revise",
       phonetic: "/rɪˈvaɪz/",
+      pos: "verb",
       meaning: "Ôn tập",
       example: "Revise all the topics before the exam.",
       illustration: "📚"
@@ -67,6 +75,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Mock test",
       phonetic: "/mɒk tɛst/",
+      pos: "noun",
       meaning: "Bài thi thử",
       example: "Take a mock test to practice.",
       illustration: "📋"
@@ -74,6 +83,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Deadline",
       phonetic: "/ˈdɛdlaɪn/",
+      pos: "noun",
       meaning: "Hạn chót",
       example: "The registration deadline is next week.",
       illustration: "📅"
@@ -81,6 +91,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Certificate",
       phonetic: "/sərˈtɪfɪkət/",
+      pos: "noun",
       meaning: "Chứng chỉ",
       example: "She earned an English certificate.",
       illustration: "🏅"
@@ -88,6 +99,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Score",
       phonetic: "/skɔːr/",
+      pos: "noun",
       meaning: "Điểm số",
       example: "What score do you need to pass?",
       illustration: "💯"
@@ -95,6 +107,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Band",
       phonetic: "/bænd/",
+      pos: "noun",
       meaning: "Mức / Thang điểm",
       example: "He got band 7 in IELTS.",
       illustration: "📊"
@@ -102,6 +115,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Criteria",
       phonetic: "/kraɪˈtɪəriə/",
+      pos: "noun",
       meaning: "Tiêu chí",
       example: "The marking criteria are published online.",
       illustration: "📋"
@@ -109,6 +123,7 @@ export const EXAM_STRATEGIES_LESSON = {
     {
       word: "Feedback",
       phonetic: "/ˈfiːdbæk/",
+      pos: "noun",
       meaning: "Phản hồi",
       example: "Ask your teacher for feedback on your writing.",
       illustration: "💬"

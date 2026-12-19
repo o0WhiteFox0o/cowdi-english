@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_CUSTOMER_LESSON = {
   icon: "🎧",
   examTag: "toeic",
   vocabulary: [
-    { word: "Complaint", phonetic: "/kəmˈpleɪnt/", meaning: "Khiếu nại", example: "We received a complaint from a customer.", illustration: "😠" },
-    { word: "Refund", phonetic: "/ˈriːfʌnd/", meaning: "Hoàn tiền", example: "She requested a full refund.", illustration: "💸" },
-    { word: "Exchange", phonetic: "/ɪksˈtʃeɪndʒ/", meaning: "Đổi (hàng)", example: "Can I exchange this for a larger size?", illustration: "🔄" },
-    { word: "Defective", phonetic: "/dɪˈfektɪv/", meaning: "Bị lỗi", example: "The product was defective.", illustration: "❌" },
-    { word: "Apologize", phonetic: "/əˈpɒlədʒaɪz/", meaning: "Xin lỗi", example: "We apologize for the inconvenience.", illustration: "🙏" },
-    { word: "Resolve", phonetic: "/rɪˈzɒlv/", meaning: "Giải quyết", example: "We will resolve the issue today.", illustration: "✅" },
-    { word: "Inquiry", phonetic: "/ɪnˈkwaɪəri/", meaning: "Yêu cầu thông tin", example: "Thank you for your inquiry.", illustration: "❓" },
-    { word: "Loyalty", phonetic: "/ˈlɔɪəlti/", meaning: "Sự trung thành", example: "We value customer loyalty.", illustration: "💎" },
-    { word: "Feedback", phonetic: "/ˈfiːdbæk/", meaning: "Phản hồi", example: "Please give us your feedback.", illustration: "💬" },
-    { word: "Hotline", phonetic: "/ˈhɒtlaɪn/", meaning: "Đường dây nóng", example: "Call our 24/7 hotline.", illustration: "☎️" }
+    { word: "Complaint", phonetic: "/kəmˈpleɪnt/", pos: "noun", meaning: "Khiếu nại", example: "We received a complaint from a customer.", illustration: "😠" },
+    { word: "Refund", phonetic: "/ˈriːfʌnd/", pos: "noun", meaning: "Hoàn tiền", example: "She requested a full refund.", illustration: "💸" },
+    { word: "Exchange", phonetic: "/ɪksˈtʃeɪndʒ/", pos: "verb", meaning: "Đổi (hàng)", example: "Can I exchange this for a larger size?", illustration: "🔄" },
+    { word: "Defective", phonetic: "/dɪˈfektɪv/", pos: "adjective", meaning: "Bị lỗi", example: "The product was defective.", illustration: "❌" },
+    { word: "Apologize", phonetic: "/əˈpɒlədʒaɪz/", pos: "verb", meaning: "Xin lỗi", example: "We apologize for the inconvenience.", illustration: "🙏" },
+    { word: "Resolve", phonetic: "/rɪˈzɒlv/", pos: "verb", meaning: "Giải quyết", example: "We will resolve the issue today.", illustration: "✅" },
+    { word: "Inquiry", phonetic: "/ɪnˈkwaɪəri/", pos: "noun", meaning: "Yêu cầu thông tin", example: "Thank you for your inquiry.", illustration: "❓" },
+    { word: "Loyalty", phonetic: "/ˈlɔɪəlti/", pos: "noun", meaning: "Sự trung thành", example: "We value customer loyalty.", illustration: "💎" },
+    { word: "Feedback", phonetic: "/ˈfiːdbæk/", pos: "noun", meaning: "Phản hồi", example: "Please give us your feedback.", illustration: "💬" },
+    { word: "Hotline", phonetic: "/ˈhɒtlaɪn/", pos: "noun", meaning: "Đường dây nóng", example: "Call our 24/7 hotline.", illustration: "☎️" }
   ],
   grammar: [
     {

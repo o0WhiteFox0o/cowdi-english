@@ -9,18 +9,18 @@ export const ADV_C1_RESEARCH_PAPER_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Abstract", phonetic: "/ˈæbstrækt/", meaning: "Tóm tắt nghiên cứu", example: "The abstract summarizes the entire paper.", illustration: "📑" },
-    { word: "Methodology", phonetic: "/ˌmeθəˈdɒlədʒi/", meaning: "Phương pháp luận", example: "Describe your methodology in detail.", illustration: "🧪" },
-    { word: "Hypothesis", phonetic: "/haɪˈpɒθəsɪs/", meaning: "Giả thuyết", example: "The hypothesis was supported by the data.", illustration: "💡" },
-    { word: "Literature review", phonetic: "/ˈlɪtrətʃər rɪˈvjuː/", meaning: "Tổng quan tài liệu", example: "A thorough literature review is essential.", illustration: "📚" },
-    { word: "Citation", phonetic: "/saɪˈteɪʃən/", meaning: "Trích dẫn", example: "Use APA-style citations.", illustration: "🔖" },
-    { word: "Peer review", phonetic: "/pɪər rɪˈvjuː/", meaning: "Phản biện đồng nghiệp", example: "The article passed peer review.", illustration: "👥" },
-    { word: "Findings", phonetic: "/ˈfaɪndɪŋz/", meaning: "Kết quả nghiên cứu", example: "Our findings challenge prior work.", illustration: "🎯" },
-    { word: "Limitation", phonetic: "/ˌlɪmɪˈteɪʃən/", meaning: "Hạn chế", example: "Acknowledge limitations transparently.", illustration: "⚠️" },
-    { word: "Implication", phonetic: "/ˌɪmplɪˈkeɪʃən/", meaning: "Hàm ý", example: "The implications are far-reaching.", illustration: "🔮" },
-    { word: "Plagiarism", phonetic: "/ˈpleɪdʒərɪzəm/", meaning: "Đạo văn", example: "Avoid plagiarism through proper citation.", illustration: "🚫" },
-    { word: "Replicate", phonetic: "/ˈreplɪkeɪt/", meaning: "Lặp lại (để xác minh)", example: "Other labs failed to replicate the result.", illustration: "🔁" },
-    { word: "Significant", phonetic: "/sɪɡˈnɪfɪkənt/", meaning: "Có ý nghĩa thống kê", example: "The difference was statistically significant.", illustration: "📊" }
+    { word: "Abstract", phonetic: "/ˈæbstrækt/", pos: "noun", meaning: "Tóm tắt nghiên cứu", example: "The abstract summarizes the entire paper.", illustration: "📑" },
+    { word: "Methodology", phonetic: "/ˌmeθəˈdɒlədʒi/", pos: "noun", meaning: "Phương pháp luận", example: "Describe your methodology in detail.", illustration: "🧪" },
+    { word: "Hypothesis", phonetic: "/haɪˈpɒθəsɪs/", pos: "noun", meaning: "Giả thuyết", example: "The hypothesis was supported by the data.", illustration: "💡" },
+    { word: "Literature review", phonetic: "/ˈlɪtrətʃər rɪˈvjuː/", pos: "noun", meaning: "Tổng quan tài liệu", example: "A thorough literature review is essential.", illustration: "📚" },
+    { word: "Citation", phonetic: "/saɪˈteɪʃən/", pos: "noun", meaning: "Trích dẫn", example: "Use APA-style citations.", illustration: "🔖" },
+    { word: "Peer review", phonetic: "/pɪər rɪˈvjuː/", pos: "noun", meaning: "Phản biện đồng nghiệp", example: "The article passed peer review.", illustration: "👥" },
+    { word: "Findings", phonetic: "/ˈfaɪndɪŋz/", pos: "noun", meaning: "Kết quả nghiên cứu", example: "Our findings challenge prior work.", illustration: "🎯" },
+    { word: "Limitation", phonetic: "/ˌlɪmɪˈteɪʃən/", pos: "noun", meaning: "Hạn chế", example: "Acknowledge limitations transparently.", illustration: "⚠️" },
+    { word: "Implication", phonetic: "/ˌɪmplɪˈkeɪʃən/", pos: "noun", meaning: "Hàm ý", example: "The implications are far-reaching.", illustration: "🔮" },
+    { word: "Plagiarism", phonetic: "/ˈpleɪdʒərɪzəm/", pos: "noun", meaning: "Đạo văn", example: "Avoid plagiarism through proper citation.", illustration: "🚫" },
+    { word: "Replicate", phonetic: "/ˈreplɪkeɪt/", pos: "verb", meaning: "Lặp lại (để xác minh)", example: "Other labs failed to replicate the result.", illustration: "🔁" },
+    { word: "Significant", phonetic: "/sɪɡˈnɪfɪkənt/", pos: "adjective", meaning: "Có ý nghĩa thống kê", example: "The difference was statistically significant.", illustration: "📊" }
   ],
   grammar: [
     {

@@ -9,16 +9,16 @@ export const TOEIC_GRAMMAR_GERUND_INFINITIVE_LESSON = {
   icon: "🔤",
   examTag: "toeic",
   vocabulary: [
-    { word: "Enjoy + V-ing", phonetic: "/ɪnˈdʒɔɪ/", meaning: "Thích làm gì", example: "I enjoy meeting new clients.", illustration: "😊" },
-    { word: "Avoid + V-ing", phonetic: "/əˈvɔɪd/", meaning: "Tránh", example: "Avoid replying late.", illustration: "🚫" },
-    { word: "Consider + V-ing", phonetic: "/kənˈsɪdər/", meaning: "Cân nhắc", example: "Consider hiring more staff.", illustration: "🤔" },
-    { word: "Suggest + V-ing", phonetic: "/səˈdʒest/", meaning: "Đề xuất", example: "She suggested postponing the meeting.", illustration: "💡" },
-    { word: "Want + to V", phonetic: "/wɒnt/", meaning: "Muốn làm gì", example: "I want to take a vacation.", illustration: "✈️" },
-    { word: "Plan + to V", phonetic: "/plæn/", meaning: "Dự định", example: "We plan to expand next year.", illustration: "🗓️" },
-    { word: "Decide + to V", phonetic: "/dɪˈsaɪd/", meaning: "Quyết định", example: "He decided to apply for the job.", illustration: "✅" },
-    { word: "Manage + to V", phonetic: "/ˈmænɪdʒ/", meaning: "Xoay xở", example: "She managed to finish on time.", illustration: "🎯" },
-    { word: "Stop + V-ing", phonetic: "/stɒp/", meaning: "Dừng đang làm", example: "Stop interrupting the speaker.", illustration: "⏹️" },
-    { word: "Stop + to V", phonetic: "/stɒp tə/", meaning: "Dừng để làm", example: "He stopped to take a photo.", illustration: "📷" }
+    { word: "Enjoy + V-ing", phonetic: "/ɪnˈdʒɔɪ/", pos: "phrase", meaning: "Thích làm gì", example: "I enjoy meeting new clients.", illustration: "😊" },
+    { word: "Avoid + V-ing", phonetic: "/əˈvɔɪd/", pos: "phrase", meaning: "Tránh", example: "Avoid replying late.", illustration: "🚫" },
+    { word: "Consider + V-ing", phonetic: "/kənˈsɪdər/", pos: "phrase", meaning: "Cân nhắc", example: "Consider hiring more staff.", illustration: "🤔" },
+    { word: "Suggest + V-ing", phonetic: "/səˈdʒest/", pos: "phrase", meaning: "Đề xuất", example: "She suggested postponing the meeting.", illustration: "💡" },
+    { word: "Want + to V", phonetic: "/wɒnt/", pos: "phrase", meaning: "Muốn làm gì", example: "I want to take a vacation.", illustration: "✈️" },
+    { word: "Plan + to V", phonetic: "/plæn/", pos: "phrase", meaning: "Dự định", example: "We plan to expand next year.", illustration: "🗓️" },
+    { word: "Decide + to V", phonetic: "/dɪˈsaɪd/", pos: "phrase", meaning: "Quyết định", example: "He decided to apply for the job.", illustration: "✅" },
+    { word: "Manage + to V", phonetic: "/ˈmænɪdʒ/", pos: "phrase", meaning: "Xoay xở", example: "She managed to finish on time.", illustration: "🎯" },
+    { word: "Stop + V-ing", phonetic: "/stɒp/", pos: "phrase", meaning: "Dừng đang làm", example: "Stop interrupting the speaker.", illustration: "⏹️" },
+    { word: "Stop + to V", phonetic: "/stɒp tə/", pos: "phrase", meaning: "Dừng để làm", example: "He stopped to take a photo.", illustration: "📷" }
   ],
   grammar: [
     {

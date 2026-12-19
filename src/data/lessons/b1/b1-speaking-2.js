@@ -12,6 +12,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "I'd prefer",
       phonetic: "/aɪd prɪˈfɜːr/",
+      pos: "phrase",
       meaning: "Tôi thích hơn",
       example: "I'd prefer to go to the beach.",
       illustration: "🏖️"
@@ -19,6 +20,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "That's a good point",
       phonetic: "/ðæts ə ɡʊd pɔɪnt/",
+      pos: "phrase",
       meaning: "Ý hay đó",
       example: "That's a good point. I hadn't thought of that.",
       illustration: "💡"
@@ -26,6 +28,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "How about...?",
       phonetic: "/haʊ əˈbaʊt/",
+      pos: "phrase",
       meaning: "...thì sao?",
       example: "How about meeting at 6 PM?",
       illustration: "🕕"
@@ -33,6 +36,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "Let's decide",
       phonetic: "/lɛts dɪˈsaɪd/",
+      pos: "phrase",
       meaning: "Hãy quyết định",
       example: "Let's decide which one is best.",
       illustration: "✅"
@@ -40,6 +44,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "I'm not sure about",
       phonetic: "/aɪm nɒt ʃʊr əˈbaʊt/",
+      pos: "phrase",
       meaning: "Tôi không chắc về",
       example: "I'm not sure about that idea.",
       illustration: "🤷"
@@ -47,6 +52,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "Compare",
       phonetic: "/kəmˈpɛr/",
+      pos: "verb",
       meaning: "So sánh",
       example: "Let's compare the two options.",
       illustration: "⚖️"
@@ -54,6 +60,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "Advantage",
       phonetic: "/ədˈvɑːntɪdʒ/",
+      pos: "noun",
       meaning: "Lợi thế",
       example: "The main advantage is the price.",
       illustration: "👍"
@@ -61,6 +68,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "Disadvantage",
       phonetic: "/ˌdɪsədˈvɑːntɪdʒ/",
+      pos: "noun",
       meaning: "Bất lợi",
       example: "The disadvantage is that it's far away.",
       illustration: "👎"
@@ -68,6 +76,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "Both",
       phonetic: "/boʊθ/",
+      pos: "determiner",
       meaning: "Cả hai",
       example: "Both options are good.",
       illustration: "✌️"
@@ -75,6 +84,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "Neither",
       phonetic: "/ˈnaɪðər/",
+      pos: "determiner",
       meaning: "Không cái nào",
       example: "Neither option is perfect.",
       illustration: "🚫"
@@ -82,6 +92,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "First of all",
       phonetic: "/fɜːrst əv ɔːl/",
+      pos: "phrase",
       meaning: "Trước hết",
       example: "First of all, let's talk about the budget.",
       illustration: "1️⃣"
@@ -89,6 +100,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "On balance",
       phonetic: "/ɒn ˈbæləns/",
+      pos: "phrase",
       meaning: "Xét về tổng thể",
       example: "On balance, I think option A is better.",
       illustration: "⚖️"
@@ -96,6 +108,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "Absolutely",
       phonetic: "/ˌæbsəˈluːtli/",
+      pos: "interjection",
       meaning: "Hoàn toàn đồng ý",
       example: "Absolutely! That's a great idea.",
       illustration: "💯"
@@ -103,6 +116,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "It depends on",
       phonetic: "/ɪt dɪˈpɛndz ɒn/",
+      pos: "phrasal verb",
       meaning: "Tùy thuộc vào",
       example: "It depends on the weather.",
       illustration: "🌤️"
@@ -110,6 +124,7 @@ export const B1_SPEAKING_2_LESSON = {
     {
       word: "To sum up",
       phonetic: "/tuː sʌm ʌp/",
+      pos: "phrase",
       meaning: "Tóm lại",
       example: "To sum up, we chose option B.",
       illustration: "📝"

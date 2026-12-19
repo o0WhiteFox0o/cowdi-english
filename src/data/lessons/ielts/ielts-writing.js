@@ -12,6 +12,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Increase",
       phonetic: "/ɪnˈkriːs/",
+      pos: "verb",
       meaning: "Tăng",
       example: "Sales increased by 20% in March.",
       illustration: "📈"
@@ -19,6 +20,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Decrease",
       phonetic: "/dɪˈkriːs/",
+      pos: "verb",
       meaning: "Giảm",
       example: "The population decreased gradually.",
       illustration: "📉"
@@ -26,6 +28,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Fluctuate",
       phonetic: "/ˈflʌktʃueɪt/",
+      pos: "verb",
       meaning: "Dao động",
       example: "Prices fluctuated throughout the year.",
       illustration: "📊"
@@ -33,6 +36,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Peak",
       phonetic: "/piːk/",
+      pos: "verb",
       meaning: "Đạt đỉnh",
       example: "Tourism peaked in July.",
       illustration: "⛰️"
@@ -40,6 +44,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Decline",
       phonetic: "/dɪˈklaɪn/",
+      pos: "noun",
       meaning: "Suy giảm",
       example: "There was a steady decline in enrollment.",
       illustration: "↘️"
@@ -47,6 +52,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Proportion",
       phonetic: "/prəˈpɔːrʃən/",
+      pos: "noun",
       meaning: "Tỉ lệ",
       example: "A large proportion of students passed.",
       illustration: "🥧"
@@ -54,6 +60,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Respectively",
       phonetic: "/rɪˈspɛktɪvli/",
+      pos: "adverb",
       meaning: "Lần lượt",
       example: "Japan and Korea had 40% and 35%, respectively.",
       illustration: "1️⃣"
@@ -61,6 +68,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Approximately",
       phonetic: "/əˈprɒksɪmətli/",
+      pos: "adverb",
       meaning: "Xấp xỉ / Khoảng",
       example: "Approximately 60% agreed with the statement.",
       illustration: "≈"
@@ -68,6 +76,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Outweigh",
       phonetic: "/aʊtˈweɪ/",
+      pos: "verb",
       meaning: "Vượt trội hơn",
       example: "The advantages outweigh the disadvantages.",
       illustration: "⚖️"
@@ -75,6 +84,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Drawback",
       phonetic: "/ˈdrɔːbæk/",
+      pos: "noun",
       meaning: "Nhược điểm",
       example: "The main drawback is the cost.",
       illustration: "➖"
@@ -82,6 +92,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Whereas",
       phonetic: "/wɛərˈæz/",
+      pos: "conjunction",
       meaning: "Trong khi đó",
       example: "Men preferred sports, whereas women chose reading.",
       illustration: "↔️"
@@ -89,6 +100,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Dramatically",
       phonetic: "/drəˈmætɪkli/",
+      pos: "adverb",
       meaning: "Một cách đáng kể",
       example: "The figure rose dramatically in 2020.",
       illustration: "🚀"
@@ -96,6 +108,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Steadily",
       phonetic: "/ˈstɛdɪli/",
+      pos: "adverb",
       meaning: "Đều đặn",
       example: "The number has increased steadily.",
       illustration: "📏"
@@ -103,6 +116,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "Overall",
       phonetic: "/ˌoʊvərˈɔːl/",
+      pos: "adverb",
       meaning: "Nhìn chung",
       example: "Overall, there was an upward trend.",
       illustration: "🔎"
@@ -110,6 +124,7 @@ export const IELTS_WRITING_LESSON = {
     {
       word: "In contrast",
       phonetic: "/ɪn ˈkɒntræst/",
+      pos: "phrase",
       meaning: "Ngược lại",
       example: "In contrast, rural areas saw a decline.",
       illustration: "🔀"

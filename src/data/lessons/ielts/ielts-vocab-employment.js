@@ -9,16 +9,16 @@ export const IELTS_VOCAB_EMPLOYMENT_LESSON = {
   icon: "💼",
   examTag: "ielts",
   vocabulary: [
-    { word: "Career path", phonetic: "/kəˈrɪər pæθ/", meaning: "Lộ trình sự nghiệp", example: "Choosing a career path is crucial.", illustration: "🛤️" },
-    { word: "Promotion", phonetic: "/prəˈməʊʃən/", meaning: "Sự thăng chức", example: "She earned a promotion last month.", illustration: "📈" },
-    { word: "Workforce", phonetic: "/ˈwɜːkfɔːs/", meaning: "Lực lượng lao động", example: "Women make up half the workforce.", illustration: "👥" },
-    { word: "Remote work", phonetic: "/rɪˈməʊt wɜːk/", meaning: "Làm việc từ xa", example: "Remote work has become widespread.", illustration: "🏠" },
-    { word: "Unemployment rate", phonetic: "/ˌʌnɪmˈplɔɪmənt reɪt/", meaning: "Tỷ lệ thất nghiệp", example: "The unemployment rate fell to 4%.", illustration: "📉" },
-    { word: "Vocational", phonetic: "/vəʊˈkeɪʃənl/", meaning: "Hướng nghiệp", example: "Vocational training prepares students for jobs.", illustration: "🛠️" },
-    { word: "Workaholic", phonetic: "/ˌwɜːkəˈhɒlɪk/", meaning: "Người nghiện làm việc", example: "Workaholics often suffer burnout.", illustration: "💻" },
-    { word: "Freelance", phonetic: "/ˈfriːlɑːns/", meaning: "Tự do làm việc", example: "He works freelance as a designer.", illustration: "🎨" },
-    { word: "Job satisfaction", phonetic: "/dʒɒb ˌsætɪsˈfækʃən/", meaning: "Sự hài lòng với công việc", example: "Job satisfaction matters more than salary.", illustration: "😊" },
-    { word: "Glass ceiling", phonetic: "/ɡlɑːs ˈsiːlɪŋ/", meaning: "Trần kính (rào cản thăng tiến)", example: "Women still face a glass ceiling.", illustration: "🚧" }
+    { word: "Career path", phonetic: "/kəˈrɪər pæθ/", pos: "noun", meaning: "Lộ trình sự nghiệp", example: "Choosing a career path is crucial.", illustration: "🛤️" },
+    { word: "Promotion", phonetic: "/prəˈməʊʃən/", pos: "noun", meaning: "Sự thăng chức", example: "She earned a promotion last month.", illustration: "📈" },
+    { word: "Workforce", phonetic: "/ˈwɜːkfɔːs/", pos: "noun", meaning: "Lực lượng lao động", example: "Women make up half the workforce.", illustration: "👥" },
+    { word: "Remote work", phonetic: "/rɪˈməʊt wɜːk/", pos: "noun", meaning: "Làm việc từ xa", example: "Remote work has become widespread.", illustration: "🏠" },
+    { word: "Unemployment rate", phonetic: "/ˌʌnɪmˈplɔɪmənt reɪt/", pos: "noun", meaning: "Tỷ lệ thất nghiệp", example: "The unemployment rate fell to 4%.", illustration: "📉" },
+    { word: "Vocational", phonetic: "/vəʊˈkeɪʃənl/", pos: "adjective", meaning: "Hướng nghiệp", example: "Vocational training prepares students for jobs.", illustration: "🛠️" },
+    { word: "Workaholic", phonetic: "/ˌwɜːkəˈhɒlɪk/", pos: "noun", meaning: "Người nghiện làm việc", example: "Workaholics often suffer burnout.", illustration: "💻" },
+    { word: "Freelance", phonetic: "/ˈfriːlɑːns/", pos: "adverb", meaning: "Tự do làm việc", example: "He works freelance as a designer.", illustration: "🎨" },
+    { word: "Job satisfaction", phonetic: "/dʒɒb ˌsætɪsˈfækʃən/", pos: "noun", meaning: "Sự hài lòng với công việc", example: "Job satisfaction matters more than salary.", illustration: "😊" },
+    { word: "Glass ceiling", phonetic: "/ɡlɑːs ˈsiːlɪŋ/", pos: "noun", meaning: "Trần kính (rào cản thăng tiến)", example: "Women still face a glass ceiling.", illustration: "🚧" }
   ],
   grammar: [
     {

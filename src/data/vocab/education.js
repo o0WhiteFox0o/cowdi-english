@@ -18,6 +18,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Chalkboard",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng đen viết phấn",
           "example": "",
           "illustration": "🏫"
@@ -25,6 +26,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Chalk",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phấn viết bảng",
           "example": "",
           "illustration": "🏫"
@@ -32,6 +34,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Eraser",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cục tẩy / gôm",
           "example": "",
           "illustration": "🏫"
@@ -39,6 +42,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Sharpener",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Gọt bút chì",
           "example": "",
           "illustration": "🏫"
@@ -46,6 +50,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Highlighter",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bút dạ quang",
           "example": "",
           "illustration": "🏫"
@@ -53,6 +58,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Crayon",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bút sáp màu",
           "example": "",
           "illustration": "🏫"
@@ -60,6 +66,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Marker",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bút lông bảng",
           "example": "",
           "illustration": "🏫"
@@ -67,6 +74,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Glue stick",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hồ dán thỏi",
           "example": "",
           "illustration": "🏫"
@@ -74,6 +82,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Paperclip",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kẹp giấy",
           "example": "",
           "illustration": "🏫"
@@ -81,6 +90,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Binder",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bìa còng lưu tài liệu",
           "example": "",
           "illustration": "🏫"
@@ -88,6 +98,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Folder",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bìa hồ sơ",
           "example": "",
           "illustration": "🏫"
@@ -95,6 +106,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Clipboard",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng kẹp giấy",
           "example": "",
           "illustration": "🏫"
@@ -102,6 +114,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Protractor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thước đo góc",
           "example": "",
           "illustration": "🏫"
@@ -109,6 +122,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Compass tool",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Com-pa vẽ tròn",
           "example": "",
           "illustration": "🏫"
@@ -116,6 +130,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Calculator",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy tính bỏ túi",
           "example": "",
           "illustration": "🏫"
@@ -123,6 +138,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Pencil case",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hộp đựng bút",
           "example": "",
           "illustration": "🏫"
@@ -130,6 +146,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Schoolbag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cặp sách đi học",
           "example": "",
           "illustration": "🏫"
@@ -137,6 +154,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Workbook",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sách bài tập",
           "example": "",
           "illustration": "🏫"
@@ -144,6 +162,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Atlas",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tập bản đồ địa lý",
           "example": "",
           "illustration": "🏫"
@@ -151,6 +170,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Encyclopedia",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bách khoa toàn thư",
           "example": "",
           "illustration": "🏫"
@@ -158,6 +178,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Projector",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy chiếu lớp học",
           "example": "",
           "illustration": "🏫"
@@ -165,6 +186,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Podium",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bục giảng",
           "example": "",
           "illustration": "🏫"
@@ -172,6 +194,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Bulletin",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng thông báo lớp",
           "example": "",
           "illustration": "🏫"
@@ -179,6 +202,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Teacher",
           "phonetic": "/ˈtiːtʃər/",
+          "pos": "noun",
           "meaning": "Giáo viên",
           "example": "Our teacher is very patient.",
           "illustration": "🏫",
@@ -187,6 +211,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Student",
           "phonetic": "/ˈstuːdənt/",
+          "pos": "noun",
           "meaning": "Học sinh",
           "example": "Minh is a hardworking student.",
           "illustration": "🏫",
@@ -195,6 +220,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Classroom",
           "phonetic": "/ˈklæsruːm/",
+          "pos": "noun",
           "meaning": "Phòng học",
           "example": "Our classroom has big windows.",
           "illustration": "🏫",
@@ -203,6 +229,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Book",
           "phonetic": "/bʊk/",
+          "pos": "noun",
           "meaning": "Quyển sách",
           "example": "Please open your English book.",
           "illustration": "🏫",
@@ -211,6 +238,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Pencil",
           "phonetic": "/ˈpensəl/",
+          "pos": "noun",
           "meaning": "Bút chì",
           "example": "Can I borrow your pencil?",
           "illustration": "🏫",
@@ -219,6 +247,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Notebook",
           "phonetic": "/ˈnoʊtbʊk/",
+          "pos": "noun",
           "meaning": "Quyển vở",
           "example": "Write the new words in your notebook.",
           "illustration": "🏫",
@@ -227,6 +256,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Homework",
           "phonetic": "/ˈhoʊmwɜːrk/",
+          "pos": "noun",
           "meaning": "Bài tập về nhà",
           "example": "I always finish my homework early.",
           "illustration": "🏫",
@@ -235,6 +265,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Subject",
           "phonetic": "/ˈsʌbdʒɪkt/",
+          "pos": "noun",
           "meaning": "Môn học",
           "example": "Math is my favorite subject.",
           "illustration": "🏫",
@@ -243,6 +274,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Exam",
           "phonetic": "/ɪɡˈzæm/",
+          "pos": "noun",
           "meaning": "Bài kiểm tra, kỳ thi",
           "example": "We have an English exam tomorrow.",
           "illustration": "🏫",
@@ -259,6 +291,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Geometry",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hình học",
           "example": "",
           "illustration": "📚"
@@ -266,6 +299,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Algebra",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đại số",
           "example": "",
           "illustration": "📚"
@@ -273,6 +307,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Physics",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vật lý",
           "example": "",
           "illustration": "📚"
@@ -280,6 +315,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Biology",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sinh học",
           "example": "",
           "illustration": "📚"
@@ -287,6 +323,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Literature",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Văn học",
           "example": "",
           "illustration": "📚"
@@ -294,6 +331,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Philosophy",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Triết học",
           "example": "",
           "illustration": "📚"
@@ -301,6 +339,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Psychology",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tâm lý học",
           "example": "",
           "illustration": "📚"
@@ -308,6 +347,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Economics",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kinh tế học",
           "example": "",
           "illustration": "📚"
@@ -315,6 +355,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Sociology",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Xã hội học",
           "example": "",
           "illustration": "📚"
@@ -322,6 +363,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Astronomy",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thiên văn học",
           "example": "",
           "illustration": "📚"
@@ -329,6 +371,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Botany",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thực vật học",
           "example": "",
           "illustration": "📚"
@@ -336,6 +379,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Civics",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giáo dục công dân",
           "example": "",
           "illustration": "📚"
@@ -343,6 +387,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Linguistics",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ngôn ngữ học",
           "example": "",
           "illustration": "📚"
@@ -350,6 +395,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Journalism",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Báo chí",
           "example": "",
           "illustration": "📚"
@@ -357,6 +403,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Law school",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ngành luật",
           "example": "",
           "illustration": "📚"
@@ -364,6 +411,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Bilingual",
           "phonetic": "/baɪˈlɪŋɡwəl/",
+          "pos": "adjective",
           "meaning": "Song ngữ",
           "example": "Bilingual children develop better cognition.",
           "illustration": "📚"
@@ -371,6 +419,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Fluency",
           "phonetic": "/ˈfluːənsi/",
+          "pos": "noun",
           "meaning": "Độ trôi chảy",
           "example": "Practice improves fluency.",
           "illustration": "📚"
@@ -378,6 +427,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Accent",
           "phonetic": "/ˈæksent/",
+          "pos": "noun",
           "meaning": "Giọng / Trọng âm",
           "example": "She has a slight British accent.",
           "illustration": "📚"
@@ -385,6 +435,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Vocabulary",
           "phonetic": "/vəˈkæbjələri/",
+          "pos": "noun",
           "meaning": "Vốn từ",
           "example": "Reading expands your vocabulary.",
           "illustration": "📚"
@@ -392,6 +443,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Mother tongue",
           "phonetic": "/ˈmʌðə tʌŋ/",
+          "pos": "noun",
           "meaning": "Tiếng mẹ đẻ",
           "example": "Vietnamese is my mother tongue.",
           "illustration": "📚"
@@ -399,6 +451,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Immersion",
           "phonetic": "/ɪˈmɜːʃən/",
+          "pos": "noun",
           "meaning": "Đắm mình (học bằng môi trường)",
           "example": "Language immersion accelerates learning.",
           "illustration": "📚"
@@ -406,6 +459,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Loanword",
           "phonetic": "/ˈləʊnwɜːd/",
+          "pos": "noun",
           "meaning": "Từ vay mượn",
           "example": "English has many loanwords from French.",
           "illustration": "📚"
@@ -413,6 +467,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Dialect",
           "phonetic": "/ˈdaɪəlekt/",
+          "pos": "noun",
           "meaning": "Phương ngữ",
           "example": "Each region has its own dialect.",
           "illustration": "📚"
@@ -420,6 +475,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Eloquent",
           "phonetic": "/ˈeləkwənt/",
+          "pos": "adjective",
           "meaning": "Hùng biện, lưu loát",
           "example": "She gave an eloquent speech.",
           "illustration": "📚"
@@ -435,6 +491,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Midterm",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kỳ thi giữa kỳ",
           "example": "",
           "illustration": "📝"
@@ -442,6 +499,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Final exam",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kỳ thi cuối kỳ",
           "example": "",
           "illustration": "📝"
@@ -449,6 +507,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Pop quiz",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bài kiểm tra đột xuất",
           "example": "",
           "illustration": "📝"
@@ -456,6 +515,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Report card",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sổ liên lạc / bảng điểm",
           "example": "",
           "illustration": "📝"
@@ -463,6 +523,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Diploma",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bằng tốt nghiệp",
           "example": "",
           "illustration": "📝"
@@ -470,6 +531,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Essay",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bài tiểu luận",
           "example": "",
           "illustration": "📝"
@@ -477,6 +539,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Flashcard",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thẻ học từ vựng",
           "example": "",
           "illustration": "📝"
@@ -484,6 +547,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Detention",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phạt ở lại trường",
           "example": "",
           "illustration": "📝"
@@ -491,6 +555,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Memorize",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Học thuộc lòng",
           "example": "",
           "illustration": "📝"
@@ -498,6 +563,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Cramming",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Học nhồi nhét trước thi",
           "example": "",
           "illustration": "📝"
@@ -505,6 +571,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Multiple choice",
           "phonetic": "/ˈmʌltɪpəl tʃɔɪs/",
+          "pos": "noun",
           "meaning": "Trắc nghiệm",
           "example": "The test has 50 multiple choice questions.",
           "illustration": "📝"
@@ -512,6 +579,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Eliminate",
           "phonetic": "/ɪˈlɪmɪneɪt/",
+          "pos": "verb",
           "meaning": "Loại trừ",
           "example": "Eliminate the wrong answers first.",
           "illustration": "📝"
@@ -519,6 +587,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Time management",
           "phonetic": "/taɪm ˈmænɪdʒmənt/",
+          "pos": "noun",
           "meaning": "Quản lý thời gian",
           "example": "Good time management is essential in exams.",
           "illustration": "📝"
@@ -526,6 +595,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Scan",
           "phonetic": "/skæn/",
+          "pos": "verb",
           "meaning": "Đọc lướt tìm thông tin",
           "example": "Scan the text for keywords.",
           "illustration": "📝"
@@ -533,6 +603,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Underline",
           "phonetic": "/ˌʌndərˈlaɪn/",
+          "pos": "verb",
           "meaning": "Gạch chân",
           "example": "Underline the key words in the question.",
           "illustration": "📝"
@@ -540,6 +611,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Proofread",
           "phonetic": "/ˈpruːfriːd/",
+          "pos": "verb",
           "meaning": "Soát lỗi",
           "example": "Always proofread your answers before submitting.",
           "illustration": "📝"
@@ -547,6 +619,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Attempt",
           "phonetic": "/əˈtɛmpt/",
+          "pos": "verb",
           "meaning": "Cố gắng / Thử",
           "example": "Attempt every question, even if unsure.",
           "illustration": "📝"
@@ -554,6 +627,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Revise",
           "phonetic": "/rɪˈvaɪz/",
+          "pos": "verb",
           "meaning": "Ôn tập",
           "example": "Revise all the topics before the exam.",
           "illustration": "📝"
@@ -561,6 +635,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Mock test",
           "phonetic": "/mɒk tɛst/",
+          "pos": "noun",
           "meaning": "Bài thi thử",
           "example": "Take a mock test to practice.",
           "illustration": "📝"
@@ -568,6 +643,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Certificate",
           "phonetic": "/sərˈtɪfɪkət/",
+          "pos": "noun",
           "meaning": "Chứng chỉ",
           "example": "She earned an English certificate.",
           "illustration": "📝"
@@ -575,6 +651,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Band",
           "phonetic": "/bænd/",
+          "pos": "noun",
           "meaning": "Mức / Thang điểm",
           "example": "He got band 7 in IELTS.",
           "illustration": "📝"
@@ -582,6 +659,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Criteria",
           "phonetic": "/kraɪˈtɪəriə/",
+          "pos": "noun",
           "meaning": "Tiêu chí",
           "example": "The marking criteria are published online.",
           "illustration": "📝"
@@ -589,6 +667,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Feedback",
           "phonetic": "/ˈfiːdbæk/",
+          "pos": "noun",
           "meaning": "Phản hồi",
           "example": "Ask your teacher for feedback on your writing.",
           "illustration": "📝"
@@ -596,6 +675,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Passage",
           "phonetic": "/ˈpæsɪdʒ/",
+          "pos": "noun",
           "meaning": "Đoạn văn",
           "example": "Read the passage and answer the questions.",
           "illustration": "📝"
@@ -603,6 +683,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Synonym",
           "phonetic": "/ˈsɪnənɪm/",
+          "pos": "noun",
           "meaning": "Từ đồng nghĩa",
           "example": "\"Happy\" and \"glad\" are synonyms.",
           "illustration": "📝"
@@ -610,6 +691,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Antonym",
           "phonetic": "/ˈæntənɪm/",
+          "pos": "noun",
           "meaning": "Từ trái nghĩa",
           "example": "\"Hot\" and \"cold\" are antonyms.",
           "illustration": "📝"
@@ -617,6 +699,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Prefix",
           "phonetic": "/ˈpriːfɪks/",
+          "pos": "noun",
           "meaning": "Tiền tố",
           "example": "\"Un-\" is a prefix meaning \"not\".",
           "illustration": "📝"
@@ -624,6 +707,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Suffix",
           "phonetic": "/ˈsʌfɪks/",
+          "pos": "noun",
           "meaning": "Hậu tố",
           "example": "\"-tion\" is a common suffix.",
           "illustration": "📝"
@@ -631,6 +715,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Clause",
           "phonetic": "/klɔːz/",
+          "pos": "noun",
           "meaning": "Mệnh đề",
           "example": "This sentence has two clauses.",
           "illustration": "📝"
@@ -638,6 +723,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Conjunction",
           "phonetic": "/kənˈdʒʌŋkʃən/",
+          "pos": "noun",
           "meaning": "Liên từ",
           "example": "\"And\", \"but\", \"or\" are conjunctions.",
           "illustration": "📝"
@@ -645,6 +731,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Tense",
           "phonetic": "/tɛns/",
+          "pos": "noun",
           "meaning": "Thì (ngữ pháp)",
           "example": "Which tense is used in this sentence?",
           "illustration": "📝"
@@ -652,6 +739,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Context clue",
           "phonetic": "/ˈkɒntɛkst kluː/",
+          "pos": "noun",
           "meaning": "Gợi ý ngữ cảnh",
           "example": "Use context clues to guess unknown words.",
           "illustration": "📝"
@@ -659,6 +747,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Comprehension",
           "phonetic": "/ˌkɒmprɪˈhɛnʃən/",
+          "pos": "noun",
           "meaning": "Sự hiểu / Đọc hiểu",
           "example": "Reading comprehension is tested in all exams.",
           "illustration": "📝"
@@ -666,6 +755,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Inference",
           "phonetic": "/ˈɪnfərəns/",
+          "pos": "noun",
           "meaning": "Suy luận",
           "example": "Make an inference based on the text.",
           "illustration": "📝"
@@ -673,6 +763,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Paraphrase",
           "phonetic": "/ˈpærəfreɪz/",
+          "pos": "verb",
           "meaning": "Diễn đạt lại",
           "example": "Paraphrase this sentence in simpler words.",
           "illustration": "📝"
@@ -680,6 +771,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Register",
           "phonetic": "/ˈrɛdʒɪstər/",
+          "pos": "noun",
           "meaning": "Ngữ vực (formal/informal)",
           "example": "Use a formal register in academic writing.",
           "illustration": "📝"
@@ -687,6 +779,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Collocation",
           "phonetic": "/ˌkɒləˈkeɪʃən/",
+          "pos": "noun",
           "meaning": "Cụm từ cố định",
           "example": "\"Make a decision\" is a common collocation.",
           "illustration": "📝"
@@ -694,6 +787,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Accuracy",
           "phonetic": "/ˈækjʊrəsi/",
+          "pos": "noun",
           "meaning": "Sự chính xác",
           "example": "Accuracy in grammar is important for exams.",
           "illustration": "📝"
@@ -701,6 +795,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Daily",
           "phonetic": "/ˈdeɪli/",
+          "pos": "adverb",
           "meaning": "Hằng ngày",
           "example": "I read English daily to improve.",
           "illustration": "📝"
@@ -708,6 +803,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Routine",
           "phonetic": "/ruːˈtiːn/",
+          "pos": "noun",
           "meaning": "Thói quen",
           "example": "My morning routine is simple.",
           "illustration": "📝"
@@ -715,6 +811,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Hobby",
           "phonetic": "/ˈhɒbi/",
+          "pos": "noun",
           "meaning": "Sở thích",
           "example": "Reading is my favourite hobby.",
           "illustration": "📝"
@@ -722,6 +819,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Busy",
           "phonetic": "/ˈbɪzi/",
+          "pos": "adjective",
           "meaning": "Bận rộn",
           "example": "I am busy on weekdays.",
           "illustration": "📝"
@@ -729,6 +827,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Crowded",
           "phonetic": "/ˈkraʊdɪd/",
+          "pos": "adjective",
           "meaning": "Đông đúc",
           "example": "The bus is crowded at 8 a.m.",
           "illustration": "📝"
@@ -736,6 +835,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Useful",
           "phonetic": "/ˈjuːsfl/",
+          "pos": "adjective",
           "meaning": "Hữu ích",
           "example": "This app is useful for students.",
           "illustration": "📝"
@@ -743,6 +843,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Relaxing",
           "phonetic": "/rɪˈlæksɪŋ/",
+          "pos": "adjective",
           "meaning": "Thư giãn",
           "example": "Walking in the park is relaxing.",
           "illustration": "📝"
@@ -750,6 +851,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Increase",
           "phonetic": "/ɪnˈkriːs/",
+          "pos": "verb",
           "meaning": "Tăng",
           "example": "The population increased slightly last year.",
           "illustration": "📝"
@@ -757,6 +859,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Decrease",
           "phonetic": "/dɪˈkriːs/",
+          "pos": "verb",
           "meaning": "Giảm",
           "example": "Sales decreased in winter.",
           "illustration": "📝"
@@ -764,6 +867,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Remain",
           "phonetic": "/rɪˈmeɪn/",
+          "pos": "verb",
           "meaning": "Giữ nguyên",
           "example": "Prices remain stable this month.",
           "illustration": "📝"
@@ -771,6 +875,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Significant",
           "phonetic": "/sɪɡˈnɪfɪkənt/",
+          "pos": "adjective",
           "meaning": "Đáng kể",
           "example": "There was a significant rise in 2020.",
           "illustration": "📝"
@@ -778,6 +883,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Gradual",
           "phonetic": "/ˈɡrædʒuəl/",
+          "pos": "adjective",
           "meaning": "Dần dần",
           "example": "A gradual change is easier to accept.",
           "illustration": "📝"
@@ -785,6 +891,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Opinion",
           "phonetic": "/əˈpɪnjən/",
+          "pos": "noun",
           "meaning": "Ý kiến",
           "example": "In my opinion, exercise is important.",
           "illustration": "📝"
@@ -792,6 +899,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Agree",
           "phonetic": "/əˈɡriː/",
+          "pos": "verb",
           "meaning": "Đồng ý",
           "example": "I agree with this statement.",
           "illustration": "📝"
@@ -799,6 +907,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Disagree",
           "phonetic": "/ˌdɪsəˈɡriː/",
+          "pos": "verb",
           "meaning": "Không đồng ý",
           "example": "Some people disagree with the plan.",
           "illustration": "📝"
@@ -806,6 +915,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Benefit",
           "phonetic": "/ˈbenɪfɪt/",
+          "pos": "noun",
           "meaning": "Lợi ích",
           "example": "Reading has many benefits.",
           "illustration": "📝"
@@ -813,6 +923,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Drawback",
           "phonetic": "/ˈdrɔːbæk/",
+          "pos": "noun",
           "meaning": "Nhược điểm",
           "example": "One drawback is the high cost.",
           "illustration": "📝"
@@ -820,6 +931,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Education",
           "phonetic": "/ˌedʒuˈkeɪʃn/",
+          "pos": "noun",
           "meaning": "Giáo dục",
           "example": "Education opens many doors.",
           "illustration": "📝"
@@ -835,6 +947,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Primary school",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trường tiểu học",
           "example": "",
           "illustration": "🎓"
@@ -842,6 +955,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Auditorium",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hội trường lớn",
           "example": "",
           "illustration": "🎓"
@@ -849,6 +963,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Gymnasium",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà thể chất",
           "example": "",
           "illustration": "🎓"
@@ -856,6 +971,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Locker",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tủ khóa cá nhân",
           "example": "",
           "illustration": "🎓"
@@ -863,6 +979,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "School bus",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Xe buýt đưa đón học sinh",
           "example": "",
           "illustration": "🎓"
@@ -870,6 +987,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Recess",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giờ ra chơi",
           "example": "",
           "illustration": "🎓"
@@ -877,6 +995,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Field trip",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chuyến đi thực tế",
           "example": "",
           "illustration": "🎓"
@@ -884,6 +1003,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Science fair",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hội chợ khoa học",
           "example": "",
           "illustration": "🎓"
@@ -891,6 +1011,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Principal",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hiệu trưởng",
           "example": "",
           "illustration": "🎓"
@@ -898,6 +1019,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Librarian",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thủ thư",
           "example": "",
           "illustration": "🎓"
@@ -905,6 +1027,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Counselor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cố vấn học đường",
           "example": "",
           "illustration": "🎓"
@@ -912,6 +1035,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Dean",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trưởng khoa",
           "example": "",
           "illustration": "🎓"
@@ -919,6 +1043,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Alumni",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cựu sinh viên",
           "example": "",
           "illustration": "🎓"
@@ -926,6 +1051,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Scholarship",
           "phonetic": "/ˈskɑːlərʃɪp/",
+          "pos": "noun",
           "meaning": "Học bổng",
           "example": "Strong grades helped him win a scholarship.",
           "illustration": "🎓",
@@ -934,6 +1060,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Degree",
           "phonetic": "/dɪˈɡriː/",
+          "pos": "noun",
           "meaning": "Bằng cấp đại học",
           "example": "My cousin earned a degree in biology.",
           "illustration": "🎓",
@@ -942,6 +1069,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Lecture",
           "phonetic": "/ˈlektʃər/",
+          "pos": "noun",
           "meaning": "Bài giảng đại học",
           "example": "Take concise notes during every morning lecture.",
           "illustration": "🎓",
@@ -950,6 +1078,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Assignment",
           "phonetic": "/əˈsaɪnmənt/",
+          "pos": "noun",
           "meaning": "Bài tập được giao",
           "example": "Submit your writing assignment before Monday evening.",
           "illustration": "🎓",
@@ -958,6 +1087,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Professor",
           "phonetic": "/prəˈfesər/",
+          "pos": "noun",
           "meaning": "Giáo sư, giảng viên đại học",
           "example": "The professor answered every student's question patiently.",
           "illustration": "🎓",
@@ -966,6 +1096,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Semester",
           "phonetic": "/sɪˈmestər/",
+          "pos": "noun",
           "meaning": "Học kỳ",
           "example": "The autumn semester begins in early September.",
           "illustration": "🎓",
@@ -974,6 +1105,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Campus",
           "phonetic": "/ˈkæmpəs/",
+          "pos": "noun",
           "meaning": "Khuôn viên trường đại học",
           "example": "Tall trees shade the green university campus.",
           "illustration": "🎓",
@@ -982,6 +1114,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Curriculum",
           "phonetic": "/kəˈrɪkjələm/",
+          "pos": "noun",
           "meaning": "Chương trình đào tạo",
           "example": "The updated curriculum includes coding and debate.",
           "illustration": "🎓",
@@ -990,6 +1123,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Tuition",
           "phonetic": "/tuːˈɪʃən/",
+          "pos": "noun",
           "meaning": "Học phí",
           "example": "A full scholarship covers tuition and textbooks.",
           "illustration": "🎓",
@@ -998,6 +1132,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Knowledge",
           "phonetic": "/ˈnɑːlɪdʒ/",
+          "pos": "noun",
           "meaning": "Kiến thức (không đếm được)",
           "example": "Sharing knowledge helps everyone grow faster.",
           "illustration": "🎓",
@@ -1006,6 +1141,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Critical thinking",
           "phonetic": "/ˈkrɪtɪkəl ˈθɪŋkɪŋ/",
+          "pos": "noun",
           "meaning": "Tư duy phản biện",
           "example": "Critical thinking helps you evaluate online claims.",
           "illustration": "🎓",
@@ -1014,6 +1150,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Thesis",
           "phonetic": "/ˈθiːsɪs/",
+          "pos": "noun",
           "meaning": "Luận văn tốt nghiệp",
           "example": "Linh spent six months writing her senior thesis.",
           "illustration": "🎓",
@@ -1022,6 +1159,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Major",
           "phonetic": "/ˈmeɪdʒər/",
+          "pos": "noun",
           "meaning": "Chuyên ngành đại học",
           "example": "His chosen major is environmental science.",
           "illustration": "🎓",
@@ -1030,6 +1168,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Textbook",
           "phonetic": "/ˈtekstbʊk/",
+          "pos": "noun",
           "meaning": "Sách giáo khoa",
           "example": "Review chapter four in your science textbook.",
           "illustration": "🎓",
@@ -1038,6 +1177,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Academic",
           "phonetic": "/ˌækəˈdemɪk/",
+          "pos": "adjective",
           "meaning": "Thuộc học thuật",
           "example": "Steady daily review improves academic confidence.",
           "illustration": "🎓",
@@ -1046,6 +1186,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Debate",
           "phonetic": "/dɪˈbeɪt/",
+          "pos": "noun",
           "meaning": "Buổi tranh biện",
           "example": "Our English debate taught us to listen closely.",
           "illustration": "🎓",
@@ -1054,6 +1195,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Fluent",
           "phonetic": "/ˈfluːənt/",
+          "pos": "adjective",
           "meaning": "Trôi chảy, thành thạo",
           "example": "Daily speaking practice makes you more fluent.",
           "illustration": "🎓",
@@ -1062,6 +1204,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Mentor",
           "phonetic": "/ˈmentɔːr/",
+          "pos": "noun",
           "meaning": "Người cố vấn, người dìu dắt",
           "example": "A kind mentor guides students through tough choices.",
           "illustration": "🎓",
@@ -1070,6 +1213,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Compulsory",
           "phonetic": "/kəmˈpʌlsəri/",
+          "pos": "adjective",
           "meaning": "Bắt buộc",
           "example": "Education is compulsory until age 16.",
           "illustration": "🎓"
@@ -1077,6 +1221,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Digital literacy",
           "phonetic": "/ˈdɪdʒɪtəl ˈlɪtərəsi/",
+          "pos": "noun",
           "meaning": "Hiểu biết kỹ thuật số",
           "example": "Digital literacy is essential in the 21st century.",
           "illustration": "🎓"
@@ -1084,6 +1229,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Plagiarism",
           "phonetic": "/ˈpleɪdʒərɪzəm/",
+          "pos": "noun",
           "meaning": "Đạo văn",
           "example": "Plagiarism is a serious academic offense.",
           "illustration": "🎓"
@@ -1091,6 +1237,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Automation",
           "phonetic": "/ˌɔːtəˈmeɪʃən/",
+          "pos": "noun",
           "meaning": "Tự động hóa",
           "example": "Automation may replace manual jobs.",
           "illustration": "🎓"
@@ -1098,6 +1245,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Distance learning",
           "phonetic": "/ˈdɪstəns ˈlɜːrnɪŋ/",
+          "pos": "noun",
           "meaning": "Học từ xa",
           "example": "Distance learning became popular during the pandemic.",
           "illustration": "🎓"
@@ -1105,6 +1253,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Cybersecurity",
           "phonetic": "/ˌsaɪbərˈsɪkjʊrɪti/",
+          "pos": "noun",
           "meaning": "An ninh mạng",
           "example": "Cybersecurity is a growing concern.",
           "illustration": "🎓"
@@ -1112,6 +1261,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Tutor",
           "phonetic": "/ˈtuːtər/",
+          "pos": "noun",
           "meaning": "Gia sư",
           "example": "He hired a tutor for math.",
           "illustration": "🎓"
@@ -1119,6 +1269,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Vocational",
           "phonetic": "/voʊˈkeɪʃənəl/",
+          "pos": "adjective",
           "meaning": "Dạy nghề",
           "example": "Vocational training prepares students for jobs.",
           "illustration": "🎓"
@@ -1126,6 +1277,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Surveillance",
           "phonetic": "/sɜːrˈveɪləns/",
+          "pos": "noun",
           "meaning": "Giám sát",
           "example": "CCTV surveillance is common in cities.",
           "illustration": "🎓"
@@ -1133,6 +1285,7 @@ export const EDUCATION_TOPIC = {
         {
           "word": "Algorithm",
           "phonetic": "/ˈælɡərɪðəm/",
+          "pos": "noun",
           "meaning": "Thuật toán",
           "example": "Social media algorithms affect what we see.",
           "illustration": "🎓"

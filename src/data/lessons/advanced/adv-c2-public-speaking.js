@@ -9,18 +9,18 @@ export const ADV_C2_PUBLIC_SPEAKING_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Eloquence", phonetic: "/ˈeləkwəns/", meaning: "Khả năng hùng biện", example: "She spoke with great eloquence.", illustration: "🌟" },
-    { word: "Charisma", phonetic: "/kəˈrɪzmə/", meaning: "Sức hút cá nhân", example: "His charisma captivated the room.", illustration: "✨" },
-    { word: "Cadence", phonetic: "/ˈkeɪdəns/", meaning: "Nhịp điệu giọng nói", example: "Vary your cadence for emphasis.", illustration: "🎵" },
-    { word: "Inflection", phonetic: "/ɪnˈflekʃən/", meaning: "Ngữ điệu", example: "Use inflection to convey meaning.", illustration: "📈" },
-    { word: "Pause for effect", phonetic: "/pɔːz/", meaning: "Ngừng nhấn", example: "A well-timed pause adds drama.", illustration: "⏸️" },
-    { word: "Gesture", phonetic: "/ˈdʒestʃə/", meaning: "Cử chỉ", example: "Gestures should reinforce your message.", illustration: "👐" },
-    { word: "Eye contact", phonetic: "/aɪ ˈkɒntækt/", meaning: "Giao tiếp bằng mắt", example: "Maintain eye contact throughout.", illustration: "👁️" },
-    { word: "Stage presence", phonetic: "/steɪdʒ/", meaning: "Sự uy nghi trên sân khấu", example: "Her stage presence is electric.", illustration: "⚡" },
-    { word: "Resonate", phonetic: "/ˈrezəneɪt/", meaning: "Cộng hưởng (với khán giả)", example: "His message resonated deeply.", illustration: "📢" },
-    { word: "Captivate", phonetic: "/ˈkæptɪveɪt/", meaning: "Thu hút", example: "She captivated the audience instantly.", illustration: "🎯" },
-    { word: "Improvise", phonetic: "/ˈɪmprəvaɪz/", meaning: "Ứng tác", example: "Great speakers can improvise.", illustration: "🎲" },
-    { word: "Composure", phonetic: "/kəmˈpəʊʒə/", meaning: "Sự điềm tĩnh", example: "She kept her composure under pressure.", illustration: "🧘" }
+    { word: "Eloquence", phonetic: "/ˈeləkwəns/", pos: "noun", meaning: "Khả năng hùng biện", example: "She spoke with great eloquence.", illustration: "🌟" },
+    { word: "Charisma", phonetic: "/kəˈrɪzmə/", pos: "noun", meaning: "Sức hút cá nhân", example: "His charisma captivated the room.", illustration: "✨" },
+    { word: "Cadence", phonetic: "/ˈkeɪdəns/", pos: "noun", meaning: "Nhịp điệu giọng nói", example: "Vary your cadence for emphasis.", illustration: "🎵" },
+    { word: "Inflection", phonetic: "/ɪnˈflekʃən/", pos: "noun", meaning: "Ngữ điệu", example: "Use inflection to convey meaning.", illustration: "📈" },
+    { word: "Pause for effect", phonetic: "/pɔːz/", pos: "phrase", meaning: "Ngừng nhấn", example: "A well-timed pause adds drama.", illustration: "⏸️" },
+    { word: "Gesture", phonetic: "/ˈdʒestʃə/", pos: "noun", meaning: "Cử chỉ", example: "Gestures should reinforce your message.", illustration: "👐" },
+    { word: "Eye contact", phonetic: "/aɪ ˈkɒntækt/", pos: "noun", meaning: "Giao tiếp bằng mắt", example: "Maintain eye contact throughout.", illustration: "👁️" },
+    { word: "Stage presence", phonetic: "/steɪdʒ/", pos: "noun", meaning: "Sự uy nghi trên sân khấu", example: "Her stage presence is electric.", illustration: "⚡" },
+    { word: "Resonate", phonetic: "/ˈrezəneɪt/", pos: "verb", meaning: "Cộng hưởng (với khán giả)", example: "His message resonated deeply.", illustration: "📢" },
+    { word: "Captivate", phonetic: "/ˈkæptɪveɪt/", pos: "verb", meaning: "Thu hút", example: "She captivated the audience instantly.", illustration: "🎯" },
+    { word: "Improvise", phonetic: "/ˈɪmprəvaɪz/", pos: "verb", meaning: "Ứng tác", example: "Great speakers can improvise.", illustration: "🎲" },
+    { word: "Composure", phonetic: "/kəmˈpəʊʒə/", pos: "noun", meaning: "Sự điềm tĩnh", example: "She kept her composure under pressure.", illustration: "🧘" }
   ],
   grammar: [
     {

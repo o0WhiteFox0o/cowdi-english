@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import Icon from '../Icon';
 import { speakWord, stopSpeaking } from '../../utils/speech';
 import { useAutoSpeak, readAutoSpeak, writeAutoSpeak } from './useAutoSpeak';
 import { useUserOptional } from '../../hooks/useUser';
@@ -28,9 +29,10 @@ export function notebookLineFor(notebook, word) {
 }
 
 /**
- * Component Flashcard dùng chung cho LessonDetailPage và VocabularyPage.
+ * Component Flashcard dùng chung cho LessonDetailPage, T02Flashcard và VocabularyPage.
  * GEMINI-FLASHCARD-QR v1.0 (Phần A) + SDD-FLASHCARD-AUDIO-UX (F1, F4).
- * Hai nút "Chưa nhớ / Nhớ rồi" chỉ đổi thứ tự trong lượt, KHÔNG ghi điểm nhớ vào sổ tay.
+ * Trạng thái ghi nhớ được tính hoàn toàn tự động theo công thức (notebook-core v5.0 / wordProgress),
+ * không dùng 2 nút tự xác nhận thủ công.
  */
 export default function Flashcard({
   cards = [],
@@ -172,23 +174,8 @@ export default function Flashcard({
     }
   };
 
-  // "Chưa nhớ": đưa thẻ hiện tại về cuối bộ trong lượt này, sang thẻ kế (không ghi điểm sổ tay)
-  const handleNotYet = useCallback(() => {
-    if (!card) return;
-    stopSpeaking();
-    setManualSpeakingId(null);
-    setFlipped(false);
-    if (deck.length <= 1) return;
-    setDeck((prev) => {
-      const next = [...prev];
-      const [moved] = next.splice(safeIndex, 1);
-      if (moved) next.push(moved);
-      return next;
-    });
-  }, [card, deck.length, safeIndex]);
-
-  // "Nhớ rồi": sang thẻ kế (hoặc hoàn thành lượt); không ghi điểm sổ tay
-  const handleRemembered = useCallback(() => {
+  // Chuyển sang thẻ kế tiếp (hoặc hoàn thành lượt khi ở thẻ cuối)
+  const handleNextCard = useCallback(() => {
     stopSpeaking();
     setManualSpeakingId(null);
     if (!isLast) {
@@ -273,27 +260,20 @@ export default function Flashcard({
         activePet={resolvedActivePet}
       />
 
-      {/* Khu vực hành động dưới thẻ (56px, không nhảy layout) */}
+      {/* Khu vực hành động dưới thẻ (56px, không nhảy layout — không dùng 2 nút tự xác nhận) */}
       <div className="fc-action-slot">
         {flipped ? (
-          <div className="fc-selfcheck-row">
-            <button
-              type="button"
-              className="fc-btn fc-btn--again"
-              onClick={handleNotYet}
-            >
-              Chưa nhớ
-            </button>
-            <button
-              type="button"
-              className="fc-btn fc-btn--known"
-              onClick={handleRemembered}
-            >
-              {isLast && nextStepLabel ? 'Nhớ rồi →' : 'Nhớ rồi'}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="fc-btn fc-btn--known fc-btn--single"
+            onClick={handleNextCard}
+          >
+            {isLast
+              ? (nextStepLabel ? `Hoàn thành · ${nextStepLabel} →` : 'Hoàn thành bộ thẻ ✓')
+              : 'Thẻ tiếp theo →'}
+          </button>
         ) : (
-          <p className="fc-guess-prompt">Bé đoán nghĩa, rồi chạm thẻ để lật</p>
+          <p className="fc-guess-prompt">Đoán nghĩa, rồi chạm thẻ để lật</p>
         )}
       </div>
 
@@ -331,7 +311,7 @@ export default function Flashcard({
           aria-pressed={autoSpeak}
           onClick={handleToggleAutoSpeak}
         >
-          🔁 Tự đọc: {autoSpeak ? 'Bật' : 'Tắt'}
+          <Icon name="repeat" size={14} /> Tự đọc: {autoSpeak ? 'Bật' : 'Tắt'}
         </button>
         {nextStepLabel && onSkipStep && (
           <button

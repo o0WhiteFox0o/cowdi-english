@@ -12,6 +12,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Apply",
       phonetic: "/əˈplaɪ/",
+      pos: "verb",
       meaning: "Nộp đơn / Ứng tuyển",
       example: "I applied for a job at the bank.",
       illustration: "📄"
@@ -19,6 +20,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Interview",
       phonetic: "/ˈɪntərvjuː/",
+      pos: "noun",
       meaning: "Phỏng vấn",
       example: "I have a job interview tomorrow.",
       illustration: "🤝"
@@ -26,6 +28,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Salary",
       phonetic: "/ˈsæləri/",
+      pos: "noun",
       meaning: "Lương",
       example: "The salary is competitive.",
       illustration: "💰"
@@ -33,6 +36,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Qualification",
       phonetic: "/ˌkwɒlɪfɪˈkeɪʃən/",
+      pos: "noun",
       meaning: "Bằng cấp / Trình độ",
       example: "What qualifications do you have?",
       illustration: "🎓"
@@ -40,6 +44,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Experience",
       phonetic: "/ɪkˈspɪəriəns/",
+      pos: "noun",
       meaning: "Kinh nghiệm",
       example: "She has five years of experience.",
       illustration: "📈"
@@ -47,6 +52,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Colleague",
       phonetic: "/ˈkɒliːɡ/",
+      pos: "noun",
       meaning: "Đồng nghiệp",
       example: "My colleagues are very friendly.",
       illustration: "👥"
@@ -54,6 +60,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Deadline",
       phonetic: "/ˈdɛdlaɪn/",
+      pos: "noun",
       meaning: "Hạn chót",
       example: "The project deadline is Friday.",
       illustration: "⏰"
@@ -61,6 +68,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Commission",
       phonetic: "/kəˈmɪʃən/",
+      pos: "noun",
       meaning: "Hoa hồng",
       example: "Sales staff earn a commission.",
       illustration: "💵"
@@ -68,6 +76,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Promotion",
       phonetic: "/prəˈmoʊʃən/",
+      pos: "noun",
       meaning: "Thăng chức",
       example: "He got a promotion last month.",
       illustration: "🎉"
@@ -75,6 +84,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Part-time",
       phonetic: "/pɑːrt taɪm/",
+      pos: "adjective",
       meaning: "Bán thời gian",
       example: "She works part-time at a café.",
       illustration: "☕"
@@ -82,6 +92,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Resign",
       phonetic: "/rɪˈzaɪn/",
+      pos: "verb",
       meaning: "Từ chức",
       example: "He decided to resign from his position.",
       illustration: "📤"
@@ -89,6 +100,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Certificate",
       phonetic: "/sərˈtɪfɪkɪt/",
+      pos: "noun",
       meaning: "Chứng chỉ",
       example: "I have a certificate in English.",
       illustration: "📜"
@@ -96,6 +108,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Scholarship",
       phonetic: "/ˈskɒlərʃɪp/",
+      pos: "noun",
       meaning: "Học bổng",
       example: "She won a full scholarship.",
       illustration: "🏅"
@@ -103,6 +116,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Curriculum",
       phonetic: "/kəˈrɪkjʊləm/",
+      pos: "noun",
       meaning: "Chương trình học",
       example: "The curriculum includes 8 subjects.",
       illustration: "📚"
@@ -110,6 +124,7 @@ export const B1_WORK_STUDY_LESSON = {
     {
       word: "Attendance",
       phonetic: "/əˈtɛndəns/",
+      pos: "noun",
       meaning: "Sự chuyên cần",
       example: "Regular attendance is required.",
       illustration: "✅"

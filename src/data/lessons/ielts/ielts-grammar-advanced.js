@@ -12,6 +12,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Nevertheless",
       phonetic: "/ˌnɛvərðəˈlɛs/",
+      pos: "adverb",
       meaning: "Tuy nhiên / Dù vậy",
       example: "The plan is risky. Nevertheless, we should try.",
       illustration: "↩️"
@@ -19,6 +20,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Notwithstanding",
       phonetic: "/ˌnɒtwɪθˈstændɪŋ/",
+      pos: "preposition",
       meaning: "Bất chấp",
       example: "Notwithstanding the rain, the event continued.",
       illustration: "🌧️"
@@ -26,6 +28,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Whereby",
       phonetic: "/wɛərˈbaɪ/",
+      pos: "conjunction",
       meaning: "Qua đó / Nhờ đó",
       example: "A system whereby students can learn online.",
       illustration: "🔄"
@@ -33,6 +36,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Albeit",
       phonetic: "/ɔːlˈbiːɪt/",
+      pos: "conjunction",
       meaning: "Mặc dù",
       example: "He agreed, albeit reluctantly.",
       illustration: "🤷"
@@ -40,6 +44,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Furthermore",
       phonetic: "/ˌfɜːrðərˈmɔːr/",
+      pos: "adverb",
       meaning: "Hơn nữa",
       example: "Furthermore, the study has limitations.",
       illustration: "➕"
@@ -47,6 +52,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Conversely",
       phonetic: "/ˈkɒnvɜːrsli/",
+      pos: "adverb",
       meaning: "Ngược lại",
       example: "Rich countries pollute more. Conversely, poor nations suffer more.",
       illustration: "🔀"
@@ -54,6 +60,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "In terms of",
       phonetic: "/ɪn tɜːrmz ɒv/",
+      pos: "preposition",
       meaning: "Về mặt / Xét về",
       example: "In terms of cost, this option is better.",
       illustration: "📋"
@@ -61,6 +68,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "With regard to",
       phonetic: "/wɪð rɪˈɡɑːrd tuː/",
+      pos: "preposition",
       meaning: "Liên quan đến",
       example: "With regard to education, reform is needed.",
       illustration: "📎"
@@ -68,6 +76,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Predominantly",
       phonetic: "/prɪˈdɒmɪnəntli/",
+      pos: "adverb",
       meaning: "Chủ yếu",
       example: "The workforce is predominantly female.",
       illustration: "📊"
@@ -75,6 +84,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Henceforth",
       phonetic: "/ˌhɛnsˈfɔːrθ/",
+      pos: "adverb",
       meaning: "Từ nay trở đi",
       example: "Henceforth, all meetings will be online.",
       illustration: "➡️"
@@ -82,6 +92,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Simultaneously",
       phonetic: "/ˌsaɪməlˈteɪniəsli/",
+      pos: "adverb",
       meaning: "Đồng thời",
       example: "Both events occurred simultaneously.",
       illustration: "⏱️"
@@ -89,6 +100,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Inevitably",
       phonetic: "/ɪnˈevɪtəbli/",
+      pos: "adverb",
       meaning: "Chắc chắn / Không tránh khỏi",
       example: "Climate change will inevitably affect agriculture.",
       illustration: "⚡"
@@ -96,6 +108,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Explicitly",
       phonetic: "/ɪkˈsplɪsɪtli/",
+      pos: "adverb",
       meaning: "Rõ ràng / Minh bạch",
       example: "The rules were explicitly stated.",
       illustration: "📝"
@@ -103,6 +116,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Disproportionately",
       phonetic: "/ˌdɪsprəˈpɔːrʃənətli/",
+      pos: "adverb",
       meaning: "Không cân xứng",
       example: "The poor are disproportionately affected.",
       illustration: "⚖️"
@@ -110,6 +124,7 @@ export const IELTS_GRAMMAR_ADVANCED_LESSON = {
     {
       word: "Arguably",
       phonetic: "/ˈɑːrɡjuəbli/",
+      pos: "adverb",
       meaning: "Có thể cho rằng",
       example: "This is arguably the best solution.",
       illustration: "💬"

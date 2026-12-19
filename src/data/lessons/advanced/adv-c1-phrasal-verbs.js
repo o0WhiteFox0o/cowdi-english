@@ -9,18 +9,18 @@ export const ADV_C1_PHRASAL_VERBS_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Account for", phonetic: "/əˈkaʊnt fɔː/", meaning: "Lý giải, chiếm tỉ lệ", example: "Renewables account for 30% of energy.", illustration: "📊" },
-    { word: "Stem from", phonetic: "/stem frɒm/", meaning: "Bắt nguồn từ", example: "The conflict stems from miscommunication.", illustration: "🌱" },
-    { word: "Bring about", phonetic: "/brɪŋ əˈbaʊt/", meaning: "Gây ra, dẫn đến", example: "The reform brought about major change.", illustration: "🔄" },
-    { word: "Carry out", phonetic: "/ˈkæri aʊt/", meaning: "Thực hiện", example: "Carry out a feasibility study.", illustration: "✅" },
-    { word: "Pin down", phonetic: "/pɪn daʊn/", meaning: "Xác định chính xác", example: "It's hard to pin down the cause.", illustration: "📌" },
-    { word: "Rule out", phonetic: "/ruːl aʊt/", meaning: "Loại trừ", example: "We can rule out coincidence.", illustration: "🚫" },
-    { word: "Boil down to", phonetic: "/bɔɪl daʊn tə/", meaning: "Quy về, tóm lại là", example: "It boils down to leadership.", illustration: "♨️" },
-    { word: "Spell out", phonetic: "/spel aʊt/", meaning: "Giải thích rõ", example: "Let me spell out the implications.", illustration: "🔤" },
-    { word: "Phase out", phonetic: "/feɪz aʊt/", meaning: "Dần loại bỏ", example: "Coal will be phased out by 2040.", illustration: "📉" },
-    { word: "Roll out", phonetic: "/rəʊl aʊt/", meaning: "Triển khai rộng", example: "We rolled out the platform globally.", illustration: "🚀" },
-    { word: "Mull over", phonetic: "/mʌl ˈəʊvə/", meaning: "Cân nhắc kỹ", example: "Let me mull it over tonight.", illustration: "🤔" },
-    { word: "Iron out", phonetic: "/ˈaɪən aʊt/", meaning: "Giải quyết các trục trặc", example: "We need to iron out the details.", illustration: "🛠️" }
+    { word: "Account for", phonetic: "/əˈkaʊnt fɔː/", pos: "phrasal verb", meaning: "Lý giải, chiếm tỉ lệ", example: "Renewables account for 30% of energy.", illustration: "📊" },
+    { word: "Stem from", phonetic: "/stem frɒm/", pos: "phrasal verb", meaning: "Bắt nguồn từ", example: "The conflict stems from miscommunication.", illustration: "🌱" },
+    { word: "Bring about", phonetic: "/brɪŋ əˈbaʊt/", pos: "phrasal verb", meaning: "Gây ra, dẫn đến", example: "The reform brought about major change.", illustration: "🔄" },
+    { word: "Carry out", phonetic: "/ˈkæri aʊt/", pos: "phrasal verb", meaning: "Thực hiện", example: "Carry out a feasibility study.", illustration: "✅" },
+    { word: "Pin down", phonetic: "/pɪn daʊn/", pos: "phrasal verb", meaning: "Xác định chính xác", example: "It's hard to pin down the cause.", illustration: "📌" },
+    { word: "Rule out", phonetic: "/ruːl aʊt/", pos: "phrasal verb", meaning: "Loại trừ", example: "We can rule out coincidence.", illustration: "🚫" },
+    { word: "Boil down to", phonetic: "/bɔɪl daʊn tə/", pos: "phrasal verb", meaning: "Quy về, tóm lại là", example: "It boils down to leadership.", illustration: "♨️" },
+    { word: "Spell out", phonetic: "/spel aʊt/", pos: "phrasal verb", meaning: "Giải thích rõ", example: "Let me spell out the implications.", illustration: "🔤" },
+    { word: "Phase out", phonetic: "/feɪz aʊt/", pos: "phrasal verb", meaning: "Dần loại bỏ", example: "Coal will be phased out by 2040.", illustration: "📉" },
+    { word: "Roll out", phonetic: "/rəʊl aʊt/", pos: "phrasal verb", meaning: "Triển khai rộng", example: "We rolled out the platform globally.", illustration: "🚀" },
+    { word: "Mull over", phonetic: "/mʌl ˈəʊvə/", pos: "phrasal verb", meaning: "Cân nhắc kỹ", example: "Let me mull it over tonight.", illustration: "🤔" },
+    { word: "Iron out", phonetic: "/ˈaɪən aʊt/", pos: "phrasal verb", meaning: "Giải quyết các trục trặc", example: "We need to iron out the details.", illustration: "🛠️" }
   ],
   grammar: [
     {

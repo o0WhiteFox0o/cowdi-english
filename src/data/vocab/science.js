@@ -18,6 +18,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Test tube",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống nghiệm thủy tinh",
           "example": "",
           "illustration": "⚗️"
@@ -25,6 +26,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Beaker",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cốc đong thí nghiệm",
           "example": "",
           "illustration": "⚗️"
@@ -32,6 +34,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Pipette",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống nhỏ giọt",
           "example": "",
           "illustration": "⚗️"
@@ -39,6 +42,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Petri dish",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đĩa nuôi cấy thí nghiệm",
           "example": "",
           "illustration": "⚗️"
@@ -46,6 +50,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Magnet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nam châm",
           "example": "",
           "illustration": "⚗️"
@@ -53,6 +58,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Prism",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lăng kính tán sắc ánh sáng",
           "example": "",
           "illustration": "⚗️"
@@ -60,6 +66,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Lightbulb",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bóng đèn điện",
           "example": "",
           "illustration": "⚗️"
@@ -67,6 +74,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Atom",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nguyên tử",
           "example": "",
           "illustration": "⚗️"
@@ -74,6 +82,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Molecule",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phân tử",
           "example": "",
           "illustration": "⚗️"
@@ -81,6 +90,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Crystal",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tinh thể pha lê",
           "example": "",
           "illustration": "⚗️"
@@ -88,6 +98,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Pendulum",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Con lắc đồng hồ",
           "example": "",
           "illustration": "⚗️"
@@ -95,6 +106,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Pulley",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ròng rọc nâng vật",
           "example": "",
           "illustration": "⚗️"
@@ -102,6 +114,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Gear wheel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bánh răng cơ khí",
           "example": "",
           "illustration": "⚗️"
@@ -109,6 +122,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Lab coat",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo choàng phòng thí nghiệm",
           "example": "",
           "illustration": "⚗️"
@@ -116,6 +130,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Safety goggles",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kính bảo hộ thí nghiệm",
           "example": "",
           "illustration": "⚗️"
@@ -131,6 +146,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "DNA helix",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chuỗi xoắn ADN",
           "example": "",
           "illustration": "🧬"
@@ -138,6 +154,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Fossil",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hóa thạch cổ đại",
           "example": "",
           "illustration": "🧬"
@@ -145,6 +162,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Dinosaur bone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Xương khủng long hóa thạch",
           "example": "",
           "illustration": "🧬"
@@ -152,6 +170,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Seedling",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cây mầm nảy hạt",
           "example": "",
           "illustration": "🧬"
@@ -159,6 +178,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Photosynthesis",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Quá trình quang hợp",
           "example": "",
           "illustration": "🧬"
@@ -166,6 +186,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Cocoon",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kén tằm",
           "example": "",
           "illustration": "🧬"
@@ -173,6 +194,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Hive",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tổ ong",
           "example": "",
           "illustration": "🧬"
@@ -180,6 +202,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Coral reef",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Rạn san hô",
           "example": "",
           "illustration": "🧬"
@@ -195,6 +218,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Saturn",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sao Thổ có vành đai",
           "example": "",
           "illustration": "🚀"
@@ -202,6 +226,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Comet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sao chổi",
           "example": "",
           "illustration": "🚀"
@@ -209,6 +234,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Meteor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sao băng",
           "example": "",
           "illustration": "🚀"
@@ -216,6 +242,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Asteroid",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tiểu hành tinh",
           "example": "",
           "illustration": "🚀"
@@ -223,6 +250,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Constellation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chòm sao",
           "example": "",
           "illustration": "🚀"
@@ -230,6 +258,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Nebula",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tinh vân vũ trụ",
           "example": "",
           "illustration": "🚀"
@@ -237,6 +266,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Black hole",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hố đen vũ trụ",
           "example": "",
           "illustration": "🚀"
@@ -244,6 +274,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Space station",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trạm vũ trụ",
           "example": "",
           "illustration": "🚀"
@@ -251,6 +282,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Spacesuit",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bộ đồ phi hành gia",
           "example": "",
           "illustration": "🚀"
@@ -258,6 +290,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Rover",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Xe tự hành khám phá sao Hỏa",
           "example": "",
           "illustration": "🚀"
@@ -265,6 +298,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Lunar eclipse",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nguyệt thực",
           "example": "",
           "illustration": "🚀"
@@ -272,6 +306,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Solar eclipse",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhật thực",
           "example": "",
           "illustration": "🚀"
@@ -287,6 +322,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Science",
           "phonetic": "/ˈsaɪəns/",
+          "pos": "noun",
           "meaning": "Khoa học",
           "example": "Science encourages curiosity and careful testing.",
           "illustration": "💡",
@@ -295,6 +331,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Experiment",
           "phonetic": "/ɪkˈsperəmənt/",
+          "pos": "noun",
           "meaning": "Thí nghiệm",
           "example": "Our class designed a safe water-filter experiment.",
           "illustration": "💡",
@@ -303,6 +340,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Research",
           "phonetic": "/ˈriːsɜːrtʃ/",
+          "pos": "noun",
           "meaning": "Nghiên cứu (không đếm được)",
           "example": "Clean-energy research helps communities worldwide.",
           "illustration": "💡",
@@ -311,6 +349,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Discovery",
           "phonetic": "/dɪˈskʌvəri/",
+          "pos": "noun",
           "meaning": "Sự phát hiện (thứ có sẵn)",
           "example": "Every major discovery starts with a simple question.",
           "illustration": "💡",
@@ -319,6 +358,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Invention",
           "phonetic": "/ɪnˈvenʃən/",
+          "pos": "noun",
           "meaning": "Phát minh (tạo ra cái mới)",
           "example": "The printing press was a life-changing invention.",
           "illustration": "💡",
@@ -327,6 +367,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Scientist",
           "phonetic": "/ˈsaɪəntɪst/",
+          "pos": "noun",
           "meaning": "Nhà khoa học",
           "example": "A careful scientist records every measurement.",
           "illustration": "💡",
@@ -335,6 +376,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Theory",
           "phonetic": "/ˈθɪri/",
+          "pos": "noun",
           "meaning": "Lý thuyết, học thuyết",
           "example": "Evidence helps confirm or revise a theory.",
           "illustration": "💡",
@@ -343,6 +385,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Laboratory",
           "phonetic": "/ˈlæbrətɔːri/",
+          "pos": "noun",
           "meaning": "Phòng thí nghiệm",
           "example": "Wear safety glasses inside the science laboratory.",
           "illustration": "💡",
@@ -351,6 +394,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Data",
           "phonetic": "/ˈdeɪtə/",
+          "pos": "noun",
           "meaning": "Dữ liệu",
           "example": "We collected clear temperature data all week.",
           "illustration": "💡",
@@ -359,6 +403,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Robot",
           "phonetic": "/ˈroʊbɑːt/",
+          "pos": "noun",
           "meaning": "Người máy, robot",
           "example": "A small robot can sort recycled parts quickly.",
           "illustration": "💡",
@@ -367,6 +412,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Artificial intelligence",
           "phonetic": "/ˌɑːrtɪˈfɪʃəl ɪnˈtelɪdʒəns/",
+          "pos": "noun",
           "meaning": "Trí tuệ nhân tạo",
           "example": "Artificial intelligence helps doctors read scans faster.",
           "illustration": "💡",
@@ -375,6 +421,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Cell",
           "phonetic": "/sel/",
+          "pos": "noun",
           "meaning": "Tế bào",
           "example": "Every living plant is made of tiny cells.",
           "illustration": "💡",
@@ -383,6 +430,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Electricity",
           "phonetic": "/ɪˌlekˈtrɪsəti/",
+          "pos": "noun",
           "meaning": "Điện năng",
           "example": "Solar panels turn sunlight into clean electricity.",
           "illustration": "💡",
@@ -391,6 +439,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Telescope",
           "phonetic": "/ˈtelɪskoʊp/",
+          "pos": "noun",
           "meaning": "Kính thiên văn",
           "example": "We spotted Jupiter through the school telescope.",
           "illustration": "💡",
@@ -399,6 +448,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Microscope",
           "phonetic": "/ˈmaɪkrəskoʊp/",
+          "pos": "noun",
           "meaning": "Kính hiển vi",
           "example": "A microscope lets students inspect leaf cells.",
           "illustration": "💡",
@@ -407,6 +457,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Hypothesis",
           "phonetic": "/haɪˈpɑːθəsɪs/",
+          "pos": "noun",
           "meaning": "Giả thuyết khoa học",
           "example": "State your hypothesis before starting the test.",
           "illustration": "💡",
@@ -415,6 +466,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Satellite",
           "phonetic": "/ˈsætəlaɪt/",
+          "pos": "noun",
           "meaning": "Vệ tinh",
           "example": "Weather satellites help forecast storms earlier.",
           "illustration": "💡",
@@ -423,6 +475,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Innovation",
           "phonetic": "/ˌɪnəˈveɪʃən/",
+          "pos": "noun",
           "meaning": "Sự đổi mới sáng tạo",
           "example": "Student innovation shone at the science fair.",
           "illustration": "💡",
@@ -431,6 +484,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Empirical",
           "phonetic": "/ɪmˈpɪrɪkəl/",
+          "pos": "adjective",
           "meaning": "Dựa trên thực nghiệm",
           "example": "Empirical evidence supports the theory.",
           "illustration": "💡"
@@ -438,6 +492,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Genome",
           "phonetic": "/ˈdʒiːnəʊm/",
+          "pos": "noun",
           "meaning": "Bộ gen",
           "example": "Human genome research advances medicine.",
           "illustration": "💡"
@@ -445,6 +500,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Ethical",
           "phonetic": "/ˈeθɪkəl/",
+          "pos": "adjective",
           "meaning": "Có đạo đức",
           "example": "Cloning raises ethical questions.",
           "illustration": "💡"
@@ -452,6 +508,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Vaccination",
           "phonetic": "/ˌvæksɪˈneɪʃən/",
+          "pos": "noun",
           "meaning": "Tiêm chủng",
           "example": "Vaccination prevents serious diseases.",
           "illustration": "💡"
@@ -459,6 +516,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Abstract",
           "phonetic": "/ˈæbstrækt/",
+          "pos": "noun",
           "meaning": "Tóm tắt nghiên cứu",
           "example": "The abstract summarizes the entire paper.",
           "illustration": "💡"
@@ -466,6 +524,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Methodology",
           "phonetic": "/ˌmeθəˈdɒlədʒi/",
+          "pos": "noun",
           "meaning": "Phương pháp luận",
           "example": "Describe your methodology in detail.",
           "illustration": "💡"
@@ -473,6 +532,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Literature review",
           "phonetic": "/ˈlɪtrətʃər rɪˈvjuː/",
+          "pos": "noun",
           "meaning": "Tổng quan tài liệu",
           "example": "A thorough literature review is essential.",
           "illustration": "💡"
@@ -480,6 +540,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Citation",
           "phonetic": "/saɪˈteɪʃən/",
+          "pos": "noun",
           "meaning": "Trích dẫn",
           "example": "Use APA-style citations.",
           "illustration": "💡"
@@ -487,6 +548,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Peer review",
           "phonetic": "/pɪər rɪˈvjuː/",
+          "pos": "noun",
           "meaning": "Phản biện đồng nghiệp",
           "example": "The article passed peer review.",
           "illustration": "💡"
@@ -494,6 +556,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Findings",
           "phonetic": "/ˈfaɪndɪŋz/",
+          "pos": "noun",
           "meaning": "Kết quả nghiên cứu",
           "example": "Our findings challenge prior work.",
           "illustration": "💡"
@@ -501,6 +564,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Limitation",
           "phonetic": "/ˌlɪmɪˈteɪʃən/",
+          "pos": "noun",
           "meaning": "Hạn chế",
           "example": "Acknowledge limitations transparently.",
           "illustration": "💡"
@@ -508,6 +572,7 @@ export const SCIENCE_TOPIC = {
         {
           "word": "Replicate",
           "phonetic": "/ˈreplɪkeɪt/",
+          "pos": "verb",
           "meaning": "Lặp lại (để xác minh)",
           "example": "Other labs failed to replicate the result.",
           "illustration": "💡"

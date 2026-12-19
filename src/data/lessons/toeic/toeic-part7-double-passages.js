@@ -9,16 +9,16 @@ export const TOEIC_PART7_DOUBLE_LESSON = {
   icon: "📚",
   examTag: "toeic",
   vocabulary: [
-    { word: "Cross-reference", phonetic: "/krɒs ˈrefərəns/", meaning: "Đối chiếu chéo", example: "Cross-reference the two documents.", illustration: "🔁" },
-    { word: "Itemized", phonetic: "/ˈaɪtəmaɪzd/", meaning: "Liệt kê chi tiết", example: "An itemized invoice was attached.", illustration: "📋" },
-    { word: "Quote", phonetic: "/kwəʊt/", meaning: "Báo giá", example: "Please send a quote by email.", illustration: "💲" },
-    { word: "Specification", phonetic: "/ˌspesɪfɪˈkeɪʃən/", meaning: "Quy cách", example: "Match the specifications carefully.", illustration: "📐" },
-    { word: "Confirmation", phonetic: "/ˌkɒnfəˈmeɪʃən/", meaning: "Xác nhận", example: "You'll receive a confirmation email.", illustration: "✅" },
-    { word: "Memo", phonetic: "/ˈmeməʊ/", meaning: "Bản ghi nhớ", example: "The memo addresses new policies.", illustration: "📝" },
-    { word: "Notice", phonetic: "/ˈnəʊtɪs/", meaning: "Thông báo", example: "Read the notice before leaving.", illustration: "📌" },
-    { word: "Discrepancy", phonetic: "/dɪsˈkrepənsi/", meaning: "Sự khác biệt/sai lệch", example: "There's a discrepancy in the totals.", illustration: "⚠️" },
-    { word: "Refer to", phonetic: "/rɪˈfɜː tə/", meaning: "Tham chiếu/đọc thêm", example: "Refer to the attached file.", illustration: "📎" },
-    { word: "Subject line", phonetic: "/ˈsʌbdʒɪkt laɪn/", meaning: "Tiêu đề email", example: "The subject line says 'Urgent'.", illustration: "📨" }
+    { word: "Cross-reference", phonetic: "/krɒs ˈrefərəns/", pos: "verb", meaning: "Đối chiếu chéo", example: "Cross-reference the two documents.", illustration: "🔁" },
+    { word: "Itemized", phonetic: "/ˈaɪtəmaɪzd/", pos: "adjective", meaning: "Liệt kê chi tiết", example: "An itemized invoice was attached.", illustration: "📋" },
+    { word: "Quote", phonetic: "/kwəʊt/", pos: "noun", meaning: "Báo giá", example: "Please send a quote by email.", illustration: "💲" },
+    { word: "Specification", phonetic: "/ˌspesɪfɪˈkeɪʃən/", pos: "noun", meaning: "Quy cách", example: "Match the specifications carefully.", illustration: "📐" },
+    { word: "Confirmation", phonetic: "/ˌkɒnfəˈmeɪʃən/", pos: "noun", meaning: "Xác nhận", example: "You'll receive a confirmation email.", illustration: "✅" },
+    { word: "Memo", phonetic: "/ˈmeməʊ/", pos: "noun", meaning: "Bản ghi nhớ", example: "The memo addresses new policies.", illustration: "📝" },
+    { word: "Notice", phonetic: "/ˈnəʊtɪs/", pos: "noun", meaning: "Thông báo", example: "Read the notice before leaving.", illustration: "📌" },
+    { word: "Discrepancy", phonetic: "/dɪsˈkrepənsi/", pos: "noun", meaning: "Sự khác biệt/sai lệch", example: "There's a discrepancy in the totals.", illustration: "⚠️" },
+    { word: "Refer to", phonetic: "/rɪˈfɜː tə/", pos: "phrasal verb", meaning: "Tham chiếu/đọc thêm", example: "Refer to the attached file.", illustration: "📎" },
+    { word: "Subject line", phonetic: "/ˈsʌbdʒɪkt laɪn/", pos: "noun", meaning: "Tiêu đề email", example: "The subject line says 'Urgent'.", illustration: "📨" }
   ],
   grammar: [
     {

@@ -18,6 +18,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sunny",
           phonetic: "/ˈsʌni/",
+          pos: "adjective",
           meaning: "Nắng",
           example: "It is a sunny day today.",
           illustration: "☀️",
@@ -33,6 +34,7 @@ export const NATURE_TOPIC = {
         {
           word: "Rainy",
           phonetic: "/ˈreɪni/",
+          pos: "adjective",
           meaning: "Mưa",
           example: "Take an umbrella, it is rainy.",
           illustration: "🌧️",
@@ -48,6 +50,7 @@ export const NATURE_TOPIC = {
         {
           word: "Cloudy",
           phonetic: "/ˈklaʊdi/",
+          pos: "adjective",
           meaning: "Nhiều mây",
           example: "The sky is cloudy today.",
           illustration: "☁️",
@@ -62,6 +65,7 @@ export const NATURE_TOPIC = {
         {
           word: "Windy",
           phonetic: "/ˈwɪndi/",
+          pos: "adjective",
           meaning: "Nhiều gió",
           example: "It is too windy to fly a kite.",
           illustration: "💨",
@@ -76,6 +80,7 @@ export const NATURE_TOPIC = {
         {
           word: "Snowy",
           phonetic: "/ˈsnoʊi/",
+          pos: "adjective",
           meaning: "Có tuyết",
           example: "The mountain is snowy in winter.",
           illustration: "❄️",
@@ -90,6 +95,7 @@ export const NATURE_TOPIC = {
         {
           word: "Stormy",
           phonetic: "/ˈstɔːrmi/",
+          pos: "adjective",
           meaning: "Có bão",
           example: "The weather is stormy tonight.",
           illustration: "⛈️",
@@ -104,6 +110,7 @@ export const NATURE_TOPIC = {
         {
           word: "Foggy",
           phonetic: "/ˈfɒɡi/",
+          pos: "adjective",
           meaning: "Sương mù",
           example: "It is foggy in the morning.",
           illustration: "🌫️",
@@ -118,6 +125,7 @@ export const NATURE_TOPIC = {
         {
           word: "Thunder",
           phonetic: "/ˈθʌndər/",
+          pos: "noun",
           meaning: "Sấm",
           example: "I heard loud thunder last night.",
           illustration: "⚡",
@@ -134,6 +142,7 @@ export const NATURE_TOPIC = {
         {
           word: "Lightning",
           phonetic: "/ˈlaɪtnɪŋ/",
+          pos: "noun",
           meaning: "Sét",
           example: "Lightning flashed across the sky.",
           illustration: "🌩️",
@@ -149,6 +158,7 @@ export const NATURE_TOPIC = {
         {
           word: "Rainbow",
           phonetic: "/ˈreɪnboʊ/",
+          pos: "noun",
           meaning: "Cầu vồng",
           example: "A rainbow appeared after the rain.",
           illustration: "🌈",
@@ -165,6 +175,7 @@ export const NATURE_TOPIC = {
         {
           word: "Flood",
           phonetic: "/flʌd/",
+          pos: "noun",
           meaning: "Lũ lụt",
           example: "The flood damaged many houses.",
           illustration: "🌊",
@@ -180,6 +191,7 @@ export const NATURE_TOPIC = {
         {
           word: "Drought",
           phonetic: "/draʊt/",
+          pos: "noun",
           meaning: "Hạn hán",
           example: "The drought lasted for months.",
           illustration: "🏜️",
@@ -195,6 +207,7 @@ export const NATURE_TOPIC = {
         {
           word: "Breeze",
           phonetic: "/briːz/",
+          pos: "noun",
           meaning: "Gió nhẹ",
           example: "A gentle breeze blew through the trees.",
           illustration: "🍃",
@@ -209,6 +222,7 @@ export const NATURE_TOPIC = {
         {
           word: "Humid",
           phonetic: "/ˈhjuːmɪd/",
+          pos: "adjective",
           meaning: "Ẩm ướt",
           example: "The air is very humid in summer.",
           illustration: "💦",
@@ -231,6 +245,7 @@ export const NATURE_TOPIC = {
         {
           word: "Mountain",
           phonetic: "/ˈmaʊntən/",
+          pos: "noun",
           meaning: "Núi",
           example: "We climbed the mountain.",
           illustration: "🏔️",
@@ -246,6 +261,7 @@ export const NATURE_TOPIC = {
         {
           word: "River",
           phonetic: "/ˈrɪvər/",
+          pos: "noun",
           meaning: "Sông",
           example: "The river flows to the sea.",
           illustration: "🏞️",
@@ -261,6 +277,7 @@ export const NATURE_TOPIC = {
         {
           word: "Ocean",
           phonetic: "/ˈoʊʃən/",
+          pos: "noun",
           meaning: "Đại dương",
           example: "The Pacific is the largest ocean.",
           illustration: "🌊",
@@ -276,6 +293,7 @@ export const NATURE_TOPIC = {
         {
           word: "Lake",
           phonetic: "/leɪk/",
+          pos: "noun",
           meaning: "Hồ",
           example: "We swam in the lake.",
           illustration: "🏊",
@@ -290,6 +308,7 @@ export const NATURE_TOPIC = {
         {
           word: "Forest",
           phonetic: "/ˈfɒrɪst/",
+          pos: "noun",
           meaning: "Rừng",
           example: "The forest is full of tall trees.",
           illustration: "🌲",
@@ -305,6 +324,7 @@ export const NATURE_TOPIC = {
         {
           word: "Desert",
           phonetic: "/ˈdɛzərt/",
+          pos: "noun",
           meaning: "Sa mạc",
           example: "The desert is very hot and dry.",
           illustration: "🏜️",
@@ -319,6 +339,7 @@ export const NATURE_TOPIC = {
         {
           word: "Island",
           phonetic: "/ˈaɪlənd/",
+          pos: "noun",
           meaning: "Hòn đảo",
           example: "The island has beautiful beaches.",
           illustration: "🏝️",
@@ -333,6 +354,7 @@ export const NATURE_TOPIC = {
         {
           word: "Waterfall",
           phonetic: "/ˈwɔːtərfɔːl/",
+          pos: "noun",
           meaning: "Thác nước",
           example: "The waterfall is spectacular.",
           illustration: "💧",
@@ -347,6 +369,7 @@ export const NATURE_TOPIC = {
         {
           word: "Cave",
           phonetic: "/keɪv/",
+          pos: "noun",
           meaning: "Hang động",
           example: "We explored a dark cave.",
           illustration: "🕳️",
@@ -362,6 +385,7 @@ export const NATURE_TOPIC = {
         {
           word: "Valley",
           phonetic: "/ˈvæli/",
+          pos: "noun",
           meaning: "Thung lũng",
           example: "The valley is green and peaceful.",
           illustration: "🏞️",
@@ -377,6 +401,7 @@ export const NATURE_TOPIC = {
         {
           word: "Beach",
           phonetic: "/biːtʃ/",
+          pos: "noun",
           meaning: "Bãi biển",
           example: "We relaxed on the beach.",
           illustration: "🏖️",
@@ -391,6 +416,7 @@ export const NATURE_TOPIC = {
         {
           word: "Hill",
           phonetic: "/hɪl/",
+          pos: "noun",
           meaning: "Đồi",
           example: "The house is on top of a hill.",
           illustration: "⛰️",
@@ -405,6 +431,7 @@ export const NATURE_TOPIC = {
         {
           word: "Volcano",
           phonetic: "/vɒlˈkeɪnoʊ/",
+          pos: "noun",
           meaning: "Núi lửa",
           example: "The volcano erupted last year.",
           illustration: "🌋",
@@ -421,6 +448,7 @@ export const NATURE_TOPIC = {
         {
           word: "Cliff",
           phonetic: "/klɪf/",
+          pos: "noun",
           meaning: "Vách đá",
           example: "The cliff overlooks the ocean.",
           illustration: "🧗",
@@ -443,6 +471,7 @@ export const NATURE_TOPIC = {
         {
           word: "Tree",
           phonetic: "/triː/",
+          pos: "noun",
           meaning: "Cây",
           example: "The tree gives us shade.",
           illustration: "🌳",
@@ -458,6 +487,7 @@ export const NATURE_TOPIC = {
         {
           word: "Flower",
           phonetic: "/ˈflaʊər/",
+          pos: "noun",
           meaning: "Hoa",
           example: "She picked a beautiful flower.",
           illustration: "🌸",
@@ -473,6 +503,7 @@ export const NATURE_TOPIC = {
         {
           word: "Grass",
           phonetic: "/ɡræs/",
+          pos: "noun",
           meaning: "Cỏ",
           example: "The children play on the grass.",
           illustration: "🌱",
@@ -487,6 +518,7 @@ export const NATURE_TOPIC = {
         {
           word: "Leaf",
           phonetic: "/liːf/",
+          pos: "noun",
           meaning: "Lá",
           example: "The leaf turns red in autumn.",
           illustration: "🍂",
@@ -502,6 +534,7 @@ export const NATURE_TOPIC = {
         {
           word: "Root",
           phonetic: "/ruːt/",
+          pos: "noun",
           meaning: "Rễ",
           example: "The roots grow deep into the soil.",
           illustration: "🌿",
@@ -516,6 +549,7 @@ export const NATURE_TOPIC = {
         {
           word: "Branch",
           phonetic: "/brɑːntʃ/",
+          pos: "noun",
           meaning: "Cành",
           example: "A bird sat on the branch.",
           illustration: "🌿",
@@ -531,6 +565,7 @@ export const NATURE_TOPIC = {
         {
           word: "Seed",
           phonetic: "/siːd/",
+          pos: "noun",
           meaning: "Hạt giống",
           example: "Plant the seed in the soil.",
           illustration: "🌰",
@@ -546,6 +581,7 @@ export const NATURE_TOPIC = {
         {
           word: "Rose",
           phonetic: "/roʊz/",
+          pos: "noun",
           meaning: "Hoa hồng",
           example: "He gave her a red rose.",
           illustration: "🌹",
@@ -562,6 +598,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sunflower",
           phonetic: "/ˈsʌnflaʊər/",
+          pos: "noun",
           meaning: "Hoa hướng dương",
           example: "Sunflowers face the sun.",
           illustration: "🌻",
@@ -578,6 +615,7 @@ export const NATURE_TOPIC = {
         {
           word: "Bamboo",
           phonetic: "/bæmˈbuː/",
+          pos: "noun",
           meaning: "Tre",
           example: "Pandas eat bamboo leaves.",
           illustration: "🎋",
@@ -594,6 +632,7 @@ export const NATURE_TOPIC = {
         {
           word: "Mushroom",
           phonetic: "/ˈmʌʃruːm/",
+          pos: "noun",
           meaning: "Nấm",
           example: "The mushroom grows in the forest.",
           illustration: "🍄",
@@ -610,6 +649,7 @@ export const NATURE_TOPIC = {
         {
           word: "Cactus",
           phonetic: "/ˈkæktəs/",
+          pos: "noun",
           meaning: "Xương rồng",
           example: "The cactus survives in the desert.",
           illustration: "🌵",
@@ -633,6 +673,7 @@ export const NATURE_TOPIC = {
         {
           word: "Jungle",
           phonetic: "/ˈdʒʌŋɡl/",
+          pos: "noun",
           meaning: "Rừng rậm",
           example: "Amazon jungle.",
           illustration: "🌴"
@@ -646,6 +687,7 @@ export const NATURE_TOPIC = {
         {
           word: "Woods",
           phonetic: "/wʊdz/",
+          pos: "noun",
           meaning: "Rừng nhỏ",
           example: "Walk in the woods.",
           illustration: "🌳"
@@ -659,6 +701,7 @@ export const NATURE_TOPIC = {
         {
           word: "Canyon",
           phonetic: "/ˈkænjən/",
+          pos: "noun",
           meaning: "Hẻm núi",
           example: "Grand Canyon.",
           illustration: "🏜️"
@@ -672,6 +715,7 @@ export const NATURE_TOPIC = {
         {
           word: "Plateau",
           phonetic: "/plæˈtoʊ/",
+          pos: "noun",
           meaning: "Cao nguyên",
           example: "Central plateau.",
           illustration: "⛰️"
@@ -685,6 +729,7 @@ export const NATURE_TOPIC = {
         {
           word: "Coast",
           phonetic: "/koʊst/",
+          pos: "noun",
           meaning: "Bờ biển",
           example: "Rocky coast.",
           illustration: "🌊"
@@ -698,6 +743,7 @@ export const NATURE_TOPIC = {
         {
           word: "Shore",
           phonetic: "/ʃɔːr/",
+          pos: "noun",
           meaning: "Bờ",
           example: "Lake shore.",
           illustration: "🌊"
@@ -711,6 +757,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sea",
           phonetic: "/siː/",
+          pos: "noun",
           meaning: "Biển",
           example: "Deep blue sea.",
           illustration: "🌊"
@@ -724,6 +771,7 @@ export const NATURE_TOPIC = {
         {
           word: "Bay",
           phonetic: "/beɪ/",
+          pos: "noun",
           meaning: "Vịnh",
           example: "Halong Bay.",
           illustration: "🌊"
@@ -737,6 +785,7 @@ export const NATURE_TOPIC = {
         {
           word: "Gulf",
           phonetic: "/ɡʌlf/",
+          pos: "noun",
           meaning: "Vịnh lớn",
           example: "Gulf of Mexico.",
           illustration: "🌊"
@@ -750,6 +799,7 @@ export const NATURE_TOPIC = {
         {
           word: "Pond",
           phonetic: "/pɒnd/",
+          pos: "noun",
           meaning: "Ao",
           example: "Fish pond.",
           illustration: "🐟"
@@ -763,6 +813,7 @@ export const NATURE_TOPIC = {
         {
           word: "Stream",
           phonetic: "/striːm/",
+          pos: "noun",
           meaning: "Suối",
           example: "Bubbling stream.",
           illustration: "💧"
@@ -776,6 +827,7 @@ export const NATURE_TOPIC = {
         {
           word: "Creek",
           phonetic: "/kriːk/",
+          pos: "noun",
           meaning: "Suối nhỏ",
           example: "Mountain creek.",
           illustration: "💦"
@@ -789,6 +841,7 @@ export const NATURE_TOPIC = {
         {
           word: "Spring",
           phonetic: "/sprɪŋ/",
+          pos: "noun",
           meaning: "Suối nguồn / mùa xuân",
           example: "Hot spring.",
           illustration: "♨️"
@@ -802,6 +855,7 @@ export const NATURE_TOPIC = {
         {
           word: "Peninsula",
           phonetic: "/pəˈnɪnsjələ/",
+          pos: "noun",
           meaning: "Bán đảo",
           example: "Korean peninsula.",
           illustration: "🏝️"
@@ -815,6 +869,7 @@ export const NATURE_TOPIC = {
         {
           word: "Cape",
           phonetic: "/keɪp/",
+          pos: "noun",
           meaning: "Mũi đất",
           example: "Cape Town.",
           illustration: "🗺️"
@@ -828,6 +883,7 @@ export const NATURE_TOPIC = {
         {
           word: "Meadow",
           phonetic: "/ˈmɛdoʊ/",
+          pos: "noun",
           meaning: "Đồng cỏ",
           example: "Flower meadow.",
           illustration: "🌾"
@@ -841,6 +897,7 @@ export const NATURE_TOPIC = {
         {
           word: "Field",
           phonetic: "/fiːld/",
+          pos: "noun",
           meaning: "Cánh đồng",
           example: "Rice field.",
           illustration: "🌾"
@@ -854,6 +911,7 @@ export const NATURE_TOPIC = {
         {
           word: "Prairie",
           phonetic: "/ˈprɛri/",
+          pos: "noun",
           meaning: "Thảo nguyên",
           example: "North American prairie.",
           illustration: "🌾"
@@ -867,6 +925,7 @@ export const NATURE_TOPIC = {
         {
           word: "Savanna",
           phonetic: "/səˈvænə/",
+          pos: "noun",
           meaning: "Thảo nguyên nhiệt đới",
           example: "African savanna.",
           illustration: "🦒"
@@ -880,6 +939,7 @@ export const NATURE_TOPIC = {
         {
           word: "Swamp",
           phonetic: "/swɒmp/",
+          pos: "noun",
           meaning: "Đầm lầy",
           example: "Florida swamp.",
           illustration: "🐊"
@@ -893,6 +953,7 @@ export const NATURE_TOPIC = {
         {
           word: "Marsh",
           phonetic: "/mɑːrʃ/",
+          pos: "noun",
           meaning: "Đầm lầy ven biển",
           example: "Salt marsh.",
           illustration: "🌿"
@@ -906,6 +967,7 @@ export const NATURE_TOPIC = {
         {
           word: "Glacier",
           phonetic: "/ˈɡleɪʃər/",
+          pos: "noun",
           meaning: "Sông băng",
           example: "Arctic glacier.",
           illustration: "🧊"
@@ -919,6 +981,7 @@ export const NATURE_TOPIC = {
         {
           word: "Iceberg",
           phonetic: "/ˈaɪsbɜːrɡ/",
+          pos: "noun",
           meaning: "Núi băng",
           example: "Giant iceberg.",
           illustration: "🧊"
@@ -932,6 +995,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sun",
           phonetic: "/sʌn/",
+          pos: "noun",
           meaning: "Mặt trời",
           example: "Warm sun.",
           illustration: "☀️"
@@ -945,6 +1009,7 @@ export const NATURE_TOPIC = {
         {
           word: "Moon",
           phonetic: "/muːn/",
+          pos: "noun",
           meaning: "Mặt trăng",
           example: "Full moon.",
           illustration: "🌙"
@@ -958,6 +1023,7 @@ export const NATURE_TOPIC = {
         {
           word: "Star",
           phonetic: "/stɑːr/",
+          pos: "noun",
           meaning: "Ngôi sao",
           example: "Shining star.",
           illustration: "⭐"
@@ -971,6 +1037,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sky",
           phonetic: "/skaɪ/",
+          pos: "noun",
           meaning: "Bầu trời",
           example: "Blue sky.",
           illustration: "☁️"
@@ -984,6 +1051,7 @@ export const NATURE_TOPIC = {
         {
           word: "Cloud",
           phonetic: "/klaʊd/",
+          pos: "noun",
           meaning: "Mây",
           example: "White cloud.",
           illustration: "☁️"
@@ -997,6 +1065,7 @@ export const NATURE_TOPIC = {
         {
           word: "Rain",
           phonetic: "/reɪn/",
+          pos: "noun",
           meaning: "Mưa",
           example: "Heavy rain.",
           illustration: "🌧️"
@@ -1010,6 +1079,7 @@ export const NATURE_TOPIC = {
         {
           word: "Snow",
           phonetic: "/snoʊ/",
+          pos: "noun",
           meaning: "Tuyết",
           example: "Fresh snow.",
           illustration: "❄️"
@@ -1023,6 +1093,7 @@ export const NATURE_TOPIC = {
         {
           word: "Hail",
           phonetic: "/heɪl/",
+          pos: "noun",
           meaning: "Mưa đá",
           example: "Sudden hail.",
           illustration: "🌨️"
@@ -1036,6 +1107,7 @@ export const NATURE_TOPIC = {
         {
           word: "Fog",
           phonetic: "/fɒɡ/",
+          pos: "noun",
           meaning: "Sương mù",
           example: "Thick fog.",
           illustration: "🌫️"
@@ -1049,6 +1121,7 @@ export const NATURE_TOPIC = {
         {
           word: "Mist",
           phonetic: "/mɪst/",
+          pos: "noun",
           meaning: "Sương mờ",
           example: "Morning mist.",
           illustration: "🌫️"
@@ -1062,6 +1135,7 @@ export const NATURE_TOPIC = {
         {
           word: "Dew",
           phonetic: "/duː/",
+          pos: "noun",
           meaning: "Sương",
           example: "Morning dew.",
           illustration: "💧"
@@ -1075,6 +1149,7 @@ export const NATURE_TOPIC = {
         {
           word: "Wind",
           phonetic: "/wɪnd/",
+          pos: "noun",
           meaning: "Gió",
           example: "Strong wind.",
           illustration: "💨"
@@ -1088,6 +1163,7 @@ export const NATURE_TOPIC = {
         {
           word: "Storm",
           phonetic: "/stɔːrm/",
+          pos: "noun",
           meaning: "Bão",
           example: "Thunderstorm.",
           illustration: "⛈️"
@@ -1101,6 +1177,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sunrise",
           phonetic: "/ˈsʌnraɪz/",
+          pos: "noun",
           meaning: "Bình minh",
           example: "Beautiful sunrise.",
           illustration: "🌅"
@@ -1114,6 +1191,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sunset",
           phonetic: "/ˈsʌnsɛt/",
+          pos: "noun",
           meaning: "Hoàng hôn",
           example: "Golden sunset.",
           illustration: "🌇"
@@ -1127,6 +1205,7 @@ export const NATURE_TOPIC = {
         {
           word: "Dawn",
           phonetic: "/dɔːn/",
+          pos: "noun",
           meaning: "Bình minh",
           example: "Break of dawn.",
           illustration: "🌄"
@@ -1140,6 +1219,7 @@ export const NATURE_TOPIC = {
         {
           word: "Dusk",
           phonetic: "/dʌsk/",
+          pos: "noun",
           meaning: "Chạng vạng",
           example: "At dusk.",
           illustration: "🌆"
@@ -1153,6 +1233,7 @@ export const NATURE_TOPIC = {
         {
           word: "Day",
           phonetic: "/deɪ/",
+          pos: "noun",
           meaning: "Ban ngày",
           example: "Sunny day.",
           illustration: "☀️"
@@ -1166,6 +1247,7 @@ export const NATURE_TOPIC = {
         {
           word: "Night",
           phonetic: "/naɪt/",
+          pos: "noun",
           meaning: "Ban đêm",
           example: "Quiet night.",
           illustration: "🌙"
@@ -1179,6 +1261,7 @@ export const NATURE_TOPIC = {
         {
           word: "Summer",
           phonetic: "/ˈsʌmər/",
+          pos: "noun",
           meaning: "Mùa hè",
           example: "Hot summer.",
           illustration: "☀️"
@@ -1192,6 +1275,7 @@ export const NATURE_TOPIC = {
         {
           word: "Autumn",
           phonetic: "/ˈɔːtəm/",
+          pos: "noun",
           meaning: "Mùa thu",
           example: "Autumn leaves.",
           illustration: "🍂"
@@ -1205,6 +1289,7 @@ export const NATURE_TOPIC = {
         {
           word: "Fall",
           phonetic: "/fɔːl/",
+          pos: "noun",
           meaning: "Mùa thu (Mỹ)",
           example: "Fall colors.",
           illustration: "🍁"
@@ -1218,6 +1303,7 @@ export const NATURE_TOPIC = {
         {
           word: "Winter",
           phonetic: "/ˈwɪntər/",
+          pos: "noun",
           meaning: "Mùa đông",
           example: "Cold winter.",
           illustration: "❄️"
@@ -1231,6 +1317,7 @@ export const NATURE_TOPIC = {
         {
           word: "Season",
           phonetic: "/ˈsiːzən/",
+          pos: "noun",
           meaning: "Mùa",
           example: "Four seasons.",
           illustration: "🌸"
@@ -1244,6 +1331,7 @@ export const NATURE_TOPIC = {
         {
           word: "Weather",
           phonetic: "/ˈwɛðər/",
+          pos: "noun",
           meaning: "Thời tiết",
           example: "Nice weather.",
           illustration: "☁️"
@@ -1257,6 +1345,7 @@ export const NATURE_TOPIC = {
         {
           word: "Climate",
           phonetic: "/ˈklaɪmət/",
+          pos: "noun",
           meaning: "Khí hậu",
           example: "Tropical climate.",
           illustration: "🌡️"
@@ -1270,6 +1359,7 @@ export const NATURE_TOPIC = {
         {
           word: "Environment",
           phonetic: "/ɪnˈvaɪrənmənt/",
+          pos: "noun",
           meaning: "Môi trường",
           example: "Protect the environment.",
           illustration: "🌍"
@@ -1283,6 +1373,7 @@ export const NATURE_TOPIC = {
         {
           word: "Earth",
           phonetic: "/ɜːrθ/",
+          pos: "noun",
           meaning: "Trái đất",
           example: "Planet Earth.",
           illustration: "🌍"
@@ -1296,6 +1387,7 @@ export const NATURE_TOPIC = {
         {
           word: "Planet",
           phonetic: "/ˈplænɪt/",
+          pos: "noun",
           meaning: "Hành tinh",
           example: "Nine planets.",
           illustration: "🪐"
@@ -1309,6 +1401,7 @@ export const NATURE_TOPIC = {
         {
           word: "Galaxy",
           phonetic: "/ˈɡæləksi/",
+          pos: "noun",
           meaning: "Thiên hà",
           example: "Milky Way galaxy.",
           illustration: "🌌"
@@ -1322,6 +1415,7 @@ export const NATURE_TOPIC = {
         {
           word: "Universe",
           phonetic: "/ˈjuːnɪvɜːrs/",
+          pos: "noun",
           meaning: "Vũ trụ",
           example: "Vast universe.",
           illustration: "🌌"
@@ -1335,6 +1429,7 @@ export const NATURE_TOPIC = {
         {
           word: "Tulip",
           phonetic: "/ˈtuːlɪp/",
+          pos: "noun",
           meaning: "Hoa tulip",
           example: "Yellow tulip.",
           illustration: "🌷"
@@ -1348,6 +1443,7 @@ export const NATURE_TOPIC = {
         {
           word: "Daisy",
           phonetic: "/ˈdeɪzi/",
+          pos: "noun",
           meaning: "Hoa cúc",
           example: "White daisy.",
           illustration: "🌼"
@@ -1361,6 +1457,7 @@ export const NATURE_TOPIC = {
         {
           word: "Lily",
           phonetic: "/ˈlɪli/",
+          pos: "noun",
           meaning: "Hoa lily",
           example: "Water lily.",
           illustration: "💐"
@@ -1374,6 +1471,7 @@ export const NATURE_TOPIC = {
         {
           word: "Orchid",
           phonetic: "/ˈɔːrkɪd/",
+          pos: "noun",
           meaning: "Hoa lan",
           example: "Beautiful orchid.",
           illustration: "🌸"
@@ -1387,6 +1485,7 @@ export const NATURE_TOPIC = {
         {
           word: "Lotus",
           phonetic: "/ˈloʊtəs/",
+          pos: "noun",
           meaning: "Hoa sen",
           example: "Pink lotus.",
           illustration: "🪷"
@@ -1400,6 +1499,7 @@ export const NATURE_TOPIC = {
         {
           word: "Trunk",
           phonetic: "/trʌŋk/",
+          pos: "noun",
           meaning: "Thân cây",
           example: "Thick trunk.",
           illustration: "🪵"
@@ -1413,6 +1513,7 @@ export const NATURE_TOPIC = {
         {
           word: "Bark",
           phonetic: "/bɑːrk/",
+          pos: "noun",
           meaning: "Vỏ cây",
           example: "Rough bark.",
           illustration: "🌳"
@@ -1426,6 +1527,7 @@ export const NATURE_TOPIC = {
         {
           word: "Fruit",
           phonetic: "/fruːt/",
+          pos: "noun",
           meaning: "Quả",
           example: "Sweet fruit.",
           illustration: "🍎"
@@ -1439,6 +1541,7 @@ export const NATURE_TOPIC = {
         {
           word: "Berry",
           phonetic: "/ˈbɛri/",
+          pos: "noun",
           meaning: "Quả mọng",
           example: "Wild berry.",
           illustration: "🫐"
@@ -1452,6 +1555,7 @@ export const NATURE_TOPIC = {
         {
           word: "Moss",
           phonetic: "/mɒs/",
+          pos: "noun",
           meaning: "Rêu",
           example: "Green moss.",
           illustration: "🌿"
@@ -1465,6 +1569,7 @@ export const NATURE_TOPIC = {
         {
           word: "Fern",
           phonetic: "/fɜːrn/",
+          pos: "noun",
           meaning: "Cây dương xỉ",
           example: "Tropical fern.",
           illustration: "🌿"
@@ -1478,6 +1583,7 @@ export const NATURE_TOPIC = {
         {
           word: "Palm tree",
           phonetic: "/pɑːm triː/",
+          pos: "noun",
           meaning: "Cây cọ",
           example: "Coconut palm tree.",
           illustration: "🌴"
@@ -1491,6 +1597,7 @@ export const NATURE_TOPIC = {
         {
           word: "Pine",
           phonetic: "/paɪn/",
+          pos: "noun",
           meaning: "Cây thông",
           example: "Pine forest.",
           illustration: "🌲"
@@ -1504,6 +1611,7 @@ export const NATURE_TOPIC = {
         {
           word: "Oak",
           phonetic: "/oʊk/",
+          pos: "noun",
           meaning: "Cây sồi",
           example: "Old oak.",
           illustration: "🌳"
@@ -1517,6 +1625,7 @@ export const NATURE_TOPIC = {
         {
           word: "Maple",
           phonetic: "/ˈmeɪpəl/",
+          pos: "noun",
           meaning: "Cây phong",
           example: "Red maple.",
           illustration: "🍁"
@@ -1530,6 +1639,7 @@ export const NATURE_TOPIC = {
         {
           word: "Rock",
           phonetic: "/rɒk/",
+          pos: "noun",
           meaning: "Đá",
           example: "Large rock.",
           illustration: "🪨"
@@ -1543,6 +1653,7 @@ export const NATURE_TOPIC = {
         {
           word: "Stone",
           phonetic: "/stoʊn/",
+          pos: "noun",
           meaning: "Đá nhỏ",
           example: "River stone.",
           illustration: "🪨"
@@ -1556,6 +1667,7 @@ export const NATURE_TOPIC = {
         {
           word: "Pebble",
           phonetic: "/ˈpɛbəl/",
+          pos: "noun",
           meaning: "Sỏi",
           example: "Smooth pebble.",
           illustration: "🪨"
@@ -1569,6 +1681,7 @@ export const NATURE_TOPIC = {
         {
           word: "Sand",
           phonetic: "/sænd/",
+          pos: "noun",
           meaning: "Cát",
           example: "White sand.",
           illustration: "🏖️"
@@ -1582,6 +1695,7 @@ export const NATURE_TOPIC = {
         {
           word: "Soil",
           phonetic: "/sɔɪl/",
+          pos: "noun",
           meaning: "Đất",
           example: "Rich soil.",
           illustration: "🌱"
@@ -1595,6 +1709,7 @@ export const NATURE_TOPIC = {
         {
           word: "Mud",
           phonetic: "/mʌd/",
+          pos: "noun",
           meaning: "Bùn",
           example: "Sticky mud.",
           illustration: "🌫️"
@@ -1608,6 +1723,7 @@ export const NATURE_TOPIC = {
         {
           word: "Dust",
           phonetic: "/dʌst/",
+          pos: "noun",
           meaning: "Bụi",
           example: "Dust in the air.",
           illustration: "🌫️"
@@ -1621,6 +1737,7 @@ export const NATURE_TOPIC = {
         {
           word: "Air",
           phonetic: "/ɛr/",
+          pos: "noun",
           meaning: "Không khí",
           example: "Fresh air.",
           illustration: "💨"
@@ -1634,6 +1751,7 @@ export const NATURE_TOPIC = {
         {
           word: "Fire",
           phonetic: "/ˈfaɪər/",
+          pos: "noun",
           meaning: "Lửa",
           example: "Camp fire.",
           illustration: "🔥"
@@ -1647,6 +1765,7 @@ export const NATURE_TOPIC = {
         {
           word: "Ash",
           phonetic: "/æʃ/",
+          pos: "noun",
           meaning: "Tro",
           example: "Volcanic ash.",
           illustration: "🪵"
@@ -1660,6 +1779,7 @@ export const NATURE_TOPIC = {
         {
           word: "Smoke",
           phonetic: "/smoʊk/",
+          pos: "noun",
           meaning: "Khói",
           example: "Thick smoke.",
           illustration: "💨"
@@ -1673,6 +1793,7 @@ export const NATURE_TOPIC = {
         {
           word: "Earthquake",
           phonetic: "/ˈɜːrθkweɪk/",
+          pos: "noun",
           meaning: "Động đất",
           example: "Big earthquake.",
           illustration: "💥"
@@ -1686,6 +1807,7 @@ export const NATURE_TOPIC = {
         {
           word: "Tsunami",
           phonetic: "/tsʊˈnɑːmi/",
+          pos: "noun",
           meaning: "Sóng thần",
           example: "Deadly tsunami.",
           illustration: "🌊"
@@ -1699,6 +1821,7 @@ export const NATURE_TOPIC = {
         {
           word: "Hurricane",
           phonetic: "/ˈhɜːrɪkən/",
+          pos: "noun",
           meaning: "Bão lớn",
           example: "Category 5 hurricane.",
           illustration: "🌀"
@@ -1712,6 +1835,7 @@ export const NATURE_TOPIC = {
         {
           word: "Tornado",
           phonetic: "/tɔːrˈneɪdoʊ/",
+          pos: "noun",
           meaning: "Lốc xoáy",
           example: "Tornado warning.",
           illustration: "🌪️"
@@ -1725,6 +1849,7 @@ export const NATURE_TOPIC = {
         {
           word: "Horizon",
           phonetic: "/həˈraɪzən/",
+          pos: "noun",
           meaning: "Đường chân trời",
           example: "Sunset on the horizon.",
           illustration: "🌅"
@@ -1738,6 +1863,7 @@ export const NATURE_TOPIC = {
         {
           word: "Atmosphere",
           phonetic: "/ˈætməsfɪər/",
+          pos: "noun",
           meaning: "Bầu khí quyển",
           example: "Earth's atmosphere.",
           illustration: "🌫️"
@@ -1751,6 +1877,7 @@ export const NATURE_TOPIC = {
         {
           word: "Ozone",
           phonetic: "/ˈoʊzoʊn/",
+          pos: "noun",
           meaning: "Ôzôn",
           example: "Ozone layer.",
           illustration: "🌫️"
@@ -1764,6 +1891,7 @@ export const NATURE_TOPIC = {
         {
           word: "Oxygen",
           phonetic: "/ˈɒksɪdʒən/",
+          pos: "noun",
           meaning: "Oxi",
           example: "Breathe oxygen.",
           illustration: "💨"
@@ -1777,6 +1905,7 @@ export const NATURE_TOPIC = {
         {
           word: "Carbon dioxide",
           phonetic: "/ˈkɑːrbən daɪˈɒksaɪd/",
+          pos: "noun",
           meaning: "Khí CO₂",
           example: "Plants absorb carbon dioxide.",
           illustration: "🌿"
@@ -1790,6 +1919,7 @@ export const NATURE_TOPIC = {
         {
           word: "Gravity",
           phonetic: "/ˈɡrævəti/",
+          pos: "noun",
           meaning: "Trọng lực",
           example: "Gravity pulls down.",
           illustration: "⬇️"
@@ -1803,6 +1933,7 @@ export const NATURE_TOPIC = {
         {
           word: "Solar",
           phonetic: "/ˈsoʊlər/",
+          pos: "adjective",
           meaning: "Thuộc mặt trời",
           example: "Solar energy.",
           illustration: "☀️"
@@ -1816,6 +1947,7 @@ export const NATURE_TOPIC = {
         {
           word: "Lunar",
           phonetic: "/ˈluːnər/",
+          pos: "adjective",
           meaning: "Thuộc mặt trăng (âm lịch)",
           example: "Lunar eclipse.",
           illustration: "🌙"
@@ -1829,6 +1961,7 @@ export const NATURE_TOPIC = {
         {
           word: "Eclipse",
           phonetic: "/ɪˈklɪps/",
+          pos: "noun",
           meaning: "Nhật/nguyệt thực",
           example: "Solar eclipse.",
           illustration: "🌚"
@@ -1842,6 +1975,7 @@ export const NATURE_TOPIC = {
         {
           word: "Aurora",
           phonetic: "/əˈrɔːrə/",
+          pos: "noun",
           meaning: "Cực quang",
           example: "Aurora Borealis.",
           illustration: "🌌"
@@ -1855,6 +1989,7 @@ export const NATURE_TOPIC = {
         {
           word: "Tide",
           phonetic: "/taɪd/",
+          pos: "noun",
           meaning: "Thủy triều",
           example: "High tide.",
           illustration: "🌊"
@@ -1868,6 +2003,7 @@ export const NATURE_TOPIC = {
         {
           word: "Wave",
           phonetic: "/weɪv/",
+          pos: "noun",
           meaning: "Sóng",
           example: "Big wave.",
           illustration: "🌊"
@@ -1881,6 +2017,7 @@ export const NATURE_TOPIC = {
         {
           word: "Current",
           phonetic: "/ˈkʌrənt/",
+          pos: "noun",
           meaning: "Dòng chảy",
           example: "Ocean current.",
           illustration: "🌊"
@@ -1894,6 +2031,7 @@ export const NATURE_TOPIC = {
         {
           word: "Reef",
           phonetic: "/riːf/",
+          pos: "noun",
           meaning: "Rạn san hô",
           example: "Coral reef.",
           illustration: "🪸"
@@ -1907,6 +2045,7 @@ export const NATURE_TOPIC = {
         {
           word: "Coral",
           phonetic: "/ˈkɒrəl/",
+          pos: "noun",
           meaning: "San hô",
           example: "Colorful coral.",
           illustration: "🪸"
@@ -1920,6 +2059,7 @@ export const NATURE_TOPIC = {
         {
           word: "Seaweed",
           phonetic: "/ˈsiːwiːd/",
+          pos: "noun",
           meaning: "Rong biển",
           example: "Dried seaweed.",
           illustration: "🌿"
@@ -1933,6 +2073,7 @@ export const NATURE_TOPIC = {
         {
           word: "Algae",
           phonetic: "/ˈældʒiː/",
+          pos: "noun",
           meaning: "Tảo",
           example: "Green algae.",
           illustration: "🌿"
@@ -1946,6 +2087,7 @@ export const NATURE_TOPIC = {
         {
           word: "Ecosystem",
           phonetic: "/ˈiːkoʊsɪstəm/",
+          pos: "noun",
           meaning: "Hệ sinh thái",
           example: "Fragile ecosystem.",
           illustration: "🌱"
@@ -1959,6 +2101,7 @@ export const NATURE_TOPIC = {
         {
           word: "Habitat",
           phonetic: "/ˈhæbɪtæt/",
+          pos: "noun",
           meaning: "Môi trường sống",
           example: "Natural habitat.",
           illustration: "🌳"
@@ -1972,6 +2115,7 @@ export const NATURE_TOPIC = {
         {
           word: "Wildlife",
           phonetic: "/ˈwaɪldlaɪf/",
+          pos: "noun",
           meaning: "Động vật hoang dã",
           example: "Protect wildlife.",
           illustration: "🦁"
@@ -1985,6 +2129,7 @@ export const NATURE_TOPIC = {
         {
           word: "Species",
           phonetic: "/ˈspiːʃiːz/",
+          pos: "noun",
           meaning: "Loài",
           example: "Endangered species.",
           illustration: "🦎"
@@ -1998,6 +2143,7 @@ export const NATURE_TOPIC = {
         {
           word: "Extinct",
           phonetic: "/ɪkˈstɪŋkt/",
+          pos: "adjective",
           meaning: "Tuyệt chủng",
           example: "Extinct animal.",
           illustration: "🦕"
@@ -2011,6 +2157,7 @@ export const NATURE_TOPIC = {
         {
           word: "Endangered",
           phonetic: "/ɪnˈdeɪndʒərd/",
+          pos: "adjective",
           meaning: "Đang nguy cấp",
           example: "Endangered species.",
           illustration: "🐼"
@@ -2024,6 +2171,7 @@ export const NATURE_TOPIC = {
         {
           word: "Conservation",
           phonetic: "/ˌkɒnsərˈveɪʃən/",
+          pos: "noun",
           meaning: "Bảo tồn",
           example: "Nature conservation.",
           illustration: "🌿"
@@ -2037,6 +2185,7 @@ export const NATURE_TOPIC = {
         {
           word: "Pollution",
           phonetic: "/pəˈluːʃən/",
+          pos: "noun",
           meaning: "Ô nhiễm",
           example: "Air pollution.",
           illustration: "🏭"
@@ -2050,6 +2199,7 @@ export const NATURE_TOPIC = {
         {
           word: "Recycle",
           phonetic: "/riːˈsaɪkəl/",
+          pos: "verb",
           meaning: "Tái chế",
           example: "Recycle plastic.",
           illustration: "♻️"
@@ -2063,6 +2213,7 @@ export const NATURE_TOPIC = {
         {
           word: "Temperate",
           phonetic: "/ˈtɛmpərət/",
+          pos: "adjective",
           meaning: "Ôn đới",
           example: "Temperate climate.",
           illustration: "🌳"
@@ -2076,6 +2227,7 @@ export const NATURE_TOPIC = {
         {
           word: "Tropical",
           phonetic: "/ˈtrɒpɪkəl/",
+          pos: "adjective",
           meaning: "Nhiệt đới",
           example: "Tropical rainforest.",
           illustration: "🌴"
@@ -2089,6 +2241,7 @@ export const NATURE_TOPIC = {
         {
           word: "Arctic",
           phonetic: "/ˈɑːrktɪk/",
+          pos: "adjective",
           meaning: "Bắc Cực",
           example: "Arctic cold.",
           illustration: "🧊"
@@ -2102,6 +2255,7 @@ export const NATURE_TOPIC = {
         {
           word: "Polar",
           phonetic: "/ˈpoʊlər/",
+          pos: "adjective",
           meaning: "Vùng cực",
           example: "Polar region.",
           illustration: "🧊"
@@ -2115,6 +2269,7 @@ export const NATURE_TOPIC = {
         {
           word: "Equator",
           phonetic: "/ɪˈkweɪtər/",
+          pos: "noun",
           meaning: "Xích đạo",
           example: "On the equator.",
           illustration: "🌍"

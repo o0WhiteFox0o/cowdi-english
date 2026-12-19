@@ -12,6 +12,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Proficiency",
       phonetic: "/prəˈfɪʃənsi/",
+      pos: "noun",
       meaning: "Sự thành thạo",
       example: "Proficiency in English is required.",
       illustration: "🎯"
@@ -19,6 +20,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Tentative",
       phonetic: "/ˈtɛntətɪv/",
+      pos: "adjective",
       meaning: "Tạm thời / Chưa chắc chắn",
       example: "We have a tentative agreement.",
       illustration: "🤔"
@@ -26,6 +28,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Considerable",
       phonetic: "/kənˈsɪdərəbl/",
+      pos: "adjective",
       meaning: "Đáng kể",
       example: "There has been considerable progress.",
       illustration: "📈"
@@ -33,6 +36,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Respectively",
       phonetic: "/rɪˈspɛktɪvli/",
+      pos: "adverb",
       meaning: "Lần lượt / Tương ứng",
       example: "Sales grew 10% and 15% respectively.",
       illustration: "🔢"
@@ -40,6 +44,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Thoroughly",
       phonetic: "/ˈθʌrəli/",
+      pos: "adverb",
       meaning: "Kỹ lưỡng",
       example: "Please review the document thoroughly.",
       illustration: "🔬"
@@ -47,6 +52,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Subsequent",
       phonetic: "/ˈsʌbsɪkwənt/",
+      pos: "adjective",
       meaning: "Tiếp theo / Sau đó",
       example: "Subsequent meetings will be shorter.",
       illustration: "➡️"
@@ -54,6 +60,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Predominantly",
       phonetic: "/prɪˈdɒmɪnəntli/",
+      pos: "adverb",
       meaning: "Chủ yếu",
       example: "The audience was predominantly young.",
       illustration: "📊"
@@ -61,6 +68,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Notwithstanding",
       phonetic: "/ˌnɒtwɪθˈstændɪŋ/",
+      pos: "preposition",
       meaning: "Mặc dù / Bất chấp",
       example: "Notwithstanding the rain, the event continued.",
       illustration: "🌧️"
@@ -68,6 +76,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Fluctuate",
       phonetic: "/ˈflʌktʃueɪt/",
+      pos: "verb",
       meaning: "Dao động",
       example: "Prices tend to fluctuate during the holidays.",
       illustration: "📉"
@@ -75,6 +84,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Preliminary",
       phonetic: "/prɪˈlɪmɪnəri/",
+      pos: "adjective",
       meaning: "Sơ bộ / Ban đầu",
       example: "The preliminary results are encouraging.",
       illustration: "🔍"
@@ -82,6 +92,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Exempt",
       phonetic: "/ɪɡˈzɛmpt/",
+      pos: "adjective",
       meaning: "Được miễn",
       example: "Part-time workers are exempt from this policy.",
       illustration: "🚫"
@@ -89,6 +100,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Expedite",
       phonetic: "/ˈɛkspɪdaɪt/",
+      pos: "verb",
       meaning: "Đẩy nhanh",
       example: "We need to expedite the approval process.",
       illustration: "⚡"
@@ -96,6 +108,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Feasible",
       phonetic: "/ˈfiːzɪbl/",
+      pos: "adjective",
       meaning: "Khả thi",
       example: "Is this plan financially feasible?",
       illustration: "✅"
@@ -103,6 +116,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Unanimous",
       phonetic: "/juˈnænɪməs/",
+      pos: "adjective",
       meaning: "Nhất trí",
       example: "The decision was unanimous.",
       illustration: "🤝"
@@ -110,6 +124,7 @@ export const TOEIC_READING_PART5_LESSON = {
     {
       word: "Adhere to",
       phonetic: "/ədˈhɪr tuː/",
+      pos: "phrasal verb",
       meaning: "Tuân thủ",
       example: "All staff must adhere to company policies.",
       illustration: "📏"

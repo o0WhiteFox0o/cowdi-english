@@ -12,6 +12,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Boarding pass",
       phonetic: "/ˈbɔːrdɪŋ pæs/",
+      pos: "noun",
       meaning: "Thẻ lên máy bay",
       example: "Please show your boarding pass.",
       illustration: "🎫"
@@ -19,6 +20,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Departure",
       phonetic: "/dɪˈpɑːrtʃər/",
+      pos: "noun",
       meaning: "Khởi hành",
       example: "The departure time is 8 AM.",
       illustration: "🛫"
@@ -26,6 +28,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Destination",
       phonetic: "/ˌdɛstɪˈneɪʃən/",
+      pos: "noun",
       meaning: "Điểm đến",
       example: "What is your final destination?",
       illustration: "📍"
@@ -33,6 +36,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Luggage",
       phonetic: "/ˈlʌɡɪdʒ/",
+      pos: "noun",
       meaning: "Hành lý",
       example: "How many pieces of luggage do you have?",
       illustration: "🧳"
@@ -40,6 +44,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Currency",
       phonetic: "/ˈkʌrənsi/",
+      pos: "noun",
       meaning: "Tiền tệ",
       example: "What currency do they use in Japan?",
       illustration: "💱"
@@ -47,6 +52,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Exchange rate",
       phonetic: "/ɪksˈtʃeɪndʒ reɪt/",
+      pos: "noun",
       meaning: "Tỷ giá hối đoái",
       example: "The exchange rate is very good today.",
       illustration: "📊"
@@ -54,6 +60,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Receptionist",
       phonetic: "/rɪˈsɛpʃənɪst/",
+      pos: "noun",
       meaning: "Lễ tân",
       example: "Ask the receptionist for a wake-up call.",
       illustration: "🛎️"
@@ -61,6 +68,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Check-in",
       phonetic: "/tʃɛk ɪn/",
+      pos: "noun",
       meaning: "Nhận phòng",
       example: "Check-in starts at 2 PM.",
       illustration: "🏨"
@@ -68,6 +76,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Receipt",
       phonetic: "/rɪˈsiːt/",
+      pos: "noun",
       meaning: "Biên lai / Hoá đơn",
       example: "Can I have a receipt, please?",
       illustration: "🧾"
@@ -75,6 +84,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Complaint",
       phonetic: "/kəmˈpleɪnt/",
+      pos: "noun",
       meaning: "Lời phàn nàn",
       example: "I would like to make a complaint.",
       illustration: "📝"
@@ -82,6 +92,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Reservation",
       phonetic: "/ˌrɛzərˈveɪʃən/",
+      pos: "noun",
       meaning: "Đặt chỗ",
       example: "I have a reservation under the name Nguyen.",
       illustration: "📋"
@@ -89,6 +100,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Itinerary",
       phonetic: "/aɪˈtɪnəreri/",
+      pos: "noun",
       meaning: "Lịch trình",
       example: "Here is our travel itinerary.",
       illustration: "🗓️"
@@ -96,6 +108,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Insurance",
       phonetic: "/ɪnˈʃʊərəns/",
+      pos: "noun",
       meaning: "Bảo hiểm",
       example: "Do you have travel insurance?",
       illustration: "🛡️"
@@ -103,6 +116,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Sightseeing",
       phonetic: "/ˈsaɪtsiːɪŋ/",
+      pos: "noun",
       meaning: "Tham quan",
       example: "We went sightseeing in Paris.",
       illustration: "🏛️"
@@ -110,6 +124,7 @@ export const B1_TRAVEL_SERVICES_LESSON = {
     {
       word: "Souvenir",
       phonetic: "/ˌsuːvəˈnɪr/",
+      pos: "noun",
       meaning: "Quà lưu niệm",
       example: "I bought some souvenirs for my family.",
       illustration: "🎁"

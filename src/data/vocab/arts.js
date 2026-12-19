@@ -18,6 +18,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Guitar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn ghi-ta",
           "example": "",
           "illustration": "🎵"
@@ -25,6 +26,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Piano",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn dương cầm piano",
           "example": "",
           "illustration": "🎵"
@@ -32,6 +34,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Violin",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn vĩ cầm violin",
           "example": "",
           "illustration": "🎵"
@@ -39,6 +42,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Cello",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn trung hồ cầm cello",
           "example": "",
           "illustration": "🎵"
@@ -46,6 +50,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Flute",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống sáo",
           "example": "",
           "illustration": "🎵"
@@ -53,6 +58,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Trumpet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kèn đồng trumpet",
           "example": "",
           "illustration": "🎵"
@@ -60,6 +66,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Saxophone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kèn saxophone",
           "example": "",
           "illustration": "🎵"
@@ -67,6 +74,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Drum set",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bộ trống",
           "example": "",
           "illustration": "🎵"
@@ -74,6 +82,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Tambourine",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trống lục lạc",
           "example": "",
           "illustration": "🎵"
@@ -81,6 +90,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Xylophone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn phiến gỗ xylophone",
           "example": "",
           "illustration": "🎵"
@@ -88,6 +98,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Harp",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn hạc",
           "example": "",
           "illustration": "🎵"
@@ -95,6 +106,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Accordion",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn phong cầm",
           "example": "",
           "illustration": "🎵"
@@ -102,6 +114,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Ukulele",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàn ukulele nhỏ",
           "example": "",
           "illustration": "🎵"
@@ -109,6 +122,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Harmonica",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kèn ác-mô-ni-ca",
           "example": "",
           "illustration": "🎵"
@@ -116,6 +130,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Metronome",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy đếm nhịp",
           "example": "",
           "illustration": "🎵"
@@ -123,6 +138,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Sheet music",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bản nhạc giấy",
           "example": "",
           "illustration": "🎵"
@@ -130,6 +146,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Treble clef",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khóa son âm nhạc",
           "example": "",
           "illustration": "🎵"
@@ -137,6 +154,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Choir",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dàn hợp xướng",
           "example": "",
           "illustration": "🎵"
@@ -144,6 +162,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Orchestra",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dàn nhạc giao hưởng",
           "example": "",
           "illustration": "🎵"
@@ -151,6 +170,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Vinyl record",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đĩa than nghe nhạc",
           "example": "",
           "illustration": "🎵"
@@ -166,6 +186,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Easel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giá vẽ tranh",
           "example": "",
           "illustration": "🎨"
@@ -173,6 +194,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Canvas",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khung vải vẽ tranh",
           "example": "",
           "illustration": "🎨"
@@ -180,6 +202,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Palette",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng pha màu",
           "example": "",
           "illustration": "🎨"
@@ -187,6 +210,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Paintbrush",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cọ vẽ",
           "example": "",
           "illustration": "🎨"
@@ -194,6 +218,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Watercolor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Màu nước",
           "example": "",
           "illustration": "🎨"
@@ -201,6 +226,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Oil paint",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sơn dầu",
           "example": "",
           "illustration": "🎨"
@@ -208,6 +234,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Sketchbook",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sổ phác thảo",
           "example": "",
           "illustration": "🎨"
@@ -215,6 +242,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Charcoal stick",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bút than vẽ",
           "example": "",
           "illustration": "🎨"
@@ -222,6 +250,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Pottery wheel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bàn xoay làm gốm",
           "example": "",
           "illustration": "🎨"
@@ -229,6 +258,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Clay vase",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bình gốm đất sét",
           "example": "",
           "illustration": "🎨"
@@ -236,6 +266,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Origami",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nghệ thuật gấp giấy origami",
           "example": "",
           "illustration": "🎨"
@@ -243,6 +274,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Mosaic",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tranh ghép mảnh mosaic",
           "example": "",
           "illustration": "🎨"
@@ -250,6 +282,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Portrait",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tranh chân dung",
           "example": "",
           "illustration": "🎨"
@@ -257,6 +290,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Still life",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tranh tĩnh vật",
           "example": "",
           "illustration": "🎨"
@@ -264,6 +298,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Mural",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tranh vẽ tường lớn",
           "example": "",
           "illustration": "🎨"
@@ -271,6 +306,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Picture frame",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khung tranh",
           "example": "",
           "illustration": "🎨"
@@ -278,6 +314,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Masterpiece",
           "phonetic": "/ˈmɑːstərpiːs/",
+          "pos": "noun",
           "meaning": "Kiệt tác",
           "example": "The Mona Lisa is a true masterpiece.",
           "illustration": "🎨"
@@ -285,6 +322,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Aesthetic",
           "phonetic": "/esˈθetɪk/",
+          "pos": "noun",
           "meaning": "Thẩm mỹ",
           "example": "The building has a unique aesthetic.",
           "illustration": "🎨"
@@ -292,6 +330,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Contemporary",
           "phonetic": "/kənˈtempəreri/",
+          "pos": "adjective",
           "meaning": "Đương đại",
           "example": "She collects contemporary art.",
           "illustration": "🎨"
@@ -299,6 +338,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Patron",
           "phonetic": "/ˈpeɪtrən/",
+          "pos": "noun",
           "meaning": "Người bảo trợ",
           "example": "Wealthy patrons support local artists.",
           "illustration": "🎨"
@@ -306,6 +346,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Genre",
           "phonetic": "/ˈʒɒnrə/",
+          "pos": "noun",
           "meaning": "Thể loại",
           "example": "Jazz is my favorite genre.",
           "illustration": "🎨"
@@ -313,6 +354,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Inspiration",
           "phonetic": "/ˌɪnspəˈreɪʃən/",
+          "pos": "noun",
           "meaning": "Nguồn cảm hứng",
           "example": "Nature is her main inspiration.",
           "illustration": "🎨"
@@ -320,6 +362,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Sculpture",
           "phonetic": "/ˈskʌlptʃər/",
+          "pos": "noun",
           "meaning": "Tác phẩm điêu khắc",
           "example": "The park features modern sculptures.",
           "illustration": "🎨"
@@ -327,6 +370,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Innovative",
           "phonetic": "/ˈɪnəveɪtɪv/",
+          "pos": "adjective",
           "meaning": "Đổi mới, sáng tạo",
           "example": "Her innovative designs won an award.",
           "illustration": "🎨"
@@ -334,6 +378,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Cultural value",
           "phonetic": "/ˈkʌltʃərəl ˈvæljuː/",
+          "pos": "noun",
           "meaning": "Giá trị văn hóa",
           "example": "Folk songs hold great cultural value.",
           "illustration": "🎨"
@@ -341,6 +386,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Skyline",
           "phonetic": "/ˈskaɪlaɪn/",
+          "pos": "noun",
           "meaning": "Đường chân trời thành phố",
           "example": "New York's skyline is iconic.",
           "illustration": "🎨"
@@ -348,6 +394,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Facade",
           "phonetic": "/fəˈsɑːd/",
+          "pos": "noun",
           "meaning": "Mặt tiền",
           "example": "The building has a glass facade.",
           "illustration": "🎨"
@@ -355,6 +402,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Renovation",
           "phonetic": "/ˌrenəˈveɪʃən/",
+          "pos": "noun",
           "meaning": "Cải tạo",
           "example": "The museum is closed for renovation.",
           "illustration": "🎨"
@@ -362,6 +410,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Demolish",
           "phonetic": "/dɪˈmɒlɪʃ/",
+          "pos": "verb",
           "meaning": "Phá dỡ",
           "example": "Old buildings should not be demolished.",
           "illustration": "🎨"
@@ -369,6 +418,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Sustainable design",
           "phonetic": "/səˈsteɪnəbl dɪˈzaɪn/",
+          "pos": "noun",
           "meaning": "Thiết kế bền vững",
           "example": "Sustainable design saves energy.",
           "illustration": "🎨"
@@ -376,6 +426,7 @@ export const ARTS_TOPIC = {
         {
           "word": "High-rise",
           "phonetic": "/ˈhaɪraɪz/",
+          "pos": "noun",
           "meaning": "Nhà cao tầng",
           "example": "High-rise buildings dominate downtown.",
           "illustration": "🎨"
@@ -383,6 +434,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Aesthetic appeal",
           "phonetic": "/esˈθetɪk əˈpiːl/",
+          "pos": "noun",
           "meaning": "Sức hút thẩm mỹ",
           "example": "The temple has great aesthetic appeal.",
           "illustration": "🎨"
@@ -390,6 +442,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Zoning",
           "phonetic": "/ˈzəʊnɪŋ/",
+          "pos": "noun",
           "meaning": "Phân vùng quy hoạch",
           "example": "Zoning laws regulate land use.",
           "illustration": "🎨"
@@ -405,6 +458,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Clapperboard",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng đánh dấu cảnh quay",
           "example": "",
           "illustration": "🎬"
@@ -412,6 +466,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Film reel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cuộn phim điện ảnh",
           "example": "",
           "illustration": "🎬"
@@ -419,6 +474,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Popcorn tub",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hộp bỏng ngô rạp phim",
           "example": "",
           "illustration": "🎬"
@@ -426,6 +482,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Movie ticket",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vé xem phim",
           "example": "",
           "illustration": "🎬"
@@ -433,6 +490,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Spotlight",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đèn rọi sân khấu",
           "example": "",
           "illustration": "🎬"
@@ -440,6 +498,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Stage curtain",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Màn nhung sân khấu",
           "example": "",
           "illustration": "🎬"
@@ -447,6 +506,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Ballet shoes",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giày múa ba-lê",
           "example": "",
           "illustration": "🎬"
@@ -454,6 +514,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Puppet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Con rối sân khấu",
           "example": "",
           "illustration": "🎬"
@@ -461,6 +522,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Opera glasses",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống nhòm xem kịch",
           "example": "",
           "illustration": "🎬"
@@ -468,6 +530,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Novel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cuốn tiểu thuyết",
           "example": "",
           "illustration": "🎬"
@@ -475,6 +538,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Comic book",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Truyện tranh",
           "example": "",
           "illustration": "🎬"
@@ -482,6 +546,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Poetry",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thơ ca",
           "example": "",
           "illustration": "🎬"
@@ -489,6 +554,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Fable",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Truyện ngụ ngôn",
           "example": "",
           "illustration": "🎬"
@@ -496,6 +562,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Bookmark ribbon",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dây đánh dấu trang sách",
           "example": "",
           "illustration": "🎬"
@@ -503,6 +570,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Magic wand",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đũa phép ảo thuật",
           "example": "",
           "illustration": "🎬"
@@ -510,6 +578,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Juggling balls",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bóng tung hứng xiếc",
           "example": "",
           "illustration": "🎬"
@@ -517,6 +586,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Metaphor",
           "phonetic": "/ˈmetəfə/",
+          "pos": "noun",
           "meaning": "Ẩn dụ",
           "example": "'Time is a thief' is a famous metaphor.",
           "illustration": "🎬"
@@ -524,6 +594,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Simile",
           "phonetic": "/ˈsɪməli/",
+          "pos": "noun",
           "meaning": "So sánh tu từ",
           "example": "'As brave as a lion' is a simile.",
           "illustration": "🎬"
@@ -531,6 +602,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Irony",
           "phonetic": "/ˈaɪrəni/",
+          "pos": "noun",
           "meaning": "Mỉa mai",
           "example": "The irony is that the critic became the author.",
           "illustration": "🎬"
@@ -538,6 +610,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Hyperbole",
           "phonetic": "/haɪˈpɜːbəli/",
+          "pos": "noun",
           "meaning": "Phóng đại",
           "example": "'I've told you a million times' is hyperbole.",
           "illustration": "🎬"
@@ -545,6 +618,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Alliteration",
           "phonetic": "/əˌlɪtəˈreɪʃn/",
+          "pos": "noun",
           "meaning": "Điệp phụ âm đầu",
           "example": "'Silent sea' uses alliteration.",
           "illustration": "🎬"
@@ -552,6 +626,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Personify",
           "phonetic": "/pəˈsɒnɪfaɪ/",
+          "pos": "verb",
           "meaning": "Nhân hoá",
           "example": "The poem personifies the wind as a wanderer.",
           "illustration": "🎬"
@@ -559,6 +634,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Juxtapose",
           "phonetic": "/ˌdʒʌkstəˈpəʊz/",
+          "pos": "verb",
           "meaning": "Đặt cạnh nhau đối chiếu",
           "example": "The author juxtaposes war and childhood.",
           "illustration": "🎬"
@@ -566,6 +642,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Allusion",
           "phonetic": "/əˈluːʒn/",
+          "pos": "noun",
           "meaning": "Ám chỉ (điển tích)",
           "example": "The title is an allusion to Homer's Odyssey.",
           "illustration": "🎬"
@@ -573,6 +650,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Motif",
           "phonetic": "/məʊˈtiːf/",
+          "pos": "noun",
           "meaning": "Mô-típ lặp lại",
           "example": "Water is a recurring motif in the novel.",
           "illustration": "🎬"
@@ -580,6 +658,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Connotation",
           "phonetic": "/ˌkɒnəˈteɪʃn/",
+          "pos": "noun",
           "meaning": "Nghĩa hàm ẩn",
           "example": "The word 'home' has warm connotations.",
           "illustration": "🎬"
@@ -587,6 +666,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Euphemism",
           "phonetic": "/ˈjuːfəmɪzəm/",
+          "pos": "noun",
           "meaning": "Uyển ngữ",
           "example": "'Passed away' is a euphemism for 'died'.",
           "illustration": "🎬"
@@ -594,6 +674,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Oxymoron",
           "phonetic": "/ˌɒksɪˈmɔːrɒn/",
+          "pos": "noun",
           "meaning": "Nghịch hợp (2 từ trái nghĩa)",
           "example": "'Bittersweet' and 'deafening silence' are oxymorons.",
           "illustration": "🎬"
@@ -609,6 +690,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Heritage",
           "phonetic": "/ˈherɪtɪdʒ/",
+          "pos": "noun",
           "meaning": "Di sản",
           "example": "Hoi An Old Town is a world heritage site.",
           "illustration": "🎭",
@@ -617,6 +699,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Symbol",
           "phonetic": "/ˈsɪmbəl/",
+          "pos": "noun",
           "meaning": "Biểu tượng",
           "example": "The lotus flower is a symbol of purity.",
           "illustration": "🎭",
@@ -625,6 +708,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Legend",
           "phonetic": "/ˈledʒənd/",
+          "pos": "noun",
           "meaning": "Truyền thuyết",
           "example": "Grandpa told us the legend of Hoan Kiem Lake.",
           "illustration": "🎭",
@@ -633,6 +717,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Diversity",
           "phonetic": "/daɪˈvɜːrsəti/",
+          "pos": "noun",
           "meaning": "Sự đa dạng",
           "example": "Cultural diversity enriches our shared world.",
           "illustration": "🎭",
@@ -641,6 +726,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Architecture",
           "phonetic": "/ˈɑːrkɪtektʃər/",
+          "pos": "noun",
           "meaning": "Kiến trúc",
           "example": "Ancient wooden architecture lines the narrow street.",
           "illustration": "🎭",
@@ -649,6 +735,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Craft",
           "phonetic": "/kræft/",
+          "pos": "noun",
           "meaning": "Nghề thủ công",
           "example": "Pottery is an age-old village craft.",
           "illustration": "🎭",
@@ -657,6 +744,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Ancestor",
           "phonetic": "/ˈænsestər/",
+          "pos": "noun",
           "meaning": "Tổ tiên",
           "example": "Families honor their ancestors during Tet.",
           "illustration": "🎭",
@@ -665,6 +753,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Folk",
           "phonetic": "/foʊk/",
+          "pos": "adjective",
           "meaning": "Thuộc dân gian",
           "example": "Folk music tells stories of river life.",
           "illustration": "🎭",
@@ -673,6 +762,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Calligraphy",
           "phonetic": "/kəˈlɪɡrəfi/",
+          "pos": "noun",
           "meaning": "Nghệ thuật thư pháp",
           "example": "People ask for calligraphy wishes at spring fairs.",
           "illustration": "🎭",
@@ -681,6 +771,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Ritual",
           "phonetic": "/ˈrɪtʃuəl/",
+          "pos": "noun",
           "meaning": "Nghi thức",
           "example": "Tea ceremonies are an important ritual.",
           "illustration": "🎭"
@@ -688,6 +779,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Stereotype",
           "phonetic": "/ˈsteriətaɪp/",
+          "pos": "noun",
           "meaning": "Khuôn mẫu, định kiến",
           "example": "We should challenge cultural stereotypes.",
           "illustration": "🎭"
@@ -695,6 +787,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Assimilation",
           "phonetic": "/əˌsɪməˈleɪʃən/",
+          "pos": "noun",
           "meaning": "Sự đồng hóa",
           "example": "Immigrant assimilation takes time.",
           "illustration": "🎭"
@@ -702,6 +795,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Folklore",
           "phonetic": "/ˈfəʊklɔːr/",
+          "pos": "noun",
           "meaning": "Văn hóa dân gian",
           "example": "Folklore preserves a nation's identity.",
           "illustration": "🎭"
@@ -709,6 +803,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Norm",
           "phonetic": "/nɔːrm/",
+          "pos": "noun",
           "meaning": "Chuẩn mực",
           "example": "Social norms vary across cultures.",
           "illustration": "🎭"
@@ -716,6 +811,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Indigenous",
           "phonetic": "/ɪnˈdɪdʒɪnəs/",
+          "pos": "adjective",
           "meaning": "Bản địa",
           "example": "Indigenous languages are disappearing.",
           "illustration": "🎭"
@@ -723,6 +819,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Etiquette",
           "phonetic": "/ˈetɪket/",
+          "pos": "noun",
           "meaning": "Phép xã giao",
           "example": "Business etiquette varies by country.",
           "illustration": "🎭"
@@ -730,6 +827,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Civilization",
           "phonetic": "/ˌsɪvəlaɪˈzeɪʃən/",
+          "pos": "noun",
           "meaning": "Nền văn minh",
           "example": "Ancient civilizations built impressive monuments.",
           "illustration": "🎭"
@@ -737,6 +835,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Empire",
           "phonetic": "/ˈempaɪər/",
+          "pos": "noun",
           "meaning": "Đế chế",
           "example": "The Roman Empire lasted centuries.",
           "illustration": "🎭"
@@ -744,6 +843,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Revolution",
           "phonetic": "/ˌrevəˈluːʃən/",
+          "pos": "noun",
           "meaning": "Cách mạng",
           "example": "The Industrial Revolution transformed society.",
           "illustration": "🎭"
@@ -751,6 +851,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Ancient",
           "phonetic": "/ˈeɪnʃənt/",
+          "pos": "adjective",
           "meaning": "Cổ xưa",
           "example": "Ancient Egypt fascinates historians.",
           "illustration": "🎭"
@@ -758,6 +859,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Archaeology",
           "phonetic": "/ˌɑːkiˈɒlədʒi/",
+          "pos": "noun",
           "meaning": "Khảo cổ học",
           "example": "Archaeology uncovers our past.",
           "illustration": "🎭"
@@ -765,6 +867,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Conquer",
           "phonetic": "/ˈkɒŋkər/",
+          "pos": "verb",
           "meaning": "Chinh phục",
           "example": "The Mongols conquered vast territories.",
           "illustration": "🎭"
@@ -772,6 +875,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Decline",
           "phonetic": "/dɪˈklaɪn/",
+          "pos": "verb",
           "meaning": "Suy tàn",
           "example": "Empires often decline due to internal conflict.",
           "illustration": "🎭"
@@ -779,6 +883,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Era",
           "phonetic": "/ˈɪərə/",
+          "pos": "noun",
           "meaning": "Thời đại",
           "example": "We live in the digital era.",
           "illustration": "🎭"
@@ -786,6 +891,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Reign",
           "phonetic": "/reɪn/",
+          "pos": "noun",
           "meaning": "Triều đại",
           "example": "Queen Elizabeth's reign lasted 70 years.",
           "illustration": "🎭"
@@ -793,6 +899,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Pandora's box",
           "phonetic": "/pænˈdɔːrəz/",
+          "pos": "noun",
           "meaning": "Hộp Pandora — nguồn rắc rối",
           "example": "Opening that file was a Pandora's box.",
           "illustration": "🎭"
@@ -800,6 +907,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Trojan horse",
           "phonetic": "/ˈtrəʊdʒən/",
+          "pos": "noun",
           "meaning": "Ngựa thành Troy — mối nguy ngụy trang",
           "example": "The deal turned out to be a Trojan horse.",
           "illustration": "🎭"
@@ -807,6 +915,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Catch-22",
           "phonetic": "/kætʃ twenti tuː/",
+          "pos": "noun",
           "meaning": "Tình thế tiến thoái",
           "example": "It's a Catch-22 situation.",
           "illustration": "🎭"
@@ -814,6 +923,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Big Brother",
           "phonetic": "/bɪɡ ˈbrʌðə/",
+          "pos": "noun",
           "meaning": "Sự giám sát toàn diện (Orwell)",
           "example": "Big Brother is watching.",
           "illustration": "🎭"
@@ -821,6 +931,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Quixotic",
           "phonetic": "/kwɪkˈsɒtɪk/",
+          "pos": "adjective",
           "meaning": "Lý tưởng hão (Don Quixote)",
           "example": "His quest is quixotic.",
           "illustration": "🎭"
@@ -828,6 +939,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Robin Hood",
           "phonetic": "/ˈrɒbɪn hʊd/",
+          "pos": "noun",
           "meaning": "Lấy của giàu chia người nghèo",
           "example": "A Robin Hood policy of taxation.",
           "illustration": "🎭"
@@ -835,6 +947,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Cinderella story",
           "phonetic": "/ˌsɪndəˈrelə/",
+          "pos": "noun",
           "meaning": "Câu chuyện Lọ Lem — chiến thắng bất ngờ",
           "example": "The team had a Cinderella story.",
           "illustration": "🎭"
@@ -842,6 +955,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Eleventh hour",
           "phonetic": "/ɪˈlevnθ/",
+          "pos": "noun",
           "meaning": "Phút chót",
           "example": "He saved the deal at the eleventh hour.",
           "illustration": "🎭"
@@ -849,6 +963,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Promised Land",
           "phonetic": "/ˈprɒmɪst/",
+          "pos": "noun",
           "meaning": "Vùng đất hứa",
           "example": "Silicon Valley is a promised land for techies.",
           "illustration": "🎭"
@@ -856,6 +971,7 @@ export const ARTS_TOPIC = {
         {
           "word": "Faustian bargain",
           "phonetic": "/ˈfaʊstiən/",
+          "pos": "noun",
           "meaning": "Bán mình cho quỷ",
           "example": "He made a Faustian bargain for power.",
           "illustration": "🎭"
@@ -863,6 +979,7 @@ export const ARTS_TOPIC = {
         {
           "word": "White elephant",
           "phonetic": "/waɪt ˈelɪfənt/",
+          "pos": "noun",
           "meaning": "Của vô dụng tốn kém",
           "example": "The new stadium is a white elephant.",
           "illustration": "🎭"

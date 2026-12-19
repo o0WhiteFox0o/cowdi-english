@@ -12,6 +12,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Analyze",
       phonetic: "/ˈænəlaɪz/",
+      pos: "verb",
       meaning: "Phân tích",
       example: "We need to analyze the data carefully.",
       illustration: "🔍"
@@ -19,6 +20,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Approach",
       phonetic: "/əˈproʊtʃ/",
+      pos: "noun",
       meaning: "Cách tiếp cận",
       example: "This approach is more effective.",
       illustration: "🎯"
@@ -26,6 +28,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Significant",
       phonetic: "/sɪɡˈnɪfɪkənt/",
+      pos: "adjective",
       meaning: "Quan trọng / Đáng kể",
       example: "There was a significant increase in sales.",
       illustration: "📈"
@@ -33,6 +36,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Evaluate",
       phonetic: "/ɪˈvæljueɪt/",
+      pos: "verb",
       meaning: "Đánh giá",
       example: "Teachers evaluate student performance regularly.",
       illustration: "📋"
@@ -40,6 +44,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Evidence",
       phonetic: "/ˈɛvɪdəns/",
+      pos: "noun",
       meaning: "Bằng chứng",
       example: "There is strong evidence to support this claim.",
       illustration: "🔬"
@@ -47,6 +52,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Furthermore",
       phonetic: "/ˌfɜːrðərˈmɔːr/",
+      pos: "adverb",
       meaning: "Hơn nữa",
       example: "Furthermore, the results were consistent.",
       illustration: "➕"
@@ -54,6 +60,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Indicate",
       phonetic: "/ˈɪndɪkeɪt/",
+      pos: "verb",
       meaning: "Chỉ ra / Cho thấy",
       example: "The graph indicates a sharp decline.",
       illustration: "👆"
@@ -61,6 +68,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Interpret",
       phonetic: "/ɪnˈtɜːrprɪt/",
+      pos: "verb",
       meaning: "Diễn giải",
       example: "How do you interpret these results?",
       illustration: "🧩"
@@ -68,6 +76,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Phenomenon",
       phonetic: "/fɪˈnɒmɪnən/",
+      pos: "noun",
       meaning: "Hiện tượng",
       example: "Global warming is a well-known phenomenon.",
       illustration: "🌍"
@@ -75,6 +84,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Perspective",
       phonetic: "/pərˈspɛktɪv/",
+      pos: "noun",
       meaning: "Góc nhìn / Quan điểm",
       example: "From a historical perspective, this is unusual.",
       illustration: "👁️"
@@ -82,6 +92,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Hypothesis",
       phonetic: "/haɪˈpɒθəsɪs/",
+      pos: "noun",
       meaning: "Giả thuyết",
       example: "The hypothesis was proven correct.",
       illustration: "💡"
@@ -89,6 +100,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Contribute",
       phonetic: "/kənˈtrɪbjuːt/",
+      pos: "verb",
       meaning: "Đóng góp",
       example: "Many factors contribute to climate change.",
       illustration: "🤝"
@@ -96,6 +108,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Demonstrate",
       phonetic: "/ˈdɛmənstreɪt/",
+      pos: "verb",
       meaning: "Chứng minh / Minh hoạ",
       example: "The experiment demonstrates the theory.",
       illustration: "🧪"
@@ -103,6 +116,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Consequence",
       phonetic: "/ˈkɒnsɪkwəns/",
+      pos: "noun",
       meaning: "Hậu quả",
       example: "Pollution has serious consequences for health.",
       illustration: "⚠️"
@@ -110,6 +124,7 @@ export const IELTS_ACADEMIC_VOCAB_LESSON = {
     {
       word: "Criteria",
       phonetic: "/kraɪˈtɪəriə/",
+      pos: "noun",
       meaning: "Tiêu chí",
       example: "What are the criteria for selection?",
       illustration: "✅"

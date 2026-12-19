@@ -9,16 +9,16 @@ export const IELTS_GRAMMAR_PASSIVE_LESSON = {
   icon: "🔄",
   examTag: "ielts",
   vocabulary: [
-    { word: "Passive voice", phonetic: "/ˈpæsɪv vɔɪs/", meaning: "Câu bị động", example: "Passive voice is common in academic writing.", illustration: "📝" },
-    { word: "Agent", phonetic: "/ˈeɪdʒənt/", meaning: "Tác nhân hành động", example: "In passive sentences, the agent is optional.", illustration: "👤" },
-    { word: "Construction", phonetic: "/kənˈstrʌkʃən/", meaning: "Cấu trúc", example: "This passive construction is more formal.", illustration: "🏗️" },
-    { word: "Emphasize", phonetic: "/ˈemfəsaɪz/", meaning: "Nhấn mạnh", example: "The passive emphasizes the receiver of action.", illustration: "❗" },
-    { word: "Objective", phonetic: "/əbˈdʒektɪv/", meaning: "Khách quan", example: "Passive voice sounds more objective.", illustration: "🎯" },
-    { word: "Formal register", phonetic: "/ˈfɔːməl ˈredʒɪstər/", meaning: "Văn phong trang trọng", example: "Use formal register in essays.", illustration: "🎩" },
-    { word: "Conducted", phonetic: "/kənˈdʌktɪd/", meaning: "Được tiến hành", example: "A study was conducted in 2020.", illustration: "🧪" },
-    { word: "Implemented", phonetic: "/ˈɪmplɪmentɪd/", meaning: "Được thực hiện", example: "New policies were implemented last year.", illustration: "✅" },
-    { word: "Accomplished", phonetic: "/əˈkʌmplɪʃt/", meaning: "Được hoàn thành", example: "Much has been accomplished.", illustration: "🏆" },
-    { word: "Imposed", phonetic: "/ɪmˈpəʊzd/", meaning: "Bị áp đặt", example: "Restrictions were imposed during the pandemic.", illustration: "🚫" }
+    { word: "Passive voice", phonetic: "/ˈpæsɪv vɔɪs/", pos: "noun", meaning: "Câu bị động", example: "Passive voice is common in academic writing.", illustration: "📝" },
+    { word: "Agent", phonetic: "/ˈeɪdʒənt/", pos: "noun", meaning: "Tác nhân hành động", example: "In passive sentences, the agent is optional.", illustration: "👤" },
+    { word: "Construction", phonetic: "/kənˈstrʌkʃən/", pos: "noun", meaning: "Cấu trúc", example: "This passive construction is more formal.", illustration: "🏗️" },
+    { word: "Emphasize", phonetic: "/ˈemfəsaɪz/", pos: "verb", meaning: "Nhấn mạnh", example: "The passive emphasizes the receiver of action.", illustration: "❗" },
+    { word: "Objective", phonetic: "/əbˈdʒektɪv/", pos: "adjective", meaning: "Khách quan", example: "Passive voice sounds more objective.", illustration: "🎯" },
+    { word: "Formal register", phonetic: "/ˈfɔːməl ˈredʒɪstər/", pos: "noun", meaning: "Văn phong trang trọng", example: "Use formal register in essays.", illustration: "🎩" },
+    { word: "Conducted", phonetic: "/kənˈdʌktɪd/", pos: "verb", meaning: "Được tiến hành", example: "A study was conducted in 2020.", illustration: "🧪" },
+    { word: "Implemented", phonetic: "/ˈɪmplɪmentɪd/", pos: "verb", meaning: "Được thực hiện", example: "New policies were implemented last year.", illustration: "✅" },
+    { word: "Accomplished", phonetic: "/əˈkʌmplɪʃt/", pos: "verb", meaning: "Được hoàn thành", example: "Much has been accomplished.", illustration: "🏆" },
+    { word: "Imposed", phonetic: "/ɪmˈpəʊzd/", pos: "verb", meaning: "Bị áp đặt", example: "Restrictions were imposed during the pandemic.", illustration: "🚫" }
   ],
   grammar: [
     {

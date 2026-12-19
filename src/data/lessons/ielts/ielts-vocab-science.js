@@ -9,16 +9,16 @@ export const IELTS_VOCAB_SCIENCE_LESSON = {
   icon: "🔬",
   examTag: "ielts",
   vocabulary: [
-    { word: "Hypothesis", phonetic: "/haɪˈpɒθəsɪs/", meaning: "Giả thuyết", example: "The hypothesis was supported by data.", illustration: "💭" },
-    { word: "Experiment", phonetic: "/ɪkˈsperɪmənt/", meaning: "Thí nghiệm", example: "Scientists conducted a controlled experiment.", illustration: "🧪" },
-    { word: "Phenomenon", phonetic: "/fɪˈnɒmɪnən/", meaning: "Hiện tượng", example: "Climate change is a global phenomenon.", illustration: "🌪️" },
-    { word: "Empirical", phonetic: "/ɪmˈpɪrɪkəl/", meaning: "Dựa trên thực nghiệm", example: "Empirical evidence supports the theory.", illustration: "📊" },
-    { word: "Discovery", phonetic: "/dɪsˈkʌvəri/", meaning: "Khám phá", example: "The discovery shocked the scientific world.", illustration: "🔍" },
-    { word: "Genome", phonetic: "/ˈdʒiːnəʊm/", meaning: "Bộ gen", example: "Human genome research advances medicine.", illustration: "🧬" },
-    { word: "Ethical", phonetic: "/ˈeθɪkəl/", meaning: "Có đạo đức", example: "Cloning raises ethical questions.", illustration: "⚖️" },
-    { word: "Vaccination", phonetic: "/ˌvæksɪˈneɪʃən/", meaning: "Tiêm chủng", example: "Vaccination prevents serious diseases.", illustration: "💉" },
-    { word: "Renewable", phonetic: "/rɪˈnjuːəbl/", meaning: "Tái tạo được", example: "Solar energy is renewable.", illustration: "♻️" },
-    { word: "Innovation", phonetic: "/ˌɪnəˈveɪʃən/", meaning: "Sự đổi mới", example: "Innovation drives scientific progress.", illustration: "💡" }
+    { word: "Hypothesis", phonetic: "/haɪˈpɒθəsɪs/", pos: "noun", meaning: "Giả thuyết", example: "The hypothesis was supported by data.", illustration: "💭" },
+    { word: "Experiment", phonetic: "/ɪkˈsperɪmənt/", pos: "noun", meaning: "Thí nghiệm", example: "Scientists conducted a controlled experiment.", illustration: "🧪" },
+    { word: "Phenomenon", phonetic: "/fɪˈnɒmɪnən/", pos: "noun", meaning: "Hiện tượng", example: "Climate change is a global phenomenon.", illustration: "🌪️" },
+    { word: "Empirical", phonetic: "/ɪmˈpɪrɪkəl/", pos: "adjective", meaning: "Dựa trên thực nghiệm", example: "Empirical evidence supports the theory.", illustration: "📊" },
+    { word: "Discovery", phonetic: "/dɪsˈkʌvəri/", pos: "noun", meaning: "Khám phá", example: "The discovery shocked the scientific world.", illustration: "🔍" },
+    { word: "Genome", phonetic: "/ˈdʒiːnəʊm/", pos: "noun", meaning: "Bộ gen", example: "Human genome research advances medicine.", illustration: "🧬" },
+    { word: "Ethical", phonetic: "/ˈeθɪkəl/", pos: "adjective", meaning: "Có đạo đức", example: "Cloning raises ethical questions.", illustration: "⚖️" },
+    { word: "Vaccination", phonetic: "/ˌvæksɪˈneɪʃən/", pos: "noun", meaning: "Tiêm chủng", example: "Vaccination prevents serious diseases.", illustration: "💉" },
+    { word: "Renewable", phonetic: "/rɪˈnjuːəbl/", pos: "adjective", meaning: "Tái tạo được", example: "Solar energy is renewable.", illustration: "♻️" },
+    { word: "Innovation", phonetic: "/ˌɪnəˈveɪʃən/", pos: "noun", meaning: "Sự đổi mới", example: "Innovation drives scientific progress.", illustration: "💡" }
   ],
   grammar: [
     {

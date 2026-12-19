@@ -18,6 +18,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Vietnam",
           phonetic: "/ˌviːɛtˈnæm/",
+          pos: "noun",
           meaning: "Việt Nam",
           example: "Vietnam is in Southeast Asia.",
           illustration: "🇻🇳",
@@ -32,6 +33,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Japan",
           phonetic: "/dʒəˈpæn/",
+          pos: "noun",
           meaning: "Nhật Bản",
           example: "Japan is famous for sushi.",
           illustration: "🇯🇵",
@@ -46,6 +48,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "China",
           phonetic: "/ˈtʃaɪnə/",
+          pos: "noun",
           meaning: "Trung Quốc",
           example: "China has the Great Wall.",
           illustration: "🇨🇳",
@@ -60,6 +63,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Korea",
           phonetic: "/kəˈriːə/",
+          pos: "noun",
           meaning: "Hàn Quốc",
           example: "Korea is known for K-pop.",
           illustration: "🇰🇷",
@@ -74,6 +78,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Thailand",
           phonetic: "/ˈtaɪlænd/",
+          pos: "noun",
           meaning: "Thái Lan",
           example: "Thailand has beautiful temples.",
           illustration: "🇹🇭",
@@ -88,6 +93,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "India",
           phonetic: "/ˈɪndiə/",
+          pos: "noun",
           meaning: "Ấn Độ",
           example: "India has a large population.",
           illustration: "🇮🇳",
@@ -102,6 +108,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Singapore",
           phonetic: "/ˈsɪŋəpɔːr/",
+          pos: "noun",
           meaning: "Singapore",
           example: "Singapore is a clean city.",
           illustration: "🇸🇬",
@@ -117,6 +124,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Philippines",
           phonetic: "/ˈfɪlɪpiːnz/",
+          pos: "noun",
           meaning: "Philippines",
           example: "The Philippines has many islands.",
           illustration: "🇵🇭",
@@ -131,6 +139,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Malaysia",
           phonetic: "/məˈleɪʒə/",
+          pos: "noun",
           meaning: "Malaysia",
           example: "Malaysia has diverse cultures.",
           illustration: "🇲🇾",
@@ -145,6 +154,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Indonesia",
           phonetic: "/ˌɪndoʊˈniːʒə/",
+          pos: "noun",
           meaning: "Indonesia",
           example: "Indonesia has thousands of islands.",
           illustration: "🇮🇩",
@@ -159,6 +169,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Cambodia",
           phonetic: "/kæmˈboʊdiə/",
+          pos: "noun",
           meaning: "Campuchia",
           example: "Cambodia has Angkor Wat.",
           illustration: "🇰🇭",
@@ -173,6 +184,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Myanmar",
           phonetic: "/ˈmjænmɑːr/",
+          pos: "noun",
           meaning: "Myanmar",
           example: "Myanmar has ancient pagodas.",
           illustration: "🇲🇲",
@@ -195,6 +207,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "America",
           phonetic: "/əˈmɛrɪkə/",
+          pos: "noun",
           meaning: "Mỹ",
           example: "America is a big country.",
           illustration: "🇺🇸",
@@ -209,6 +222,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "England",
           phonetic: "/ˈɪŋɡlənd/",
+          pos: "noun",
           meaning: "Anh",
           example: "England is famous for tea.",
           illustration: "🇬🇧",
@@ -223,6 +237,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "France",
           phonetic: "/fræns/",
+          pos: "noun",
           meaning: "Pháp",
           example: "France is known for the Eiffel Tower.",
           illustration: "🇫🇷",
@@ -237,6 +252,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Germany",
           phonetic: "/ˈdʒɜːrməni/",
+          pos: "noun",
           meaning: "Đức",
           example: "Germany makes great cars.",
           illustration: "🇩🇪",
@@ -252,6 +268,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Italy",
           phonetic: "/ˈɪtəli/",
+          pos: "noun",
           meaning: "Ý",
           example: "Italy is famous for pizza and pasta.",
           illustration: "🇮🇹",
@@ -267,6 +284,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Spain",
           phonetic: "/speɪn/",
+          pos: "noun",
           meaning: "Tây Ban Nha",
           example: "Spain has beautiful beaches.",
           illustration: "🇪🇸",
@@ -282,6 +300,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Russia",
           phonetic: "/ˈrʌʃə/",
+          pos: "noun",
           meaning: "Nga",
           example: "Russia is the largest country.",
           illustration: "🇷🇺",
@@ -296,6 +315,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Canada",
           phonetic: "/ˈkænədə/",
+          pos: "noun",
           meaning: "Canada",
           example: "Canada has beautiful nature.",
           illustration: "🇨🇦",
@@ -312,6 +332,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Brazil",
           phonetic: "/brəˈzɪl/",
+          pos: "noun",
           meaning: "Brazil",
           example: "Brazil is famous for football.",
           illustration: "🇧🇷",
@@ -328,6 +349,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Australia",
           phonetic: "/ɒˈstreɪliə/",
+          pos: "noun",
           meaning: "Úc",
           example: "Australia has unique animals.",
           illustration: "🇦🇺",
@@ -342,6 +364,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Mexico",
           phonetic: "/ˈmɛksɪkoʊ/",
+          pos: "noun",
           meaning: "Mexico",
           example: "Mexico has delicious tacos.",
           illustration: "🇲🇽",
@@ -356,6 +379,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Egypt",
           phonetic: "/ˈiːdʒɪpt/",
+          pos: "noun",
           meaning: "Ai Cập",
           example: "Egypt has the pyramids.",
           illustration: "🇪🇬",
@@ -379,6 +403,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Vietnamese",
           phonetic: "/ˌviːɛtnəˈmiːz/",
+          pos: "noun",
           meaning: "Tiếng Việt / Người Việt",
           example: "She speaks Vietnamese fluently.",
           illustration: "🇻🇳",
@@ -394,6 +419,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "English",
           phonetic: "/ˈɪŋɡlɪʃ/",
+          pos: "noun",
           meaning: "Tiếng Anh",
           example: "English is an international language.",
           illustration: "🇬🇧",
@@ -409,6 +435,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Japanese",
           phonetic: "/ˌdʒæpəˈniːz/",
+          pos: "noun",
           meaning: "Tiếng Nhật / Người Nhật",
           example: "She is learning Japanese.",
           illustration: "🇯🇵",
@@ -424,6 +451,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Chinese",
           phonetic: "/tʃaɪˈniːz/",
+          pos: "noun",
           meaning: "Tiếng Trung / Người Trung Quốc",
           example: "Chinese is a tonal language.",
           illustration: "🇨🇳",
@@ -439,6 +467,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "French",
           phonetic: "/frɛntʃ/",
+          pos: "noun",
           meaning: "Tiếng Pháp / Người Pháp",
           example: "French is the language of love.",
           illustration: "🇫🇷",
@@ -454,6 +483,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Spanish",
           phonetic: "/ˈspænɪʃ/",
+          pos: "noun",
           meaning: "Tiếng Tây Ban Nha",
           example: "Many people speak Spanish.",
           illustration: "🇪🇸",
@@ -469,6 +499,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Korean",
           phonetic: "/kəˈriːən/",
+          pos: "noun",
           meaning: "Tiếng Hàn / Người Hàn",
           example: "Korean dramas are popular.",
           illustration: "🇰🇷",
@@ -484,6 +515,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "German",
           phonetic: "/ˈdʒɜːrmən/",
+          pos: "noun",
           meaning: "Tiếng Đức / Người Đức",
           example: "German is spoken in Germany.",
           illustration: "🇩🇪",
@@ -498,6 +530,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Italian",
           phonetic: "/ɪˈtæljən/",
+          pos: "noun",
           meaning: "Tiếng Ý / Người Ý",
           example: "Italian food is delicious.",
           illustration: "🇮🇹",
@@ -512,6 +545,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Thai",
           phonetic: "/taɪ/",
+          pos: "noun",
           meaning: "Tiếng Thái / Người Thái",
           example: "Thai food is spicy.",
           illustration: "🇹🇭",
@@ -526,6 +560,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Foreign",
           phonetic: "/ˈfɒrɪn/",
+          pos: "adjective",
           meaning: "Nước ngoài",
           example: "She speaks three foreign languages.",
           illustration: "🌐",
@@ -542,6 +577,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Native",
           phonetic: "/ˈneɪtɪv/",
+          pos: "adjective",
           meaning: "Bản địa / Bản xứ",
           example: "Vietnamese is my native language.",
           illustration: "🏠",
@@ -566,6 +602,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "USA",
           phonetic: "/ˌjuː ɛs ˈeɪ/",
+          pos: "noun",
           meaning: "Mỹ",
           example: "Travel to USA.",
           illustration: "🇺🇸"
@@ -579,6 +616,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "UK",
           phonetic: "/ˌjuː ˈkeɪ/",
+          pos: "noun",
           meaning: "Anh (Vương quốc Anh)",
           example: "UK London.",
           illustration: "🇬🇧"
@@ -592,6 +630,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Scotland",
           phonetic: "/ˈskɒtlənd/",
+          pos: "noun",
           meaning: "Scotland",
           example: "Scotland highlands.",
           illustration: "🏴󠁧󠁢󠁳󠁣󠁴󠁿"
@@ -605,6 +644,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Ireland",
           phonetic: "/ˈaɪərlənd/",
+          pos: "noun",
           meaning: "Ai-len",
           example: "Green Ireland.",
           illustration: "🇮🇪"
@@ -618,6 +658,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Wales",
           phonetic: "/weɪlz/",
+          pos: "noun",
           meaning: "Xứ Wales",
           example: "Welsh mountains.",
           illustration: "🏴󠁧󠁢󠁷󠁬󠁳󠁿"
@@ -631,6 +672,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Portugal",
           phonetic: "/ˈpɔːrtʃəɡəl/",
+          pos: "noun",
           meaning: "Bồ Đào Nha",
           example: "Portugal coast.",
           illustration: "🇵🇹"
@@ -644,6 +686,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Netherlands",
           phonetic: "/ˈnɛðərləndz/",
+          pos: "noun",
           meaning: "Hà Lan",
           example: "Netherlands tulips.",
           illustration: "🇳🇱"
@@ -657,6 +700,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Belgium",
           phonetic: "/ˈbɛldʒəm/",
+          pos: "noun",
           meaning: "Bỉ",
           example: "Belgium chocolate.",
           illustration: "🇧🇪"
@@ -670,6 +714,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Switzerland",
           phonetic: "/ˈswɪtsərlənd/",
+          pos: "noun",
           meaning: "Thụy Sĩ",
           example: "Switzerland Alps.",
           illustration: "🇨🇭"
@@ -683,6 +728,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Austria",
           phonetic: "/ˈɔːstriə/",
+          pos: "noun",
           meaning: "Áo",
           example: "Austria Vienna.",
           illustration: "🇦🇹"
@@ -696,6 +742,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Sweden",
           phonetic: "/ˈswiːdən/",
+          pos: "noun",
           meaning: "Thụy Điển",
           example: "Sweden IKEA.",
           illustration: "🇸🇪"
@@ -709,6 +756,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Norway",
           phonetic: "/ˈnɔːrweɪ/",
+          pos: "noun",
           meaning: "Na Uy",
           example: "Norway fjords.",
           illustration: "🇳🇴"
@@ -722,6 +770,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Denmark",
           phonetic: "/ˈdɛnmɑːrk/",
+          pos: "noun",
           meaning: "Đan Mạch",
           example: "Denmark LEGO.",
           illustration: "🇩🇰"
@@ -735,6 +784,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Finland",
           phonetic: "/ˈfɪnlənd/",
+          pos: "noun",
           meaning: "Phần Lan",
           example: "Finland sauna.",
           illustration: "🇫🇮"
@@ -748,6 +798,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Iceland",
           phonetic: "/ˈaɪslənd/",
+          pos: "noun",
           meaning: "Iceland (Băng Đảo)",
           example: "Iceland glaciers.",
           illustration: "🇮🇸"
@@ -761,6 +812,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Poland",
           phonetic: "/ˈpoʊlənd/",
+          pos: "noun",
           meaning: "Ba Lan",
           example: "Poland Warsaw.",
           illustration: "🇵🇱"
@@ -774,6 +826,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Ukraine",
           phonetic: "/juːˈkreɪn/",
+          pos: "noun",
           meaning: "Ukraine",
           example: "Ukraine Kyiv.",
           illustration: "🇺🇦"
@@ -787,6 +840,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Greece",
           phonetic: "/ɡriːs/",
+          pos: "noun",
           meaning: "Hy Lạp",
           example: "Greece Athens.",
           illustration: "🇬🇷"
@@ -800,6 +854,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Turkey",
           phonetic: "/ˈtɜːrki/",
+          pos: "noun",
           meaning: "Thổ Nhĩ Kỳ",
           example: "Turkey Istanbul.",
           illustration: "🇹🇷"
@@ -813,6 +868,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Czech Republic",
           phonetic: "/tʃɛk rɪˈpʌblɪk/",
+          pos: "noun",
           meaning: "Cộng hòa Séc",
           example: "Czech Prague.",
           illustration: "🇨🇿"
@@ -826,6 +882,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Hungary",
           phonetic: "/ˈhʌŋɡəri/",
+          pos: "noun",
           meaning: "Hungary",
           example: "Hungary Budapest.",
           illustration: "🇭🇺"
@@ -839,6 +896,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Romania",
           phonetic: "/roʊˈmeɪniə/",
+          pos: "noun",
           meaning: "Romania",
           example: "Romania Dracula.",
           illustration: "🇷🇴"
@@ -852,6 +910,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "North Korea",
           phonetic: "/nɔːrθ kəˈriːə/",
+          pos: "noun",
           meaning: "Triều Tiên",
           example: "North Korea border.",
           illustration: "🇰🇵"
@@ -865,6 +924,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Pakistan",
           phonetic: "/ˈpækɪstæn/",
+          pos: "noun",
           meaning: "Pakistan",
           example: "Pakistan Lahore.",
           illustration: "🇵🇰"
@@ -878,6 +938,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Bangladesh",
           phonetic: "/ˈbæŋɡlədɛʃ/",
+          pos: "noun",
           meaning: "Bangladesh",
           example: "Bangladesh Dhaka.",
           illustration: "🇧🇩"
@@ -891,6 +952,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Laos",
           phonetic: "/laʊs/",
+          pos: "noun",
           meaning: "Lào",
           example: "Laos Vientiane.",
           illustration: "🇱🇦"
@@ -904,6 +966,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Brunei",
           phonetic: "/ˈbruːnaɪ/",
+          pos: "noun",
           meaning: "Brunei",
           example: "Brunei oil.",
           illustration: "🇧🇳"
@@ -917,6 +980,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "New Zealand",
           phonetic: "/nuː ˈziːlənd/",
+          pos: "noun",
           meaning: "New Zealand",
           example: "New Zealand sheep.",
           illustration: "🇳🇿"
@@ -930,6 +994,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Argentina",
           phonetic: "/ˌɑːrdʒənˈtiːnə/",
+          pos: "noun",
           meaning: "Argentina",
           example: "Argentina tango.",
           illustration: "🇦🇷"
@@ -943,6 +1008,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Chile",
           phonetic: "/ˈtʃɪli/",
+          pos: "noun",
           meaning: "Chile",
           example: "Chile Santiago.",
           illustration: "🇨🇱"
@@ -956,6 +1022,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Peru",
           phonetic: "/pəˈruː/",
+          pos: "noun",
           meaning: "Peru",
           example: "Peru Machu Picchu.",
           illustration: "🇵🇪"
@@ -969,6 +1036,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Colombia",
           phonetic: "/kəˈlʌmbiə/",
+          pos: "noun",
           meaning: "Colombia",
           example: "Colombia coffee.",
           illustration: "🇨🇴"
@@ -982,6 +1050,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Venezuela",
           phonetic: "/ˌvɛnəˈzweɪlə/",
+          pos: "noun",
           meaning: "Venezuela",
           example: "Venezuela Caracas.",
           illustration: "🇻🇪"
@@ -995,6 +1064,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Cuba",
           phonetic: "/ˈkjuːbə/",
+          pos: "noun",
           meaning: "Cuba",
           example: "Cuba Havana.",
           illustration: "🇨🇺"
@@ -1008,6 +1078,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Morocco",
           phonetic: "/məˈrɒkoʊ/",
+          pos: "noun",
           meaning: "Ma-rốc",
           example: "Morocco Marrakech.",
           illustration: "🇲🇦"
@@ -1021,6 +1092,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "South Africa",
           phonetic: "/saʊθ ˈæfrɪkə/",
+          pos: "noun",
           meaning: "Nam Phi",
           example: "South Africa safari.",
           illustration: "🇿🇦"
@@ -1034,6 +1106,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Nigeria",
           phonetic: "/naɪˈdʒɪəriə/",
+          pos: "noun",
           meaning: "Nigeria",
           example: "Nigeria Lagos.",
           illustration: "🇳🇬"
@@ -1047,6 +1120,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Kenya",
           phonetic: "/ˈkɛnjə/",
+          pos: "noun",
           meaning: "Kenya",
           example: "Kenya safari.",
           illustration: "🇰🇪"
@@ -1060,6 +1134,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Ethiopia",
           phonetic: "/ˌiːθiˈoʊpiə/",
+          pos: "noun",
           meaning: "Ethiopia",
           example: "Ethiopia coffee.",
           illustration: "🇪🇹"
@@ -1073,6 +1148,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Ghana",
           phonetic: "/ˈɡɑːnə/",
+          pos: "noun",
           meaning: "Ghana",
           example: "Ghana Accra.",
           illustration: "🇬🇭"
@@ -1086,6 +1162,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Saudi Arabia",
           phonetic: "/ˈsaʊdi əˈreɪbiə/",
+          pos: "noun",
           meaning: "Ả Rập Saudi",
           example: "Saudi Arabia Mecca.",
           illustration: "🇸🇦"
@@ -1099,6 +1176,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "UAE",
           phonetic: "/ˌjuː eɪ ˈiː/",
+          pos: "noun",
           meaning: "UAE",
           example: "UAE Dubai.",
           illustration: "🇦🇪"
@@ -1112,6 +1190,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Israel",
           phonetic: "/ˈɪzreɪəl/",
+          pos: "noun",
           meaning: "Israel",
           example: "Israel Jerusalem.",
           illustration: "🇮🇱"
@@ -1125,6 +1204,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Iran",
           phonetic: "/ɪˈrɑːn/",
+          pos: "noun",
           meaning: "Iran",
           example: "Iran Tehran.",
           illustration: "🇮🇷"
@@ -1138,6 +1218,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Iraq",
           phonetic: "/ɪˈrɑːk/",
+          pos: "noun",
           meaning: "Iraq",
           example: "Iraq Baghdad.",
           illustration: "🇮🇶"
@@ -1151,6 +1232,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Syria",
           phonetic: "/ˈsɪriə/",
+          pos: "noun",
           meaning: "Syria",
           example: "Syria Damascus.",
           illustration: "🇸🇾"
@@ -1164,6 +1246,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Jordan",
           phonetic: "/ˈdʒɔːrdən/",
+          pos: "noun",
           meaning: "Jordan",
           example: "Jordan Petra.",
           illustration: "🇯🇴"
@@ -1177,6 +1260,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Lebanon",
           phonetic: "/ˈlɛbənən/",
+          pos: "noun",
           meaning: "Lebanon",
           example: "Lebanon Beirut.",
           illustration: "🇱🇧"
@@ -1190,6 +1274,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Nationality",
           phonetic: "/ˌnæʃəˈnæləti/",
+          pos: "noun",
           meaning: "Quốc tịch",
           example: "What is your nationality?",
           illustration: "🛂"
@@ -1203,6 +1288,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Citizen",
           phonetic: "/ˈsɪtɪzən/",
+          pos: "noun",
           meaning: "Công dân",
           example: "A good citizen.",
           illustration: "🧑"
@@ -1216,6 +1302,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Capital",
           phonetic: "/ˈkæpɪtəl/",
+          pos: "noun",
           meaning: "Thủ đô",
           example: "Hanoi is the capital.",
           illustration: "🏛️"
@@ -1229,6 +1316,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Country",
           phonetic: "/ˈkʌntri/",
+          pos: "noun",
           meaning: "Đất nước",
           example: "Beautiful country.",
           illustration: "🌍"
@@ -1242,6 +1330,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Nation",
           phonetic: "/ˈneɪʃən/",
+          pos: "noun",
           meaning: "Quốc gia",
           example: "The whole nation.",
           illustration: "🌏"
@@ -1255,6 +1344,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "State",
           phonetic: "/steɪt/",
+          pos: "noun",
           meaning: "Bang",
           example: "The state of California.",
           illustration: "🗺️"
@@ -1268,6 +1358,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Province",
           phonetic: "/ˈprɒvɪns/",
+          pos: "noun",
           meaning: "Tỉnh",
           example: "Ontario province.",
           illustration: "🗺️"
@@ -1281,6 +1372,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Region",
           phonetic: "/ˈriːdʒən/",
+          pos: "noun",
           meaning: "Vùng",
           example: "Tropical region.",
           illustration: "🗺️"
@@ -1294,6 +1386,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Continent",
           phonetic: "/ˈkɒntɪnənt/",
+          pos: "noun",
           meaning: "Lục địa",
           example: "Seven continents.",
           illustration: "🌍"
@@ -1307,6 +1400,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Asia",
           phonetic: "/ˈeɪʒə/",
+          pos: "noun",
           meaning: "Châu Á",
           example: "Travel Asia.",
           illustration: "🌏"
@@ -1320,6 +1414,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Europe",
           phonetic: "/ˈjʊərəp/",
+          pos: "noun",
           meaning: "Châu Âu",
           example: "Visit Europe.",
           illustration: "🌍"
@@ -1333,6 +1428,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Africa",
           phonetic: "/ˈæfrɪkə/",
+          pos: "noun",
           meaning: "Châu Phi",
           example: "Safari in Africa.",
           illustration: "🌍"
@@ -1346,6 +1442,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "North America",
           phonetic: "/nɔːrθ əˈmɛrɪkə/",
+          pos: "noun",
           meaning: "Bắc Mỹ",
           example: "North America.",
           illustration: "🌎"
@@ -1359,6 +1456,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "South America",
           phonetic: "/saʊθ əˈmɛrɪkə/",
+          pos: "noun",
           meaning: "Nam Mỹ",
           example: "South America jungle.",
           illustration: "🌎"
@@ -1372,6 +1470,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Oceania",
           phonetic: "/ˌoʊʃiˈɑːniə/",
+          pos: "noun",
           meaning: "Châu Đại Dương",
           example: "Oceania islands.",
           illustration: "🌏"
@@ -1385,6 +1484,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Antarctica",
           phonetic: "/ænˈtɑːrktɪkə/",
+          pos: "noun",
           meaning: "Nam Cực",
           example: "Antarctica penguins.",
           illustration: "🐧"
@@ -1398,6 +1498,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Passport",
           phonetic: "/ˈpæspɔːrt/",
+          pos: "noun",
           meaning: "Hộ chiếu",
           example: "Show your passport.",
           illustration: "🛂"
@@ -1411,6 +1512,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Visa",
           phonetic: "/ˈviːzə/",
+          pos: "noun",
           meaning: "Thị thực",
           example: "Tourist visa.",
           illustration: "📄"
@@ -1424,6 +1526,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Border",
           phonetic: "/ˈbɔːrdər/",
+          pos: "noun",
           meaning: "Biên giới",
           example: "Cross the border.",
           illustration: "🚧"
@@ -1437,6 +1540,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Customs",
           phonetic: "/ˈkʌstəmz/",
+          pos: "noun",
           meaning: "Hải quan",
           example: "Pass customs.",
           illustration: "🛃"
@@ -1450,6 +1554,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Immigrant",
           phonetic: "/ˈɪmɪɡrənt/",
+          pos: "noun",
           meaning: "Người nhập cư",
           example: "An immigrant family.",
           illustration: "👥"
@@ -1463,6 +1568,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Embassy",
           phonetic: "/ˈɛmbəsi/",
+          pos: "noun",
           meaning: "Đại sứ quán",
           example: "Visit the embassy.",
           illustration: "🏛️"
@@ -1476,6 +1582,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Ambassador",
           phonetic: "/æmˈbæsədər/",
+          pos: "noun",
           meaning: "Đại sứ",
           example: "US ambassador.",
           illustration: "🧑"
@@ -1489,6 +1596,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Flag",
           phonetic: "/flæɡ/",
+          pos: "noun",
           meaning: "Quốc kỳ",
           example: "Country flag.",
           illustration: "🏳️"
@@ -1502,6 +1610,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Anthem",
           phonetic: "/ˈænθəm/",
+          pos: "noun",
           meaning: "Quốc ca",
           example: "National anthem.",
           illustration: "🎵"
@@ -1515,6 +1624,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Currency",
           phonetic: "/ˈkʌrənsi/",
+          pos: "noun",
           meaning: "Tiền tệ",
           example: "National currency.",
           illustration: "💵"
@@ -1528,6 +1638,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Dollar",
           phonetic: "/ˈdɒlər/",
+          pos: "noun",
           meaning: "Đô la",
           example: "US dollar.",
           illustration: "💵"
@@ -1541,6 +1652,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Euro",
           phonetic: "/ˈjʊəroʊ/",
+          pos: "noun",
           meaning: "Euro",
           example: "Use euro in Europe.",
           illustration: "💶"
@@ -1554,6 +1666,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Pound",
           phonetic: "/paʊnd/",
+          pos: "noun",
           meaning: "Bảng Anh",
           example: "British pound.",
           illustration: "💷"
@@ -1567,6 +1680,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Yen",
           phonetic: "/jɛn/",
+          pos: "noun",
           meaning: "Yên",
           example: "Japanese yen.",
           illustration: "💴"
@@ -1580,6 +1694,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Dong",
           phonetic: "/dɒŋ/",
+          pos: "noun",
           meaning: "Đồng",
           example: "Vietnamese dong.",
           illustration: "💴"
@@ -1593,6 +1708,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Government",
           phonetic: "/ˈɡʌvərnmənt/",
+          pos: "noun",
           meaning: "Chính phủ",
           example: "Federal government.",
           illustration: "🏛️"
@@ -1606,6 +1722,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "President",
           phonetic: "/ˈprɛzɪdənt/",
+          pos: "noun",
           meaning: "Tổng thống",
           example: "The president speaks.",
           illustration: "👔"
@@ -1619,6 +1736,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Prime Minister",
           phonetic: "/praɪm ˈmɪnɪstər/",
+          pos: "noun",
           meaning: "Thủ tướng",
           example: "Prime Minister visit.",
           illustration: "👔"
@@ -1632,6 +1750,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "King",
           phonetic: "/kɪŋ/",
+          pos: "noun",
           meaning: "Vua",
           example: "The new king.",
           illustration: "🤴"
@@ -1645,6 +1764,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Queen",
           phonetic: "/kwiːn/",
+          pos: "noun",
           meaning: "Nữ hoàng",
           example: "The queen waved.",
           illustration: "👸"
@@ -1658,6 +1778,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Culture",
           phonetic: "/ˈkʌltʃər/",
+          pos: "noun",
           meaning: "Văn hóa",
           example: "Rich culture.",
           illustration: "🎎"
@@ -1671,6 +1792,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Language",
           phonetic: "/ˈlæŋɡwɪdʒ/",
+          pos: "noun",
           meaning: "Ngôn ngữ",
           example: "Learn a language.",
           illustration: "🗣️"
@@ -1684,6 +1806,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Tradition",
           phonetic: "/trəˈdɪʃən/",
+          pos: "noun",
           meaning: "Truyền thống",
           example: "Local tradition.",
           illustration: "🎌"
@@ -1697,6 +1820,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Landmark",
           phonetic: "/ˈlændmɑːrk/",
+          pos: "noun",
           meaning: "Địa danh",
           example: "Famous landmark.",
           illustration: "🗽"
@@ -1710,6 +1834,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Tourism",
           phonetic: "/ˈtʊərɪzəm/",
+          pos: "noun",
           meaning: "Du lịch",
           example: "Tourism industry.",
           illustration: "✈️"
@@ -1723,6 +1848,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Tourist",
           phonetic: "/ˈtʊərɪst/",
+          pos: "noun",
           meaning: "Du khách",
           example: "A tourist attraction.",
           illustration: "🧳"
@@ -1736,6 +1862,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Asian",
           phonetic: "/ˈeɪʒən/",
+          pos: "adjective",
           meaning: "Người/thuộc châu Á",
           example: "Asian food.",
           illustration: "🌏"
@@ -1749,6 +1876,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "European",
           phonetic: "/ˌjʊərəˈpiːən/",
+          pos: "adjective",
           meaning: "Người/thuộc châu Âu",
           example: "European Union.",
           illustration: "🌍"
@@ -1762,6 +1890,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "African",
           phonetic: "/ˈæfrɪkən/",
+          pos: "adjective",
           meaning: "Người/thuộc châu Phi",
           example: "African culture.",
           illustration: "🌍"
@@ -1775,6 +1904,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "American",
           phonetic: "/əˈmɛrɪkən/",
+          pos: "noun",
           meaning: "Người Mỹ",
           example: "American dream.",
           illustration: "🇺🇸"
@@ -1788,6 +1918,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "British",
           phonetic: "/ˈbrɪtɪʃ/",
+          pos: "adjective",
           meaning: "Người Anh",
           example: "British accent.",
           illustration: "🇬🇧"
@@ -1801,6 +1932,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Indian",
           phonetic: "/ˈɪndiən/",
+          pos: "noun",
           meaning: "Người Ấn",
           example: "Indian curry.",
           illustration: "🇮🇳"
@@ -1814,6 +1946,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Russian",
           phonetic: "/ˈrʌʃən/",
+          pos: "adjective",
           meaning: "Người/tiếng Nga",
           example: "Russian ballet.",
           illustration: "🇷🇺"
@@ -1827,6 +1960,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Arabic",
           phonetic: "/ˈærəbɪk/",
+          pos: "adjective",
           meaning: "Người/tiếng Ả Rập",
           example: "Arabic script.",
           illustration: "🌙"
@@ -1840,6 +1974,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Hawaii",
           phonetic: "/həˈwaɪiː/",
+          pos: "noun",
           meaning: "Hawaii",
           example: "Hawaii beach.",
           illustration: "🌺"
@@ -1853,6 +1988,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Alaska",
           phonetic: "/əˈlæskə/",
+          pos: "noun",
           meaning: "Alaska",
           example: "Alaska wild.",
           illustration: "🏔️"
@@ -1866,6 +2002,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Greenland",
           phonetic: "/ˈɡriːnlənd/",
+          pos: "noun",
           meaning: "Greenland",
           example: "Greenland ice.",
           illustration: "🧊"
@@ -1879,6 +2016,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Fiji",
           phonetic: "/ˈfiːdʒi/",
+          pos: "noun",
           meaning: "Fiji",
           example: "Fiji resort.",
           illustration: "🏝️"
@@ -1892,6 +2030,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Mongolia",
           phonetic: "/mɒŋˈɡoʊliə/",
+          pos: "noun",
           meaning: "Mông Cổ",
           example: "Mongolian steppe.",
           illustration: "🐎"
@@ -1905,6 +2044,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Nepal",
           phonetic: "/nəˈpɔːl/",
+          pos: "noun",
           meaning: "Nepal",
           example: "Nepal Everest.",
           illustration: "🏔️"
@@ -1918,6 +2058,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Sri Lanka",
           phonetic: "/ˌʃriː ˈlæŋkə/",
+          pos: "noun",
           meaning: "Sri Lanka",
           example: "Sri Lanka tea.",
           illustration: "🇱🇰"
@@ -1931,6 +2072,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Afghanistan",
           phonetic: "/æfˈɡænɪstæn/",
+          pos: "noun",
           meaning: "Afghanistan",
           example: "Afghanistan mountains.",
           illustration: "🇦🇫"
@@ -1944,6 +2086,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Yemen",
           phonetic: "/ˈjɛmən/",
+          pos: "noun",
           meaning: "Yemen",
           example: "Yemen coffee.",
           illustration: "🇾🇪"
@@ -1957,6 +2100,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Qatar",
           phonetic: "/ˈkɑːtɑːr/",
+          pos: "noun",
           meaning: "Qatar",
           example: "Qatar Doha.",
           illustration: "🇶🇦"
@@ -1970,6 +2114,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Tajikistan",
           phonetic: "/tɑːˈdʒɪkɪstæn/",
+          pos: "noun",
           meaning: "Tajikistan",
           example: "Tajikistan mountains.",
           illustration: "🏔️"
@@ -1983,6 +2128,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Uzbekistan",
           phonetic: "/ʊzˈbɛkɪstæn/",
+          pos: "noun",
           meaning: "Uzbekistan",
           example: "Uzbekistan silk road.",
           illustration: "🇺🇿"
@@ -1996,6 +2142,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Kazakhstan",
           phonetic: "/ˌkæzəkˈstæn/",
+          pos: "noun",
           meaning: "Kazakhstan",
           example: "Kazakhstan steppe.",
           illustration: "🇰🇿"
@@ -2009,6 +2156,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Latvia",
           phonetic: "/ˈlætviə/",
+          pos: "noun",
           meaning: "Latvia",
           example: "Latvia Riga.",
           illustration: "🇱🇻"
@@ -2022,6 +2170,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Lithuania",
           phonetic: "/ˌlɪθuˈeɪniə/",
+          pos: "noun",
           meaning: "Lithuania",
           example: "Lithuania Vilnius.",
           illustration: "🇱🇹"
@@ -2035,6 +2184,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Estonia",
           phonetic: "/ɛˈstoʊniə/",
+          pos: "noun",
           meaning: "Estonia",
           example: "Estonia Tallinn.",
           illustration: "🇪🇪"
@@ -2048,6 +2198,7 @@ export const COUNTRIES_TOPIC = {
         {
           word: "Croatia",
           phonetic: "/kroʊˈeɪʃə/",
+          pos: "noun",
           meaning: "Croatia",
           example: "Croatia coast.",
           illustration: "🇭🇷"

@@ -9,16 +9,16 @@ export const IELTS_SPEAKING_PART2_LESSON = {
   icon: "🎙️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Cue card", phonetic: "/kjuː kɑːd/", meaning: "Thẻ gợi ý", example: "Read the cue card carefully.", illustration: "📇" },
-    { word: "Memorable", phonetic: "/ˈmemərəbl/", meaning: "Đáng nhớ", example: "It was a memorable experience.", illustration: "💭" },
-    { word: "Vivid", phonetic: "/ˈvɪvɪd/", meaning: "Sống động", example: "I have vivid memories of that day.", illustration: "🎨" },
-    { word: "Anecdote", phonetic: "/ˈænɪkdəʊt/", meaning: "Giai thoại nhỏ", example: "She shared a funny anecdote.", illustration: "🗣️" },
-    { word: "Nostalgic", phonetic: "/nɒˈstældʒɪk/", meaning: "Hoài niệm", example: "The song made me nostalgic.", illustration: "🌅" },
-    { word: "Spontaneous", phonetic: "/spɒnˈteɪniəs/", meaning: "Tự phát", example: "It was a spontaneous decision.", illustration: "💥" },
-    { word: "Elaborate", phonetic: "/ɪˈlæbəreɪt/", meaning: "Trình bày chi tiết", example: "Could you elaborate on that?", illustration: "📝" },
-    { word: "Hesitate", phonetic: "/ˈhezɪteɪt/", meaning: "Do dự", example: "Don't hesitate while speaking.", illustration: "⏸️" },
-    { word: "Engaging", phonetic: "/ɪnˈɡeɪdʒɪŋ/", meaning: "Cuốn hút", example: "She gave an engaging talk.", illustration: "🎤" },
-    { word: "Articulate", phonetic: "/ɑːˈtɪkjələt/", meaning: "Diễn đạt rành mạch", example: "He is very articulate.", illustration: "💬" }
+    { word: "Cue card", phonetic: "/kjuː kɑːd/", pos: "noun", meaning: "Thẻ gợi ý", example: "Read the cue card carefully.", illustration: "📇" },
+    { word: "Memorable", phonetic: "/ˈmemərəbl/", pos: "adjective", meaning: "Đáng nhớ", example: "It was a memorable experience.", illustration: "💭" },
+    { word: "Vivid", phonetic: "/ˈvɪvɪd/", pos: "adjective", meaning: "Sống động", example: "I have vivid memories of that day.", illustration: "🎨" },
+    { word: "Anecdote", phonetic: "/ˈænɪkdəʊt/", pos: "noun", meaning: "Giai thoại nhỏ", example: "She shared a funny anecdote.", illustration: "🗣️" },
+    { word: "Nostalgic", phonetic: "/nɒˈstældʒɪk/", pos: "adjective", meaning: "Hoài niệm", example: "The song made me nostalgic.", illustration: "🌅" },
+    { word: "Spontaneous", phonetic: "/spɒnˈteɪniəs/", pos: "adjective", meaning: "Tự phát", example: "It was a spontaneous decision.", illustration: "💥" },
+    { word: "Elaborate", phonetic: "/ɪˈlæbəreɪt/", pos: "verb", meaning: "Trình bày chi tiết", example: "Could you elaborate on that?", illustration: "📝" },
+    { word: "Hesitate", phonetic: "/ˈhezɪteɪt/", pos: "verb", meaning: "Do dự", example: "Don't hesitate while speaking.", illustration: "⏸️" },
+    { word: "Engaging", phonetic: "/ɪnˈɡeɪdʒɪŋ/", pos: "adjective", meaning: "Cuốn hút", example: "She gave an engaging talk.", illustration: "🎤" },
+    { word: "Articulate", phonetic: "/ɑːˈtɪkjələt/", pos: "adjective", meaning: "Diễn đạt rành mạch", example: "He is very articulate.", illustration: "💬" }
   ],
   grammar: [
     {

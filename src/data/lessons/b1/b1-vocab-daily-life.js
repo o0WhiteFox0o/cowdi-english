@@ -12,6 +12,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Landlord",
       phonetic: "/ˈlændlɔːrd/",
+      pos: "noun",
       meaning: "Chủ nhà (cho thuê)",
       example: "The landlord raised the rent.",
       illustration: "🏠"
@@ -19,6 +20,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Tenant",
       phonetic: "/ˈtɛnənt/",
+      pos: "noun",
       meaning: "Người thuê nhà",
       example: "The tenant signed a one-year lease.",
       illustration: "🔑"
@@ -26,6 +28,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Neighbourhood",
       phonetic: "/ˈneɪbərhʊd/",
+      pos: "noun",
       meaning: "Khu phố",
       example: "We live in a quiet neighbourhood.",
       illustration: "🏘️"
@@ -33,6 +36,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Appliance",
       phonetic: "/əˈplaɪəns/",
+      pos: "noun",
       meaning: "Thiết bị gia dụng",
       example: "The flat comes with modern appliances.",
       illustration: "🍳"
@@ -40,6 +44,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Symptom",
       phonetic: "/ˈsɪmptəm/",
+      pos: "noun",
       meaning: "Triệu chứng",
       example: "Fever is a common symptom of flu.",
       illustration: "🤒"
@@ -47,6 +52,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Prescription",
       phonetic: "/prɪˈskrɪpʃən/",
+      pos: "noun",
       meaning: "Đơn thuốc",
       example: "The doctor wrote a prescription.",
       illustration: "💊"
@@ -54,6 +60,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Appointment",
       phonetic: "/əˈpɔɪntmənt/",
+      pos: "noun",
       meaning: "Cuộc hẹn (khám)",
       example: "I have a dental appointment at 3 PM.",
       illustration: "🦷"
@@ -61,6 +68,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Allergic",
       phonetic: "/əˈlɜːrdʒɪk/",
+      pos: "adjective",
       meaning: "Dị ứng",
       example: "She is allergic to nuts.",
       illustration: "🥜"
@@ -68,6 +76,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Recycle",
       phonetic: "/riːˈsaɪkl/",
+      pos: "verb",
       meaning: "Tái chế",
       example: "We should recycle plastic bottles.",
       illustration: "♻️"
@@ -75,6 +84,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Pollution",
       phonetic: "/pəˈluːʃən/",
+      pos: "noun",
       meaning: "Ô nhiễm",
       example: "Air pollution is a serious problem.",
       illustration: "🏭"
@@ -82,6 +92,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Renewable",
       phonetic: "/rɪˈnjuːəbl/",
+      pos: "adjective",
       meaning: "Tái tạo được",
       example: "Solar energy is a renewable resource.",
       illustration: "☀️"
@@ -89,6 +100,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Wildlife",
       phonetic: "/ˈwaɪldlaɪf/",
+      pos: "noun",
       meaning: "Động vật hoang dã",
       example: "We must protect wildlife habitats.",
       illustration: "🦁"
@@ -96,6 +108,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Flood",
       phonetic: "/flʌd/",
+      pos: "noun",
       meaning: "Lũ lụt",
       example: "The flood damaged many homes.",
       illustration: "🌊"
@@ -103,6 +116,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Drought",
       phonetic: "/draʊt/",
+      pos: "noun",
       meaning: "Hạn hán",
       example: "The region is suffering from drought.",
       illustration: "🏜️"
@@ -110,6 +124,7 @@ export const B1_VOCAB_DAILY_LIFE_LESSON = {
     {
       word: "Carbon footprint",
       phonetic: "/ˈkɑːrbən ˈfʊtprɪnt/",
+      pos: "noun",
       meaning: "Dấu chân carbon",
       example: "We can reduce our carbon footprint by using public transport.",
       illustration: "👣"

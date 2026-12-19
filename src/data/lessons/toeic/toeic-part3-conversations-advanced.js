@@ -9,16 +9,16 @@ export const TOEIC_PART3_CONVERSATIONS_LESSON = {
   icon: "🗣️",
   examTag: "toeic",
   vocabulary: [
-    { word: "Look into", phonetic: "/lʊk ˈɪntə/", meaning: "Xem xét, điều tra", example: "I'll look into the issue.", illustration: "🔍" },
-    { word: "Get back to", phonetic: "/ɡet bæk tə/", meaning: "Quay lại trả lời", example: "I'll get back to you tomorrow.", illustration: "↩️" },
-    { word: "Run by", phonetic: "/rʌn baɪ/", meaning: "Hỏi ý kiến", example: "Let me run this by my manager.", illustration: "💬" },
-    { word: "Sort out", phonetic: "/sɔːt aʊt/", meaning: "Giải quyết", example: "We'll sort out the schedule.", illustration: "🛠️" },
-    { word: "Take over", phonetic: "/teɪk ˈəʊvər/", meaning: "Tiếp quản", example: "She'll take over the project.", illustration: "🤝" },
-    { word: "Fill in for", phonetic: "/fɪl ɪn fɔːr/", meaning: "Thay thế tạm", example: "Can you fill in for John today?", illustration: "🔁" },
-    { word: "Drop by", phonetic: "/drɒp baɪ/", meaning: "Ghé qua", example: "Drop by my office later.", illustration: "🚪" },
-    { word: "Wrap up", phonetic: "/ræp ʌp/", meaning: "Kết thúc", example: "Let's wrap up the meeting.", illustration: "🎁" },
-    { word: "Run late", phonetic: "/rʌn leɪt/", meaning: "Bị muộn", example: "I'm running late for the call.", illustration: "⏰" },
-    { word: "Touch base", phonetic: "/tʌtʃ beɪs/", meaning: "Liên lạc trao đổi nhanh", example: "Let's touch base next week.", illustration: "🤝" }
+    { word: "Look into", phonetic: "/lʊk ˈɪntə/", pos: "phrasal verb", meaning: "Xem xét, điều tra", example: "I'll look into the issue.", illustration: "🔍" },
+    { word: "Get back to", phonetic: "/ɡet bæk tə/", pos: "phrasal verb", meaning: "Quay lại trả lời", example: "I'll get back to you tomorrow.", illustration: "↩️" },
+    { word: "Run by", phonetic: "/rʌn baɪ/", pos: "phrasal verb", meaning: "Hỏi ý kiến", example: "Let me run this by my manager.", illustration: "💬" },
+    { word: "Sort out", phonetic: "/sɔːt aʊt/", pos: "phrasal verb", meaning: "Giải quyết", example: "We'll sort out the schedule.", illustration: "🛠️" },
+    { word: "Take over", phonetic: "/teɪk ˈəʊvər/", pos: "phrasal verb", meaning: "Tiếp quản", example: "She'll take over the project.", illustration: "🤝" },
+    { word: "Fill in for", phonetic: "/fɪl ɪn fɔːr/", pos: "phrasal verb", meaning: "Thay thế tạm", example: "Can you fill in for John today?", illustration: "🔁" },
+    { word: "Drop by", phonetic: "/drɒp baɪ/", pos: "phrasal verb", meaning: "Ghé qua", example: "Drop by my office later.", illustration: "🚪" },
+    { word: "Wrap up", phonetic: "/ræp ʌp/", pos: "phrasal verb", meaning: "Kết thúc", example: "Let's wrap up the meeting.", illustration: "🎁" },
+    { word: "Run late", phonetic: "/rʌn leɪt/", pos: "phrase", meaning: "Bị muộn", example: "I'm running late for the call.", illustration: "⏰" },
+    { word: "Touch base", phonetic: "/tʌtʃ beɪs/", pos: "phrase", meaning: "Liên lạc trao đổi nhanh", example: "Let's touch base next week.", illustration: "🤝" }
   ],
   grammar: [
     {

@@ -9,18 +9,18 @@ export const ADV_C2_FLUENCY_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Discourse marker", phonetic: "/ˈdɪskɔːs/", meaning: "Dấu phát ngôn", example: "\"Anyway\" is a discourse marker.", illustration: "🚦" },
-    { word: "Filler", phonetic: "/ˈfɪlə/", meaning: "Từ đệm", example: "\"Um\" and \"like\" are common fillers.", illustration: "💬" },
-    { word: "Intonation", phonetic: "/ˌɪntəˈneɪʃən/", meaning: "Ngữ điệu", example: "Rising intonation signals a question.", illustration: "🎵" },
-    { word: "Stress", phonetic: "/stres/", meaning: "Trọng âm", example: "Word stress changes meaning.", illustration: "💥" },
-    { word: "Linking", phonetic: "/ˈlɪŋkɪŋ/", meaning: "Nối âm", example: "Linking makes speech flow naturally.", illustration: "🔗" },
-    { word: "Reduction", phonetic: "/rɪˈdʌkʃən/", meaning: "Rút gọn âm", example: "Native speakers use vowel reduction.", illustration: "🔻" },
-    { word: "Schwa", phonetic: "/ʃwɑː/", meaning: "Âm /ə/ trung tính", example: "Schwa is the most common vowel.", illustration: "ə" },
-    { word: "Contraction", phonetic: "/kənˈtrækʃən/", meaning: "Dạng rút gọn", example: "Use contractions in casual speech.", illustration: "✂️" },
-    { word: "Idiomatic", phonetic: "/ˌɪdiəˈmætɪk/", meaning: "Thành ngữ tự nhiên", example: "Idiomatic phrasing sounds native.", illustration: "💎" },
-    { word: "Hedge word", phonetic: "/hedʒ/", meaning: "Từ giảm nhẹ", example: "\"Sort of\" and \"kind of\" are hedge words.", illustration: "🛡️" },
-    { word: "Backchannel", phonetic: "/ˈbæktʃænl/", meaning: "Phản hồi nghe", example: "\"Mhm\" is a backchannel signal.", illustration: "🔄" },
-    { word: "Connected speech", phonetic: "/kəˈnektɪd/", meaning: "Lời nói liền mạch", example: "Connected speech blurs word boundaries.", illustration: "〰️" }
+    { word: "Discourse marker", phonetic: "/ˈdɪskɔːs/", pos: "noun", meaning: "Dấu phát ngôn", example: "\"Anyway\" is a discourse marker.", illustration: "🚦" },
+    { word: "Filler", phonetic: "/ˈfɪlə/", pos: "noun", meaning: "Từ đệm", example: "\"Um\" and \"like\" are common fillers.", illustration: "💬" },
+    { word: "Intonation", phonetic: "/ˌɪntəˈneɪʃən/", pos: "noun", meaning: "Ngữ điệu", example: "Rising intonation signals a question.", illustration: "🎵" },
+    { word: "Stress", phonetic: "/stres/", pos: "noun", meaning: "Trọng âm", example: "Word stress changes meaning.", illustration: "💥" },
+    { word: "Linking", phonetic: "/ˈlɪŋkɪŋ/", pos: "noun", meaning: "Nối âm", example: "Linking makes speech flow naturally.", illustration: "🔗" },
+    { word: "Reduction", phonetic: "/rɪˈdʌkʃən/", pos: "noun", meaning: "Rút gọn âm", example: "Native speakers use vowel reduction.", illustration: "🔻" },
+    { word: "Schwa", phonetic: "/ʃwɑː/", pos: "noun", meaning: "Âm /ə/ trung tính", example: "Schwa is the most common vowel.", illustration: "ə" },
+    { word: "Contraction", phonetic: "/kənˈtrækʃən/", pos: "noun", meaning: "Dạng rút gọn", example: "Use contractions in casual speech.", illustration: "✂️" },
+    { word: "Idiomatic", phonetic: "/ˌɪdiəˈmætɪk/", pos: "adjective", meaning: "Thành ngữ tự nhiên", example: "Idiomatic phrasing sounds native.", illustration: "💎" },
+    { word: "Hedge word", phonetic: "/hedʒ/", pos: "noun", meaning: "Từ giảm nhẹ", example: "\"Sort of\" and \"kind of\" are hedge words.", illustration: "🛡️" },
+    { word: "Backchannel", phonetic: "/ˈbæktʃænl/", pos: "noun", meaning: "Phản hồi nghe", example: "\"Mhm\" is a backchannel signal.", illustration: "🔄" },
+    { word: "Connected speech", phonetic: "/kəˈnektɪd/", pos: "noun", meaning: "Lời nói liền mạch", example: "Connected speech blurs word boundaries.", illustration: "〰️" }
   ],
   grammar: [
     {

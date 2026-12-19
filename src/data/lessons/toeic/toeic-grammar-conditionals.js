@@ -9,16 +9,16 @@ export const TOEIC_GRAMMAR_CONDITIONALS_LESSON = {
   icon: "🔀",
   examTag: "toeic",
   vocabulary: [
-    { word: "Real condition", phonetic: "/rɪəl/", meaning: "Điều kiện có thật", example: "If it rains, we'll cancel the picnic.", illustration: "☔" },
-    { word: "Unreal condition", phonetic: "/ʌnˈrɪəl/", meaning: "Điều kiện không có thật", example: "If I were rich, I would travel.", illustration: "🌈" },
-    { word: "Hypothetical", phonetic: "/ˌhaɪpəˈθetɪkl/", meaning: "Giả định", example: "Hypothetical questions test thinking.", illustration: "🧠" },
-    { word: "Imply", phonetic: "/ɪmˈplaɪ/", meaning: "Hàm ý", example: "What does the conditional imply?", illustration: "💭" },
-    { word: "Cause and effect", phonetic: "/kɔːz ən ɪˈfekt/", meaning: "Nhân quả", example: "Conditionals show cause and effect.", illustration: "➡️" },
-    { word: "Otherwise", phonetic: "/ˈʌðəwaɪz/", meaning: "Nếu không thì", example: "Hurry, otherwise we'll be late.", illustration: "⚠️" },
-    { word: "Provided that", phonetic: "/prəˈvaɪdɪd ðæt/", meaning: "Miễn là", example: "You'll get a refund provided that you have a receipt.", illustration: "📝" },
-    { word: "Unless", phonetic: "/ʌnˈles/", meaning: "Trừ khi", example: "Unless he calls, the deal is off.", illustration: "🚫" },
-    { word: "In case", phonetic: "/ɪn keɪs/", meaning: "Phòng khi", example: "Take an umbrella in case it rains.", illustration: "☂️" },
-    { word: "Were", phonetic: "/wɜː/", meaning: "Were trong cond. loại 2", example: "If I were you, I'd accept the offer.", illustration: "🪞" }
+    { word: "Real condition", phonetic: "/rɪəl/", pos: "noun", meaning: "Điều kiện có thật", example: "If it rains, we'll cancel the picnic.", illustration: "☔" },
+    { word: "Unreal condition", phonetic: "/ʌnˈrɪəl/", pos: "noun", meaning: "Điều kiện không có thật", example: "If I were rich, I would travel.", illustration: "🌈" },
+    { word: "Hypothetical", phonetic: "/ˌhaɪpəˈθetɪkl/", pos: "adjective", meaning: "Giả định", example: "Hypothetical questions test thinking.", illustration: "🧠" },
+    { word: "Imply", phonetic: "/ɪmˈplaɪ/", pos: "verb", meaning: "Hàm ý", example: "What does the conditional imply?", illustration: "💭" },
+    { word: "Cause and effect", phonetic: "/kɔːz ən ɪˈfekt/", pos: "noun", meaning: "Nhân quả", example: "Conditionals show cause and effect.", illustration: "➡️" },
+    { word: "Otherwise", phonetic: "/ˈʌðəwaɪz/", pos: "adverb", meaning: "Nếu không thì", example: "Hurry, otherwise we'll be late.", illustration: "⚠️" },
+    { word: "Provided that", phonetic: "/prəˈvaɪdɪd ðæt/", pos: "conjunction", meaning: "Miễn là", example: "You'll get a refund provided that you have a receipt.", illustration: "📝" },
+    { word: "Unless", phonetic: "/ʌnˈles/", pos: "conjunction", meaning: "Trừ khi", example: "Unless he calls, the deal is off.", illustration: "🚫" },
+    { word: "In case", phonetic: "/ɪn keɪs/", pos: "conjunction", meaning: "Phòng khi", example: "Take an umbrella in case it rains.", illustration: "☂️" },
+    { word: "Were", phonetic: "/wɜː/", pos: "verb", meaning: "Were trong cond. loại 2", example: "If I were you, I'd accept the offer.", illustration: "🪞" }
   ],
   grammar: [
     {

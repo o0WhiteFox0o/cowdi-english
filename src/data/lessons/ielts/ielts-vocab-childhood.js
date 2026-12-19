@@ -9,16 +9,16 @@ export const IELTS_VOCAB_CHILDHOOD_LESSON = {
   icon: "🧸",
   examTag: "ielts",
   vocabulary: [
-    { word: "Upbringing", phonetic: "/ˈʌpbrɪŋɪŋ/", meaning: "Sự nuôi dạy", example: "She had a strict upbringing.", illustration: "👪" },
-    { word: "Adolescence", phonetic: "/ˌædəˈlesəns/", meaning: "Tuổi vị thành niên", example: "Adolescence is a confusing period.", illustration: "🧑" },
-    { word: "Formative years", phonetic: "/ˈfɔːmətɪv jɪəz/", meaning: "Những năm hình thành nhân cách", example: "The formative years shape character.", illustration: "🌱" },
-    { word: "Discipline", phonetic: "/ˈdɪsəplɪn/", meaning: "Kỷ luật", example: "Children need consistent discipline.", illustration: "📏" },
-    { word: "Tantrum", phonetic: "/ˈtæntrəm/", meaning: "Cơn cáu giận của trẻ", example: "Toddlers often throw tantrums.", illustration: "😤" },
-    { word: "Curiosity", phonetic: "/ˌkjʊəriˈɒsəti/", meaning: "Sự tò mò", example: "Curiosity drives children to learn.", illustration: "🔍" },
-    { word: "Role model", phonetic: "/rəʊl ˈmɒdl/", meaning: "Hình mẫu", example: "Parents are children's first role models.", illustration: "⭐" },
-    { word: "Spoil", phonetic: "/spɔɪl/", meaning: "Nuông chiều", example: "Don't spoil your children with too many gifts.", illustration: "🎁" },
-    { word: "Nurture", phonetic: "/ˈnɜːtʃər/", meaning: "Nuôi dưỡng (tinh thần/khả năng)", example: "Schools nurture creativity.", illustration: "🌳" },
-    { word: "Peer pressure", phonetic: "/pɪə ˈpreʃər/", meaning: "Áp lực bạn bè", example: "Peer pressure affects teenagers' choices.", illustration: "👥" }
+    { word: "Upbringing", phonetic: "/ˈʌpbrɪŋɪŋ/", pos: "noun", meaning: "Sự nuôi dạy", example: "She had a strict upbringing.", illustration: "👪" },
+    { word: "Adolescence", phonetic: "/ˌædəˈlesəns/", pos: "noun", meaning: "Tuổi vị thành niên", example: "Adolescence is a confusing period.", illustration: "🧑" },
+    { word: "Formative years", phonetic: "/ˈfɔːmətɪv jɪəz/", pos: "noun", meaning: "Những năm hình thành nhân cách", example: "The formative years shape character.", illustration: "🌱" },
+    { word: "Discipline", phonetic: "/ˈdɪsəplɪn/", pos: "noun", meaning: "Kỷ luật", example: "Children need consistent discipline.", illustration: "📏" },
+    { word: "Tantrum", phonetic: "/ˈtæntrəm/", pos: "noun", meaning: "Cơn cáu giận của trẻ", example: "Toddlers often throw tantrums.", illustration: "😤" },
+    { word: "Curiosity", phonetic: "/ˌkjʊəriˈɒsəti/", pos: "noun", meaning: "Sự tò mò", example: "Curiosity drives children to learn.", illustration: "🔍" },
+    { word: "Role model", phonetic: "/rəʊl ˈmɒdl/", pos: "noun", meaning: "Hình mẫu", example: "Parents are children's first role models.", illustration: "⭐" },
+    { word: "Spoil", phonetic: "/spɔɪl/", pos: "verb", meaning: "Nuông chiều", example: "Don't spoil your children with too many gifts.", illustration: "🎁" },
+    { word: "Nurture", phonetic: "/ˈnɜːtʃər/", pos: "verb", meaning: "Nuôi dưỡng (tinh thần/khả năng)", example: "Schools nurture creativity.", illustration: "🌳" },
+    { word: "Peer pressure", phonetic: "/pɪə ˈpreʃər/", pos: "noun", meaning: "Áp lực bạn bè", example: "Peer pressure affects teenagers' choices.", illustration: "👥" }
   ],
   grammar: [
     {

@@ -9,16 +9,16 @@ export const IELTS_VOCAB_GOVERNMENT_LESSON = {
   icon: "🏛️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Policy", phonetic: "/ˈpɒləsi/", meaning: "Chính sách", example: "The new policy reduces emissions.", illustration: "📜" },
-    { word: "Legislation", phonetic: "/ˌledʒɪsˈleɪʃən/", meaning: "Pháp luật", example: "New legislation protects consumers.", illustration: "⚖️" },
-    { word: "Tax revenue", phonetic: "/tæks ˈrevənuː/", meaning: "Nguồn thu thuế", example: "Tax revenue funds public services.", illustration: "💰" },
-    { word: "Welfare", phonetic: "/ˈwelfeər/", meaning: "Phúc lợi", example: "Welfare programs help the poor.", illustration: "🤲" },
-    { word: "Bureaucracy", phonetic: "/bjʊəˈrɒkrəsi/", meaning: "Bộ máy quan liêu", example: "Excessive bureaucracy slows progress.", illustration: "📋" },
-    { word: "Election", phonetic: "/ɪˈlekʃən/", meaning: "Bầu cử", example: "Citizens vote in national elections.", illustration: "🗳️" },
-    { word: "Corruption", phonetic: "/kəˈrʌpʃən/", meaning: "Tham nhũng", example: "Corruption undermines public trust.", illustration: "🚫" },
-    { word: "Reform", phonetic: "/rɪˈfɔːm/", meaning: "Cải cách", example: "Education reform takes years.", illustration: "🔄" },
-    { word: "Allocate", phonetic: "/ˈæləkeɪt/", meaning: "Phân bổ", example: "The government allocates funds to healthcare.", illustration: "📊" },
-    { word: "Public services", phonetic: "/ˈpʌblɪk ˈsɜːvɪsɪz/", meaning: "Dịch vụ công", example: "Public services include education and health.", illustration: "🏥" }
+    { word: "Policy", phonetic: "/ˈpɒləsi/", pos: "noun", meaning: "Chính sách", example: "The new policy reduces emissions.", illustration: "📜" },
+    { word: "Legislation", phonetic: "/ˌledʒɪsˈleɪʃən/", pos: "noun", meaning: "Pháp luật", example: "New legislation protects consumers.", illustration: "⚖️" },
+    { word: "Tax revenue", phonetic: "/tæks ˈrevənuː/", pos: "noun", meaning: "Nguồn thu thuế", example: "Tax revenue funds public services.", illustration: "💰" },
+    { word: "Welfare", phonetic: "/ˈwelfeər/", pos: "noun", meaning: "Phúc lợi", example: "Welfare programs help the poor.", illustration: "🤲" },
+    { word: "Bureaucracy", phonetic: "/bjʊəˈrɒkrəsi/", pos: "noun", meaning: "Bộ máy quan liêu", example: "Excessive bureaucracy slows progress.", illustration: "📋" },
+    { word: "Election", phonetic: "/ɪˈlekʃən/", pos: "noun", meaning: "Bầu cử", example: "Citizens vote in national elections.", illustration: "🗳️" },
+    { word: "Corruption", phonetic: "/kəˈrʌpʃən/", pos: "noun", meaning: "Tham nhũng", example: "Corruption undermines public trust.", illustration: "🚫" },
+    { word: "Reform", phonetic: "/rɪˈfɔːm/", pos: "noun", meaning: "Cải cách", example: "Education reform takes years.", illustration: "🔄" },
+    { word: "Allocate", phonetic: "/ˈæləkeɪt/", pos: "verb", meaning: "Phân bổ", example: "The government allocates funds to healthcare.", illustration: "📊" },
+    { word: "Public services", phonetic: "/ˈpʌblɪk ˈsɜːvɪsɪz/", pos: "noun", meaning: "Dịch vụ công", example: "Public services include education and health.", illustration: "🏥" }
   ],
   grammar: [
     {

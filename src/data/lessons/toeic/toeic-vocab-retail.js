@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_RETAIL_LESSON = {
   icon: "🛒",
   examTag: "toeic",
   vocabulary: [
-    { word: "Discount", phonetic: "/ˈdɪskaʊnt/", meaning: "Giảm giá", example: "We offer a 20% discount today.", illustration: "🏷️" },
-    { word: "Receipt", phonetic: "/rɪˈsiːt/", meaning: "Biên lai", example: "Please keep your receipt.", illustration: "🧾" },
-    { word: "Cashier", phonetic: "/kæˈʃɪər/", meaning: "Thu ngân", example: "Pay the cashier at the counter.", illustration: "💼" },
-    { word: "Inventory", phonetic: "/ˈɪnvəntri/", meaning: "Hàng tồn kho", example: "Our inventory is running low.", illustration: "📦" },
-    { word: "Out of stock", phonetic: "/aʊt əv stɒk/", meaning: "Hết hàng", example: "That item is out of stock.", illustration: "🚫" },
-    { word: "Sale", phonetic: "/seɪl/", meaning: "Đợt giảm giá", example: "There's a sale on winter coats.", illustration: "🛍️" },
-    { word: "Merchandise", phonetic: "/ˈmɜːtʃəndaɪz/", meaning: "Hàng hóa", example: "All merchandise must be tagged.", illustration: "🏷️" },
-    { word: "Coupon", phonetic: "/ˈkuːpɒn/", meaning: "Phiếu giảm giá", example: "Use this coupon for 10% off.", illustration: "🎫" },
-    { word: "Refund policy", phonetic: "/ˈriːfʌnd ˈpɒləsi/", meaning: "Chính sách hoàn tiền", example: "Read the refund policy first.", illustration: "📋" },
-    { word: "Aisle", phonetic: "/aɪl/", meaning: "Lối đi giữa kệ", example: "Cereals are in aisle 3.", illustration: "🛤️" }
+    { word: "Discount", phonetic: "/ˈdɪskaʊnt/", pos: "noun", meaning: "Giảm giá", example: "We offer a 20% discount today.", illustration: "🏷️" },
+    { word: "Receipt", phonetic: "/rɪˈsiːt/", pos: "noun", meaning: "Biên lai", example: "Please keep your receipt.", illustration: "🧾" },
+    { word: "Cashier", phonetic: "/kæˈʃɪər/", pos: "noun", meaning: "Thu ngân", example: "Pay the cashier at the counter.", illustration: "💼" },
+    { word: "Inventory", phonetic: "/ˈɪnvəntri/", pos: "noun", meaning: "Hàng tồn kho", example: "Our inventory is running low.", illustration: "📦" },
+    { word: "Out of stock", phonetic: "/aʊt əv stɒk/", pos: "phrase", meaning: "Hết hàng", example: "That item is out of stock.", illustration: "🚫" },
+    { word: "Sale", phonetic: "/seɪl/", pos: "noun", meaning: "Đợt giảm giá", example: "There's a sale on winter coats.", illustration: "🛍️" },
+    { word: "Merchandise", phonetic: "/ˈmɜːtʃəndaɪz/", pos: "noun", meaning: "Hàng hóa", example: "All merchandise must be tagged.", illustration: "🏷️" },
+    { word: "Coupon", phonetic: "/ˈkuːpɒn/", pos: "noun", meaning: "Phiếu giảm giá", example: "Use this coupon for 10% off.", illustration: "🎫" },
+    { word: "Refund policy", phonetic: "/ˈriːfʌnd ˈpɒləsi/", pos: "noun", meaning: "Chính sách hoàn tiền", example: "Read the refund policy first.", illustration: "📋" },
+    { word: "Aisle", phonetic: "/aɪl/", pos: "noun", meaning: "Lối đi giữa kệ", example: "Cereals are in aisle 3.", illustration: "🛤️" }
   ],
   grammar: [
     {

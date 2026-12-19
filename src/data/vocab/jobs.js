@@ -18,6 +18,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Architect",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kiến trúc sư",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -25,6 +26,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Accountant",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kế toán viên",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -32,6 +34,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Pharmacist",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dược sĩ",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -39,6 +42,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Veterinarian",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bác sĩ thú y",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -46,6 +50,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Surgeon",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bác sĩ phẫu thuật",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -53,6 +58,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Paramedic",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhân viên cấp cứu",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -60,6 +66,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Detective",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thám tử",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -67,6 +74,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Judge",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thẩm phán",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -74,6 +82,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Lawyer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Luật sư",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -81,6 +90,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Journalist",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà báo",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -88,6 +98,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Photographer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhiếp ảnh gia",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -95,6 +106,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Illustrator",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Họa sĩ minh họa",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -102,6 +114,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Sculptor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà điêu khắc",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -109,6 +122,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Musician",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhạc sĩ",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -116,6 +130,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Baker",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thợ làm bánh",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -123,6 +138,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Carpenter",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thợ mộc",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -130,6 +146,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Plumber",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thợ sửa ống nước",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -137,6 +154,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Electrician",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thợ điện",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -144,6 +162,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Gardener",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Người làm vườn",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -151,6 +170,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Astronaut",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phi hành gia",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -158,6 +178,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Sailor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thủy thủ",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -165,6 +186,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Flight attendant",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tiếp viên hàng không",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -172,6 +194,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Translator",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Biên dịch viên",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -179,6 +202,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Programmer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lập trình viên",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -186,6 +210,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Postman",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Người đưa thư",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -193,6 +218,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Hairdresser",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thợ làm tóc",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -200,6 +226,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Lifeguard",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhân viên cứu hộ bể bơi",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -207,6 +234,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Archaeologist",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà khảo cổ học",
           "example": "",
           "illustration": "👩‍⚕️"
@@ -214,6 +242,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Doctor",
           "phonetic": "/ˈdɑːktər/",
+          "pos": "noun",
           "meaning": "Bác sĩ",
           "example": "A doctor helps sick people get well.",
           "illustration": "👩‍⚕️",
@@ -222,6 +251,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Nurse",
           "phonetic": "/nɜːrs/",
+          "pos": "noun",
           "meaning": "Y tá, điều dưỡng",
           "example": "My aunt is a kind nurse.",
           "illustration": "👩‍⚕️",
@@ -230,6 +260,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Engineer",
           "phonetic": "/ˌendʒɪˈnɪr/",
+          "pos": "noun",
           "meaning": "Kỹ sư",
           "example": "Lan wants to be an engineer.",
           "illustration": "👩‍⚕️",
@@ -238,6 +269,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Police",
           "phonetic": "/pəˈliːs/",
+          "pos": "noun",
           "meaning": "Cảnh sát",
           "example": "The police officer keeps our street safe.",
           "illustration": "👩‍⚕️",
@@ -246,6 +278,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Farmer",
           "phonetic": "/ˈfɑːrmər/",
+          "pos": "noun",
           "meaning": "Nông dân",
           "example": "A farmer grows rice and fresh fruit.",
           "illustration": "👩‍⚕️",
@@ -254,6 +287,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Artist",
           "phonetic": "/ˈɑːrtɪst/",
+          "pos": "noun",
           "meaning": "Họa sĩ, nghệ sĩ",
           "example": "She is an artist who paints landscapes.",
           "illustration": "👩‍⚕️",
@@ -262,6 +296,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Firefighter",
           "phonetic": "/ˈfaɪərˌfaɪtər/",
+          "pos": "noun",
           "meaning": "Lính cứu hỏa",
           "example": "A firefighter is brave and strong.",
           "illustration": "👩‍⚕️",
@@ -278,6 +313,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Workstation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trạm làm việc",
           "example": "",
           "illustration": "🏢"
@@ -285,6 +321,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Shredder",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy hủy tài liệu",
           "example": "",
           "illustration": "🏢"
@@ -292,6 +329,7 @@ export const JOBS_TOPIC = {
         {
           "word": "ID badge",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thẻ nhân viên",
           "example": "",
           "illustration": "🏢"
@@ -299,6 +337,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Sticky note",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giấy ghi chú dán",
           "example": "",
           "illustration": "🏢"
@@ -306,6 +345,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Calendar desk",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lịch để bàn",
           "example": "",
           "illustration": "🏢"
@@ -313,6 +353,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Meeting room",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phòng họp",
           "example": "",
           "illustration": "🏢"
@@ -320,6 +361,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Secretary",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thư ký",
           "example": "",
           "illustration": "🏢"
@@ -327,6 +369,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Intern",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thực tập sinh",
           "example": "",
           "illustration": "🏢"
@@ -334,6 +377,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Briefing",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cuộc họp giao ban ngắn",
           "example": "",
           "illustration": "🏢"
@@ -341,6 +385,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Shift work",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Làm việc theo ca",
           "example": "",
           "illustration": "🏢"
@@ -348,6 +393,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Qualification",
           "phonetic": "/ˌkwɒlɪfɪˈkeɪʃən/",
+          "pos": "noun",
           "meaning": "Bằng cấp / Trình độ",
           "example": "What qualifications do you have?",
           "illustration": "🏢"
@@ -355,6 +401,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Commission",
           "phonetic": "/kəˈmɪʃən/",
+          "pos": "noun",
           "meaning": "Hoa hồng",
           "example": "Sales staff earn a commission.",
           "illustration": "🏢"
@@ -362,6 +409,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Part-time",
           "phonetic": "/pɑːrt taɪm/",
+          "pos": "adjective",
           "meaning": "Bán thời gian",
           "example": "She works part-time at a café.",
           "illustration": "🏢"
@@ -369,6 +417,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Resign",
           "phonetic": "/rɪˈzaɪn/",
+          "pos": "verb",
           "meaning": "Từ chức",
           "example": "He decided to resign from his position.",
           "illustration": "🏢"
@@ -376,6 +425,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Attendance",
           "phonetic": "/əˈtɛndəns/",
+          "pos": "noun",
           "meaning": "Sự chuyên cần",
           "example": "Regular attendance is required.",
           "illustration": "🏢"
@@ -383,6 +433,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Lift",
           "phonetic": "/lɪft/",
+          "pos": "noun",
           "meaning": "Thang máy",
           "example": "Take the lift to the fifth floor.",
           "illustration": "🏢"
@@ -390,6 +441,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Entrance",
           "phonetic": "/ˈentrəns/",
+          "pos": "noun",
           "meaning": "Lối vào",
           "example": "Meet me at the main entrance.",
           "illustration": "🏢"
@@ -397,6 +449,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Break",
           "phonetic": "/breɪk/",
+          "pos": "noun",
           "meaning": "Giờ nghỉ",
           "example": "Let's take a short break.",
           "illustration": "🏢"
@@ -404,6 +457,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Good morning",
           "phonetic": "/ɡʊd ˈmɔːnɪŋ/",
+          "pos": "phrase",
           "meaning": "Chào buổi sáng",
           "example": "Good morning, everyone.",
           "illustration": "🏢"
@@ -411,6 +465,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Ready",
           "phonetic": "/ˈredi/",
+          "pos": "adjective",
           "meaning": "Sẵn sàng",
           "example": "I'm ready for the meeting.",
           "illustration": "🏢"
@@ -418,6 +473,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Late",
           "phonetic": "/leɪt/",
+          "pos": "adjective",
           "meaning": "Muộn",
           "example": "Don't be late tomorrow.",
           "illustration": "🏢"
@@ -425,6 +481,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Call",
           "phonetic": "/kɔːl/",
+          "pos": "verb",
           "meaning": "Gọi điện",
           "example": "I'll call you at 3 p.m.",
           "illustration": "🏢"
@@ -432,6 +489,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Photocopier",
           "phonetic": "/ˈfəʊtəʊˌkɒpiər/",
+          "pos": "noun",
           "meaning": "Máy photocopy",
           "example": "The photocopier is broken.",
           "illustration": "🏢"
@@ -439,6 +497,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Printer",
           "phonetic": "/ˈprɪntər/",
+          "pos": "noun",
           "meaning": "Máy in",
           "example": "Add paper to the printer.",
           "illustration": "🏢"
@@ -446,6 +505,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Scanner",
           "phonetic": "/ˈskænər/",
+          "pos": "noun",
           "meaning": "Máy quét",
           "example": "Use the scanner to digitize files.",
           "illustration": "🏢"
@@ -453,6 +513,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Stapler",
           "phonetic": "/ˈsteɪplər/",
+          "pos": "noun",
           "meaning": "Dập ghim",
           "example": "Pass me the stapler, please.",
           "illustration": "🏢"
@@ -460,6 +521,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Filing cabinet",
           "phonetic": "/ˈfaɪlɪŋ ˈkæbɪnət/",
+          "pos": "noun",
           "meaning": "Tủ đựng hồ sơ",
           "example": "Documents are in the filing cabinet.",
           "illustration": "🏢"
@@ -467,6 +529,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Bulletin board",
           "phonetic": "/ˈbʊlətɪn bɔːd/",
+          "pos": "noun",
           "meaning": "Bảng thông báo",
           "example": "Check the bulletin board for updates.",
           "illustration": "🏢"
@@ -474,6 +537,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Cubicle",
           "phonetic": "/ˈkjuːbɪkl/",
+          "pos": "noun",
           "meaning": "Bàn làm việc ngăn",
           "example": "Her cubicle is by the window.",
           "illustration": "🏢"
@@ -481,6 +545,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Supply room",
           "phonetic": "/səˈplaɪ ruːm/",
+          "pos": "noun",
           "meaning": "Kho văn phòng phẩm",
           "example": "Get pens from the supply room.",
           "illustration": "🏢"
@@ -488,6 +553,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Whiteboard",
           "phonetic": "/ˈwaɪtbɔːd/",
+          "pos": "noun",
           "meaning": "Bảng trắng",
           "example": "Write the agenda on the whiteboard.",
           "illustration": "🏢"
@@ -495,6 +561,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Headset",
           "phonetic": "/ˈhedset/",
+          "pos": "noun",
           "meaning": "Tai nghe có mic",
           "example": "Use a headset for the call.",
           "illustration": "🏢"
@@ -510,6 +577,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Job interview",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phỏng vấn xin việc",
           "example": "",
           "illustration": "📈"
@@ -517,6 +585,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Recruiter",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà tuyển dụng",
           "example": "",
           "illustration": "📈"
@@ -524,6 +593,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Internship",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kỳ thực tập",
           "example": "",
           "illustration": "📈"
@@ -531,6 +601,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Apprentice",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Người học việc",
           "example": "",
           "illustration": "📈"
@@ -538,6 +609,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Paycheck",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phiếu lương",
           "example": "",
           "illustration": "📈"
@@ -545,6 +617,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Bonus",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tiền thưởng",
           "example": "",
           "illustration": "📈"
@@ -552,6 +625,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Resignation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đơn xin nghỉ việc",
           "example": "",
           "illustration": "📈"
@@ -559,6 +633,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Freelancer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Người làm nghề tự do",
           "example": "",
           "illustration": "📈"
@@ -566,6 +641,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Entrepreneur",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Doanh nhân khởi nghiệp",
           "example": "",
           "illustration": "📈"
@@ -573,6 +649,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Portfolio",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hồ sơ năng lực sản phẩm",
           "example": "",
           "illustration": "📈"
@@ -580,6 +657,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Contract work",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hợp đồng lao động",
           "example": "",
           "illustration": "📈"
@@ -587,6 +665,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Career ladder",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nấc thang sự nghiệp",
           "example": "",
           "illustration": "📈"
@@ -594,6 +673,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Career path",
           "phonetic": "/kəˈrɪər pæθ/",
+          "pos": "noun",
           "meaning": "Lộ trình sự nghiệp",
           "example": "Choosing a career path is crucial.",
           "illustration": "📈"
@@ -601,6 +681,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Remote work",
           "phonetic": "/rɪˈməʊt wɜːk/",
+          "pos": "noun",
           "meaning": "Làm việc từ xa",
           "example": "Remote work has become widespread.",
           "illustration": "📈"
@@ -608,6 +689,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Unemployment rate",
           "phonetic": "/ˌʌnɪmˈplɔɪmənt reɪt/",
+          "pos": "noun",
           "meaning": "Tỷ lệ thất nghiệp",
           "example": "The unemployment rate fell to 4%.",
           "illustration": "📈"
@@ -615,6 +697,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Workaholic",
           "phonetic": "/ˌwɜːkəˈhɒlɪk/",
+          "pos": "noun",
           "meaning": "Người nghiện làm việc",
           "example": "Workaholics often suffer burnout.",
           "illustration": "📈"
@@ -622,6 +705,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Freelance",
           "phonetic": "/ˈfriːlɑːns/",
+          "pos": "adverb",
           "meaning": "Tự do làm việc",
           "example": "He works freelance as a designer.",
           "illustration": "📈"
@@ -629,6 +713,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Job satisfaction",
           "phonetic": "/dʒɒb ˌsætɪsˈfækʃən/",
+          "pos": "noun",
           "meaning": "Sự hài lòng với công việc",
           "example": "Job satisfaction matters more than salary.",
           "illustration": "📈"
@@ -636,6 +721,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Glass ceiling",
           "phonetic": "/ɡlɑːs ˈsiːlɪŋ/",
+          "pos": "noun",
           "meaning": "Trần kính (rào cản thăng tiến)",
           "example": "Women still face a glass ceiling.",
           "illustration": "📈"
@@ -643,6 +729,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Applicant",
           "phonetic": "/ˈæplɪkənt/",
+          "pos": "noun",
           "meaning": "Ứng viên",
           "example": "Each applicant must submit a resume.",
           "illustration": "📈"
@@ -650,6 +737,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Cover letter",
           "phonetic": "/ˈkʌvər ˈletər/",
+          "pos": "noun",
           "meaning": "Thư xin việc",
           "example": "Her cover letter was impressive.",
           "illustration": "📈"
@@ -657,6 +745,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Qualifications",
           "phonetic": "/ˌkwɒlɪfɪˈkeɪʃənz/",
+          "pos": "noun",
           "meaning": "Bằng cấp/năng lực",
           "example": "He has the right qualifications for the job.",
           "illustration": "📈"
@@ -664,6 +753,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Reference",
           "phonetic": "/ˈrefərəns/",
+          "pos": "noun",
           "meaning": "Người tham chiếu",
           "example": "Please provide two professional references.",
           "illustration": "📈"
@@ -671,6 +761,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Vacancy",
           "phonetic": "/ˈveɪkənsi/",
+          "pos": "noun",
           "meaning": "Vị trí trống",
           "example": "There is a vacancy in the marketing team.",
           "illustration": "📈"
@@ -678,6 +769,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Recruit",
           "phonetic": "/rɪˈkruːt/",
+          "pos": "verb",
           "meaning": "Tuyển dụng",
           "example": "We are recruiting five engineers.",
           "illustration": "📈"
@@ -685,6 +777,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Shortlist",
           "phonetic": "/ˈʃɔːtlɪst/",
+          "pos": "noun",
           "meaning": "Danh sách rút gọn",
           "example": "She made the shortlist for the position.",
           "illustration": "📈"
@@ -692,6 +785,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Onboarding",
           "phonetic": "/ˈɒnbɔːdɪŋ/",
+          "pos": "noun",
           "meaning": "Quá trình hội nhập nhân viên mới",
           "example": "Onboarding takes about two weeks.",
           "illustration": "📈"
@@ -699,6 +793,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Evaluation",
           "phonetic": "/ɪˌvæljuˈeɪʃən/",
+          "pos": "noun",
           "meaning": "Đánh giá",
           "example": "Annual evaluations begin next week.",
           "illustration": "📈"
@@ -706,6 +801,7 @@ export const JOBS_TOPIC = {
         {
           "word": "KPI",
           "phonetic": "/keɪ piː aɪ/",
+          "pos": "noun",
           "meaning": "Chỉ số hiệu suất chính",
           "example": "Meet your KPIs this quarter.",
           "illustration": "📈"
@@ -713,6 +809,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Achievement",
           "phonetic": "/əˈtʃiːvmənt/",
+          "pos": "noun",
           "meaning": "Thành tích",
           "example": "Highlight your achievements.",
           "illustration": "📈"
@@ -720,6 +817,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Weakness",
           "phonetic": "/ˈwiːknəs/",
+          "pos": "noun",
           "meaning": "Điểm yếu",
           "example": "Identify your weaknesses to improve.",
           "illustration": "📈"
@@ -727,6 +825,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Constructive feedback",
           "phonetic": "/kənˈstrʌktɪv ˈfiːdbæk/",
+          "pos": "noun",
           "meaning": "Phản hồi xây dựng",
           "example": "Provide constructive feedback.",
           "illustration": "📈"
@@ -734,6 +833,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Raise",
           "phonetic": "/reɪz/",
+          "pos": "noun",
           "meaning": "Tăng lương",
           "example": "He asked for a raise.",
           "illustration": "📈"
@@ -749,6 +849,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Leadership",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kỹ năng lãnh đạo",
           "example": "",
           "illustration": "🤝"
@@ -756,6 +857,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Negotiation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đàm phán thương lượng",
           "example": "",
           "illustration": "🤝"
@@ -763,6 +865,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Problem solving",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giải quyết vấn đề",
           "example": "",
           "illustration": "🤝"
@@ -770,6 +873,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Multitasking",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Làm nhiều việc cùng lúc",
           "example": "",
           "illustration": "🤝"
@@ -777,6 +881,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Punctual",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Đúng giờ",
           "example": "",
           "illustration": "🤝"
@@ -784,6 +889,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Diligent",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Chăm chỉ siêng năng",
           "example": "",
           "illustration": "🤝"
@@ -791,6 +897,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Creative",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Sáng tạo",
           "example": "",
           "illustration": "🤝"
@@ -798,6 +905,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Cooperative",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Hợp tác tốt",
           "example": "",
           "illustration": "🤝"
@@ -805,6 +913,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Efficiency",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hiệu suất công việc",
           "example": "",
           "illustration": "🤝"
@@ -812,6 +921,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Mentoring",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hướng dẫn kèm cặp",
           "example": "",
           "illustration": "🤝"
@@ -819,6 +929,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Delegation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phân công giao việc",
           "example": "",
           "illustration": "🤝"
@@ -826,6 +937,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Adaptability",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khả năng thích nghi",
           "example": "",
           "illustration": "🤝"
@@ -833,6 +945,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Reliability",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Độ tin cậy",
           "example": "",
           "illustration": "🤝"
@@ -840,6 +953,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Hold the line",
           "phonetic": "/həʊld ðə laɪn/",
+          "pos": "phrase",
           "meaning": "Giữ máy",
           "example": "Could you hold the line, please?",
           "illustration": "🤝"
@@ -847,6 +961,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Put through",
           "phonetic": "/pʊt θruː/",
+          "pos": "phrasal verb",
           "meaning": "Nối máy",
           "example": "I'll put you through to Mr. Lee.",
           "illustration": "🤝"
@@ -854,6 +969,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Voicemail",
           "phonetic": "/ˈvɔɪsmeɪl/",
+          "pos": "noun",
           "meaning": "Hộp thư thoại",
           "example": "Leave a message on his voicemail.",
           "illustration": "🤝"
@@ -861,6 +977,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Call back",
           "phonetic": "/kɔːl bæk/",
+          "pos": "phrasal verb",
           "meaning": "Gọi lại",
           "example": "I'll call you back in 10 minutes.",
           "illustration": "🤝"
@@ -868,6 +985,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Take a message",
           "phonetic": "/teɪk ə ˈmesɪdʒ/",
+          "pos": "phrase",
           "meaning": "Nhận lời nhắn",
           "example": "Can I take a message?",
           "illustration": "🤝"
@@ -875,6 +993,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Speaking",
           "phonetic": "/ˈspiːkɪŋ/",
+          "pos": "phrase",
           "meaning": "Đang nói (xác nhận)",
           "example": "John speaking. How can I help?",
           "illustration": "🤝"
@@ -882,6 +1001,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Extension",
           "phonetic": "/ɪkˈstenʃən/",
+          "pos": "noun",
           "meaning": "Số máy nhánh",
           "example": "Dial extension 205.",
           "illustration": "🤝"
@@ -889,6 +1009,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Bad connection",
           "phonetic": "/bæd kəˈnekʃən/",
+          "pos": "noun",
           "meaning": "Kết nối kém",
           "example": "Sorry, we have a bad connection.",
           "illustration": "🤝"
@@ -896,6 +1017,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Wrong number",
           "phonetic": "/rɒŋ ˈnʌmbər/",
+          "pos": "noun",
           "meaning": "Nhầm số",
           "example": "Sorry, you have the wrong number.",
           "illustration": "🤝"
@@ -903,6 +1025,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Conference call",
           "phonetic": "/ˈkɒnfərəns kɔːl/",
+          "pos": "noun",
           "meaning": "Cuộc gọi hội nghị",
           "example": "Join the conference call at 3 PM.",
           "illustration": "🤝"
@@ -910,6 +1033,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Attachment",
           "phonetic": "/əˈtætʃmənt/",
+          "pos": "noun",
           "meaning": "Tệp đính kèm",
           "example": "Please find the attachment for details.",
           "illustration": "🤝"
@@ -917,6 +1041,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Recipient",
           "phonetic": "/rɪˈsɪpiənt/",
+          "pos": "noun",
           "meaning": "Người nhận",
           "example": "Add the recipient's email to the To field.",
           "illustration": "🤝"
@@ -924,6 +1049,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Forward",
           "phonetic": "/ˈfɔːwəd/",
+          "pos": "verb",
           "meaning": "Chuyển tiếp",
           "example": "Could you forward this email to John?",
           "illustration": "🤝"
@@ -931,6 +1057,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Confidential",
           "phonetic": "/ˌkɒnfɪˈdenʃəl/",
+          "pos": "adjective",
           "meaning": "Bảo mật",
           "example": "This email contains confidential information.",
           "illustration": "🤝"
@@ -938,6 +1065,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Reply",
           "phonetic": "/rɪˈplaɪ/",
+          "pos": "verb",
           "meaning": "Trả lời",
           "example": "I'll reply by the end of the day.",
           "illustration": "🤝"
@@ -945,6 +1073,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Inquiry",
           "phonetic": "/ɪnˈkwaɪəri/",
+          "pos": "noun",
           "meaning": "Yêu cầu thông tin",
           "example": "Thank you for your inquiry.",
           "illustration": "🤝"
@@ -952,6 +1081,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Acknowledge",
           "phonetic": "/əkˈnɒlɪdʒ/",
+          "pos": "verb",
           "meaning": "Xác nhận đã nhận",
           "example": "Please acknowledge receipt of this email.",
           "illustration": "🤝"
@@ -959,6 +1089,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Sincerely",
           "phonetic": "/sɪnˈsɪəli/",
+          "pos": "adverb",
           "meaning": "Trân trọng (kết thư)",
           "example": "Sincerely, John Smith.",
           "illustration": "🤝"
@@ -966,6 +1097,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Regards",
           "phonetic": "/rɪˈɡɑːdz/",
+          "pos": "noun",
           "meaning": "Trân trọng (thân thiện hơn)",
           "example": "Best regards, Mary.",
           "illustration": "🤝"
@@ -973,6 +1105,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Minutes",
           "phonetic": "/ˈmɪnɪts/",
+          "pos": "noun",
           "meaning": "Biên bản họp",
           "example": "Sarah will take the minutes.",
           "illustration": "🤝"
@@ -980,6 +1113,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Adjourn",
           "phonetic": "/əˈdʒɜːn/",
+          "pos": "verb",
           "meaning": "Hoãn / kết thúc cuộc họp",
           "example": "Let's adjourn the meeting until tomorrow.",
           "illustration": "🤝"
@@ -987,6 +1121,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Brainstorm",
           "phonetic": "/ˈbreɪnstɔːm/",
+          "pos": "verb",
           "meaning": "Động não",
           "example": "Let's brainstorm new ideas.",
           "illustration": "🤝"
@@ -994,6 +1129,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Consensus",
           "phonetic": "/kənˈsensəs/",
+          "pos": "noun",
           "meaning": "Sự đồng thuận",
           "example": "We reached a consensus on the plan.",
           "illustration": "🤝"
@@ -1001,6 +1137,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Handout",
           "phonetic": "/ˈhændaʊt/",
+          "pos": "noun",
           "meaning": "Tài liệu phát tay",
           "example": "Please take a handout from the table.",
           "illustration": "🤝"
@@ -1008,6 +1145,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Q&A session",
           "phonetic": "/kjuː ən eɪ ˈseʃən/",
+          "pos": "noun",
           "meaning": "Phần hỏi đáp",
           "example": "We'll have a Q&A session at the end.",
           "illustration": "🤝"
@@ -1015,6 +1153,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Conference room",
           "phonetic": "/ˈkɒnfərəns ruːm/",
+          "pos": "noun",
           "meaning": "Phòng họp",
           "example": "The meeting is in conference room B.",
           "illustration": "🤝"
@@ -1022,6 +1161,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Workshop",
           "phonetic": "/ˈwɜːkʃɒp/",
+          "pos": "noun",
           "meaning": "Hội thảo thực hành",
           "example": "Attend the leadership workshop.",
           "illustration": "🤝"
@@ -1029,6 +1169,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Seminar",
           "phonetic": "/ˈsemɪnɑːr/",
+          "pos": "noun",
           "meaning": "Hội thảo chuyên đề",
           "example": "The seminar was informative.",
           "illustration": "🤝"
@@ -1036,6 +1177,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Trainee",
           "phonetic": "/ˌtreɪˈniː/",
+          "pos": "noun",
           "meaning": "Học viên",
           "example": "Trainees report to the supervisor.",
           "illustration": "🤝"
@@ -1043,6 +1185,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Certification",
           "phonetic": "/ˌsɜːtɪfɪˈkeɪʃən/",
+          "pos": "noun",
           "meaning": "Chứng chỉ",
           "example": "She earned her certification last week.",
           "illustration": "🤝"
@@ -1050,6 +1193,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Hands-on",
           "phonetic": "/ˌhændz ˈɒn/",
+          "pos": "adjective",
           "meaning": "Thực hành",
           "example": "We prefer hands-on training.",
           "illustration": "🤝"
@@ -1057,6 +1201,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Module",
           "phonetic": "/ˈmɒdjuːl/",
+          "pos": "noun",
           "meaning": "Học phần",
           "example": "Complete each module in order.",
           "illustration": "🤝"
@@ -1064,6 +1209,7 @@ export const JOBS_TOPIC = {
         {
           "word": "Skills gap",
           "phonetic": "/skɪlz ɡæp/",
+          "pos": "noun",
           "meaning": "Thiếu hụt kỹ năng",
           "example": "We identified a skills gap in IT.",
           "illustration": "🤝"

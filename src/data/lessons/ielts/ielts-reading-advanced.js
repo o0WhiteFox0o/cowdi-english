@@ -12,6 +12,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Derive",
       phonetic: "/dɪˈraɪv/",
+      pos: "verb",
       meaning: "Bắt nguồn từ / Suy ra",
       example: "The word derives from Latin.",
       illustration: "🌱"
@@ -19,6 +20,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Encompass",
       phonetic: "/ɪnˈkʌmpəs/",
+      pos: "verb",
       meaning: "Bao gồm",
       example: "The study encompasses several disciplines.",
       illustration: "🔄"
@@ -26,6 +28,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Comprise",
       phonetic: "/kəmˈpraɪz/",
+      pos: "verb",
       meaning: "Bao gồm / Gồm có",
       example: "The committee comprises 12 members.",
       illustration: "📋"
@@ -33,6 +36,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Contradict",
       phonetic: "/ˌkɒntrəˈdɪkt/",
+      pos: "verb",
       meaning: "Mâu thuẫn",
       example: "These findings contradict earlier research.",
       illustration: "❌"
@@ -40,6 +44,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Elaborate",
       phonetic: "/ɪˈlæbəreɪt/",
+      pos: "verb",
       meaning: "Giải thích chi tiết",
       example: "Could you elaborate on that point?",
       illustration: "🔍"
@@ -47,6 +52,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Albeit",
       phonetic: "/ɔːlˈbiːɪt/",
+      pos: "conjunction",
       meaning: "Mặc dù / Dù rằng",
       example: "The plan was successful, albeit costly.",
       illustration: "💰"
@@ -54,6 +60,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Concurrent",
       phonetic: "/kənˈkʌrənt/",
+      pos: "adjective",
       meaning: "Đồng thời",
       example: "Two concurrent events occurred.",
       illustration: "⏰"
@@ -61,6 +68,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Intrinsic",
       phonetic: "/ɪnˈtrɪnzɪk/",
+      pos: "adjective",
       meaning: "Nội tại / Bản chất",
       example: "Curiosity is intrinsic to human nature.",
       illustration: "🧬"
@@ -68,6 +76,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Paradigm",
       phonetic: "/ˈpærədaɪm/",
+      pos: "noun",
       meaning: "Mô hình / Hệ hình",
       example: "This represents a paradigm shift in thinking.",
       illustration: "🔄"
@@ -75,6 +84,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Synthesis",
       phonetic: "/ˈsɪnθəsɪs/",
+      pos: "noun",
       meaning: "Tổng hợp",
       example: "The essay requires a synthesis of multiple sources.",
       illustration: "🧪"
@@ -82,6 +92,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Pragmatic",
       phonetic: "/præɡˈmætɪk/",
+      pos: "adjective",
       meaning: "Thực dụng",
       example: "We need a pragmatic approach to this problem.",
       illustration: "🎯"
@@ -89,6 +100,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Pertinent",
       phonetic: "/ˈpɜːrtɪnənt/",
+      pos: "adjective",
       meaning: "Liên quan / Thích hợp",
       example: "That is a very pertinent question.",
       illustration: "🔗"
@@ -96,6 +108,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Ambiguous",
       phonetic: "/æmˈbɪɡjuəs/",
+      pos: "adjective",
       meaning: "Mơ hồ / Không rõ ràng",
       example: "The results are somewhat ambiguous.",
       illustration: "🌫️"
@@ -103,6 +116,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Rigorous",
       phonetic: "/ˈrɪɡərəs/",
+      pos: "adjective",
       meaning: "Nghiêm ngặt / Chặt chẽ",
       example: "The study followed rigorous methods.",
       illustration: "📏"
@@ -110,6 +124,7 @@ export const IELTS_READING_ADVANCED_LESSON = {
     {
       word: "Unprecedented",
       phonetic: "/ʌnˈprɛsɪdɛntɪd/",
+      pos: "adjective",
       meaning: "Chưa từng có",
       example: "This is an unprecedented achievement.",
       illustration: "🏆"

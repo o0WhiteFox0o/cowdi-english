@@ -18,6 +18,7 @@ export const EATING_TOPIC = {
         {
           word: "Apple",
           phonetic: "/ˈæpəl/",
+          pos: "noun",
           meaning: "Táo",
           example: "An apple a day keeps the doctor away.",
           illustration: "🍎",
@@ -34,6 +35,7 @@ export const EATING_TOPIC = {
         {
           word: "Banana",
           phonetic: "/bəˈnænə/",
+          pos: "noun",
           meaning: "Chuối",
           example: "Monkeys love bananas.",
           illustration: "🍌",
@@ -50,6 +52,7 @@ export const EATING_TOPIC = {
         {
           word: "Orange",
           phonetic: "/ˈɒrɪndʒ/",
+          pos: "noun",
           meaning: "Cam",
           example: "I drink orange juice every morning.",
           illustration: "🍊",
@@ -65,6 +68,7 @@ export const EATING_TOPIC = {
         {
           word: "Grape",
           phonetic: "/ɡreɪp/",
+          pos: "noun",
           meaning: "Nho",
           example: "These grapes are very sweet.",
           illustration: "🍇",
@@ -80,6 +84,7 @@ export const EATING_TOPIC = {
         {
           word: "Mango",
           phonetic: "/ˈmæŋɡoʊ/",
+          pos: "noun",
           meaning: "Xoài",
           example: "Mango is my favorite fruit.",
           illustration: "🥭",
@@ -95,6 +100,7 @@ export const EATING_TOPIC = {
         {
           word: "Watermelon",
           phonetic: "/ˈwɔːtərˌmɛlən/",
+          pos: "noun",
           meaning: "Dưa hấu",
           example: "Watermelon is perfect in summer.",
           illustration: "🍉",
@@ -111,6 +117,7 @@ export const EATING_TOPIC = {
         {
           word: "Strawberry",
           phonetic: "/ˈstrɔːbɛri/",
+          pos: "noun",
           meaning: "Dâu tây",
           example: "Strawberry ice cream is delicious.",
           illustration: "🍓",
@@ -126,6 +133,7 @@ export const EATING_TOPIC = {
         {
           word: "Pineapple",
           phonetic: "/ˈpaɪnæpəl/",
+          pos: "noun",
           meaning: "Dứa / Thơm",
           example: "Pineapple is sweet and sour.",
           illustration: "🍍",
@@ -140,6 +148,7 @@ export const EATING_TOPIC = {
         {
           word: "Peach",
           phonetic: "/piːtʃ/",
+          pos: "noun",
           meaning: "Đào",
           example: "The peach is ripe and juicy.",
           illustration: "🍑",
@@ -154,6 +163,7 @@ export const EATING_TOPIC = {
         {
           word: "Lemon",
           phonetic: "/ˈlɛmən/",
+          pos: "noun",
           meaning: "Chanh vàng",
           example: "Add some lemon to your tea.",
           illustration: "🍋",
@@ -170,6 +180,7 @@ export const EATING_TOPIC = {
         {
           word: "Lime",
           phonetic: "/laɪm/",
+          pos: "noun",
           meaning: "Chanh xanh",
           example: "Squeeze lime on the fish.",
           illustration: "🍋‍🟩",
@@ -184,6 +195,7 @@ export const EATING_TOPIC = {
         {
           word: "Cherry",
           phonetic: "/ˈtʃɛri/",
+          pos: "noun",
           meaning: "Anh đào",
           example: "Cherry blossoms are beautiful.",
           illustration: "🍒",
@@ -199,6 +211,7 @@ export const EATING_TOPIC = {
         {
           word: "Coconut",
           phonetic: "/ˈkoʊkənʌt/",
+          pos: "noun",
           meaning: "Dừa",
           example: "Coconut water is very refreshing.",
           illustration: "🥥",
@@ -215,6 +228,7 @@ export const EATING_TOPIC = {
         {
           word: "Avocado",
           phonetic: "/ˌævəˈkɑːdoʊ/",
+          pos: "noun",
           meaning: "Bơ",
           example: "Avocado is rich in healthy fats.",
           illustration: "🥑",
@@ -231,6 +245,7 @@ export const EATING_TOPIC = {
         {
           word: "Papaya",
           phonetic: "/pəˈpaɪə/",
+          pos: "noun",
           meaning: "Đu đủ",
           example: "Papaya is good for digestion.",
           illustration: "🍈",
@@ -245,6 +260,7 @@ export const EATING_TOPIC = {
         {
           word: "Durian",
           phonetic: "/ˈdʊriən/",
+          pos: "noun",
           meaning: "Sầu riêng",
           example: "Durian smells strong but tastes great.",
           illustration: "🍈",
@@ -260,6 +276,7 @@ export const EATING_TOPIC = {
         {
           word: "Lychee",
           phonetic: "/ˈliːtʃiː/",
+          pos: "noun",
           meaning: "Vải",
           example: "Lychee is a tropical fruit.",
           illustration: "🍒",
@@ -274,6 +291,7 @@ export const EATING_TOPIC = {
         {
           word: "Dragon fruit",
           phonetic: "/ˈdræɡən fruːt/",
+          pos: "noun",
           meaning: "Thanh long",
           example: "Dragon fruit has a unique look.",
           illustration: "🐉",
@@ -288,6 +306,7 @@ export const EATING_TOPIC = {
         {
           word: "Pomelo",
           phonetic: "/ˈpɒmɪloʊ/",
+          pos: "noun",
           meaning: "Bưởi",
           example: "Vietnamese pomelo is very sweet.",
           illustration: "🍊",
@@ -302,6 +321,7 @@ export const EATING_TOPIC = {
         {
           word: "Guava",
           phonetic: "/ˈɡwɑːvə/",
+          pos: "noun",
           meaning: "Ổi",
           example: "Guava is rich in vitamin C.",
           illustration: "🍐",
@@ -324,6 +344,7 @@ export const EATING_TOPIC = {
         {
           word: "Carrot",
           phonetic: "/ˈkærət/",
+          pos: "noun",
           meaning: "Cà rốt",
           example: "Carrots are good for your eyes.",
           illustration: "🥕",
@@ -339,6 +360,7 @@ export const EATING_TOPIC = {
         {
           word: "Tomato",
           phonetic: "/təˈmeɪtoʊ/",
+          pos: "noun",
           meaning: "Cà chua",
           example: "Tomato soup is my favorite.",
           illustration: "🍅",
@@ -354,6 +376,7 @@ export const EATING_TOPIC = {
         {
           word: "Potato",
           phonetic: "/pəˈteɪtoʊ/",
+          pos: "noun",
           meaning: "Khoai tây",
           example: "French fries are made from potatoes.",
           illustration: "🥔",
@@ -370,6 +393,7 @@ export const EATING_TOPIC = {
         {
           word: "Onion",
           phonetic: "/ˈʌnjən/",
+          pos: "noun",
           meaning: "Hành",
           example: "Chopping onions makes me cry.",
           illustration: "🧅",
@@ -386,6 +410,7 @@ export const EATING_TOPIC = {
         {
           word: "Garlic",
           phonetic: "/ˈɡɑːrlɪk/",
+          pos: "noun",
           meaning: "Tỏi",
           example: "Garlic adds flavor to any dish.",
           illustration: "🧄",
@@ -401,6 +426,7 @@ export const EATING_TOPIC = {
         {
           word: "Cabbage",
           phonetic: "/ˈkæbɪdʒ/",
+          pos: "noun",
           meaning: "Bắp cải",
           example: "Cabbage is used in kimchi.",
           illustration: "🥬",
@@ -415,6 +441,7 @@ export const EATING_TOPIC = {
         {
           word: "Lettuce",
           phonetic: "/ˈlɛtɪs/",
+          pos: "noun",
           meaning: "Xà lách",
           example: "Add some lettuce to the sandwich.",
           illustration: "🥬",
@@ -429,6 +456,7 @@ export const EATING_TOPIC = {
         {
           word: "Cucumber",
           phonetic: "/ˈkjuːkʌmbər/",
+          pos: "noun",
           meaning: "Dưa chuột",
           example: "Cucumber is cool and refreshing.",
           illustration: "🥒",
@@ -444,6 +472,7 @@ export const EATING_TOPIC = {
         {
           word: "Broccoli",
           phonetic: "/ˈbrɒkəli/",
+          pos: "noun",
           meaning: "Bông cải xanh",
           example: "Broccoli is very healthy.",
           illustration: "🥦",
@@ -458,6 +487,7 @@ export const EATING_TOPIC = {
         {
           word: "Spinach",
           phonetic: "/ˈspɪnɪtʃ/",
+          pos: "noun",
           meaning: "Rau chân vịt",
           example: "Popeye loves spinach.",
           illustration: "🥬",
@@ -472,6 +502,7 @@ export const EATING_TOPIC = {
         {
           word: "Corn",
           phonetic: "/kɔːrn/",
+          pos: "noun",
           meaning: "Ngô / Bắp",
           example: "Corn on the cob is delicious.",
           illustration: "🌽",
@@ -487,6 +518,7 @@ export const EATING_TOPIC = {
         {
           word: "Pumpkin",
           phonetic: "/ˈpʌmpkɪn/",
+          pos: "noun",
           meaning: "Bí ngô",
           example: "Pumpkin pie is popular in autumn.",
           illustration: "🎃",
@@ -501,6 +533,7 @@ export const EATING_TOPIC = {
         {
           word: "Mushroom",
           phonetic: "/ˈmʌʃruːm/",
+          pos: "noun",
           meaning: "Nấm",
           example: "I love mushroom soup.",
           illustration: "🍄",
@@ -517,6 +550,7 @@ export const EATING_TOPIC = {
         {
           word: "Bean",
           phonetic: "/biːn/",
+          pos: "noun",
           meaning: "Đậu",
           example: "Green beans are fresh and crunchy.",
           illustration: "🫘",
@@ -531,6 +565,7 @@ export const EATING_TOPIC = {
         {
           word: "Pea",
           phonetic: "/piː/",
+          pos: "noun",
           meaning: "Đậu Hà Lan",
           example: "Peas are small but nutritious.",
           illustration: "🫛",
@@ -545,6 +580,7 @@ export const EATING_TOPIC = {
         {
           word: "Pepper",
           phonetic: "/ˈpɛpər/",
+          pos: "noun",
           meaning: "Ớt / Tiêu",
           example: "Red pepper is very spicy.",
           illustration: "🌶️",
@@ -559,6 +595,7 @@ export const EATING_TOPIC = {
         {
           word: "Ginger",
           phonetic: "/ˈdʒɪndʒər/",
+          pos: "noun",
           meaning: "Gừng",
           example: "Ginger tea is good for cold.",
           illustration: "🫚",
@@ -573,6 +610,7 @@ export const EATING_TOPIC = {
         {
           word: "Celery",
           phonetic: "/ˈsɛləri/",
+          pos: "noun",
           meaning: "Cần tây",
           example: "Celery is low in calories.",
           illustration: "🥬",
@@ -587,6 +625,7 @@ export const EATING_TOPIC = {
         {
           word: "Eggplant",
           phonetic: "/ˈɛɡplænt/",
+          pos: "noun",
           meaning: "Cà tím",
           example: "Grilled eggplant is tasty.",
           illustration: "🍆",
@@ -601,6 +640,7 @@ export const EATING_TOPIC = {
         {
           word: "Sweet potato",
           phonetic: "/swiːt pəˈteɪtoʊ/",
+          pos: "noun",
           meaning: "Khoai lang",
           example: "Sweet potato fries are healthy.",
           illustration: "🍠",
@@ -623,6 +663,7 @@ export const EATING_TOPIC = {
         {
           word: "Beef",
           phonetic: "/biːf/",
+          pos: "noun",
           meaning: "Thịt bò",
           example: "Beef steak is expensive.",
           illustration: "🥩",
@@ -637,6 +678,7 @@ export const EATING_TOPIC = {
         {
           word: "Pork",
           phonetic: "/pɔːrk/",
+          pos: "noun",
           meaning: "Thịt heo",
           example: "Pork is the most common meat in Vietnam.",
           illustration: "🐖",
@@ -651,6 +693,7 @@ export const EATING_TOPIC = {
         {
           word: "Chicken",
           phonetic: "/ˈtʃɪkɪn/",
+          pos: "noun",
           meaning: "Thịt gà",
           example: "Fried chicken is my favorite.",
           illustration: "🍗",
@@ -667,6 +710,7 @@ export const EATING_TOPIC = {
         {
           word: "Duck",
           phonetic: "/dʌk/",
+          pos: "noun",
           meaning: "Thịt vịt",
           example: "Roast duck is delicious.",
           illustration: "🦆",
@@ -681,6 +725,7 @@ export const EATING_TOPIC = {
         {
           word: "Lamb",
           phonetic: "/læm/",
+          pos: "noun",
           meaning: "Thịt cừu",
           example: "Lamb chops are popular in Europe.",
           illustration: "🐑",
@@ -696,6 +741,7 @@ export const EATING_TOPIC = {
         {
           word: "Fish",
           phonetic: "/fɪʃ/",
+          pos: "noun",
           meaning: "Cá",
           example: "Fish is rich in omega-3.",
           illustration: "🐟",
@@ -710,6 +756,7 @@ export const EATING_TOPIC = {
         {
           word: "Shrimp",
           phonetic: "/ʃrɪmp/",
+          pos: "noun",
           meaning: "Tôm",
           example: "Shrimp tempura is crispy.",
           illustration: "🦐",
@@ -724,6 +771,7 @@ export const EATING_TOPIC = {
         {
           word: "Crab",
           phonetic: "/kræb/",
+          pos: "noun",
           meaning: "Cua",
           example: "Crab soup is my mother's specialty.",
           illustration: "🦀",
@@ -739,6 +787,7 @@ export const EATING_TOPIC = {
         {
           word: "Squid",
           phonetic: "/skwɪd/",
+          pos: "noun",
           meaning: "Mực",
           example: "Grilled squid is a popular snack.",
           illustration: "🦑",
@@ -753,6 +802,7 @@ export const EATING_TOPIC = {
         {
           word: "Oyster",
           phonetic: "/ˈɔɪstər/",
+          pos: "noun",
           meaning: "Hàu",
           example: "Fresh oysters are a delicacy.",
           illustration: "🦪",
@@ -767,6 +817,7 @@ export const EATING_TOPIC = {
         {
           word: "Clam",
           phonetic: "/klæm/",
+          pos: "noun",
           meaning: "Nghêu",
           example: "Clam chowder is a famous soup.",
           illustration: "🐚",
@@ -781,6 +832,7 @@ export const EATING_TOPIC = {
         {
           word: "Lobster",
           phonetic: "/ˈlɒbstər/",
+          pos: "noun",
           meaning: "Tôm hùm",
           example: "Lobster is very expensive.",
           illustration: "🦞",
@@ -796,6 +848,7 @@ export const EATING_TOPIC = {
         {
           word: "Salmon",
           phonetic: "/ˈsæmən/",
+          pos: "noun",
           meaning: "Cá hồi",
           example: "Salmon sashimi is fresh and tasty.",
           illustration: "🐟",
@@ -811,6 +864,7 @@ export const EATING_TOPIC = {
         {
           word: "Tuna",
           phonetic: "/ˈtuːnə/",
+          pos: "noun",
           meaning: "Cá ngừ",
           example: "Tuna sandwich is a quick meal.",
           illustration: "🐟",
@@ -825,6 +879,7 @@ export const EATING_TOPIC = {
         {
           word: "Sausage",
           phonetic: "/ˈsɒsɪdʒ/",
+          pos: "noun",
           meaning: "Xúc xích",
           example: "Sausages are grilled for barbecue.",
           illustration: "🌭",
@@ -839,6 +894,7 @@ export const EATING_TOPIC = {
         {
           word: "Bacon",
           phonetic: "/ˈbeɪkən/",
+          pos: "noun",
           meaning: "Thịt xông khói",
           example: "Bacon and eggs is a classic breakfast.",
           illustration: "🥓",
@@ -853,6 +909,7 @@ export const EATING_TOPIC = {
         {
           word: "Ham",
           phonetic: "/hæm/",
+          pos: "noun",
           meaning: "Giăm bông",
           example: "Ham sandwich is easy to make.",
           illustration: "🍖",
@@ -867,6 +924,7 @@ export const EATING_TOPIC = {
         {
           word: "Steak",
           phonetic: "/steɪk/",
+          pos: "noun",
           meaning: "Bít tết",
           example: "I like my steak medium rare.",
           illustration: "🥩",
@@ -882,6 +940,7 @@ export const EATING_TOPIC = {
         {
           word: "Wing",
           phonetic: "/wɪŋ/",
+          pos: "noun",
           meaning: "Cánh (gà)",
           example: "Buffalo wings are spicy and delicious.",
           illustration: "🍗",
@@ -896,6 +955,7 @@ export const EATING_TOPIC = {
         {
           word: "Rib",
           phonetic: "/rɪb/",
+          pos: "noun",
           meaning: "Sườn",
           example: "BBQ ribs are smoky and tender.",
           illustration: "🍖",
@@ -918,6 +978,7 @@ export const EATING_TOPIC = {
         {
           word: "Cook",
           phonetic: "/kʊk/",
+          pos: "verb",
           meaning: "Nấu ăn",
           example: "My mother cooks dinner every day.",
           illustration: "👨‍🍳",
@@ -933,6 +994,7 @@ export const EATING_TOPIC = {
         {
           word: "Boil",
           phonetic: "/bɔɪl/",
+          pos: "verb",
           meaning: "Luộc / Đun sôi",
           example: "Boil the water before making tea.",
           illustration: "♨️",
@@ -948,6 +1010,7 @@ export const EATING_TOPIC = {
         {
           word: "Fry",
           phonetic: "/fraɪ/",
+          pos: "verb",
           meaning: "Chiên / Rán",
           example: "Fry the eggs in butter.",
           illustration: "🍳",
@@ -963,6 +1026,7 @@ export const EATING_TOPIC = {
         {
           word: "Grill",
           phonetic: "/ɡrɪl/",
+          pos: "verb",
           meaning: "Nướng",
           example: "Let's grill some burgers tonight.",
           illustration: "🔥",
@@ -978,6 +1042,7 @@ export const EATING_TOPIC = {
         {
           word: "Bake",
           phonetic: "/beɪk/",
+          pos: "verb",
           meaning: "Nướng (lò)",
           example: "She bakes cookies every weekend.",
           illustration: "🍪",
@@ -993,6 +1058,7 @@ export const EATING_TOPIC = {
         {
           word: "Steam",
           phonetic: "/stiːm/",
+          pos: "verb",
           meaning: "Hấp",
           example: "Steamed fish is healthy and tasty.",
           illustration: "♨️",
@@ -1007,6 +1073,7 @@ export const EATING_TOPIC = {
         {
           word: "Roast",
           phonetic: "/roʊst/",
+          pos: "verb",
           meaning: "Quay",
           example: "Roast chicken smells amazing.",
           illustration: "🍗",
@@ -1021,6 +1088,7 @@ export const EATING_TOPIC = {
         {
           word: "Stir",
           phonetic: "/stɜːr/",
+          pos: "verb",
           meaning: "Khuấy / Xào",
           example: "Stir the soup slowly.",
           illustration: "🥄",
@@ -1035,6 +1103,7 @@ export const EATING_TOPIC = {
         {
           word: "Chop",
           phonetic: "/tʃɒp/",
+          pos: "verb",
           meaning: "Chặt / Thái",
           example: "Chop the vegetables into small pieces.",
           illustration: "🔪",
@@ -1049,6 +1118,7 @@ export const EATING_TOPIC = {
         {
           word: "Slice",
           phonetic: "/slaɪs/",
+          pos: "verb",
           meaning: "Cắt lát",
           example: "Slice the bread thinly.",
           illustration: "🔪",
@@ -1063,6 +1133,7 @@ export const EATING_TOPIC = {
         {
           word: "Peel",
           phonetic: "/piːl/",
+          pos: "verb",
           meaning: "Gọt vỏ",
           example: "Peel the potatoes before cooking.",
           illustration: "🥔",
@@ -1077,6 +1148,7 @@ export const EATING_TOPIC = {
         {
           word: "Mix",
           phonetic: "/mɪks/",
+          pos: "verb",
           meaning: "Trộn",
           example: "Mix the flour and sugar together.",
           illustration: "🥣",
@@ -1091,6 +1163,7 @@ export const EATING_TOPIC = {
         {
           word: "Salt",
           phonetic: "/sɔːlt/",
+          pos: "noun",
           meaning: "Muối",
           example: "Add a pinch of salt.",
           illustration: "🧂",
@@ -1106,6 +1179,7 @@ export const EATING_TOPIC = {
         {
           word: "Sugar",
           phonetic: "/ˈʃʊɡər/",
+          pos: "noun",
           meaning: "Đường",
           example: "Too much sugar is bad for health.",
           illustration: "🍬",
@@ -1121,6 +1195,7 @@ export const EATING_TOPIC = {
         {
           word: "Soy sauce",
           phonetic: "/sɔɪ sɔːs/",
+          pos: "noun",
           meaning: "Nước tương",
           example: "Add soy sauce for more flavor.",
           illustration: "🥫",
@@ -1135,6 +1210,7 @@ export const EATING_TOPIC = {
         {
           word: "Fish sauce",
           phonetic: "/fɪʃ sɔːs/",
+          pos: "noun",
           meaning: "Nước mắm",
           example: "Fish sauce is essential in Vietnamese cooking.",
           illustration: "🫙",
@@ -1149,6 +1225,7 @@ export const EATING_TOPIC = {
         {
           word: "Vinegar",
           phonetic: "/ˈvɪnɪɡər/",
+          pos: "noun",
           meaning: "Giấm",
           example: "Add vinegar to the salad dressing.",
           illustration: "🫙",
@@ -1163,6 +1240,7 @@ export const EATING_TOPIC = {
         {
           word: "Oil",
           phonetic: "/ɔɪl/",
+          pos: "noun",
           meaning: "Dầu ăn",
           example: "Heat the oil in a pan.",
           illustration: "🫗",
@@ -1177,6 +1255,7 @@ export const EATING_TOPIC = {
         {
           word: "Spicy",
           phonetic: "/ˈspaɪsi/",
+          pos: "adjective",
           meaning: "Cay",
           example: "This curry is very spicy.",
           illustration: "🌶️",
@@ -1192,6 +1271,7 @@ export const EATING_TOPIC = {
         {
           word: "Recipe",
           phonetic: "/ˈrɛsɪpi/",
+          pos: "noun",
           meaning: "Công thức nấu ăn",
           example: "I found a great recipe online.",
           illustration: "📋",
@@ -1215,6 +1295,7 @@ export const EATING_TOPIC = {
         {
           word: "Breakfast",
           phonetic: "/ˈbrɛkfəst/",
+          pos: "noun",
           meaning: "Bữa sáng",
           example: "Breakfast is the most important meal.",
           illustration: "🥞",
@@ -1231,6 +1312,7 @@ export const EATING_TOPIC = {
         {
           word: "Lunch",
           phonetic: "/lʌntʃ/",
+          pos: "noun",
           meaning: "Bữa trưa",
           example: "We have lunch at noon.",
           illustration: "🍱",
@@ -1245,6 +1327,7 @@ export const EATING_TOPIC = {
         {
           word: "Dinner",
           phonetic: "/ˈdɪnər/",
+          pos: "noun",
           meaning: "Bữa tối",
           example: "The family has dinner together.",
           illustration: "🍽️",
@@ -1259,6 +1342,7 @@ export const EATING_TOPIC = {
         {
           word: "Snack",
           phonetic: "/snæk/",
+          pos: "noun",
           meaning: "Bữa phụ / Đồ ăn vặt",
           example: "I need a quick snack.",
           illustration: "🍿",
@@ -1273,6 +1357,7 @@ export const EATING_TOPIC = {
         {
           word: "Rice",
           phonetic: "/raɪs/",
+          pos: "noun",
           meaning: "Cơm / Gạo",
           example: "Vietnamese people eat rice every day.",
           illustration: "🍚",
@@ -1289,6 +1374,7 @@ export const EATING_TOPIC = {
         {
           word: "Noodle",
           phonetic: "/ˈnuːdəl/",
+          pos: "noun",
           meaning: "Mì / Bún / Phở",
           example: "Pho is a famous Vietnamese noodle soup.",
           illustration: "🍜",
@@ -1303,6 +1389,7 @@ export const EATING_TOPIC = {
         {
           word: "Bread",
           phonetic: "/brɛd/",
+          pos: "noun",
           meaning: "Bánh mì",
           example: "I bought fresh bread from the bakery.",
           illustration: "🍞",
@@ -1319,6 +1406,7 @@ export const EATING_TOPIC = {
         {
           word: "Soup",
           phonetic: "/suːp/",
+          pos: "noun",
           meaning: "Canh / Súp",
           example: "Hot soup warms you up in winter.",
           illustration: "🍲",
@@ -1333,6 +1421,7 @@ export const EATING_TOPIC = {
         {
           word: "Salad",
           phonetic: "/ˈsæləd/",
+          pos: "noun",
           meaning: "Rau trộn",
           example: "I ordered a Caesar salad.",
           illustration: "🥗",
@@ -1347,6 +1436,7 @@ export const EATING_TOPIC = {
         {
           word: "Sandwich",
           phonetic: "/ˈsænwɪtʃ/",
+          pos: "noun",
           meaning: "Bánh mì kẹp",
           example: "I made a ham sandwich for lunch.",
           illustration: "🥪",
@@ -1363,6 +1453,7 @@ export const EATING_TOPIC = {
         {
           word: "Pizza",
           phonetic: "/ˈpiːtsə/",
+          pos: "noun",
           meaning: "Bánh pizza",
           example: "Let's order pizza tonight.",
           illustration: "🍕",
@@ -1378,6 +1469,7 @@ export const EATING_TOPIC = {
         {
           word: "Burger",
           phonetic: "/ˈbɜːrɡər/",
+          pos: "noun",
           meaning: "Bánh hamburger",
           example: "I had a cheeseburger for lunch.",
           illustration: "🍔",
@@ -1393,6 +1485,7 @@ export const EATING_TOPIC = {
         {
           word: "Egg",
           phonetic: "/ɛɡ/",
+          pos: "noun",
           meaning: "Trứng",
           example: "I eat eggs for breakfast.",
           illustration: "🥚",
@@ -1409,6 +1502,7 @@ export const EATING_TOPIC = {
         {
           word: "Cheese",
           phonetic: "/tʃiːz/",
+          pos: "noun",
           meaning: "Phô mai",
           example: "Add cheese to the pasta.",
           illustration: "🧀",
@@ -1423,6 +1517,7 @@ export const EATING_TOPIC = {
         {
           word: "Butter",
           phonetic: "/ˈbʌtər/",
+          pos: "noun",
           meaning: "Bơ",
           example: "Spread butter on the toast.",
           illustration: "🧈",
@@ -1437,6 +1532,7 @@ export const EATING_TOPIC = {
         {
           word: "Cake",
           phonetic: "/keɪk/",
+          pos: "noun",
           meaning: "Bánh ngọt",
           example: "She made a birthday cake.",
           illustration: "🎂",
@@ -1451,6 +1547,7 @@ export const EATING_TOPIC = {
         {
           word: "Dessert",
           phonetic: "/dɪˈzɜːrt/",
+          pos: "noun",
           meaning: "Tráng miệng",
           example: "What would you like for dessert?",
           illustration: "🍰",
@@ -1467,6 +1564,7 @@ export const EATING_TOPIC = {
         {
           word: "Porridge",
           phonetic: "/ˈpɒrɪdʒ/",
+          pos: "noun",
           meaning: "Cháo",
           example: "Chicken porridge is comfort food.",
           illustration: "🥣",
@@ -1481,6 +1579,7 @@ export const EATING_TOPIC = {
         {
           word: "Appetizer",
           phonetic: "/ˈæpɪtaɪzər/",
+          pos: "noun",
           meaning: "Món khai vị",
           example: "Spring rolls are a great appetizer.",
           illustration: "🥟",
@@ -1495,6 +1594,7 @@ export const EATING_TOPIC = {
         {
           word: "Delicious",
           phonetic: "/dɪˈlɪʃəs/",
+          pos: "adjective",
           meaning: "Ngon",
           example: "This food is delicious!",
           illustration: "😋",
@@ -1519,6 +1619,7 @@ export const EATING_TOPIC = {
         {
           word: "Sweet",
           phonetic: "/swiːt/",
+          pos: "adjective",
           meaning: "Ngọt",
           example: "The cake is very sweet.",
           illustration: "🍬",
@@ -1534,6 +1635,7 @@ export const EATING_TOPIC = {
         {
           word: "Sour",
           phonetic: "/ˈsaʊər/",
+          pos: "adjective",
           meaning: "Chua",
           example: "Lemons are sour.",
           illustration: "🍋",
@@ -1549,6 +1651,7 @@ export const EATING_TOPIC = {
         {
           word: "Salty",
           phonetic: "/ˈsɔːlti/",
+          pos: "adjective",
           meaning: "Mặn",
           example: "This soup is too salty.",
           illustration: "🧂",
@@ -1564,6 +1667,7 @@ export const EATING_TOPIC = {
         {
           word: "Bitter",
           phonetic: "/ˈbɪtər/",
+          pos: "adjective",
           meaning: "Đắng",
           example: "Coffee without sugar is bitter.",
           illustration: "☕",
@@ -1578,6 +1682,7 @@ export const EATING_TOPIC = {
         {
           word: "Hot",
           phonetic: "/hɒt/",
+          pos: "adjective",
           meaning: "Nóng / Cay",
           example: "The chili pepper is very hot.",
           illustration: "🔥",
@@ -1592,6 +1697,7 @@ export const EATING_TOPIC = {
         {
           word: "Mild",
           phonetic: "/maɪld/",
+          pos: "adjective",
           meaning: "Nhẹ / Dịu",
           example: "This curry has a mild flavor.",
           illustration: "🍛",
@@ -1606,6 +1712,7 @@ export const EATING_TOPIC = {
         {
           word: "Fresh",
           phonetic: "/frɛʃ/",
+          pos: "adjective",
           meaning: "Tươi",
           example: "The vegetables are very fresh.",
           illustration: "🥬",
@@ -1621,6 +1728,7 @@ export const EATING_TOPIC = {
         {
           word: "Ripe",
           phonetic: "/raɪp/",
+          pos: "adjective",
           meaning: "Chín",
           example: "The banana is ripe and yellow.",
           illustration: "🍌",
@@ -1635,6 +1743,7 @@ export const EATING_TOPIC = {
         {
           word: "Raw",
           phonetic: "/rɔː/",
+          pos: "adjective",
           meaning: "Sống / Chưa chín",
           example: "Sashimi is raw fish.",
           illustration: "🐟",
@@ -1650,6 +1759,7 @@ export const EATING_TOPIC = {
         {
           word: "Crispy",
           phonetic: "/ˈkrɪspi/",
+          pos: "adjective",
           meaning: "Giòn",
           example: "The fried chicken is crispy.",
           illustration: "🍗",
@@ -1665,6 +1775,7 @@ export const EATING_TOPIC = {
         {
           word: "Soft",
           phonetic: "/sɒft/",
+          pos: "adjective",
           meaning: "Mềm",
           example: "The bread is soft and warm.",
           illustration: "🍞",
@@ -1680,6 +1791,7 @@ export const EATING_TOPIC = {
         {
           word: "Chewy",
           phonetic: "/ˈtʃuːi/",
+          pos: "adjective",
           meaning: "Dai",
           example: "The steak is a bit chewy.",
           illustration: "🥩",
@@ -1694,6 +1806,7 @@ export const EATING_TOPIC = {
         {
           word: "Creamy",
           phonetic: "/ˈkriːmi/",
+          pos: "adjective",
           meaning: "Béo ngậy",
           example: "The ice cream is smooth and creamy.",
           illustration: "🍦",
@@ -1708,6 +1821,7 @@ export const EATING_TOPIC = {
         {
           word: "Crunchy",
           phonetic: "/ˈkrʌntʃi/",
+          pos: "adjective",
           meaning: "Giòn rụm",
           example: "The chips are crunchy.",
           illustration: "🥨",
@@ -1722,6 +1836,7 @@ export const EATING_TOPIC = {
         {
           word: "Tasty",
           phonetic: "/ˈteɪsti/",
+          pos: "adjective",
           meaning: "Ngon miệng",
           example: "The meal was very tasty.",
           illustration: "😋",
@@ -1736,6 +1851,7 @@ export const EATING_TOPIC = {
         {
           word: "Bland",
           phonetic: "/blænd/",
+          pos: "adjective",
           meaning: "Nhạt",
           example: "The food is too bland, add more salt.",
           illustration: "😶",
@@ -1750,6 +1866,7 @@ export const EATING_TOPIC = {
         {
           word: "Greasy",
           phonetic: "/ˈɡriːsi/",
+          pos: "adjective",
           meaning: "Nhiều dầu mỡ",
           example: "Fast food is often greasy.",
           illustration: "🍟",
@@ -1764,6 +1881,7 @@ export const EATING_TOPIC = {
         {
           word: "Savory",
           phonetic: "/ˈseɪvəri/",
+          pos: "adjective",
           meaning: "Mặn mà / Thơm ngon",
           example: "I prefer savory food over sweet.",
           illustration: "🍖",
@@ -1778,6 +1896,7 @@ export const EATING_TOPIC = {
         {
           word: "Stale",
           phonetic: "/steɪl/",
+          pos: "adjective",
           meaning: "Ôi / Cũ",
           example: "The bread has gone stale.",
           illustration: "🍞",
@@ -1792,6 +1911,7 @@ export const EATING_TOPIC = {
         {
           word: "Yummy",
           phonetic: "/ˈjʌmi/",
+          pos: "adjective",
           meaning: "Ngon (thân mật)",
           example: "This cake is so yummy!",
           illustration: "🤤",
@@ -1814,6 +1934,7 @@ export const EATING_TOPIC = {
         {
           word: "Meal",
           phonetic: "/miːl/",
+          pos: "noun",
           meaning: "Bữa ăn",
           example: "A healthy meal.",
           illustration: "🍲"
@@ -1827,6 +1948,7 @@ export const EATING_TOPIC = {
         {
           word: "Plate",
           phonetic: "/pleɪt/",
+          pos: "noun",
           meaning: "Đĩa",
           example: "A clean plate.",
           illustration: "🍽️"
@@ -1840,6 +1962,7 @@ export const EATING_TOPIC = {
         {
           word: "Bowl",
           phonetic: "/boʊl/",
+          pos: "noun",
           meaning: "Bát / tô",
           example: "A bowl of rice.",
           illustration: "🥣"
@@ -1853,6 +1976,7 @@ export const EATING_TOPIC = {
         {
           word: "Spoon",
           phonetic: "/spuːn/",
+          pos: "noun",
           meaning: "Thìa",
           example: "Use a spoon.",
           illustration: "🥄"
@@ -1866,6 +1990,7 @@ export const EATING_TOPIC = {
         {
           word: "Fork",
           phonetic: "/fɔːrk/",
+          pos: "noun",
           meaning: "Nĩa / dĩa",
           example: "Eat with a fork.",
           illustration: "🍴"
@@ -1879,6 +2004,7 @@ export const EATING_TOPIC = {
         {
           word: "Knife",
           phonetic: "/naɪf/",
+          pos: "noun",
           meaning: "Dao",
           example: "Cut with a knife.",
           illustration: "🔪"
@@ -1892,6 +2018,7 @@ export const EATING_TOPIC = {
         {
           word: "Chopsticks",
           phonetic: "/ˈtʃɒpstɪks/",
+          pos: "noun",
           meaning: "Đũa",
           example: "Asians use chopsticks.",
           illustration: "🥢"
@@ -1905,6 +2032,7 @@ export const EATING_TOPIC = {
         {
           word: "Napkin",
           phonetic: "/ˈnæpkɪn/",
+          pos: "noun",
           meaning: "Khăn ăn",
           example: "Pass me a napkin.",
           illustration: "🧻"
@@ -1918,6 +2046,7 @@ export const EATING_TOPIC = {
         {
           word: "Appetite",
           phonetic: "/ˈæpɪtaɪt/",
+          pos: "noun",
           meaning: "Cảm giác thèm ăn",
           example: "Good appetite!",
           illustration: "😋"
@@ -1931,6 +2060,7 @@ export const EATING_TOPIC = {
         {
           word: "Hungry",
           phonetic: "/ˈhʌŋɡri/",
+          pos: "adjective",
           meaning: "Đói",
           example: "I'm hungry.",
           illustration: "🍔"
@@ -1944,6 +2074,7 @@ export const EATING_TOPIC = {
         {
           word: "Thirsty",
           phonetic: "/ˈθɜːrsti/",
+          pos: "adjective",
           meaning: "Khát",
           example: "I'm thirsty.",
           illustration: "💧"
@@ -1957,6 +2088,7 @@ export const EATING_TOPIC = {
         {
           word: "Full",
           phonetic: "/fʊl/",
+          pos: "adjective",
           meaning: "No",
           example: "I'm full.",
           illustration: "😌"
@@ -1970,6 +2102,7 @@ export const EATING_TOPIC = {
         {
           word: "Taste",
           phonetic: "/teɪst/",
+          pos: "verb",
           meaning: "Nếm / vị",
           example: "Taste this soup.",
           illustration: "👅"
@@ -1983,6 +2116,7 @@ export const EATING_TOPIC = {
         {
           word: "Flavor",
           phonetic: "/ˈfleɪvər/",
+          pos: "noun",
           meaning: "Hương vị",
           example: "A rich flavor.",
           illustration: "🍫"
@@ -1996,6 +2130,7 @@ export const EATING_TOPIC = {
         {
           word: "Smell",
           phonetic: "/smɛl/",
+          pos: "noun",
           meaning: "Mùi",
           example: "A nice smell.",
           illustration: "👃"
@@ -2009,6 +2144,7 @@ export const EATING_TOPIC = {
         {
           word: "Chew",
           phonetic: "/tʃuː/",
+          pos: "verb",
           meaning: "Nhai",
           example: "Chew slowly.",
           illustration: "😬"
@@ -2022,6 +2158,7 @@ export const EATING_TOPIC = {
         {
           word: "Swallow",
           phonetic: "/ˈswɑːloʊ/",
+          pos: "verb",
           meaning: "Nuốt",
           example: "Swallow the pill.",
           illustration: "😮"
@@ -2035,6 +2172,7 @@ export const EATING_TOPIC = {
         {
           word: "Sauce",
           phonetic: "/sɔːs/",
+          pos: "noun",
           meaning: "Nước sốt",
           example: "Tomato sauce.",
           illustration: "🍅"
@@ -2048,6 +2186,7 @@ export const EATING_TOPIC = {
         {
           word: "Menu",
           phonetic: "/ˈmɛnjuː/",
+          pos: "noun",
           meaning: "Thực đơn",
           example: "Check the menu.",
           illustration: "📋"
@@ -2061,6 +2200,7 @@ export const EATING_TOPIC = {
         {
           word: "Serve",
           phonetic: "/sɜːrv/",
+          pos: "verb",
           meaning: "Phục vụ",
           example: "Serve dinner at 7.",
           illustration: "🍽️"
@@ -2074,6 +2214,7 @@ export const EATING_TOPIC = {
         {
           word: "Order",
           phonetic: "/ˈɔːrdər/",
+          pos: "verb",
           meaning: "Đặt món",
           example: "Order two pizzas.",
           illustration: "📋"
@@ -2087,6 +2228,7 @@ export const EATING_TOPIC = {
         {
           word: "Bill",
           phonetic: "/bɪl/",
+          pos: "noun",
           meaning: "Hóa đơn",
           example: "Pay the bill.",
           illustration: "🧾"
@@ -2100,6 +2242,7 @@ export const EATING_TOPIC = {
         {
           word: "Tip",
           phonetic: "/tɪp/",
+          pos: "noun",
           meaning: "Tiền boa",
           example: "Leave a tip.",
           illustration: "💵"
@@ -2113,6 +2256,7 @@ export const EATING_TOPIC = {
         {
           word: "Waiter",
           phonetic: "/ˈweɪtər/",
+          pos: "noun",
           meaning: "Bồi bàn",
           example: "Call the waiter.",
           illustration: "🧑"
@@ -2126,6 +2270,7 @@ export const EATING_TOPIC = {
         {
           word: "Waitress",
           phonetic: "/ˈweɪtrəs/",
+          pos: "noun",
           meaning: "Nữ bồi bàn",
           example: "Friendly waitress.",
           illustration: "👩"
@@ -2139,6 +2284,7 @@ export const EATING_TOPIC = {
         {
           word: "Chef",
           phonetic: "/ʃɛf/",
+          pos: "noun",
           meaning: "Đầu bếp",
           example: "Famous chef.",
           illustration: "👨‍🍳"
@@ -2152,6 +2298,7 @@ export const EATING_TOPIC = {
         {
           word: "Cuisine",
           phonetic: "/kwɪˈziːn/",
+          pos: "noun",
           meaning: "Ẩm thực",
           example: "Italian cuisine.",
           illustration: "🍝"
@@ -2165,6 +2312,7 @@ export const EATING_TOPIC = {
         {
           word: "Vegetarian",
           phonetic: "/ˌvɛdʒəˈtɛriən/",
+          pos: "adjective",
           meaning: "Ăn chay",
           example: "Vegetarian menu.",
           illustration: "🥗"
@@ -2178,6 +2326,7 @@ export const EATING_TOPIC = {
         {
           word: "Vegan",
           phonetic: "/ˈviːɡən/",
+          pos: "adjective",
           meaning: "Thuần chay",
           example: "Vegan option.",
           illustration: "🥬"
@@ -2191,6 +2340,7 @@ export const EATING_TOPIC = {
         {
           word: "Organic",
           phonetic: "/ɔːrˈɡænɪk/",
+          pos: "adjective",
           meaning: "Hữu cơ",
           example: "Organic food.",
           illustration: "🥗"
@@ -2204,6 +2354,7 @@ export const EATING_TOPIC = {
         {
           word: "Frozen",
           phonetic: "/ˈfroʊzən/",
+          pos: "adjective",
           meaning: "Đông lạnh",
           example: "Frozen pizza.",
           illustration: "🧊"
@@ -2217,6 +2368,7 @@ export const EATING_TOPIC = {
         {
           word: "Cooked",
           phonetic: "/kʊkt/",
+          pos: "adjective",
           meaning: "Đã nấu",
           example: "Cooked meal.",
           illustration: "🍲"
@@ -2230,6 +2382,7 @@ export const EATING_TOPIC = {
         {
           word: "Leftover",
           phonetic: "/ˈlɛftoʊvər/",
+          pos: "noun",
           meaning: "Đồ ăn thừa",
           example: "Heat leftovers.",
           illustration: "🍱"
@@ -2243,6 +2396,7 @@ export const EATING_TOPIC = {
         {
           word: "Juicy",
           phonetic: "/ˈdʒuːsi/",
+          pos: "adjective",
           meaning: "Mọng nước",
           example: "Juicy steak.",
           illustration: "🥩"

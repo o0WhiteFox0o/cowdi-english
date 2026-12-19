@@ -9,18 +9,18 @@ export const ADV_C1_CRITICAL_THINKING_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Premise", phonetic: "/ˈpremɪs/", meaning: "Tiền đề", example: "The argument rests on a flawed premise.", illustration: "📐" },
-    { word: "Inference", phonetic: "/ˈɪnfərəns/", meaning: "Suy luận", example: "Draw an inference from the data.", illustration: "🔍" },
-    { word: "Bias", phonetic: "/ˈbaɪəs/", meaning: "Định kiến", example: "Researchers must avoid confirmation bias.", illustration: "⚖️" },
-    { word: "Fallacy", phonetic: "/ˈfæləsi/", meaning: "Lỗi ngụy biện", example: "That is a classic ad hominem fallacy.", illustration: "❌" },
-    { word: "Assumption", phonetic: "/əˈsʌmpʃən/", meaning: "Giả định", example: "Question the underlying assumption.", illustration: "❓" },
-    { word: "Counterargument", phonetic: "/ˈkaʊntərˌɑːɡjumənt/", meaning: "Phản biện", example: "Anticipate counterarguments in your essay.", illustration: "↔️" },
-    { word: "Coherent", phonetic: "/kəʊˈhɪərənt/", meaning: "Mạch lạc", example: "Present a coherent argument.", illustration: "🧩" },
-    { word: "Refutation", phonetic: "/ˌrefjuˈteɪʃən/", meaning: "Sự bác bỏ", example: "Her refutation was decisive.", illustration: "🛑" },
-    { word: "Subjective", phonetic: "/səbˈdʒektɪv/", meaning: "Chủ quan", example: "Aesthetic judgment is subjective.", illustration: "🪞" },
-    { word: "Objective", phonetic: "/əbˈdʒektɪv/", meaning: "Khách quan", example: "Strive for objective evaluation.", illustration: "🔭" },
-    { word: "Cogent", phonetic: "/ˈkəʊdʒənt/", meaning: "Thuyết phục, chặt chẽ", example: "She made a cogent case for reform.", illustration: "💎" },
-    { word: "Spurious", phonetic: "/ˈspjʊəriəs/", meaning: "Giả tạo, không có cơ sở", example: "The correlation turned out to be spurious.", illustration: "🚫" }
+    { word: "Premise", phonetic: "/ˈpremɪs/", pos: "noun", meaning: "Tiền đề", example: "The argument rests on a flawed premise.", illustration: "📐" },
+    { word: "Inference", phonetic: "/ˈɪnfərəns/", pos: "noun", meaning: "Suy luận", example: "Draw an inference from the data.", illustration: "🔍" },
+    { word: "Bias", phonetic: "/ˈbaɪəs/", pos: "noun", meaning: "Định kiến", example: "Researchers must avoid confirmation bias.", illustration: "⚖️" },
+    { word: "Fallacy", phonetic: "/ˈfæləsi/", pos: "noun", meaning: "Lỗi ngụy biện", example: "That is a classic ad hominem fallacy.", illustration: "❌" },
+    { word: "Assumption", phonetic: "/əˈsʌmpʃən/", pos: "noun", meaning: "Giả định", example: "Question the underlying assumption.", illustration: "❓" },
+    { word: "Counterargument", phonetic: "/ˈkaʊntərˌɑːɡjumənt/", pos: "noun", meaning: "Phản biện", example: "Anticipate counterarguments in your essay.", illustration: "↔️" },
+    { word: "Coherent", phonetic: "/kəʊˈhɪərənt/", pos: "adjective", meaning: "Mạch lạc", example: "Present a coherent argument.", illustration: "🧩" },
+    { word: "Refutation", phonetic: "/ˌrefjuˈteɪʃən/", pos: "noun", meaning: "Sự bác bỏ", example: "Her refutation was decisive.", illustration: "🛑" },
+    { word: "Subjective", phonetic: "/səbˈdʒektɪv/", pos: "adjective", meaning: "Chủ quan", example: "Aesthetic judgment is subjective.", illustration: "🪞" },
+    { word: "Objective", phonetic: "/əbˈdʒektɪv/", pos: "adjective", meaning: "Khách quan", example: "Strive for objective evaluation.", illustration: "🔭" },
+    { word: "Cogent", phonetic: "/ˈkəʊdʒənt/", pos: "adjective", meaning: "Thuyết phục, chặt chẽ", example: "She made a cogent case for reform.", illustration: "💎" },
+    { word: "Spurious", phonetic: "/ˈspjʊəriəs/", pos: "adjective", meaning: "Giả tạo, không có cơ sở", example: "The correlation turned out to be spurious.", illustration: "🚫" }
   ],
   grammar: [
     {

@@ -9,16 +9,16 @@ export const IELTS_VOCAB_HISTORY_LESSON = {
   icon: "📜",
   examTag: "ielts",
   vocabulary: [
-    { word: "Civilization", phonetic: "/ˌsɪvəlaɪˈzeɪʃən/", meaning: "Nền văn minh", example: "Ancient civilizations built impressive monuments.", illustration: "🏛️" },
-    { word: "Empire", phonetic: "/ˈempaɪər/", meaning: "Đế chế", example: "The Roman Empire lasted centuries.", illustration: "👑" },
-    { word: "Revolution", phonetic: "/ˌrevəˈluːʃən/", meaning: "Cách mạng", example: "The Industrial Revolution transformed society.", illustration: "⚙️" },
-    { word: "Ancient", phonetic: "/ˈeɪnʃənt/", meaning: "Cổ xưa", example: "Ancient Egypt fascinates historians.", illustration: "🐫" },
-    { word: "Archaeology", phonetic: "/ˌɑːkiˈɒlədʒi/", meaning: "Khảo cổ học", example: "Archaeology uncovers our past.", illustration: "🗿" },
-    { word: "Conquer", phonetic: "/ˈkɒŋkər/", meaning: "Chinh phục", example: "The Mongols conquered vast territories.", illustration: "⚔️" },
-    { word: "Decline", phonetic: "/dɪˈklaɪn/", meaning: "Suy tàn", example: "Empires often decline due to internal conflict.", illustration: "📉" },
-    { word: "Era", phonetic: "/ˈɪərə/", meaning: "Thời đại", example: "We live in the digital era.", illustration: "⏳" },
-    { word: "Heritage", phonetic: "/ˈherɪtɪdʒ/", meaning: "Di sản", example: "Cultural heritage links us to ancestors.", illustration: "🏯" },
-    { word: "Reign", phonetic: "/reɪn/", meaning: "Triều đại", example: "Queen Elizabeth's reign lasted 70 years.", illustration: "👸" }
+    { word: "Civilization", phonetic: "/ˌsɪvəlaɪˈzeɪʃən/", pos: "noun", meaning: "Nền văn minh", example: "Ancient civilizations built impressive monuments.", illustration: "🏛️" },
+    { word: "Empire", phonetic: "/ˈempaɪər/", pos: "noun", meaning: "Đế chế", example: "The Roman Empire lasted centuries.", illustration: "👑" },
+    { word: "Revolution", phonetic: "/ˌrevəˈluːʃən/", pos: "noun", meaning: "Cách mạng", example: "The Industrial Revolution transformed society.", illustration: "⚙️" },
+    { word: "Ancient", phonetic: "/ˈeɪnʃənt/", pos: "adjective", meaning: "Cổ xưa", example: "Ancient Egypt fascinates historians.", illustration: "🐫" },
+    { word: "Archaeology", phonetic: "/ˌɑːkiˈɒlədʒi/", pos: "noun", meaning: "Khảo cổ học", example: "Archaeology uncovers our past.", illustration: "🗿" },
+    { word: "Conquer", phonetic: "/ˈkɒŋkər/", pos: "verb", meaning: "Chinh phục", example: "The Mongols conquered vast territories.", illustration: "⚔️" },
+    { word: "Decline", phonetic: "/dɪˈklaɪn/", pos: "verb", meaning: "Suy tàn", example: "Empires often decline due to internal conflict.", illustration: "📉" },
+    { word: "Era", phonetic: "/ˈɪərə/", pos: "noun", meaning: "Thời đại", example: "We live in the digital era.", illustration: "⏳" },
+    { word: "Heritage", phonetic: "/ˈherɪtɪdʒ/", pos: "noun", meaning: "Di sản", example: "Cultural heritage links us to ancestors.", illustration: "🏯" },
+    { word: "Reign", phonetic: "/reɪn/", pos: "noun", meaning: "Triều đại", example: "Queen Elizabeth's reign lasted 70 years.", illustration: "👸" }
   ],
   grammar: [
     {

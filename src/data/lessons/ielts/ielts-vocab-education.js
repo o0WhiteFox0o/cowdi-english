@@ -12,6 +12,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Curriculum",
       phonetic: "/kəˈrɪkjʊləm/",
+      pos: "noun",
       meaning: "Chương trình giảng dạy",
       example: "The curriculum should include digital skills.",
       illustration: "📘"
@@ -19,6 +20,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Compulsory",
       phonetic: "/kəmˈpʌlsəri/",
+      pos: "adjective",
       meaning: "Bắt buộc",
       example: "Education is compulsory until age 16.",
       illustration: "📌"
@@ -26,6 +28,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Innovation",
       phonetic: "/ˌɪnəˈveɪʃən/",
+      pos: "noun",
       meaning: "Sự đổi mới",
       example: "Innovation drives economic growth.",
       illustration: "💡"
@@ -33,6 +36,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Artificial intelligence",
       phonetic: "/ˌɑːrtɪˈfɪʃəl ɪnˈtelɪdʒəns/",
+      pos: "noun",
       meaning: "Trí tuệ nhân tạo",
       example: "AI is transforming many industries.",
       illustration: "🤖"
@@ -40,6 +44,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Digital literacy",
       phonetic: "/ˈdɪdʒɪtəl ˈlɪtərəsi/",
+      pos: "noun",
       meaning: "Hiểu biết kỹ thuật số",
       example: "Digital literacy is essential in the 21st century.",
       illustration: "📱"
@@ -47,6 +52,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Plagiarism",
       phonetic: "/ˈpleɪdʒərɪzəm/",
+      pos: "noun",
       meaning: "Đạo văn",
       example: "Plagiarism is a serious academic offense.",
       illustration: "🚫"
@@ -54,6 +60,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Critical thinking",
       phonetic: "/ˈkrɪtɪkəl ˈθɪŋkɪŋ/",
+      pos: "noun",
       meaning: "Tư duy phản biện",
       example: "Schools should teach critical thinking skills.",
       illustration: "🧠"
@@ -61,6 +68,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Automation",
       phonetic: "/ˌɔːtəˈmeɪʃən/",
+      pos: "noun",
       meaning: "Tự động hóa",
       example: "Automation may replace manual jobs.",
       illustration: "⚙️"
@@ -68,6 +76,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Distance learning",
       phonetic: "/ˈdɪstəns ˈlɜːrnɪŋ/",
+      pos: "noun",
       meaning: "Học từ xa",
       example: "Distance learning became popular during the pandemic.",
       illustration: "💻"
@@ -75,6 +84,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Cybersecurity",
       phonetic: "/ˌsaɪbərˈsɪkjʊrɪti/",
+      pos: "noun",
       meaning: "An ninh mạng",
       example: "Cybersecurity is a growing concern.",
       illustration: "🔒"
@@ -82,6 +92,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Scholarship",
       phonetic: "/ˈskɒlərʃɪp/",
+      pos: "noun",
       meaning: "Học bổng",
       example: "She won a scholarship to study abroad.",
       illustration: "🎓"
@@ -89,6 +100,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Tutor",
       phonetic: "/ˈtuːtər/",
+      pos: "noun",
       meaning: "Gia sư",
       example: "He hired a tutor for math.",
       illustration: "👨‍🏫"
@@ -96,6 +108,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Vocational",
       phonetic: "/voʊˈkeɪʃənəl/",
+      pos: "adjective",
       meaning: "Dạy nghề",
       example: "Vocational training prepares students for jobs.",
       illustration: "🔧"
@@ -103,6 +116,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Surveillance",
       phonetic: "/sɜːrˈveɪləns/",
+      pos: "noun",
       meaning: "Giám sát",
       example: "CCTV surveillance is common in cities.",
       illustration: "📹"
@@ -110,6 +124,7 @@ export const IELTS_VOCAB_EDUCATION_LESSON = {
     {
       word: "Algorithm",
       phonetic: "/ˈælɡərɪðəm/",
+      pos: "noun",
       meaning: "Thuật toán",
       example: "Social media algorithms affect what we see.",
       illustration: "🔢"

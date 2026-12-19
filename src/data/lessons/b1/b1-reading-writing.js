@@ -12,6 +12,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Notice",
       phonetic: "/ˈnoʊtɪs/",
+      pos: "noun",
       meaning: "Thông báo / Biển báo",
       example: "Did you see the notice on the board?",
       illustration: "📋"
@@ -19,6 +20,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Advertisement",
       phonetic: "/ˌædvərˈtaɪzmənt/",
+      pos: "noun",
       meaning: "Quảng cáo",
       example: "I saw an advertisement for a new phone.",
       illustration: "📺"
@@ -26,6 +28,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Instructions",
       phonetic: "/ɪnˈstrʌkʃənz/",
+      pos: "noun",
       meaning: "Hướng dẫn",
       example: "Follow the instructions carefully.",
       illustration: "📄"
@@ -33,6 +36,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Paragraph",
       phonetic: "/ˈpærəɡræf/",
+      pos: "noun",
       meaning: "Đoạn văn",
       example: "Read the first paragraph and answer.",
       illustration: "📝"
@@ -40,6 +44,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Main idea",
       phonetic: "/meɪn aɪˈdɪə/",
+      pos: "noun",
       meaning: "Ý chính",
       example: "What is the main idea of the text?",
       illustration: "💡"
@@ -47,6 +52,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Summary",
       phonetic: "/ˈsʌməri/",
+      pos: "noun",
       meaning: "Tóm tắt",
       example: "Write a short summary of the story.",
       illustration: "📋"
@@ -54,6 +60,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Enquire",
       phonetic: "/ɪnˈkwaɪər/",
+      pos: "verb",
       meaning: "Hỏi thăm",
       example: "I'd like to enquire about the course.",
       illustration: "❓"
@@ -61,6 +68,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Suitable",
       phonetic: "/ˈsuːtəbl/",
+      pos: "adjective",
       meaning: "Phù hợp",
       example: "This film is suitable for children.",
       illustration: "✅"
@@ -68,6 +76,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Available",
       phonetic: "/əˈveɪləbl/",
+      pos: "adjective",
       meaning: "Có sẵn / Rảnh",
       example: "Are you available on Saturday?",
       illustration: "📅"
@@ -75,6 +84,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Include",
       phonetic: "/ɪnˈkluːd/",
+      pos: "verb",
       meaning: "Bao gồm",
       example: "The price includes breakfast.",
       illustration: "📦"
@@ -82,6 +92,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Reduce",
       phonetic: "/rɪˈdjuːs/",
+      pos: "verb",
       meaning: "Giảm",
       example: "All prices have been reduced by 20%.",
       illustration: "📉"
@@ -89,6 +100,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Familiar",
       phonetic: "/fəˈmɪliər/",
+      pos: "adjective",
       meaning: "Quen thuộc",
       example: "This place looks familiar to me.",
       illustration: "👀"
@@ -96,6 +108,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Mention",
       phonetic: "/ˈmɛnʃən/",
+      pos: "verb",
       meaning: "Đề cập",
       example: "He didn't mention the meeting.",
       illustration: "💬"
@@ -103,6 +116,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Conclude",
       phonetic: "/kənˈkluːd/",
+      pos: "verb",
       meaning: "Kết luận",
       example: "To conclude, exercise is important for health.",
       illustration: "🏁"
@@ -110,6 +124,7 @@ export const B1_READING_WRITING_LESSON = {
     {
       word: "Opinion",
       phonetic: "/əˈpɪnjən/",
+      pos: "noun",
       meaning: "Ý kiến",
       example: "In my opinion, this is a good idea.",
       illustration: "🗣️"

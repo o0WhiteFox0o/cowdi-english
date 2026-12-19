@@ -18,6 +18,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Smartphone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Điện thoại thông minh",
           "example": "",
           "illustration": "📱"
@@ -25,6 +26,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Tablet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy tính bảng",
           "example": "",
           "illustration": "📱"
@@ -32,6 +34,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Smartwatch",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng hồ thông minh",
           "example": "",
           "illustration": "📱"
@@ -39,6 +42,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Earbuds",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tai nghe nhét tai không dây",
           "example": "",
           "illustration": "📱"
@@ -46,6 +50,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Webcam",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Camera gắn máy tính",
           "example": "",
           "illustration": "📱"
@@ -53,6 +58,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Monitor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Màn hình máy tính",
           "example": "",
           "illustration": "📱"
@@ -60,6 +66,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Touchpad",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bàn di chuột cảm ứng",
           "example": "",
           "illustration": "📱"
@@ -67,6 +74,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "USB drive",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ổ nhớ USB",
           "example": "",
           "illustration": "📱"
@@ -74,6 +82,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Power bank",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sạc dự phòng",
           "example": "",
           "illustration": "📱"
@@ -81,6 +90,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Charger",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cục sạc pin",
           "example": "",
           "illustration": "📱"
@@ -88,6 +98,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Adapter",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bộ chuyển đổi nguồn",
           "example": "",
           "illustration": "📱"
@@ -95,6 +106,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Router",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bộ phát Wi-Fi",
           "example": "",
           "illustration": "📱"
@@ -102,6 +114,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Drone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thiết bị bay không người lái",
           "example": "",
           "illustration": "📱"
@@ -109,6 +122,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "VR headset",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kính thực tế ảo",
           "example": "",
           "illustration": "📱"
@@ -116,6 +130,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "E-reader",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy đọc sách điện tử",
           "example": "",
           "illustration": "📱"
@@ -123,6 +138,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Microphone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mic thu âm",
           "example": "",
           "illustration": "📱"
@@ -130,6 +146,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Tripod",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chân máy ảnh",
           "example": "",
           "illustration": "📱"
@@ -137,6 +154,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Computer",
           "phonetic": "/kəmˈpjuːtər/",
+          "pos": "noun",
           "meaning": "Máy tính",
           "example": "I use a computer for school projects.",
           "illustration": "📱",
@@ -145,6 +163,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Phone",
           "phonetic": "/foʊn/",
+          "pos": "noun",
           "meaning": "Điện thoại",
           "example": "Please charge your phone before leaving.",
           "illustration": "📱",
@@ -153,6 +172,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Internet",
           "phonetic": "/ˈɪntərnet/",
+          "pos": "noun",
           "meaning": "Mạng Internet",
           "example": "We search for study guides on the internet.",
           "illustration": "📱",
@@ -161,6 +181,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Website",
           "phonetic": "/ˈwebsaɪt/",
+          "pos": "noun",
           "meaning": "Trang web",
           "example": "This learning website works well on mobile.",
           "illustration": "📱",
@@ -169,6 +190,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Email",
           "phonetic": "/ˈiːmeɪl/",
+          "pos": "noun",
           "meaning": "Thư điện tử",
           "example": "Send your homework by email tonight.",
           "illustration": "📱",
@@ -177,6 +199,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Password",
           "phonetic": "/ˈpæswɜːrd/",
+          "pos": "noun",
           "meaning": "Mật khẩu",
           "example": "Never share your password with strangers.",
           "illustration": "📱",
@@ -185,6 +208,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Download",
           "phonetic": "/ˈdaʊnloʊd/",
+          "pos": "verb",
           "meaning": "Tải xuống",
           "example": "Download the study file to your device.",
           "illustration": "📱",
@@ -193,6 +217,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Upload",
           "phonetic": "/ʌpˈloʊd/",
+          "pos": "verb",
           "meaning": "Tải lên",
           "example": "Upload your finished slides before noon.",
           "illustration": "📱",
@@ -201,6 +226,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Search",
           "phonetic": "/sɜːrtʃ/",
+          "pos": "verb",
           "meaning": "Tìm kiếm",
           "example": "Search for trusted sources online.",
           "illustration": "📱",
@@ -209,6 +235,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Camera",
           "phonetic": "/ˈkæmərə/",
+          "pos": "noun",
           "meaning": "Máy ảnh, camera",
           "example": "Clean the camera lens before taking photos.",
           "illustration": "📱",
@@ -217,6 +244,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Battery",
           "phonetic": "/ˈbætəri/",
+          "pos": "noun",
           "meaning": "Pin",
           "example": "My phone battery is almost empty.",
           "illustration": "📱",
@@ -225,6 +253,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Software",
           "phonetic": "/ˈsɔːftwer/",
+          "pos": "noun",
           "meaning": "Phần mềm",
           "example": "Keep your antivirus software up to date.",
           "illustration": "📱",
@@ -233,6 +262,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Hardware",
           "phonetic": "/ˈhɑːrdwer/",
+          "pos": "noun",
           "meaning": "Phần cứng",
           "example": "Good hardware helps the laptop run smoothly.",
           "illustration": "📱",
@@ -241,6 +271,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "App",
           "phonetic": "/æp/",
+          "pos": "noun",
           "meaning": "Ứng dụng",
           "example": "Open the Cowdi app to review words.",
           "illustration": "📱",
@@ -249,6 +280,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Wi-Fi",
           "phonetic": "/ˈwaɪfaɪ/",
+          "pos": "noun",
           "meaning": "Mạng không dây Wi-Fi",
           "example": "Connect to the library Wi-Fi first.",
           "illustration": "📱",
@@ -257,6 +289,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Update",
           "phonetic": "/ʌpˈdeɪt/",
+          "pos": "verb",
           "meaning": "Cập nhật",
           "example": "Remember to update the app regularly.",
           "illustration": "📱",
@@ -265,6 +298,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Screenshot",
           "phonetic": "/ˈskriːnʃɑːt/",
+          "pos": "noun",
           "meaning": "Ảnh chụp màn hình",
           "example": "Take a screenshot of the error message.",
           "illustration": "📱",
@@ -273,6 +307,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Keyboard",
           "phonetic": "/ˈkiːbɔːrd/",
+          "pos": "noun",
           "meaning": "Bàn phím",
           "example": "Type slowly on the new keyboard.",
           "illustration": "📱",
@@ -281,6 +316,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Bluetooth",
           "phonetic": "/ˈbluːtuːθ/",
+          "pos": "noun",
           "meaning": "Kết nối không dây Bluetooth",
           "example": "Pair your headphones using Bluetooth.",
           "illustration": "📱",
@@ -297,6 +333,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Browser",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trình duyệt web",
           "example": "",
           "illustration": "🌐"
@@ -304,6 +341,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Bookmark",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dấu trang yêu thích",
           "example": "",
           "illustration": "🌐"
@@ -311,6 +349,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Livestream",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Phát trực tiếp",
           "example": "",
           "illustration": "🌐"
@@ -318,6 +357,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Playlist",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Danh sách phát nhạc",
           "example": "",
           "illustration": "🌐"
@@ -325,6 +365,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Hashtag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thẻ gắn từ khóa hashtag",
           "example": "",
           "illustration": "🌐"
@@ -332,6 +373,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Avatar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ảnh đại diện",
           "example": "",
           "illustration": "🌐"
@@ -339,6 +381,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Emoji",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Biểu tượng cảm xúc",
           "example": "",
           "illustration": "🌐"
@@ -346,6 +389,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "QR code",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mã quét QR",
           "example": "",
           "illustration": "🌐"
@@ -353,6 +397,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Wi-Fi signal",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sóng Wi-Fi",
           "example": "",
           "illustration": "🌐"
@@ -360,6 +405,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Hotspot",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Điểm phát sóng di động",
           "example": "",
           "illustration": "🌐"
@@ -367,6 +413,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Cloud storage",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lưu trữ đám mây",
           "example": "",
           "illustration": "🌐"
@@ -374,6 +421,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Inbox",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hộp thư đến",
           "example": "",
           "illustration": "🌐"
@@ -381,6 +429,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Spam mail",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thư rác",
           "example": "",
           "illustration": "🌐"
@@ -388,6 +437,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Search bar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thanh tìm kiếm",
           "example": "",
           "illustration": "🌐"
@@ -395,6 +445,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Link",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đường liên kết",
           "example": "",
           "illustration": "🌐"
@@ -402,6 +453,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Video call",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cuộc gọi video",
           "example": "",
           "illustration": "🌐"
@@ -409,6 +461,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Network",
           "phonetic": "/ˈnetwɜːk/",
+          "pos": "noun",
           "meaning": "Mạng",
           "example": "The network is down.",
           "illustration": "🌐"
@@ -416,6 +469,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Server",
           "phonetic": "/ˈsɜːvər/",
+          "pos": "noun",
           "meaning": "Máy chủ",
           "example": "The server crashed last night.",
           "illustration": "🌐"
@@ -423,6 +477,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Backup",
           "phonetic": "/ˈbækʌp/",
+          "pos": "noun",
           "meaning": "Sao lưu",
           "example": "Make a backup of the files.",
           "illustration": "🌐"
@@ -430,6 +485,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Database",
           "phonetic": "/ˈdeɪtəbeɪs/",
+          "pos": "noun",
           "meaning": "Cơ sở dữ liệu",
           "example": "The customer database was updated.",
           "illustration": "🌐"
@@ -437,6 +493,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Glitch",
           "phonetic": "/ɡlɪtʃ/",
+          "pos": "noun",
           "meaning": "Lỗi nhỏ",
           "example": "There's a minor glitch in the system.",
           "illustration": "🌐"
@@ -444,6 +501,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Upgrade",
           "phonetic": "/ˌʌpˈɡreɪd/",
+          "pos": "verb",
           "meaning": "Nâng cấp",
           "example": "We will upgrade to version 5.",
           "illustration": "🌐"
@@ -451,6 +509,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Bandwidth",
           "phonetic": "/ˈbændwɪdθ/",
+          "pos": "noun",
           "meaning": "Băng thông",
           "example": "We need more bandwidth for video calls.",
           "illustration": "🌐"
@@ -466,6 +525,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Chatbot",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trợ lý trò chuyện AI",
           "example": "",
           "illustration": "🤖"
@@ -473,6 +533,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Microchip",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vi mạch điện tử",
           "example": "",
           "illustration": "🤖"
@@ -480,6 +541,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Circuit board",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng mạch điện tử",
           "example": "",
           "illustration": "🤖"
@@ -487,6 +549,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Sensor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cảm biến thông minh",
           "example": "",
           "illustration": "🤖"
@@ -494,6 +557,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Smart home",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà thông minh",
           "example": "",
           "illustration": "🤖"
@@ -501,6 +565,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "3D printer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy in 3D",
           "example": "",
           "illustration": "🤖"
@@ -508,6 +573,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Coding",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lập trình viết mã",
           "example": "",
           "illustration": "🤖"
@@ -515,6 +581,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Debugging",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sửa lỗi phần mềm",
           "example": "",
           "illustration": "🤖"
@@ -522,6 +589,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Spreadsheet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng tính điện tử",
           "example": "",
           "illustration": "🤖"
@@ -529,6 +597,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Slideshow",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bài trình chiếu slide",
           "example": "",
           "illustration": "🤖"
@@ -536,6 +605,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Dashboard",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bảng điều khiển số liệu",
           "example": "",
           "illustration": "🤖"
@@ -543,6 +613,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Pixel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Điểm ảnh",
           "example": "",
           "illustration": "🤖"
@@ -550,6 +621,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Cutting-edge",
           "phonetic": "/ˈkʌtɪŋ ɛdʒ/",
+          "pos": "adjective",
           "meaning": "Tiên tiến nhất",
           "example": "The lab uses cutting-edge technology in research.",
           "illustration": "🤖"
@@ -557,6 +629,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Disruptive",
           "phonetic": "/dɪsˈrʌptɪv/",
+          "pos": "adjective",
           "meaning": "Có tính đột phá",
           "example": "Smartphones were a disruptive technology.",
           "illustration": "🤖"
@@ -564,6 +637,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Obsolete",
           "phonetic": "/ˈɒbsəliːt/",
+          "pos": "adjective",
           "meaning": "Lỗi thời",
           "example": "Cassette tapes are now obsolete.",
           "illustration": "🤖"
@@ -571,6 +645,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Connectivity",
           "phonetic": "/ˌkɒnekˈtɪvɪti/",
+          "pos": "noun",
           "meaning": "Khả năng kết nối",
           "example": "5G provides faster connectivity.",
           "illustration": "🤖"
@@ -578,6 +653,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Breakthrough",
           "phonetic": "/ˈbreɪkθruː/",
+          "pos": "noun",
           "meaning": "Đột phá",
           "example": "Scientists made a breakthrough in cancer research.",
           "illustration": "🤖"
@@ -593,6 +669,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Fingerprint",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Quét vân tay",
           "example": "",
           "illustration": "🔐"
@@ -600,6 +677,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Face ID",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhận diện khuôn mặt",
           "example": "",
           "illustration": "🔐"
@@ -607,6 +685,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Firewall",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tường lửa bảo mật",
           "example": "",
           "illustration": "🔐"
@@ -614,6 +693,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Antivirus",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phần mềm diệt vi-rút",
           "example": "",
           "illustration": "🔐"
@@ -621,6 +701,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Encryption",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mã hóa dữ liệu",
           "example": "",
           "illustration": "🔐"
@@ -628,6 +709,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Phishing",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lừa đảo giả mạo mạng",
           "example": "",
           "illustration": "🔐"
@@ -635,6 +717,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Two-factor",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Xác thực hai lớp",
           "example": "",
           "illustration": "🔐"
@@ -642,6 +725,7 @@ export const TECHNOLOGY_TOPIC = {
         {
           "word": "Safe lock",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khóa an toàn kỹ thuật số",
           "example": "",
           "illustration": "🔐"

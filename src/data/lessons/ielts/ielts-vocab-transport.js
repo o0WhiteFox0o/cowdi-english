@@ -9,16 +9,16 @@ export const IELTS_VOCAB_TRANSPORT_LESSON = {
   icon: "🚆",
   examTag: "ielts",
   vocabulary: [
-    { word: "Congestion", phonetic: "/kənˈdʒestʃən/", meaning: "Tắc nghẽn", example: "Traffic congestion costs the economy billions.", illustration: "🚗" },
-    { word: "Commuter", phonetic: "/kəˈmjuːtər/", meaning: "Người đi làm bằng phương tiện công cộng", example: "Daily commuters fill the trains.", illustration: "🚇" },
-    { word: "Infrastructure", phonetic: "/ˈɪnfrəstrʌktʃər/", meaning: "Cơ sở hạ tầng", example: "The city invests heavily in infrastructure.", illustration: "🛣️" },
-    { word: "Carbon emissions", phonetic: "/ˈkɑːbən ɪˈmɪʃənz/", meaning: "Khí thải carbon", example: "Cars produce significant carbon emissions.", illustration: "💨" },
-    { word: "Toll", phonetic: "/təʊl/", meaning: "Phí cầu đường", example: "Drivers must pay a toll on the highway.", illustration: "🛂" },
-    { word: "Pedestrian", phonetic: "/pəˈdestriən/", meaning: "Người đi bộ", example: "Pedestrian zones improve city centers.", illustration: "🚶" },
-    { word: "Subsidize", phonetic: "/ˈsʌbsɪdaɪz/", meaning: "Trợ giá", example: "Governments subsidize public transport.", illustration: "💸" },
-    { word: "Gridlock", phonetic: "/ˈɡrɪdlɒk/", meaning: "Kẹt xe nghiêm trọng", example: "Rush-hour gridlock paralyzes the city.", illustration: "🚥" },
-    { word: "Sustainable transport", phonetic: "/səˈsteɪnəbl ˈtrænspɔːrt/", meaning: "Giao thông bền vững", example: "Cycling is part of sustainable transport.", illustration: "🚴" },
-    { word: "Hub", phonetic: "/hʌb/", meaning: "Trung tâm trung chuyển", example: "Singapore is a major aviation hub.", illustration: "✈️" }
+    { word: "Congestion", phonetic: "/kənˈdʒestʃən/", pos: "noun", meaning: "Tắc nghẽn", example: "Traffic congestion costs the economy billions.", illustration: "🚗" },
+    { word: "Commuter", phonetic: "/kəˈmjuːtər/", pos: "noun", meaning: "Người đi làm bằng phương tiện công cộng", example: "Daily commuters fill the trains.", illustration: "🚇" },
+    { word: "Infrastructure", phonetic: "/ˈɪnfrəstrʌktʃər/", pos: "noun", meaning: "Cơ sở hạ tầng", example: "The city invests heavily in infrastructure.", illustration: "🛣️" },
+    { word: "Carbon emissions", phonetic: "/ˈkɑːbən ɪˈmɪʃənz/", pos: "noun", meaning: "Khí thải carbon", example: "Cars produce significant carbon emissions.", illustration: "💨" },
+    { word: "Toll", phonetic: "/təʊl/", pos: "noun", meaning: "Phí cầu đường", example: "Drivers must pay a toll on the highway.", illustration: "🛂" },
+    { word: "Pedestrian", phonetic: "/pəˈdestriən/", pos: "noun", meaning: "Người đi bộ", example: "Pedestrian zones improve city centers.", illustration: "🚶" },
+    { word: "Subsidize", phonetic: "/ˈsʌbsɪdaɪz/", pos: "verb", meaning: "Trợ giá", example: "Governments subsidize public transport.", illustration: "💸" },
+    { word: "Gridlock", phonetic: "/ˈɡrɪdlɒk/", pos: "noun", meaning: "Kẹt xe nghiêm trọng", example: "Rush-hour gridlock paralyzes the city.", illustration: "🚥" },
+    { word: "Sustainable transport", phonetic: "/səˈsteɪnəbl ˈtrænspɔːrt/", pos: "noun", meaning: "Giao thông bền vững", example: "Cycling is part of sustainable transport.", illustration: "🚴" },
+    { word: "Hub", phonetic: "/hʌb/", pos: "noun", meaning: "Trung tâm trung chuyển", example: "Singapore is a major aviation hub.", illustration: "✈️" }
   ],
   grammar: [
     {

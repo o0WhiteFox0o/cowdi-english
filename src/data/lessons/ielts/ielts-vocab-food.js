@@ -9,16 +9,16 @@ export const IELTS_VOCAB_FOOD_LESSON = {
   icon: "🍽️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Cuisine", phonetic: "/kwɪˈziːn/", meaning: "Ẩm thực", example: "Vietnamese cuisine is famous for its balance.", illustration: "🍲" },
-    { word: "Processed food", phonetic: "/ˈprəʊsest fuːd/", meaning: "Thực phẩm chế biến sẵn", example: "Processed food often contains additives.", illustration: "🍟" },
-    { word: "Organic", phonetic: "/ɔːˈɡænɪk/", meaning: "Hữu cơ", example: "Organic vegetables are pesticide-free.", illustration: "🥦" },
-    { word: "Vegetarian", phonetic: "/ˌvedʒəˈteəriən/", meaning: "Ăn chay", example: "She has been vegetarian for ten years.", illustration: "🥗" },
-    { word: "Junk food", phonetic: "/dʒʌŋk fuːd/", meaning: "Thức ăn vặt nhiều calo", example: "Junk food contributes to obesity.", illustration: "🍔" },
-    { word: "Calorie", phonetic: "/ˈkæləri/", meaning: "Calo", example: "She counts calories every meal.", illustration: "🔢" },
-    { word: "Balanced diet", phonetic: "/ˈbælənst ˈdaɪət/", meaning: "Chế độ ăn cân bằng", example: "A balanced diet keeps you healthy.", illustration: "⚖️" },
-    { word: "Cravings", phonetic: "/ˈkreɪvɪŋz/", meaning: "Cơn thèm ăn", example: "Sugar cravings are hard to resist.", illustration: "🍬" },
-    { word: "Indulge", phonetic: "/ɪnˈdʌldʒ/", meaning: "Buông thả thưởng thức", example: "I sometimes indulge in chocolate.", illustration: "🍫" },
-    { word: "Staple", phonetic: "/ˈsteɪpl/", meaning: "Lương thực chủ yếu", example: "Rice is a staple food in Asia.", illustration: "🍚" }
+    { word: "Cuisine", phonetic: "/kwɪˈziːn/", pos: "noun", meaning: "Ẩm thực", example: "Vietnamese cuisine is famous for its balance.", illustration: "🍲" },
+    { word: "Processed food", phonetic: "/ˈprəʊsest fuːd/", pos: "noun", meaning: "Thực phẩm chế biến sẵn", example: "Processed food often contains additives.", illustration: "🍟" },
+    { word: "Organic", phonetic: "/ɔːˈɡænɪk/", pos: "adjective", meaning: "Hữu cơ", example: "Organic vegetables are pesticide-free.", illustration: "🥦" },
+    { word: "Vegetarian", phonetic: "/ˌvedʒəˈteəriən/", pos: "adjective", meaning: "Ăn chay", example: "She has been vegetarian for ten years.", illustration: "🥗" },
+    { word: "Junk food", phonetic: "/dʒʌŋk fuːd/", pos: "noun", meaning: "Thức ăn vặt nhiều calo", example: "Junk food contributes to obesity.", illustration: "🍔" },
+    { word: "Calorie", phonetic: "/ˈkæləri/", pos: "noun", meaning: "Calo", example: "She counts calories every meal.", illustration: "🔢" },
+    { word: "Balanced diet", phonetic: "/ˈbælənst ˈdaɪət/", pos: "noun", meaning: "Chế độ ăn cân bằng", example: "A balanced diet keeps you healthy.", illustration: "⚖️" },
+    { word: "Cravings", phonetic: "/ˈkreɪvɪŋz/", pos: "noun", meaning: "Cơn thèm ăn", example: "Sugar cravings are hard to resist.", illustration: "🍬" },
+    { word: "Indulge", phonetic: "/ɪnˈdʌldʒ/", pos: "verb", meaning: "Buông thả thưởng thức", example: "I sometimes indulge in chocolate.", illustration: "🍫" },
+    { word: "Staple", phonetic: "/ˈsteɪpl/", pos: "noun", meaning: "Lương thực chủ yếu", example: "Rice is a staple food in Asia.", illustration: "🍚" }
   ],
   grammar: [
     {

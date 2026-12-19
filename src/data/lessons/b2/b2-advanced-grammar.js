@@ -12,6 +12,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Precisely",
       phonetic: "/prɪˈsaɪsli/",
+      pos: "adverb",
       meaning: "Chính xác",
       example: "That is precisely what I mean.",
       illustration: "🎯"
@@ -19,6 +20,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Inevitably",
       phonetic: "/ɪnˈɛvɪtəbli/",
+      pos: "adverb",
       meaning: "Không thể tránh khỏi",
       example: "Mistakes will inevitably happen.",
       illustration: "🔮"
@@ -26,6 +28,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Remarkably",
       phonetic: "/rɪˈmɑːrkəbli/",
+      pos: "adverb",
       meaning: "Đáng chú ý",
       example: "She has improved remarkably.",
       illustration: "⭐"
@@ -33,6 +36,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Supposedly",
       phonetic: "/səˈpoʊzɪdli/",
+      pos: "adverb",
       meaning: "Được cho là",
       example: "He supposedly left the country.",
       illustration: "🤷"
@@ -40,6 +44,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Albeit",
       phonetic: "/ɔːlˈbiːɪt/",
+      pos: "conjunction",
       meaning: "Mặc dù",
       example: "He accepted, albeit reluctantly.",
       illustration: "🔀"
@@ -47,6 +52,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Nonetheless",
       phonetic: "/ˌnʌnðəˈlɛs/",
+      pos: "adverb",
       meaning: "Tuy nhiên",
       example: "It was risky; nonetheless, they proceeded.",
       illustration: "➡️"
@@ -54,6 +60,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Whereby",
       phonetic: "/wɛərˈbaɪ/",
+      pos: "conjunction",
       meaning: "Theo đó / Nhờ đó",
       example: "A system whereby students can learn at their own pace.",
       illustration: "🔗"
@@ -61,6 +68,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Underlying",
       phonetic: "/ˌʌndərˈlaɪɪŋ/",
+      pos: "adjective",
       meaning: "Cơ bản / Tiềm ẩn",
       example: "The underlying cause is poverty.",
       illustration: "🔍"
@@ -68,6 +76,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Merely",
       phonetic: "/ˈmɪərli/",
+      pos: "adverb",
       meaning: "Chỉ / Đơn thuần",
       example: "I merely suggested an idea.",
       illustration: "☝️"
@@ -75,6 +84,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Predominantly",
       phonetic: "/prɪˈdɒmɪnəntli/",
+      pos: "adverb",
       meaning: "Chủ yếu",
       example: "The audience was predominantly female.",
       illustration: "📊"
@@ -82,6 +92,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Substantially",
       phonetic: "/səbˈstænʃəli/",
+      pos: "adverb",
       meaning: "Đáng kể",
       example: "Prices have risen substantially.",
       illustration: "📈"
@@ -89,6 +100,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Conversely",
       phonetic: "/ˈkɒnvɜːrsli/",
+      pos: "adverb",
       meaning: "Ngược lại",
       example: "Rich countries prosper; conversely, poor ones struggle.",
       illustration: "🔄"
@@ -96,6 +108,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Inherently",
       phonetic: "/ɪnˈhɪərəntli/",
+      pos: "adverb",
       meaning: "Về bản chất",
       example: "The system is inherently flawed.",
       illustration: "🧬"
@@ -103,6 +116,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Subsequently",
       phonetic: "/ˈsʌbsɪkwəntli/",
+      pos: "adverb",
       meaning: "Sau đó",
       example: "He graduated and subsequently found a job.",
       illustration: "➡️"
@@ -110,6 +124,7 @@ export const B2_ADVANCED_GRAMMAR_LESSON = {
     {
       word: "Notwithstanding",
       phonetic: "/ˌnɒtwɪθˈstændɪŋ/",
+      pos: "preposition",
       meaning: "Bất chấp",
       example: "Notwithstanding the risks, they continued.",
       illustration: "💪"

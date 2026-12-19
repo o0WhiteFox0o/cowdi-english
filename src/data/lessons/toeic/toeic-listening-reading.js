@@ -12,6 +12,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Postpone",
       phonetic: "/poʊstˈpoʊn/",
+      pos: "verb",
       meaning: "Hoãn lại",
       example: "The meeting has been postponed until Tuesday.",
       illustration: "⏳"
@@ -19,6 +20,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Renovation",
       phonetic: "/ˌrɛnəˈveɪʃən/",
+      pos: "noun",
       meaning: "Cải tạo / Sửa chữa",
       example: "The office is under renovation.",
       illustration: "🔨"
@@ -26,6 +28,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Eligible",
       phonetic: "/ˈɛlɪdʒəbl/",
+      pos: "adjective",
       meaning: "Đủ điều kiện",
       example: "All employees are eligible for the bonus.",
       illustration: "✅"
@@ -33,6 +36,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Reimbursement",
       phonetic: "/ˌriːɪmˈbɜːrsmənt/",
+      pos: "noun",
       meaning: "Hoàn trả chi phí",
       example: "Submit receipts for reimbursement.",
       illustration: "💸"
@@ -40,6 +44,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Mandatory",
       phonetic: "/ˈmændətɔːri/",
+      pos: "adjective",
       meaning: "Bắt buộc",
       example: "Attendance at the training is mandatory.",
       illustration: "❗"
@@ -47,6 +52,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Complimentary",
       phonetic: "/ˌkɒmplɪˈmɛntəri/",
+      pos: "adjective",
       meaning: "Miễn phí (kèm theo)",
       example: "Breakfast is complimentary for all guests.",
       illustration: "🆓"
@@ -54,6 +60,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Adjacent",
       phonetic: "/əˈdʒeɪsənt/",
+      pos: "adjective",
       meaning: "Liền kề",
       example: "The parking lot is adjacent to the building.",
       illustration: "🏗️"
@@ -61,6 +68,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Inspect",
       phonetic: "/ɪnˈspɛkt/",
+      pos: "verb",
       meaning: "Kiểm tra",
       example: "The equipment needs to be inspected regularly.",
       illustration: "🔍"
@@ -68,6 +76,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Vacancy",
       phonetic: "/ˈveɪkənsi/",
+      pos: "noun",
       meaning: "Vị trí trống",
       example: "There is a vacancy in the marketing department.",
       illustration: "📋"
@@ -75,6 +84,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Promptly",
       phonetic: "/ˈprɒmptli/",
+      pos: "adverb",
       meaning: "Ngay lập tức",
       example: "Please reply promptly to this email.",
       illustration: "⚡"
@@ -82,6 +92,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Voucher",
       phonetic: "/ˈvaʊtʃər/",
+      pos: "noun",
       meaning: "Phiếu giảm giá",
       example: "Use this voucher for a 20% discount.",
       illustration: "🎟️"
@@ -89,6 +100,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Premises",
       phonetic: "/ˈprɛmɪsɪz/",
+      pos: "noun",
       meaning: "Cơ sở / Khuôn viên",
       example: "Smoking is prohibited on the premises.",
       illustration: "🏢"
@@ -96,6 +108,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Allocate",
       phonetic: "/ˈæləkeɪt/",
+      pos: "verb",
       meaning: "Phân bổ",
       example: "The funds were allocated to different departments.",
       illustration: "📊"
@@ -103,6 +116,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Duration",
       phonetic: "/djʊˈreɪʃən/",
+      pos: "noun",
       meaning: "Thời lượng",
       example: "The duration of the course is six weeks.",
       illustration: "⏱️"
@@ -110,6 +124,7 @@ export const TOEIC_LISTENING_READING_LESSON = {
     {
       word: "Prospective",
       phonetic: "/prəˈspɛktɪv/",
+      pos: "adjective",
       meaning: "Tiềm năng / Có triển vọng",
       example: "We met with prospective clients today.",
       illustration: "🔭"

@@ -9,18 +9,18 @@ export const ADV_C1_REGISTER_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Formal", phonetic: "/ˈfɔːml/", meaning: "Trang trọng", example: "Use formal English in cover letters.", illustration: "🎩" },
-    { word: "Informal", phonetic: "/ɪnˈfɔːml/", meaning: "Thân mật", example: "Informal English is fine in messages.", illustration: "👕" },
-    { word: "Colloquial", phonetic: "/kəˈləʊkwiəl/", meaning: "Khẩu ngữ", example: "Avoid colloquial words in essays.", illustration: "💬" },
-    { word: "Slang", phonetic: "/slæŋ/", meaning: "Tiếng lóng", example: "Slang dates quickly.", illustration: "🤙" },
-    { word: "Jargon", phonetic: "/ˈdʒɑːɡən/", meaning: "Thuật ngữ chuyên ngành", example: "Avoid unnecessary jargon.", illustration: "🛠️" },
-    { word: "Euphemism", phonetic: "/ˈjuːfəmɪzəm/", meaning: "Lối nói giảm nhẹ", example: "\"Pass away\" is a euphemism for \"die\".", illustration: "🌸" },
-    { word: "Tactful", phonetic: "/ˈtæktfl/", meaning: "Khéo léo", example: "She offered tactful feedback.", illustration: "🕊️" },
-    { word: "Diplomatic", phonetic: "/ˌdɪpləˈmætɪk/", meaning: "Ngoại giao, khéo", example: "Be diplomatic when disagreeing.", illustration: "🤝" },
-    { word: "Politeness marker", phonetic: "/pəˈlaɪtnəs/", meaning: "Dấu lịch sự", example: "\"Could you, please...\" is a politeness marker.", illustration: "🎀" },
-    { word: "Contraction", phonetic: "/kənˈtrækʃən/", meaning: "Dạng rút gọn", example: "Avoid contractions in academic writing.", illustration: "✂️" },
-    { word: "Idiomatic", phonetic: "/ˌɪdiəˈmætɪk/", meaning: "Thành ngữ, tự nhiên", example: "Idiomatic expressions sound native.", illustration: "💡" },
-    { word: "Neutral", phonetic: "/ˈnjuːtrəl/", meaning: "Trung tính", example: "Use neutral tone in reports.", illustration: "⚖️" }
+    { word: "Formal", phonetic: "/ˈfɔːml/", pos: "adjective", meaning: "Trang trọng", example: "Use formal English in cover letters.", illustration: "🎩" },
+    { word: "Informal", phonetic: "/ɪnˈfɔːml/", pos: "adjective", meaning: "Thân mật", example: "Informal English is fine in messages.", illustration: "👕" },
+    { word: "Colloquial", phonetic: "/kəˈləʊkwiəl/", pos: "adjective", meaning: "Khẩu ngữ", example: "Avoid colloquial words in essays.", illustration: "💬" },
+    { word: "Slang", phonetic: "/slæŋ/", pos: "noun", meaning: "Tiếng lóng", example: "Slang dates quickly.", illustration: "🤙" },
+    { word: "Jargon", phonetic: "/ˈdʒɑːɡən/", pos: "noun", meaning: "Thuật ngữ chuyên ngành", example: "Avoid unnecessary jargon.", illustration: "🛠️" },
+    { word: "Euphemism", phonetic: "/ˈjuːfəmɪzəm/", pos: "noun", meaning: "Lối nói giảm nhẹ", example: "\"Pass away\" is a euphemism for \"die\".", illustration: "🌸" },
+    { word: "Tactful", phonetic: "/ˈtæktfl/", pos: "adjective", meaning: "Khéo léo", example: "She offered tactful feedback.", illustration: "🕊️" },
+    { word: "Diplomatic", phonetic: "/ˌdɪpləˈmætɪk/", pos: "adjective", meaning: "Ngoại giao, khéo", example: "Be diplomatic when disagreeing.", illustration: "🤝" },
+    { word: "Politeness marker", phonetic: "/pəˈlaɪtnəs/", pos: "noun", meaning: "Dấu lịch sự", example: "\"Could you, please...\" is a politeness marker.", illustration: "🎀" },
+    { word: "Contraction", phonetic: "/kənˈtrækʃən/", pos: "noun", meaning: "Dạng rút gọn", example: "Avoid contractions in academic writing.", illustration: "✂️" },
+    { word: "Idiomatic", phonetic: "/ˌɪdiəˈmætɪk/", pos: "adjective", meaning: "Thành ngữ, tự nhiên", example: "Idiomatic expressions sound native.", illustration: "💡" },
+    { word: "Neutral", phonetic: "/ˈnjuːtrəl/", pos: "adjective", meaning: "Trung tính", example: "Use neutral tone in reports.", illustration: "⚖️" }
   ],
   grammar: [
     {

@@ -11,6 +11,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Passage",
       phonetic: "/ˈpæsɪdʒ/",
+      pos: "noun",
       meaning: "Đoạn văn",
       example: "Read the passage and answer the questions.",
       illustration: "📄"
@@ -18,6 +19,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Synonym",
       phonetic: "/ˈsɪnənɪm/",
+      pos: "noun",
       meaning: "Từ đồng nghĩa",
       example: "\"Happy\" and \"glad\" are synonyms.",
       illustration: "🔗"
@@ -25,6 +27,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Antonym",
       phonetic: "/ˈæntənɪm/",
+      pos: "noun",
       meaning: "Từ trái nghĩa",
       example: "\"Hot\" and \"cold\" are antonyms.",
       illustration: "↔️"
@@ -32,6 +35,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Prefix",
       phonetic: "/ˈpriːfɪks/",
+      pos: "noun",
       meaning: "Tiền tố",
       example: "\"Un-\" is a prefix meaning \"not\".",
       illustration: "🔤"
@@ -39,6 +43,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Suffix",
       phonetic: "/ˈsʌfɪks/",
+      pos: "noun",
       meaning: "Hậu tố",
       example: "\"-tion\" is a common suffix.",
       illustration: "🔤"
@@ -46,6 +51,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Clause",
       phonetic: "/klɔːz/",
+      pos: "noun",
       meaning: "Mệnh đề",
       example: "This sentence has two clauses.",
       illustration: "📐"
@@ -53,6 +59,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Conjunction",
       phonetic: "/kənˈdʒʌŋkʃən/",
+      pos: "noun",
       meaning: "Liên từ",
       example: "\"And\", \"but\", \"or\" are conjunctions.",
       illustration: "🔗"
@@ -60,6 +67,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Tense",
       phonetic: "/tɛns/",
+      pos: "noun",
       meaning: "Thì (ngữ pháp)",
       example: "Which tense is used in this sentence?",
       illustration: "⏰"
@@ -67,6 +75,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Context clue",
       phonetic: "/ˈkɒntɛkst kluː/",
+      pos: "noun",
       meaning: "Gợi ý ngữ cảnh",
       example: "Use context clues to guess unknown words.",
       illustration: "🔍"
@@ -74,6 +83,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Comprehension",
       phonetic: "/ˌkɒmprɪˈhɛnʃən/",
+      pos: "noun",
       meaning: "Sự hiểu / Đọc hiểu",
       example: "Reading comprehension is tested in all exams.",
       illustration: "📖"
@@ -81,6 +91,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Inference",
       phonetic: "/ˈɪnfərəns/",
+      pos: "noun",
       meaning: "Suy luận",
       example: "Make an inference based on the text.",
       illustration: "🧠"
@@ -88,6 +99,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Paraphrase",
       phonetic: "/ˈpærəfreɪz/",
+      pos: "verb",
       meaning: "Diễn đạt lại",
       example: "Paraphrase this sentence in simpler words.",
       illustration: "🔄"
@@ -95,6 +107,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Register",
       phonetic: "/ˈrɛdʒɪstər/",
+      pos: "noun",
       meaning: "Ngữ vực (formal/informal)",
       example: "Use a formal register in academic writing.",
       illustration: "📏"
@@ -102,6 +115,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Collocation",
       phonetic: "/ˌkɒləˈkeɪʃən/",
+      pos: "noun",
       meaning: "Cụm từ cố định",
       example: "\"Make a decision\" is a common collocation.",
       illustration: "🧩"
@@ -109,6 +123,7 @@ export const TEST_PRACTICE_LESSON = {
     {
       word: "Accuracy",
       phonetic: "/ˈækjʊrəsi/",
+      pos: "noun",
       meaning: "Sự chính xác",
       example: "Accuracy in grammar is important for exams.",
       illustration: "🎯"

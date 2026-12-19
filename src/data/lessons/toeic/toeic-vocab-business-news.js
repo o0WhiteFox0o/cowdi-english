@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_BUSINESS_NEWS_LESSON = {
   icon: "📰",
   examTag: "toeic",
   vocabulary: [
-    { word: "Merger", phonetic: "/ˈmɜːdʒər/", meaning: "Sáp nhập", example: "The merger was announced today.", illustration: "🔗" },
-    { word: "Acquisition", phonetic: "/ˌækwɪˈzɪʃən/", meaning: "Mua lại", example: "Microsoft's acquisition of LinkedIn.", illustration: "🤝" },
-    { word: "Stakeholder", phonetic: "/ˈsteɪkˌhəʊldər/", meaning: "Bên liên quan", example: "Inform all stakeholders.", illustration: "👥" },
-    { word: "Revenue", phonetic: "/ˈrevənjuː/", meaning: "Doanh thu", example: "Annual revenue exceeded $10M.", illustration: "💵" },
-    { word: "Profit margin", phonetic: "/ˈprɒfɪt ˈmɑːdʒɪn/", meaning: "Biên lợi nhuận", example: "Profit margins are shrinking.", illustration: "📉" },
-    { word: "Quarterly", phonetic: "/ˈkwɔːtəli/", meaning: "Hàng quý", example: "Quarterly results were strong.", illustration: "📊" },
-    { word: "Forecast", phonetic: "/ˈfɔːkɑːst/", meaning: "Dự báo", example: "Analysts forecast growth of 5%.", illustration: "🔮" },
-    { word: "Fiscal year", phonetic: "/ˈfɪskəl jɪər/", meaning: "Năm tài chính", example: "The fiscal year ends in March.", illustration: "📅" },
-    { word: "IPO", phonetic: "/aɪ piː əʊ/", meaning: "Phát hành cổ phiếu lần đầu", example: "The startup is planning an IPO.", illustration: "📈" },
-    { word: "Layoffs", phonetic: "/ˈleɪɒfs/", meaning: "Sa thải hàng loạt", example: "The company announced layoffs.", illustration: "📤" }
+    { word: "Merger", phonetic: "/ˈmɜːdʒər/", pos: "noun", meaning: "Sáp nhập", example: "The merger was announced today.", illustration: "🔗" },
+    { word: "Acquisition", phonetic: "/ˌækwɪˈzɪʃən/", pos: "noun", meaning: "Mua lại", example: "Microsoft's acquisition of LinkedIn.", illustration: "🤝" },
+    { word: "Stakeholder", phonetic: "/ˈsteɪkˌhəʊldər/", pos: "noun", meaning: "Bên liên quan", example: "Inform all stakeholders.", illustration: "👥" },
+    { word: "Revenue", phonetic: "/ˈrevənjuː/", pos: "noun", meaning: "Doanh thu", example: "Annual revenue exceeded $10M.", illustration: "💵" },
+    { word: "Profit margin", phonetic: "/ˈprɒfɪt ˈmɑːdʒɪn/", pos: "noun", meaning: "Biên lợi nhuận", example: "Profit margins are shrinking.", illustration: "📉" },
+    { word: "Quarterly", phonetic: "/ˈkwɔːtəli/", pos: "adjective", meaning: "Hàng quý", example: "Quarterly results were strong.", illustration: "📊" },
+    { word: "Forecast", phonetic: "/ˈfɔːkɑːst/", pos: "verb", meaning: "Dự báo", example: "Analysts forecast growth of 5%.", illustration: "🔮" },
+    { word: "Fiscal year", phonetic: "/ˈfɪskəl jɪər/", pos: "noun", meaning: "Năm tài chính", example: "The fiscal year ends in March.", illustration: "📅" },
+    { word: "IPO", phonetic: "/aɪ piː əʊ/", pos: "noun", meaning: "Phát hành cổ phiếu lần đầu", example: "The startup is planning an IPO.", illustration: "📈" },
+    { word: "Layoffs", phonetic: "/ˈleɪɒfs/", pos: "noun", meaning: "Sa thải hàng loạt", example: "The company announced layoffs.", illustration: "📤" }
   ],
   grammar: [
     {

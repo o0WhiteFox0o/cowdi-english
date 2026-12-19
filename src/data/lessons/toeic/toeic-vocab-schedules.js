@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_SCHEDULES_LESSON = {
   icon: "📆",
   examTag: "toeic",
   vocabulary: [
-    { word: "Schedule", phonetic: "/ˈʃedjuːl/", meaning: "Lịch trình", example: "Check my schedule before booking.", illustration: "📅" },
-    { word: "Reschedule", phonetic: "/riːˈʃedjuːl/", meaning: "Đổi lịch", example: "Let's reschedule the meeting.", illustration: "🔄" },
-    { word: "Available", phonetic: "/əˈveɪləbl/", meaning: "Rảnh/sẵn có", example: "Are you available on Friday?", illustration: "✅" },
-    { word: "Conflict", phonetic: "/ˈkɒnflɪkt/", meaning: "Xung đột (lịch)", example: "I have a scheduling conflict.", illustration: "⚠️" },
-    { word: "Tentative", phonetic: "/ˈtentətɪv/", meaning: "Tạm thời (chưa chắc)", example: "Let's set a tentative date.", illustration: "❓" },
-    { word: "Confirm", phonetic: "/kənˈfɜːm/", meaning: "Xác nhận", example: "Please confirm the appointment.", illustration: "✔️" },
-    { word: "Postpone", phonetic: "/pəʊstˈpəʊn/", meaning: "Hoãn lại", example: "We need to postpone the call.", illustration: "⏰" },
-    { word: "Cancel", phonetic: "/ˈkænsəl/", meaning: "Hủy", example: "She had to cancel her trip.", illustration: "❌" },
-    { word: "Book", phonetic: "/bʊk/", meaning: "Đặt", example: "I'll book a meeting room.", illustration: "📕" },
-    { word: "Slot", phonetic: "/slɒt/", meaning: "Khoảng thời gian trống", example: "Do you have a free slot at 3 PM?", illustration: "🕒" }
+    { word: "Schedule", phonetic: "/ˈʃedjuːl/", pos: "noun", meaning: "Lịch trình", example: "Check my schedule before booking.", illustration: "📅" },
+    { word: "Reschedule", phonetic: "/riːˈʃedjuːl/", pos: "verb", meaning: "Đổi lịch", example: "Let's reschedule the meeting.", illustration: "🔄" },
+    { word: "Available", phonetic: "/əˈveɪləbl/", pos: "adjective", meaning: "Rảnh/sẵn có", example: "Are you available on Friday?", illustration: "✅" },
+    { word: "Conflict", phonetic: "/ˈkɒnflɪkt/", pos: "noun", meaning: "Xung đột (lịch)", example: "I have a scheduling conflict.", illustration: "⚠️" },
+    { word: "Tentative", phonetic: "/ˈtentətɪv/", pos: "adjective", meaning: "Tạm thời (chưa chắc)", example: "Let's set a tentative date.", illustration: "❓" },
+    { word: "Confirm", phonetic: "/kənˈfɜːm/", pos: "verb", meaning: "Xác nhận", example: "Please confirm the appointment.", illustration: "✔️" },
+    { word: "Postpone", phonetic: "/pəʊstˈpəʊn/", pos: "verb", meaning: "Hoãn lại", example: "We need to postpone the call.", illustration: "⏰" },
+    { word: "Cancel", phonetic: "/ˈkænsəl/", pos: "verb", meaning: "Hủy", example: "She had to cancel her trip.", illustration: "❌" },
+    { word: "Book", phonetic: "/bʊk/", pos: "verb", meaning: "Đặt", example: "I'll book a meeting room.", illustration: "📕" },
+    { word: "Slot", phonetic: "/slɒt/", pos: "noun", meaning: "Khoảng thời gian trống", example: "Do you have a free slot at 3 PM?", illustration: "🕒" }
   ],
   grammar: [
     {

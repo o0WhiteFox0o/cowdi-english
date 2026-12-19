@@ -12,6 +12,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Inquiry",
       phonetic: "/ɪnˈkwaɪəri/",
+      pos: "noun",
       meaning: "Yêu cầu thông tin",
       example: "Thank you for your inquiry about our services.",
       illustration: "❓"
@@ -19,6 +20,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Remainder",
       phonetic: "/rɪˈmeɪndər/",
+      pos: "noun",
       meaning: "Phần còn lại",
       example: "The remainder of the payment is due next month.",
       illustration: "💳"
@@ -26,6 +28,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Patron",
       phonetic: "/ˈpeɪtrən/",
+      pos: "noun",
       meaning: "Khách hàng (quen)",
       example: "We value our loyal patrons.",
       illustration: "👥"
@@ -33,6 +36,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Undergo",
       phonetic: "/ˌʌndərˈɡoʊ/",
+      pos: "verb",
       meaning: "Trải qua",
       example: "The building will undergo renovation.",
       illustration: "🔧"
@@ -40,6 +44,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Forthcoming",
       phonetic: "/ˌfɔːrθˈkʌmɪŋ/",
+      pos: "adjective",
       meaning: "Sắp tới",
       example: "Details about the forthcoming event will follow.",
       illustration: "📆"
@@ -47,6 +52,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Accommodate",
       phonetic: "/əˈkɒmədeɪt/",
+      pos: "verb",
       meaning: "Đáp ứng / Chứa được",
       example: "The hall can accommodate 500 people.",
       illustration: "🏛️"
@@ -54,6 +60,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Correspondence",
       phonetic: "/ˌkɒrɪˈspɒndəns/",
+      pos: "noun",
       meaning: "Thư từ / Liên lạc",
       example: "All correspondence should be sent to the main office.",
       illustration: "✉️"
@@ -61,6 +68,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Incur",
       phonetic: "/ɪnˈkɜːr/",
+      pos: "verb",
       meaning: "Phát sinh (chi phí)",
       example: "Any additional costs incurred will be charged separately.",
       illustration: "💸"
@@ -68,6 +76,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Recipient",
       phonetic: "/rɪˈsɪpiənt/",
+      pos: "noun",
       meaning: "Người nhận",
       example: "The recipient of the award is Ms. Kim.",
       illustration: "🏆"
@@ -75,6 +84,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Revised",
       phonetic: "/rɪˈvaɪzd/",
+      pos: "adjective",
       meaning: "Đã sửa đổi",
       example: "Please find the revised schedule attached.",
       illustration: "📝"
@@ -82,6 +92,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Substantial",
       phonetic: "/səbˈstænʃəl/",
+      pos: "adjective",
       meaning: "Đáng kể / Lớn",
       example: "There was a substantial increase in orders.",
       illustration: "📈"
@@ -89,6 +100,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Designated",
       phonetic: "/ˈdɛzɪɡneɪtɪd/",
+      pos: "adjective",
       meaning: "Được chỉ định",
       example: "Park in the designated area only.",
       illustration: "🅿️"
@@ -96,6 +108,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Obligation",
       phonetic: "/ˌɒblɪˈɡeɪʃən/",
+      pos: "noun",
       meaning: "Nghĩa vụ",
       example: "You have no obligation to purchase.",
       illustration: "📜"
@@ -103,6 +116,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Liable",
       phonetic: "/ˈlaɪəbl/",
+      pos: "adjective",
       meaning: "Chịu trách nhiệm",
       example: "The company is not liable for lost items.",
       illustration: "⚖️"
@@ -110,6 +124,7 @@ export const TOEIC_READING_PART6_LESSON = {
     {
       word: "Periodically",
       phonetic: "/ˌpɪriˈɒdɪkli/",
+      pos: "adverb",
       meaning: "Định kỳ",
       example: "Equipment is inspected periodically.",
       illustration: "🔄"

@@ -12,6 +12,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Absolutely",
       phonetic: "/ˈæbsəluːtli/",
+      pos: "adverb",
       meaning: "Hoàn toàn / Chắc chắn",
       example: "I absolutely love traveling!",
       illustration: "💯"
@@ -19,6 +20,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Fascinating",
       phonetic: "/ˈfæsɪneɪtɪŋ/",
+      pos: "adjective",
       meaning: "Hấp dẫn / Thú vị",
       example: "The documentary was fascinating.",
       illustration: "🤩"
@@ -26,6 +28,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Passionate",
       phonetic: "/ˈpæʃənət/",
+      pos: "adjective",
       meaning: "Đam mê",
       example: "I am passionate about learning languages.",
       illustration: "❤️‍🔥"
@@ -33,6 +36,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Occasionally",
       phonetic: "/əˈkeɪʒnəli/",
+      pos: "adverb",
       meaning: "Thỉnh thoảng",
       example: "I occasionally go to the cinema.",
       illustration: "🎬"
@@ -40,6 +44,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Tend to",
       phonetic: "/tɛnd tuː/",
+      pos: "phrase",
       meaning: "Có xu hướng",
       example: "I tend to read before bed.",
       illustration: "📖"
@@ -47,6 +52,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Influence",
       phonetic: "/ˈɪnfluəns/",
+      pos: "verb",
       meaning: "Ảnh hưởng",
       example: "My parents influenced my career choice.",
       illustration: "🌊"
@@ -54,6 +60,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Memorable",
       phonetic: "/ˈmɛmərəbl/",
+      pos: "adjective",
       meaning: "Đáng nhớ",
       example: "It was the most memorable trip of my life.",
       illustration: "📸"
@@ -61,6 +68,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Gradually",
       phonetic: "/ˈɡrædʒuəli/",
+      pos: "adverb",
       meaning: "Dần dần",
       example: "I gradually improved my English skills.",
       illustration: "📶"
@@ -68,6 +76,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Beneficial",
       phonetic: "/ˌbɛnɪˈfɪʃəl/",
+      pos: "adjective",
       meaning: "Có lợi",
       example: "Exercise is beneficial for mental health.",
       illustration: "✨"
@@ -75,6 +84,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Crucial",
       phonetic: "/ˈkruːʃəl/",
+      pos: "adjective",
       meaning: "Quan trọng / Then chốt",
       example: "Education is crucial for development.",
       illustration: "🔑"
@@ -82,6 +92,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Cope with",
       phonetic: "/koʊp wɪð/",
+      pos: "phrasal verb",
       meaning: "Đối phó với",
       example: "How do you cope with stress?",
       illustration: "💪"
@@ -89,6 +100,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Worthwhile",
       phonetic: "/ˌwɜːrθˈwaɪl/",
+      pos: "adjective",
       meaning: "Đáng giá",
       example: "Volunteering is a worthwhile activity.",
       illustration: "⭐"
@@ -96,6 +108,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Aspect",
       phonetic: "/ˈæspɛkt/",
+      pos: "noun",
       meaning: "Khía cạnh",
       example: "One important aspect of education is creativity.",
       illustration: "🔷"
@@ -103,6 +116,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Drawback",
       phonetic: "/ˈdrɔːbæk/",
+      pos: "noun",
       meaning: "Nhược điểm",
       example: "The main drawback is the cost.",
       illustration: "➖"
@@ -110,6 +124,7 @@ export const IELTS_SPEAKING_LESSON = {
     {
       word: "Extensive",
       phonetic: "/ɪkˈstɛnsɪv/",
+      pos: "adjective",
       meaning: "Rộng rãi / Bao quát",
       example: "She has extensive experience in teaching.",
       illustration: "🌐"

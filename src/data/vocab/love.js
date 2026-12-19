@@ -18,6 +18,7 @@ export const LOVE_TOPIC = {
         {
           word: "Love",
           phonetic: "/lʌv/",
+          pos: "verb",
           meaning: "Tình yêu / Yêu",
           example: "I love you with all my heart.",
           illustration: "❤️",
@@ -33,6 +34,7 @@ export const LOVE_TOPIC = {
         {
           word: "Crush",
           phonetic: "/krʌʃ/",
+          pos: "noun",
           meaning: "Thầm thích",
           example: "She has a crush on her classmate.",
           illustration: "😍",
@@ -49,6 +51,7 @@ export const LOVE_TOPIC = {
         {
           word: "Affection",
           phonetic: "/əˈfɛkʃən/",
+          pos: "noun",
           meaning: "Tình cảm / Sự yêu mến",
           example: "He shows great affection for his family.",
           illustration: "🥰",
@@ -63,6 +66,7 @@ export const LOVE_TOPIC = {
         {
           word: "Passion",
           phonetic: "/ˈpæʃən/",
+          pos: "noun",
           meaning: "Đam mê / Nhiệt huyết",
           example: "Their passion for each other is strong.",
           illustration: "🔥",
@@ -78,6 +82,7 @@ export const LOVE_TOPIC = {
         {
           word: "Romance",
           phonetic: "/roʊˈmæns/",
+          pos: "noun",
           meaning: "Sự lãng mạn",
           example: "The movie is a beautiful romance.",
           illustration: "🌹",
@@ -92,6 +97,7 @@ export const LOVE_TOPIC = {
         {
           word: "Jealous",
           phonetic: "/ˈdʒɛləs/",
+          pos: "adjective",
           meaning: "Ghen tị / Ghen tuông",
           example: "He felt jealous when she talked to others.",
           illustration: "😤",
@@ -106,6 +112,7 @@ export const LOVE_TOPIC = {
         {
           word: "Miss",
           phonetic: "/mɪs/",
+          pos: "verb",
           meaning: "Nhớ (ai đó)",
           example: "I miss you so much.",
           illustration: "💔",
@@ -121,6 +128,7 @@ export const LOVE_TOPIC = {
         {
           word: "Adore",
           phonetic: "/əˈdɔːr/",
+          pos: "verb",
           meaning: "Yêu thương / Ngưỡng mộ",
           example: "She adores her little sister.",
           illustration: "🥹",
@@ -135,6 +143,7 @@ export const LOVE_TOPIC = {
         {
           word: "Cherish",
           phonetic: "/ˈtʃɛrɪʃ/",
+          pos: "verb",
           meaning: "Trân trọng / Nâng niu",
           example: "Cherish the moments with loved ones.",
           illustration: "💎",
@@ -149,6 +158,7 @@ export const LOVE_TOPIC = {
         {
           word: "Heartbreak",
           phonetic: "/ˈhɑːrtbreɪk/",
+          pos: "noun",
           meaning: "Đau lòng / Thất tình",
           example: "Heartbreak takes time to heal.",
           illustration: "💔",
@@ -164,6 +174,7 @@ export const LOVE_TOPIC = {
         {
           word: "Faithful",
           phonetic: "/ˈfeɪθfʊl/",
+          pos: "adjective",
           meaning: "Chung thủy",
           example: "He is a faithful partner.",
           illustration: "🤝",
@@ -179,6 +190,7 @@ export const LOVE_TOPIC = {
         {
           word: "Devoted",
           phonetic: "/dɪˈvoʊtɪd/",
+          pos: "adjective",
           meaning: "Tận tụy / Hết lòng",
           example: "She is devoted to her family.",
           illustration: "💒",
@@ -201,6 +213,7 @@ export const LOVE_TOPIC = {
         {
           word: "Boyfriend",
           phonetic: "/ˈbɔɪfrɛnd/",
+          pos: "noun",
           meaning: "Bạn trai",
           example: "Her boyfriend gave her flowers.",
           illustration: "👨",
@@ -215,6 +228,7 @@ export const LOVE_TOPIC = {
         {
           word: "Girlfriend",
           phonetic: "/ˈɡɜːrlfrɛnd/",
+          pos: "noun",
           meaning: "Bạn gái",
           example: "He took his girlfriend to dinner.",
           illustration: "👩",
@@ -229,6 +243,7 @@ export const LOVE_TOPIC = {
         {
           word: "Couple",
           phonetic: "/ˈkʌpəl/",
+          pos: "noun",
           meaning: "Cặp đôi",
           example: "They are a lovely couple.",
           illustration: "💑",
@@ -243,6 +258,7 @@ export const LOVE_TOPIC = {
         {
           word: "Partner",
           phonetic: "/ˈpɑːrtnər/",
+          pos: "noun",
           meaning: "Bạn đời / Đối tác",
           example: "My partner and I share everything.",
           illustration: "🤝",
@@ -257,6 +273,7 @@ export const LOVE_TOPIC = {
         {
           word: "Fiancé",
           phonetic: "/fiˈɑːnseɪ/",
+          pos: "noun",
           meaning: "Vị hôn phu/thê",
           example: "She introduced her fiancé to her parents.",
           illustration: "💍",
@@ -271,6 +288,7 @@ export const LOVE_TOPIC = {
         {
           word: "Spouse",
           phonetic: "/spaʊs/",
+          pos: "noun",
           meaning: "Vợ / Chồng",
           example: "He loves his spouse deeply.",
           illustration: "💒",
@@ -285,6 +303,7 @@ export const LOVE_TOPIC = {
         {
           word: "Husband",
           phonetic: "/ˈhʌzbənd/",
+          pos: "noun",
           meaning: "Chồng",
           example: "Her husband is a teacher.",
           illustration: "👨‍💼",
@@ -300,6 +319,7 @@ export const LOVE_TOPIC = {
         {
           word: "Wife",
           phonetic: "/waɪf/",
+          pos: "noun",
           meaning: "Vợ",
           example: "His wife is a doctor.",
           illustration: "👩‍⚕️",
@@ -315,6 +335,7 @@ export const LOVE_TOPIC = {
         {
           word: "Soulmate",
           phonetic: "/ˈsoʊlmeɪt/",
+          pos: "noun",
           meaning: "Tri kỷ / Người bạn tâm giao",
           example: "She found her soulmate.",
           illustration: "✨",
@@ -330,6 +351,7 @@ export const LOVE_TOPIC = {
         {
           word: "Ex",
           phonetic: "/ɛks/",
+          pos: "noun",
           meaning: "Người yêu cũ",
           example: "He is still friends with his ex.",
           illustration: "👋",
@@ -352,6 +374,7 @@ export const LOVE_TOPIC = {
         {
           word: "Date",
           phonetic: "/deɪt/",
+          pos: "noun",
           meaning: "Hẹn hò / Buổi hẹn",
           example: "They went on a date last night.",
           illustration: "🌹",
@@ -366,6 +389,7 @@ export const LOVE_TOPIC = {
         {
           word: "Propose",
           phonetic: "/prəˈpoʊz/",
+          pos: "verb",
           meaning: "Cầu hôn",
           example: "He proposed to her on the beach.",
           illustration: "💍",
@@ -381,6 +405,7 @@ export const LOVE_TOPIC = {
         {
           word: "Wedding",
           phonetic: "/ˈwɛdɪŋ/",
+          pos: "noun",
           meaning: "Đám cưới",
           example: "The wedding was beautiful.",
           illustration: "💒",
@@ -396,6 +421,7 @@ export const LOVE_TOPIC = {
         {
           word: "Marriage",
           phonetic: "/ˈmærɪdʒ/",
+          pos: "noun",
           meaning: "Hôn nhân",
           example: "Marriage needs trust and love.",
           illustration: "💑",
@@ -410,6 +436,7 @@ export const LOVE_TOPIC = {
         {
           word: "Honeymoon",
           phonetic: "/ˈhʌnimuːn/",
+          pos: "noun",
           meaning: "Tuần trăng mật",
           example: "They went to Paris for their honeymoon.",
           illustration: "🏖️",
@@ -426,6 +453,7 @@ export const LOVE_TOPIC = {
         {
           word: "Anniversary",
           phonetic: "/ˌænɪˈvɜːrsəri/",
+          pos: "noun",
           meaning: "Kỷ niệm (ngày cưới)",
           example: "Happy 10th wedding anniversary!",
           illustration: "🎂",
@@ -441,6 +469,7 @@ export const LOVE_TOPIC = {
         {
           word: "Engagement",
           phonetic: "/ɪnˈɡeɪdʒmənt/",
+          pos: "noun",
           meaning: "Sự đính hôn",
           example: "They announced their engagement.",
           illustration: "💍",
@@ -455,6 +484,7 @@ export const LOVE_TOPIC = {
         {
           word: "Vow",
           phonetic: "/vaʊ/",
+          pos: "noun",
           meaning: "Lời thề",
           example: "They exchanged wedding vows.",
           illustration: "📜",
@@ -469,6 +499,7 @@ export const LOVE_TOPIC = {
         {
           word: "Kiss",
           phonetic: "/kɪs/",
+          pos: "noun",
           meaning: "Nụ hôn / Hôn",
           example: "He gave her a sweet kiss.",
           illustration: "💋",
@@ -484,6 +515,7 @@ export const LOVE_TOPIC = {
         {
           word: "Hug",
           phonetic: "/hʌɡ/",
+          pos: "noun",
           meaning: "Ôm / Cái ôm",
           example: "She gave him a warm hug.",
           illustration: "🤗",
@@ -498,6 +530,7 @@ export const LOVE_TOPIC = {
         {
           word: "Gift",
           phonetic: "/ɡɪft/",
+          pos: "noun",
           meaning: "Quà tặng",
           example: "He bought a gift for her birthday.",
           illustration: "🎁",
@@ -512,6 +545,7 @@ export const LOVE_TOPIC = {
         {
           word: "Bouquet",
           phonetic: "/buˈkeɪ/",
+          pos: "noun",
           meaning: "Bó hoa",
           example: "He gave her a bouquet of roses.",
           illustration: "💐",
@@ -534,6 +568,7 @@ export const LOVE_TOPIC = {
         {
           word: "Like",
           phonetic: "/laɪk/",
+          pos: "verb",
           meaning: "Thích",
           example: "I like you.",
           illustration: "😊"
@@ -547,6 +582,7 @@ export const LOVE_TOPIC = {
         {
           word: "Care",
           phonetic: "/kɛr/",
+          pos: "verb",
           meaning: "Quan tâm",
           example: "I care about you.",
           illustration: "💗"
@@ -560,6 +596,7 @@ export const LOVE_TOPIC = {
         {
           word: "Treasure",
           phonetic: "/ˈtrɛʒər/",
+          pos: "verb",
           meaning: "Quý trọng",
           example: "Treasure this memory.",
           illustration: "💎"
@@ -573,6 +610,7 @@ export const LOVE_TOPIC = {
         {
           word: "Devotion",
           phonetic: "/dɪˈvoʊʃən/",
+          pos: "noun",
           meaning: "Sự tận tụy",
           example: "Total devotion.",
           illustration: "💘"
@@ -586,6 +624,7 @@ export const LOVE_TOPIC = {
         {
           word: "Loyalty",
           phonetic: "/ˈlɔɪəlti/",
+          pos: "noun",
           meaning: "Lòng trung thành",
           example: "Loyalty matters.",
           illustration: "🤝"
@@ -599,6 +638,7 @@ export const LOVE_TOPIC = {
         {
           word: "Trust",
           phonetic: "/trʌst/",
+          pos: "verb",
           meaning: "Sự tin tưởng",
           example: "I trust you.",
           illustration: "🤝"
@@ -612,6 +652,7 @@ export const LOVE_TOPIC = {
         {
           word: "Faith",
           phonetic: "/feɪθ/",
+          pos: "noun",
           meaning: "Niềm tin",
           example: "Have faith.",
           illustration: "✨"
@@ -625,6 +666,7 @@ export const LOVE_TOPIC = {
         {
           word: "Hope",
           phonetic: "/hoʊp/",
+          pos: "noun",
           meaning: "Hi vọng",
           example: "Never lose hope.",
           illustration: "🌟"
@@ -638,6 +680,7 @@ export const LOVE_TOPIC = {
         {
           word: "Heart",
           phonetic: "/hɑːrt/",
+          pos: "noun",
           meaning: "Trái tim",
           example: "You have my heart.",
           illustration: "❤️"
@@ -651,6 +694,7 @@ export const LOVE_TOPIC = {
         {
           word: "Fiancée",
           phonetic: "/ˌfiːɑːnˈseɪ/",
+          pos: "noun",
           meaning: "Hôn thê",
           example: "My fiancée.",
           illustration: "💍"
@@ -663,6 +707,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Lover",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈlʌvər/",
           meaning: "Người yêu",
@@ -678,6 +723,7 @@ export const LOVE_TOPIC = {
         {
           word: "Sweetheart",
           phonetic: "/ˈswiːthɑːrt/",
+          pos: "noun",
           meaning: "Người thương",
           example: "My sweetheart.",
           illustration: "💓"
@@ -691,6 +737,7 @@ export const LOVE_TOPIC = {
         {
           word: "Darling",
           phonetic: "/ˈdɑːrlɪŋ/",
+          pos: "noun",
           meaning: "Cưng ơi",
           example: "Hi, darling.",
           illustration: "💕"
@@ -704,6 +751,7 @@ export const LOVE_TOPIC = {
         {
           word: "Honey",
           phonetic: "/ˈhʌni/",
+          pos: "noun",
           meaning: "Anh yêu / Em yêu (gọi thân mật)",
           example: "Yes, honey.",
           illustration: "🍯"
@@ -717,6 +765,7 @@ export const LOVE_TOPIC = {
         {
           word: "Baby",
           phonetic: "/ˈbeɪbi/",
+          pos: "noun",
           meaning: "Em yêu / Anh yêu (gọi thân mật)",
           example: "Goodnight, baby.",
           illustration: "👶"
@@ -730,6 +779,7 @@ export const LOVE_TOPIC = {
         {
           word: "Dear",
           phonetic: "/dɪr/",
+          pos: "noun",
           meaning: "Người thân yêu",
           example: "Dear, listen to me.",
           illustration: "💖"
@@ -743,6 +793,7 @@ export const LOVE_TOPIC = {
         {
           word: "Cuddle",
           phonetic: "/ˈkʌdl/",
+          pos: "verb",
           meaning: "Ôm ấp",
           example: "Cuddle on the sofa.",
           illustration: "🤗"
@@ -756,6 +807,7 @@ export const LOVE_TOPIC = {
         {
           word: "Hold hands",
           phonetic: "/hoʊld hændz/",
+          pos: "phrase",
           meaning: "Nắm tay",
           example: "We held hands.",
           illustration: "🤝"
@@ -769,6 +821,7 @@ export const LOVE_TOPIC = {
         {
           word: "Embrace",
           phonetic: "/ɪmˈbreɪs/",
+          pos: "noun",
           meaning: "Ôm chầm",
           example: "A warm embrace.",
           illustration: "🤗"
@@ -781,6 +834,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Flirt",
+          pos: "verb",
           rating: "adult",
           phonetic: "/flɜːrt/",
           meaning: "Tán tỉnh",
@@ -796,6 +850,7 @@ export const LOVE_TOPIC = {
         {
           word: "Charm",
           phonetic: "/tʃɑːrm/",
+          pos: "noun",
           meaning: "Sự quyến rũ",
           example: "Turn on the charm.",
           illustration: "✨"
@@ -809,6 +864,7 @@ export const LOVE_TOPIC = {
         {
           word: "Attract",
           phonetic: "/əˈtrækt/",
+          pos: "verb",
           meaning: "Thu hút",
           example: "She attracts everyone.",
           illustration: "🧲"
@@ -822,6 +878,7 @@ export const LOVE_TOPIC = {
         {
           word: "Attraction",
           phonetic: "/əˈtrækʃən/",
+          pos: "noun",
           meaning: "Sự hấp dẫn",
           example: "Mutual attraction.",
           illustration: "💫"
@@ -835,6 +892,7 @@ export const LOVE_TOPIC = {
         {
           word: "Chemistry",
           phonetic: "/ˈkɛmɪstri/",
+          pos: "noun",
           meaning: "Sự hòa hợp",
           example: "We have chemistry.",
           illustration: "🧪"
@@ -848,6 +906,7 @@ export const LOVE_TOPIC = {
         {
           word: "Spark",
           phonetic: "/spɑːrk/",
+          pos: "noun",
           meaning: "Tia lửa tình",
           example: "Feel the spark.",
           illustration: "✨"
@@ -861,6 +920,7 @@ export const LOVE_TOPIC = {
         {
           word: "Butterflies",
           phonetic: "/ˈbʌtərflaɪz/",
+          pos: "noun",
           meaning: "Bồi hồi (trong bụng)",
           example: "Butterflies in my stomach.",
           illustration: "🦋"
@@ -874,6 +934,7 @@ export const LOVE_TOPIC = {
         {
           word: "Blush",
           phonetic: "/blʌʃ/",
+          pos: "verb",
           meaning: "Đỏ mặt",
           example: "She blushed.",
           illustration: "😊"
@@ -887,6 +948,7 @@ export const LOVE_TOPIC = {
         {
           word: "Dating",
           phonetic: "/ˈdeɪtɪŋ/",
+          pos: "verb",
           meaning: "Đang hẹn hò",
           example: "We are dating.",
           illustration: "💞"
@@ -900,6 +962,7 @@ export const LOVE_TOPIC = {
         {
           word: "Romantic",
           phonetic: "/roʊˈmæntɪk/",
+          pos: "adjective",
           meaning: "Lãng mạn",
           example: "A romantic dinner.",
           illustration: "🕯️"
@@ -913,6 +976,7 @@ export const LOVE_TOPIC = {
         {
           word: "Valentine",
           phonetic: "/ˈvæləntaɪn/",
+          pos: "noun",
           meaning: "Ngày Valentine",
           example: "Happy Valentine's Day.",
           illustration: "💌"
@@ -926,6 +990,7 @@ export const LOVE_TOPIC = {
         {
           word: "Rose",
           phonetic: "/roʊz/",
+          pos: "noun",
           meaning: "Hoa hồng",
           example: "Red roses.",
           illustration: "🌹"
@@ -939,6 +1004,7 @@ export const LOVE_TOPIC = {
         {
           word: "Chocolate",
           phonetic: "/ˈtʃɒklət/",
+          pos: "noun",
           meaning: "Sô-cô-la",
           example: "Valentine chocolate.",
           illustration: "🍫"
@@ -952,6 +1018,7 @@ export const LOVE_TOPIC = {
         {
           word: "Ring",
           phonetic: "/rɪŋ/",
+          pos: "noun",
           meaning: "Nhẫn",
           example: "Wedding ring.",
           illustration: "💍"
@@ -965,6 +1032,7 @@ export const LOVE_TOPIC = {
         {
           word: "Love letter",
           phonetic: "/lʌv ˈlɛtər/",
+          pos: "noun",
           meaning: "Thư tình",
           example: "A handwritten love letter.",
           illustration: "💌"
@@ -978,6 +1046,7 @@ export const LOVE_TOPIC = {
         {
           word: "Poem",
           phonetic: "/ˈpoʊɪm/",
+          pos: "noun",
           meaning: "Bài thơ",
           example: "Write a love poem.",
           illustration: "📜"
@@ -991,6 +1060,7 @@ export const LOVE_TOPIC = {
         {
           word: "Song",
           phonetic: "/sɒŋ/",
+          pos: "noun",
           meaning: "Bài hát",
           example: "A love song.",
           illustration: "🎶"
@@ -1004,6 +1074,7 @@ export const LOVE_TOPIC = {
         {
           word: "Relationship",
           phonetic: "/rɪˈleɪʃənʃɪp/",
+          pos: "noun",
           meaning: "Mối quan hệ",
           example: "A serious relationship.",
           illustration: "💞"
@@ -1017,6 +1088,7 @@ export const LOVE_TOPIC = {
         {
           word: "Love at first sight",
           phonetic: "/lʌv æt fɜːrst saɪt/",
+          pos: "phrase",
           meaning: "Yêu từ cái nhìn đầu tiên",
           example: "It was love at first sight.",
           illustration: "💘"
@@ -1030,6 +1102,7 @@ export const LOVE_TOPIC = {
         {
           word: "Forever",
           phonetic: "/fəˈrɛvər/",
+          pos: "adverb",
           meaning: "Mãi mãi",
           example: "Together forever.",
           illustration: "♾️"
@@ -1043,6 +1116,7 @@ export const LOVE_TOPIC = {
         {
           word: "Always",
           phonetic: "/ˈɔːlweɪz/",
+          pos: "adverb",
           meaning: "Luôn luôn",
           example: "Always with you.",
           illustration: "💞"
@@ -1056,6 +1130,7 @@ export const LOVE_TOPIC = {
         {
           word: "Remember",
           phonetic: "/rɪˈmɛmbər/",
+          pos: "verb",
           meaning: "Nhớ / nhớ đến",
           example: "Remember me.",
           illustration: "🧠"
@@ -1069,6 +1144,7 @@ export const LOVE_TOPIC = {
         {
           word: "Promise",
           phonetic: "/ˈprɒmɪs/",
+          pos: "noun",
           meaning: "Lời hứa",
           example: "I promise.",
           illustration: "🤝"
@@ -1082,6 +1158,7 @@ export const LOVE_TOPIC = {
         {
           word: "Commit",
           phonetic: "/kəˈmɪt/",
+          pos: "verb",
           meaning: "Cam kết",
           example: "Commit to love.",
           illustration: "💕"
@@ -1095,6 +1172,7 @@ export const LOVE_TOPIC = {
         {
           word: "Sacrifice",
           phonetic: "/ˈsækrɪfaɪs/",
+          pos: "noun",
           meaning: "Hy sinh",
           example: "A sacrifice for love.",
           illustration: "💗"
@@ -1108,6 +1186,7 @@ export const LOVE_TOPIC = {
         {
           word: "Jealousy",
           phonetic: "/ˈdʒɛləsi/",
+          pos: "noun",
           meaning: "Sự ghen tuông",
           example: "Jealousy destroys love.",
           illustration: "😒"
@@ -1121,6 +1200,7 @@ export const LOVE_TOPIC = {
         {
           word: "Break up",
           phonetic: "/breɪk ʌp/",
+          pos: "phrasal verb",
           meaning: "Chia tay",
           example: "They broke up.",
           illustration: "💔"
@@ -1134,6 +1214,7 @@ export const LOVE_TOPIC = {
         {
           word: "Broken heart",
           phonetic: "/ˈbroʊkən hɑːrt/",
+          pos: "noun",
           meaning: "Trái tim tan vỡ",
           example: "A broken heart.",
           illustration: "💔"
@@ -1146,6 +1227,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Cheat",
+          pos: "verb",
           rating: "adult",
           phonetic: "/tʃiːt/",
           meaning: "Phản bội",
@@ -1160,6 +1242,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Affair",
+          pos: "noun",
           rating: "adult",
           phonetic: "/əˈfɛr/",
           meaning: "Ngoại tình",
@@ -1175,6 +1258,7 @@ export const LOVE_TOPIC = {
         {
           word: "Single",
           phonetic: "/ˈsɪŋɡəl/",
+          pos: "adjective",
           meaning: "Độc thân",
           example: "I'm single.",
           illustration: "🧍"
@@ -1188,6 +1272,7 @@ export const LOVE_TOPIC = {
         {
           word: "Married",
           phonetic: "/ˈmærɪd/",
+          pos: "adjective",
           meaning: "Đã kết hôn",
           example: "He's married.",
           illustration: "💍"
@@ -1201,6 +1286,7 @@ export const LOVE_TOPIC = {
         {
           word: "Divorced",
           phonetic: "/dɪˈvɔːrst/",
+          pos: "adjective",
           meaning: "Đã ly hôn",
           example: "She got divorced.",
           illustration: "💔"
@@ -1214,6 +1300,7 @@ export const LOVE_TOPIC = {
         {
           word: "Widow",
           phonetic: "/ˈwɪdoʊ/",
+          pos: "noun",
           meaning: "Góa phụ",
           example: "A young widow.",
           illustration: "🖤"
@@ -1227,6 +1314,7 @@ export const LOVE_TOPIC = {
         {
           word: "Widower",
           phonetic: "/ˈwɪdoʊər/",
+          pos: "noun",
           meaning: "Người đàn ông góa vợ",
           example: "A kind widower.",
           illustration: "🖤"
@@ -1240,6 +1328,7 @@ export const LOVE_TOPIC = {
         {
           word: "Together",
           phonetic: "/təˈɡɛðər/",
+          pos: "adverb",
           meaning: "Cùng nhau",
           example: "Stay together.",
           illustration: "💑"
@@ -1253,6 +1342,7 @@ export const LOVE_TOPIC = {
         {
           word: "Apart",
           phonetic: "/əˈpɑːrt/",
+          pos: "adverb",
           meaning: "Xa cách",
           example: "Living apart.",
           illustration: "💔"
@@ -1266,6 +1356,7 @@ export const LOVE_TOPIC = {
         {
           word: "Longing",
           phonetic: "/ˈlɔːŋɪŋ/",
+          pos: "noun",
           meaning: "Khao khát",
           example: "A deep longing.",
           illustration: "💭"
@@ -1279,6 +1370,7 @@ export const LOVE_TOPIC = {
         {
           word: "Yearn",
           phonetic: "/jɜːrn/",
+          pos: "verb",
           meaning: "Khao khát",
           example: "I yearn for you.",
           illustration: "💞"
@@ -1291,6 +1383,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Desire",
+          pos: "noun",
           rating: "adult",
           phonetic: "/dɪˈzaɪər/",
           meaning: "Khao khát",
@@ -1306,6 +1399,7 @@ export const LOVE_TOPIC = {
         {
           word: "Caring",
           phonetic: "/ˈkɛrɪŋ/",
+          pos: "adjective",
           meaning: "Biết quan tâm",
           example: "A caring husband.",
           illustration: "💗"
@@ -1319,6 +1413,7 @@ export const LOVE_TOPIC = {
         {
           word: "Kindness",
           phonetic: "/ˈkaɪndnəs/",
+          pos: "noun",
           meaning: "Lòng tốt",
           example: "Show kindness.",
           illustration: "🌷"
@@ -1332,6 +1427,7 @@ export const LOVE_TOPIC = {
         {
           word: "Gentle",
           phonetic: "/ˈdʒɛntl/",
+          pos: "adjective",
           meaning: "Dịu dàng",
           example: "Gentle touch.",
           illustration: "🌸"
@@ -1345,6 +1441,7 @@ export const LOVE_TOPIC = {
         {
           word: "Tender",
           phonetic: "/ˈtɛndər/",
+          pos: "adjective",
           meaning: "Mềm mại / dịu dàng",
           example: "A tender kiss.",
           illustration: "💖"
@@ -1358,6 +1455,7 @@ export const LOVE_TOPIC = {
         {
           word: "Sweet",
           phonetic: "/swiːt/",
+          pos: "adjective",
           meaning: "Ngọt ngào",
           example: "Sweet dreams.",
           illustration: "🍬"
@@ -1371,6 +1469,7 @@ export const LOVE_TOPIC = {
         {
           word: "Cute",
           phonetic: "/kjuːt/",
+          pos: "adjective",
           meaning: "Dễ thương",
           example: "You are cute.",
           illustration: "🥰"
@@ -1384,6 +1483,7 @@ export const LOVE_TOPIC = {
         {
           word: "Adorable",
           phonetic: "/əˈdɔːrəbəl/",
+          pos: "adjective",
           meaning: "Đáng yêu",
           example: "Adorable baby.",
           illustration: "🥰"
@@ -1397,6 +1497,7 @@ export const LOVE_TOPIC = {
         {
           word: "Lovely",
           phonetic: "/ˈlʌvli/",
+          pos: "adjective",
           meaning: "Đáng yêu",
           example: "A lovely day.",
           illustration: "🌸"
@@ -1410,6 +1511,7 @@ export const LOVE_TOPIC = {
         {
           word: "Smile",
           phonetic: "/smaɪl/",
+          pos: "noun",
           meaning: "Nụ cười",
           example: "Your smile melts me.",
           illustration: "😊"
@@ -1423,6 +1525,7 @@ export const LOVE_TOPIC = {
         {
           word: "Laugh",
           phonetic: "/læf/",
+          pos: "verb",
           meaning: "Cười",
           example: "We laugh together.",
           illustration: "😂"
@@ -1436,6 +1539,7 @@ export const LOVE_TOPIC = {
         {
           word: "Cry",
           phonetic: "/kraɪ/",
+          pos: "verb",
           meaning: "Khóc",
           example: "Don't cry.",
           illustration: "😢"
@@ -1449,6 +1553,7 @@ export const LOVE_TOPIC = {
         {
           word: "Tears",
           phonetic: "/tɪrz/",
+          pos: "noun",
           meaning: "Nước mắt",
           example: "Happy tears.",
           illustration: "😢"
@@ -1462,6 +1567,7 @@ export const LOVE_TOPIC = {
         {
           word: "Memory",
           phonetic: "/ˈmɛməri/",
+          pos: "noun",
           meaning: "Kỷ niệm",
           example: "Sweet memory.",
           illustration: "💭"
@@ -1475,6 +1581,7 @@ export const LOVE_TOPIC = {
         {
           word: "Surprise",
           phonetic: "/sərˈpraɪz/",
+          pos: "noun",
           meaning: "Bất ngờ",
           example: "A sweet surprise.",
           illustration: "🎉"
@@ -1488,6 +1595,7 @@ export const LOVE_TOPIC = {
         {
           word: "Flower",
           phonetic: "/ˈflaʊər/",
+          pos: "noun",
           meaning: "Hoa",
           example: "A single flower.",
           illustration: "🌷"
@@ -1501,6 +1609,7 @@ export const LOVE_TOPIC = {
         {
           word: "Candle",
           phonetic: "/ˈkændl/",
+          pos: "noun",
           meaning: "Nến",
           example: "Candle dinner.",
           illustration: "🕯️"
@@ -1514,6 +1623,7 @@ export const LOVE_TOPIC = {
         {
           word: "Moonlight",
           phonetic: "/ˈmuːnlaɪt/",
+          pos: "noun",
           meaning: "Ánh trăng",
           example: "Walk in moonlight.",
           illustration: "🌙"
@@ -1527,6 +1637,7 @@ export const LOVE_TOPIC = {
         {
           word: "Sunset",
           phonetic: "/ˈsʌnsɛt/",
+          pos: "noun",
           meaning: "Hoàng hôn",
           example: "Watch the sunset.",
           illustration: "🌅"
@@ -1540,6 +1651,7 @@ export const LOVE_TOPIC = {
         {
           word: "Tenderness",
           phonetic: "/ˈtɛndərnəs/",
+          pos: "noun",
           meaning: "Sự dịu dàng",
           example: "Show tenderness.",
           illustration: "💝"
@@ -1553,6 +1665,7 @@ export const LOVE_TOPIC = {
         {
           word: "Soulmates",
           phonetic: "/ˈsoʊlmeɪts/",
+          pos: "noun",
           meaning: "Đôi tri kỷ",
           example: "True soulmates.",
           illustration: "💫"
@@ -1566,6 +1679,7 @@ export const LOVE_TOPIC = {
         {
           word: "Dedicate",
           phonetic: "/ˈdɛdɪkeɪt/",
+          pos: "verb",
           meaning: "Cống hiến / dành cho",
           example: "Dedicate a song.",
           illustration: "🎵"
@@ -1579,6 +1693,7 @@ export const LOVE_TOPIC = {
         {
           word: "Bond",
           phonetic: "/bɒnd/",
+          pos: "noun",
           meaning: "Sự gắn bó",
           example: "A strong bond.",
           illustration: "🔗"
@@ -1592,6 +1707,7 @@ export const LOVE_TOPIC = {
         {
           word: "Connection",
           phonetic: "/kəˈnɛkʃən/",
+          pos: "noun",
           meaning: "Sự kết nối",
           example: "Deep connection.",
           illustration: "💞"
@@ -1604,6 +1720,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Dating app",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈdeɪtɪŋ æp/",
           meaning: "Ứng dụng hẹn hò",
@@ -1619,6 +1736,7 @@ export const LOVE_TOPIC = {
         {
           word: "Swipe",
           phonetic: "/swaɪp/",
+          pos: "verb",
           meaning: "Vuốt",
           example: "Swipe right.",
           illustration: "👉"
@@ -1632,6 +1750,7 @@ export const LOVE_TOPIC = {
         {
           word: "Match",
           phonetic: "/mætʃ/",
+          pos: "noun",
           meaning: "Ghép đôi",
           example: "A new match.",
           illustration: "💘"
@@ -1645,6 +1764,7 @@ export const LOVE_TOPIC = {
         {
           word: "Online",
           phonetic: "/ˈɒnlaɪn/",
+          pos: "adjective",
           meaning: "Trực tuyến",
           example: "Online dating.",
           illustration: "💻"
@@ -1657,6 +1777,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Blind date",
+          pos: "noun",
           rating: "adult",
           phonetic: "/blaɪnd deɪt/",
           meaning: "Hẹn mù",
@@ -1672,6 +1793,7 @@ export const LOVE_TOPIC = {
         {
           word: "First date",
           phonetic: "/fɜːrst deɪt/",
+          pos: "noun",
           meaning: "Hẹn hò lần đầu",
           example: "Nervous first date.",
           illustration: "💕"
@@ -1685,6 +1807,7 @@ export const LOVE_TOPIC = {
         {
           word: "Confession",
           phonetic: "/kənˈfɛʃən/",
+          pos: "noun",
           meaning: "Lời tỏ tình",
           example: "A love confession.",
           illustration: "💌"
@@ -1698,6 +1821,7 @@ export const LOVE_TOPIC = {
         {
           word: "Confess",
           phonetic: "/kənˈfɛs/",
+          pos: "verb",
           meaning: "Tỏ tình",
           example: "Confess your feelings.",
           illustration: "💗"
@@ -1711,6 +1835,7 @@ export const LOVE_TOPIC = {
         {
           word: "Reject",
           phonetic: "/rɪˈdʒɛkt/",
+          pos: "verb",
           meaning: "Từ chối",
           example: "She rejected him.",
           illustration: "💔"
@@ -1724,6 +1849,7 @@ export const LOVE_TOPIC = {
         {
           word: "Accept",
           phonetic: "/əkˈsɛpt/",
+          pos: "verb",
           meaning: "Chấp nhận",
           example: "He accepted her love.",
           illustration: "💗"
@@ -1736,6 +1862,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Flirty",
+          pos: "adjective",
           rating: "adult",
           phonetic: "/ˈflɜːrti/",
           meaning: "Hay tán tỉnh",
@@ -1751,6 +1878,7 @@ export const LOVE_TOPIC = {
         {
           word: "Cheeky",
           phonetic: "/ˈtʃiːki/",
+          pos: "adjective",
           meaning: "Táo bạo dễ thương",
           example: "A cheeky grin.",
           illustration: "😏"
@@ -1764,6 +1892,7 @@ export const LOVE_TOPIC = {
         {
           word: "Shy",
           phonetic: "/ʃaɪ/",
+          pos: "adjective",
           meaning: "Nhút nhát",
           example: "A shy boy.",
           illustration: "😳"
@@ -1777,6 +1906,7 @@ export const LOVE_TOPIC = {
         {
           word: "Bold",
           phonetic: "/boʊld/",
+          pos: "adjective",
           meaning: "Bạo dạn",
           example: "A bold move.",
           illustration: "💪"
@@ -1790,6 +1920,7 @@ export const LOVE_TOPIC = {
         {
           word: "Gentleman",
           phonetic: "/ˈdʒɛntlmən/",
+          pos: "noun",
           meaning: "Quý ông",
           example: "A true gentleman.",
           illustration: "🎩"
@@ -1803,6 +1934,7 @@ export const LOVE_TOPIC = {
         {
           word: "Lady",
           phonetic: "/ˈleɪdi/",
+          pos: "noun",
           meaning: "Quý cô",
           example: "A fine lady.",
           illustration: "👗"
@@ -1816,6 +1948,7 @@ export const LOVE_TOPIC = {
         {
           word: "Beloved",
           phonetic: "/bɪˈlʌvəd/",
+          pos: "noun",
           meaning: "Người yêu dấu",
           example: "My beloved.",
           illustration: "💓"
@@ -1829,6 +1962,7 @@ export const LOVE_TOPIC = {
         {
           word: "Admire",
           phonetic: "/ədˈmaɪər/",
+          pos: "verb",
           meaning: "Ngưỡng mộ",
           example: "I admire you.",
           illustration: "✨"
@@ -1842,6 +1976,7 @@ export const LOVE_TOPIC = {
         {
           word: "Admirer",
           phonetic: "/ədˈmaɪərər/",
+          pos: "noun",
           meaning: "Người hâm mộ",
           example: "A secret admirer.",
           illustration: "💌"
@@ -1855,6 +1990,7 @@ export const LOVE_TOPIC = {
         {
           word: "Compliment",
           phonetic: "/ˈkɒmplɪmənt/",
+          pos: "noun",
           meaning: "Lời khen",
           example: "A sweet compliment.",
           illustration: "💬"
@@ -1868,6 +2004,7 @@ export const LOVE_TOPIC = {
         {
           word: "Flattery",
           phonetic: "/ˈflætəri/",
+          pos: "noun",
           meaning: "Lời tâng bốc",
           example: "Empty flattery.",
           illustration: "🗨️"
@@ -1881,6 +2018,7 @@ export const LOVE_TOPIC = {
         {
           word: "Magnetic",
           phonetic: "/mæɡˈnɛtɪk/",
+          pos: "adjective",
           meaning: "Cuốn hút",
           example: "Magnetic personality.",
           illustration: "🧲"
@@ -1894,6 +2032,7 @@ export const LOVE_TOPIC = {
         {
           word: "Irresistible",
           phonetic: "/ˌɪrɪˈzɪstəbl/",
+          pos: "adjective",
           meaning: "Không thể cưỡng lại",
           example: "An irresistible smile.",
           illustration: "💖"
@@ -1907,6 +2046,7 @@ export const LOVE_TOPIC = {
         {
           word: "Tenderly",
           phonetic: "/ˈtɛndərli/",
+          pos: "adverb",
           meaning: "Dịu dàng",
           example: "Look tenderly.",
           illustration: "💗"
@@ -1919,6 +2059,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Unfaithful",
+          pos: "adjective",
           rating: "adult",
           phonetic: "/ʌnˈfeɪθfəl/",
           meaning: "Không chung thủy",
@@ -1934,6 +2075,7 @@ export const LOVE_TOPIC = {
         {
           word: "Betray",
           phonetic: "/bɪˈtreɪ/",
+          pos: "verb",
           meaning: "Phản bội",
           example: "Never betray me.",
           illustration: "💔"
@@ -1947,6 +2089,7 @@ export const LOVE_TOPIC = {
         {
           word: "Reunite",
           phonetic: "/ˌriːjuːˈnaɪt/",
+          pos: "verb",
           meaning: "Đoàn tụ",
           example: "Lovers reunite.",
           illustration: "💞"
@@ -1960,6 +2103,7 @@ export const LOVE_TOPIC = {
         {
           word: "Long-distance",
           phonetic: "/lɒŋ ˈdɪstəns/",
+          pos: "adjective",
           meaning: "Yêu xa",
           example: "Long-distance relationship.",
           illustration: "📱"
@@ -1973,6 +2117,7 @@ export const LOVE_TOPIC = {
         {
           word: "Move in",
           phonetic: "/muːv ɪn/",
+          pos: "phrasal verb",
           meaning: "Dọn đến ở chung",
           example: "Move in together.",
           illustration: "🏠"
@@ -1985,6 +2130,7 @@ export const LOVE_TOPIC = {
         },
         {
           word: "Elope",
+          pos: "verb",
           rating: "adult",
           phonetic: "/ɪˈloʊp/",
           meaning: "Bỏ trốn để cưới",
@@ -2000,6 +2146,7 @@ export const LOVE_TOPIC = {
         {
           word: "Breakup",
           phonetic: "/ˈbreɪkʌp/",
+          pos: "noun",
           meaning: "Cuộc chia tay",
           example: "After the breakup.",
           illustration: "💔"
@@ -2013,6 +2160,7 @@ export const LOVE_TOPIC = {
         {
           word: "Reconcile",
           phonetic: "/ˈrɛkənsaɪl/",
+          pos: "verb",
           meaning: "Làm lành",
           example: "They reconciled.",
           illustration: "🤝"
@@ -2026,6 +2174,7 @@ export const LOVE_TOPIC = {
         {
           word: "Soulful",
           phonetic: "/ˈsoʊlfəl/",
+          pos: "adjective",
           meaning: "Sâu lắng",
           example: "A soulful song.",
           illustration: "💓"
@@ -2039,6 +2188,7 @@ export const LOVE_TOPIC = {
         {
           word: "Heartfelt",
           phonetic: "/ˈhɑːrtfɛlt/",
+          pos: "adjective",
           meaning: "Chân thành",
           example: "A heartfelt thanks.",
           illustration: "💖"
@@ -2052,6 +2202,7 @@ export const LOVE_TOPIC = {
         {
           word: "Unconditional",
           phonetic: "/ˌʌnkənˈdɪʃənəl/",
+          pos: "adjective",
           meaning: "Vô điều kiện",
           example: "Unconditional love.",
           illustration: "♾️"
@@ -2065,6 +2216,7 @@ export const LOVE_TOPIC = {
         {
           word: "Eternal",
           phonetic: "/ɪˈtɜːrnəl/",
+          pos: "adjective",
           meaning: "Vĩnh cửu",
           example: "Eternal love.",
           illustration: "♾️"

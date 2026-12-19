@@ -9,16 +9,16 @@ export const TOEIC_PART5_TENSES_LESSON = {
   icon: "⏳",
   examTag: "toeic",
   vocabulary: [
-    { word: "Currently", phonetic: "/ˈkʌrəntli/", meaning: "Hiện tại", example: "The team is currently reviewing the plan.", illustration: "🟢" },
-    { word: "Recently", phonetic: "/ˈriːsəntli/", meaning: "Gần đây", example: "We have recently launched a new product.", illustration: "🆕" },
-    { word: "Yesterday", phonetic: "/ˈjestədeɪ/", meaning: "Hôm qua", example: "She submitted the report yesterday.", illustration: "📅" },
-    { word: "By next month", phonetic: "/baɪ nekst mʌnθ/", meaning: "Trước tháng sau", example: "We will finish by next month.", illustration: "📆" },
-    { word: "Already", phonetic: "/ɔːlˈredi/", meaning: "Đã (rồi)", example: "I have already sent the email.", illustration: "✅" },
-    { word: "Since 2019", phonetic: "/sɪns/", meaning: "Từ năm 2019", example: "He has worked here since 2019.", illustration: "📌" },
-    { word: "For two years", phonetic: "/fɔːr tuː jɪəz/", meaning: "Trong 2 năm", example: "She has lived here for two years.", illustration: "⌛" },
-    { word: "At the moment", phonetic: "/æt ðə ˈməʊmənt/", meaning: "Ngay lúc này", example: "He is meeting a client at the moment.", illustration: "🕒" },
-    { word: "Tomorrow", phonetic: "/təˈmɒrəʊ/", meaning: "Ngày mai", example: "I will call you tomorrow.", illustration: "🌅" },
-    { word: "Last week", phonetic: "/lɑːst wiːk/", meaning: "Tuần trước", example: "We met last week.", illustration: "🗓️" }
+    { word: "Currently", phonetic: "/ˈkʌrəntli/", pos: "adverb", meaning: "Hiện tại", example: "The team is currently reviewing the plan.", illustration: "🟢" },
+    { word: "Recently", phonetic: "/ˈriːsəntli/", pos: "adverb", meaning: "Gần đây", example: "We have recently launched a new product.", illustration: "🆕" },
+    { word: "Yesterday", phonetic: "/ˈjestədeɪ/", pos: "noun", meaning: "Hôm qua", example: "She submitted the report yesterday.", illustration: "📅" },
+    { word: "By next month", phonetic: "/baɪ nekst mʌnθ/", pos: "phrase", meaning: "Trước tháng sau", example: "We will finish by next month.", illustration: "📆" },
+    { word: "Already", phonetic: "/ɔːlˈredi/", pos: "adverb", meaning: "Đã (rồi)", example: "I have already sent the email.", illustration: "✅" },
+    { word: "Since 2019", phonetic: "/sɪns/", pos: "phrase", meaning: "Từ năm 2019", example: "He has worked here since 2019.", illustration: "📌" },
+    { word: "For two years", phonetic: "/fɔːr tuː jɪəz/", pos: "phrase", meaning: "Trong 2 năm", example: "She has lived here for two years.", illustration: "⌛" },
+    { word: "At the moment", phonetic: "/æt ðə ˈməʊmənt/", pos: "phrase", meaning: "Ngay lúc này", example: "He is meeting a client at the moment.", illustration: "🕒" },
+    { word: "Tomorrow", phonetic: "/təˈmɒrəʊ/", pos: "noun", meaning: "Ngày mai", example: "I will call you tomorrow.", illustration: "🌅" },
+    { word: "Last week", phonetic: "/lɑːst wiːk/", pos: "noun", meaning: "Tuần trước", example: "We met last week.", illustration: "🗓️" }
   ],
   grammar: [
     {

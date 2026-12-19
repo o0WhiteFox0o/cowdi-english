@@ -9,16 +9,16 @@ export const IELTS_VOCAB_MEDIA_LESSON = {
   icon: "📰",
   examTag: "ielts",
   vocabulary: [
-    { word: "Mass media", phonetic: "/mæs ˈmiːdiə/", meaning: "Truyền thông đại chúng", example: "Mass media shapes public opinion.", illustration: "📺" },
-    { word: "Bias", phonetic: "/ˈbaɪəs/", meaning: "Thiên vị", example: "Some news outlets show clear political bias.", illustration: "⚖️" },
-    { word: "Censorship", phonetic: "/ˈsensəʃɪp/", meaning: "Kiểm duyệt", example: "Government censorship limits free speech.", illustration: "🚫" },
-    { word: "Misinformation", phonetic: "/ˌmɪsɪnfəˈmeɪʃən/", meaning: "Thông tin sai lệch", example: "Misinformation spreads quickly online.", illustration: "❌" },
-    { word: "Influencer", phonetic: "/ˈɪnfluənsər/", meaning: "Người ảnh hưởng", example: "Influencers shape consumer behavior.", illustration: "📸" },
-    { word: "Sensational", phonetic: "/senˈseɪʃənl/", meaning: "Giật gân", example: "Tabloids often publish sensational stories.", illustration: "📢" },
-    { word: "Coverage", phonetic: "/ˈkʌvərɪdʒ/", meaning: "Phạm vi đưa tin", example: "The election received extensive coverage.", illustration: "🎙️" },
-    { word: "Anonymity", phonetic: "/ˌænəˈnɪmɪti/", meaning: "Sự ẩn danh", example: "Online anonymity encourages cyberbullying.", illustration: "🎭" },
-    { word: "Echo chamber", phonetic: "/ˈekoʊ ˈtʃeɪmbər/", meaning: "Buồng vang (chỉ thấy ý kiến giống mình)", example: "Social media creates echo chambers.", illustration: "🔁" },
-    { word: "Propaganda", phonetic: "/ˌprɒpəˈɡændə/", meaning: "Tuyên truyền", example: "Wartime propaganda manipulated public opinion.", illustration: "📣" }
+    { word: "Mass media", phonetic: "/mæs ˈmiːdiə/", pos: "noun", meaning: "Truyền thông đại chúng", example: "Mass media shapes public opinion.", illustration: "📺" },
+    { word: "Bias", phonetic: "/ˈbaɪəs/", pos: "noun", meaning: "Thiên vị", example: "Some news outlets show clear political bias.", illustration: "⚖️" },
+    { word: "Censorship", phonetic: "/ˈsensəʃɪp/", pos: "noun", meaning: "Kiểm duyệt", example: "Government censorship limits free speech.", illustration: "🚫" },
+    { word: "Misinformation", phonetic: "/ˌmɪsɪnfəˈmeɪʃən/", pos: "noun", meaning: "Thông tin sai lệch", example: "Misinformation spreads quickly online.", illustration: "❌" },
+    { word: "Influencer", phonetic: "/ˈɪnfluənsər/", pos: "noun", meaning: "Người ảnh hưởng", example: "Influencers shape consumer behavior.", illustration: "📸" },
+    { word: "Sensational", phonetic: "/senˈseɪʃənl/", pos: "adjective", meaning: "Giật gân", example: "Tabloids often publish sensational stories.", illustration: "📢" },
+    { word: "Coverage", phonetic: "/ˈkʌvərɪdʒ/", pos: "noun", meaning: "Phạm vi đưa tin", example: "The election received extensive coverage.", illustration: "🎙️" },
+    { word: "Anonymity", phonetic: "/ˌænəˈnɪmɪti/", pos: "noun", meaning: "Sự ẩn danh", example: "Online anonymity encourages cyberbullying.", illustration: "🎭" },
+    { word: "Echo chamber", phonetic: "/ˈekoʊ ˈtʃeɪmbər/", pos: "noun", meaning: "Buồng vang (chỉ thấy ý kiến giống mình)", example: "Social media creates echo chambers.", illustration: "🔁" },
+    { word: "Propaganda", phonetic: "/ˌprɒpəˈɡændə/", pos: "noun", meaning: "Tuyên truyền", example: "Wartime propaganda manipulated public opinion.", illustration: "📣" }
   ],
   grammar: [
     {

@@ -18,6 +18,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Dog",
           phonetic: "/dɒɡ/",
+          pos: "noun",
           meaning: "Chó",
           example: "The dog is chasing its tail.",
           illustration: "🐕",
@@ -33,6 +34,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cat",
           phonetic: "/kæt/",
+          pos: "noun",
           meaning: "Mèo",
           example: "The cat sleeps on the sofa.",
           illustration: "🐈",
@@ -48,6 +50,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Rabbit",
           phonetic: "/ˈræbɪt/",
+          pos: "noun",
           meaning: "Thỏ",
           example: "The rabbit has long ears.",
           illustration: "🐰",
@@ -62,6 +65,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Hamster",
           phonetic: "/ˈhæmstər/",
+          pos: "noun",
           meaning: "Chuột hamster",
           example: "My hamster loves sunflower seeds.",
           illustration: "🐹",
@@ -76,6 +80,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Goldfish",
           phonetic: "/ˈɡoʊldfɪʃ/",
+          pos: "noun",
           meaning: "Cá vàng",
           example: "The goldfish swims in a bowl.",
           illustration: "🐟",
@@ -90,6 +95,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Parrot",
           phonetic: "/ˈpærət/",
+          pos: "noun",
           meaning: "Vẹt",
           example: "The parrot can repeat words.",
           illustration: "🦜",
@@ -104,6 +110,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Chicken",
           phonetic: "/ˈtʃɪkɪn/",
+          pos: "noun",
           meaning: "Gà",
           example: "The chicken lays eggs every day.",
           illustration: "🐔",
@@ -120,6 +127,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Duck",
           phonetic: "/dʌk/",
+          pos: "noun",
           meaning: "Vịt",
           example: "The duck swims in the pond.",
           illustration: "🦆",
@@ -134,6 +142,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Horse",
           phonetic: "/hɔːrs/",
+          pos: "noun",
           meaning: "Ngựa",
           example: "She rides a horse at the farm.",
           illustration: "🐴",
@@ -148,6 +157,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cow",
           phonetic: "/kaʊ/",
+          pos: "noun",
           meaning: "Bò",
           example: "The cow gives us milk.",
           illustration: "🐄",
@@ -162,6 +172,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Pig",
           phonetic: "/pɪɡ/",
+          pos: "noun",
           meaning: "Lợn",
           example: "The pig lives in the barn.",
           illustration: "🐷",
@@ -176,6 +187,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Sheep",
           phonetic: "/ʃiːp/",
+          pos: "noun",
           meaning: "Cừu",
           example: "The sheep has soft white wool.",
           illustration: "🐑",
@@ -190,6 +202,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Goat",
           phonetic: "/ɡoʊt/",
+          pos: "noun",
           meaning: "Dê",
           example: "The goat eats grass on the hill.",
           illustration: "🐐",
@@ -205,6 +218,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Turtle",
           phonetic: "/ˈtɜːrtəl/",
+          pos: "noun",
           meaning: "Rùa",
           example: "The turtle moves very slowly.",
           illustration: "🐢",
@@ -228,6 +242,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Lion",
           phonetic: "/ˈlaɪən/",
+          pos: "noun",
           meaning: "Sư tử",
           example: "The lion is the king of the jungle.",
           illustration: "🦁",
@@ -243,6 +258,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Tiger",
           phonetic: "/ˈtaɪɡər/",
+          pos: "noun",
           meaning: "Hổ",
           example: "The tiger has beautiful stripes.",
           illustration: "🐅",
@@ -257,6 +273,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Elephant",
           phonetic: "/ˈɛlɪfənt/",
+          pos: "noun",
           meaning: "Voi",
           example: "The elephant has a long trunk.",
           illustration: "🐘",
@@ -272,6 +289,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Monkey",
           phonetic: "/ˈmʌŋki/",
+          pos: "noun",
           meaning: "Khỉ",
           example: "The monkey climbs trees quickly.",
           illustration: "🐒",
@@ -287,6 +305,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Bear",
           phonetic: "/bɛr/",
+          pos: "noun",
           meaning: "Gấu",
           example: "The bear catches fish in the river.",
           illustration: "🐻",
@@ -301,6 +320,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Wolf",
           phonetic: "/wʊlf/",
+          pos: "noun",
           meaning: "Sói",
           example: "The wolf howls at the moon.",
           illustration: "🐺",
@@ -317,6 +337,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Fox",
           phonetic: "/fɒks/",
+          pos: "noun",
           meaning: "Cáo",
           example: "The fox is clever and quick.",
           illustration: "🦊",
@@ -333,6 +354,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Deer",
           phonetic: "/dɪr/",
+          pos: "noun",
           meaning: "Hươu / Nai",
           example: "The deer ran through the forest.",
           illustration: "🦌",
@@ -347,6 +369,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Giraffe",
           phonetic: "/dʒɪˈræf/",
+          pos: "noun",
           meaning: "Hươu cao cổ",
           example: "The giraffe has a very long neck.",
           illustration: "🦒",
@@ -362,6 +385,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Zebra",
           phonetic: "/ˈziːbrə/",
+          pos: "noun",
           meaning: "Ngựa vằn",
           example: "The zebra has black and white stripes.",
           illustration: "🦓",
@@ -376,6 +400,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Panda",
           phonetic: "/ˈpændə/",
+          pos: "noun",
           meaning: "Gấu trúc",
           example: "The panda eats bamboo.",
           illustration: "🐼",
@@ -392,6 +417,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Crocodile",
           phonetic: "/ˈkrɒkədaɪl/",
+          pos: "noun",
           meaning: "Cá sấu",
           example: "The crocodile lives in the river.",
           illustration: "🐊",
@@ -406,6 +432,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Snake",
           phonetic: "/sneɪk/",
+          pos: "noun",
           meaning: "Rắn",
           example: "The snake slithers through the grass.",
           illustration: "🐍",
@@ -420,6 +447,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Eagle",
           phonetic: "/ˈiːɡəl/",
+          pos: "noun",
           meaning: "Đại bàng",
           example: "The eagle flies high in the sky.",
           illustration: "🦅",
@@ -435,6 +463,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Penguin",
           phonetic: "/ˈpɛŋɡwɪn/",
+          pos: "noun",
           meaning: "Chim cánh cụt",
           example: "Penguins live in cold places.",
           illustration: "🐧",
@@ -458,6 +487,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Fish",
           phonetic: "/fɪʃ/",
+          pos: "noun",
           meaning: "Cá",
           example: "Fish live in water.",
           illustration: "🐟",
@@ -472,6 +502,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Shark",
           phonetic: "/ʃɑːrk/",
+          pos: "noun",
           meaning: "Cá mập",
           example: "The shark swims very fast.",
           illustration: "🦈",
@@ -488,6 +519,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Whale",
           phonetic: "/weɪl/",
+          pos: "noun",
           meaning: "Cá voi",
           example: "The whale is the largest animal.",
           illustration: "🐋",
@@ -503,6 +535,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Dolphin",
           phonetic: "/ˈdɒlfɪn/",
+          pos: "noun",
           meaning: "Cá heo",
           example: "Dolphins are very intelligent.",
           illustration: "🐬",
@@ -518,6 +551,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Octopus",
           phonetic: "/ˈɒktəpəs/",
+          pos: "noun",
           meaning: "Bạch tuộc",
           example: "The octopus has eight arms.",
           illustration: "🐙",
@@ -533,6 +567,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Crab",
           phonetic: "/kræb/",
+          pos: "noun",
           meaning: "Cua",
           example: "The crab walks sideways.",
           illustration: "🦀",
@@ -548,6 +583,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Jellyfish",
           phonetic: "/ˈdʒɛlifɪʃ/",
+          pos: "noun",
           meaning: "Sứa",
           example: "Be careful of jellyfish at the beach.",
           illustration: "🪼",
@@ -562,6 +598,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Starfish",
           phonetic: "/ˈstɑːrfɪʃ/",
+          pos: "noun",
           meaning: "Sao biển",
           example: "The starfish has five arms.",
           illustration: "⭐",
@@ -576,6 +613,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Butterfly",
           phonetic: "/ˈbʌtərflaɪ/",
+          pos: "noun",
           meaning: "Bướm",
           example: "The butterfly landed on the flower.",
           illustration: "🦋",
@@ -591,6 +629,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Bee",
           phonetic: "/biː/",
+          pos: "noun",
           meaning: "Ong",
           example: "Bees make honey.",
           illustration: "🐝",
@@ -607,6 +646,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Ant",
           phonetic: "/ænt/",
+          pos: "noun",
           meaning: "Kiến",
           example: "Ants are very hardworking.",
           illustration: "🐜",
@@ -621,6 +661,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Spider",
           phonetic: "/ˈspaɪdər/",
+          pos: "noun",
           meaning: "Nhện",
           example: "The spider spins a web.",
           illustration: "🕷️",
@@ -637,6 +678,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Mosquito",
           phonetic: "/məˈskiːtoʊ/",
+          pos: "noun",
           meaning: "Muỗi",
           example: "Mosquitoes bite and cause itching.",
           illustration: "🦟",
@@ -651,6 +693,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Ladybug",
           phonetic: "/ˈleɪdibʌɡ/",
+          pos: "noun",
           meaning: "Bọ rùa",
           example: "The ladybug is red with black spots.",
           illustration: "🐞",
@@ -673,6 +716,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Mouse",
           phonetic: "/maʊs/",
+          pos: "noun",
           meaning: "Chuột",
           example: "A little mouse.",
           illustration: "🐁"
@@ -686,6 +730,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Rat",
           phonetic: "/ræt/",
+          pos: "noun",
           meaning: "Chuột lớn",
           example: "City rat.",
           illustration: "🐀"
@@ -699,6 +744,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Ape",
           phonetic: "/eɪp/",
+          pos: "noun",
           meaning: "Khỉ lớn",
           example: "Great ape.",
           illustration: "🦍"
@@ -712,6 +758,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Gorilla",
           phonetic: "/ɡəˈrɪlə/",
+          pos: "noun",
           meaning: "Khỉ đột",
           example: "Silverback gorilla.",
           illustration: "🦍"
@@ -725,6 +772,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Chimpanzee",
           phonetic: "/ˌtʃɪmpænˈziː/",
+          pos: "noun",
           meaning: "Tinh tinh",
           example: "Smart chimpanzee.",
           illustration: "🐒"
@@ -738,6 +786,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Polar bear",
           phonetic: "/ˈpoʊlər bɛr/",
+          pos: "noun",
           meaning: "Gấu trắng",
           example: "Arctic polar bear.",
           illustration: "🐻‍❄️"
@@ -751,6 +800,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Kangaroo",
           phonetic: "/ˌkæŋɡəˈruː/",
+          pos: "noun",
           meaning: "Kangaroo",
           example: "Australian kangaroo.",
           illustration: "🦘"
@@ -764,6 +814,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Koala",
           phonetic: "/koʊˈɑːlə/",
+          pos: "noun",
           meaning: "Gấu túi",
           example: "Sleepy koala.",
           illustration: "🐨"
@@ -777,6 +828,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Moose",
           phonetic: "/muːs/",
+          pos: "noun",
           meaning: "Nai sừng tấm",
           example: "Canadian moose.",
           illustration: "🫎"
@@ -790,6 +842,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Squirrel",
           phonetic: "/ˈskwɪrəl/",
+          pos: "noun",
           meaning: "Sóc",
           example: "Busy squirrel.",
           illustration: "🐿️"
@@ -803,6 +856,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Hedgehog",
           phonetic: "/ˈhɛdʒhɒɡ/",
+          pos: "noun",
           meaning: "Nhím",
           example: "Prickly hedgehog.",
           illustration: "🦔"
@@ -816,6 +870,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Bat",
           phonetic: "/bæt/",
+          pos: "noun",
           meaning: "Dơi",
           example: "Bats at night.",
           illustration: "🦇"
@@ -829,6 +884,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Owl",
           phonetic: "/aʊl/",
+          pos: "noun",
           meaning: "Cú",
           example: "Wise owl.",
           illustration: "🦉"
@@ -842,6 +898,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Hawk",
           phonetic: "/hɔːk/",
+          pos: "noun",
           meaning: "Chim ưng",
           example: "Sharp-eyed hawk.",
           illustration: "🦅"
@@ -855,6 +912,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Falcon",
           phonetic: "/ˈfælkən/",
+          pos: "noun",
           meaning: "Chim cắt",
           example: "Peregrine falcon.",
           illustration: "🦅"
@@ -868,6 +926,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Peacock",
           phonetic: "/ˈpiːkɒk/",
+          pos: "noun",
           meaning: "Công",
           example: "Beautiful peacock.",
           illustration: "🦚"
@@ -881,6 +940,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Swan",
           phonetic: "/swɒn/",
+          pos: "noun",
           meaning: "Thiên nga",
           example: "Graceful swan.",
           illustration: "🦢"
@@ -894,6 +954,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Flamingo",
           phonetic: "/fləˈmɪŋɡoʊ/",
+          pos: "noun",
           meaning: "Hồng hạc",
           example: "Pink flamingo.",
           illustration: "🦩"
@@ -907,6 +968,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Ostrich",
           phonetic: "/ˈɒstrɪtʃ/",
+          pos: "noun",
           meaning: "Đà điểu",
           example: "Fast ostrich.",
           illustration: "🦤"
@@ -920,6 +982,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Turkey",
           phonetic: "/ˈtɜːrki/",
+          pos: "noun",
           meaning: "Gà tây",
           example: "Wild turkey.",
           illustration: "🦃"
@@ -933,6 +996,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Crow",
           phonetic: "/kroʊ/",
+          pos: "noun",
           meaning: "Quạ",
           example: "Black crow.",
           illustration: "🐦"
@@ -946,6 +1010,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Sparrow",
           phonetic: "/ˈspæroʊ/",
+          pos: "noun",
           meaning: "Chim sẻ",
           example: "Little sparrow.",
           illustration: "🐦"
@@ -959,6 +1024,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Robin",
           phonetic: "/ˈrɒbɪn/",
+          pos: "noun",
           meaning: "Chim cổ đỏ",
           example: "Robin sings.",
           illustration: "🐦"
@@ -972,6 +1038,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Pigeon",
           phonetic: "/ˈpɪdʒən/",
+          pos: "noun",
           meaning: "Bồ câu",
           example: "City pigeon.",
           illustration: "🕊️"
@@ -985,6 +1052,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Dove",
           phonetic: "/dʌv/",
+          pos: "noun",
           meaning: "Bồ câu trắng",
           example: "Peace dove.",
           illustration: "🕊️"
@@ -998,6 +1066,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Squid",
           phonetic: "/skwɪd/",
+          pos: "noun",
           meaning: "Mực",
           example: "Giant squid.",
           illustration: "🦑"
@@ -1011,6 +1080,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Lobster",
           phonetic: "/ˈlɒbstər/",
+          pos: "noun",
           meaning: "Tôm hùm",
           example: "Big lobster.",
           illustration: "🦞"
@@ -1024,6 +1094,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Shrimp",
           phonetic: "/ʃrɪmp/",
+          pos: "noun",
           meaning: "Tôm",
           example: "Fresh shrimp.",
           illustration: "🦐"
@@ -1037,6 +1108,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Seahorse",
           phonetic: "/ˈsiːhɔːrs/",
+          pos: "noun",
           meaning: "Cá ngựa",
           example: "Tiny seahorse.",
           illustration: "🐴"
@@ -1050,6 +1122,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Tortoise",
           phonetic: "/ˈtɔːrtəs/",
+          pos: "noun",
           meaning: "Rùa cạn",
           example: "Slow tortoise.",
           illustration: "🐢"
@@ -1063,6 +1136,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Lizard",
           phonetic: "/ˈlɪzərd/",
+          pos: "noun",
           meaning: "Thằn lằn",
           example: "Small lizard.",
           illustration: "🦎"
@@ -1076,6 +1150,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Alligator",
           phonetic: "/ˈælɪɡeɪtər/",
+          pos: "noun",
           meaning: "Cá sấu Mỹ",
           example: "Swamp alligator.",
           illustration: "🐊"
@@ -1089,6 +1164,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Frog",
           phonetic: "/frɒɡ/",
+          pos: "noun",
           meaning: "Ếch",
           example: "Green frog.",
           illustration: "🐸"
@@ -1102,6 +1178,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Toad",
           phonetic: "/toʊd/",
+          pos: "noun",
           meaning: "Cóc",
           example: "Warty toad.",
           illustration: "🐸"
@@ -1115,6 +1192,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Caterpillar",
           phonetic: "/ˈkætərpɪlər/",
+          pos: "noun",
           meaning: "Sâu bướm",
           example: "Hungry caterpillar.",
           illustration: "🐛"
@@ -1128,6 +1206,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Wasp",
           phonetic: "/wɒsp/",
+          pos: "noun",
           meaning: "Ong bắp cày",
           example: "Angry wasp.",
           illustration: "🐝"
@@ -1141,6 +1220,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Fly",
           phonetic: "/flaɪ/",
+          pos: "noun",
           meaning: "Ruồi",
           example: "Annoying fly.",
           illustration: "🪰"
@@ -1154,6 +1234,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Dragonfly",
           phonetic: "/ˈdræɡənflaɪ/",
+          pos: "noun",
           meaning: "Chuồn chuồn",
           example: "Dragonfly by pond.",
           illustration: "🪲"
@@ -1167,6 +1248,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cricket",
           phonetic: "/ˈkrɪkɪt/",
+          pos: "noun",
           meaning: "Dế",
           example: "Cricket sound.",
           illustration: "🦗"
@@ -1180,6 +1262,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Grasshopper",
           phonetic: "/ˈɡræshɒpər/",
+          pos: "noun",
           meaning: "Cào cào",
           example: "Green grasshopper.",
           illustration: "🦗"
@@ -1193,6 +1276,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Beetle",
           phonetic: "/ˈbiːtl/",
+          pos: "noun",
           meaning: "Bọ cánh cứng",
           example: "Stag beetle.",
           illustration: "🪲"
@@ -1206,6 +1290,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Worm",
           phonetic: "/wɜːrm/",
+          pos: "noun",
           meaning: "Giun",
           example: "Earthworm.",
           illustration: "🪱"
@@ -1219,6 +1304,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Snail",
           phonetic: "/sneɪl/",
+          pos: "noun",
           meaning: "Ốc sên",
           example: "Slow snail.",
           illustration: "🐌"
@@ -1232,6 +1318,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Camel",
           phonetic: "/ˈkæməl/",
+          pos: "noun",
           meaning: "Lạc đà",
           example: "Desert camel.",
           illustration: "🐫"
@@ -1245,6 +1332,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Buffalo",
           phonetic: "/ˈbʌfəloʊ/",
+          pos: "noun",
           meaning: "Trâu",
           example: "Water buffalo.",
           illustration: "🐃"
@@ -1258,6 +1346,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Bull",
           phonetic: "/bʊl/",
+          pos: "noun",
           meaning: "Bò đực",
           example: "Strong bull.",
           illustration: "🐂"
@@ -1271,6 +1360,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Rooster",
           phonetic: "/ˈruːstər/",
+          pos: "noun",
           meaning: "Gà trống",
           example: "Rooster crows.",
           illustration: "🐓"
@@ -1284,6 +1374,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Hen",
           phonetic: "/hɛn/",
+          pos: "noun",
           meaning: "Gà mái",
           example: "Egg hen.",
           illustration: "🐔"
@@ -1297,6 +1388,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Chick",
           phonetic: "/tʃɪk/",
+          pos: "noun",
           meaning: "Gà con",
           example: "Yellow chick.",
           illustration: "🐥"
@@ -1310,6 +1402,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Puppy",
           phonetic: "/ˈpʌpi/",
+          pos: "noun",
           meaning: "Chó con",
           example: "Cute puppy.",
           illustration: "🐶"
@@ -1323,6 +1416,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Kitten",
           phonetic: "/ˈkɪtn/",
+          pos: "noun",
           meaning: "Mèo con",
           example: "Playful kitten.",
           illustration: "🐱"
@@ -1336,6 +1430,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Calf",
           phonetic: "/kæf/",
+          pos: "noun",
           meaning: "Bê",
           example: "Baby calf.",
           illustration: "🐄"
@@ -1349,6 +1444,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Foal",
           phonetic: "/foʊl/",
+          pos: "noun",
           meaning: "Ngựa con",
           example: "Young foal.",
           illustration: "🐎"
@@ -1362,6 +1458,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Piglet",
           phonetic: "/ˈpɪɡlət/",
+          pos: "noun",
           meaning: "Heo con",
           example: "Pink piglet.",
           illustration: "🐷"
@@ -1375,6 +1472,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Lamb",
           phonetic: "/læm/",
+          pos: "noun",
           meaning: "Cừu con",
           example: "Little lamb.",
           illustration: "🐑"
@@ -1388,6 +1486,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cub",
           phonetic: "/kʌb/",
+          pos: "noun",
           meaning: "Thú con (sư tử, gấu…)",
           example: "Bear cub.",
           illustration: "🐻"
@@ -1401,6 +1500,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Otter",
           phonetic: "/ˈɒtər/",
+          pos: "noun",
           meaning: "Rái cá",
           example: "River otter.",
           illustration: "🦦"
@@ -1414,6 +1514,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Beaver",
           phonetic: "/ˈbiːvər/",
+          pos: "noun",
           meaning: "Hải ly",
           example: "Busy beaver.",
           illustration: "🦫"
@@ -1427,6 +1528,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Raccoon",
           phonetic: "/ræˈkuːn/",
+          pos: "noun",
           meaning: "Gấu trúc Mỹ",
           example: "Night raccoon.",
           illustration: "🦝"
@@ -1440,6 +1542,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Skunk",
           phonetic: "/skʌŋk/",
+          pos: "noun",
           meaning: "Chồn hôi",
           example: "Stinky skunk.",
           illustration: "🦨"
@@ -1453,6 +1556,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Badger",
           phonetic: "/ˈbædʒər/",
+          pos: "noun",
           meaning: "Lửng",
           example: "Cute badger.",
           illustration: "🦡"
@@ -1466,6 +1570,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Rhinoceros",
           phonetic: "/raɪˈnɒsərəs/",
+          pos: "noun",
           meaning: "Tê giác",
           example: "Huge rhinoceros.",
           illustration: "🦏"
@@ -1479,6 +1584,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Hippo",
           phonetic: "/ˈhɪpoʊ/",
+          pos: "noun",
           meaning: "Hà mã",
           example: "Hippo in water.",
           illustration: "🦛"
@@ -1492,6 +1598,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Walrus",
           phonetic: "/ˈwɔːlrəs/",
+          pos: "noun",
           meaning: "Hải mã",
           example: "Big walrus.",
           illustration: "🦭"
@@ -1505,6 +1612,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Seal",
           phonetic: "/siːl/",
+          pos: "noun",
           meaning: "Hải cẩu",
           example: "Friendly seal.",
           illustration: "🦭"
@@ -1518,6 +1626,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Sloth",
           phonetic: "/slɒθ/",
+          pos: "noun",
           meaning: "Lười (con)",
           example: "Lazy sloth.",
           illustration: "🦥"
@@ -1531,6 +1640,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Parakeet",
           phonetic: "/ˈpærəkiːt/",
+          pos: "noun",
           meaning: "Vẹt nhỏ",
           example: "Green parakeet.",
           illustration: "🦜"
@@ -1544,6 +1654,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Canary",
           phonetic: "/kəˈnɛəri/",
+          pos: "noun",
           meaning: "Chim hoàng yến",
           example: "Yellow canary.",
           illustration: "🐤"
@@ -1557,6 +1668,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Goose",
           phonetic: "/ɡuːs/",
+          pos: "noun",
           meaning: "Ngỗng",
           example: "Wild goose.",
           illustration: "🦢"
@@ -1570,6 +1682,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Heron",
           phonetic: "/ˈhɛrən/",
+          pos: "noun",
           meaning: "Diệc",
           example: "White heron.",
           illustration: "🦢"
@@ -1583,6 +1696,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Stork",
           phonetic: "/stɔːrk/",
+          pos: "noun",
           meaning: "Cò trắng",
           example: "Baby stork.",
           illustration: "🦢"
@@ -1596,6 +1710,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Hummingbird",
           phonetic: "/ˈhʌmɪŋbɜːrd/",
+          pos: "noun",
           meaning: "Chim ruồi",
           example: "Tiny hummingbird.",
           illustration: "🐦"
@@ -1609,6 +1724,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Woodpecker",
           phonetic: "/ˈwʊdpɛkər/",
+          pos: "noun",
           meaning: "Chim gõ kiến",
           example: "Red woodpecker.",
           illustration: "🐦"
@@ -1622,6 +1738,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cockroach",
           phonetic: "/ˈkɒkroʊtʃ/",
+          pos: "noun",
           meaning: "Gián",
           example: "Kill the cockroach.",
           illustration: "🪳"
@@ -1635,6 +1752,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Scorpion",
           phonetic: "/ˈskɔːrpiən/",
+          pos: "noun",
           meaning: "Bọ cạp",
           example: "Desert scorpion.",
           illustration: "🦂"
@@ -1648,6 +1766,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Centipede",
           phonetic: "/ˈsɛntɪpiːd/",
+          pos: "noun",
           meaning: "Rết",
           example: "A big centipede.",
           illustration: "🐛"
@@ -1661,6 +1780,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Mantis",
           phonetic: "/ˈmæntɪs/",
+          pos: "noun",
           meaning: "Bọ ngựa",
           example: "Praying mantis.",
           illustration: "🦗"
@@ -1674,6 +1794,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Termite",
           phonetic: "/ˈtɜːrmaɪt/",
+          pos: "noun",
           meaning: "Mối",
           example: "Termite problem.",
           illustration: "🐜"
@@ -1687,6 +1808,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Leech",
           phonetic: "/liːtʃ/",
+          pos: "noun",
           meaning: "Đỉa",
           example: "Water leech.",
           illustration: "🪱"
@@ -1700,6 +1822,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Slug",
           phonetic: "/slʌɡ/",
+          pos: "noun",
           meaning: "Sên trần",
           example: "Garden slug.",
           illustration: "🐌"
@@ -1713,6 +1836,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Salamander",
           phonetic: "/ˈsæləmændər/",
+          pos: "noun",
           meaning: "Kỳ nhông",
           example: "Small salamander.",
           illustration: "🦎"
@@ -1726,6 +1850,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Gecko",
           phonetic: "/ˈɡɛkoʊ/",
+          pos: "noun",
           meaning: "Thạch sùng",
           example: "Wall gecko.",
           illustration: "🦎"
@@ -1739,6 +1864,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Chameleon",
           phonetic: "/kəˈmiːliən/",
+          pos: "noun",
           meaning: "Tắc kè hoa",
           example: "Colorful chameleon.",
           illustration: "🦎"
@@ -1752,6 +1878,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Iguana",
           phonetic: "/ɪˈɡwɑːnə/",
+          pos: "noun",
           meaning: "Cự đà",
           example: "Green iguana.",
           illustration: "🦎"
@@ -1765,6 +1892,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cobra",
           phonetic: "/ˈkoʊbrə/",
+          pos: "noun",
           meaning: "Rắn hổ mang",
           example: "King cobra.",
           illustration: "🐍"
@@ -1778,6 +1906,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Python",
           phonetic: "/ˈpaɪθɒn/",
+          pos: "noun",
           meaning: "Trăn",
           example: "Giant python.",
           illustration: "🐍"
@@ -1791,6 +1920,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Anaconda",
           phonetic: "/ˌænəˈkɒndə/",
+          pos: "noun",
           meaning: "Trăn Nam Mỹ",
           example: "Large anaconda.",
           illustration: "🐍"
@@ -1804,6 +1934,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Viper",
           phonetic: "/ˈvaɪpər/",
+          pos: "noun",
           meaning: "Rắn lục",
           example: "Pit viper.",
           illustration: "🐍"
@@ -1817,6 +1948,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Trout",
           phonetic: "/traʊt/",
+          pos: "noun",
           meaning: "Cá hồi suối",
           example: "Fresh trout.",
           illustration: "🐟"
@@ -1830,6 +1962,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Salmon",
           phonetic: "/ˈsæmən/",
+          pos: "noun",
           meaning: "Cá hồi Đại Tây Dương",
           example: "Grilled salmon.",
           illustration: "🐟"
@@ -1843,6 +1976,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Tuna",
           phonetic: "/ˈtuːnə/",
+          pos: "noun",
           meaning: "Cá ngừ",
           example: "Tuna sandwich.",
           illustration: "🐟"
@@ -1856,6 +1990,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cod",
           phonetic: "/kɒd/",
+          pos: "noun",
           meaning: "Cá tuyết",
           example: "Cod fillet.",
           illustration: "🐟"
@@ -1869,6 +2004,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Catfish",
           phonetic: "/ˈkætfɪʃ/",
+          pos: "noun",
           meaning: "Cá trê",
           example: "Vietnamese catfish.",
           illustration: "🐟"
@@ -1882,6 +2018,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Carp",
           phonetic: "/kɑːrp/",
+          pos: "noun",
           meaning: "Cá chép",
           example: "Golden carp.",
           illustration: "🐟"
@@ -1895,6 +2032,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Eel",
           phonetic: "/iːl/",
+          pos: "noun",
           meaning: "Lươn",
           example: "Japanese eel.",
           illustration: "🐍"
@@ -1908,6 +2046,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Stingray",
           phonetic: "/ˈstɪŋreɪ/",
+          pos: "noun",
           meaning: "Cá đuối",
           example: "Giant stingray.",
           illustration: "🐟"
@@ -1921,6 +2060,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Orca",
           phonetic: "/ˈɔːrkə/",
+          pos: "noun",
           meaning: "Cá voi sát thủ",
           example: "Orca pod.",
           illustration: "🐋"
@@ -1934,6 +2074,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Manatee",
           phonetic: "/ˈmænətiː/",
+          pos: "noun",
           meaning: "Lợn biển",
           example: "Gentle manatee.",
           illustration: "🦭"
@@ -1947,6 +2088,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Llama",
           phonetic: "/ˈlɑːmə/",
+          pos: "noun",
           meaning: "Lạc đà không bướu",
           example: "Peruvian llama.",
           illustration: "🦙"
@@ -1960,6 +2102,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Alpaca",
           phonetic: "/ælˈpækə/",
+          pos: "noun",
           meaning: "Lạc đà Alpaca",
           example: "Soft alpaca wool.",
           illustration: "🦙"
@@ -1973,6 +2116,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Donkey",
           phonetic: "/ˈdɒŋki/",
+          pos: "noun",
           meaning: "Lừa",
           example: "Farm donkey.",
           illustration: "🫏"
@@ -1986,6 +2130,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Mule",
           phonetic: "/mjuːl/",
+          pos: "noun",
           meaning: "La",
           example: "Pack mule.",
           illustration: "🫏"
@@ -1999,6 +2144,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Yak",
           phonetic: "/jæk/",
+          pos: "noun",
           meaning: "Bò Tây Tạng",
           example: "Tibetan yak.",
           illustration: "🐃"
@@ -2012,6 +2158,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Bison",
           phonetic: "/ˈbaɪsən/",
+          pos: "noun",
           meaning: "Bò rừng",
           example: "American bison.",
           illustration: "🦬"
@@ -2025,6 +2172,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Boar",
           phonetic: "/bɔːr/",
+          pos: "noun",
           meaning: "Lợn rừng",
           example: "Wild boar.",
           illustration: "🐗"
@@ -2038,6 +2186,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Antelope",
           phonetic: "/ˈæntɪloʊp/",
+          pos: "noun",
           meaning: "Linh dương",
           example: "African antelope.",
           illustration: "🦌"
@@ -2051,6 +2200,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Gazelle",
           phonetic: "/ɡəˈzɛl/",
+          pos: "noun",
           meaning: "Linh dương nhỏ",
           example: "Quick gazelle.",
           illustration: "🦌"
@@ -2064,6 +2214,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Leopard",
           phonetic: "/ˈlɛpərd/",
+          pos: "noun",
           meaning: "Báo đốm",
           example: "Spotted leopard.",
           illustration: "🐆"
@@ -2077,6 +2228,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Cheetah",
           phonetic: "/ˈtʃiːtə/",
+          pos: "noun",
           meaning: "Báo săn",
           example: "Fast cheetah.",
           illustration: "🐆"
@@ -2090,6 +2242,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Jaguar",
           phonetic: "/ˈdʒæɡwɑːr/",
+          pos: "noun",
           meaning: "Báo đốm Mỹ",
           example: "Amazon jaguar.",
           illustration: "🐆"
@@ -2103,6 +2256,7 @@ export const ANIMALS_TOPIC = {
         {
           word: "Puma",
           phonetic: "/ˈpjuːmə/",
+          pos: "noun",
           meaning: "Sư tử núi",
           example: "Mountain puma.",
           illustration: "🐈"

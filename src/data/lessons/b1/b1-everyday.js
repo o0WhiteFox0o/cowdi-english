@@ -12,6 +12,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Arrange",
       phonetic: "/əˈreɪndʒ/",
+      pos: "verb",
       meaning: "Sắp xếp",
       example: "Can we arrange a meeting for tomorrow?",
       illustration: "📋"
@@ -19,6 +20,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Convenient",
       phonetic: "/kənˈviːniənt/",
+      pos: "adjective",
       meaning: "Thuận tiện",
       example: "Is Saturday convenient for you?",
       illustration: "✅"
@@ -26,6 +28,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Recommend",
       phonetic: "/ˌrɛkəˈmɛnd/",
+      pos: "verb",
       meaning: "Gợi ý / Đề nghị",
       example: "I recommend this restaurant.",
       illustration: "👍"
@@ -33,6 +36,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Apologize",
       phonetic: "/əˈpɒlədʒaɪz/",
+      pos: "verb",
       meaning: "Xin lỗi",
       example: "I apologize for the delay.",
       illustration: "🙏"
@@ -40,6 +44,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Complain",
       phonetic: "/kəmˈpleɪn/",
+      pos: "verb",
       meaning: "Phàn nàn",
       example: "He complained about the noise.",
       illustration: "😤"
@@ -47,6 +52,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Invitation",
       phonetic: "/ˌɪnvɪˈteɪʃən/",
+      pos: "noun",
       meaning: "Lời mời",
       example: "Thank you for the invitation.",
       illustration: "💌"
@@ -54,6 +60,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Postpone",
       phonetic: "/poʊstˈpoʊn/",
+      pos: "verb",
       meaning: "Hoãn lại",
       example: "We had to postpone the party.",
       illustration: "⏳"
@@ -61,6 +68,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Confirm",
       phonetic: "/kənˈfɜːrm/",
+      pos: "verb",
       meaning: "Xác nhận",
       example: "Can you confirm your attendance?",
       illustration: "✔️"
@@ -68,6 +76,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Politely",
       phonetic: "/pəˈlaɪtli/",
+      pos: "adverb",
       meaning: "Lịch sự",
       example: "She politely declined the offer.",
       illustration: "🎩"
@@ -75,6 +84,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Request",
       phonetic: "/rɪˈkwɛst/",
+      pos: "noun",
       meaning: "Yêu cầu",
       example: "I have a special request.",
       illustration: "📨"
@@ -82,6 +92,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Suggestion",
       phonetic: "/səˈdʒɛstʃən/",
+      pos: "noun",
       meaning: "Gợi ý",
       example: "Do you have any suggestions?",
       illustration: "💡"
@@ -89,6 +100,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Grateful",
       phonetic: "/ˈɡreɪtfʊl/",
+      pos: "adjective",
       meaning: "Biết ơn",
       example: "I am very grateful for your help.",
       illustration: "🙏"
@@ -96,6 +108,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Meanwhile",
       phonetic: "/ˈmiːnwaɪl/",
+      pos: "adverb",
       meaning: "Trong khi đó",
       example: "Meanwhile, I will prepare the documents.",
       illustration: "⏰"
@@ -103,6 +116,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Apparently",
       phonetic: "/əˈpærəntli/",
+      pos: "adverb",
       meaning: "Hình như / Có vẻ",
       example: "Apparently, the show is sold out.",
       illustration: "🤔"
@@ -110,6 +124,7 @@ export const B1_EVERYDAY_LESSON = {
     {
       word: "Unfortunately",
       phonetic: "/ʌnˈfɔːrtʃənətli/",
+      pos: "adverb",
       meaning: "Thật không may",
       example: "Unfortunately, I can't come.",
       illustration: "😔"

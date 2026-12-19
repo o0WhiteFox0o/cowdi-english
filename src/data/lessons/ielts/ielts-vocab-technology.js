@@ -9,16 +9,16 @@ export const IELTS_VOCAB_TECHNOLOGY_LESSON = {
   icon: "💻",
   examTag: "ielts",
   vocabulary: [
-    { word: "Cutting-edge", phonetic: "/ˈkʌtɪŋ ɛdʒ/", meaning: "Tiên tiến nhất", example: "The lab uses cutting-edge technology in research.", illustration: "🔬" },
-    { word: "Automation", phonetic: "/ˌɔːtəˈmeɪʃən/", meaning: "Tự động hóa", example: "Automation has transformed the manufacturing industry.", illustration: "🤖" },
-    { word: "Artificial Intelligence", phonetic: "/ˌɑːtɪˈfɪʃəl ɪnˈtelɪdʒəns/", meaning: "Trí tuệ nhân tạo", example: "Artificial Intelligence is reshaping healthcare.", illustration: "🧠" },
-    { word: "Innovation", phonetic: "/ˌɪnəˈveɪʃən/", meaning: "Sự đổi mới", example: "Innovation drives economic growth.", illustration: "💡" },
-    { word: "Disruptive", phonetic: "/dɪsˈrʌptɪv/", meaning: "Có tính đột phá", example: "Smartphones were a disruptive technology.", illustration: "📱" },
-    { word: "Surveillance", phonetic: "/sərˈveɪləns/", meaning: "Sự giám sát", example: "Mass surveillance raises privacy concerns.", illustration: "📹" },
-    { word: "Cybersecurity", phonetic: "/ˌsaɪbərsɪˈkjʊərəti/", meaning: "An ninh mạng", example: "Cybersecurity is critical for online banking.", illustration: "🔒" },
-    { word: "Obsolete", phonetic: "/ˈɒbsəliːt/", meaning: "Lỗi thời", example: "Cassette tapes are now obsolete.", illustration: "📼" },
-    { word: "Connectivity", phonetic: "/ˌkɒnekˈtɪvɪti/", meaning: "Khả năng kết nối", example: "5G provides faster connectivity.", illustration: "📶" },
-    { word: "Breakthrough", phonetic: "/ˈbreɪkθruː/", meaning: "Đột phá", example: "Scientists made a breakthrough in cancer research.", illustration: "🚀" }
+    { word: "Cutting-edge", phonetic: "/ˈkʌtɪŋ ɛdʒ/", pos: "adjective", meaning: "Tiên tiến nhất", example: "The lab uses cutting-edge technology in research.", illustration: "🔬" },
+    { word: "Automation", phonetic: "/ˌɔːtəˈmeɪʃən/", pos: "noun", meaning: "Tự động hóa", example: "Automation has transformed the manufacturing industry.", illustration: "🤖" },
+    { word: "Artificial Intelligence", phonetic: "/ˌɑːtɪˈfɪʃəl ɪnˈtelɪdʒəns/", pos: "noun", meaning: "Trí tuệ nhân tạo", example: "Artificial Intelligence is reshaping healthcare.", illustration: "🧠" },
+    { word: "Innovation", phonetic: "/ˌɪnəˈveɪʃən/", pos: "noun", meaning: "Sự đổi mới", example: "Innovation drives economic growth.", illustration: "💡" },
+    { word: "Disruptive", phonetic: "/dɪsˈrʌptɪv/", pos: "adjective", meaning: "Có tính đột phá", example: "Smartphones were a disruptive technology.", illustration: "📱" },
+    { word: "Surveillance", phonetic: "/sərˈveɪləns/", pos: "noun", meaning: "Sự giám sát", example: "Mass surveillance raises privacy concerns.", illustration: "📹" },
+    { word: "Cybersecurity", phonetic: "/ˌsaɪbərsɪˈkjʊərəti/", pos: "noun", meaning: "An ninh mạng", example: "Cybersecurity is critical for online banking.", illustration: "🔒" },
+    { word: "Obsolete", phonetic: "/ˈɒbsəliːt/", pos: "adjective", meaning: "Lỗi thời", example: "Cassette tapes are now obsolete.", illustration: "📼" },
+    { word: "Connectivity", phonetic: "/ˌkɒnekˈtɪvɪti/", pos: "noun", meaning: "Khả năng kết nối", example: "5G provides faster connectivity.", illustration: "📶" },
+    { word: "Breakthrough", phonetic: "/ˈbreɪkθruː/", pos: "noun", meaning: "Đột phá", example: "Scientists made a breakthrough in cancer research.", illustration: "🚀" }
   ],
   grammar: [
     {

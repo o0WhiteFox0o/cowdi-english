@@ -9,16 +9,16 @@ export const IELTS_VOCAB_SHOPPING_LESSON = {
   icon: "🛍️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Consumerism", phonetic: "/kənˈsjuːmərɪzəm/", meaning: "Chủ nghĩa tiêu dùng", example: "Consumerism encourages excessive spending.", illustration: "💳" },
-    { word: "Brand loyalty", phonetic: "/brænd ˈlɔɪəlti/", meaning: "Lòng trung thành thương hiệu", example: "Apple has strong brand loyalty.", illustration: "🍎" },
-    { word: "Bargain", phonetic: "/ˈbɑːɡən/", meaning: "Hời, mua được giá rẻ", example: "I got a great bargain at the sale.", illustration: "💰" },
-    { word: "E-commerce", phonetic: "/ˈiːkɒmɜːs/", meaning: "Thương mại điện tử", example: "E-commerce changed shopping habits.", illustration: "🛒" },
-    { word: "Impulse buying", phonetic: "/ˈɪmpʌls ˈbaɪɪŋ/", meaning: "Mua bốc đồng", example: "Impulse buying ruins budgets.", illustration: "💸" },
-    { word: "Counterfeit", phonetic: "/ˈkaʊntəfɪt/", meaning: "Hàng giả", example: "Counterfeit goods damage real brands.", illustration: "🚫" },
-    { word: "Discount", phonetic: "/ˈdɪskaʊnt/", meaning: "Giảm giá", example: "The store offers a 30% discount.", illustration: "🏷️" },
-    { word: "Refund", phonetic: "/ˈriːfʌnd/", meaning: "Hoàn tiền", example: "I asked for a refund on the faulty item.", illustration: "↩️" },
-    { word: "Materialistic", phonetic: "/məˌtɪəriəˈlɪstɪk/", meaning: "Vật chất chủ nghĩa", example: "Society has become materialistic.", illustration: "💎" },
-    { word: "Retail therapy", phonetic: "/ˈriːteɪl ˈθerəpi/", meaning: "Mua sắm xả stress", example: "She uses retail therapy after a bad week.", illustration: "🛒" }
+    { word: "Consumerism", phonetic: "/kənˈsjuːmərɪzəm/", pos: "noun", meaning: "Chủ nghĩa tiêu dùng", example: "Consumerism encourages excessive spending.", illustration: "💳" },
+    { word: "Brand loyalty", phonetic: "/brænd ˈlɔɪəlti/", pos: "noun", meaning: "Lòng trung thành thương hiệu", example: "Apple has strong brand loyalty.", illustration: "🍎" },
+    { word: "Bargain", phonetic: "/ˈbɑːɡən/", pos: "noun", meaning: "Hời, mua được giá rẻ", example: "I got a great bargain at the sale.", illustration: "💰" },
+    { word: "E-commerce", phonetic: "/ˈiːkɒmɜːs/", pos: "noun", meaning: "Thương mại điện tử", example: "E-commerce changed shopping habits.", illustration: "🛒" },
+    { word: "Impulse buying", phonetic: "/ˈɪmpʌls ˈbaɪɪŋ/", pos: "noun", meaning: "Mua bốc đồng", example: "Impulse buying ruins budgets.", illustration: "💸" },
+    { word: "Counterfeit", phonetic: "/ˈkaʊntəfɪt/", pos: "noun", meaning: "Hàng giả", example: "Counterfeit goods damage real brands.", illustration: "🚫" },
+    { word: "Discount", phonetic: "/ˈdɪskaʊnt/", pos: "noun", meaning: "Giảm giá", example: "The store offers a 30% discount.", illustration: "🏷️" },
+    { word: "Refund", phonetic: "/ˈriːfʌnd/", pos: "noun", meaning: "Hoàn tiền", example: "I asked for a refund on the faulty item.", illustration: "↩️" },
+    { word: "Materialistic", phonetic: "/məˌtɪəriəˈlɪstɪk/", pos: "adjective", meaning: "Vật chất chủ nghĩa", example: "Society has become materialistic.", illustration: "💎" },
+    { word: "Retail therapy", phonetic: "/ˈriːteɪl ˈθerəpi/", pos: "noun", meaning: "Mua sắm xả stress", example: "She uses retail therapy after a bad week.", illustration: "🛒" }
   ],
   grammar: [
     {

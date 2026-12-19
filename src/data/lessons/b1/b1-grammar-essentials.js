@@ -12,6 +12,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Although",
       phonetic: "/ɔːlˈðoʊ/",
+      pos: "conjunction",
       meaning: "Mặc dù",
       example: "Although it was cold, we went out.",
       illustration: "🔀"
@@ -19,6 +20,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Despite",
       phonetic: "/dɪˈspaɪt/",
+      pos: "preposition",
       meaning: "Mặc dù",
       example: "Despite the rain, the match continued.",
       illustration: "🌧️"
@@ -26,6 +28,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Unless",
       phonetic: "/ənˈlɛs/",
+      pos: "conjunction",
       meaning: "Trừ khi",
       example: "Unless you hurry, you will be late.",
       illustration: "⚡"
@@ -33,6 +36,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Whereas",
       phonetic: "/wɛərˈæz/",
+      pos: "conjunction",
       meaning: "Trong khi đó",
       example: "I like coffee, whereas my sister prefers tea.",
       illustration: "↔️"
@@ -40,6 +44,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Therefore",
       phonetic: "/ˈðɛrfɔːr/",
+      pos: "adverb",
       meaning: "Do đó",
       example: "He was sick; therefore, he stayed home.",
       illustration: "➡️"
@@ -47,6 +52,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "However",
       phonetic: "/haʊˈɛvər/",
+      pos: "adverb",
       meaning: "Tuy nhiên",
       example: "The food was good. However, it was expensive.",
       illustration: "🔄"
@@ -54,6 +60,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Provided",
       phonetic: "/prəˈvaɪdɪd/",
+      pos: "conjunction",
       meaning: "Miễn là",
       example: "You can go, provided you finish your homework.",
       illustration: "✅"
@@ -61,6 +68,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Whether",
       phonetic: "/ˈwɛðər/",
+      pos: "conjunction",
       meaning: "Liệu có... không",
       example: "I don't know whether he is coming.",
       illustration: "❓"
@@ -68,6 +76,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Otherwise",
       phonetic: "/ˈʌðərwaɪz/",
+      pos: "adverb",
       meaning: "Nếu không thì",
       example: "Study hard; otherwise, you will fail.",
       illustration: "⚠️"
@@ -75,6 +84,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Moreover",
       phonetic: "/mɔːrˈoʊvər/",
+      pos: "adverb",
       meaning: "Hơn nữa",
       example: "The hotel is beautiful. Moreover, it is affordable.",
       illustration: "➕"
@@ -82,6 +92,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Consequently",
       phonetic: "/ˈkɒnsɪkwəntli/",
+      pos: "adverb",
       meaning: "Hậu quả là",
       example: "He didn't study, and consequently he failed.",
       illustration: "📉"
@@ -89,6 +100,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "In addition",
       phonetic: "/ɪn əˈdɪʃən/",
+      pos: "phrase",
       meaning: "Ngoài ra",
       example: "In addition, there are free refreshments.",
       illustration: "🆕"
@@ -96,6 +108,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "As a result",
       phonetic: "/æz ə rɪˈzʌlt/",
+      pos: "phrase",
       meaning: "Kết quả là",
       example: "He trained hard. As a result, he won.",
       illustration: "🏆"
@@ -103,6 +116,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "Nevertheless",
       phonetic: "/ˌnɛvərðəˈlɛs/",
+      pos: "adverb",
       meaning: "Tuy nhiên / Dù vậy",
       example: "It was difficult. Nevertheless, she succeeded.",
       illustration: "💪"
@@ -110,6 +124,7 @@ export const B1_GRAMMAR_ESSENTIALS_LESSON = {
     {
       word: "On the other hand",
       phonetic: "/ɒn ðə ˈʌðər hænd/",
+      pos: "phrase",
       meaning: "Mặt khác",
       example: "It's expensive. On the other hand, it's very durable.",
       illustration: "🤲"

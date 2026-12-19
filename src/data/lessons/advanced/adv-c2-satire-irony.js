@@ -9,18 +9,18 @@ export const ADV_C2_SATIRE_IRONY_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Satire", phonetic: "/ˈsætaɪə/", meaning: "Châm biếm", example: "The novel is a biting satire on politics.", illustration: "🎭" },
-    { word: "Irony", phonetic: "/ˈaɪrəni/", meaning: "Sự mỉa mai", example: "It's irony that the firefighter's house burned.", illustration: "🌀" },
-    { word: "Sarcasm", phonetic: "/ˈsɑːkæzəm/", meaning: "Mỉa mai cay nghiệt", example: "Her sarcasm cut deep.", illustration: "🗡️" },
-    { word: "Parody", phonetic: "/ˈpærədi/", meaning: "Nhại lại", example: "The sketch is a parody of the news.", illustration: "🎬" },
-    { word: "Wit", phonetic: "/wɪt/", meaning: "Sự thông minh hài hước", example: "He's known for his sharp wit.", illustration: "💡" },
-    { word: "Tongue-in-cheek", phonetic: "/tʌŋ ɪn tʃiːk/", meaning: "Đùa cợt", example: "His remark was tongue-in-cheek.", illustration: "😏" },
-    { word: "Deadpan", phonetic: "/ˈdedpæn/", meaning: "Mặt lạnh tỉnh bơ", example: "He delivered the joke deadpan.", illustration: "😐" },
-    { word: "Lampoon", phonetic: "/læmˈpuːn/", meaning: "Châm biếm sắc cạnh", example: "The cartoon lampoons world leaders.", illustration: "📰" },
-    { word: "Pun", phonetic: "/pʌn/", meaning: "Chơi chữ", example: "His speech was full of puns.", illustration: "🎯" },
-    { word: "Caricature", phonetic: "/ˈkærɪkətʃʊə/", meaning: "Châm biếm cường điệu", example: "The cartoon is a caricature.", illustration: "✏️" },
-    { word: "Mockery", phonetic: "/ˈmɒkəri/", meaning: "Sự chế giễu", example: "His effort was met with mockery.", illustration: "🤡" },
-    { word: "Subtle", phonetic: "/ˈsʌtl/", meaning: "Tinh tế", example: "Subtle irony is hard to detect.", illustration: "🪞" }
+    { word: "Satire", phonetic: "/ˈsætaɪə/", pos: "noun", meaning: "Châm biếm", example: "The novel is a biting satire on politics.", illustration: "🎭" },
+    { word: "Irony", phonetic: "/ˈaɪrəni/", pos: "noun", meaning: "Sự mỉa mai", example: "It's irony that the firefighter's house burned.", illustration: "🌀" },
+    { word: "Sarcasm", phonetic: "/ˈsɑːkæzəm/", pos: "noun", meaning: "Mỉa mai cay nghiệt", example: "Her sarcasm cut deep.", illustration: "🗡️" },
+    { word: "Parody", phonetic: "/ˈpærədi/", pos: "noun", meaning: "Nhại lại", example: "The sketch is a parody of the news.", illustration: "🎬" },
+    { word: "Wit", phonetic: "/wɪt/", pos: "noun", meaning: "Sự thông minh hài hước", example: "He's known for his sharp wit.", illustration: "💡" },
+    { word: "Tongue-in-cheek", phonetic: "/tʌŋ ɪn tʃiːk/", pos: "adjective", meaning: "Đùa cợt", example: "His remark was tongue-in-cheek.", illustration: "😏" },
+    { word: "Deadpan", phonetic: "/ˈdedpæn/", pos: "adjective", meaning: "Mặt lạnh tỉnh bơ", example: "He delivered the joke deadpan.", illustration: "😐" },
+    { word: "Lampoon", phonetic: "/læmˈpuːn/", pos: "verb", meaning: "Châm biếm sắc cạnh", example: "The cartoon lampoons world leaders.", illustration: "📰" },
+    { word: "Pun", phonetic: "/pʌn/", pos: "noun", meaning: "Chơi chữ", example: "His speech was full of puns.", illustration: "🎯" },
+    { word: "Caricature", phonetic: "/ˈkærɪkətʃʊə/", pos: "noun", meaning: "Châm biếm cường điệu", example: "The cartoon is a caricature.", illustration: "✏️" },
+    { word: "Mockery", phonetic: "/ˈmɒkəri/", pos: "noun", meaning: "Sự chế giễu", example: "His effort was met with mockery.", illustration: "🤡" },
+    { word: "Subtle", phonetic: "/ˈsʌtl/", pos: "adjective", meaning: "Tinh tế", example: "Subtle irony is hard to detect.", illustration: "🪞" }
   ],
   grammar: [
     {

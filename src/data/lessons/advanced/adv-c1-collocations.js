@@ -9,18 +9,18 @@ export const ADV_C1_COLLOCATIONS_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Make a decision", phonetic: "/meɪk ə dɪˈsɪʒən/", meaning: "Đưa ra quyết định", example: "We need to make a decision soon.", illustration: "🤝" },
-    { word: "Reach an agreement", phonetic: "/riːtʃ/", meaning: "Đạt được thỏa thuận", example: "They reached an agreement after talks.", illustration: "📝" },
-    { word: "Take action", phonetic: "/teɪk ˈækʃən/", meaning: "Hành động", example: "Governments must take action on climate.", illustration: "⚡" },
-    { word: "Bear in mind", phonetic: "/beər ɪn maɪnd/", meaning: "Lưu ý", example: "Bear in mind the deadline.", illustration: "🧠" },
-    { word: "Pay attention", phonetic: "/peɪ əˈtenʃən/", meaning: "Chú ý", example: "Pay attention to the details.", illustration: "👀" },
-    { word: "Strongly disagree", phonetic: "/ˈstrɒŋli/", meaning: "Phản đối mạnh", example: "I strongly disagree with that view.", illustration: "❌" },
-    { word: "Highly unlikely", phonetic: "/ˈhaɪli/", meaning: "Rất khó xảy ra", example: "It is highly unlikely to succeed.", illustration: "📉" },
-    { word: "Deeply concerned", phonetic: "/ˈdiːpli/", meaning: "Rất lo ngại", example: "We are deeply concerned about safety.", illustration: "😟" },
-    { word: "Vested interest", phonetic: "/ˈvestɪd/", meaning: "Lợi ích thiết thân", example: "He has a vested interest in the outcome.", illustration: "💰" },
-    { word: "Mutual respect", phonetic: "/ˈmjuːtʃuəl/", meaning: "Tôn trọng lẫn nhau", example: "Partnership requires mutual respect.", illustration: "🤝" },
-    { word: "Set a precedent", phonetic: "/ˈpresɪdənt/", meaning: "Tạo tiền lệ", example: "The ruling sets a dangerous precedent.", illustration: "📜" },
-    { word: "Take into account", phonetic: "/teɪk ˌɪntə əˈkaʊnt/", meaning: "Tính đến", example: "Take into account regional differences.", illustration: "📊" }
+    { word: "Make a decision", phonetic: "/meɪk ə dɪˈsɪʒən/", pos: "phrase", meaning: "Đưa ra quyết định", example: "We need to make a decision soon.", illustration: "🤝" },
+    { word: "Reach an agreement", phonetic: "/riːtʃ/", pos: "phrase", meaning: "Đạt được thỏa thuận", example: "They reached an agreement after talks.", illustration: "📝" },
+    { word: "Take action", phonetic: "/teɪk ˈækʃən/", pos: "phrase", meaning: "Hành động", example: "Governments must take action on climate.", illustration: "⚡" },
+    { word: "Bear in mind", phonetic: "/beər ɪn maɪnd/", pos: "phrase", meaning: "Lưu ý", example: "Bear in mind the deadline.", illustration: "🧠" },
+    { word: "Pay attention", phonetic: "/peɪ əˈtenʃən/", pos: "phrase", meaning: "Chú ý", example: "Pay attention to the details.", illustration: "👀" },
+    { word: "Strongly disagree", phonetic: "/ˈstrɒŋli/", pos: "phrase", meaning: "Phản đối mạnh", example: "I strongly disagree with that view.", illustration: "❌" },
+    { word: "Highly unlikely", phonetic: "/ˈhaɪli/", pos: "adjective", meaning: "Rất khó xảy ra", example: "It is highly unlikely to succeed.", illustration: "📉" },
+    { word: "Deeply concerned", phonetic: "/ˈdiːpli/", pos: "adjective", meaning: "Rất lo ngại", example: "We are deeply concerned about safety.", illustration: "😟" },
+    { word: "Vested interest", phonetic: "/ˈvestɪd/", pos: "noun", meaning: "Lợi ích thiết thân", example: "He has a vested interest in the outcome.", illustration: "💰" },
+    { word: "Mutual respect", phonetic: "/ˈmjuːtʃuəl/", pos: "noun", meaning: "Tôn trọng lẫn nhau", example: "Partnership requires mutual respect.", illustration: "🤝" },
+    { word: "Set a precedent", phonetic: "/ˈpresɪdənt/", pos: "phrase", meaning: "Tạo tiền lệ", example: "The ruling sets a dangerous precedent.", illustration: "📜" },
+    { word: "Take into account", phonetic: "/teɪk ˌɪntə əˈkaʊnt/", pos: "phrasal verb", meaning: "Tính đến", example: "Take into account regional differences.", illustration: "📊" }
   ],
   grammar: [
     {

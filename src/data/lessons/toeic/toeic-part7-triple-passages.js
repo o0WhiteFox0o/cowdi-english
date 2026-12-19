@@ -9,16 +9,16 @@ export const TOEIC_PART7_TRIPLE_LESSON = {
   icon: "📖",
   examTag: "toeic",
   vocabulary: [
-    { word: "Itinerary", phonetic: "/aɪˈtɪnərəri/", meaning: "Lịch trình", example: "Please review the attached itinerary.", illustration: "🗺️" },
-    { word: "Booking confirmation", phonetic: "/ˈbʊkɪŋ ˌkɒnfəˈmeɪʃən/", meaning: "Xác nhận đặt chỗ", example: "Print the booking confirmation.", illustration: "📨" },
-    { word: "Discount voucher", phonetic: "/ˈdɪskaʊnt ˈvaʊtʃər/", meaning: "Phiếu giảm giá", example: "Use the discount voucher at checkout.", illustration: "🎫" },
-    { word: "Eligibility", phonetic: "/ˌelɪdʒəˈbɪlɪti/", meaning: "Điều kiện", example: "Check the eligibility requirements.", illustration: "✅" },
-    { word: "Surcharge", phonetic: "/ˈsɜːtʃɑːdʒ/", meaning: "Phụ phí", example: "A late check-in surcharge applies.", illustration: "💸" },
-    { word: "Estimate", phonetic: "/ˈestɪmeɪt/", meaning: "Bản dự toán", example: "The estimate excludes tax.", illustration: "📊" },
-    { word: "Membership", phonetic: "/ˈmembəʃɪp/", meaning: "Tư cách thành viên", example: "Gold members get priority.", illustration: "💳" },
-    { word: "Substitute", phonetic: "/ˈsʌbstɪtjuːt/", meaning: "Thay thế", example: "We can substitute beef with chicken.", illustration: "🔁" },
-    { word: "Voucher code", phonetic: "/ˈvaʊtʃər kəʊd/", meaning: "Mã giảm giá", example: "Apply the voucher code at checkout.", illustration: "🔢" },
-    { word: "Refund eligibility", phonetic: "/ˈriːfʌnd/", meaning: "Điều kiện hoàn tiền", example: "Refund eligibility ends 30 days after purchase.", illustration: "💰" }
+    { word: "Itinerary", phonetic: "/aɪˈtɪnərəri/", pos: "noun", meaning: "Lịch trình", example: "Please review the attached itinerary.", illustration: "🗺️" },
+    { word: "Booking confirmation", phonetic: "/ˈbʊkɪŋ ˌkɒnfəˈmeɪʃən/", pos: "noun", meaning: "Xác nhận đặt chỗ", example: "Print the booking confirmation.", illustration: "📨" },
+    { word: "Discount voucher", phonetic: "/ˈdɪskaʊnt ˈvaʊtʃər/", pos: "noun", meaning: "Phiếu giảm giá", example: "Use the discount voucher at checkout.", illustration: "🎫" },
+    { word: "Eligibility", phonetic: "/ˌelɪdʒəˈbɪlɪti/", pos: "noun", meaning: "Điều kiện", example: "Check the eligibility requirements.", illustration: "✅" },
+    { word: "Surcharge", phonetic: "/ˈsɜːtʃɑːdʒ/", pos: "noun", meaning: "Phụ phí", example: "A late check-in surcharge applies.", illustration: "💸" },
+    { word: "Estimate", phonetic: "/ˈestɪmeɪt/", pos: "noun", meaning: "Bản dự toán", example: "The estimate excludes tax.", illustration: "📊" },
+    { word: "Membership", phonetic: "/ˈmembəʃɪp/", pos: "noun", meaning: "Tư cách thành viên", example: "Gold members get priority.", illustration: "💳" },
+    { word: "Substitute", phonetic: "/ˈsʌbstɪtjuːt/", pos: "verb", meaning: "Thay thế", example: "We can substitute beef with chicken.", illustration: "🔁" },
+    { word: "Voucher code", phonetic: "/ˈvaʊtʃər kəʊd/", pos: "noun", meaning: "Mã giảm giá", example: "Apply the voucher code at checkout.", illustration: "🔢" },
+    { word: "Refund eligibility", phonetic: "/ˈriːfʌnd/", pos: "noun", meaning: "Điều kiện hoàn tiền", example: "Refund eligibility ends 30 days after purchase.", illustration: "💰" }
   ],
   grammar: [
     {

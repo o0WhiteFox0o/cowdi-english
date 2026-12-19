@@ -9,18 +9,18 @@ export const ADV_C1_PARAPHRASING_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Synonym", phonetic: "/ˈsɪnənɪm/", meaning: "Từ đồng nghĩa", example: "Use synonyms to vary your writing.", illustration: "🔁" },
-    { word: "Restate", phonetic: "/riːˈsteɪt/", meaning: "Phát biểu lại", example: "Restate the question in your own words.", illustration: "💬" },
-    { word: "Rephrase", phonetic: "/riːˈfreɪz/", meaning: "Diễn đạt lại", example: "Could you rephrase that?", illustration: "✏️" },
-    { word: "Equivalent", phonetic: "/ɪˈkwɪvələnt/", meaning: "Tương đương", example: "Find an equivalent expression.", illustration: "⚖️" },
-    { word: "Nominalization", phonetic: "/ˌnɒmɪnəlaɪˈzeɪʃən/", meaning: "Danh từ hóa", example: "Nominalization makes writing formal.", illustration: "📝" },
-    { word: "Antonym", phonetic: "/ˈæntənɪm/", meaning: "Từ trái nghĩa", example: "Use antonyms with negation creatively.", illustration: "↔️" },
-    { word: "Connotation", phonetic: "/ˌkɒnəˈteɪʃən/", meaning: "Hàm ý", example: "Watch the connotation of synonyms.", illustration: "💭" },
-    { word: "Concise", phonetic: "/kənˈsaɪs/", meaning: "Súc tích", example: "Make your paraphrase concise.", illustration: "✂️" },
-    { word: "Verbose", phonetic: "/vɜːˈbəʊs/", meaning: "Dài dòng", example: "Avoid verbose paraphrases.", illustration: "📏" },
-    { word: "Acknowledge", phonetic: "/əkˈnɒlɪdʒ/", meaning: "Ghi nhận nguồn", example: "Always acknowledge the original author.", illustration: "🙏" },
-    { word: "Verbatim", phonetic: "/vɜːˈbeɪtɪm/", meaning: "Nguyên văn", example: "Don't copy verbatim without quotes.", illustration: "📋" },
-    { word: "Synthesize", phonetic: "/ˈsɪnθəsaɪz/", meaning: "Tổng hợp", example: "Synthesize ideas from multiple sources.", illustration: "🔗" }
+    { word: "Synonym", phonetic: "/ˈsɪnənɪm/", pos: "noun", meaning: "Từ đồng nghĩa", example: "Use synonyms to vary your writing.", illustration: "🔁" },
+    { word: "Restate", phonetic: "/riːˈsteɪt/", pos: "verb", meaning: "Phát biểu lại", example: "Restate the question in your own words.", illustration: "💬" },
+    { word: "Rephrase", phonetic: "/riːˈfreɪz/", pos: "verb", meaning: "Diễn đạt lại", example: "Could you rephrase that?", illustration: "✏️" },
+    { word: "Equivalent", phonetic: "/ɪˈkwɪvələnt/", pos: "adjective", meaning: "Tương đương", example: "Find an equivalent expression.", illustration: "⚖️" },
+    { word: "Nominalization", phonetic: "/ˌnɒmɪnəlaɪˈzeɪʃən/", pos: "noun", meaning: "Danh từ hóa", example: "Nominalization makes writing formal.", illustration: "📝" },
+    { word: "Antonym", phonetic: "/ˈæntənɪm/", pos: "noun", meaning: "Từ trái nghĩa", example: "Use antonyms with negation creatively.", illustration: "↔️" },
+    { word: "Connotation", phonetic: "/ˌkɒnəˈteɪʃən/", pos: "noun", meaning: "Hàm ý", example: "Watch the connotation of synonyms.", illustration: "💭" },
+    { word: "Concise", phonetic: "/kənˈsaɪs/", pos: "adjective", meaning: "Súc tích", example: "Make your paraphrase concise.", illustration: "✂️" },
+    { word: "Verbose", phonetic: "/vɜːˈbəʊs/", pos: "adjective", meaning: "Dài dòng", example: "Avoid verbose paraphrases.", illustration: "📏" },
+    { word: "Acknowledge", phonetic: "/əkˈnɒlɪdʒ/", pos: "verb", meaning: "Ghi nhận nguồn", example: "Always acknowledge the original author.", illustration: "🙏" },
+    { word: "Verbatim", phonetic: "/vɜːˈbeɪtɪm/", pos: "adverb", meaning: "Nguyên văn", example: "Don't copy verbatim without quotes.", illustration: "📋" },
+    { word: "Synthesize", phonetic: "/ˈsɪnθəsaɪz/", pos: "verb", meaning: "Tổng hợp", example: "Synthesize ideas from multiple sources.", illustration: "🔗" }
   ],
   grammar: [
     {

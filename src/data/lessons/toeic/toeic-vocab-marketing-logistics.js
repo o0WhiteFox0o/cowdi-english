@@ -12,6 +12,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Campaign",
       phonetic: "/kæmˈpeɪn/",
+      pos: "noun",
       meaning: "Chiến dịch",
       example: "The marketing campaign was very successful.",
       illustration: "📣"
@@ -19,6 +20,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Demographics",
       phonetic: "/ˌdɛməˈɡræfɪks/",
+      pos: "noun",
       meaning: "Nhân khẩu học",
       example: "We analyzed the demographics of our target audience.",
       illustration: "📊"
@@ -26,6 +28,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Wholesale",
       phonetic: "/ˈhoʊlseɪl/",
+      pos: "noun",
       meaning: "Bán sỉ",
       example: "We buy products at wholesale prices.",
       illustration: "🏭"
@@ -33,6 +36,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Retail",
       phonetic: "/ˈriːteɪl/",
+      pos: "noun",
       meaning: "Bán lẻ",
       example: "Our retail stores are located nationwide.",
       illustration: "🏬"
@@ -40,6 +44,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Consignment",
       phonetic: "/kənˈsaɪnmənt/",
+      pos: "noun",
       meaning: "Lô hàng gửi đi",
       example: "The consignment arrived this morning.",
       illustration: "📦"
@@ -47,6 +52,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Freight",
       phonetic: "/freɪt/",
+      pos: "noun",
       meaning: "Hàng hóa vận chuyển",
       example: "Freight charges are included in the price.",
       illustration: "🚢"
@@ -54,6 +60,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Customs",
       phonetic: "/ˈkʌstəmz/",
+      pos: "noun",
       meaning: "Hải quan",
       example: "The package is held at customs.",
       illustration: "🛃"
@@ -61,6 +68,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Tracking number",
       phonetic: "/ˈtrækɪŋ ˈnʌmbər/",
+      pos: "noun",
       meaning: "Mã theo dõi",
       example: "Here is your tracking number for the shipment.",
       illustration: "🔢"
@@ -68,6 +76,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Refurbished",
       phonetic: "/riːˈfɜːrbɪʃt/",
+      pos: "adjective",
       meaning: "Tân trang lại",
       example: "We sell refurbished laptops at lower prices.",
       illustration: "💻"
@@ -75,6 +84,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Surcharge",
       phonetic: "/ˈsɜːrtʃɑːrdʒ/",
+      pos: "noun",
       meaning: "Phụ phí",
       example: "There is a surcharge for express delivery.",
       illustration: "💲"
@@ -82,6 +92,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Flagship",
       phonetic: "/ˈflæɡʃɪp/",
+      pos: "noun",
       meaning: "Cửa hàng / Sản phẩm chủ lực",
       example: "Our flagship store is on Main Street.",
       illustration: "⭐"
@@ -89,6 +100,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Testimonial",
       phonetic: "/ˌtɛstɪˈmoʊniəl/",
+      pos: "noun",
       meaning: "Lời chứng thực",
       example: "Customer testimonials help build trust.",
       illustration: "💬"
@@ -96,6 +108,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Survey",
       phonetic: "/ˈsɜːrveɪ/",
+      pos: "noun",
       meaning: "Khảo sát",
       example: "Please complete this customer satisfaction survey.",
       illustration: "📝"
@@ -103,6 +116,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Warranty extension",
       phonetic: "/ˈwɒrənti ɪkˈstɛnʃən/",
+      pos: "noun",
       meaning: "Gia hạn bảo hành",
       example: "You can purchase a warranty extension for $49.",
       illustration: "🛡️"
@@ -110,6 +124,7 @@ export const TOEIC_VOCAB_MARKETING_LOGISTICS_LESSON = {
     {
       word: "Dispute",
       phonetic: "/dɪˈspjuːt/",
+      pos: "noun",
       meaning: "Tranh chấp",
       example: "The billing dispute was resolved quickly.",
       illustration: "⚖️"

@@ -493,6 +493,33 @@
   box-shadow: 0 4px 12px rgba(59, 109, 17, 0.24);
 }
 
+.fc-btn--single {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fc-art-monogram {
+  width: 112px;
+  height: 112px;
+  border-radius: 24px;
+  background: #F4EFE4;
+  color: #5A4B3C;
+  font-size: 3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fc-back-monogram {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #5A4B3C;
+}
+
 /* ── Progress dots ── */
 .fc-dots {
   width: min(326px, calc(100% - 32px));

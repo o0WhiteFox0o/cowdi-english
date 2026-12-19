@@ -12,6 +12,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Loading dock",
       phonetic: "/ˈloʊdɪŋ dɒk/",
+      pos: "noun",
       meaning: "Bến bốc hàng",
       example: "The truck is parked at the loading dock.",
       illustration: "🚛"
@@ -19,6 +20,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Pedestrian",
       phonetic: "/pəˈdɛstriən/",
+      pos: "noun",
       meaning: "Người đi bộ",
       example: "Pedestrians are crossing the street.",
       illustration: "🚶"
@@ -26,6 +28,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Stack",
       phonetic: "/stæk/",
+      pos: "verb",
       meaning: "Xếp chồng",
       example: "Boxes are stacked in the warehouse.",
       illustration: "📦"
@@ -33,6 +36,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Display",
       phonetic: "/dɪˈspleɪ/",
+      pos: "noun",
       meaning: "Trưng bày",
       example: "Products are on display in the window.",
       illustration: "🪟"
@@ -40,6 +44,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Lean against",
       phonetic: "/liːn əˈɡɛnst/",
+      pos: "phrasal verb",
       meaning: "Tựa vào",
       example: "A ladder is leaning against the wall.",
       illustration: "🪜"
@@ -47,6 +52,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Waterfront",
       phonetic: "/ˈwɔːtərfrʌnt/",
+      pos: "noun",
       meaning: "Khu vực bờ nước",
       example: "The restaurant is on the waterfront.",
       illustration: "🌊"
@@ -54,6 +60,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Gardening",
       phonetic: "/ˈɡɑːrdənɪŋ/",
+      pos: "noun",
       meaning: "Làm vườn",
       example: "She is gardening in the backyard.",
       illustration: "🌱"
@@ -61,6 +68,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Receptionist",
       phonetic: "/rɪˈsɛpʃənɪst/",
+      pos: "noun",
       meaning: "Lễ tân",
       example: "The receptionist greeted the visitors.",
       illustration: "💁"
@@ -68,6 +76,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Aisle",
       phonetic: "/aɪl/",
+      pos: "noun",
       meaning: "Lối đi (giữa)",
       example: "A shopper is walking down the aisle.",
       illustration: "🛒"
@@ -75,6 +84,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Conveyor belt",
       phonetic: "/kənˈveɪər bɛlt/",
+      pos: "noun",
       meaning: "Băng chuyền",
       example: "Luggage moves on the conveyor belt.",
       illustration: "🧳"
@@ -82,6 +92,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Shade",
       phonetic: "/ʃeɪd/",
+      pos: "noun",
       meaning: "Bóng râm",
       example: "People are sitting in the shade.",
       illustration: "🌳"
@@ -89,6 +100,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Pavement",
       phonetic: "/ˈpeɪvmənt/",
+      pos: "noun",
       meaning: "Vỉa hè / Mặt đường",
       example: "Workers are repairing the pavement.",
       illustration: "🛤️"
@@ -96,6 +108,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Fountain",
       phonetic: "/ˈfaʊntɪn/",
+      pos: "noun",
       meaning: "Đài phun nước",
       example: "Children are playing near the fountain.",
       illustration: "⛲"
@@ -103,6 +116,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Shelf",
       phonetic: "/ʃɛlf/",
+      pos: "noun",
       meaning: "Kệ",
       example: "Books are arranged on the shelf.",
       illustration: "📚"
@@ -110,6 +124,7 @@ export const TOEIC_LISTENING_PART12_LESSON = {
     {
       word: "Intersection",
       phonetic: "/ˌɪntərˈsɛkʃən/",
+      pos: "noun",
       meaning: "Ngã tư",
       example: "The car stopped at the intersection.",
       illustration: "🚦"

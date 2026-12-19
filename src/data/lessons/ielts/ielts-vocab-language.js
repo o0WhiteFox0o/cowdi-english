@@ -9,16 +9,16 @@ export const IELTS_VOCAB_LANGUAGE_LESSON = {
   icon: "🗣️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Bilingual", phonetic: "/baɪˈlɪŋɡwəl/", meaning: "Song ngữ", example: "Bilingual children develop better cognition.", illustration: "🌍" },
-    { word: "Fluency", phonetic: "/ˈfluːənsi/", meaning: "Độ trôi chảy", example: "Practice improves fluency.", illustration: "💬" },
-    { word: "Accent", phonetic: "/ˈæksent/", meaning: "Giọng / Trọng âm", example: "She has a slight British accent.", illustration: "🎙️" },
-    { word: "Vocabulary", phonetic: "/vəˈkæbjələri/", meaning: "Vốn từ", example: "Reading expands your vocabulary.", illustration: "📚" },
-    { word: "Mother tongue", phonetic: "/ˈmʌðə tʌŋ/", meaning: "Tiếng mẹ đẻ", example: "Vietnamese is my mother tongue.", illustration: "👩‍👧" },
-    { word: "Immersion", phonetic: "/ɪˈmɜːʃən/", meaning: "Đắm mình (học bằng môi trường)", example: "Language immersion accelerates learning.", illustration: "🌊" },
-    { word: "Loanword", phonetic: "/ˈləʊnwɜːd/", meaning: "Từ vay mượn", example: "English has many loanwords from French.", illustration: "🔄" },
-    { word: "Dialect", phonetic: "/ˈdaɪəlekt/", meaning: "Phương ngữ", example: "Each region has its own dialect.", illustration: "🗺️" },
-    { word: "Eloquent", phonetic: "/ˈeləkwənt/", meaning: "Hùng biện, lưu loát", example: "She gave an eloquent speech.", illustration: "🎤" },
-    { word: "Endangered", phonetic: "/ɪnˈdeɪndʒəd/", meaning: "Bị đe dọa (mai một)", example: "Many indigenous languages are endangered.", illustration: "⚠️" }
+    { word: "Bilingual", phonetic: "/baɪˈlɪŋɡwəl/", pos: "adjective", meaning: "Song ngữ", example: "Bilingual children develop better cognition.", illustration: "🌍" },
+    { word: "Fluency", phonetic: "/ˈfluːənsi/", pos: "noun", meaning: "Độ trôi chảy", example: "Practice improves fluency.", illustration: "💬" },
+    { word: "Accent", phonetic: "/ˈæksent/", pos: "noun", meaning: "Giọng / Trọng âm", example: "She has a slight British accent.", illustration: "🎙️" },
+    { word: "Vocabulary", phonetic: "/vəˈkæbjələri/", pos: "noun", meaning: "Vốn từ", example: "Reading expands your vocabulary.", illustration: "📚" },
+    { word: "Mother tongue", phonetic: "/ˈmʌðə tʌŋ/", pos: "noun", meaning: "Tiếng mẹ đẻ", example: "Vietnamese is my mother tongue.", illustration: "👩‍👧" },
+    { word: "Immersion", phonetic: "/ɪˈmɜːʃən/", pos: "noun", meaning: "Đắm mình (học bằng môi trường)", example: "Language immersion accelerates learning.", illustration: "🌊" },
+    { word: "Loanword", phonetic: "/ˈləʊnwɜːd/", pos: "noun", meaning: "Từ vay mượn", example: "English has many loanwords from French.", illustration: "🔄" },
+    { word: "Dialect", phonetic: "/ˈdaɪəlekt/", pos: "noun", meaning: "Phương ngữ", example: "Each region has its own dialect.", illustration: "🗺️" },
+    { word: "Eloquent", phonetic: "/ˈeləkwənt/", pos: "adjective", meaning: "Hùng biện, lưu loát", example: "She gave an eloquent speech.", illustration: "🎤" },
+    { word: "Endangered", phonetic: "/ɪnˈdeɪndʒəd/", pos: "adjective", meaning: "Bị đe dọa (mai một)", example: "Many indigenous languages are endangered.", illustration: "⚠️" }
   ],
   grammar: [
     {

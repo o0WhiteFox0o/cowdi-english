@@ -9,16 +9,16 @@ export const IELTS_VOCAB_TOURISM_LESSON = {
   icon: "✈️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Itinerary", phonetic: "/aɪˈtɪnərəri/", meaning: "Lịch trình", example: "Our itinerary includes three museums.", illustration: "🗺️" },
-    { word: "Destination", phonetic: "/ˌdestɪˈneɪʃən/", meaning: "Điểm đến", example: "Bali is a popular tourist destination.", illustration: "📍" },
-    { word: "Eco-tourism", phonetic: "/ˈiːkəʊ ˈtʊərɪzəm/", meaning: "Du lịch sinh thái", example: "Eco-tourism preserves natural habitats.", illustration: "🌿" },
-    { word: "Sightseeing", phonetic: "/ˈsaɪtsiːɪŋ/", meaning: "Tham quan", example: "We spent the day sightseeing in Rome.", illustration: "🏛️" },
-    { word: "Indigenous", phonetic: "/ɪnˈdɪdʒɪnəs/", meaning: "Bản địa", example: "We learned about indigenous customs.", illustration: "🪶" },
-    { word: "Off the beaten track", phonetic: "/ɒf ðə ˈbiːtn træk/", meaning: "Hẻo lánh, ít ai đến", example: "We love places off the beaten track.", illustration: "🥾" },
-    { word: "Backpacker", phonetic: "/ˈbækpækər/", meaning: "Du lịch bụi", example: "Backpackers travel cheaply across Asia.", illustration: "🎒" },
-    { word: "Authentic", phonetic: "/ɔːˈθentɪk/", meaning: "Đích thực, nguyên bản", example: "We want to taste authentic local food.", illustration: "🍜" },
-    { word: "Tourism boom", phonetic: "/ˈtʊərɪzəm buːm/", meaning: "Bùng nổ du lịch", example: "The tourism boom boosted the economy.", illustration: "📈" },
-    { word: "Heritage site", phonetic: "/ˈherɪtɪdʒ saɪt/", meaning: "Di sản", example: "Halong Bay is a UNESCO heritage site.", illustration: "🏯" }
+    { word: "Itinerary", phonetic: "/aɪˈtɪnərəri/", pos: "noun", meaning: "Lịch trình", example: "Our itinerary includes three museums.", illustration: "🗺️" },
+    { word: "Destination", phonetic: "/ˌdestɪˈneɪʃən/", pos: "noun", meaning: "Điểm đến", example: "Bali is a popular tourist destination.", illustration: "📍" },
+    { word: "Eco-tourism", phonetic: "/ˈiːkəʊ ˈtʊərɪzəm/", pos: "noun", meaning: "Du lịch sinh thái", example: "Eco-tourism preserves natural habitats.", illustration: "🌿" },
+    { word: "Sightseeing", phonetic: "/ˈsaɪtsiːɪŋ/", pos: "noun", meaning: "Tham quan", example: "We spent the day sightseeing in Rome.", illustration: "🏛️" },
+    { word: "Indigenous", phonetic: "/ɪnˈdɪdʒɪnəs/", pos: "adjective", meaning: "Bản địa", example: "We learned about indigenous customs.", illustration: "🪶" },
+    { word: "Off the beaten track", phonetic: "/ɒf ðə ˈbiːtn træk/", pos: "phrase", meaning: "Hẻo lánh, ít ai đến", example: "We love places off the beaten track.", illustration: "🥾" },
+    { word: "Backpacker", phonetic: "/ˈbækpækər/", pos: "noun", meaning: "Du lịch bụi", example: "Backpackers travel cheaply across Asia.", illustration: "🎒" },
+    { word: "Authentic", phonetic: "/ɔːˈθentɪk/", pos: "adjective", meaning: "Đích thực, nguyên bản", example: "We want to taste authentic local food.", illustration: "🍜" },
+    { word: "Tourism boom", phonetic: "/ˈtʊərɪzəm buːm/", pos: "noun", meaning: "Bùng nổ du lịch", example: "The tourism boom boosted the economy.", illustration: "📈" },
+    { word: "Heritage site", phonetic: "/ˈherɪtɪdʒ saɪt/", pos: "noun", meaning: "Di sản", example: "Halong Bay is a UNESCO heritage site.", illustration: "🏯" }
   ],
   grammar: [
     {

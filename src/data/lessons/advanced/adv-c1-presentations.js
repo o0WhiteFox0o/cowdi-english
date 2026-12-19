@@ -9,18 +9,18 @@ export const ADV_C1_PRESENTATIONS_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Outline", phonetic: "/ˈaʊtlaɪn/", meaning: "Đề cương", example: "I'll outline three key findings.", illustration: "📋" },
-    { word: "Highlight", phonetic: "/ˈhaɪlaɪt/", meaning: "Làm nổi bật", example: "Let me highlight a critical point.", illustration: "✨" },
-    { word: "Elaborate", phonetic: "/ɪˈlæbəreɪt/", meaning: "Giải thích chi tiết", example: "Allow me to elaborate on this aspect.", illustration: "🔎" },
-    { word: "Recap", phonetic: "/ˈriːkæp/", meaning: "Tóm tắt nhanh", example: "Let me briefly recap the agenda.", illustration: "🔁" },
-    { word: "Concise", phonetic: "/kənˈsaɪs/", meaning: "Súc tích", example: "Keep your conclusion concise.", illustration: "✂️" },
-    { word: "Articulate", phonetic: "/ɑːˈtɪkjʊlət/", meaning: "Diễn đạt rõ ràng", example: "She articulates ideas with precision.", illustration: "🗣️" },
-    { word: "Anecdote", phonetic: "/ˈænɪkdəʊt/", meaning: "Giai thoại minh họa", example: "Open with a relevant anecdote.", illustration: "📖" },
-    { word: "Visual aid", phonetic: "/ˈvɪʒuəl eɪd/", meaning: "Tài liệu trực quan", example: "Use visual aids sparingly.", illustration: "🖼️" },
-    { word: "Rhetorical question", phonetic: "/rɪˈtɒrɪkl ˈkwestʃən/", meaning: "Câu hỏi tu từ", example: "Is innovation truly progress?", illustration: "❓" },
-    { word: "Takeaway", phonetic: "/ˈteɪkəweɪ/", meaning: "Điểm rút ra", example: "The key takeaway is collaboration.", illustration: "🎯" },
-    { word: "Transition", phonetic: "/trænˈzɪʃən/", meaning: "Chuyển ý", example: "Use clear transitions between sections.", illustration: "↪️" },
-    { word: "Audience rapport", phonetic: "/rəˈpɔː/", meaning: "Sự kết nối với khán giả", example: "Build rapport early in your talk.", illustration: "🤝" }
+    { word: "Outline", phonetic: "/ˈaʊtlaɪn/", pos: "verb", meaning: "Đề cương", example: "I'll outline three key findings.", illustration: "📋" },
+    { word: "Highlight", phonetic: "/ˈhaɪlaɪt/", pos: "verb", meaning: "Làm nổi bật", example: "Let me highlight a critical point.", illustration: "✨" },
+    { word: "Elaborate", phonetic: "/ɪˈlæbəreɪt/", pos: "verb", meaning: "Giải thích chi tiết", example: "Allow me to elaborate on this aspect.", illustration: "🔎" },
+    { word: "Recap", phonetic: "/ˈriːkæp/", pos: "verb", meaning: "Tóm tắt nhanh", example: "Let me briefly recap the agenda.", illustration: "🔁" },
+    { word: "Concise", phonetic: "/kənˈsaɪs/", pos: "adjective", meaning: "Súc tích", example: "Keep your conclusion concise.", illustration: "✂️" },
+    { word: "Articulate", phonetic: "/ɑːˈtɪkjʊlət/", pos: "verb", meaning: "Diễn đạt rõ ràng", example: "She articulates ideas with precision.", illustration: "🗣️" },
+    { word: "Anecdote", phonetic: "/ˈænɪkdəʊt/", pos: "noun", meaning: "Giai thoại minh họa", example: "Open with a relevant anecdote.", illustration: "📖" },
+    { word: "Visual aid", phonetic: "/ˈvɪʒuəl eɪd/", pos: "noun", meaning: "Tài liệu trực quan", example: "Use visual aids sparingly.", illustration: "🖼️" },
+    { word: "Rhetorical question", phonetic: "/rɪˈtɒrɪkl ˈkwestʃən/", pos: "noun", meaning: "Câu hỏi tu từ", example: "Is innovation truly progress?", illustration: "❓" },
+    { word: "Takeaway", phonetic: "/ˈteɪkəweɪ/", pos: "noun", meaning: "Điểm rút ra", example: "The key takeaway is collaboration.", illustration: "🎯" },
+    { word: "Transition", phonetic: "/trænˈzɪʃən/", pos: "noun", meaning: "Chuyển ý", example: "Use clear transitions between sections.", illustration: "↪️" },
+    { word: "Audience rapport", phonetic: "/rəˈpɔː/", pos: "noun", meaning: "Sự kết nối với khán giả", example: "Build rapport early in your talk.", illustration: "🤝" }
   ],
   grammar: [
     {

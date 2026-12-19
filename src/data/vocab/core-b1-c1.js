@@ -18,6 +18,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Accelerate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Tăng tốc",
           "example": "",
           "illustration": "⚡"
@@ -25,6 +26,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Bloom",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Nở hoa rực rỡ",
           "example": "",
           "illustration": "⚡"
@@ -32,6 +34,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Carve",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Chạm khắc gỗ đá",
           "example": "",
           "illustration": "⚡"
@@ -39,6 +42,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Collaborate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Cộng tác cùng nhau",
           "example": "",
           "illustration": "⚡"
@@ -46,6 +50,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Construct",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Xây dựng công trình",
           "example": "",
           "illustration": "⚡"
@@ -53,6 +58,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Deliver",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Giao hàng tận nơi",
           "example": "",
           "illustration": "⚡"
@@ -60,6 +66,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Discover",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Khám phá điều mới",
           "example": "",
           "illustration": "⚡"
@@ -67,6 +74,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Elevate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Nâng cao lên",
           "example": "",
           "illustration": "⚡"
@@ -74,6 +82,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Explore",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Thám hiểm khám phá",
           "example": "",
           "illustration": "⚡"
@@ -81,6 +90,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Flourish",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Phát triển thịnh vượng",
           "example": "",
           "illustration": "⚡"
@@ -88,6 +98,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Gather",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Thu thập gom lại",
           "example": "",
           "illustration": "⚡"
@@ -95,6 +106,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Harvest",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Thu hoạch mùa màng",
           "example": "",
           "illustration": "⚡"
@@ -102,6 +114,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Illuminate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Chiếu sáng rọi đường",
           "example": "",
           "illustration": "⚡"
@@ -109,6 +122,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Launch",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Phóng lên / ra mắt",
           "example": "",
           "illustration": "⚡"
@@ -116,6 +130,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Mend",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Sửa chữa vá lại",
           "example": "",
           "illustration": "⚡"
@@ -123,6 +138,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Polish",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Đánh bóng sáng đẹp",
           "example": "",
           "illustration": "⚡"
@@ -130,6 +146,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Preserve",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Bảo tồn gìn giữ",
           "example": "",
           "illustration": "⚡"
@@ -137,6 +154,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Restore",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Khôi phục nguyên trạng",
           "example": "",
           "illustration": "⚡"
@@ -144,6 +162,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Sculpt",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Tạo hình điêu khắc",
           "example": "",
           "illustration": "⚡"
@@ -151,6 +170,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Sparkle",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Lấp lánh tỏa sáng",
           "example": "",
           "illustration": "⚡"
@@ -158,6 +178,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Transform",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Biến đổi hoàn toàn",
           "example": "",
           "illustration": "⚡"
@@ -165,6 +186,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Unwrap",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Mở gói quà",
           "example": "",
           "illustration": "⚡"
@@ -172,6 +194,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Weave",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Dệt vải đan lát",
           "example": "",
           "illustration": "⚡"
@@ -179,6 +202,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Accomplish",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Hoàn thành xuất sắc",
           "example": "",
           "illustration": "⚡"
@@ -186,6 +210,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Anticipate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Dự đoán mong chờ",
           "example": "",
           "illustration": "⚡"
@@ -193,6 +218,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Appreciate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Trân trọng biết ơn",
           "example": "",
           "illustration": "⚡"
@@ -200,6 +226,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Concentrate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Tập trung cao độ",
           "example": "",
           "illustration": "⚡"
@@ -207,6 +234,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Coordinate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Phối hợp điều phối",
           "example": "",
           "illustration": "⚡"
@@ -214,6 +242,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Encourage",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Khích lệ động viên",
           "example": "",
           "illustration": "⚡"
@@ -221,6 +250,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Enhance",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Nâng cao cải thiện",
           "example": "",
           "illustration": "⚡"
@@ -228,6 +258,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Expand",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Mở rộng phát triển",
           "example": "",
           "illustration": "⚡"
@@ -235,6 +266,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Formulate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Xây dựng công thức kế hoạch",
           "example": "",
           "illustration": "⚡"
@@ -242,6 +274,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Generate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Tạo ra sản sinh",
           "example": "",
           "illustration": "⚡"
@@ -249,6 +282,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Innovate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Đổi mới sáng tạo",
           "example": "",
           "illustration": "⚡"
@@ -256,6 +290,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Investigate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Điều tra nghiên cứu",
           "example": "",
           "illustration": "⚡"
@@ -263,6 +298,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Maintain",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Duy trì bảo dưỡng",
           "example": "",
           "illustration": "⚡"
@@ -270,6 +306,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Motivate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Truyền động lực",
           "example": "",
           "illustration": "⚡"
@@ -277,6 +314,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Observe",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Quan sát theo dõi",
           "example": "",
           "illustration": "⚡"
@@ -284,6 +322,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Optimize",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Tối ưu hóa",
           "example": "",
           "illustration": "⚡"
@@ -291,6 +330,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Overcome",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Vượt qua thử thách",
           "example": "",
           "illustration": "⚡"
@@ -298,6 +338,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Participate",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Tham gia góp mặt",
           "example": "",
           "illustration": "⚡"
@@ -305,6 +346,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Persevere",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Kiên trì bền bỉ",
           "example": "",
           "illustration": "⚡"
@@ -312,6 +354,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Reflect",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Suy ngẫm chiêm nghiệm",
           "example": "",
           "illustration": "⚡"
@@ -319,6 +362,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Reinforce",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Củng cố tăng cường",
           "example": "",
           "illustration": "⚡"
@@ -326,6 +370,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Simplify",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Đơn giản hóa",
           "example": "",
           "illustration": "⚡"
@@ -333,6 +378,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Strategize",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Hoạch định chiến lược",
           "example": "",
           "illustration": "⚡"
@@ -340,6 +386,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Sustain",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Duy trì bền vững",
           "example": "",
           "illustration": "⚡"
@@ -347,6 +394,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Visualize",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Hình dung trực quan",
           "example": "",
           "illustration": "⚡"
@@ -362,6 +410,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Analyze",
           "phonetic": "/ˈænəlaɪz/",
+          "pos": "verb",
           "meaning": "Phân tích",
           "example": "We need to analyze the data carefully.",
           "illustration": "🧠"
@@ -369,6 +418,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Approach",
           "phonetic": "/əˈproʊtʃ/",
+          "pos": "noun",
           "meaning": "Cách tiếp cận",
           "example": "This approach is more effective.",
           "illustration": "🧠"
@@ -376,6 +426,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Evaluate",
           "phonetic": "/ɪˈvæljueɪt/",
+          "pos": "verb",
           "meaning": "Đánh giá",
           "example": "Teachers evaluate student performance regularly.",
           "illustration": "🧠"
@@ -383,6 +434,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Evidence",
           "phonetic": "/ˈɛvɪdəns/",
+          "pos": "noun",
           "meaning": "Bằng chứng",
           "example": "There is strong evidence to support this claim.",
           "illustration": "🧠"
@@ -390,6 +442,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Furthermore",
           "phonetic": "/ˌfɜːrðərˈmɔːr/",
+          "pos": "adverb",
           "meaning": "Hơn nữa",
           "example": "Furthermore, the results were consistent.",
           "illustration": "🧠"
@@ -397,6 +450,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Indicate",
           "phonetic": "/ˈɪndɪkeɪt/",
+          "pos": "verb",
           "meaning": "Chỉ ra / Cho thấy",
           "example": "The graph indicates a sharp decline.",
           "illustration": "🧠"
@@ -404,6 +458,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Interpret",
           "phonetic": "/ɪnˈtɜːrprɪt/",
+          "pos": "verb",
           "meaning": "Diễn giải",
           "example": "How do you interpret these results?",
           "illustration": "🧠"
@@ -411,6 +466,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Phenomenon",
           "phonetic": "/fɪˈnɒmɪnən/",
+          "pos": "noun",
           "meaning": "Hiện tượng",
           "example": "Global warming is a well-known phenomenon.",
           "illustration": "🧠"
@@ -418,6 +474,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Perspective",
           "phonetic": "/pərˈspɛktɪv/",
+          "pos": "noun",
           "meaning": "Góc nhìn / Quan điểm",
           "example": "From a historical perspective, this is unusual.",
           "illustration": "🧠"
@@ -425,6 +482,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Contribute",
           "phonetic": "/kənˈtrɪbjuːt/",
+          "pos": "verb",
           "meaning": "Đóng góp",
           "example": "Many factors contribute to climate change.",
           "illustration": "🧠"
@@ -432,6 +490,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Demonstrate",
           "phonetic": "/ˈdɛmənstreɪt/",
+          "pos": "verb",
           "meaning": "Chứng minh / Minh hoạ",
           "example": "The experiment demonstrates the theory.",
           "illustration": "🧠"
@@ -439,6 +498,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Consequence",
           "phonetic": "/ˈkɒnsɪkwəns/",
+          "pos": "noun",
           "meaning": "Hậu quả",
           "example": "Pollution has serious consequences for health.",
           "illustration": "🧠"
@@ -446,6 +506,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Advocate",
           "phonetic": "/ˈædvəkeɪt/",
+          "pos": "verb",
           "meaning": "Ủng hộ / biện hộ",
           "example": "She advocates for renewable energy policies.",
           "illustration": "🧠"
@@ -453,6 +514,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Refute",
           "phonetic": "/rɪˈfjuːt/",
+          "pos": "verb",
           "meaning": "Bác bỏ",
           "example": "The study refutes the common assumption.",
           "illustration": "🧠"
@@ -460,6 +522,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Substantiate",
           "phonetic": "/səbˈstænʃieɪt/",
+          "pos": "verb",
           "meaning": "Chứng minh bằng dẫn chứng",
           "example": "The claim is substantiated by recent data.",
           "illustration": "🧠"
@@ -467,6 +530,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Nuanced",
           "phonetic": "/ˈnjuːɑːnst/",
+          "pos": "adjective",
           "meaning": "Có sắc thái tinh tế",
           "example": "He gave a nuanced analysis of the issue.",
           "illustration": "🧠"
@@ -474,6 +538,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Discrepancy",
           "phonetic": "/dɪˈskrepənsi/",
+          "pos": "noun",
           "meaning": "Sự chênh lệch",
           "example": "There is a discrepancy between the figures.",
           "illustration": "🧠"
@@ -481,6 +546,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Preliminary",
           "phonetic": "/prɪˈlɪmɪnəri/",
+          "pos": "adjective",
           "meaning": "Sơ bộ",
           "example": "These are preliminary findings only.",
           "illustration": "🧠"
@@ -488,6 +554,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Extrapolate",
           "phonetic": "/ɪkˈstræpəleɪt/",
+          "pos": "verb",
           "meaning": "Ngoại suy",
           "example": "We can extrapolate from historical trends.",
           "illustration": "🧠"
@@ -495,6 +562,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Rigorous",
           "phonetic": "/ˈrɪɡərəs/",
+          "pos": "adjective",
           "meaning": "Chặt chẽ, nghiêm ngặt",
           "example": "The experiment followed a rigorous protocol.",
           "illustration": "🧠"
@@ -502,6 +570,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Plausible",
           "phonetic": "/ˈplɔːzəbl/",
+          "pos": "adjective",
           "meaning": "Có vẻ hợp lý",
           "example": "That is a plausible explanation.",
           "illustration": "🧠"
@@ -509,6 +578,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Caveat",
           "phonetic": "/ˈkæviæt/",
+          "pos": "noun",
           "meaning": "Điều cảnh báo / lưu ý",
           "example": "Every finding comes with a caveat.",
           "illustration": "🧠"
@@ -516,6 +586,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Corollary",
           "phonetic": "/kəˈrɒləri/",
+          "pos": "noun",
           "meaning": "Hệ quả",
           "example": "Higher income is a corollary of education.",
           "illustration": "🧠"
@@ -523,6 +594,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Premise",
           "phonetic": "/ˈpremɪs/",
+          "pos": "noun",
           "meaning": "Tiền đề",
           "example": "The argument rests on a flawed premise.",
           "illustration": "🧠"
@@ -530,6 +602,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Fallacy",
           "phonetic": "/ˈfæləsi/",
+          "pos": "noun",
           "meaning": "Lỗi ngụy biện",
           "example": "That is a classic ad hominem fallacy.",
           "illustration": "🧠"
@@ -537,6 +610,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Assumption",
           "phonetic": "/əˈsʌmpʃən/",
+          "pos": "noun",
           "meaning": "Giả định",
           "example": "Question the underlying assumption.",
           "illustration": "🧠"
@@ -544,6 +618,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Counterargument",
           "phonetic": "/ˈkaʊntərˌɑːɡjumənt/",
+          "pos": "noun",
           "meaning": "Phản biện",
           "example": "Anticipate counterarguments in your essay.",
           "illustration": "🧠"
@@ -551,6 +626,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Coherent",
           "phonetic": "/kəʊˈhɪərənt/",
+          "pos": "adjective",
           "meaning": "Mạch lạc",
           "example": "Present a coherent argument.",
           "illustration": "🧠"
@@ -558,6 +634,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Refutation",
           "phonetic": "/ˌrefjuˈteɪʃən/",
+          "pos": "noun",
           "meaning": "Sự bác bỏ",
           "example": "Her refutation was decisive.",
           "illustration": "🧠"
@@ -565,6 +642,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Subjective",
           "phonetic": "/səbˈdʒektɪv/",
+          "pos": "adjective",
           "meaning": "Chủ quan",
           "example": "Aesthetic judgment is subjective.",
           "illustration": "🧠"
@@ -572,6 +650,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Objective",
           "phonetic": "/əbˈdʒektɪv/",
+          "pos": "adjective",
           "meaning": "Khách quan",
           "example": "Strive for objective evaluation.",
           "illustration": "🧠"
@@ -579,6 +658,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Cogent",
           "phonetic": "/ˈkəʊdʒənt/",
+          "pos": "adjective",
           "meaning": "Thuyết phục, chặt chẽ",
           "example": "She made a cogent case for reform.",
           "illustration": "🧠"
@@ -586,6 +666,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Spurious",
           "phonetic": "/ˈspjʊəriəs/",
+          "pos": "adjective",
           "meaning": "Giả tạo, không có cơ sở",
           "example": "The correlation turned out to be spurious.",
           "illustration": "🧠"
@@ -593,6 +674,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Morality",
           "phonetic": "/məˈrælɪti/",
+          "pos": "noun",
           "meaning": "Đạo đức",
           "example": "Morality varies across cultures.",
           "illustration": "🧠"
@@ -600,6 +682,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Justice",
           "phonetic": "/ˈdʒʌstɪs/",
+          "pos": "noun",
           "meaning": "Công lý",
           "example": "Restorative justice prioritizes healing.",
           "illustration": "🧠"
@@ -607,6 +690,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Freedom",
           "phonetic": "/ˈfriːdəm/",
+          "pos": "noun",
           "meaning": "Tự do",
           "example": "Freedom of speech has limits.",
           "illustration": "🧠"
@@ -614,6 +698,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Equality",
           "phonetic": "/ɪˈkwɒlɪti/",
+          "pos": "noun",
           "meaning": "Bình đẳng",
           "example": "Gender equality is a global issue.",
           "illustration": "🧠"
@@ -621,6 +706,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Dilemma",
           "phonetic": "/dɪˈlemə/",
+          "pos": "noun",
           "meaning": "Tình thế tiến thoái lưỡng nan",
           "example": "She faces an ethical dilemma.",
           "illustration": "🧠"
@@ -628,6 +714,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Paradox",
           "phonetic": "/ˈpærədɒks/",
+          "pos": "noun",
           "meaning": "Nghịch lý",
           "example": "The paradox of choice limits happiness.",
           "illustration": "🧠"
@@ -635,6 +722,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Ideology",
           "phonetic": "/ˌaɪdiˈɒlədʒi/",
+          "pos": "noun",
           "meaning": "Hệ tư tưởng",
           "example": "Ideology shapes public policy.",
           "illustration": "🧠"
@@ -642,6 +730,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Pragmatic",
           "phonetic": "/præɡˈmætɪk/",
+          "pos": "adjective",
           "meaning": "Thực dụng",
           "example": "We need a pragmatic approach.",
           "illustration": "🧠"
@@ -649,6 +738,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Idealistic",
           "phonetic": "/aɪˌdiəˈlɪstɪk/",
+          "pos": "adjective",
           "meaning": "Lý tưởng hóa",
           "example": "His view is rather idealistic.",
           "illustration": "🧠"
@@ -656,6 +746,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Legitimacy",
           "phonetic": "/lɪˈdʒɪtɪməsi/",
+          "pos": "noun",
           "meaning": "Tính chính danh",
           "example": "The election's legitimacy was questioned.",
           "illustration": "🧠"
@@ -663,6 +754,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Retort",
           "phonetic": "/rɪˈtɔːt/",
+          "pos": "verb",
           "meaning": "Đáp trả sắc bén",
           "example": "She retorted that correlation isn't causation.",
           "illustration": "🧠"
@@ -670,6 +762,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Strawman",
           "phonetic": "/ˈstrɔːmæn/",
+          "pos": "noun",
           "meaning": "Ngụy biện bù nhìn",
           "example": "Don't build a strawman of my position.",
           "illustration": "🧠"
@@ -677,6 +770,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Ad hominem",
           "phonetic": "/æd ˈhɒmɪnəm/",
+          "pos": "adjective",
           "meaning": "Công kích cá nhân",
           "example": "Attacking his character is an ad hominem fallacy.",
           "illustration": "🧠"
@@ -684,6 +778,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Equivocate",
           "phonetic": "/ɪˈkwɪvəkeɪt/",
+          "pos": "verb",
           "meaning": "Nói nước đôi",
           "example": "Stop equivocating and give a clear answer.",
           "illustration": "🧠"
@@ -691,6 +786,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Vindicate",
           "phonetic": "/ˈvɪndɪkeɪt/",
+          "pos": "verb",
           "meaning": "Minh oan / chứng minh đúng",
           "example": "The evidence vindicates his earlier claim.",
           "illustration": "🧠"
@@ -698,6 +794,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Poignant",
           "phonetic": "/ˈpɔɪnjənt/",
+          "pos": "adjective",
           "meaning": "Sâu sắc, xúc động",
           "example": "She made a poignant point about grief.",
           "illustration": "🧠"
@@ -705,6 +802,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Discerning",
           "phonetic": "/dɪˈsɜːnɪŋ/",
+          "pos": "adjective",
           "meaning": "Tinh tường",
           "example": "Discerning readers will spot the bias.",
           "illustration": "🧠"
@@ -712,6 +810,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Ostensibly",
           "phonetic": "/ɒˈstensəbli/",
+          "pos": "adverb",
           "meaning": "Bề ngoài thì",
           "example": "Ostensibly a reform, it is really a rollback.",
           "illustration": "🧠"
@@ -719,6 +818,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Tacit",
           "phonetic": "/ˈtæsɪt/",
+          "pos": "adjective",
           "meaning": "Ngầm hiểu",
           "example": "There was tacit agreement among the panel.",
           "illustration": "🧠"
@@ -726,6 +826,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Vindictive",
           "phonetic": "/vɪnˈdɪktɪv/",
+          "pos": "adjective",
           "meaning": "Hằn học, báo thù",
           "example": "His tone was sharp but not vindictive.",
           "illustration": "🧠"
@@ -733,6 +834,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Ethos",
           "phonetic": "/ˈiːθɒs/",
+          "pos": "noun",
           "meaning": "Uy tín diễn giả",
           "example": "Establish ethos by citing experience.",
           "illustration": "🧠"
@@ -740,6 +842,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Pathos",
           "phonetic": "/ˈpeɪθɒs/",
+          "pos": "noun",
           "meaning": "Cảm xúc khán giả",
           "example": "Pathos appeals to emotions.",
           "illustration": "🧠"
@@ -747,6 +850,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Logos",
           "phonetic": "/ˈləʊɡɒs/",
+          "pos": "noun",
           "meaning": "Lập luận logic",
           "example": "Logos relies on reasoning and evidence.",
           "illustration": "🧠"
@@ -754,6 +858,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Anaphora",
           "phonetic": "/əˈnæfərə/",
+          "pos": "noun",
           "meaning": "Điệp đầu câu",
           "example": "I have a dream... — repetition for impact.",
           "illustration": "🧠"
@@ -761,6 +866,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Antithesis",
           "phonetic": "/ænˈtɪθəsɪs/",
+          "pos": "noun",
           "meaning": "Đối lập",
           "example": "Ask not what your country can do for you...",
           "illustration": "🧠"
@@ -768,6 +874,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Parallelism",
           "phonetic": "/ˈpærəlelɪzəm/",
+          "pos": "noun",
           "meaning": "Cấu trúc song hành",
           "example": "Of the people, by the people, for the people.",
           "illustration": "🧠"
@@ -775,6 +882,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Rhetorical question",
           "phonetic": "/rɪˈtɒrɪkl/",
+          "pos": "noun",
           "meaning": "Câu hỏi tu từ",
           "example": "Who could refuse such an offer?",
           "illustration": "🧠"
@@ -782,6 +890,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Sway",
           "phonetic": "/sweɪ/",
+          "pos": "verb",
           "meaning": "Lay chuyển ý kiến",
           "example": "His speech swayed the audience.",
           "illustration": "🧠"
@@ -789,6 +898,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Existence",
           "phonetic": "/ɪɡˈzɪstəns/",
+          "pos": "noun",
           "meaning": "Sự tồn tại",
           "example": "The meaning of existence puzzles many.",
           "illustration": "🧠"
@@ -796,6 +906,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Consciousness",
           "phonetic": "/ˈkɒnʃəsnəs/",
+          "pos": "noun",
           "meaning": "Ý thức",
           "example": "Consciousness remains a mystery.",
           "illustration": "🧠"
@@ -803,6 +914,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Ontology",
           "phonetic": "/ɒnˈtɒlədʒi/",
+          "pos": "noun",
           "meaning": "Bản thể luận",
           "example": "Ontology studies what exists.",
           "illustration": "🧠"
@@ -810,6 +922,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Epistemology",
           "phonetic": "/ɪˌpɪstɪˈmɒlədʒi/",
+          "pos": "noun",
           "meaning": "Nhận thức luận",
           "example": "Epistemology asks how we know.",
           "illustration": "🧠"
@@ -817,6 +930,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Determinism",
           "phonetic": "/dɪˈtɜːmɪnɪzəm/",
+          "pos": "noun",
           "meaning": "Thuyết tất định",
           "example": "Determinism denies free will.",
           "illustration": "🧠"
@@ -824,6 +938,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Free will",
           "phonetic": "/friː wɪl/",
+          "pos": "noun",
           "meaning": "Tự do ý chí",
           "example": "Free will is debated by philosophers.",
           "illustration": "🧠"
@@ -831,6 +946,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Relativism",
           "phonetic": "/ˈrelətɪvɪzəm/",
+          "pos": "noun",
           "meaning": "Thuyết tương đối",
           "example": "Moral relativism rejects universals.",
           "illustration": "🧠"
@@ -838,6 +954,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Absolute",
           "phonetic": "/ˈæbsəluːt/",
+          "pos": "adjective",
           "meaning": "Tuyệt đối",
           "example": "He believes in absolute truths.",
           "illustration": "🧠"
@@ -845,6 +962,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Dualism",
           "phonetic": "/ˈdjuːəlɪzəm/",
+          "pos": "noun",
           "meaning": "Nhị nguyên luận",
           "example": "Cartesian dualism splits mind and body.",
           "illustration": "🧠"
@@ -852,6 +970,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "A priori",
           "phonetic": "/ˌeɪ praɪˈɔːri/",
+          "pos": "adjective",
           "meaning": "Tiên nghiệm",
           "example": "Math is often called a priori knowledge.",
           "illustration": "🧠"
@@ -859,6 +978,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Phenomenology",
           "phonetic": "/fɪˌnɒmɪˈnɒlədʒi/",
+          "pos": "noun",
           "meaning": "Hiện tượng học",
           "example": "Phenomenology studies lived experience.",
           "illustration": "🧠"
@@ -874,6 +994,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Abundant",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Dồi dào phong phú",
           "example": "",
           "illustration": "✨"
@@ -881,6 +1002,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Delicate",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Tinh tế mỏng manh",
           "example": "",
           "illustration": "✨"
@@ -888,6 +1010,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Fragile",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Dễ vỡ mỏng manh",
           "example": "",
           "illustration": "✨"
@@ -895,6 +1018,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Gleaming",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Sáng bóng lấp lánh",
           "example": "",
           "illustration": "✨"
@@ -902,6 +1026,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Harmonious",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Hài hòa êm dịu",
           "example": "",
           "illustration": "✨"
@@ -909,6 +1034,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Luminous",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Phát sáng rạng rỡ",
           "example": "",
           "illustration": "✨"
@@ -916,6 +1042,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Miniature",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Thu nhỏ tý hon",
           "example": "",
           "illustration": "✨"
@@ -923,6 +1050,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Serene",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Thanh bình yên ả",
           "example": "",
           "illustration": "✨"
@@ -930,6 +1058,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Sturdy",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Cứng cáp vững chắc",
           "example": "",
           "illustration": "✨"
@@ -937,6 +1066,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Transparent",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Trong suốt nhìn xuyên qua",
           "example": "",
           "illustration": "✨"
@@ -944,6 +1074,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Vibrant",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Rực rỡ đầy sức sống",
           "example": "",
           "illustration": "✨"
@@ -951,6 +1082,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Whimsical",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Kỳ diệu giàu trí tưởng tượng",
           "example": "",
           "illustration": "✨"
@@ -958,6 +1090,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Brilliant",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Xuất sắc rực rỡ",
           "example": "",
           "illustration": "✨"
@@ -965,6 +1098,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Compassionate",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Giàu lòng trắc ẩn",
           "example": "",
           "illustration": "✨"
@@ -972,6 +1106,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Consistent",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Nhất quán đều đặn",
           "example": "",
           "illustration": "✨"
@@ -979,6 +1114,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Courageous",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Dũng cảm gan dạ",
           "example": "",
           "illustration": "✨"
@@ -986,6 +1122,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Dedicated",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Tận tụy hết lòng",
           "example": "",
           "illustration": "✨"
@@ -993,6 +1130,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Empathetic",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Thấu cảm sẻ chia",
           "example": "",
           "illustration": "✨"
@@ -1000,6 +1138,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Enthusiastic",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Nhiệt huyết hào hứng",
           "example": "",
           "illustration": "✨"
@@ -1007,6 +1146,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Imaginative",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Giàu trí tưởng tượng",
           "example": "",
           "illustration": "✨"
@@ -1014,6 +1154,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Ingenious",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Khéo léo tài tình",
           "example": "",
           "illustration": "✨"
@@ -1021,6 +1162,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Meticulous",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Tỉ mỉ cẩn thận",
           "example": "",
           "illustration": "✨"
@@ -1028,6 +1170,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Resourceful",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Tháo vát nhanh trí",
           "example": "",
           "illustration": "✨"
@@ -1035,6 +1178,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Thoughtful",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Chu đáo sâu sắc",
           "example": "",
           "illustration": "✨"
@@ -1042,6 +1186,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Bigger",
           "phonetic": "/ˈbɪɡər/",
+          "pos": "adjective",
           "meaning": "Lớn hơn",
           "example": "This backpack is bigger than my old one.",
           "illustration": "✨",
@@ -1050,6 +1195,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Smallest",
           "phonetic": "/ˈsmɔːlɪst/",
+          "pos": "adjective",
           "meaning": "Nhỏ nhất",
           "example": "Choose the smallest case that fits your tablet.",
           "illustration": "✨",
@@ -1058,6 +1204,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Better",
           "phonetic": "/ˈbetər/",
+          "pos": "adjective",
           "meaning": "Tốt hơn (của good)",
           "example": "Her pronunciation sounds much better this month.",
           "illustration": "✨",
@@ -1066,6 +1213,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Worse",
           "phonetic": "/wɜːrs/",
+          "pos": "adjective",
           "meaning": "Tệ hơn (của bad)",
           "example": "The traffic gets worse during heavy rain.",
           "illustration": "✨",
@@ -1074,6 +1222,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Worst",
           "phonetic": "/wɜːrst/",
+          "pos": "adjective",
           "meaning": "Tệ nhất (của bad)",
           "example": "Leaving homework late is the worst habit.",
           "illustration": "✨",
@@ -1082,6 +1231,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Faster",
           "phonetic": "/ˈfæstər/",
+          "pos": "adjective",
           "meaning": "Nhanh hơn",
           "example": "The new laptop starts faster than the old one.",
           "illustration": "✨",
@@ -1090,6 +1240,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "More",
           "phonetic": "/mɔːr/",
+          "pos": "adverb",
           "meaning": "Hơn, nhiều hơn",
           "example": "This model is more durable for daily travel.",
           "illustration": "✨",
@@ -1098,6 +1249,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Less",
           "phonetic": "/les/",
+          "pos": "adverb",
           "meaning": "Ít hơn",
           "example": "The lighter bag costs less money.",
           "illustration": "✨",
@@ -1106,6 +1258,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Than",
           "phonetic": "/ðæn/",
+          "pos": "conjunction",
           "meaning": "Hơn (dùng trong so sánh)",
           "example": "This screen is brighter than my phone.",
           "illustration": "✨",
@@ -1114,6 +1267,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Heavier",
           "phonetic": "/ˈheviər/",
+          "pos": "adjective",
           "meaning": "Nặng hơn",
           "example": "A thick textbook is heavier than a tablet.",
           "illustration": "✨",
@@ -1122,6 +1276,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Lighter",
           "phonetic": "/ˈlaɪtər/",
+          "pos": "adjective",
           "meaning": "Nhẹ hơn",
           "example": "The gray backpack feels much lighter on my shoulders.",
           "illustration": "✨",
@@ -1130,6 +1285,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Cheaper",
           "phonetic": "/ˈtʃiːpər/",
+          "pos": "adjective",
           "meaning": "Rẻ hơn",
           "example": "Model A is cheaper than Model B.",
           "illustration": "✨",
@@ -1138,6 +1294,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Stronger",
           "phonetic": "/ˈstrɔːŋɡər/",
+          "pos": "adjective",
           "meaning": "Mạnh hơn, chắc hơn",
           "example": "The zipper on this bag looks stronger.",
           "illustration": "✨",
@@ -1146,6 +1303,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Thinner",
           "phonetic": "/ˈθɪnər/",
+          "pos": "adjective",
           "meaning": "Mỏng hơn",
           "example": "The newer notebook is thinner and sleeker.",
           "illustration": "✨",
@@ -1154,6 +1312,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Brighter",
           "phonetic": "/ˈbraɪtər/",
+          "pos": "adjective",
           "meaning": "Sáng hơn",
           "example": "A brighter display helps when reading outdoors.",
           "illustration": "✨",
@@ -1162,6 +1321,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Further",
           "phonetic": "/ˈfɜːrðər/",
+          "pos": "adverb",
           "meaning": "Xa hơn / sâu hơn",
           "example": "Read further before making your final choice.",
           "illustration": "✨",
@@ -1170,6 +1330,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Superior",
           "phonetic": "/suːˈpɪriər/",
+          "pos": "adjective",
           "meaning": "Vượt trội hơn (+ to)",
           "example": "Its battery life is superior to older models.",
           "illustration": "✨",
@@ -1186,6 +1347,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Break through",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Đột phá vượt rào cản",
           "example": "",
           "illustration": "🔗"
@@ -1193,6 +1355,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Cheer up",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Vui lên phấn chấn",
           "example": "",
           "illustration": "🔗"
@@ -1200,6 +1363,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Hand over",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Trao tận tay",
           "example": "",
           "illustration": "🔗"
@@ -1207,6 +1371,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Look ahead",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Hướng về phía trước",
           "example": "",
           "illustration": "🔗"
@@ -1214,6 +1379,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Pick up",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Nhặt lên / học nhanh",
           "example": "",
           "illustration": "🔗"
@@ -1221,6 +1387,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Set off",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Khởi hành lên đường",
           "example": "",
           "illustration": "🔗"
@@ -1228,6 +1395,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Show up",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Xuất hiện có mặt",
           "example": "",
           "illustration": "🔗"
@@ -1235,6 +1403,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Stand out",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Nổi bật giữa đám đông",
           "example": "",
           "illustration": "🔗"
@@ -1242,6 +1411,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Take off",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Cất cánh bay lên",
           "example": "",
           "illustration": "🔗"
@@ -1249,6 +1419,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Team up",
           "phonetic": "",
+          "pos": "phrasal verb",
           "meaning": "Hợp sức lập đội",
           "example": "",
           "illustration": "🔗"
@@ -1256,6 +1427,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Make a decision",
           "phonetic": "/meɪk ə dɪˈsɪʒən/",
+          "pos": "phrase",
           "meaning": "Đưa ra quyết định",
           "example": "We need to make a decision soon.",
           "illustration": "🔗"
@@ -1263,6 +1435,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Take advantage of",
           "phonetic": "/teɪk ədˈvæntɪdʒ ɒv/",
+          "pos": "phrase",
           "meaning": "Tận dụng",
           "example": "Take advantage of this opportunity.",
           "illustration": "🔗"
@@ -1270,6 +1443,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Pay attention to",
           "phonetic": "/peɪ əˈtɛnʃən tuː/",
+          "pos": "phrase",
           "meaning": "Chú ý đến",
           "example": "Pay attention to the details.",
           "illustration": "🔗"
@@ -1277,6 +1451,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Come to terms with",
           "phonetic": "/kʌm tuː tɜːrmz wɪð/",
+          "pos": "phrase",
           "meaning": "Chấp nhận",
           "example": "She came to terms with the situation.",
           "illustration": "🔗"
@@ -1284,6 +1459,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Get the hang of",
           "phonetic": "/ɡɛt ðə hæŋ ɒv/",
+          "pos": "phrase",
           "meaning": "Bắt đầu quen / Nắm được",
           "example": "I'm getting the hang of it now.",
           "illustration": "🔗"
@@ -1291,6 +1467,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "By all means",
           "phonetic": "/baɪ ɔːl miːnz/",
+          "pos": "phrase",
           "meaning": "Tất nhiên / Cứ tự nhiên",
           "example": "By all means, go ahead and try.",
           "illustration": "🔗"
@@ -1298,6 +1475,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "On behalf of",
           "phonetic": "/ɒn bɪˈhɑːf ɒv/",
+          "pos": "phrase",
           "meaning": "Thay mặt cho",
           "example": "I'm writing on behalf of the team.",
           "illustration": "🔗"
@@ -1305,6 +1483,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "In the long run",
           "phonetic": "/ɪn ðə lɒŋ rʌn/",
+          "pos": "phrase",
           "meaning": "Về lâu dài",
           "example": "In the long run, hard work pays off.",
           "illustration": "🔗"
@@ -1312,6 +1491,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "At stake",
           "phonetic": "/æt steɪk/",
+          "pos": "phrase",
           "meaning": "Đang bị đe doạ",
           "example": "There's a lot at stake in this election.",
           "illustration": "🔗"
@@ -1319,6 +1499,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Bear in mind",
           "phonetic": "/bɛr ɪn maɪnd/",
+          "pos": "phrase",
           "meaning": "Ghi nhớ",
           "example": "Bear in mind that the deadline is Friday.",
           "illustration": "🔗"
@@ -1326,6 +1507,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "On the verge of",
           "phonetic": "/ɒn ðə vɜːrdʒ ɒv/",
+          "pos": "phrase",
           "meaning": "Sắp sửa",
           "example": "The company is on the verge of bankruptcy.",
           "illustration": "🔗"
@@ -1333,6 +1515,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "As a matter of fact",
           "phonetic": "/æz ə ˈmætər ɒv fækt/",
+          "pos": "phrase",
           "meaning": "Thực ra",
           "example": "As a matter of fact, I've already finished.",
           "illustration": "🔗"
@@ -1340,6 +1523,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Miss the point",
           "phonetic": "/mɪs ðə pɔɪnt/",
+          "pos": "phrase",
           "meaning": "Không hiểu ý",
           "example": "I think you're missing the point.",
           "illustration": "🔗"
@@ -1347,6 +1531,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Piece of cake",
           "phonetic": "/piːs ɒv keɪk/",
+          "pos": "noun",
           "meaning": "Dễ như ăn bánh",
           "example": "The test was a piece of cake!",
           "illustration": "🔗"
@@ -1354,6 +1539,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Under the weather",
           "phonetic": "/ˈʌndər ðə ˈwɛðər/",
+          "pos": "adjective",
           "meaning": "Không khoẻ",
           "example": "I'm feeling a bit under the weather today.",
           "illustration": "🔗"
@@ -1361,6 +1547,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Reach an agreement",
           "phonetic": "/riːtʃ/",
+          "pos": "phrase",
           "meaning": "Đạt được thỏa thuận",
           "example": "They reached an agreement after talks.",
           "illustration": "🔗"
@@ -1368,6 +1555,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Take action",
           "phonetic": "/teɪk ˈækʃən/",
+          "pos": "phrase",
           "meaning": "Hành động",
           "example": "Governments must take action on climate.",
           "illustration": "🔗"
@@ -1375,6 +1563,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Pay attention",
           "phonetic": "/peɪ əˈtenʃən/",
+          "pos": "phrase",
           "meaning": "Chú ý",
           "example": "Pay attention to the details.",
           "illustration": "🔗"
@@ -1382,6 +1571,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Strongly disagree",
           "phonetic": "/ˈstrɒŋli/",
+          "pos": "phrase",
           "meaning": "Phản đối mạnh",
           "example": "I strongly disagree with that view.",
           "illustration": "🔗"
@@ -1389,6 +1579,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Highly unlikely",
           "phonetic": "/ˈhaɪli/",
+          "pos": "adjective",
           "meaning": "Rất khó xảy ra",
           "example": "It is highly unlikely to succeed.",
           "illustration": "🔗"
@@ -1396,6 +1587,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Deeply concerned",
           "phonetic": "/ˈdiːpli/",
+          "pos": "adjective",
           "meaning": "Rất lo ngại",
           "example": "We are deeply concerned about safety.",
           "illustration": "🔗"
@@ -1403,6 +1595,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Vested interest",
           "phonetic": "/ˈvestɪd/",
+          "pos": "noun",
           "meaning": "Lợi ích thiết thân",
           "example": "He has a vested interest in the outcome.",
           "illustration": "🔗"
@@ -1410,6 +1603,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Mutual respect",
           "phonetic": "/ˈmjuːtʃuəl/",
+          "pos": "noun",
           "meaning": "Tôn trọng lẫn nhau",
           "example": "Partnership requires mutual respect.",
           "illustration": "🔗"
@@ -1417,6 +1611,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Set a precedent",
           "phonetic": "/ˈpresɪdənt/",
+          "pos": "phrase",
           "meaning": "Tạo tiền lệ",
           "example": "The ruling sets a dangerous precedent.",
           "illustration": "🔗"
@@ -1424,6 +1619,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Take into account",
           "phonetic": "/teɪk ˌɪntə əˈkaʊnt/",
+          "pos": "phrasal verb",
           "meaning": "Tính đến",
           "example": "Take into account regional differences.",
           "illustration": "🔗"
@@ -1431,6 +1627,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Account for",
           "phonetic": "/əˈkaʊnt fɔː/",
+          "pos": "phrasal verb",
           "meaning": "Lý giải, chiếm tỉ lệ",
           "example": "Renewables account for 30% of energy.",
           "illustration": "🔗"
@@ -1438,6 +1635,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Stem from",
           "phonetic": "/stem frɒm/",
+          "pos": "phrasal verb",
           "meaning": "Bắt nguồn từ",
           "example": "The conflict stems from miscommunication.",
           "illustration": "🔗"
@@ -1445,6 +1643,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Bring about",
           "phonetic": "/brɪŋ əˈbaʊt/",
+          "pos": "phrasal verb",
           "meaning": "Gây ra, dẫn đến",
           "example": "The reform brought about major change.",
           "illustration": "🔗"
@@ -1452,6 +1651,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Carry out",
           "phonetic": "/ˈkæri aʊt/",
+          "pos": "phrasal verb",
           "meaning": "Thực hiện",
           "example": "Carry out a feasibility study.",
           "illustration": "🔗"
@@ -1459,6 +1659,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Pin down",
           "phonetic": "/pɪn daʊn/",
+          "pos": "phrasal verb",
           "meaning": "Xác định chính xác",
           "example": "It's hard to pin down the cause.",
           "illustration": "🔗"
@@ -1466,6 +1667,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Rule out",
           "phonetic": "/ruːl aʊt/",
+          "pos": "phrasal verb",
           "meaning": "Loại trừ",
           "example": "We can rule out coincidence.",
           "illustration": "🔗"
@@ -1473,6 +1675,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Boil down to",
           "phonetic": "/bɔɪl daʊn tə/",
+          "pos": "phrasal verb",
           "meaning": "Quy về, tóm lại là",
           "example": "It boils down to leadership.",
           "illustration": "🔗"
@@ -1480,6 +1683,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Spell out",
           "phonetic": "/spel aʊt/",
+          "pos": "phrasal verb",
           "meaning": "Giải thích rõ",
           "example": "Let me spell out the implications.",
           "illustration": "🔗"
@@ -1487,6 +1691,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Phase out",
           "phonetic": "/feɪz aʊt/",
+          "pos": "phrasal verb",
           "meaning": "Dần loại bỏ",
           "example": "Coal will be phased out by 2040.",
           "illustration": "🔗"
@@ -1494,6 +1699,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Roll out",
           "phonetic": "/rəʊl aʊt/",
+          "pos": "phrasal verb",
           "meaning": "Triển khai rộng",
           "example": "We rolled out the platform globally.",
           "illustration": "🔗"
@@ -1501,6 +1707,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Mull over",
           "phonetic": "/mʌl ˈəʊvə/",
+          "pos": "phrasal verb",
           "meaning": "Cân nhắc kỹ",
           "example": "Let me mull it over tonight.",
           "illustration": "🔗"
@@ -1508,6 +1715,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Iron out",
           "phonetic": "/ˈaɪən aʊt/",
+          "pos": "phrasal verb",
           "meaning": "Giải quyết các trục trặc",
           "example": "We need to iron out the details.",
           "illustration": "🔗"
@@ -1515,6 +1723,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Beat around the bush",
           "phonetic": "/biːt əˈraʊnd ðə bʊʃ/",
+          "pos": "phrase",
           "meaning": "Nói vòng vo",
           "example": "Stop beating around the bush and give me your answer.",
           "illustration": "🔗"
@@ -1522,6 +1731,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Bite the bullet",
           "phonetic": "/baɪt ðə ˈbʊlɪt/",
+          "pos": "phrase",
           "meaning": "Cắn răng chịu đựng / dũng cảm làm điều khó",
           "example": "I just bit the bullet and quit my job.",
           "illustration": "🔗"
@@ -1529,6 +1739,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "The tip of the iceberg",
           "phonetic": "/ðə tɪp əv ði ˈaɪsbɜːɡ/",
+          "pos": "noun",
           "meaning": "Chỉ là phần nổi",
           "example": "These complaints are just the tip of the iceberg.",
           "illustration": "🔗"
@@ -1536,6 +1747,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Throw in the towel",
           "phonetic": "/θrəʊ ɪn ðə ˈtaʊəl/",
+          "pos": "phrase",
           "meaning": "Bỏ cuộc",
           "example": "After five failed attempts, he threw in the towel.",
           "illustration": "🔗"
@@ -1543,6 +1755,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Burn the midnight oil",
           "phonetic": "/bɜːn ðə ˈmɪdnaɪt ɔɪl/",
+          "pos": "phrase",
           "meaning": "Thức khuya làm việc",
           "example": "She's been burning the midnight oil before finals.",
           "illustration": "🔗"
@@ -1550,6 +1763,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "A blessing in disguise",
           "phonetic": "/ə ˈblesɪŋ ɪn dɪsˈɡaɪz/",
+          "pos": "noun",
           "meaning": "Trong rủi có may",
           "example": "Losing that client was a blessing in disguise.",
           "illustration": "🔗"
@@ -1557,6 +1771,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "On thin ice",
           "phonetic": "/ɒn θɪn aɪs/",
+          "pos": "phrase",
           "meaning": "Trong tình thế nguy hiểm",
           "example": "After missing two deadlines, he's on thin ice.",
           "illustration": "🔗"
@@ -1564,6 +1779,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Spill the beans",
           "phonetic": "/spɪl ðə biːnz/",
+          "pos": "phrase",
           "meaning": "Lộ bí mật",
           "example": "Don't spill the beans about the surprise party!",
           "illustration": "🔗"
@@ -1571,6 +1787,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Hit the nail on the head",
           "phonetic": "/hɪt ðə neɪl ɒn ðə hed/",
+          "pos": "phrase",
           "meaning": "Nói chính xác điểm mấu chốt",
           "example": "You've hit the nail on the head.",
           "illustration": "🔗"
@@ -1578,6 +1795,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Cut corners",
           "phonetic": "/kʌt ˈkɔːnəz/",
+          "pos": "phrase",
           "meaning": "Làm qua loa để tiết kiệm",
           "example": "Don't cut corners on safety measures.",
           "illustration": "🔗"
@@ -1585,6 +1803,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Once in a blue moon",
           "phonetic": "/bluː muːn/",
+          "pos": "adverb",
           "meaning": "Hiếm khi",
           "example": "I see him once in a blue moon.",
           "illustration": "🔗"
@@ -1592,6 +1811,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "A wolf in sheep's clothing",
           "phonetic": "/ʃiːp/",
+          "pos": "noun",
           "meaning": "Sói đội lốt cừu",
           "example": "He turned out to be a wolf in sheep's clothing.",
           "illustration": "🔗"
@@ -1599,6 +1819,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Achilles' heel",
           "phonetic": "/əˈkɪliːz hiːl/",
+          "pos": "noun",
           "meaning": "Gót chân Achilles",
           "example": "Pride is his Achilles' heel.",
           "illustration": "🔗"
@@ -1606,6 +1827,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Cut from the same cloth",
           "phonetic": "/klɒθ/",
+          "pos": "adjective",
           "meaning": "Cùng một giuộc",
           "example": "They are cut from the same cloth.",
           "illustration": "🔗"
@@ -1613,6 +1835,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Through thick and thin",
           "phonetic": "/θɪk/",
+          "pos": "phrase",
           "meaning": "Lúc khó khăn cũng như sung sướng",
           "example": "We've been friends through thick and thin.",
           "illustration": "🔗"
@@ -1620,6 +1843,7 @@ export const CORE_B1_C1_TOPIC = {
         {
           "word": "Read between the lines",
           "phonetic": "/laɪnz/",
+          "pos": "phrase",
           "meaning": "Hiểu ngầm",
           "example": "You need to read between the lines.",
           "illustration": "🔗"

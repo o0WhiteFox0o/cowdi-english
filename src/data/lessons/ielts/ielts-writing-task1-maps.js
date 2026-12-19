@@ -9,16 +9,16 @@ export const IELTS_WRITING_TASK1_MAPS_LESSON = {
   icon: "🗺️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Demolished", phonetic: "/dɪˈmɒlɪʃt/", meaning: "Bị phá dỡ", example: "The old factory was demolished.", illustration: "💥" },
-    { word: "Constructed", phonetic: "/kənˈstrʌktɪd/", meaning: "Được xây dựng", example: "A new bridge was constructed.", illustration: "🏗️" },
-    { word: "Replaced by", phonetic: "/rɪˈpleɪst baɪ/", meaning: "Bị thay thế bởi", example: "The forest was replaced by a car park.", illustration: "🔄" },
-    { word: "Expanded", phonetic: "/ɪkˈspændɪd/", meaning: "Được mở rộng", example: "The hospital was expanded in 2010.", illustration: "↔️" },
-    { word: "Converted into", phonetic: "/kənˈvɜːtɪd ˈɪntə/", meaning: "Được chuyển đổi thành", example: "The barn was converted into a café.", illustration: "🔁" },
-    { word: "Underwent", phonetic: "/ˌʌndəˈwent/", meaning: "Đã trải qua", example: "The town underwent significant changes.", illustration: "🌀" },
-    { word: "In the vicinity of", phonetic: "/ɪn ðə vɪˈsɪnəti əv/", meaning: "Trong vùng lân cận", example: "Houses were built in the vicinity of the lake.", illustration: "📍" },
-    { word: "Adjacent to", phonetic: "/əˈdʒeɪsənt tə/", meaning: "Liền kề", example: "A car park is adjacent to the school.", illustration: "🅿️" },
-    { word: "Pedestrian zone", phonetic: "/pəˈdestriən zəʊn/", meaning: "Khu phố đi bộ", example: "The street became a pedestrian zone.", illustration: "🚶" },
-    { word: "Layout", phonetic: "/ˈleɪaʊt/", meaning: "Bố cục, cách bố trí", example: "The layout of the campus was redesigned.", illustration: "📐" }
+    { word: "Demolished", phonetic: "/dɪˈmɒlɪʃt/", pos: "verb", meaning: "Bị phá dỡ", example: "The old factory was demolished.", illustration: "💥" },
+    { word: "Constructed", phonetic: "/kənˈstrʌktɪd/", pos: "verb", meaning: "Được xây dựng", example: "A new bridge was constructed.", illustration: "🏗️" },
+    { word: "Replaced by", phonetic: "/rɪˈpleɪst baɪ/", pos: "phrase", meaning: "Bị thay thế bởi", example: "The forest was replaced by a car park.", illustration: "🔄" },
+    { word: "Expanded", phonetic: "/ɪkˈspændɪd/", pos: "verb", meaning: "Được mở rộng", example: "The hospital was expanded in 2010.", illustration: "↔️" },
+    { word: "Converted into", phonetic: "/kənˈvɜːtɪd ˈɪntə/", pos: "phrasal verb", meaning: "Được chuyển đổi thành", example: "The barn was converted into a café.", illustration: "🔁" },
+    { word: "Underwent", phonetic: "/ˌʌndəˈwent/", pos: "verb", meaning: "Đã trải qua", example: "The town underwent significant changes.", illustration: "🌀" },
+    { word: "In the vicinity of", phonetic: "/ɪn ðə vɪˈsɪnəti əv/", pos: "preposition", meaning: "Trong vùng lân cận", example: "Houses were built in the vicinity of the lake.", illustration: "📍" },
+    { word: "Adjacent to", phonetic: "/əˈdʒeɪsənt tə/", pos: "preposition", meaning: "Liền kề", example: "A car park is adjacent to the school.", illustration: "🅿️" },
+    { word: "Pedestrian zone", phonetic: "/pəˈdestriən zəʊn/", pos: "noun", meaning: "Khu phố đi bộ", example: "The street became a pedestrian zone.", illustration: "🚶" },
+    { word: "Layout", phonetic: "/ˈleɪaʊt/", pos: "noun", meaning: "Bố cục, cách bố trí", example: "The layout of the campus was redesigned.", illustration: "📐" }
   ],
   grammar: [
     {

@@ -18,6 +18,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Toothache",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đau răng",
           "example": "",
           "illustration": "🤒"
@@ -25,6 +26,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Stomachache",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đau bụng",
           "example": "",
           "illustration": "🤒"
@@ -32,6 +34,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Backache",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đau lưng",
           "example": "",
           "illustration": "🤒"
@@ -39,6 +42,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sore throat",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đau họng",
           "example": "",
           "illustration": "🤒"
@@ -46,6 +50,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Runny nose",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sổ mũi",
           "example": "",
           "illustration": "🤒"
@@ -53,6 +58,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sneeze",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Hắt hơi",
           "example": "",
           "illustration": "🤒"
@@ -60,6 +66,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Chills",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ớn lạnh",
           "example": "",
           "illustration": "🤒"
@@ -67,6 +74,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Dizzy",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Chóng mặt",
           "example": "",
           "illustration": "🤒"
@@ -74,6 +82,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Nausea",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Buồn nôn",
           "example": "",
           "illustration": "🤒"
@@ -81,6 +90,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Rash",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phát ban",
           "example": "",
           "illustration": "🤒"
@@ -88,6 +98,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Bruise",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vết bầm tím",
           "example": "",
           "illustration": "🤒"
@@ -95,6 +106,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sprain",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bong gân",
           "example": "",
           "illustration": "🤒"
@@ -102,6 +114,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Insomnia",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mất ngủ",
           "example": "",
           "illustration": "🤒"
@@ -109,6 +122,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sunburn",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cháy nắng",
           "example": "",
           "illustration": "🤒"
@@ -116,6 +130,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Hiccup",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nấc cụt",
           "example": "",
           "illustration": "🤒"
@@ -123,6 +138,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Medicine",
           "phonetic": "/ˈmedɪsən/",
+          "pos": "noun",
           "meaning": "Thuốc uống",
           "example": "Remember to take your medicine after meals.",
           "illustration": "🤒",
@@ -131,6 +147,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sick",
           "phonetic": "/sɪk/",
+          "pos": "adjective",
           "meaning": "Bị ốm, không khoẻ",
           "example": "Minh stayed home because he felt sick.",
           "illustration": "🤒",
@@ -139,6 +156,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Healthy",
           "phonetic": "/ˈhelθi/",
+          "pos": "adjective",
           "meaning": "Khoẻ mạnh, lành mạnh",
           "example": "Sleep and vegetables keep you healthy.",
           "illustration": "🤒",
@@ -147,6 +165,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Fever",
           "phonetic": "/ˈfiːvər/",
+          "pos": "noun",
           "meaning": "Cơn sốt",
           "example": "She had a mild fever last night.",
           "illustration": "🤒",
@@ -155,6 +174,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Cough",
           "phonetic": "/kɔːf/",
+          "pos": "noun",
           "meaning": "Cơn ho",
           "example": "Warm honey tea soothes a dry cough.",
           "illustration": "🤒",
@@ -163,6 +183,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Headache",
           "phonetic": "/ˈhedeɪk/",
+          "pos": "noun",
           "meaning": "Cơn đau đầu",
           "example": "Too much screen time gave me a headache.",
           "illustration": "🤒",
@@ -171,6 +192,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Rest",
           "phonetic": "/rest/",
+          "pos": "verb",
           "meaning": "Nghỉ ngơi",
           "example": "You should rest until your fever drops.",
           "illustration": "🤒",
@@ -179,6 +201,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Allergy",
           "phonetic": "/ˈælərdʒi/",
+          "pos": "noun",
           "meaning": "Chứng dị ứng",
           "example": "Tell the doctor about any food allergy.",
           "illustration": "🤒",
@@ -187,6 +210,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Symptom",
           "phonetic": "/ˈsɪmptəm/",
+          "pos": "noun",
           "meaning": "Triệu chứng",
           "example": "Describe your symptoms clearly to the nurse.",
           "illustration": "🤒",
@@ -195,6 +219,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Prescription",
           "phonetic": "/prɪˈskrɪpʃən/",
+          "pos": "noun",
           "meaning": "Đơn thuốc của bác sĩ",
           "example": "The doctor wrote a clear prescription.",
           "illustration": "🤒",
@@ -203,6 +228,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Check-up",
           "phonetic": "/ˈtʃek ʌp/",
+          "pos": "noun",
           "meaning": "Buổi khám sức khoẻ tổng quát",
           "example": "An annual check-up catches problems early.",
           "illustration": "🤒",
@@ -211,6 +237,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Bandage",
           "phonetic": "/ˈbændɪdʒ/",
+          "pos": "noun",
           "meaning": "Băng gạc cá nhân",
           "example": "Put a clean bandage over the small cut.",
           "illustration": "🤒",
@@ -219,6 +246,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Diet",
           "phonetic": "/ˈdaɪət/",
+          "pos": "noun",
           "meaning": "Chế độ ăn uống",
           "example": "A balanced diet includes fruit and grains.",
           "illustration": "🤒",
@@ -227,6 +255,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Nutrition",
           "phonetic": "/nuːˈtrɪʃən/",
+          "pos": "noun",
           "meaning": "Dinh dưỡng",
           "example": "Good nutrition helps growing students stay focused.",
           "illustration": "🤒",
@@ -235,6 +264,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Stress",
           "phonetic": "/stres/",
+          "pos": "noun",
           "meaning": "Sự căng thẳng",
           "example": "Deep breathing helps lower daily stress.",
           "illustration": "🤒",
@@ -243,6 +273,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Wellness",
           "phonetic": "/ˈwelnəs/",
+          "pos": "noun",
           "meaning": "Sức khoẻ toàn diện (thể chất & tinh thần)",
           "example": "Good wellness balances work, play, and sleep.",
           "illustration": "🤒",
@@ -259,6 +290,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Stethoscope",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống nghe bác sĩ",
           "example": "",
           "illustration": "🏥"
@@ -266,6 +298,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Thermometer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhiệt kế",
           "example": "",
           "illustration": "🏥"
@@ -273,6 +306,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Plaster",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Băng dán cá nhân",
           "example": "",
           "illustration": "🏥"
@@ -280,6 +314,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Syringe",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống tiêm",
           "example": "",
           "illustration": "🏥"
@@ -287,6 +322,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Capsule",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Viên thuốc con nhộng",
           "example": "",
           "illustration": "🏥"
@@ -294,6 +330,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Ointment",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thuốc mỡ bôi",
           "example": "",
           "illustration": "🏥"
@@ -301,6 +338,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Eye drops",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thuốc nhỏ mắt",
           "example": "",
           "illustration": "🏥"
@@ -308,6 +346,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "First aid kit",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hộp sơ cứu",
           "example": "",
           "illustration": "🏥"
@@ -315,6 +354,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Wheelchair",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Xe lăn",
           "example": "",
           "illustration": "🏥"
@@ -322,6 +362,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Crutches",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nạng chống",
           "example": "",
           "illustration": "🏥"
@@ -329,6 +370,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "X-ray",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ảnh chụp X-quang",
           "example": "",
           "illustration": "🏥"
@@ -336,6 +378,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Vaccine",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vắc-xin tiêm phòng",
           "example": "",
           "illustration": "🏥"
@@ -343,6 +386,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Checkup",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khám sức khỏe định kỳ",
           "example": "",
           "illustration": "🏥"
@@ -350,6 +394,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Stretcher",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cáng cứu thương",
           "example": "",
           "illustration": "🏥"
@@ -357,6 +402,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Blood pressure",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Huyết áp",
           "example": "",
           "illustration": "🏥"
@@ -364,6 +410,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Heartbeat",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhịp tim",
           "example": "",
           "illustration": "🏥"
@@ -371,6 +418,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Waiting room",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phòng chờ khám",
           "example": "",
           "illustration": "🏥"
@@ -378,6 +426,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Claim",
           "phonetic": "/kleɪm/",
+          "pos": "noun",
           "meaning": "Yêu cầu bồi thường",
           "example": "File a claim within 30 days.",
           "illustration": "🏥"
@@ -385,6 +434,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Co-pay",
           "phonetic": "/ˈkəʊpeɪ/",
+          "pos": "noun",
           "meaning": "Đồng chi trả",
           "example": "There's a $20 co-pay per visit.",
           "illustration": "🏥"
@@ -392,6 +442,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sick leave",
           "phonetic": "/sɪk liːv/",
+          "pos": "noun",
           "meaning": "Nghỉ ốm",
           "example": "He's on sick leave this week.",
           "illustration": "🏥"
@@ -399,6 +450,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Wellness program",
           "phonetic": "/ˈwelnəs ˈprəʊɡræm/",
+          "pos": "noun",
           "meaning": "Chương trình chăm sóc sức khỏe",
           "example": "Our company offers a wellness program.",
           "illustration": "🏥"
@@ -414,6 +466,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Yoga mat",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thảm tập yoga",
           "example": "",
           "illustration": "🏃"
@@ -421,6 +474,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Dumbbell",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tạ tay nhỏ",
           "example": "",
           "illustration": "🏃"
@@ -428,6 +482,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Treadmill",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy chạy bộ",
           "example": "",
           "illustration": "🏃"
@@ -435,6 +490,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Jump rope",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dây nhảy thể dục",
           "example": "",
           "illustration": "🏃"
@@ -442,6 +498,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Push-up",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chống đẩy",
           "example": "",
           "illustration": "🏃"
@@ -449,6 +506,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sit-up",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Gập bụng",
           "example": "",
           "illustration": "🏃"
@@ -456,6 +514,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Stretching",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giãn cơ",
           "example": "",
           "illustration": "🏃"
@@ -463,6 +522,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Hydration",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bổ sung nước cho cơ thể",
           "example": "",
           "illustration": "🏃"
@@ -470,6 +530,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Vitamins",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vitamin bổ dưỡng",
           "example": "",
           "illustration": "🏃"
@@ -477,6 +538,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Protein",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chất đạm",
           "example": "",
           "illustration": "🏃"
@@ -484,6 +546,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Posture",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tư thế ngồi đứng thẳng",
           "example": "",
           "illustration": "🏃"
@@ -491,6 +554,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Flexibility",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Độ dẻo dai",
           "example": "",
           "illustration": "🏃"
@@ -498,6 +562,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Obesity",
           "phonetic": "/oʊˈbiːsɪti/",
+          "pos": "noun",
           "meaning": "Béo phì",
           "example": "Childhood obesity is a growing concern.",
           "illustration": "🏃"
@@ -505,6 +570,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sedentary",
           "phonetic": "/ˈsedəntɛri/",
+          "pos": "adjective",
           "meaning": "Ít vận động",
           "example": "A sedentary lifestyle increases health risks.",
           "illustration": "🏃"
@@ -512,6 +578,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Well-being",
           "phonetic": "/wɛl ˈbiːɪŋ/",
+          "pos": "noun",
           "meaning": "Sức khỏe tổng thể",
           "example": "Exercise improves both physical and mental well-being.",
           "illustration": "🏃"
@@ -519,6 +586,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Chronic",
           "phonetic": "/ˈkrɒnɪk/",
+          "pos": "adjective",
           "meaning": "Mãn tính",
           "example": "Diabetes is a chronic disease.",
           "illustration": "🏃"
@@ -526,6 +594,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Epidemic",
           "phonetic": "/ˌɛpɪˈdɛmɪk/",
+          "pos": "noun",
           "meaning": "Dịch bệnh",
           "example": "The flu epidemic affected millions.",
           "illustration": "🏃"
@@ -533,6 +602,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Preventive",
           "phonetic": "/prɪˈventɪv/",
+          "pos": "adjective",
           "meaning": "Phòng ngừa",
           "example": "Preventive medicine saves lives and money.",
           "illustration": "🏃"
@@ -540,6 +610,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Life expectancy",
           "phonetic": "/laɪf ɪkˈspektənsi/",
+          "pos": "noun",
           "meaning": "Tuổi thọ trung bình",
           "example": "Life expectancy has increased significantly.",
           "illustration": "🏃"
@@ -547,6 +618,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Burnout",
           "phonetic": "/ˈbɜːrnaʊt/",
+          "pos": "noun",
           "meaning": "Kiệt sức",
           "example": "Many workers experience burnout from overwork.",
           "illustration": "🏃"
@@ -554,6 +626,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Work-life balance",
           "phonetic": "/wɜːrk laɪf ˈbæləns/",
+          "pos": "noun",
           "meaning": "Cân bằng công việc & cuộc sống",
           "example": "Maintaining work-life balance is important.",
           "illustration": "🏃"
@@ -561,6 +634,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Addiction",
           "phonetic": "/əˈdɪkʃən/",
+          "pos": "noun",
           "meaning": "Nghiện",
           "example": "Phone addiction is common among teenagers.",
           "illustration": "🏃"
@@ -568,6 +642,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Therapy",
           "phonetic": "/ˈθɛrəpi/",
+          "pos": "noun",
           "meaning": "Liệu pháp / Trị liệu",
           "example": "She goes to therapy once a week.",
           "illustration": "🏃"
@@ -575,6 +650,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Immune system",
           "phonetic": "/ɪˈmjuːn ˈsɪstəm/",
+          "pos": "noun",
           "meaning": "Hệ miễn dịch",
           "example": "A healthy diet boosts the immune system.",
           "illustration": "🏃"
@@ -582,6 +658,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Supplement",
           "phonetic": "/ˈsʌplɪmənt/",
+          "pos": "noun",
           "meaning": "Thực phẩm bổ sung",
           "example": "Many people take vitamin supplements.",
           "illustration": "🏃"
@@ -589,6 +666,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Rehabilitation",
           "phonetic": "/ˌriːəˌbɪlɪˈteɪʃən/",
+          "pos": "noun",
           "meaning": "Phục hồi chức năng",
           "example": "He is in rehabilitation after surgery.",
           "illustration": "🏃"
@@ -604,6 +682,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Meditation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thiền định thư giãn",
           "example": "",
           "illustration": "🧘"
@@ -611,6 +690,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Mindfulness",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chánh niệm tập trung",
           "example": "",
           "illustration": "🧘"
@@ -618,6 +698,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Deep breath",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hít thở sâu",
           "example": "",
           "illustration": "🧘"
@@ -625,6 +706,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Relaxation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sự thư giãn",
           "example": "",
           "illustration": "🧘"
@@ -632,6 +714,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Journaling",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Viết nhật ký cảm xúc",
           "example": "",
           "illustration": "🧘"
@@ -639,6 +722,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Gratitude",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lòng biết ơn",
           "example": "",
           "illustration": "🧘"
@@ -646,6 +730,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Self-care",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tự chăm sóc bản thân",
           "example": "",
           "illustration": "🧘"
@@ -653,6 +738,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Resilience",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khả năng phục hồi tinh thần",
           "example": "",
           "illustration": "🧘"
@@ -660,6 +746,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Peace of mind",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sự bình yên trong tâm trí",
           "example": "",
           "illustration": "🧘"
@@ -667,6 +754,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Overturn",
           "phonetic": "/ˌoʊvərˈtɜːrn/",
+          "pos": "verb",
           "meaning": "Lật ngược, bác bỏ",
           "example": "Brain-imaging techniques have overturned that old assumption.",
           "illustration": "🧘",
@@ -675,6 +763,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Complementary",
           "phonetic": "/ˌkɑːmpləˈmentəri/",
+          "pos": "adjective",
           "meaning": "Bổ trợ cho nhau",
           "example": "Researchers highlight two complementary sleep stages.",
           "illustration": "🧘",
@@ -683,6 +772,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Stabilise",
           "phonetic": "/ˈsteɪbəlaɪz/",
+          "pos": "verb",
           "meaning": "Làm ổn định, củng cố",
           "example": "Deep sleep helps stabilise factual knowledge.",
           "illustration": "🧘",
@@ -691,6 +781,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Integrate",
           "phonetic": "/ˈɪntɪɡreɪt/",
+          "pos": "verb",
           "meaning": "Hoà nhập, kết nối thành một thể",
           "example": "Dreaming stages integrate fresh material with older memories.",
           "illustration": "🧘",
@@ -699,6 +790,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Sluggish",
           "phonetic": "/ˈslʌɡɪʃ/",
+          "pos": "adjective",
           "meaning": "Uể oải, chậm chạp",
           "example": "Lack of sleep does more than make people feel sluggish.",
           "illustration": "🧘",
@@ -707,6 +799,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Overestimate",
           "phonetic": "/ˌoʊvərˈestɪmeɪt/",
+          "pos": "verb",
           "meaning": "Đánh giá quá cao",
           "example": "Sleep-deprived learners often overestimate their accuracy.",
           "illustration": "🧘",
@@ -715,6 +808,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Fatigue",
           "phonetic": "/fəˈtiːɡ/",
+          "pos": "noun",
           "meaning": "Sự mệt mỏi kéo dài",
           "example": "Fatigue blunts the skills needed to spot errors.",
           "illustration": "🧘",
@@ -723,6 +817,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Remedy",
           "phonetic": "/ˈremədi/",
+          "pos": "noun",
           "meaning": "Giải pháp, phương thuốc",
           "example": "Short daytime naps are promoted as a convenient remedy.",
           "illustration": "🧘",
@@ -731,6 +826,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Disoriented",
           "phonetic": "/dɪsˈɔːrientɪd/",
+          "pos": "adjective",
           "meaning": "Mất phương hướng, choáng váng",
           "example": "A brief nap restores alertness without leaving you disoriented.",
           "illustration": "🧘",
@@ -739,6 +835,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Undermine",
           "phonetic": "/ˌʌndərˈmaɪn/",
+          "pos": "verb",
           "meaning": "Làm suy yếu dần",
           "example": "Late naps can undermine deep overnight consolidation.",
           "illustration": "🧘",
@@ -747,6 +844,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Implication",
           "phonetic": "/ˌɪmplɪˈkeɪʃən/",
+          "pos": "noun",
           "meaning": "Hệ quả, tác động thực tiễn",
           "example": "These findings carry practical implications for schools.",
           "illustration": "🧘",
@@ -755,6 +853,7 @@ export const HEALTH_TOPIC = {
         {
           "word": "Deficit",
           "phonetic": "/ˈdefɪsɪt/",
+          "pos": "noun",
           "meaning": "Sự thiếu hụt",
           "example": "Learning on chronic sleep deficits carries hidden costs.",
           "illustration": "🧘",

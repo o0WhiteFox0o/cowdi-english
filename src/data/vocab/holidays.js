@@ -18,6 +18,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Christmas",
           phonetic: "/ˈkrɪsməs/",
+          pos: "noun",
           meaning: "Giáng sinh",
           example: "We decorate the tree at Christmas.",
           illustration: "🎄",
@@ -32,6 +33,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "New Year",
           phonetic: "/njuː jɪr/",
+          pos: "noun",
           meaning: "Năm mới",
           example: "Happy New Year to everyone!",
           illustration: "🎆",
@@ -46,6 +48,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Halloween",
           phonetic: "/ˌhæloʊˈwiːn/",
+          pos: "noun",
           meaning: "Lễ Halloween",
           example: "Children wear costumes on Halloween.",
           illustration: "🎃",
@@ -60,6 +63,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Easter",
           phonetic: "/ˈiːstər/",
+          pos: "noun",
           meaning: "Lễ Phục sinh",
           example: "We hunt for eggs at Easter.",
           illustration: "🥚",
@@ -74,6 +78,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Valentine",
           phonetic: "/ˈvæləntaɪn/",
+          pos: "noun",
           meaning: "Lễ tình nhân",
           example: "She got roses on Valentine's Day.",
           illustration: "💝",
@@ -89,6 +94,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Thanksgiving",
           phonetic: "/ˌθæŋksˈɡɪvɪŋ/",
+          pos: "noun",
           meaning: "Lễ Tạ ơn",
           example: "We eat turkey at Thanksgiving.",
           illustration: "🦃",
@@ -103,6 +109,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Birthday",
           phonetic: "/ˈbɜːrθdeɪ/",
+          pos: "noun",
           meaning: "Sinh nhật",
           example: "Happy birthday to you!",
           illustration: "🎂",
@@ -117,6 +124,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Independence Day",
           phonetic: "/ˌɪndɪˈpɛndəns deɪ/",
+          pos: "noun",
           meaning: "Ngày Quốc khánh",
           example: "We celebrate Independence Day with fireworks.",
           illustration: "🇺🇸",
@@ -131,6 +139,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Lunar New Year",
           phonetic: "/ˈluːnər njuː jɪr/",
+          pos: "noun",
           meaning: "Tết Nguyên đán",
           example: "Lunar New Year is very important in Vietnam.",
           illustration: "🧧",
@@ -146,6 +155,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Mid-Autumn",
           phonetic: "/mɪd ˈɔːtəm/",
+          pos: "noun",
           meaning: "Tết Trung thu",
           example: "Children carry lanterns at Mid-Autumn Festival.",
           illustration: "🏮",
@@ -161,6 +171,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Holiday",
           phonetic: "/ˈhɒlɪdeɪ/",
+          pos: "noun",
           meaning: "Ngày lễ / Kỳ nghỉ",
           example: "We have a holiday next Monday.",
           illustration: "🗓️",
@@ -176,6 +187,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Festival",
           phonetic: "/ˈfɛstɪvəl/",
+          pos: "noun",
           meaning: "Lễ hội",
           example: "The music festival was amazing.",
           illustration: "🎪",
@@ -199,6 +211,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Celebrate",
           phonetic: "/ˈsɛlɪbreɪt/",
+          pos: "verb",
           meaning: "Ăn mừng / Kỷ niệm",
           example: "We celebrate with a big party.",
           illustration: "🥳",
@@ -214,6 +227,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Decorate",
           phonetic: "/ˈdɛkəreɪt/",
+          pos: "verb",
           meaning: "Trang trí",
           example: "Decorate the house for the party.",
           illustration: "🎨",
@@ -229,6 +243,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Fireworks",
           phonetic: "/ˈfaɪərwɜːrks/",
+          pos: "noun",
           meaning: "Pháo hoa",
           example: "We watched the fireworks at midnight.",
           illustration: "🎆",
@@ -245,6 +260,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Costume",
           phonetic: "/ˈkɒstjuːm/",
+          pos: "noun",
           meaning: "Trang phục hóa trang",
           example: "She wore a princess costume.",
           illustration: "👸",
@@ -259,6 +275,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Parade",
           phonetic: "/pəˈreɪd/",
+          pos: "noun",
           meaning: "Diễu hành",
           example: "The parade went through the city.",
           illustration: "🎺",
@@ -273,6 +290,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Card",
           phonetic: "/kɑːrd/",
+          pos: "noun",
           meaning: "Thiệp",
           example: "Send a birthday card to your friend.",
           illustration: "💌",
@@ -287,6 +305,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Candle",
           phonetic: "/ˈkændəl/",
+          pos: "noun",
           meaning: "Nến",
           example: "Blow out the candles on the cake.",
           illustration: "🕯️",
@@ -301,6 +320,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Feast",
           phonetic: "/fiːst/",
+          pos: "noun",
           meaning: "Bữa tiệc lớn",
           example: "The feast had many delicious dishes.",
           illustration: "🍽️",
@@ -315,6 +335,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Tradition",
           phonetic: "/trəˈdɪʃən/",
+          pos: "noun",
           meaning: "Truyền thống",
           example: "It is a family tradition to eat together.",
           illustration: "👨‍👩‍👧‍👦",
@@ -331,6 +352,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Wish",
           phonetic: "/wɪʃ/",
+          pos: "noun",
           meaning: "Lời chúc / Ước nguyện",
           example: "Make a wish before blowing the candles.",
           illustration: "🌟",
@@ -345,6 +367,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Surprise",
           phonetic: "/sərˈpraɪz/",
+          pos: "noun",
           meaning: "Bất ngờ",
           example: "They planned a surprise party for her.",
           illustration: "🎉",
@@ -360,6 +383,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Present",
           phonetic: "/ˈprɛzənt/",
+          pos: "noun",
           meaning: "Quà tặng",
           example: "He opened his birthday present.",
           illustration: "🎁",
@@ -375,6 +399,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Balloon",
           phonetic: "/bəˈluːn/",
+          pos: "noun",
           meaning: "Bóng bay",
           example: "The room was full of colorful balloons.",
           illustration: "🎈",
@@ -389,6 +414,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Confetti",
           phonetic: "/kənˈfɛti/",
+          pos: "noun",
           meaning: "Hoa giấy",
           example: "Throw confetti in the air!",
           illustration: "🎊",
@@ -411,6 +437,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Anniversary",
           phonetic: "/ˌænɪˈvɜːrsəri/",
+          pos: "noun",
           meaning: "Kỷ niệm",
           example: "Wedding anniversary.",
           illustration: "💒"
@@ -424,6 +451,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Wedding",
           phonetic: "/ˈwɛdɪŋ/",
+          pos: "noun",
           meaning: "Đám cưới",
           example: "A wedding ceremony.",
           illustration: "💒"
@@ -437,6 +465,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Funeral",
           phonetic: "/ˈfjuːnərəl/",
+          pos: "noun",
           meaning: "Đám tang",
           example: "Attend a funeral.",
           illustration: "🕯️"
@@ -450,6 +479,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Carnival",
           phonetic: "/ˈkɑːrnɪvəl/",
+          pos: "noun",
           meaning: "Lễ hội hóa trang",
           example: "Rio carnival.",
           illustration: "🎭"
@@ -463,6 +493,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Celebration",
           phonetic: "/ˌsɛləˈbreɪʃən/",
+          pos: "noun",
           meaning: "Lễ kỷ niệm",
           example: "A big celebration.",
           illustration: "🎉"
@@ -476,6 +507,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Ceremony",
           phonetic: "/ˈsɛrəmoʊni/",
+          pos: "noun",
           meaning: "Nghi lễ",
           example: "Opening ceremony.",
           illustration: "🎀"
@@ -489,6 +521,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Party",
           phonetic: "/ˈpɑːrti/",
+          pos: "noun",
           meaning: "Tiệc",
           example: "Birthday party.",
           illustration: "🎉"
@@ -502,6 +535,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Vacation",
           phonetic: "/veɪˈkeɪʃən/",
+          pos: "noun",
           meaning: "Kỳ nghỉ",
           example: "Beach vacation.",
           illustration: "🏖️"
@@ -515,6 +549,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Trip",
           phonetic: "/trɪp/",
+          pos: "noun",
           meaning: "Chuyến đi",
           example: "A weekend trip.",
           illustration: "✈️"
@@ -528,6 +563,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Tour",
           phonetic: "/tʊr/",
+          pos: "noun",
           meaning: "Tour du lịch",
           example: "City tour.",
           illustration: "🚌"
@@ -541,6 +577,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Gift",
           phonetic: "/ɡɪft/",
+          pos: "noun",
           meaning: "Quà",
           example: "Christmas gift.",
           illustration: "🎁"
@@ -554,6 +591,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Invitation",
           phonetic: "/ˌɪnvɪˈteɪʃən/",
+          pos: "noun",
           meaning: "Thiệp mời",
           example: "Send invitations.",
           illustration: "💌"
@@ -567,6 +605,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Cake",
           phonetic: "/keɪk/",
+          pos: "noun",
           meaning: "Bánh kem",
           example: "Birthday cake.",
           illustration: "🎂"
@@ -580,6 +619,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Firecracker",
           phonetic: "/ˈfaɪərkrækər/",
+          pos: "noun",
           meaning: "Pháo nổ",
           example: "Loud firecrackers.",
           illustration: "💥"
@@ -593,6 +633,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Decoration",
           phonetic: "/ˌdɛkəˈreɪʃən/",
+          pos: "noun",
           meaning: "Đồ trang trí",
           example: "Christmas decorations.",
           illustration: "🎀"
@@ -606,6 +647,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Ornament",
           phonetic: "/ˈɔːrnəmənt/",
+          pos: "noun",
           meaning: "Đồ trang trí",
           example: "Tree ornaments.",
           illustration: "🎄"
@@ -619,6 +661,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Christmas tree",
           phonetic: "/ˈkrɪsməs triː/",
+          pos: "noun",
           meaning: "Cây thông Noel",
           example: "Decorate the tree.",
           illustration: "🎄"
@@ -632,6 +675,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Santa Claus",
           phonetic: "/ˈsæntə klɔːz/",
+          pos: "noun",
           meaning: "Ông già Noel",
           example: "Santa gives gifts.",
           illustration: "🎅"
@@ -645,6 +689,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Reindeer",
           phonetic: "/ˈreɪndɪr/",
+          pos: "noun",
           meaning: "Tuần lộc",
           example: "Nine reindeer.",
           illustration: "🦌"
@@ -658,6 +703,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Snowman",
           phonetic: "/ˈsnoʊmæn/",
+          pos: "noun",
           meaning: "Người tuyết",
           example: "Build a snowman.",
           illustration: "⛄"
@@ -671,6 +717,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Elf",
           phonetic: "/ɛlf/",
+          pos: "noun",
           meaning: "Yêu tinh",
           example: "Santa's elf.",
           illustration: "🧝"
@@ -684,6 +731,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Mistletoe",
           phonetic: "/ˈmɪsəltoʊ/",
+          pos: "noun",
           meaning: "Cây tầm gửi",
           example: "Kiss under the mistletoe.",
           illustration: "🌿"
@@ -697,6 +745,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Stocking",
           phonetic: "/ˈstɒkɪŋ/",
+          pos: "noun",
           meaning: "Tất treo Noel",
           example: "Christmas stocking.",
           illustration: "🧦"
@@ -710,6 +759,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Turkey",
           phonetic: "/ˈtɜːrki/",
+          pos: "noun",
           meaning: "Gà tây",
           example: "Thanksgiving turkey.",
           illustration: "🦃"
@@ -723,6 +773,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Pumpkin",
           phonetic: "/ˈpʌmpkɪn/",
+          pos: "noun",
           meaning: "Bí ngô",
           example: "Halloween pumpkin.",
           illustration: "🎃"
@@ -736,6 +787,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Mask",
           phonetic: "/mæsk/",
+          pos: "noun",
           meaning: "Mặt nạ",
           example: "Scary mask.",
           illustration: "🎭"
@@ -749,6 +801,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Ghost",
           phonetic: "/ɡoʊst/",
+          pos: "noun",
           meaning: "Ma",
           example: "A white ghost.",
           illustration: "👻"
@@ -762,6 +815,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Witch",
           phonetic: "/wɪtʃ/",
+          pos: "noun",
           meaning: "Phù thủy",
           example: "A Halloween witch.",
           illustration: "🧙"
@@ -775,6 +829,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Vampire",
           phonetic: "/ˈvæmpaɪər/",
+          pos: "noun",
           meaning: "Ma cà rồng",
           example: "Vampire costume.",
           illustration: "🧛"
@@ -788,6 +843,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Zombie",
           phonetic: "/ˈzɒmbi/",
+          pos: "noun",
           meaning: "Xác sống",
           example: "Zombie night.",
           illustration: "🧟"
@@ -801,6 +857,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Trick or treat",
           phonetic: "/trɪk ɔːr triːt/",
+          pos: "phrase",
           meaning: "Cho kẹo hay bị ghẹo",
           example: "Trick or treat!",
           illustration: "🍬"
@@ -814,6 +871,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Candy",
           phonetic: "/ˈkændi/",
+          pos: "noun",
           meaning: "Kẹo",
           example: "Halloween candy.",
           illustration: "🍬"
@@ -827,6 +885,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Bunny",
           phonetic: "/ˈbʌni/",
+          pos: "noun",
           meaning: "Thỏ",
           example: "Easter bunny.",
           illustration: "🐰"
@@ -840,6 +899,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Egg",
           phonetic: "/ɛɡ/",
+          pos: "noun",
           meaning: "Trứng",
           example: "Easter egg.",
           illustration: "🥚"
@@ -853,6 +913,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Chocolate egg",
           phonetic: "/ˈtʃɒklət ɛɡ/",
+          pos: "noun",
           meaning: "Trứng sô-cô-la",
           example: "Chocolate eggs.",
           illustration: "🍫"
@@ -866,6 +927,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Lent",
           phonetic: "/lɛnt/",
+          pos: "noun",
           meaning: "Mùa chay",
           example: "During Lent.",
           illustration: "✝️"
@@ -879,6 +941,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Ramadan",
           phonetic: "/ˈræmədɑːn/",
+          pos: "noun",
           meaning: "Tháng Ramadan",
           example: "Ramadan fasting.",
           illustration: "🌙"
@@ -892,6 +955,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Eid",
           phonetic: "/iːd/",
+          pos: "noun",
           meaning: "Lễ Eid",
           example: "Eid Mubarak!",
           illustration: "🌙"
@@ -905,6 +969,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Diwali",
           phonetic: "/dɪˈwɑːli/",
+          pos: "noun",
           meaning: "Diwali (Ấn Độ)",
           example: "Diwali lights.",
           illustration: "🪔"
@@ -918,6 +983,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Hanukkah",
           phonetic: "/ˈhɑːnəkə/",
+          pos: "noun",
           meaning: "Hanukkah (Do Thái)",
           example: "Hanukkah candles.",
           illustration: "🕎"
@@ -931,6 +997,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Tết",
           phonetic: "/tɛt/",
+          pos: "noun",
           meaning: "Tết",
           example: "Tết holiday in Vietnam.",
           illustration: "🧧"
@@ -944,6 +1011,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Mid-Autumn Festival",
           phonetic: "/mɪd ˈɔːtəm ˈfɛstɪvəl/",
+          pos: "noun",
           meaning: "Trung thu",
           example: "Mid-Autumn lanterns.",
           illustration: "🏮"
@@ -957,6 +1025,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Moon cake",
           phonetic: "/muːn keɪk/",
+          pos: "noun",
           meaning: "Bánh trung thu",
           example: "Delicious moon cakes.",
           illustration: "🥮"
@@ -970,6 +1039,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Lantern",
           phonetic: "/ˈlæntərn/",
+          pos: "noun",
           meaning: "Đèn lồng",
           example: "Colorful lanterns.",
           illustration: "🏮"
@@ -983,6 +1053,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Red envelope",
           phonetic: "/rɛd ˈɛnvəloʊp/",
+          pos: "noun",
           meaning: "Lì xì",
           example: "Give red envelopes.",
           illustration: "🧧"
@@ -996,6 +1067,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Lucky money",
           phonetic: "/ˈlʌki ˈmʌni/",
+          pos: "noun",
           meaning: "Tiền may mắn",
           example: "Kids love lucky money.",
           illustration: "💴"
@@ -1009,6 +1081,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Dragon dance",
           phonetic: "/ˈdræɡən dæns/",
+          pos: "noun",
           meaning: "Múa rồng",
           example: "Watch the dragon dance.",
           illustration: "🐉"
@@ -1022,6 +1095,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Lion dance",
           phonetic: "/ˈlaɪən dæns/",
+          pos: "noun",
           meaning: "Múa lân",
           example: "Lunar lion dance.",
           illustration: "🦁"
@@ -1035,6 +1109,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Mother's Day",
           phonetic: "/ˈmʌðərz deɪ/",
+          pos: "noun",
           meaning: "Ngày của mẹ",
           example: "Celebrate Mother's Day.",
           illustration: "🌷"
@@ -1048,6 +1123,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Father's Day",
           phonetic: "/ˈfɑːðərz deɪ/",
+          pos: "noun",
           meaning: "Ngày của cha",
           example: "Father's Day gift.",
           illustration: "👔"
@@ -1061,6 +1137,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Teacher's Day",
           phonetic: "/ˈtiːtʃərz deɪ/",
+          pos: "noun",
           meaning: "Ngày Nhà giáo",
           example: "Teacher's Day flowers.",
           illustration: "🌷"
@@ -1074,6 +1151,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Women's Day",
           phonetic: "/ˈwɪmɪnz deɪ/",
+          pos: "noun",
           meaning: "Ngày Quốc tế Phụ nữ",
           example: "Women's Day March 8.",
           illustration: "🌷"
@@ -1087,6 +1165,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Children's Day",
           phonetic: "/ˈtʃɪldrənz deɪ/",
+          pos: "noun",
           meaning: "Ngày Quốc tế Thiếu nhi",
           example: "Children's Day fun.",
           illustration: "🎈"
@@ -1100,6 +1179,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Labor Day",
           phonetic: "/ˈleɪbər deɪ/",
+          pos: "noun",
           meaning: "Ngày Quốc tế Lao động",
           example: "Labor Day parade.",
           illustration: "🛠️"
@@ -1113,6 +1193,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Memorial Day",
           phonetic: "/məˈmɔːriəl deɪ/",
+          pos: "noun",
           meaning: "Ngày Tưởng niệm",
           example: "Memorial Day ceremony.",
           illustration: "🎖️"
@@ -1126,6 +1207,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Veterans Day",
           phonetic: "/ˈvɛtərənz deɪ/",
+          pos: "noun",
           meaning: "Ngày Cựu chiến binh",
           example: "Honor veterans.",
           illustration: "🎖️"
@@ -1139,6 +1221,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Good Friday",
           phonetic: "/ɡʊd ˈfraɪdeɪ/",
+          pos: "noun",
           meaning: "Thứ Sáu Tốt Lành",
           example: "Good Friday service.",
           illustration: "✝️"
@@ -1152,6 +1235,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Boxing Day",
           phonetic: "/ˈbɒksɪŋ deɪ/",
+          pos: "noun",
           meaning: "Ngày sau Noel",
           example: "Boxing Day sale.",
           illustration: "📦"
@@ -1165,6 +1249,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "April Fools",
           phonetic: "/ˈeɪprəl fuːlz/",
+          pos: "noun",
           meaning: "Cá tháng Tư",
           example: "April Fools' prank.",
           illustration: "🤡"
@@ -1178,6 +1263,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "St. Patrick's Day",
           phonetic: "/seɪnt ˈpætrɪks deɪ/",
+          pos: "noun",
           meaning: "Ngày Thánh Patrick",
           example: "St. Patrick's parade.",
           illustration: "☘️"
@@ -1191,6 +1277,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Earth Day",
           phonetic: "/ɜːrθ deɪ/",
+          pos: "noun",
           meaning: "Ngày Trái đất",
           example: "Celebrate Earth Day.",
           illustration: "🌍"
@@ -1204,6 +1291,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Graduation",
           phonetic: "/ˌɡrædʒuˈeɪʃən/",
+          pos: "noun",
           meaning: "Lễ tốt nghiệp",
           example: "Graduation day.",
           illustration: "🎓"
@@ -1217,6 +1305,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Prom",
           phonetic: "/prɒm/",
+          pos: "noun",
           meaning: "Tiệc prom",
           example: "High school prom.",
           illustration: "💃"
@@ -1230,6 +1319,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Reunion",
           phonetic: "/riːˈjuːnjən/",
+          pos: "noun",
           meaning: "Họp lớp / mặt",
           example: "Family reunion.",
           illustration: "👨‍👩‍👧"
@@ -1243,6 +1333,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Baby shower",
           phonetic: "/ˈbeɪbi ˈʃaʊər/",
+          pos: "noun",
           meaning: "Tiệc đón bé",
           example: "Baby shower gifts.",
           illustration: "👶"
@@ -1256,6 +1347,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Bachelor party",
           phonetic: "/ˈbætʃələr ˈpɑːrti/",
+          pos: "noun",
           meaning: "Tiệc độc thân nam",
           example: "Wild bachelor party.",
           illustration: "🎉"
@@ -1269,6 +1361,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Housewarming",
           phonetic: "/ˈhaʊswɔːrmɪŋ/",
+          pos: "noun",
           meaning: "Tân gia",
           example: "Housewarming party.",
           illustration: "🏠"
@@ -1282,6 +1375,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Banquet",
           phonetic: "/ˈbæŋkwɪt/",
+          pos: "noun",
           meaning: "Tiệc",
           example: "Wedding banquet.",
           illustration: "🍽️"
@@ -1295,6 +1389,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "BBQ",
           phonetic: "/ˈbɑːrbɪkjuː/",
+          pos: "noun",
           meaning: "Nướng",
           example: "Backyard BBQ.",
           illustration: "🍖"
@@ -1308,6 +1403,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Picnic",
           phonetic: "/ˈpɪknɪk/",
+          pos: "noun",
           meaning: "Dã ngoại",
           example: "Family picnic.",
           illustration: "🧺"
@@ -1321,6 +1417,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Concert",
           phonetic: "/ˈkɒnsərt/",
+          pos: "noun",
           meaning: "Buổi hòa nhạc",
           example: "Rock concert.",
           illustration: "🎤"
@@ -1334,6 +1431,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Show",
           phonetic: "/ʃoʊ/",
+          pos: "noun",
           meaning: "Chương trình",
           example: "Magic show.",
           illustration: "🎪"
@@ -1347,6 +1445,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Fair",
           phonetic: "/fɛr/",
+          pos: "noun",
           meaning: "Hội chợ",
           example: "Book fair.",
           illustration: "📚"
@@ -1360,6 +1459,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Exhibition",
           phonetic: "/ˌɛksɪˈbɪʃən/",
+          pos: "noun",
           meaning: "Triển lãm",
           example: "Art exhibition.",
           illustration: "🎨"
@@ -1373,6 +1473,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Gathering",
           phonetic: "/ˈɡæðərɪŋ/",
+          pos: "noun",
           meaning: "Buổi tụ họp",
           example: "Family gathering.",
           illustration: "👨‍👩‍👧‍👦"
@@ -1386,6 +1487,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Get-together",
           phonetic: "/ɡɛt təˈɡɛðər/",
+          pos: "noun",
           meaning: "Gặp gỡ",
           example: "Friends get-together.",
           illustration: "🎉"
@@ -1399,6 +1501,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Countdown",
           phonetic: "/ˈkaʊntdaʊn/",
+          pos: "noun",
           meaning: "Đếm ngược",
           example: "New Year countdown.",
           illustration: "⏰"
@@ -1412,6 +1515,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Midnight",
           phonetic: "/ˈmɪdnaɪt/",
+          pos: "noun",
           meaning: "Nửa đêm",
           example: "Midnight celebration.",
           illustration: "🕛"
@@ -1425,6 +1529,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Dawn",
           phonetic: "/dɔːn/",
+          pos: "noun",
           meaning: "Bình minh",
           example: "Easter dawn service.",
           illustration: "🌄"
@@ -1438,6 +1543,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Custom",
           phonetic: "/ˈkʌstəm/",
+          pos: "noun",
           meaning: "Phong tục",
           example: "Local customs.",
           illustration: "🎎"
@@ -1451,6 +1557,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Religious",
           phonetic: "/rɪˈlɪdʒəs/",
+          pos: "adjective",
           meaning: "Tôn giáo",
           example: "Religious holiday.",
           illustration: "⛪"
@@ -1464,6 +1571,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Secular",
           phonetic: "/ˈsɛkjələr/",
+          pos: "adjective",
           meaning: "Thế tục",
           example: "Secular celebration.",
           illustration: "🎉"
@@ -1477,6 +1585,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Public holiday",
           phonetic: "/ˈpʌblɪk ˈhɒlədeɪ/",
+          pos: "noun",
           meaning: "Ngày nghỉ lễ",
           example: "Monday is a public holiday.",
           illustration: "📅"
@@ -1490,6 +1599,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Day off",
           phonetic: "/deɪ ɒf/",
+          pos: "noun",
           meaning: "Ngày nghỉ",
           example: "Take a day off.",
           illustration: "😴"
@@ -1503,6 +1613,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Weekend",
           phonetic: "/ˈwiːkɛnd/",
+          pos: "noun",
           meaning: "Cuối tuần",
           example: "Happy weekend!",
           illustration: "🌞"
@@ -1516,6 +1627,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Jubilee",
           phonetic: "/ˈdʒuːbɪliː/",
+          pos: "noun",
           meaning: "Lễ kỷ niệm lớn",
           example: "Silver jubilee.",
           illustration: "🎊"
@@ -1529,6 +1641,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Bonfire",
           phonetic: "/ˈbɒnfaɪər/",
+          pos: "noun",
           meaning: "Lửa trại",
           example: "Bonfire night.",
           illustration: "🔥"
@@ -1542,6 +1655,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Advent",
           phonetic: "/ˈædvɛnt/",
+          pos: "noun",
           meaning: "Mùa Vọng",
           example: "Advent calendar.",
           illustration: "📅"
@@ -1555,6 +1669,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Eve",
           phonetic: "/iːv/",
+          pos: "noun",
           meaning: "Đêm trước",
           example: "Christmas Eve.",
           illustration: "🌙"
@@ -1568,6 +1683,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Season",
           phonetic: "/ˈsiːzən/",
+          pos: "noun",
           meaning: "Mùa / mùa lễ",
           example: "Holiday season.",
           illustration: "🎄"
@@ -1581,6 +1697,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Greeting",
           phonetic: "/ˈɡriːtɪŋ/",
+          pos: "noun",
           meaning: "Lời chúc",
           example: "Season's greetings.",
           illustration: "💌"
@@ -1594,6 +1711,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Blessing",
           phonetic: "/ˈblɛsɪŋ/",
+          pos: "noun",
           meaning: "Lời chúc phúc",
           example: "Receive blessings.",
           illustration: "🙏"
@@ -1607,6 +1725,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Prayer",
           phonetic: "/prɛr/",
+          pos: "noun",
           meaning: "Lời cầu nguyện",
           example: "Silent prayer.",
           illustration: "🙏"
@@ -1620,6 +1739,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Hymn",
           phonetic: "/hɪm/",
+          pos: "noun",
           meaning: "Thánh ca",
           example: "Christmas hymn.",
           illustration: "🎶"
@@ -1633,6 +1753,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Carol",
           phonetic: "/ˈkærəl/",
+          pos: "noun",
           meaning: "Bài ca Noel",
           example: "Sing carols.",
           illustration: "🎄"
@@ -1646,6 +1767,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Wreath",
           phonetic: "/riːθ/",
+          pos: "noun",
           meaning: "Vòng hoa",
           example: "Christmas wreath.",
           illustration: "🎄"
@@ -1659,6 +1781,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Garland",
           phonetic: "/ˈɡɑːrlənd/",
+          pos: "noun",
           meaning: "Dây hoa",
           example: "Flower garland.",
           illustration: "🌸"
@@ -1672,6 +1795,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Cheers",
           phonetic: "/tʃɪrz/",
+          pos: "interjection",
           meaning: "Cạn ly",
           example: "Cheers everyone!",
           illustration: "🥂"
@@ -1685,6 +1809,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Toast",
           phonetic: "/toʊst/",
+          pos: "noun",
           meaning: "Nâng ly",
           example: "Raise a toast.",
           illustration: "🥂"
@@ -1698,6 +1823,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Joyful",
           phonetic: "/ˈdʒɔɪfəl/",
+          pos: "adjective",
           meaning: "Vui vẻ",
           example: "Joyful day.",
           illustration: "😊"
@@ -1711,6 +1837,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Festive",
           phonetic: "/ˈfɛstɪv/",
+          pos: "adjective",
           meaning: "Tưng bừng",
           example: "Festive mood.",
           illustration: "🎉"
@@ -1724,6 +1851,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Merry",
           phonetic: "/ˈmɛri/",
+          pos: "adjective",
           meaning: "Vui vẻ",
           example: "Merry Christmas.",
           illustration: "🎄"
@@ -1737,6 +1865,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Cheerful",
           phonetic: "/ˈtʃɪrfəl/",
+          pos: "adjective",
           meaning: "Tươi vui",
           example: "Cheerful kids.",
           illustration: "😄"
@@ -1750,6 +1879,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "New Year's Eve",
           phonetic: "/nuː jɪrz iːv/",
+          pos: "noun",
           meaning: "Đêm giao thừa",
           example: "New Year's Eve party.",
           illustration: "🎉"
@@ -1763,6 +1893,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "New Year's Day",
           phonetic: "/nuː jɪrz deɪ/",
+          pos: "noun",
           meaning: "Ngày đầu năm",
           example: "New Year's Day resolutions.",
           illustration: "📅"
@@ -1776,6 +1907,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Christmas Eve",
           phonetic: "/ˈkrɪsməs iːv/",
+          pos: "noun",
           meaning: "Đêm Giáng Sinh",
           example: "Christmas Eve dinner.",
           illustration: "🎄"
@@ -1789,6 +1921,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Christmas Day",
           phonetic: "/ˈkrɪsməs deɪ/",
+          pos: "noun",
           meaning: "Ngày Giáng Sinh",
           example: "Christmas Day presents.",
           illustration: "🎁"
@@ -1802,6 +1935,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Palm Sunday",
           phonetic: "/pɑːm ˈsʌndeɪ/",
+          pos: "noun",
           meaning: "Chủ nhật Lễ Lá",
           example: "Palm Sunday service.",
           illustration: "🌿"
@@ -1815,6 +1949,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Easter Monday",
           phonetic: "/ˈiːstər ˈmʌndeɪ/",
+          pos: "noun",
           meaning: "Thứ Hai Phục sinh",
           example: "Easter Monday off.",
           illustration: "🐰"
@@ -1828,6 +1963,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Black Friday",
           phonetic: "/blæk ˈfraɪdeɪ/",
+          pos: "noun",
           meaning: "Ngày Black Friday",
           example: "Black Friday sale.",
           illustration: "🛍️"
@@ -1841,6 +1977,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Cyber Monday",
           phonetic: "/ˈsaɪbər ˈmʌndeɪ/",
+          pos: "noun",
           meaning: "Cyber Monday",
           example: "Cyber Monday deals.",
           illustration: "💻"
@@ -1854,6 +1991,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Giving Tuesday",
           phonetic: "/ˈɡɪvɪŋ ˈtjuːzdeɪ/",
+          pos: "noun",
           meaning: "Ngày cho đi",
           example: "Giving Tuesday charity.",
           illustration: "💝"
@@ -1867,6 +2005,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Veterans",
           phonetic: "/ˈvɛtərənz/",
+          pos: "noun",
           meaning: "Cựu chiến binh",
           example: "Honor veterans.",
           illustration: "🎖️"
@@ -1880,6 +2019,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Presidents Day",
           phonetic: "/ˈprɛzɪdənts deɪ/",
+          pos: "noun",
           meaning: "Ngày Tổng thống",
           example: "Presidents Day.",
           illustration: "🇺🇸"
@@ -1893,6 +2033,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Columbus Day",
           phonetic: "/kəˈlʌmbəs deɪ/",
+          pos: "noun",
           meaning: "Ngày Columbus",
           example: "Columbus Day parade.",
           illustration: "⛵"
@@ -1906,6 +2047,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Groundhog Day",
           phonetic: "/ˈɡraʊndhɒɡ deɪ/",
+          pos: "noun",
           meaning: "Ngày Chuột chũi",
           example: "Groundhog Day prediction.",
           illustration: "🐿️"
@@ -1919,6 +2061,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "April Fools' Day",
           phonetic: "/ˈeɪprəl fuːlz deɪ/",
+          pos: "noun",
           meaning: "Cá Tháng Tư",
           example: "April Fools' Day jokes.",
           illustration: "🤡"
@@ -1932,6 +2075,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Arbor Day",
           phonetic: "/ˈɑːrbər deɪ/",
+          pos: "noun",
           meaning: "Ngày Trồng Cây",
           example: "Arbor Day planting.",
           illustration: "🌳"
@@ -1945,6 +2089,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "World Book Day",
           phonetic: "/wɜːrld bʊk deɪ/",
+          pos: "noun",
           meaning: "Ngày Sách Thế giới",
           example: "World Book Day event.",
           illustration: "📚"
@@ -1958,6 +2103,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "World Health Day",
           phonetic: "/wɜːrld hɛlθ deɪ/",
+          pos: "noun",
           meaning: "Ngày Sức khỏe Thế giới",
           example: "World Health Day.",
           illustration: "🏥"
@@ -1971,6 +2117,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "UN Day",
           phonetic: "/juː ɛn deɪ/",
+          pos: "noun",
           meaning: "Ngày Liên Hợp Quốc",
           example: "UN Day celebration.",
           illustration: "🌐"
@@ -1984,6 +2131,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Host",
           phonetic: "/hoʊst/",
+          pos: "noun",
           meaning: "Người tổ chức",
           example: "Party host.",
           illustration: "🧑"
@@ -1997,6 +2145,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Guest",
           phonetic: "/ɡɛst/",
+          pos: "noun",
           meaning: "Khách mời",
           example: "Special guest.",
           illustration: "👤"
@@ -2010,6 +2159,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "RSVP",
           phonetic: "/ˌɑːr ɛs viː ˈpiː/",
+          pos: "verb",
           meaning: "Xin vui lòng trả lời",
           example: "RSVP by Friday.",
           illustration: "📨"
@@ -2023,6 +2173,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Costume party",
           phonetic: "/ˈkɒstjuːm ˈpɑːrti/",
+          pos: "noun",
           meaning: "Tiệc hóa trang",
           example: "Costume party fun.",
           illustration: "🎭"
@@ -2036,6 +2187,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Potluck",
           phonetic: "/ˈpɒtlʌk/",
+          pos: "noun",
           meaning: "Tiệc góp món",
           example: "Bring a dish to potluck.",
           illustration: "🍱"
@@ -2049,6 +2201,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Gala",
           phonetic: "/ˈɡɑːlə/",
+          pos: "noun",
           meaning: "Đại tiệc",
           example: "Charity gala.",
           illustration: "🥂"
@@ -2062,6 +2215,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Ball",
           phonetic: "/bɔːl/",
+          pos: "noun",
           meaning: "Vũ hội",
           example: "Grand ball.",
           illustration: "💃"
@@ -2075,6 +2229,7 @@ export const HOLIDAYS_TOPIC = {
         {
           word: "Bash",
           phonetic: "/bæʃ/",
+          pos: "noun",
           meaning: "Tiệc sôi động",
           example: "Birthday bash.",
           illustration: "🎊"

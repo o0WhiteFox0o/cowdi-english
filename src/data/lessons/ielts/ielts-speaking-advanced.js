@@ -12,6 +12,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Pros and cons",
       phonetic: "/proʊz ænd kɒnz/",
+      pos: "phrase",
       meaning: "Ưu và nhược điểm",
       example: "Let me weigh the pros and cons.",
       illustration: "⚖️"
@@ -19,6 +20,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "A double-edged sword",
       phonetic: "/ə ˌdʌbl ɛdʒd sɔːrd/",
+      pos: "noun",
       meaning: "Con dao hai lưỡi",
       example: "Social media is a double-edged sword.",
       illustration: "⚔️"
@@ -26,6 +28,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "The vast majority",
       phonetic: "/ðə væst məˈdʒɒrɪti/",
+      pos: "noun",
       meaning: "Đại đa số",
       example: "The vast majority of students passed.",
       illustration: "📊"
@@ -33,6 +36,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Play a pivotal role",
       phonetic: "/pleɪ ə ˈpɪvətəl roʊl/",
+      pos: "phrase",
       meaning: "Đóng vai trò then chốt",
       example: "Education plays a pivotal role in society.",
       illustration: "🔑"
@@ -40,6 +44,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "To a certain extent",
       phonetic: "/tuː ə ˈsɜːrtən ɪkˈstɛnt/",
+      pos: "phrase",
       meaning: "Ở một mức độ nào đó",
       example: "I agree to a certain extent.",
       illustration: "📏"
@@ -47,6 +52,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Bear in mind",
       phonetic: "/bɛr ɪn maɪnd/",
+      pos: "phrase",
       meaning: "Lưu ý / Nhớ rằng",
       example: "Bear in mind that practice makes perfect.",
       illustration: "🧠"
@@ -54,6 +60,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Broaden one's horizons",
       phonetic: "/ˈbrɔːdn wʌnz həˈraɪznz/",
+      pos: "phrase",
       meaning: "Mở rộng tầm nhìn",
       example: "Traveling broadens your horizons.",
       illustration: "🌅"
@@ -61,6 +68,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Make a living",
       phonetic: "/meɪk ə ˈlɪvɪŋ/",
+      pos: "phrase",
       meaning: "Kiếm sống",
       example: "He makes a living as a freelancer.",
       illustration: "💼"
@@ -68,6 +76,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Keep up with",
       phonetic: "/kiːp ʌp wɪð/",
+      pos: "phrasal verb",
       meaning: "Bắt kịp",
       example: "It's hard to keep up with technology.",
       illustration: "🏃"
@@ -75,6 +84,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Take for granted",
       phonetic: "/teɪk fɔːr ˈɡræntɪd/",
+      pos: "phrase",
       meaning: "Coi là hiển nhiên",
       example: "We take clean water for granted.",
       illustration: "💧"
@@ -82,6 +92,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "On the whole",
       phonetic: "/ɒn ðə hoʊl/",
+      pos: "phrase",
       meaning: "Nhìn chung",
       example: "On the whole, I think it's a good idea.",
       illustration: "🔎"
@@ -89,6 +100,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Food for thought",
       phonetic: "/fuːd fɔːr θɔːt/",
+      pos: "noun",
       meaning: "Điều đáng suy ngẫm",
       example: "That documentary was food for thought.",
       illustration: "💭"
@@ -96,6 +108,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "In the long run",
       phonetic: "/ɪn ðə lɒŋ rʌn/",
+      pos: "phrase",
       meaning: "Về lâu dài",
       example: "In the long run, education pays off.",
       illustration: "🛤️"
@@ -103,6 +116,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "Shed light on",
       phonetic: "/ʃɛd laɪt ɒn/",
+      pos: "phrase",
       meaning: "Làm sáng tỏ",
       example: "The study sheds light on this issue.",
       illustration: "💡"
@@ -110,6 +124,7 @@ export const IELTS_SPEAKING_ADVANCED_LESSON = {
     {
       word: "State-of-the-art",
       phonetic: "/ˌsteɪt əv ðiː ˈɑːrt/",
+      pos: "adjective",
       meaning: "Hiện đại nhất",
       example: "The lab has state-of-the-art equipment.",
       illustration: "🔬"

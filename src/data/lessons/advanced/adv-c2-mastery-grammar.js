@@ -9,18 +9,18 @@ export const ADV_C2_MASTERY_GRAMMAR_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Inversion", phonetic: "/ɪnˈvɜːʃən/", meaning: "Đảo ngữ", example: "Rarely have I encountered such talent.", illustration: "🔄" },
-    { word: "Fronting", phonetic: "/ˈfrʌntɪŋ/", meaning: "Đưa thành phần lên đầu", example: "Off she went without a word.", illustration: "⬆️" },
-    { word: "Ellipsis", phonetic: "/ɪˈlɪpsɪs/", meaning: "Lược bỏ", example: "She can play, and (she can) sing.", illustration: "✂️" },
-    { word: "Concord", phonetic: "/ˈkɒŋkɔːd/", meaning: "Sự hòa hợp ngữ pháp", example: "Subject-verb concord is essential.", illustration: "🎶" },
-    { word: "Cleft", phonetic: "/kleft/", meaning: "Câu chẻ", example: "It was John who decided.", illustration: "✂️" },
-    { word: "Dangling modifier", phonetic: "/ˈdæŋɡlɪŋ/", meaning: "Phân từ lơ lửng", example: "Walking home, the rain started — dangling!", illustration: "⚠️" },
-    { word: "Anaphoric reference", phonetic: "/ˌænəˈfɒrɪk/", meaning: "Quy chiếu lùi", example: "\"He\" is an anaphoric reference to John.", illustration: "↩️" },
-    { word: "Cataphoric reference", phonetic: "/ˌkætəˈfɒrɪk/", meaning: "Quy chiếu tới", example: "\"Here he comes — John!\"", illustration: "➡️" },
-    { word: "Hypotaxis", phonetic: "/ˌhaɪpəˈtæksɪs/", meaning: "Cấu trúc phụ thuộc", example: "Hypotaxis uses subordination.", illustration: "🪜" },
-    { word: "Parataxis", phonetic: "/ˌpærəˈtæksɪs/", meaning: "Cấu trúc liệt kê", example: "I came. I saw. I conquered. — parataxis.", illustration: "🟰" },
-    { word: "Mood", phonetic: "/muːd/", meaning: "Thức (ngữ pháp)", example: "The subjunctive is a verb mood.", illustration: "🎭" },
-    { word: "Aspect", phonetic: "/ˈæspekt/", meaning: "Thể (perfect, progressive)", example: "Perfect aspect indicates completion.", illustration: "⏳" }
+    { word: "Inversion", phonetic: "/ɪnˈvɜːʃən/", pos: "noun", meaning: "Đảo ngữ", example: "Rarely have I encountered such talent.", illustration: "🔄" },
+    { word: "Fronting", phonetic: "/ˈfrʌntɪŋ/", pos: "noun", meaning: "Đưa thành phần lên đầu", example: "Off she went without a word.", illustration: "⬆️" },
+    { word: "Ellipsis", phonetic: "/ɪˈlɪpsɪs/", pos: "noun", meaning: "Lược bỏ", example: "She can play, and (she can) sing.", illustration: "✂️" },
+    { word: "Concord", phonetic: "/ˈkɒŋkɔːd/", pos: "noun", meaning: "Sự hòa hợp ngữ pháp", example: "Subject-verb concord is essential.", illustration: "🎶" },
+    { word: "Cleft", phonetic: "/kleft/", pos: "noun", meaning: "Câu chẻ", example: "It was John who decided.", illustration: "✂️" },
+    { word: "Dangling modifier", phonetic: "/ˈdæŋɡlɪŋ/", pos: "noun", meaning: "Phân từ lơ lửng", example: "Walking home, the rain started — dangling!", illustration: "⚠️" },
+    { word: "Anaphoric reference", phonetic: "/ˌænəˈfɒrɪk/", pos: "noun", meaning: "Quy chiếu lùi", example: "\"He\" is an anaphoric reference to John.", illustration: "↩️" },
+    { word: "Cataphoric reference", phonetic: "/ˌkætəˈfɒrɪk/", pos: "noun", meaning: "Quy chiếu tới", example: "\"Here he comes — John!\"", illustration: "➡️" },
+    { word: "Hypotaxis", phonetic: "/ˌhaɪpəˈtæksɪs/", pos: "noun", meaning: "Cấu trúc phụ thuộc", example: "Hypotaxis uses subordination.", illustration: "🪜" },
+    { word: "Parataxis", phonetic: "/ˌpærəˈtæksɪs/", pos: "noun", meaning: "Cấu trúc liệt kê", example: "I came. I saw. I conquered. — parataxis.", illustration: "🟰" },
+    { word: "Mood", phonetic: "/muːd/", pos: "noun", meaning: "Thức (ngữ pháp)", example: "The subjunctive is a verb mood.", illustration: "🎭" },
+    { word: "Aspect", phonetic: "/ˈæspekt/", pos: "noun", meaning: "Thể (perfect, progressive)", example: "Perfect aspect indicates completion.", illustration: "⏳" }
   ],
   grammar: [
     {

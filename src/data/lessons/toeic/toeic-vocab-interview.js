@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_INTERVIEW_LESSON = {
   icon: "🤝",
   examTag: "toeic",
   vocabulary: [
-    { word: "Applicant", phonetic: "/ˈæplɪkənt/", meaning: "Ứng viên", example: "Each applicant must submit a resume.", illustration: "📄" },
-    { word: "Resume", phonetic: "/ˈrezjʊmeɪ/", meaning: "Sơ yếu lý lịch", example: "Please attach your resume to the email.", illustration: "📑" },
-    { word: "Cover letter", phonetic: "/ˈkʌvər ˈletər/", meaning: "Thư xin việc", example: "Her cover letter was impressive.", illustration: "✉️" },
-    { word: "Qualifications", phonetic: "/ˌkwɒlɪfɪˈkeɪʃənz/", meaning: "Bằng cấp/năng lực", example: "He has the right qualifications for the job.", illustration: "🎓" },
-    { word: "Reference", phonetic: "/ˈrefərəns/", meaning: "Người tham chiếu", example: "Please provide two professional references.", illustration: "👥" },
-    { word: "Vacancy", phonetic: "/ˈveɪkənsi/", meaning: "Vị trí trống", example: "There is a vacancy in the marketing team.", illustration: "🪑" },
-    { word: "Recruit", phonetic: "/rɪˈkruːt/", meaning: "Tuyển dụng", example: "We are recruiting five engineers.", illustration: "📢" },
-    { word: "Shortlist", phonetic: "/ˈʃɔːtlɪst/", meaning: "Danh sách rút gọn", example: "She made the shortlist for the position.", illustration: "📝" },
-    { word: "Negotiate", phonetic: "/nɪˈɡəʊʃieɪt/", meaning: "Đàm phán", example: "He negotiated a higher salary.", illustration: "💬" },
-    { word: "Onboarding", phonetic: "/ˈɒnbɔːdɪŋ/", meaning: "Quá trình hội nhập nhân viên mới", example: "Onboarding takes about two weeks.", illustration: "🚪" }
+    { word: "Applicant", phonetic: "/ˈæplɪkənt/", pos: "noun", meaning: "Ứng viên", example: "Each applicant must submit a resume.", illustration: "📄" },
+    { word: "Resume", phonetic: "/ˈrezjʊmeɪ/", pos: "noun", meaning: "Sơ yếu lý lịch", example: "Please attach your resume to the email.", illustration: "📑" },
+    { word: "Cover letter", phonetic: "/ˈkʌvər ˈletər/", pos: "noun", meaning: "Thư xin việc", example: "Her cover letter was impressive.", illustration: "✉️" },
+    { word: "Qualifications", phonetic: "/ˌkwɒlɪfɪˈkeɪʃənz/", pos: "noun", meaning: "Bằng cấp/năng lực", example: "He has the right qualifications for the job.", illustration: "🎓" },
+    { word: "Reference", phonetic: "/ˈrefərəns/", pos: "noun", meaning: "Người tham chiếu", example: "Please provide two professional references.", illustration: "👥" },
+    { word: "Vacancy", phonetic: "/ˈveɪkənsi/", pos: "noun", meaning: "Vị trí trống", example: "There is a vacancy in the marketing team.", illustration: "🪑" },
+    { word: "Recruit", phonetic: "/rɪˈkruːt/", pos: "verb", meaning: "Tuyển dụng", example: "We are recruiting five engineers.", illustration: "📢" },
+    { word: "Shortlist", phonetic: "/ˈʃɔːtlɪst/", pos: "noun", meaning: "Danh sách rút gọn", example: "She made the shortlist for the position.", illustration: "📝" },
+    { word: "Negotiate", phonetic: "/nɪˈɡəʊʃieɪt/", pos: "verb", meaning: "Đàm phán", example: "He negotiated a higher salary.", illustration: "💬" },
+    { word: "Onboarding", phonetic: "/ˈɒnbɔːdɪŋ/", pos: "noun", meaning: "Quá trình hội nhập nhân viên mới", example: "Onboarding takes about two weeks.", illustration: "🚪" }
   ],
   grammar: [
     {

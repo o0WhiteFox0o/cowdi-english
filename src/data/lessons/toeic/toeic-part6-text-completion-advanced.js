@@ -9,16 +9,16 @@ export const TOEIC_PART6_TEXT_COMPLETION_LESSON = {
   icon: "📝",
   examTag: "toeic",
   vocabulary: [
-    { word: "Cohesion", phonetic: "/kəʊˈhiːʒən/", meaning: "Sự liên kết", example: "Use linkers for better cohesion.", illustration: "🔗" },
-    { word: "Linker", phonetic: "/ˈlɪŋkər/", meaning: "Từ nối", example: "However is a common linker.", illustration: "🪢" },
-    { word: "Context", phonetic: "/ˈkɒntekst/", meaning: "Ngữ cảnh", example: "Read the context before answering.", illustration: "🧠" },
-    { word: "Insert", phonetic: "/ɪnˈsɜːt/", meaning: "Chèn vào", example: "Insert the correct sentence.", illustration: "➕" },
-    { word: "Refer back", phonetic: "/rɪˈfɜː bæk/", meaning: "Tham chiếu lại", example: "The pronoun refers back to the manager.", illustration: "🔁" },
-    { word: "Therefore", phonetic: "/ˈðeəfɔː/", meaning: "Do đó", example: "Sales rose; therefore, profits grew.", illustration: "➡️" },
-    { word: "However", phonetic: "/haʊˈevər/", meaning: "Tuy nhiên", example: "However, costs also rose.", illustration: "↔️" },
-    { word: "In addition", phonetic: "/ɪn əˈdɪʃən/", meaning: "Hơn nữa", example: "In addition, we hired five staff.", illustration: "➕" },
-    { word: "As a result", phonetic: "/əz ə rɪˈzʌlt/", meaning: "Kết quả là", example: "As a result, customer satisfaction improved.", illustration: "🎯" },
-    { word: "For instance", phonetic: "/fɔːr ˈɪnstəns/", meaning: "Ví dụ", example: "For instance, our app loads faster now.", illustration: "💡" }
+    { word: "Cohesion", phonetic: "/kəʊˈhiːʒən/", pos: "noun", meaning: "Sự liên kết", example: "Use linkers for better cohesion.", illustration: "🔗" },
+    { word: "Linker", phonetic: "/ˈlɪŋkər/", pos: "noun", meaning: "Từ nối", example: "However is a common linker.", illustration: "🪢" },
+    { word: "Context", phonetic: "/ˈkɒntekst/", pos: "noun", meaning: "Ngữ cảnh", example: "Read the context before answering.", illustration: "🧠" },
+    { word: "Insert", phonetic: "/ɪnˈsɜːt/", pos: "verb", meaning: "Chèn vào", example: "Insert the correct sentence.", illustration: "➕" },
+    { word: "Refer back", phonetic: "/rɪˈfɜː bæk/", pos: "phrasal verb", meaning: "Tham chiếu lại", example: "The pronoun refers back to the manager.", illustration: "🔁" },
+    { word: "Therefore", phonetic: "/ˈðeəfɔː/", pos: "adverb", meaning: "Do đó", example: "Sales rose; therefore, profits grew.", illustration: "➡️" },
+    { word: "However", phonetic: "/haʊˈevər/", pos: "adverb", meaning: "Tuy nhiên", example: "However, costs also rose.", illustration: "↔️" },
+    { word: "In addition", phonetic: "/ɪn əˈdɪʃən/", pos: "phrase", meaning: "Hơn nữa", example: "In addition, we hired five staff.", illustration: "➕" },
+    { word: "As a result", phonetic: "/əz ə rɪˈzʌlt/", pos: "phrase", meaning: "Kết quả là", example: "As a result, customer satisfaction improved.", illustration: "🎯" },
+    { word: "For instance", phonetic: "/fɔːr ˈɪnstəns/", pos: "phrase", meaning: "Ví dụ", example: "For instance, our app loads faster now.", illustration: "💡" }
   ],
   grammar: [
     {

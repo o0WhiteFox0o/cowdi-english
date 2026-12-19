@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_MANUFACTURING_LESSON = {
   icon: "🏭",
   examTag: "toeic",
   vocabulary: [
-    { word: "Assembly line", phonetic: "/əˈsembli laɪn/", meaning: "Dây chuyền lắp ráp", example: "Cars are built on an assembly line.", illustration: "⚙️" },
-    { word: "Productivity", phonetic: "/ˌprɒdʌkˈtɪvɪti/", meaning: "Năng suất", example: "Productivity has increased by 15%.", illustration: "📈" },
-    { word: "Quality control", phonetic: "/ˈkwɒlɪti kənˈtrəʊl/", meaning: "Kiểm soát chất lượng", example: "Every item passes quality control.", illustration: "✅" },
-    { word: "Defect", phonetic: "/ˈdiːfekt/", meaning: "Lỗi/khuyết tật", example: "The defect was found during inspection.", illustration: "❌" },
-    { word: "Output", phonetic: "/ˈaʊtpʊt/", meaning: "Sản lượng đầu ra", example: "Daily output is 500 units.", illustration: "📦" },
-    { word: "Shift", phonetic: "/ʃɪft/", meaning: "Ca làm việc", example: "He works the night shift.", illustration: "🕘" },
-    { word: "Foreman", phonetic: "/ˈfɔːmən/", meaning: "Quản đốc", example: "Ask the foreman for instructions.", illustration: "👷" },
-    { word: "Maintenance", phonetic: "/ˈmeɪntənəns/", meaning: "Bảo trì", example: "Regular maintenance is required.", illustration: "🔧" },
-    { word: "Safety gear", phonetic: "/ˈseɪfti ɡɪər/", meaning: "Đồ bảo hộ", example: "Always wear safety gear in the factory.", illustration: "🦺" },
-    { word: "Raw materials", phonetic: "/rɔː məˈtɪəriəlz/", meaning: "Nguyên liệu thô", example: "We import raw materials from abroad.", illustration: "🪨" }
+    { word: "Assembly line", phonetic: "/əˈsembli laɪn/", pos: "noun", meaning: "Dây chuyền lắp ráp", example: "Cars are built on an assembly line.", illustration: "⚙️" },
+    { word: "Productivity", phonetic: "/ˌprɒdʌkˈtɪvɪti/", pos: "noun", meaning: "Năng suất", example: "Productivity has increased by 15%.", illustration: "📈" },
+    { word: "Quality control", phonetic: "/ˈkwɒlɪti kənˈtrəʊl/", pos: "noun", meaning: "Kiểm soát chất lượng", example: "Every item passes quality control.", illustration: "✅" },
+    { word: "Defect", phonetic: "/ˈdiːfekt/", pos: "noun", meaning: "Lỗi/khuyết tật", example: "The defect was found during inspection.", illustration: "❌" },
+    { word: "Output", phonetic: "/ˈaʊtpʊt/", pos: "noun", meaning: "Sản lượng đầu ra", example: "Daily output is 500 units.", illustration: "📦" },
+    { word: "Shift", phonetic: "/ʃɪft/", pos: "noun", meaning: "Ca làm việc", example: "He works the night shift.", illustration: "🕘" },
+    { word: "Foreman", phonetic: "/ˈfɔːmən/", pos: "noun", meaning: "Quản đốc", example: "Ask the foreman for instructions.", illustration: "👷" },
+    { word: "Maintenance", phonetic: "/ˈmeɪntənəns/", pos: "noun", meaning: "Bảo trì", example: "Regular maintenance is required.", illustration: "🔧" },
+    { word: "Safety gear", phonetic: "/ˈseɪfti ɡɪər/", pos: "noun", meaning: "Đồ bảo hộ", example: "Always wear safety gear in the factory.", illustration: "🦺" },
+    { word: "Raw materials", phonetic: "/rɔː məˈtɪəriəlz/", pos: "noun", meaning: "Nguyên liệu thô", example: "We import raw materials from abroad.", illustration: "🪨" }
   ],
   grammar: [
     {

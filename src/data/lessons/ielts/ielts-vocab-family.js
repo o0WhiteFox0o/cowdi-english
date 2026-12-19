@@ -9,16 +9,16 @@ export const IELTS_VOCAB_FAMILY_LESSON = {
   icon: "👨‍👩‍👧",
   examTag: "ielts",
   vocabulary: [
-    { word: "Nuclear family", phonetic: "/ˈnjuːkliər ˈfæməli/", meaning: "Gia đình hạt nhân", example: "Nuclear families are common in cities.", illustration: "🏠" },
-    { word: "Extended family", phonetic: "/ɪkˈstendɪd ˈfæməli/", meaning: "Gia đình mở rộng", example: "Many Asians live in extended families.", illustration: "🏘️" },
-    { word: "Upbringing", phonetic: "/ˈʌpbrɪŋɪŋ/", meaning: "Sự nuôi dạy", example: "A good upbringing shapes character.", illustration: "👶" },
-    { word: "Generation gap", phonetic: "/ˌdʒenəˈreɪʃən ɡæp/", meaning: "Khoảng cách thế hệ", example: "Technology widens the generation gap.", illustration: "👴👦" },
-    { word: "Sibling rivalry", phonetic: "/ˈsɪblɪŋ ˈraɪvlri/", meaning: "Cạnh tranh anh chị em", example: "Sibling rivalry is normal in childhood.", illustration: "👬" },
-    { word: "Bond", phonetic: "/bɒnd/", meaning: "Mối liên kết", example: "Family bonds remain strong despite distance.", illustration: "💞" },
-    { word: "Foster", phonetic: "/ˈfɒstər/", meaning: "Nuôi dưỡng / chăm sóc", example: "Parents foster confidence in their children.", illustration: "🤱" },
-    { word: "Single-parent household", phonetic: "/ˈsɪŋɡl ˈpeərənt ˈhaʊshəʊld/", meaning: "Hộ gia đình đơn thân", example: "Single-parent households face unique challenges.", illustration: "👩‍👦" },
-    { word: "Quality time", phonetic: "/ˈkwɒləti taɪm/", meaning: "Thời gian chất lượng", example: "Busy parents struggle to find quality time.", illustration: "⏰" },
-    { word: "Patriarchal", phonetic: "/ˌpeɪtriˈɑːrkəl/", meaning: "Phụ hệ", example: "Some societies remain patriarchal.", illustration: "👨" }
+    { word: "Nuclear family", phonetic: "/ˈnjuːkliər ˈfæməli/", pos: "noun", meaning: "Gia đình hạt nhân", example: "Nuclear families are common in cities.", illustration: "🏠" },
+    { word: "Extended family", phonetic: "/ɪkˈstendɪd ˈfæməli/", pos: "noun", meaning: "Gia đình mở rộng", example: "Many Asians live in extended families.", illustration: "🏘️" },
+    { word: "Upbringing", phonetic: "/ˈʌpbrɪŋɪŋ/", pos: "noun", meaning: "Sự nuôi dạy", example: "A good upbringing shapes character.", illustration: "👶" },
+    { word: "Generation gap", phonetic: "/ˌdʒenəˈreɪʃən ɡæp/", pos: "noun", meaning: "Khoảng cách thế hệ", example: "Technology widens the generation gap.", illustration: "👴👦" },
+    { word: "Sibling rivalry", phonetic: "/ˈsɪblɪŋ ˈraɪvlri/", pos: "noun", meaning: "Cạnh tranh anh chị em", example: "Sibling rivalry is normal in childhood.", illustration: "👬" },
+    { word: "Bond", phonetic: "/bɒnd/", pos: "noun", meaning: "Mối liên kết", example: "Family bonds remain strong despite distance.", illustration: "💞" },
+    { word: "Foster", phonetic: "/ˈfɒstər/", pos: "verb", meaning: "Nuôi dưỡng / chăm sóc", example: "Parents foster confidence in their children.", illustration: "🤱" },
+    { word: "Single-parent household", phonetic: "/ˈsɪŋɡl ˈpeərənt ˈhaʊshəʊld/", pos: "noun", meaning: "Hộ gia đình đơn thân", example: "Single-parent households face unique challenges.", illustration: "👩‍👦" },
+    { word: "Quality time", phonetic: "/ˈkwɒləti taɪm/", pos: "noun", meaning: "Thời gian chất lượng", example: "Busy parents struggle to find quality time.", illustration: "⏰" },
+    { word: "Patriarchal", phonetic: "/ˌpeɪtriˈɑːrkəl/", pos: "adjective", meaning: "Phụ hệ", example: "Some societies remain patriarchal.", illustration: "👨" }
   ],
   grammar: [
     {

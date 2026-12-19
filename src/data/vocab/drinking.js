@@ -18,6 +18,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Tea",
           phonetic: "/tiː/",
+          pos: "noun",
           meaning: "Trà",
           example: "I drink green tea every morning.",
           illustration: "🍵",
@@ -34,6 +35,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Coffee",
           phonetic: "/ˈkɒfi/",
+          pos: "noun",
           meaning: "Cà phê",
           example: "Vietnamese coffee is very strong.",
           illustration: "☕",
@@ -50,6 +52,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Hot chocolate",
           phonetic: "/hɒt ˈtʃɒklɪt/",
+          pos: "noun",
           meaning: "Sô-cô-la nóng",
           example: "Hot chocolate is perfect in winter.",
           illustration: "🍫",
@@ -64,6 +67,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Herbal tea",
           phonetic: "/ˈhɜːrbəl tiː/",
+          pos: "noun",
           meaning: "Trà thảo mộc",
           example: "Herbal tea helps me relax.",
           illustration: "🌿",
@@ -78,6 +82,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Green tea",
           phonetic: "/ɡriːn tiː/",
+          pos: "noun",
           meaning: "Trà xanh",
           example: "Green tea has many health benefits.",
           illustration: "🍵",
@@ -92,6 +97,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Black tea",
           phonetic: "/blæk tiː/",
+          pos: "noun",
           meaning: "Trà đen",
           example: "English breakfast is a type of black tea.",
           illustration: "🫖",
@@ -106,6 +112,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Espresso",
           phonetic: "/ɛˈsprɛsoʊ/",
+          pos: "noun",
           meaning: "Cà phê espresso",
           example: "I need a double espresso to wake up.",
           illustration: "☕",
@@ -122,6 +129,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Latte",
           phonetic: "/ˈlɑːteɪ/",
+          pos: "noun",
           meaning: "Cà phê latte",
           example: "A latte has more milk than coffee.",
           illustration: "☕",
@@ -138,6 +146,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cappuccino",
           phonetic: "/ˌkæpʊˈtʃiːnoʊ/",
+          pos: "noun",
           meaning: "Cà phê cappuccino",
           example: "I love the foam on a cappuccino.",
           illustration: "☕",
@@ -153,6 +162,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Americano",
           phonetic: "/əˌmɛrɪˈkɑːnoʊ/",
+          pos: "noun",
           meaning: "Cà phê Americano",
           example: "An Americano is espresso with hot water.",
           illustration: "☕",
@@ -167,6 +177,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Ginger tea",
           phonetic: "/ˈdʒɪndʒər tiː/",
+          pos: "noun",
           meaning: "Trà gừng",
           example: "Ginger tea is good for a cold.",
           illustration: "🫚",
@@ -181,6 +192,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Milk tea",
           phonetic: "/mɪlk tiː/",
+          pos: "noun",
           meaning: "Trà sữa",
           example: "Bubble milk tea is very popular.",
           illustration: "🧋",
@@ -196,6 +208,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Mocha",
           phonetic: "/ˈmoʊkə/",
+          pos: "noun",
           meaning: "Cà phê mocha",
           example: "Mocha combines coffee and chocolate.",
           illustration: "☕",
@@ -210,6 +223,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Brew",
           phonetic: "/bruː/",
+          pos: "verb",
           meaning: "Pha (trà, cà phê)",
           example: "Let the tea brew for five minutes.",
           illustration: "🫖",
@@ -225,6 +239,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Steep",
           phonetic: "/stiːp/",
+          pos: "verb",
           meaning: "Ngâm (trà)",
           example: "Steep the tea bag for three minutes.",
           illustration: "🍵",
@@ -247,6 +262,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Water",
           phonetic: "/ˈwɔːtər/",
+          pos: "noun",
           meaning: "Nước",
           example: "Drink plenty of water every day.",
           illustration: "💧",
@@ -263,6 +279,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Ice",
           phonetic: "/aɪs/",
+          pos: "noun",
           meaning: "Đá",
           example: "Add some ice to my drink, please.",
           illustration: "🧊",
@@ -277,6 +294,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Juice",
           phonetic: "/dʒuːs/",
+          pos: "noun",
           meaning: "Nước ép",
           example: "Orange juice is rich in vitamin C.",
           illustration: "🧃",
@@ -292,6 +310,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Lemonade",
           phonetic: "/ˌlɛməˈneɪd/",
+          pos: "noun",
           meaning: "Nước chanh",
           example: "Fresh lemonade is refreshing in summer.",
           illustration: "🍋",
@@ -306,6 +325,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Smoothie",
           phonetic: "/ˈsmuːði/",
+          pos: "noun",
           meaning: "Sinh tố",
           example: "I made a banana smoothie.",
           illustration: "🥤",
@@ -322,6 +342,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Milkshake",
           phonetic: "/ˈmɪlkʃeɪk/",
+          pos: "noun",
           meaning: "Sữa lắc",
           example: "Chocolate milkshake is my favorite.",
           illustration: "🥛",
@@ -336,6 +357,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Soda",
           phonetic: "/ˈsoʊdə/",
+          pos: "noun",
           meaning: "Nước ngọt có ga",
           example: "Too much soda is bad for your teeth.",
           illustration: "🥤",
@@ -350,6 +372,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Sparkling water",
           phonetic: "/ˈspɑːrklɪŋ ˈwɔːtər/",
+          pos: "noun",
           meaning: "Nước có ga",
           example: "I prefer sparkling water to still water.",
           illustration: "💧",
@@ -364,6 +387,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Iced tea",
           phonetic: "/aɪst tiː/",
+          pos: "noun",
           meaning: "Trà đá",
           example: "Iced tea is popular in Vietnam.",
           illustration: "🍵",
@@ -378,6 +402,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Iced coffee",
           phonetic: "/aɪst ˈkɒfi/",
+          pos: "noun",
           meaning: "Cà phê đá",
           example: "Vietnamese iced coffee is very sweet.",
           illustration: "☕",
@@ -392,6 +417,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Coconut water",
           phonetic: "/ˈkoʊkənʌt ˈwɔːtər/",
+          pos: "noun",
           meaning: "Nước dừa",
           example: "Coconut water is naturally sweet.",
           illustration: "🥥",
@@ -406,6 +432,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Sugarcane juice",
           phonetic: "/ˈʃʊɡərkeɪn dʒuːs/",
+          pos: "noun",
           meaning: "Nước mía",
           example: "Sugarcane juice is a popular street drink.",
           illustration: "🧃",
@@ -420,6 +447,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Mineral water",
           phonetic: "/ˈmɪnərəl ˈwɔːtər/",
+          pos: "noun",
           meaning: "Nước khoáng",
           example: "Buy a bottle of mineral water.",
           illustration: "🍶",
@@ -434,6 +462,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Straw",
           phonetic: "/strɔː/",
+          pos: "noun",
           meaning: "Ống hút",
           example: "Drink your smoothie with a straw.",
           illustration: "🥤",
@@ -449,6 +478,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Refreshing",
           phonetic: "/rɪˈfrɛʃɪŋ/",
+          pos: "adjective",
           meaning: "Giải khát",
           example: "This drink is so refreshing!",
           illustration: "😌",
@@ -471,6 +501,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Milk",
           phonetic: "/mɪlk/",
+          pos: "noun",
           meaning: "Sữa",
           example: "Children need to drink milk every day.",
           illustration: "🥛",
@@ -486,6 +517,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Yogurt",
           phonetic: "/ˈjoʊɡərt/",
+          pos: "noun",
           meaning: "Sữa chua",
           example: "Yogurt is good for digestion.",
           illustration: "🫙",
@@ -501,6 +533,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Soy milk",
           phonetic: "/sɔɪ mɪlk/",
+          pos: "noun",
           meaning: "Sữa đậu nành",
           example: "Soy milk is a dairy-free option.",
           illustration: "🥛",
@@ -515,6 +548,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Almond milk",
           phonetic: "/ˈɑːmənd mɪlk/",
+          pos: "noun",
           meaning: "Sữa hạnh nhân",
           example: "Almond milk is low in calories.",
           illustration: "🥛",
@@ -529,6 +563,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Condensed milk",
           phonetic: "/kənˈdɛnst mɪlk/",
+          pos: "noun",
           meaning: "Sữa đặc",
           example: "Vietnamese coffee uses condensed milk.",
           illustration: "🥫",
@@ -543,6 +578,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cream",
           phonetic: "/kriːm/",
+          pos: "noun",
           meaning: "Kem / Váng sữa",
           example: "Add cream to the coffee.",
           illustration: "🍦",
@@ -558,6 +594,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Whipped cream",
           phonetic: "/wɪpt kriːm/",
+          pos: "noun",
           meaning: "Kem tươi",
           example: "Top the cake with whipped cream.",
           illustration: "🍰",
@@ -572,6 +609,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Chocolate milk",
           phonetic: "/ˈtʃɒklɪt mɪlk/",
+          pos: "noun",
           meaning: "Sữa sô-cô-la",
           example: "Kids love chocolate milk.",
           illustration: "🍫",
@@ -586,6 +624,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Oat milk",
           phonetic: "/oʊt mɪlk/",
+          pos: "noun",
           meaning: "Sữa yến mạch",
           example: "Oat milk is creamy and sweet.",
           illustration: "🥛",
@@ -600,6 +639,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Buttermilk",
           phonetic: "/ˈbʌtərmɪlk/",
+          pos: "noun",
           meaning: "Sữa bơ",
           example: "Buttermilk is used in pancakes.",
           illustration: "🥞",
@@ -622,6 +662,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Drink",
           phonetic: "/drɪŋk/",
+          pos: "verb",
           meaning: "Uống",
           example: "Drink water when you are thirsty.",
           illustration: "🥤",
@@ -636,6 +677,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Sip",
           phonetic: "/sɪp/",
+          pos: "verb",
           meaning: "Nhấp / Uống từng ngụm",
           example: "She sipped her hot tea slowly.",
           illustration: "☕",
@@ -650,6 +692,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Gulp",
           phonetic: "/ɡʌlp/",
+          pos: "verb",
           meaning: "Uống ừng ực",
           example: "He gulped down the water quickly.",
           illustration: "💧",
@@ -664,6 +707,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Pour",
           phonetic: "/pɔːr/",
+          pos: "verb",
           meaning: "Rót",
           example: "Pour the juice into a glass.",
           illustration: "🫗",
@@ -678,6 +722,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Fill",
           phonetic: "/fɪl/",
+          pos: "verb",
           meaning: "Đổ đầy",
           example: "Fill the glass with water.",
           illustration: "🥛",
@@ -692,6 +737,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Swallow",
           phonetic: "/ˈswɒloʊ/",
+          pos: "verb",
           meaning: "Nuốt",
           example: "Swallow the medicine with water.",
           illustration: "💊",
@@ -706,6 +752,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Thirsty",
           phonetic: "/ˈθɜːrsti/",
+          pos: "adjective",
           meaning: "Khát",
           example: "I am so thirsty after running.",
           illustration: "🏃",
@@ -720,6 +767,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Toast",
           phonetic: "/toʊst/",
+          pos: "verb",
           meaning: "Chúc mừng (nâng ly)",
           example: "Let's toast to our success!",
           illustration: "🥂",
@@ -735,6 +783,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cup",
           phonetic: "/kʌp/",
+          pos: "noun",
           meaning: "Cốc / Tách",
           example: "Would you like a cup of coffee?",
           illustration: "☕",
@@ -749,6 +798,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Glass",
           phonetic: "/ɡlæs/",
+          pos: "noun",
           meaning: "Ly / Cốc thủy tinh",
           example: "She drank a glass of water.",
           illustration: "🥛",
@@ -763,6 +813,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Bottle",
           phonetic: "/ˈbɒtəl/",
+          pos: "noun",
           meaning: "Chai",
           example: "Buy a bottle of water.",
           illustration: "🍾",
@@ -777,6 +828,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Mug",
           phonetic: "/mʌɡ/",
+          pos: "noun",
           meaning: "Cốc lớn (có quai)",
           example: "He drinks coffee from a big mug.",
           illustration: "☕",
@@ -791,6 +843,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Teapot",
           phonetic: "/ˈtiːpɒt/",
+          pos: "noun",
           meaning: "Ấm trà",
           example: "The teapot is full of hot tea.",
           illustration: "🫖",
@@ -805,6 +858,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Pitcher",
           phonetic: "/ˈpɪtʃər/",
+          pos: "noun",
           meaning: "Bình nước",
           example: "Fill the pitcher with lemonade.",
           illustration: "🫗",
@@ -819,6 +873,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Beverage",
           phonetic: "/ˈbɛvərɪdʒ/",
+          pos: "noun",
           meaning: "Thức uống (trang trọng)",
           example: "What beverage would you like?",
           illustration: "🍹",
@@ -841,6 +896,7 @@ export const DRINKING_TOPIC = {
       words: [
         {
           word: "Beer",
+          pos: "noun",
           rating: "adult",
           phonetic: "/bɪr/",
           meaning: "Bia",
@@ -855,6 +911,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Wine",
+          pos: "noun",
           rating: "adult",
           phonetic: "/waɪn/",
           meaning: "Rượu vang",
@@ -869,6 +926,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Cocktail",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈkɒkteɪl/",
           meaning: "Cocktail",
@@ -883,6 +941,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Champagne",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ʃæmˈpeɪn/",
           meaning: "Rượu sâm banh",
@@ -897,6 +956,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Whiskey",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈwɪski/",
           meaning: "Rượu whiskey",
@@ -911,6 +971,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Vodka",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈvɒdkə/",
           meaning: "Vodka",
@@ -925,6 +986,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Cider",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈsaɪdər/",
           meaning: "Rượu táo",
@@ -940,6 +1002,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Bubble tea",
           phonetic: "/ˈbʌbəl tiː/",
+          pos: "noun",
           meaning: "Trà sữa trân châu",
           example: "Taiwanese bubble tea.",
           illustration: "🧋"
@@ -953,6 +1016,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Tap water",
           phonetic: "/tæp ˈwɔːtər/",
+          pos: "noun",
           meaning: "Nước máy",
           example: "Drink tap water.",
           illustration: "🚰"
@@ -966,6 +1030,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Orange juice",
           phonetic: "/ˈɔːrɪndʒ dʒuːs/",
+          pos: "noun",
           meaning: "Nước cam",
           example: "Fresh orange juice.",
           illustration: "🍊"
@@ -979,6 +1044,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Apple juice",
           phonetic: "/ˈæpəl dʒuːs/",
+          pos: "noun",
           meaning: "Nước táo",
           example: "Kids love apple juice.",
           illustration: "🍏"
@@ -992,6 +1058,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Grape juice",
           phonetic: "/ɡreɪp dʒuːs/",
+          pos: "noun",
           meaning: "Nước nho",
           example: "Purple grape juice.",
           illustration: "🍇"
@@ -1005,6 +1072,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Pineapple juice",
           phonetic: "/ˈpaɪnæpəl dʒuːs/",
+          pos: "noun",
           meaning: "Nước dứa",
           example: "Tropical pineapple juice.",
           illustration: "🍍"
@@ -1018,6 +1086,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Mango juice",
           phonetic: "/ˈmæŋɡoʊ dʒuːs/",
+          pos: "noun",
           meaning: "Nước xoài",
           example: "Sweet mango juice.",
           illustration: "🥭"
@@ -1031,6 +1100,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Sugar cane juice",
           phonetic: "/ˈʃʊɡər keɪn dʒuːs/",
+          pos: "noun",
           meaning: "Nước mía",
           example: "Vietnamese sugar cane juice.",
           illustration: "🥤"
@@ -1044,6 +1114,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Yogurt drink",
           phonetic: "/ˈjoʊɡərt drɪŋk/",
+          pos: "noun",
           meaning: "Sữa chua uống",
           example: "A yogurt drink.",
           illustration: "🥛"
@@ -1057,6 +1128,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Energy drink",
           phonetic: "/ˈɛnərdʒi drɪŋk/",
+          pos: "noun",
           meaning: "Nước tăng lực",
           example: "Drink too much energy drink.",
           illustration: "⚡"
@@ -1070,6 +1142,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Sports drink",
           phonetic: "/spɔːrts drɪŋk/",
+          pos: "noun",
           meaning: "Đồ uống thể thao",
           example: "Isotonic sports drink.",
           illustration: "🏃"
@@ -1083,6 +1156,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cola",
           phonetic: "/ˈkoʊlə/",
+          pos: "noun",
           meaning: "Cô-ca",
           example: "A bottle of cola.",
           illustration: "🥤"
@@ -1096,6 +1170,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Soft drink",
           phonetic: "/sɒft drɪŋk/",
+          pos: "noun",
           meaning: "Nước ngọt",
           example: "No soft drinks for kids.",
           illustration: "🥤"
@@ -1109,6 +1184,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Can",
           phonetic: "/kæn/",
+          pos: "noun",
           meaning: "Lon",
           example: "A can of green tea.",
           illustration: "🥫"
@@ -1122,6 +1198,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Kettle",
           phonetic: "/ˈkɛtl/",
+          pos: "noun",
           meaning: "Ấm đun",
           example: "Boil the kettle.",
           illustration: "🫖"
@@ -1135,6 +1212,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Blender",
           phonetic: "/ˈblɛndər/",
+          pos: "noun",
           meaning: "Máy xay",
           example: "Use the blender.",
           illustration: "🔌"
@@ -1148,6 +1226,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Serve",
           phonetic: "/sɜːrv/",
+          pos: "verb",
           meaning: "Phục vụ",
           example: "Serve cold drinks.",
           illustration: "🥂"
@@ -1161,6 +1240,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cheers",
           phonetic: "/tʃɪrz/",
+          pos: "interjection",
           meaning: "Cạn ly!",
           example: "Cheers, everyone!",
           illustration: "🥂"
@@ -1174,6 +1254,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Refill",
           phonetic: "/ˈriːfɪl/",
+          pos: "noun",
           meaning: "Đổ đầy lại",
           example: "Free refill.",
           illustration: "🥤"
@@ -1187,6 +1268,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Caffeine",
           phonetic: "/ˈkæfiːn/",
+          pos: "noun",
           meaning: "Caffein",
           example: "Coffee has caffeine.",
           illustration: "⚡"
@@ -1200,6 +1282,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Decaf",
           phonetic: "/ˈdiːkæf/",
+          pos: "adjective",
           meaning: "Không caffein",
           example: "Decaf coffee, please.",
           illustration: "☕"
@@ -1213,6 +1296,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Sugar",
           phonetic: "/ˈʃʊɡər/",
+          pos: "noun",
           meaning: "Đường",
           example: "No sugar for me.",
           illustration: "🧂"
@@ -1226,6 +1310,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Hot",
           phonetic: "/hɒt/",
+          pos: "adjective",
           meaning: "Nóng",
           example: "Hot tea.",
           illustration: "🔥"
@@ -1239,6 +1324,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cold",
           phonetic: "/koʊld/",
+          pos: "adjective",
           meaning: "Lạnh",
           example: "Cold water.",
           illustration: "❄️"
@@ -1252,6 +1338,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Warm",
           phonetic: "/wɔːrm/",
+          pos: "adjective",
           meaning: "Ấm",
           example: "Warm milk.",
           illustration: "♨️"
@@ -1265,6 +1352,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Iced",
           phonetic: "/aɪst/",
+          pos: "adjective",
           meaning: "Đá (lạnh)",
           example: "Iced coffee.",
           illustration: "🧊"
@@ -1278,6 +1366,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Fresh",
           phonetic: "/frɛʃ/",
+          pos: "adjective",
           meaning: "Tươi",
           example: "Fresh juice.",
           illustration: "🌱"
@@ -1290,6 +1379,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Alcohol",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈælkəhɒl/",
           meaning: "Cồn / rượu",
@@ -1305,6 +1395,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Non-alcoholic",
           phonetic: "/nɒn ˌælkəˈhɒlɪk/",
+          pos: "adjective",
           meaning: "Không cồn",
           example: "Non-alcoholic drink.",
           illustration: "🥤"
@@ -1317,6 +1408,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Sober",
+          pos: "adjective",
           rating: "adult",
           phonetic: "/ˈsoʊbər/",
           meaning: "Tỉnh táo",
@@ -1331,6 +1423,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Drunk",
+          pos: "adjective",
           rating: "adult",
           phonetic: "/drʌŋk/",
           meaning: "Say",
@@ -1346,6 +1439,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cheer",
           phonetic: "/tʃɪr/",
+          pos: "verb",
           meaning: "Vui vẻ",
           example: "Drinks cheer him up.",
           illustration: "😊"
@@ -1358,6 +1452,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Bartender",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈbɑːrtɛndər/",
           meaning: "Nhân viên pha chế",
@@ -1373,6 +1468,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Barista",
           phonetic: "/bəˈriːstə/",
+          pos: "noun",
           meaning: "Thợ pha cà phê",
           example: "My favorite barista.",
           illustration: "☕"
@@ -1386,6 +1482,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Café",
           phonetic: "/kæˈfeɪ/",
+          pos: "noun",
           meaning: "Quán cà phê",
           example: "A cozy café.",
           illustration: "🏠"
@@ -1398,6 +1495,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Bar",
+          pos: "noun",
           rating: "adult",
           phonetic: "/bɑːr/",
           meaning: "Quán bar",
@@ -1412,6 +1510,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Pub",
+          pos: "noun",
           rating: "adult",
           phonetic: "/pʌb/",
           meaning: "Quán rượu",
@@ -1427,6 +1526,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cafeteria",
           phonetic: "/ˌkæfəˈtɪriə/",
+          pos: "noun",
           meaning: "Căng tin",
           example: "School cafeteria.",
           illustration: "🏫"
@@ -1440,6 +1540,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Teahouse",
           phonetic: "/ˈtiːhaʊs/",
+          pos: "noun",
           meaning: "Quán trà",
           example: "Traditional teahouse.",
           illustration: "🍵"
@@ -1453,6 +1554,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Bubble",
           phonetic: "/ˈbʌbəl/",
+          pos: "noun",
           meaning: "Bong bóng",
           example: "Bubbles in soda.",
           illustration: "🫧"
@@ -1466,6 +1568,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Foam",
           phonetic: "/foʊm/",
+          pos: "noun",
           meaning: "Bọt",
           example: "Milk foam.",
           illustration: "🫧"
@@ -1479,6 +1582,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Bitter",
           phonetic: "/ˈbɪtər/",
+          pos: "adjective",
           meaning: "Đắng",
           example: "Bitter coffee.",
           illustration: "😖"
@@ -1492,6 +1596,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Smooth",
           phonetic: "/smuːð/",
+          pos: "adjective",
           meaning: "Mượt mà",
           example: "Smooth texture.",
           illustration: "👌"
@@ -1505,6 +1610,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Strong",
           phonetic: "/strɒŋ/",
+          pos: "adjective",
           meaning: "Đậm / nồng",
           example: "Strong coffee.",
           illustration: "💪"
@@ -1518,6 +1624,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Weak",
           phonetic: "/wiːk/",
+          pos: "adjective",
           meaning: "Nhạt / loãng",
           example: "Weak tea.",
           illustration: "🌱"
@@ -1531,6 +1638,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Thirst",
           phonetic: "/θɜːrst/",
+          pos: "noun",
           meaning: "Cơn khát",
           example: "Quench your thirst.",
           illustration: "💧"
@@ -1544,6 +1652,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Quench",
           phonetic: "/kwɛntʃ/",
+          pos: "verb",
           meaning: "Giải (khát)",
           example: "Quench thirst with water.",
           illustration: "💧"
@@ -1556,6 +1665,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Aperitif",
+          pos: "noun",
           rating: "adult",
           phonetic: "/əˌpɛrəˈtiːf/",
           meaning: "Rượu khai vị",
@@ -1570,6 +1680,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Liquor",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈlɪkər/",
           meaning: "Rượu mạnh",
@@ -1584,6 +1695,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Rum",
+          pos: "noun",
           rating: "adult",
           phonetic: "/rʌm/",
           meaning: "Rum",
@@ -1598,6 +1710,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Gin",
+          pos: "noun",
           rating: "adult",
           phonetic: "/dʒɪn/",
           meaning: "Rượu gin",
@@ -1612,6 +1725,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Tequila",
+          pos: "noun",
           rating: "adult",
           phonetic: "/təˈkiːlə/",
           meaning: "Tequila",
@@ -1626,6 +1740,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Sake",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈsɑːki/",
           meaning: "Rượu sake",
@@ -1640,6 +1755,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Soju",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈsoʊdʒuː/",
           meaning: "Rượu soju",
@@ -1654,6 +1770,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Beer garden",
+          pos: "noun",
           rating: "adult",
           phonetic: "/bɪr ˈɡɑːrdn/",
           meaning: "Vườn bia",
@@ -1668,6 +1785,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Draft beer",
+          pos: "noun",
           rating: "adult",
           phonetic: "/dræft bɪr/",
           meaning: "Bia tươi",
@@ -1682,6 +1800,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Lager",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈlɑːɡər/",
           meaning: "Bia lager",
@@ -1696,6 +1815,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Ale",
+          pos: "noun",
           rating: "adult",
           phonetic: "/eɪl/",
           meaning: "Bia ale",
@@ -1710,6 +1830,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Stout",
+          pos: "noun",
           rating: "adult",
           phonetic: "/staʊt/",
           meaning: "Bia stout",
@@ -1725,6 +1846,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Root beer",
           phonetic: "/ruːt bɪr/",
+          pos: "noun",
           meaning: "Bia rễ (không cồn)",
           example: "Sweet root beer.",
           illustration: "🥤"
@@ -1738,6 +1860,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Ginger ale",
           phonetic: "/ˈdʒɪndʒər eɪl/",
+          pos: "noun",
           meaning: "Nước gừng",
           example: "A glass of ginger ale.",
           illustration: "🥤"
@@ -1751,6 +1874,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cocoa",
           phonetic: "/ˈkoʊkoʊ/",
+          pos: "noun",
           meaning: "Ca-cao",
           example: "Hot cocoa.",
           illustration: "🍫"
@@ -1764,6 +1888,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Matcha",
           phonetic: "/ˈmætʃə/",
+          pos: "noun",
           meaning: "Trà matcha",
           example: "Matcha latte.",
           illustration: "🍵"
@@ -1777,6 +1902,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Chai",
           phonetic: "/tʃaɪ/",
+          pos: "noun",
           meaning: "Trà chai",
           example: "Indian chai.",
           illustration: "🍵"
@@ -1790,6 +1916,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Mocktail",
           phonetic: "/ˈmɒkteɪl/",
+          pos: "noun",
           meaning: "Cocktail không cồn",
           example: "Fruity mocktail.",
           illustration: "🍹"
@@ -1803,6 +1930,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Punch",
           phonetic: "/pʌntʃ/",
+          pos: "noun",
           meaning: "Rượu punch",
           example: "Fruit punch.",
           illustration: "🍹"
@@ -1816,6 +1944,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Tonic",
           phonetic: "/ˈtɒnɪk/",
+          pos: "noun",
           meaning: "Nước tonic",
           example: "Tonic water.",
           illustration: "🥤"
@@ -1829,6 +1958,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Syrup",
           phonetic: "/ˈsɪrəp/",
+          pos: "noun",
           meaning: "Siro",
           example: "Maple syrup.",
           illustration: "🍯"
@@ -1842,6 +1972,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Honey",
           phonetic: "/ˈhʌni/",
+          pos: "noun",
           meaning: "Mật ong",
           example: "Honey tea.",
           illustration: "🍯"
@@ -1855,6 +1986,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Lime",
           phonetic: "/laɪm/",
+          pos: "noun",
           meaning: "Chanh xanh",
           example: "Lime juice.",
           illustration: "🟢"
@@ -1868,6 +2000,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Mint",
           phonetic: "/mɪnt/",
+          pos: "noun",
           meaning: "Bạc hà",
           example: "Mint leaves.",
           illustration: "🌿"
@@ -1881,6 +2014,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Flask",
           phonetic: "/flɑːsk/",
+          pos: "noun",
           meaning: "Bình rượu nhỏ",
           example: "A silver flask.",
           illustration: "🫗"
@@ -1894,6 +2028,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Tumbler",
           phonetic: "/ˈtʌmblər/",
+          pos: "noun",
           meaning: "Ly không chân",
           example: "Water tumbler.",
           illustration: "🥃"
@@ -1906,6 +2041,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Wine glass",
+          pos: "noun",
           rating: "adult",
           phonetic: "/waɪn ɡlɑːs/",
           meaning: "Ly rượu vang",
@@ -1920,6 +2056,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Shot glass",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ʃɒt ɡlɑːs/",
           meaning: "Ly shot",
@@ -1934,6 +2071,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Corkscrew",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈkɔːrkskruː/",
           meaning: "Dụng cụ mở nút chai",
@@ -1949,6 +2087,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cork",
           phonetic: "/kɔːrk/",
+          pos: "noun",
           meaning: "Nút bần",
           example: "Bottle cork.",
           illustration: "🍾"
@@ -1961,6 +2100,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Sommelier",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˌsɒməlˈjeɪ/",
           meaning: "Chuyên gia rượu vang",
@@ -1975,6 +2115,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Chug",
+          pos: "verb",
           rating: "adult",
           phonetic: "/tʃʌɡ/",
           meaning: "Uống cạn",
@@ -1990,6 +2131,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Slurp",
           phonetic: "/slɜːrp/",
+          pos: "verb",
           meaning: "Uống xì xụp",
           example: "Slurp the soup.",
           illustration: "😋"
@@ -2003,6 +2145,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Taste",
           phonetic: "/teɪst/",
+          pos: "verb",
           meaning: "Nếm",
           example: "Taste the tea.",
           illustration: "👅"
@@ -2016,6 +2159,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Spill",
           phonetic: "/spɪl/",
+          pos: "verb",
           meaning: "Làm đổ",
           example: "Spill the drink.",
           illustration: "💧"
@@ -2029,6 +2173,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Stir",
           phonetic: "/stɜːr/",
+          pos: "verb",
           meaning: "Khuấy",
           example: "Stir the coffee.",
           illustration: "🥄"
@@ -2042,6 +2187,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Mix",
           phonetic: "/mɪks/",
+          pos: "verb",
           meaning: "Pha",
           example: "Mix the drink.",
           illustration: "🍹"
@@ -2055,6 +2201,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Shake",
           phonetic: "/ʃeɪk/",
+          pos: "verb",
           meaning: "Lắc",
           example: "Shake the bottle.",
           illustration: "🧃"
@@ -2068,6 +2215,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Blend",
           phonetic: "/blɛnd/",
+          pos: "verb",
           meaning: "Xay nhuyễn",
           example: "Blend the smoothie.",
           illustration: "🥤"
@@ -2081,6 +2229,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Dilute",
           phonetic: "/daɪˈluːt/",
+          pos: "verb",
           meaning: "Pha loãng",
           example: "Dilute with water.",
           illustration: "💧"
@@ -2094,6 +2243,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Cheers!",
           phonetic: "/tʃɪrz/",
+          pos: "interjection",
           meaning: "Cạn ly!",
           example: "Cheers, buddy!",
           illustration: "🥂"
@@ -2106,6 +2256,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Happy hour",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈhæpi ˈaʊər/",
           meaning: "Giờ giảm giá đồ uống",
@@ -2120,6 +2271,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Nightcap",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈnaɪtkæp/",
           meaning: "Đồ uống trước khi ngủ",
@@ -2134,6 +2286,7 @@ export const DRINKING_TOPIC = {
         },
         {
           word: "Hangover",
+          pos: "noun",
           rating: "adult",
           phonetic: "/ˈhæŋoʊvər/",
           meaning: "Nôn nao (sau uống)",
@@ -2149,6 +2302,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Sip slowly",
           phonetic: "/sɪp ˈsloʊli/",
+          pos: "phrase",
           meaning: "Nhâm nhi",
           example: "Sip slowly, enjoy.",
           illustration: "😌"
@@ -2162,6 +2316,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Soft",
           phonetic: "/sɒft/",
+          pos: "adjective",
           meaning: "Mềm / nhẹ",
           example: "Soft drink.",
           illustration: "🥤"
@@ -2175,6 +2330,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Hard",
           phonetic: "/hɑːrd/",
+          pos: "adjective",
           meaning: "Mạnh (rượu)",
           example: "Hard water.",
           illustration: "🥃"
@@ -2188,6 +2344,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Light",
           phonetic: "/laɪt/",
+          pos: "adjective",
           meaning: "Nhẹ",
           example: "Light tea.",
           illustration: "🍺"
@@ -2201,6 +2358,7 @@ export const DRINKING_TOPIC = {
         {
           word: "Dark",
           phonetic: "/dɑːrk/",
+          pos: "adjective",
           meaning: "Đậm",
           example: "Dark coffee.",
           illustration: "☕"

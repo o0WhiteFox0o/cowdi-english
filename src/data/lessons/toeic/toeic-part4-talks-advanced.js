@@ -9,16 +9,16 @@ export const TOEIC_PART4_TALKS_LESSON = {
   icon: "📢",
   examTag: "toeic",
   vocabulary: [
-    { word: "Announcement", phonetic: "/əˈnaʊnsmənt/", meaning: "Thông báo", example: "Listen for the boarding announcement.", illustration: "📣" },
-    { word: "Voicemail greeting", phonetic: "/ˈvɔɪsmeɪl ˈɡriːtɪŋ/", meaning: "Lời chào hộp thư thoại", example: "Record a professional voicemail greeting.", illustration: "📞" },
-    { word: "Weather report", phonetic: "/ˈweðər rɪˈpɔːt/", meaning: "Bản tin thời tiết", example: "The weather report predicts rain.", illustration: "🌦️" },
-    { word: "Tour guide", phonetic: "/tʊə ɡaɪd/", meaning: "Hướng dẫn viên", example: "The tour guide will meet us at 9.", illustration: "🗺️" },
-    { word: "Excursion", phonetic: "/ɪkˈskɜːʃən/", meaning: "Chuyến tham quan", example: "An excursion is included in the package.", illustration: "🚌" },
-    { word: "Detour", phonetic: "/ˈdiːtʊə/", meaning: "Đường vòng", example: "There's a detour due to construction.", illustration: "🚧" },
-    { word: "Disregard", phonetic: "/ˌdɪsrɪˈɡɑːd/", meaning: "Bỏ qua", example: "Please disregard the previous email.", illustration: "🚫" },
-    { word: "Stay tuned", phonetic: "/steɪ tjuːnd/", meaning: "Đón xem tiếp", example: "Stay tuned for more updates.", illustration: "📻" },
-    { word: "Headline", phonetic: "/ˈhedlaɪn/", meaning: "Tiêu đề tin", example: "Today's top headline is...", illustration: "📰" },
-    { word: "Notify", phonetic: "/ˈnəʊtɪfaɪ/", meaning: "Báo tin / Thông báo cho ai", example: "We'll notify you of any changes.", illustration: "🔔" }
+    { word: "Announcement", phonetic: "/əˈnaʊnsmənt/", pos: "noun", meaning: "Thông báo", example: "Listen for the boarding announcement.", illustration: "📣" },
+    { word: "Voicemail greeting", phonetic: "/ˈvɔɪsmeɪl ˈɡriːtɪŋ/", pos: "noun", meaning: "Lời chào hộp thư thoại", example: "Record a professional voicemail greeting.", illustration: "📞" },
+    { word: "Weather report", phonetic: "/ˈweðər rɪˈpɔːt/", pos: "noun", meaning: "Bản tin thời tiết", example: "The weather report predicts rain.", illustration: "🌦️" },
+    { word: "Tour guide", phonetic: "/tʊə ɡaɪd/", pos: "noun", meaning: "Hướng dẫn viên", example: "The tour guide will meet us at 9.", illustration: "🗺️" },
+    { word: "Excursion", phonetic: "/ɪkˈskɜːʃən/", pos: "noun", meaning: "Chuyến tham quan", example: "An excursion is included in the package.", illustration: "🚌" },
+    { word: "Detour", phonetic: "/ˈdiːtʊə/", pos: "noun", meaning: "Đường vòng", example: "There's a detour due to construction.", illustration: "🚧" },
+    { word: "Disregard", phonetic: "/ˌdɪsrɪˈɡɑːd/", pos: "verb", meaning: "Bỏ qua", example: "Please disregard the previous email.", illustration: "🚫" },
+    { word: "Stay tuned", phonetic: "/steɪ tjuːnd/", pos: "phrase", meaning: "Đón xem tiếp", example: "Stay tuned for more updates.", illustration: "📻" },
+    { word: "Headline", phonetic: "/ˈhedlaɪn/", pos: "noun", meaning: "Tiêu đề tin", example: "Today's top headline is...", illustration: "📰" },
+    { word: "Notify", phonetic: "/ˈnəʊtɪfaɪ/", pos: "verb", meaning: "Báo tin / Thông báo cho ai", example: "We'll notify you of any changes.", illustration: "🔔" }
   ],
   grammar: [
     {

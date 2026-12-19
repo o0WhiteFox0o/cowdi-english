@@ -12,6 +12,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Revenue",
       phonetic: "/ˈrɛvənjuː/",
+      pos: "noun",
       meaning: "Doanh thu",
       example: "The company's revenue increased by 15%.",
       illustration: "💰"
@@ -19,6 +20,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Budget",
       phonetic: "/ˈbʌdʒɪt/",
+      pos: "noun",
       meaning: "Ngân sách",
       example: "We need to stay within budget.",
       illustration: "📊"
@@ -26,6 +28,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Invoice",
       phonetic: "/ˈɪnvɔɪs/",
+      pos: "noun",
       meaning: "Hoá đơn",
       example: "Please send the invoice by Friday.",
       illustration: "🧾"
@@ -33,6 +36,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Negotiate",
       phonetic: "/nɪˈɡoʊʃieɪt/",
+      pos: "verb",
       meaning: "Đàm phán",
       example: "We need to negotiate the contract terms.",
       illustration: "🤝"
@@ -40,6 +44,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Schedule",
       phonetic: "/ˈʃɛdjuːl/",
+      pos: "noun",
       meaning: "Lịch trình / Sắp xếp",
       example: "Let me check my schedule.",
       illustration: "📅"
@@ -47,6 +52,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Memo",
       phonetic: "/ˈmɛmoʊ/",
+      pos: "noun",
       meaning: "Bản ghi nhớ",
       example: "I sent a memo to all staff.",
       illustration: "📋"
@@ -54,6 +60,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Agenda",
       phonetic: "/əˈdʒɛndə/",
+      pos: "noun",
       meaning: "Chương trình nghị sự",
       example: "What's on the agenda today?",
       illustration: "📝"
@@ -61,6 +68,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Shareholder",
       phonetic: "/ˈʃɛrhoʊldər/",
+      pos: "noun",
       meaning: "Cổ đông",
       example: "The shareholders approved the plan.",
       illustration: "📈"
@@ -68,6 +76,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Quarterly",
       phonetic: "/ˈkwɔːrtərli/",
+      pos: "adjective",
       meaning: "Hàng quý",
       example: "We publish quarterly reports.",
       illustration: "📆"
@@ -75,6 +84,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Merge",
       phonetic: "/mɜːrdʒ/",
+      pos: "verb",
       meaning: "Sáp nhập",
       example: "The two companies will merge next year.",
       illustration: "🔀"
@@ -82,6 +92,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Delegate",
       phonetic: "/ˈdɛlɪɡeɪt/",
+      pos: "verb",
       meaning: "Uỷ thác / Phân công",
       example: "A good leader knows how to delegate tasks.",
       illustration: "👥"
@@ -89,6 +100,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Implement",
       phonetic: "/ˈɪmplɪmɛnt/",
+      pos: "verb",
       meaning: "Triển khai / Thực thi",
       example: "We plan to implement the new system next month.",
       illustration: "⚙️"
@@ -96,6 +108,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Comply",
       phonetic: "/kəmˈplaɪ/",
+      pos: "verb",
       meaning: "Tuân thủ",
       example: "All branches must comply with regulations.",
       illustration: "✅"
@@ -103,6 +116,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Inventory",
       phonetic: "/ˈɪnvəntɔːri/",
+      pos: "noun",
       meaning: "Hàng tồn kho",
       example: "We need to check our inventory levels.",
       illustration: "📦"
@@ -110,6 +124,7 @@ export const TOEIC_BUSINESS_COMM_LESSON = {
     {
       word: "Warranty",
       phonetic: "/ˈwɒrənti/",
+      pos: "noun",
       meaning: "Bảo hành",
       example: "The warranty covers 2 years.",
       illustration: "🛡️"

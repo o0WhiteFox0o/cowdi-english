@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_INVOICING_LESSON = {
   icon: "🧾",
   examTag: "toeic",
   vocabulary: [
-    { word: "Invoice", phonetic: "/ˈɪnvɔɪs/", meaning: "Hóa đơn", example: "Please pay the invoice within 30 days.", illustration: "🧾" },
-    { word: "Due date", phonetic: "/djuː deɪt/", meaning: "Hạn thanh toán", example: "The due date is May 15.", illustration: "📅" },
-    { word: "Overdue", phonetic: "/ˌəʊvəˈdjuː/", meaning: "Quá hạn", example: "The payment is two weeks overdue.", illustration: "⚠️" },
-    { word: "Receipt", phonetic: "/rɪˈsiːt/", meaning: "Biên lai", example: "Keep the receipt for your records.", illustration: "🧾" },
-    { word: "Bill", phonetic: "/bɪl/", meaning: "Hóa đơn (tiêu dùng)", example: "The bill comes monthly.", illustration: "💵" },
-    { word: "Wire transfer", phonetic: "/ˈwaɪər ˈtrænsfɜːr/", meaning: "Chuyển khoản điện tử", example: "Pay by wire transfer.", illustration: "💸" },
-    { word: "Late fee", phonetic: "/leɪt fiː/", meaning: "Phí trễ hạn", example: "A 5% late fee will apply.", illustration: "⏰" },
-    { word: "Itemized", phonetic: "/ˈaɪtəmaɪzd/", meaning: "Liệt kê chi tiết", example: "Send me an itemized bill.", illustration: "📋" },
-    { word: "Net 30", phonetic: "/net ˈθɜːti/", meaning: "Thanh toán trong 30 ngày", example: "Our payment terms are Net 30.", illustration: "📆" },
-    { word: "Outstanding", phonetic: "/aʊtˈstændɪŋ/", meaning: "Chưa thanh toán", example: "There is an outstanding balance.", illustration: "❗" }
+    { word: "Invoice", phonetic: "/ˈɪnvɔɪs/", pos: "noun", meaning: "Hóa đơn", example: "Please pay the invoice within 30 days.", illustration: "🧾" },
+    { word: "Due date", phonetic: "/djuː deɪt/", pos: "noun", meaning: "Hạn thanh toán", example: "The due date is May 15.", illustration: "📅" },
+    { word: "Overdue", phonetic: "/ˌəʊvəˈdjuː/", pos: "adjective", meaning: "Quá hạn", example: "The payment is two weeks overdue.", illustration: "⚠️" },
+    { word: "Receipt", phonetic: "/rɪˈsiːt/", pos: "noun", meaning: "Biên lai", example: "Keep the receipt for your records.", illustration: "🧾" },
+    { word: "Bill", phonetic: "/bɪl/", pos: "noun", meaning: "Hóa đơn (tiêu dùng)", example: "The bill comes monthly.", illustration: "💵" },
+    { word: "Wire transfer", phonetic: "/ˈwaɪər ˈtrænsfɜːr/", pos: "noun", meaning: "Chuyển khoản điện tử", example: "Pay by wire transfer.", illustration: "💸" },
+    { word: "Late fee", phonetic: "/leɪt fiː/", pos: "noun", meaning: "Phí trễ hạn", example: "A 5% late fee will apply.", illustration: "⏰" },
+    { word: "Itemized", phonetic: "/ˈaɪtəmaɪzd/", pos: "adjective", meaning: "Liệt kê chi tiết", example: "Send me an itemized bill.", illustration: "📋" },
+    { word: "Net 30", phonetic: "/net ˈθɜːti/", pos: "phrase", meaning: "Thanh toán trong 30 ngày", example: "Our payment terms are Net 30.", illustration: "📆" },
+    { word: "Outstanding", phonetic: "/aʊtˈstændɪŋ/", pos: "adjective", meaning: "Chưa thanh toán", example: "There is an outstanding balance.", illustration: "❗" }
   ],
   grammar: [
     {

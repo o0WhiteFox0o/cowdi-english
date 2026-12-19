@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_TRAVEL_LESSON = {
   icon: "✈️",
   examTag: "toeic",
   vocabulary: [
-    { word: "Itinerary", phonetic: "/aɪˈtɪnərəri/", meaning: "Lịch trình", example: "I'll send you the itinerary tomorrow.", illustration: "🗺️" },
-    { word: "Boarding pass", phonetic: "/ˈbɔːdɪŋ pɑːs/", meaning: "Thẻ lên máy bay", example: "Please show your boarding pass at the gate.", illustration: "🎫" },
-    { word: "Check-in", phonetic: "/ˈtʃekɪn/", meaning: "Làm thủ tục", example: "Check-in opens two hours before departure.", illustration: "🛄" },
-    { word: "Departure", phonetic: "/dɪˈpɑːtʃər/", meaning: "Khởi hành", example: "Departure time is 9:30 AM.", illustration: "🛫" },
-    { word: "Arrival", phonetic: "/əˈraɪvəl/", meaning: "Đến nơi", example: "Arrival is delayed by 30 minutes.", illustration: "🛬" },
-    { word: "Reservation", phonetic: "/ˌrezəˈveɪʃən/", meaning: "Đặt chỗ", example: "I'd like to make a hotel reservation.", illustration: "🏨" },
-    { word: "Layover", phonetic: "/ˈleɪəʊvər/", meaning: "Quá cảnh", example: "We have a 3-hour layover in Tokyo.", illustration: "⏳" },
-    { word: "Allowance", phonetic: "/əˈlaʊəns/", meaning: "Định mức (hành lý/ngân sách)", example: "The luggage allowance is 23 kg.", illustration: "🧳" },
-    { word: "Reimburse", phonetic: "/ˌriːɪmˈbɜːs/", meaning: "Hoàn trả chi phí", example: "The company will reimburse travel expenses.", illustration: "💵" },
-    { word: "Per diem", phonetic: "/pər ˈdiːəm/", meaning: "Phụ cấp công tác/ngày", example: "We get a $50 per diem for meals.", illustration: "📅" }
+    { word: "Itinerary", phonetic: "/aɪˈtɪnərəri/", pos: "noun", meaning: "Lịch trình", example: "I'll send you the itinerary tomorrow.", illustration: "🗺️" },
+    { word: "Boarding pass", phonetic: "/ˈbɔːdɪŋ pɑːs/", pos: "noun", meaning: "Thẻ lên máy bay", example: "Please show your boarding pass at the gate.", illustration: "🎫" },
+    { word: "Check-in", phonetic: "/ˈtʃekɪn/", pos: "noun", meaning: "Làm thủ tục", example: "Check-in opens two hours before departure.", illustration: "🛄" },
+    { word: "Departure", phonetic: "/dɪˈpɑːtʃər/", pos: "noun", meaning: "Khởi hành", example: "Departure time is 9:30 AM.", illustration: "🛫" },
+    { word: "Arrival", phonetic: "/əˈraɪvəl/", pos: "noun", meaning: "Đến nơi", example: "Arrival is delayed by 30 minutes.", illustration: "🛬" },
+    { word: "Reservation", phonetic: "/ˌrezəˈveɪʃən/", pos: "noun", meaning: "Đặt chỗ", example: "I'd like to make a hotel reservation.", illustration: "🏨" },
+    { word: "Layover", phonetic: "/ˈleɪəʊvər/", pos: "noun", meaning: "Quá cảnh", example: "We have a 3-hour layover in Tokyo.", illustration: "⏳" },
+    { word: "Allowance", phonetic: "/əˈlaʊəns/", pos: "noun", meaning: "Định mức (hành lý/ngân sách)", example: "The luggage allowance is 23 kg.", illustration: "🧳" },
+    { word: "Reimburse", phonetic: "/ˌriːɪmˈbɜːs/", pos: "verb", meaning: "Hoàn trả chi phí", example: "The company will reimburse travel expenses.", illustration: "💵" },
+    { word: "Per diem", phonetic: "/pər ˈdiːəm/", pos: "noun", meaning: "Phụ cấp công tác/ngày", example: "We get a $50 per diem for meals.", illustration: "📅" }
   ],
   grammar: [
     {

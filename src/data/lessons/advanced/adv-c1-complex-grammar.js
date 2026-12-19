@@ -9,18 +9,18 @@ export const ADV_C1_COMPLEX_GRAMMAR_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Cleft sentence", phonetic: "/kleft/", meaning: "Câu chẻ nhấn mạnh", example: "It was John who solved the problem.", illustration: "✂️" },
-    { word: "Inversion", phonetic: "/ɪnˈvɜːʃən/", meaning: "Đảo ngữ", example: "Never have I seen such talent.", illustration: "🔄" },
-    { word: "Subjunctive", phonetic: "/səbˈdʒʌŋktɪv/", meaning: "Thức giả định", example: "I suggest that he be informed.", illustration: "💭" },
-    { word: "Mixed conditional", phonetic: "/mɪkst/", meaning: "Câu điều kiện hỗn hợp", example: "If I had studied harder, I would be a doctor now.", illustration: "🔀" },
-    { word: "Participle clause", phonetic: "/ˈpɑːtɪsɪpl/", meaning: "Mệnh đề phân từ", example: "Having finished the report, she left.", illustration: "📎" },
-    { word: "Gerund phrase", phonetic: "/ˈdʒerənd/", meaning: "Cụm danh động từ", example: "Winning the race required dedication.", illustration: "🏆" },
-    { word: "Reduced clause", phonetic: "/rɪˈdjuːst/", meaning: "Mệnh đề rút gọn", example: "The book published last year sold out.", illustration: "✂️" },
-    { word: "Nominalization", phonetic: "/ˌnɒmɪnəlaɪˈzeɪʃən/", meaning: "Danh từ hóa", example: "The investigation revealed the cause.", illustration: "📝" },
-    { word: "Ellipsis", phonetic: "/ɪˈlɪpsɪs/", meaning: "Lược bỏ", example: "She can sing and (she can) dance.", illustration: "✏️" },
-    { word: "Cohesion", phonetic: "/kəʊˈhiːʒən/", meaning: "Sự liên kết", example: "Use referencing for cohesion.", illustration: "🔗" },
-    { word: "Apposition", phonetic: "/ˌæpəˈzɪʃən/", meaning: "Đồng cách", example: "Einstein, a renowned physicist, said...", illustration: "🪪" },
-    { word: "Hedging", phonetic: "/ˈhedʒɪŋ/", meaning: "Phỏng định", example: "Hedging softens claims.", illustration: "🛡️" }
+    { word: "Cleft sentence", phonetic: "/kleft/", pos: "noun", meaning: "Câu chẻ nhấn mạnh", example: "It was John who solved the problem.", illustration: "✂️" },
+    { word: "Inversion", phonetic: "/ɪnˈvɜːʃən/", pos: "noun", meaning: "Đảo ngữ", example: "Never have I seen such talent.", illustration: "🔄" },
+    { word: "Subjunctive", phonetic: "/səbˈdʒʌŋktɪv/", pos: "noun", meaning: "Thức giả định", example: "I suggest that he be informed.", illustration: "💭" },
+    { word: "Mixed conditional", phonetic: "/mɪkst/", pos: "noun", meaning: "Câu điều kiện hỗn hợp", example: "If I had studied harder, I would be a doctor now.", illustration: "🔀" },
+    { word: "Participle clause", phonetic: "/ˈpɑːtɪsɪpl/", pos: "noun", meaning: "Mệnh đề phân từ", example: "Having finished the report, she left.", illustration: "📎" },
+    { word: "Gerund phrase", phonetic: "/ˈdʒerənd/", pos: "noun", meaning: "Cụm danh động từ", example: "Winning the race required dedication.", illustration: "🏆" },
+    { word: "Reduced clause", phonetic: "/rɪˈdjuːst/", pos: "noun", meaning: "Mệnh đề rút gọn", example: "The book published last year sold out.", illustration: "✂️" },
+    { word: "Nominalization", phonetic: "/ˌnɒmɪnəlaɪˈzeɪʃən/", pos: "noun", meaning: "Danh từ hóa", example: "The investigation revealed the cause.", illustration: "📝" },
+    { word: "Ellipsis", phonetic: "/ɪˈlɪpsɪs/", pos: "noun", meaning: "Lược bỏ", example: "She can sing and (she can) dance.", illustration: "✏️" },
+    { word: "Cohesion", phonetic: "/kəʊˈhiːʒən/", pos: "noun", meaning: "Sự liên kết", example: "Use referencing for cohesion.", illustration: "🔗" },
+    { word: "Apposition", phonetic: "/ˌæpəˈzɪʃən/", pos: "noun", meaning: "Đồng cách", example: "Einstein, a renowned physicist, said...", illustration: "🪪" },
+    { word: "Hedging", phonetic: "/ˈhedʒɪŋ/", pos: "noun", meaning: "Phỏng định", example: "Hedging softens claims.", illustration: "🛡️" }
   ],
   grammar: [
     {

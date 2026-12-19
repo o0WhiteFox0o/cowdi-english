@@ -18,6 +18,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Kitchen",
           phonetic: "/ˈkɪtʃɪn/",
+          pos: "noun",
           meaning: "Nhà bếp",
           example: "She is cooking in the kitchen.",
           illustration: "🍳",
@@ -33,6 +34,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bedroom",
           phonetic: "/ˈbɛdruːm/",
+          pos: "noun",
           meaning: "Phòng ngủ",
           example: "The bedroom has a big window.",
           illustration: "🛏️",
@@ -48,6 +50,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bathroom",
           phonetic: "/ˈbæθruːm/",
+          pos: "noun",
           meaning: "Phòng tắm",
           example: "The bathroom is upstairs.",
           illustration: "🚿",
@@ -63,6 +66,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Living room",
           phonetic: "/ˈlɪvɪŋ ruːm/",
+          pos: "noun",
           meaning: "Phòng khách",
           example: "We watch TV in the living room.",
           illustration: "🛋️",
@@ -77,6 +81,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Dining room",
           phonetic: "/ˈdaɪnɪŋ ruːm/",
+          pos: "noun",
           meaning: "Phòng ăn",
           example: "Dinner is served in the dining room.",
           illustration: "🍽️",
@@ -91,6 +96,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Garage",
           phonetic: "/ɡəˈrɑːʒ/",
+          pos: "noun",
           meaning: "Nhà để xe",
           example: "Park the car in the garage.",
           illustration: "🚗",
@@ -105,6 +111,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Basement",
           phonetic: "/ˈbeɪsmənt/",
+          pos: "noun",
           meaning: "Tầng hầm",
           example: "We store old things in the basement.",
           illustration: "🏚️",
@@ -119,6 +126,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Attic",
           phonetic: "/ˈætɪk/",
+          pos: "noun",
           meaning: "Gác mái",
           example: "The attic is full of old boxes.",
           illustration: "📦",
@@ -133,6 +141,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Balcony",
           phonetic: "/ˈbælkəni/",
+          pos: "noun",
           meaning: "Ban công",
           example: "She grows flowers on the balcony.",
           illustration: "🌺",
@@ -147,6 +156,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Garden",
           phonetic: "/ˈɡɑːrdən/",
+          pos: "noun",
           meaning: "Vườn",
           example: "The garden has beautiful roses.",
           illustration: "🌹",
@@ -161,6 +171,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Hallway",
           phonetic: "/ˈhɔːlweɪ/",
+          pos: "noun",
           meaning: "Hành lang",
           example: "The hallway leads to the bedrooms.",
           illustration: "🚶",
@@ -175,6 +186,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Laundry room",
           phonetic: "/ˈlɔːndri ruːm/",
+          pos: "noun",
           meaning: "Phòng giặt",
           example: "The washing machine is in the laundry room.",
           illustration: "🧺",
@@ -189,6 +201,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Staircase",
           phonetic: "/ˈstɛrkeɪs/",
+          pos: "noun",
           meaning: "Cầu thang",
           example: "Be careful on the staircase.",
           illustration: "🪜",
@@ -203,6 +216,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Roof",
           phonetic: "/ruːf/",
+          pos: "noun",
           meaning: "Mái nhà",
           example: "The cat is sitting on the roof.",
           illustration: "🏠",
@@ -217,6 +231,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Yard",
           phonetic: "/jɑːrd/",
+          pos: "noun",
           meaning: "Sân",
           example: "The children play in the yard.",
           illustration: "🏡",
@@ -239,6 +254,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Table",
           phonetic: "/ˈteɪbəl/",
+          pos: "noun",
           meaning: "Bàn",
           example: "Put the book on the table.",
           illustration: "🪑",
@@ -254,6 +270,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Chair",
           phonetic: "/tʃɛr/",
+          pos: "noun",
           meaning: "Ghế",
           example: "Please sit on the chair.",
           illustration: "🪑",
@@ -268,6 +285,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Sofa",
           phonetic: "/ˈsoʊfə/",
+          pos: "noun",
           meaning: "Ghế sofa",
           example: "He is sleeping on the sofa.",
           illustration: "🛋️",
@@ -283,6 +301,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bed",
           phonetic: "/bɛd/",
+          pos: "noun",
           meaning: "Giường",
           example: "The bed is very comfortable.",
           illustration: "🛏️",
@@ -297,6 +316,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Wardrobe",
           phonetic: "/ˈwɔːrdroʊb/",
+          pos: "noun",
           meaning: "Tủ quần áo",
           example: "Hang your clothes in the wardrobe.",
           illustration: "🚪",
@@ -313,6 +333,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Desk",
           phonetic: "/dɛsk/",
+          pos: "noun",
           meaning: "Bàn làm việc",
           example: "I study at my desk every evening.",
           illustration: "🖥️",
@@ -328,6 +349,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Shelf",
           phonetic: "/ʃɛlf/",
+          pos: "noun",
           meaning: "Kệ",
           example: "The books are on the shelf.",
           illustration: "📚",
@@ -343,6 +365,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Drawer",
           phonetic: "/drɔːr/",
+          pos: "noun",
           meaning: "Ngăn kéo",
           example: "The keys are in the drawer.",
           illustration: "🗄️",
@@ -357,6 +380,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Mirror",
           phonetic: "/ˈmɪrər/",
+          pos: "noun",
           meaning: "Gương",
           example: "She looked at herself in the mirror.",
           illustration: "🪞",
@@ -371,6 +395,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Curtain",
           phonetic: "/ˈkɜːrtən/",
+          pos: "noun",
           meaning: "Rèm cửa",
           example: "Close the curtains at night.",
           illustration: "🪟",
@@ -385,6 +410,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Carpet",
           phonetic: "/ˈkɑːrpɪt/",
+          pos: "noun",
           meaning: "Thảm",
           example: "The carpet is soft and warm.",
           illustration: "🟫",
@@ -399,6 +425,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Lamp",
           phonetic: "/læmp/",
+          pos: "noun",
           meaning: "Đèn",
           example: "Turn on the lamp, please.",
           illustration: "💡",
@@ -413,6 +440,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Pillow",
           phonetic: "/ˈpɪloʊ/",
+          pos: "noun",
           meaning: "Gối",
           example: "I need a soft pillow to sleep.",
           illustration: "🛏️",
@@ -428,6 +456,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Blanket",
           phonetic: "/ˈblæŋkɪt/",
+          pos: "noun",
           meaning: "Chăn",
           example: "Cover yourself with a blanket.",
           illustration: "🛌",
@@ -443,6 +472,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Clock",
           phonetic: "/klɒk/",
+          pos: "noun",
           meaning: "Đồng hồ treo tường",
           example: "The clock on the wall says 3 PM.",
           illustration: "🕐",
@@ -465,6 +495,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Refrigerator",
           phonetic: "/rɪˈfrɪdʒəreɪtər/",
+          pos: "noun",
           meaning: "Tủ lạnh",
           example: "Put the milk in the refrigerator.",
           illustration: "🧊",
@@ -480,6 +511,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Oven",
           phonetic: "/ˈʌvən/",
+          pos: "noun",
           meaning: "Lò nướng",
           example: "Bake the cake in the oven.",
           illustration: "🔥",
@@ -495,6 +527,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Microwave",
           phonetic: "/ˈmaɪkroʊweɪv/",
+          pos: "noun",
           meaning: "Lò vi sóng",
           example: "Heat the food in the microwave.",
           illustration: "📡",
@@ -509,6 +542,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Washing machine",
           phonetic: "/ˈwɒʃɪŋ məˌʃiːn/",
+          pos: "noun",
           meaning: "Máy giặt",
           example: "Put the dirty clothes in the washing machine.",
           illustration: "🧺",
@@ -523,6 +557,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Air conditioner",
           phonetic: "/ɛr kənˈdɪʃənər/",
+          pos: "noun",
           meaning: "Máy lạnh",
           example: "Turn on the air conditioner, it is hot.",
           illustration: "❄️",
@@ -538,6 +573,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Fan",
           phonetic: "/fæn/",
+          pos: "noun",
           meaning: "Quạt",
           example: "The fan keeps the room cool.",
           illustration: "🌀",
@@ -552,6 +588,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Television",
           phonetic: "/ˈtɛlɪvɪʒən/",
+          pos: "noun",
           meaning: "Tivi",
           example: "We watch the news on television.",
           illustration: "📺",
@@ -567,6 +604,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Vacuum cleaner",
           phonetic: "/ˈvækjuːm ˈkliːnər/",
+          pos: "noun",
           meaning: "Máy hút bụi",
           example: "Use the vacuum cleaner on the carpet.",
           illustration: "🧹",
@@ -581,6 +619,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Iron",
           phonetic: "/ˈaɪərn/",
+          pos: "noun",
           meaning: "Bàn ủi",
           example: "Iron your shirt before going out.",
           illustration: "👔",
@@ -596,6 +635,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Kettle",
           phonetic: "/ˈkɛtəl/",
+          pos: "noun",
           meaning: "Ấm đun nước",
           example: "Boil water in the kettle.",
           illustration: "🫖",
@@ -610,6 +650,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Toaster",
           phonetic: "/ˈtoʊstər/",
+          pos: "noun",
           meaning: "Máy nướng bánh mì",
           example: "Toast the bread in the toaster.",
           illustration: "🍞",
@@ -624,6 +665,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Blender",
           phonetic: "/ˈblɛndər/",
+          pos: "noun",
           meaning: "Máy xay sinh tố",
           example: "Make a smoothie with the blender.",
           illustration: "🥤",
@@ -646,6 +688,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Sweep",
           phonetic: "/swiːp/",
+          pos: "verb",
           meaning: "Quét nhà",
           example: "Sweep the floor every morning.",
           illustration: "🧹",
@@ -661,6 +704,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Mop",
           phonetic: "/mɒp/",
+          pos: "verb",
           meaning: "Lau nhà",
           example: "Mop the kitchen floor after cooking.",
           illustration: "🪣",
@@ -675,6 +719,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Wash",
           phonetic: "/wɒʃ/",
+          pos: "verb",
           meaning: "Rửa / Giặt",
           example: "Wash the dishes after dinner.",
           illustration: "🧽",
@@ -690,6 +735,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Cook",
           phonetic: "/kʊk/",
+          pos: "verb",
           meaning: "Nấu ăn",
           example: "I cook dinner every evening.",
           illustration: "👩‍🍳",
@@ -705,6 +751,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Clean",
           phonetic: "/kliːn/",
+          pos: "verb",
           meaning: "Dọn dẹp",
           example: "Clean your room before guests arrive.",
           illustration: "🧼",
@@ -720,6 +767,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Dust",
           phonetic: "/dʌst/",
+          pos: "verb",
           meaning: "Lau bụi",
           example: "Dust the shelves every week.",
           illustration: "🪶",
@@ -734,6 +782,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Fold",
           phonetic: "/foʊld/",
+          pos: "verb",
           meaning: "Gấp (quần áo)",
           example: "Fold the laundry and put it away.",
           illustration: "👕",
@@ -748,6 +797,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Tidy",
           phonetic: "/ˈtaɪdi/",
+          pos: "verb",
           meaning: "Dọn gọn gàng",
           example: "Tidy up your toys before bed.",
           illustration: "🧸",
@@ -762,6 +812,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Fix",
           phonetic: "/fɪks/",
+          pos: "verb",
           meaning: "Sửa chữa",
           example: "Dad will fix the broken door.",
           illustration: "🔧",
@@ -776,6 +827,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Water",
           phonetic: "/ˈwɔːtər/",
+          pos: "verb",
           meaning: "Tưới (cây)",
           example: "Water the plants in the garden.",
           illustration: "🌱",
@@ -800,6 +852,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Apartment",
           phonetic: "/əˈpɑːrtmənt/",
+          pos: "noun",
           meaning: "Căn hộ",
           example: "A small apartment.",
           illustration: "🏢"
@@ -813,6 +866,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Villa",
           phonetic: "/ˈvɪlə/",
+          pos: "noun",
           meaning: "Biệt thự",
           example: "A luxury villa.",
           illustration: "🏡"
@@ -826,6 +880,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Cottage",
           phonetic: "/ˈkɒtɪdʒ/",
+          pos: "noun",
           meaning: "Nhà nhỏ ở quê",
           example: "A country cottage.",
           illustration: "🏡"
@@ -839,6 +894,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Mansion",
           phonetic: "/ˈmænʃən/",
+          pos: "noun",
           meaning: "Dinh thự",
           example: "A huge mansion.",
           illustration: "🏰"
@@ -852,6 +908,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bungalow",
           phonetic: "/ˈbʌŋɡəloʊ/",
+          pos: "noun",
           meaning: "Nhà 1 tầng",
           example: "A beach bungalow.",
           illustration: "🏠"
@@ -865,6 +922,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Studio",
           phonetic: "/ˈstjuːdioʊ/",
+          pos: "noun",
           meaning: "Căn hộ studio",
           example: "A studio apartment.",
           illustration: "🎨"
@@ -878,6 +936,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Penthouse",
           phonetic: "/ˈpɛnthaʊs/",
+          pos: "noun",
           meaning: "Căn penthouse",
           example: "A luxurious penthouse.",
           illustration: "🏙️"
@@ -891,6 +950,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Dormitory",
           phonetic: "/ˈdɔːrmɪtɔːri/",
+          pos: "noun",
           meaning: "Ký túc xá",
           example: "Student dormitory.",
           illustration: "🛏️"
@@ -904,6 +964,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Ceiling",
           phonetic: "/ˈsiːlɪŋ/",
+          pos: "noun",
           meaning: "Trần nhà",
           example: "A high ceiling.",
           illustration: "⬆️"
@@ -917,6 +978,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Floor",
           phonetic: "/flɔːr/",
+          pos: "noun",
           meaning: "Sàn / tầng",
           example: "Wooden floor.",
           illustration: "⬇️"
@@ -930,6 +992,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Wall",
           phonetic: "/wɔːl/",
+          pos: "noun",
           meaning: "Tường",
           example: "Paint the wall.",
           illustration: "🧱"
@@ -943,6 +1006,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Door",
           phonetic: "/dɔːr/",
+          pos: "noun",
           meaning: "Cửa",
           example: "Close the door.",
           illustration: "🚪"
@@ -956,6 +1020,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Window",
           phonetic: "/ˈwɪndoʊ/",
+          pos: "noun",
           meaning: "Cửa sổ",
           example: "Open the window.",
           illustration: "🪟"
@@ -969,6 +1034,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Stairs",
           phonetic: "/stɛrz/",
+          pos: "noun",
           meaning: "Cầu thang",
           example: "Climb the stairs.",
           illustration: "🪜"
@@ -982,6 +1048,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Elevator",
           phonetic: "/ˈɛlɪveɪtər/",
+          pos: "noun",
           meaning: "Thang máy",
           example: "Take the elevator.",
           illustration: "🛗"
@@ -995,6 +1062,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Study",
           phonetic: "/ˈstʌdi/",
+          pos: "noun",
           meaning: "Phòng làm việc",
           example: "A quiet study.",
           illustration: "📚"
@@ -1008,6 +1076,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Toilet",
           phonetic: "/ˈtɔɪlət/",
+          pos: "noun",
           meaning: "Nhà vệ sinh",
           example: "Use the toilet.",
           illustration: "🚽"
@@ -1021,6 +1090,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Mattress",
           phonetic: "/ˈmætrɪs/",
+          pos: "noun",
           meaning: "Đệm",
           example: "A firm mattress.",
           illustration: "🛏️"
@@ -1034,6 +1104,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Sheet",
           phonetic: "/ʃiːt/",
+          pos: "noun",
           meaning: "Ga giường",
           example: "Clean sheets.",
           illustration: "🛏️"
@@ -1047,6 +1118,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Rug",
           phonetic: "/rʌɡ/",
+          pos: "noun",
           meaning: "Tấm thảm nhỏ",
           example: "A Persian rug.",
           illustration: "🧶"
@@ -1060,6 +1132,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Couch",
           phonetic: "/kaʊtʃ/",
+          pos: "noun",
           meaning: "Ghế dài",
           example: "A cozy couch.",
           illustration: "🛋️"
@@ -1073,6 +1146,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Armchair",
           phonetic: "/ˈɑːrmtʃɛr/",
+          pos: "noun",
           meaning: "Ghế bành",
           example: "A leather armchair.",
           illustration: "🪑"
@@ -1086,6 +1160,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bookshelf",
           phonetic: "/ˈbʊkʃɛlf/",
+          pos: "noun",
           meaning: "Kệ sách",
           example: "A full bookshelf.",
           illustration: "📚"
@@ -1099,6 +1174,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Closet",
           phonetic: "/ˈklɒzɪt/",
+          pos: "noun",
           meaning: "Tủ đồ",
           example: "A walk-in closet.",
           illustration: "🧥"
@@ -1112,6 +1188,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Cabinet",
           phonetic: "/ˈkæbɪnət/",
+          pos: "noun",
           meaning: "Tủ kệ",
           example: "Kitchen cabinet.",
           illustration: "🗄️"
@@ -1125,6 +1202,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Light",
           phonetic: "/laɪt/",
+          pos: "noun",
           meaning: "Đèn / ánh sáng",
           example: "Turn off the light.",
           illustration: "💡"
@@ -1138,6 +1216,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Heater",
           phonetic: "/ˈhiːtər/",
+          pos: "noun",
           meaning: "Máy sưởi",
           example: "A room heater.",
           illustration: "🔥"
@@ -1151,6 +1230,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Fridge",
           phonetic: "/frɪdʒ/",
+          pos: "noun",
           meaning: "Tủ lạnh (ngắn gọn)",
           example: "Open the fridge.",
           illustration: "🧊"
@@ -1164,6 +1244,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Freezer",
           phonetic: "/ˈfriːzər/",
+          pos: "noun",
           meaning: "Ngăn đông",
           example: "Ice in the freezer.",
           illustration: "🧊"
@@ -1177,6 +1258,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Stove",
           phonetic: "/stoʊv/",
+          pos: "noun",
           meaning: "Bếp lò",
           example: "Cook on the stove.",
           illustration: "🔥"
@@ -1190,6 +1272,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Sink",
           phonetic: "/sɪŋk/",
+          pos: "noun",
           meaning: "Bồn rửa",
           example: "Wash in the sink.",
           illustration: "🚰"
@@ -1203,6 +1286,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Faucet",
           phonetic: "/ˈfɔːsɪt/",
+          pos: "noun",
           meaning: "Vòi nước",
           example: "Turn off the faucet.",
           illustration: "🚰"
@@ -1216,6 +1300,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Tap",
           phonetic: "/tæp/",
+          pos: "noun",
           meaning: "Vòi nước",
           example: "Tap water.",
           illustration: "🚰"
@@ -1229,6 +1314,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Shower",
           phonetic: "/ˈʃaʊər/",
+          pos: "noun",
           meaning: "Vòi sen",
           example: "Take a shower.",
           illustration: "🚿"
@@ -1242,6 +1328,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bathtub",
           phonetic: "/ˈbæθtʌb/",
+          pos: "noun",
           meaning: "Bồn tắm",
           example: "A big bathtub.",
           illustration: "🛁"
@@ -1255,6 +1342,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Toilet paper",
           phonetic: "/ˈtɔɪlət ˈpeɪpər/",
+          pos: "noun",
           meaning: "Giấy vệ sinh",
           example: "Buy toilet paper.",
           illustration: "🧻"
@@ -1268,6 +1356,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Towel",
           phonetic: "/ˈtaʊəl/",
+          pos: "noun",
           meaning: "Khăn tắm",
           example: "A clean towel.",
           illustration: "🧺"
@@ -1281,6 +1370,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Soap",
           phonetic: "/soʊp/",
+          pos: "noun",
           meaning: "Xà phòng",
           example: "Wash with soap.",
           illustration: "🧼"
@@ -1294,6 +1384,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Shampoo",
           phonetic: "/ʃæmˈpuː/",
+          pos: "noun",
           meaning: "Dầu gội",
           example: "A bottle of shampoo.",
           illustration: "🧴"
@@ -1307,6 +1398,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Toothbrush",
           phonetic: "/ˈtuːθbrʌʃ/",
+          pos: "noun",
           meaning: "Bàn chải",
           example: "Use a new toothbrush.",
           illustration: "🪥"
@@ -1320,6 +1412,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Toothpaste",
           phonetic: "/ˈtuːθpeɪst/",
+          pos: "noun",
           meaning: "Kem đánh răng",
           example: "Whitening toothpaste.",
           illustration: "🦷"
@@ -1333,6 +1426,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Broom",
           phonetic: "/bruːm/",
+          pos: "noun",
           meaning: "Cây chổi",
           example: "Sweep with a broom.",
           illustration: "🧹"
@@ -1346,6 +1440,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Vacuum",
           phonetic: "/ˈvækjuːəm/",
+          pos: "noun",
           meaning: "Máy hút bụi",
           example: "Vacuum the carpet.",
           illustration: "🧹"
@@ -1359,6 +1454,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bucket",
           phonetic: "/ˈbʌkɪt/",
+          pos: "noun",
           meaning: "Thùng xô",
           example: "A bucket of water.",
           illustration: "🪣"
@@ -1372,6 +1468,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Dustbin",
           phonetic: "/ˈdʌstbɪn/",
+          pos: "noun",
           meaning: "Thùng rác",
           example: "Empty the dustbin.",
           illustration: "🗑️"
@@ -1385,6 +1482,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Picture",
           phonetic: "/ˈpɪktʃər/",
+          pos: "noun",
           meaning: "Bức tranh",
           example: "Hang a picture.",
           illustration: "🖼️"
@@ -1398,6 +1496,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Vase",
           phonetic: "/veɪs/",
+          pos: "noun",
           meaning: "Bình hoa",
           example: "A glass vase.",
           illustration: "🏺"
@@ -1411,6 +1510,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Plant",
           phonetic: "/plɑːnt/",
+          pos: "noun",
           meaning: "Cây",
           example: "A house plant.",
           illustration: "🪴"
@@ -1424,6 +1524,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Flowerpot",
           phonetic: "/ˈflaʊərpɒt/",
+          pos: "noun",
           meaning: "Chậu hoa",
           example: "A clay flowerpot.",
           illustration: "🪴"
@@ -1437,6 +1538,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Key",
           phonetic: "/kiː/",
+          pos: "noun",
           meaning: "Chìa khóa",
           example: "House keys.",
           illustration: "🔑"
@@ -1450,6 +1552,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Lock",
           phonetic: "/lɒk/",
+          pos: "verb",
           meaning: "Khóa",
           example: "Lock the door.",
           illustration: "🔒"
@@ -1463,6 +1566,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Doorbell",
           phonetic: "/ˈdɔːrbɛl/",
+          pos: "noun",
           meaning: "Chuông cửa",
           example: "Ring the doorbell.",
           illustration: "🔔"
@@ -1476,6 +1580,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Mailbox",
           phonetic: "/ˈmeɪlbɒks/",
+          pos: "noun",
           meaning: "Hộp thư",
           example: "Check the mailbox.",
           illustration: "📬"
@@ -1489,6 +1594,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Fence",
           phonetic: "/fɛns/",
+          pos: "noun",
           meaning: "Hàng rào",
           example: "A wooden fence.",
           illustration: "🏡"
@@ -1502,6 +1608,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Gate",
           phonetic: "/ɡeɪt/",
+          pos: "noun",
           meaning: "Cổng",
           example: "Open the gate.",
           illustration: "🚪"
@@ -1515,6 +1622,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Driveway",
           phonetic: "/ˈdraɪvweɪ/",
+          pos: "noun",
           meaning: "Lối xe vào",
           example: "Park in the driveway.",
           illustration: "🚗"
@@ -1528,6 +1636,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Backyard",
           phonetic: "/ˈbækjɑːrd/",
+          pos: "noun",
           meaning: "Sân sau",
           example: "BBQ in the backyard.",
           illustration: "🌳"
@@ -1541,6 +1650,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Porch",
           phonetic: "/pɔːrtʃ/",
+          pos: "noun",
           meaning: "Hiên nhà",
           example: "Sit on the porch.",
           illustration: "🪑"
@@ -1554,6 +1664,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Chimney",
           phonetic: "/ˈtʃɪmni/",
+          pos: "noun",
           meaning: "Ống khói",
           example: "Smoke from the chimney.",
           illustration: "🏠"
@@ -1567,6 +1678,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Fireplace",
           phonetic: "/ˈfaɪrpleɪs/",
+          pos: "noun",
           meaning: "Lò sưởi",
           example: "Sit by the fireplace.",
           illustration: "🔥"
@@ -1580,6 +1692,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Furnace",
           phonetic: "/ˈfɜːrnɪs/",
+          pos: "noun",
           meaning: "Lò sưởi trung tâm",
           example: "An old furnace.",
           illustration: "🔥"
@@ -1593,6 +1706,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Rent",
           phonetic: "/rɛnt/",
+          pos: "noun",
           meaning: "Thuê / tiền thuê",
           example: "Pay the rent.",
           illustration: "💵"
@@ -1606,6 +1720,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Mortgage",
           phonetic: "/ˈmɔːrɡɪdʒ/",
+          pos: "noun",
           meaning: "Khoản vay mua nhà",
           example: "A 30-year mortgage.",
           illustration: "🏦"
@@ -1619,6 +1734,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Landlord",
           phonetic: "/ˈlændlɔːrd/",
+          pos: "noun",
           meaning: "Chủ nhà cho thuê",
           example: "Call the landlord.",
           illustration: "👔"
@@ -1632,6 +1748,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Tenant",
           phonetic: "/ˈtɛnənt/",
+          pos: "noun",
           meaning: "Người thuê",
           example: "A good tenant.",
           illustration: "🧑"
@@ -1645,6 +1762,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Neighbor",
           phonetic: "/ˈneɪbər/",
+          pos: "noun",
           meaning: "Hàng xóm",
           example: "Friendly neighbor.",
           illustration: "👋"
@@ -1658,6 +1776,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Housekeeper",
           phonetic: "/ˈhaʊskiːpər/",
+          pos: "noun",
           meaning: "Người giúp việc",
           example: "Hire a housekeeper.",
           illustration: "🧹"
@@ -1671,6 +1790,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Cozy",
           phonetic: "/ˈkoʊzi/",
+          pos: "adjective",
           meaning: "Ấm cúng",
           example: "A cozy room.",
           illustration: "🏠"
@@ -1684,6 +1804,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Spacious",
           phonetic: "/ˈspeɪʃəs/",
+          pos: "adjective",
           meaning: "Rộng rãi",
           example: "A spacious home.",
           illustration: "🏠"
@@ -1697,6 +1818,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Modern",
           phonetic: "/ˈmɒdərn/",
+          pos: "adjective",
           meaning: "Hiện đại",
           example: "A modern house.",
           illustration: "🏢"
@@ -1710,6 +1832,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Antique",
           phonetic: "/ænˈtiːk/",
+          pos: "adjective",
           meaning: "Cổ điển",
           example: "Antique furniture.",
           illustration: "🕰️"
@@ -1723,6 +1846,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Porch light",
           phonetic: "/pɔːrtʃ laɪt/",
+          pos: "noun",
           meaning: "Đèn hiên",
           example: "Turn on the porch light.",
           illustration: "💡"
@@ -1736,6 +1860,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Doormat",
           phonetic: "/ˈdɔːrmæt/",
+          pos: "noun",
           meaning: "Thảm chùi chân",
           example: "A welcome doormat.",
           illustration: "🏠"
@@ -1749,6 +1874,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Peephole",
           phonetic: "/ˈpiːphoʊl/",
+          pos: "noun",
           meaning: "Lỗ nhòm cửa",
           example: "Look through the peephole.",
           illustration: "👁️"
@@ -1762,6 +1888,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Hinge",
           phonetic: "/hɪndʒ/",
+          pos: "noun",
           meaning: "Bản lề",
           example: "Door hinge.",
           illustration: "🚪"
@@ -1775,6 +1902,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Knob",
           phonetic: "/nɒb/",
+          pos: "noun",
           meaning: "Nắm cửa",
           example: "Door knob.",
           illustration: "🚪"
@@ -1788,6 +1916,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bookcase",
           phonetic: "/ˈbʊkkeɪs/",
+          pos: "noun",
           meaning: "Kệ sách",
           example: "A big bookcase.",
           illustration: "📚"
@@ -1801,6 +1930,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Nightstand",
           phonetic: "/ˈnaɪtstænd/",
+          pos: "noun",
           meaning: "Bàn đầu giường",
           example: "Lamp on the nightstand.",
           illustration: "🛏️"
@@ -1814,6 +1944,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Dresser",
           phonetic: "/ˈdrɛsər/",
+          pos: "noun",
           meaning: "Tủ áo có gương",
           example: "Wooden dresser.",
           illustration: "🪞"
@@ -1827,6 +1958,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Coat rack",
           phonetic: "/koʊt ræk/",
+          pos: "noun",
           meaning: "Giá treo áo khoác",
           example: "Hang on the coat rack.",
           illustration: "🧥"
@@ -1840,6 +1972,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Shoe rack",
           phonetic: "/ʃuː ræk/",
+          pos: "noun",
           meaning: "Kệ giày",
           example: "Shoe rack by door.",
           illustration: "👟"
@@ -1853,6 +1986,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Umbrella stand",
           phonetic: "/ʌmˈbrɛlə stænd/",
+          pos: "noun",
           meaning: "Giá để ô",
           example: "Umbrella stand near door.",
           illustration: "☂️"
@@ -1866,6 +2000,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Coffee table",
           phonetic: "/ˈkɒfi ˈteɪbəl/",
+          pos: "noun",
           meaning: "Bàn uống cà phê",
           example: "Low coffee table.",
           illustration: "☕"
@@ -1879,6 +2014,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Dining table",
           phonetic: "/ˈdaɪnɪŋ ˈteɪbəl/",
+          pos: "noun",
           meaning: "Bàn ăn",
           example: "Round dining table.",
           illustration: "🍽️"
@@ -1892,6 +2028,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Ottoman",
           phonetic: "/ˈɒtəmən/",
+          pos: "noun",
           meaning: "Ghế đôn",
           example: "Leather ottoman.",
           illustration: "🪑"
@@ -1905,6 +2042,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Recliner",
           phonetic: "/rɪˈklaɪnər/",
+          pos: "noun",
           meaning: "Ghế ngả",
           example: "Comfy recliner.",
           illustration: "🪑"
@@ -1918,6 +2056,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Rocking chair",
           phonetic: "/ˈrɒkɪŋ tʃɛr/",
+          pos: "noun",
           meaning: "Ghế bập bênh",
           example: "Grandma's rocking chair.",
           illustration: "🪑"
@@ -1931,6 +2070,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Bean bag",
           phonetic: "/biːn bæɡ/",
+          pos: "noun",
           meaning: "Ghế hạt xốp",
           example: "Soft bean bag.",
           illustration: "🛋️"
@@ -1944,6 +2084,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Hammock",
           phonetic: "/ˈhæmək/",
+          pos: "noun",
           meaning: "Võng",
           example: "Nap in a hammock.",
           illustration: "🏝️"
@@ -1957,6 +2098,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Crib",
           phonetic: "/krɪb/",
+          pos: "noun",
           meaning: "Nôi",
           example: "Baby crib.",
           illustration: "👶"
@@ -1970,6 +2112,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Cradle",
           phonetic: "/ˈkreɪdl/",
+          pos: "noun",
           meaning: "Nôi đu",
           example: "Rocking cradle.",
           illustration: "👶"
@@ -1983,6 +2126,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Highchair",
           phonetic: "/ˈhaɪtʃɛr/",
+          pos: "noun",
           meaning: "Ghế ăn em bé",
           example: "Baby highchair.",
           illustration: "🪑"
@@ -1996,6 +2140,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Playpen",
           phonetic: "/ˈpleɪpɛn/",
+          pos: "noun",
           meaning: "Cũi chơi",
           example: "Safe playpen.",
           illustration: "🧸"
@@ -2009,6 +2154,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Swing set",
           phonetic: "/swɪŋ sɛt/",
+          pos: "noun",
           meaning: "Xích đu",
           example: "Backyard swing set.",
           illustration: "🎠"
@@ -2022,6 +2168,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Slide",
           phonetic: "/slaɪd/",
+          pos: "noun",
           meaning: "Cầu tuột",
           example: "Kids love the slide.",
           illustration: "🛝"
@@ -2035,6 +2182,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Sandbox",
           phonetic: "/ˈsændbɒks/",
+          pos: "noun",
           meaning: "Hố cát",
           example: "Sandbox in the yard.",
           illustration: "🏖️"
@@ -2048,6 +2196,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Shed",
           phonetic: "/ʃɛd/",
+          pos: "noun",
           meaning: "Nhà kho",
           example: "Garden shed.",
           illustration: "🏚️"
@@ -2061,6 +2210,7 @@ export const HOUSE_TOPIC = {
         {
           word: "Barn",
           phonetic: "/bɑːrn/",
+          pos: "noun",
           meaning: "Chuồng / nhà kho lớn",
           example: "Red barn.",
           illustration: "🏚️"

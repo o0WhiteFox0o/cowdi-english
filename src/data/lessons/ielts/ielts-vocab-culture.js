@@ -9,16 +9,16 @@ export const IELTS_VOCAB_CULTURE_LESSON = {
   icon: "🎭",
   examTag: "ielts",
   vocabulary: [
-    { word: "Heritage", phonetic: "/ˈherɪtɪdʒ/", meaning: "Di sản", example: "We must preserve our cultural heritage.", illustration: "🏯" },
-    { word: "Custom", phonetic: "/ˈkʌstəm/", meaning: "Phong tục", example: "Each region has unique customs.", illustration: "🎎" },
-    { word: "Ritual", phonetic: "/ˈrɪtʃuəl/", meaning: "Nghi thức", example: "Tea ceremonies are an important ritual.", illustration: "🍵" },
-    { word: "Stereotype", phonetic: "/ˈsteriətaɪp/", meaning: "Khuôn mẫu, định kiến", example: "We should challenge cultural stereotypes.", illustration: "🚩" },
-    { word: "Assimilation", phonetic: "/əˌsɪməˈleɪʃən/", meaning: "Sự đồng hóa", example: "Immigrant assimilation takes time.", illustration: "🔀" },
-    { word: "Diversity", phonetic: "/daɪˈvɜːrsəti/", meaning: "Sự đa dạng", example: "Cultural diversity enriches society.", illustration: "🌈" },
-    { word: "Folklore", phonetic: "/ˈfəʊklɔːr/", meaning: "Văn hóa dân gian", example: "Folklore preserves a nation's identity.", illustration: "📚" },
-    { word: "Norm", phonetic: "/nɔːrm/", meaning: "Chuẩn mực", example: "Social norms vary across cultures.", illustration: "📏" },
-    { word: "Indigenous", phonetic: "/ɪnˈdɪdʒɪnəs/", meaning: "Bản địa", example: "Indigenous languages are disappearing.", illustration: "🪶" },
-    { word: "Etiquette", phonetic: "/ˈetɪket/", meaning: "Phép xã giao", example: "Business etiquette varies by country.", illustration: "🤝" }
+    { word: "Heritage", phonetic: "/ˈherɪtɪdʒ/", pos: "noun", meaning: "Di sản", example: "We must preserve our cultural heritage.", illustration: "🏯" },
+    { word: "Custom", phonetic: "/ˈkʌstəm/", pos: "noun", meaning: "Phong tục", example: "Each region has unique customs.", illustration: "🎎" },
+    { word: "Ritual", phonetic: "/ˈrɪtʃuəl/", pos: "noun", meaning: "Nghi thức", example: "Tea ceremonies are an important ritual.", illustration: "🍵" },
+    { word: "Stereotype", phonetic: "/ˈsteriətaɪp/", pos: "noun", meaning: "Khuôn mẫu, định kiến", example: "We should challenge cultural stereotypes.", illustration: "🚩" },
+    { word: "Assimilation", phonetic: "/əˌsɪməˈleɪʃən/", pos: "noun", meaning: "Sự đồng hóa", example: "Immigrant assimilation takes time.", illustration: "🔀" },
+    { word: "Diversity", phonetic: "/daɪˈvɜːrsəti/", pos: "noun", meaning: "Sự đa dạng", example: "Cultural diversity enriches society.", illustration: "🌈" },
+    { word: "Folklore", phonetic: "/ˈfəʊklɔːr/", pos: "noun", meaning: "Văn hóa dân gian", example: "Folklore preserves a nation's identity.", illustration: "📚" },
+    { word: "Norm", phonetic: "/nɔːrm/", pos: "noun", meaning: "Chuẩn mực", example: "Social norms vary across cultures.", illustration: "📏" },
+    { word: "Indigenous", phonetic: "/ɪnˈdɪdʒɪnəs/", pos: "adjective", meaning: "Bản địa", example: "Indigenous languages are disappearing.", illustration: "🪶" },
+    { word: "Etiquette", phonetic: "/ˈetɪket/", pos: "noun", meaning: "Phép xã giao", example: "Business etiquette varies by country.", illustration: "🤝" }
   ],
   grammar: [
     {

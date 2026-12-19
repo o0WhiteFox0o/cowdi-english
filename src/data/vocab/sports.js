@@ -18,6 +18,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Football",
           phonetic: "/ˈfʊtbɔːl/",
+          pos: "noun",
           meaning: "Bóng đá",
           example: "Football is the most popular sport.",
           illustration: "⚽",
@@ -33,6 +34,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Basketball",
           phonetic: "/ˈbæskɪtbɔːl/",
+          pos: "noun",
           meaning: "Bóng rổ",
           example: "He plays basketball every weekend.",
           illustration: "🏀",
@@ -47,6 +49,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Tennis",
           phonetic: "/ˈtɛnɪs/",
+          pos: "noun",
           meaning: "Quần vợt",
           example: "She is a great tennis player.",
           illustration: "🎾",
@@ -61,6 +64,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Swimming",
           phonetic: "/ˈswɪmɪŋ/",
+          pos: "noun",
           meaning: "Bơi lội",
           example: "Swimming is good for your health.",
           illustration: "🏊",
@@ -76,6 +80,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Running",
           phonetic: "/ˈrʌnɪŋ/",
+          pos: "noun",
           meaning: "Chạy bộ",
           example: "She goes running every morning.",
           illustration: "🏃",
@@ -91,6 +96,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Volleyball",
           phonetic: "/ˈvɒlibɔːl/",
+          pos: "noun",
           meaning: "Bóng chuyền",
           example: "We play volleyball on the beach.",
           illustration: "🏐",
@@ -105,6 +111,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Badminton",
           phonetic: "/ˈbædmɪntən/",
+          pos: "noun",
           meaning: "Cầu lông",
           example: "Badminton is popular in Vietnam.",
           illustration: "🏸",
@@ -119,6 +126,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Boxing",
           phonetic: "/ˈbɒksɪŋ/",
+          pos: "noun",
           meaning: "Quyền anh",
           example: "Boxing requires great strength.",
           illustration: "🥊",
@@ -133,6 +141,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Cycling",
           phonetic: "/ˈsaɪklɪŋ/",
+          pos: "noun",
           meaning: "Đạp xe",
           example: "Cycling is a fun outdoor activity.",
           illustration: "🚴",
@@ -147,6 +156,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Gymnastics",
           phonetic: "/dʒɪmˈnæstɪks/",
+          pos: "noun",
           meaning: "Thể dục dụng cụ",
           example: "She won gold in gymnastics.",
           illustration: "🤸",
@@ -161,6 +171,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Golf",
           phonetic: "/ɡɒlf/",
+          pos: "noun",
           meaning: "Gôn",
           example: "He plays golf on Sundays.",
           illustration: "⛳",
@@ -175,6 +186,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Martial arts",
           phonetic: "/ˈmɑːrʃəl ɑːrts/",
+          pos: "noun",
           meaning: "Võ thuật",
           example: "He practices martial arts.",
           illustration: "🥋",
@@ -189,6 +201,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Yoga",
           phonetic: "/ˈjoʊɡə/",
+          pos: "noun",
           meaning: "Yoga",
           example: "Yoga helps you relax and stretch.",
           illustration: "🧘",
@@ -203,6 +216,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Hiking",
           phonetic: "/ˈhaɪkɪŋ/",
+          pos: "noun",
           meaning: "Đi bộ đường dài",
           example: "We went hiking in the mountains.",
           illustration: "🥾",
@@ -217,6 +231,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Surfing",
           phonetic: "/ˈsɜːrfɪŋ/",
+          pos: "noun",
           meaning: "Lướt sóng",
           example: "Surfing is exciting but challenging.",
           illustration: "🏄",
@@ -239,6 +254,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Score",
           phonetic: "/skɔːr/",
+          pos: "verb",
           meaning: "Ghi bàn / Điểm số",
           example: "He scored two goals in the match.",
           illustration: "🥅",
@@ -255,6 +271,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Win",
           phonetic: "/wɪn/",
+          pos: "verb",
           meaning: "Thắng",
           example: "Our team will win the game.",
           illustration: "🏆",
@@ -271,6 +288,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Lose",
           phonetic: "/luːz/",
+          pos: "verb",
           meaning: "Thua",
           example: "They lost the match 2-3.",
           illustration: "😞",
@@ -286,6 +304,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Kick",
           phonetic: "/kɪk/",
+          pos: "verb",
           meaning: "Đá",
           example: "Kick the ball into the goal.",
           illustration: "🦵",
@@ -300,6 +319,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Throw",
           phonetic: "/θroʊ/",
+          pos: "verb",
           meaning: "Ném",
           example: "Throw the ball to your teammate.",
           illustration: "🤾",
@@ -314,6 +334,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Catch",
           phonetic: "/kætʃ/",
+          pos: "verb",
           meaning: "Bắt",
           example: "Catch the ball with both hands.",
           illustration: "🧤",
@@ -328,6 +349,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Hit",
           phonetic: "/hɪt/",
+          pos: "verb",
           meaning: "Đánh / Đập",
           example: "Hit the ball over the net.",
           illustration: "🏏",
@@ -342,6 +364,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Jump",
           phonetic: "/dʒʌmp/",
+          pos: "verb",
           meaning: "Nhảy",
           example: "Jump as high as you can.",
           illustration: "⬆️",
@@ -357,6 +380,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Sprint",
           phonetic: "/sprɪnt/",
+          pos: "verb",
           meaning: "Chạy nước rút",
           example: "He sprinted to the finish line.",
           illustration: "🏃",
@@ -371,6 +395,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Ball",
           phonetic: "/bɔːl/",
+          pos: "noun",
           meaning: "Quả bóng",
           example: "Pass the ball to me.",
           illustration: "⚽",
@@ -385,6 +410,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Helmet",
           phonetic: "/ˈhɛlmɪt/",
+          pos: "noun",
           meaning: "Mũ bảo hiểm",
           example: "Wear a helmet when cycling.",
           illustration: "⛑️",
@@ -399,6 +425,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Medal",
           phonetic: "/ˈmɛdəl/",
+          pos: "noun",
           meaning: "Huy chương",
           example: "She won a gold medal.",
           illustration: "🥇",
@@ -414,6 +441,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Coach",
           phonetic: "/koʊtʃ/",
+          pos: "noun",
           meaning: "Huấn luyện viên",
           example: "The coach trains the team every day.",
           illustration: "👨‍🏫",
@@ -429,6 +457,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Referee",
           phonetic: "/ˌrɛfəˈriː/",
+          pos: "noun",
           meaning: "Trọng tài",
           example: "The referee blew the whistle.",
           illustration: "👨‍⚖️",
@@ -443,6 +472,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Stadium",
           phonetic: "/ˈsteɪdiəm/",
+          pos: "noun",
           meaning: "Sân vận động",
           example: "The stadium holds 50,000 fans.",
           illustration: "🏟️",
@@ -466,6 +496,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Soccer",
           phonetic: "/ˈsɒkər/",
+          pos: "noun",
           meaning: "Bóng đá",
           example: "Play soccer.",
           illustration: "⚽"
@@ -479,6 +510,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Table tennis",
           phonetic: "/ˈteɪbəl ˈtɛnɪs/",
+          pos: "noun",
           meaning: "Bóng bàn",
           example: "Table tennis match.",
           illustration: "🏓"
@@ -492,6 +524,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Baseball",
           phonetic: "/ˈbeɪsbɔːl/",
+          pos: "noun",
           meaning: "Bóng chày",
           example: "Baseball game.",
           illustration: "⚾"
@@ -505,6 +538,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Cricket",
           phonetic: "/ˈkrɪkɪt/",
+          pos: "noun",
           meaning: "Cricket",
           example: "Cricket match.",
           illustration: "🏏"
@@ -518,6 +552,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Rugby",
           phonetic: "/ˈrʌɡbi/",
+          pos: "noun",
           meaning: "Bóng bầu dục",
           example: "Rugby team.",
           illustration: "🏉"
@@ -531,6 +566,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Hockey",
           phonetic: "/ˈhɒki/",
+          pos: "noun",
           meaning: "Khúc côn cầu",
           example: "Ice hockey.",
           illustration: "🏒"
@@ -544,6 +580,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Bowling",
           phonetic: "/ˈboʊlɪŋ/",
+          pos: "noun",
           meaning: "Bowling",
           example: "Go bowling.",
           illustration: "🎳"
@@ -557,6 +594,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Billiards",
           phonetic: "/ˈbɪljərdz/",
+          pos: "noun",
           meaning: "Bi-a",
           example: "Billiards table.",
           illustration: "🎱"
@@ -570,6 +608,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Pool",
           phonetic: "/puːl/",
+          pos: "noun",
           meaning: "Bi-a lỗ",
           example: "Pool table.",
           illustration: "🎱"
@@ -583,6 +622,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Wrestling",
           phonetic: "/ˈrɛslɪŋ/",
+          pos: "noun",
           meaning: "Đấu vật",
           example: "Wrestling champion.",
           illustration: "🤼"
@@ -596,6 +636,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Karate",
           phonetic: "/kəˈrɑːti/",
+          pos: "noun",
           meaning: "Ka-ra-tê",
           example: "Karate class.",
           illustration: "🥋"
@@ -609,6 +650,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Judo",
           phonetic: "/ˈdʒuːdoʊ/",
+          pos: "noun",
           meaning: "Judo",
           example: "Judo belt.",
           illustration: "🥋"
@@ -622,6 +664,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Taekwondo",
           phonetic: "/ˌteɪˌkwɒnˈdoʊ/",
+          pos: "noun",
           meaning: "Taekwondo",
           example: "Taekwondo kick.",
           illustration: "🥋"
@@ -635,6 +678,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Kung fu",
           phonetic: "/ˈkʊŋ fuː/",
+          pos: "noun",
           meaning: "Kung fu",
           example: "Kung fu master.",
           illustration: "🥋"
@@ -648,6 +692,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Fencing",
           phonetic: "/ˈfɛnsɪŋ/",
+          pos: "noun",
           meaning: "Đấu kiếm",
           example: "Fencing sword.",
           illustration: "🤺"
@@ -661,6 +706,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Archery",
           phonetic: "/ˈɑːrtʃəri/",
+          pos: "noun",
           meaning: "Bắn cung",
           example: "Archery target.",
           illustration: "🏹"
@@ -674,6 +720,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Shooting",
           phonetic: "/ˈʃuːtɪŋ/",
+          pos: "noun",
           meaning: "Bắn súng",
           example: "Shooting range.",
           illustration: "🎯"
@@ -687,6 +734,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Diving",
           phonetic: "/ˈdaɪvɪŋ/",
+          pos: "noun",
           meaning: "Lặn",
           example: "Scuba diving.",
           illustration: "🤿"
@@ -700,6 +748,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Skiing",
           phonetic: "/ˈskiːɪŋ/",
+          pos: "noun",
           meaning: "Trượt tuyết",
           example: "Winter skiing.",
           illustration: "⛷️"
@@ -713,6 +762,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Snowboarding",
           phonetic: "/ˈsnoʊbɔːrdɪŋ/",
+          pos: "noun",
           meaning: "Trượt ván tuyết",
           example: "Snowboarding trick.",
           illustration: "🏂"
@@ -726,6 +776,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Skating",
           phonetic: "/ˈskeɪtɪŋ/",
+          pos: "noun",
           meaning: "Trượt băng",
           example: "Ice skating.",
           illustration: "⛸️"
@@ -739,6 +790,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Jogging",
           phonetic: "/ˈdʒɒɡɪŋ/",
+          pos: "noun",
           meaning: "Chạy bộ chậm",
           example: "Daily jogging.",
           illustration: "🏃"
@@ -752,6 +804,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Walking",
           phonetic: "/ˈwɔːkɪŋ/",
+          pos: "noun",
           meaning: "Đi bộ",
           example: "Walking exercise.",
           illustration: "🚶"
@@ -765,6 +818,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Climbing",
           phonetic: "/ˈklaɪmɪŋ/",
+          pos: "noun",
           meaning: "Leo trèo",
           example: "Rock climbing.",
           illustration: "🧗"
@@ -778,6 +832,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Mountaineering",
           phonetic: "/ˌmaʊntɪˈnɪrɪŋ/",
+          pos: "noun",
           meaning: "Leo núi cao",
           example: "Mountaineering expedition.",
           illustration: "⛰️"
@@ -791,6 +846,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Pilates",
           phonetic: "/pɪˈlɑːtiːz/",
+          pos: "noun",
           meaning: "Pilates",
           example: "Pilates workout.",
           illustration: "🧘"
@@ -804,6 +860,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Aerobics",
           phonetic: "/ɛˈroʊbɪks/",
+          pos: "noun",
           meaning: "Aerobic",
           example: "Aerobics class.",
           illustration: "💃"
@@ -817,6 +874,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Dance",
           phonetic: "/dæns/",
+          pos: "noun",
           meaning: "Nhảy múa",
           example: "Dance party.",
           illustration: "💃"
@@ -830,6 +888,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Ballet",
           phonetic: "/ˈbæleɪ/",
+          pos: "noun",
           meaning: "Ballet",
           example: "Ballet dancer.",
           illustration: "🩰"
@@ -843,6 +902,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Athletics",
           phonetic: "/æθˈlɛtɪks/",
+          pos: "noun",
           meaning: "Điền kinh",
           example: "Athletics competition.",
           illustration: "🏃"
@@ -856,6 +916,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Marathon",
           phonetic: "/ˈmærəθɒn/",
+          pos: "noun",
           meaning: "Chạy marathon",
           example: "Run a marathon.",
           illustration: "🏃"
@@ -869,6 +930,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Triathlon",
           phonetic: "/traɪˈæθlɒn/",
+          pos: "noun",
           meaning: "Ba môn phối hợp",
           example: "Triathlon event.",
           illustration: "🏃"
@@ -882,6 +944,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Decathlon",
           phonetic: "/dɪˈkæθlɒn/",
+          pos: "noun",
           meaning: "Mười môn phối hợp",
           example: "Decathlon winner.",
           illustration: "🏅"
@@ -895,6 +958,7 @@ export const SPORTS_TOPIC = {
         {
           word: "High jump",
           phonetic: "/haɪ dʒʌmp/",
+          pos: "noun",
           meaning: "Nhảy cao",
           example: "High jump record.",
           illustration: "🏃"
@@ -908,6 +972,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Long jump",
           phonetic: "/lɒŋ dʒʌmp/",
+          pos: "noun",
           meaning: "Nhảy xa",
           example: "Long jump sand.",
           illustration: "🏃"
@@ -921,6 +986,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Pole vault",
           phonetic: "/poʊl vɔːlt/",
+          pos: "noun",
           meaning: "Nhảy sào",
           example: "Pole vault bar.",
           illustration: "🏃"
@@ -934,6 +1000,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Javelin",
           phonetic: "/ˈdʒævlɪn/",
+          pos: "noun",
           meaning: "Ném lao",
           example: "Javelin throw.",
           illustration: "🗡️"
@@ -947,6 +1014,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Discus",
           phonetic: "/ˈdɪskəs/",
+          pos: "noun",
           meaning: "Ném đĩa",
           example: "Discus athlete.",
           illustration: "🥏"
@@ -960,6 +1028,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Shot put",
           phonetic: "/ʃɒt pʊt/",
+          pos: "noun",
           meaning: "Đẩy tạ",
           example: "Shot put event.",
           illustration: "🏋️"
@@ -973,6 +1042,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Weightlifting",
           phonetic: "/ˈweɪtlɪftɪŋ/",
+          pos: "noun",
           meaning: "Cử tạ",
           example: "Weightlifting record.",
           illustration: "🏋️"
@@ -986,6 +1056,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Bodybuilding",
           phonetic: "/ˈbɒdibɪldɪŋ/",
+          pos: "noun",
           meaning: "Thể hình",
           example: "Bodybuilding competition.",
           illustration: "💪"
@@ -999,6 +1070,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Fitness",
           phonetic: "/ˈfɪtnəs/",
+          pos: "noun",
           meaning: "Thể hình / sức khỏe",
           example: "Fitness goal.",
           illustration: "💪"
@@ -1012,6 +1084,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Gym",
           phonetic: "/dʒɪm/",
+          pos: "noun",
           meaning: "Phòng tập",
           example: "Go to the gym.",
           illustration: "🏋️"
@@ -1025,6 +1098,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Exercise",
           phonetic: "/ˈɛksərsaɪz/",
+          pos: "verb",
           meaning: "Tập thể dục",
           example: "Daily exercise.",
           illustration: "🤸"
@@ -1038,6 +1112,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Workout",
           phonetic: "/ˈwɜːrkaʊt/",
+          pos: "noun",
           meaning: "Buổi tập",
           example: "Morning workout.",
           illustration: "💪"
@@ -1051,6 +1126,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Training",
           phonetic: "/ˈtreɪnɪŋ/",
+          pos: "noun",
           meaning: "Huấn luyện",
           example: "Hard training.",
           illustration: "🏋️"
@@ -1064,6 +1140,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Practice",
           phonetic: "/ˈpræktɪs/",
+          pos: "noun",
           meaning: "Luyện tập",
           example: "Daily practice.",
           illustration: "⚾"
@@ -1077,6 +1154,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Warm up",
           phonetic: "/wɔːrm ʌp/",
+          pos: "phrasal verb",
           meaning: "Khởi động",
           example: "Warm up first.",
           illustration: "🧘"
@@ -1090,6 +1168,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Stretch",
           phonetic: "/strɛtʃ/",
+          pos: "verb",
           meaning: "Kéo giãn",
           example: "Stretch your muscles.",
           illustration: "🧘"
@@ -1103,6 +1182,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Trainer",
           phonetic: "/ˈtreɪnər/",
+          pos: "noun",
           meaning: "HLV cá nhân",
           example: "Personal trainer.",
           illustration: "💪"
@@ -1116,6 +1196,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Player",
           phonetic: "/ˈpleɪər/",
+          pos: "noun",
           meaning: "Người chơi",
           example: "Star player.",
           illustration: "🏃"
@@ -1129,6 +1210,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Athlete",
           phonetic: "/ˈæθliːt/",
+          pos: "noun",
           meaning: "Vận động viên",
           example: "Professional athlete.",
           illustration: "🏃"
@@ -1142,6 +1224,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Team",
           phonetic: "/tiːm/",
+          pos: "noun",
           meaning: "Đội",
           example: "Team captain.",
           illustration: "👥"
@@ -1155,6 +1238,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Captain",
           phonetic: "/ˈkæptɪn/",
+          pos: "noun",
           meaning: "Đội trưởng",
           example: "Team captain.",
           illustration: "🏅"
@@ -1168,6 +1252,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Umpire",
           phonetic: "/ˈʌmpaɪər/",
+          pos: "noun",
           meaning: "Trọng tài (bóng chày)",
           example: "Baseball umpire.",
           illustration: "👨"
@@ -1181,6 +1266,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Fan",
           phonetic: "/fæn/",
+          pos: "noun",
           meaning: "Người hâm mộ",
           example: "A big fan.",
           illustration: "📣"
@@ -1194,6 +1280,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Spectator",
           phonetic: "/ˈspɛkteɪtər/",
+          pos: "noun",
           meaning: "Khán giả",
           example: "A spectator.",
           illustration: "👥"
@@ -1207,6 +1294,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Arena",
           phonetic: "/əˈriːnə/",
+          pos: "noun",
           meaning: "Đấu trường",
           example: "Sports arena.",
           illustration: "🏟️"
@@ -1220,6 +1308,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Court",
           phonetic: "/kɔːrt/",
+          pos: "noun",
           meaning: "Sân (bóng rổ, tennis)",
           example: "Tennis court.",
           illustration: "🎾"
@@ -1233,6 +1322,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Field",
           phonetic: "/fiːld/",
+          pos: "noun",
           meaning: "Sân cỏ",
           example: "Football field.",
           illustration: "🌳"
@@ -1246,6 +1336,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Pitch",
           phonetic: "/pɪtʃ/",
+          pos: "noun",
           meaning: "Sân cỏ (Anh)",
           example: "Cricket pitch.",
           illustration: "🏏"
@@ -1259,6 +1350,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Track",
           phonetic: "/træk/",
+          pos: "noun",
           meaning: "Đường chạy",
           example: "Running track.",
           illustration: "🏃"
@@ -1272,6 +1364,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Rink",
           phonetic: "/rɪŋk/",
+          pos: "noun",
           meaning: "Sân băng",
           example: "Ice rink.",
           illustration: "⛸️"
@@ -1285,6 +1378,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Ring",
           phonetic: "/rɪŋ/",
+          pos: "noun",
           meaning: "Võ đài",
           example: "Boxing ring.",
           illustration: "🥊"
@@ -1298,6 +1392,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Goal",
           phonetic: "/ɡoʊl/",
+          pos: "noun",
           meaning: "Bàn thắng / khung thành",
           example: "Score a goal!",
           illustration: "🥅"
@@ -1311,6 +1406,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Net",
           phonetic: "/nɛt/",
+          pos: "noun",
           meaning: "Lưới",
           example: "Over the net.",
           illustration: "🥅"
@@ -1324,6 +1420,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Racket",
           phonetic: "/ˈrækɪt/",
+          pos: "noun",
           meaning: "Vợt",
           example: "Tennis racket.",
           illustration: "🎾"
@@ -1337,6 +1434,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Bat",
           phonetic: "/bæt/",
+          pos: "noun",
           meaning: "Gậy (bóng chày)",
           example: "Baseball bat.",
           illustration: "⚾"
@@ -1350,6 +1448,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Stick",
           phonetic: "/stɪk/",
+          pos: "noun",
           meaning: "Gậy (khúc côn cầu)",
           example: "Hockey stick.",
           illustration: "🏒"
@@ -1363,6 +1462,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Glove",
           phonetic: "/ɡlʌv/",
+          pos: "noun",
           meaning: "Găng tay",
           example: "Boxing gloves.",
           illustration: "🥊"
@@ -1376,6 +1476,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Uniform",
           phonetic: "/ˈjuːnɪfɔːrm/",
+          pos: "noun",
           meaning: "Đồng phục",
           example: "Team uniform.",
           illustration: "👕"
@@ -1389,6 +1490,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Jersey",
           phonetic: "/ˈdʒɜːrzi/",
+          pos: "noun",
           meaning: "Áo đấu",
           example: "Number 10 jersey.",
           illustration: "👕"
@@ -1402,6 +1504,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Sneakers",
           phonetic: "/ˈsniːkərz/",
+          pos: "noun",
           meaning: "Giày thể thao",
           example: "Running sneakers.",
           illustration: "👟"
@@ -1415,6 +1518,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Trophy",
           phonetic: "/ˈtroʊfi/",
+          pos: "noun",
           meaning: "Cúp vô địch",
           example: "Lift the trophy.",
           illustration: "🏆"
@@ -1428,6 +1532,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Champion",
           phonetic: "/ˈtʃæmpiən/",
+          pos: "noun",
           meaning: "Nhà vô địch",
           example: "World champion.",
           illustration: "🏆"
@@ -1441,6 +1546,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Championship",
           phonetic: "/ˈtʃæmpiənʃɪp/",
+          pos: "noun",
           meaning: "Giải vô địch",
           example: "Championship final.",
           illustration: "🏆"
@@ -1454,6 +1560,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Tournament",
           phonetic: "/ˈtʊrnəmənt/",
+          pos: "noun",
           meaning: "Giải đấu",
           example: "Tennis tournament.",
           illustration: "🏆"
@@ -1467,6 +1574,7 @@ export const SPORTS_TOPIC = {
         {
           word: "League",
           phonetic: "/liːɡ/",
+          pos: "noun",
           meaning: "Giải / liên đoàn",
           example: "Premier League.",
           illustration: "🏆"
@@ -1480,6 +1588,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Match",
           phonetic: "/mætʃ/",
+          pos: "noun",
           meaning: "Trận đấu",
           example: "Big match.",
           illustration: "⚽"
@@ -1493,6 +1602,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Game",
           phonetic: "/ɡeɪm/",
+          pos: "noun",
           meaning: "Trận đấu / trò chơi",
           example: "Win the game.",
           illustration: "🎮"
@@ -1506,6 +1616,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Competition",
           phonetic: "/ˌkɒmpəˈtɪʃən/",
+          pos: "noun",
           meaning: "Cuộc thi",
           example: "Fierce competition.",
           illustration: "🏆"
@@ -1519,6 +1630,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Victory",
           phonetic: "/ˈvɪktəri/",
+          pos: "noun",
           meaning: "Chiến thắng",
           example: "Sweet victory.",
           illustration: "🎉"
@@ -1532,6 +1644,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Defeat",
           phonetic: "/dɪˈfiːt/",
+          pos: "noun",
           meaning: "Thất bại",
           example: "Accept defeat.",
           illustration: "😔"
@@ -1545,6 +1658,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Draw",
           phonetic: "/drɔː/",
+          pos: "noun",
           meaning: "Hòa",
           example: "Match ended in a draw.",
           illustration: "🤝"
@@ -1558,6 +1672,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Tie",
           phonetic: "/taɪ/",
+          pos: "noun",
           meaning: "Hòa",
           example: "A tie game.",
           illustration: "🤝"
@@ -1571,6 +1686,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Point",
           phonetic: "/pɔɪnt/",
+          pos: "noun",
           meaning: "Điểm",
           example: "One point.",
           illustration: "1️⃣"
@@ -1584,6 +1700,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Foul",
           phonetic: "/faʊl/",
+          pos: "noun",
           meaning: "Phạm lỗi",
           example: "Called a foul.",
           illustration: "🚨"
@@ -1597,6 +1714,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Penalty",
           phonetic: "/ˈpɛnəlti/",
+          pos: "noun",
           meaning: "Phạt đền",
           example: "Penalty kick.",
           illustration: "⚽"
@@ -1610,6 +1728,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Professional",
           phonetic: "/prəˈfɛʃənəl/",
+          pos: "adjective",
           meaning: "Chuyên nghiệp",
           example: "Pro athlete.",
           illustration: "🏅"
@@ -1623,6 +1742,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Amateur",
           phonetic: "/ˈæmətər/",
+          pos: "adjective",
           meaning: "Nghiệp dư",
           example: "Amateur player.",
           illustration: "🧑"
@@ -1636,6 +1756,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Record",
           phonetic: "/ˈrɛkɔːrd/",
+          pos: "noun",
           meaning: "Kỷ lục",
           example: "World record.",
           illustration: "🏅"
@@ -1649,6 +1770,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Olympics",
           phonetic: "/əˈlɪmpɪks/",
+          pos: "noun",
           meaning: "Olympic",
           example: "Summer Olympics.",
           illustration: "🏅"
@@ -1662,6 +1784,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Fan club",
           phonetic: "/fæn klʌb/",
+          pos: "noun",
           meaning: "Câu lạc bộ fan",
           example: "Official fan club.",
           illustration: "📣"
@@ -1675,6 +1798,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Mascot",
           phonetic: "/ˈmæskɒt/",
+          pos: "noun",
           meaning: "Linh vật",
           example: "Team mascot.",
           illustration: "🦁"
@@ -1688,6 +1812,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Cheerleader",
           phonetic: "/ˈtʃɪrliːdər/",
+          pos: "noun",
           meaning: "Vũ công cổ vũ",
           example: "Cheerleaders jump.",
           illustration: "📣"
@@ -1701,6 +1826,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Whistle",
           phonetic: "/ˈwɪsl/",
+          pos: "noun",
           meaning: "Còi",
           example: "Blow the whistle.",
           illustration: "🏁"
@@ -1714,6 +1840,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Starting line",
           phonetic: "/ˈstɑːrtɪŋ laɪn/",
+          pos: "noun",
           meaning: "Vạch xuất phát",
           example: "At the starting line.",
           illustration: "🏁"
@@ -1727,6 +1854,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Finish line",
           phonetic: "/ˈfɪnɪʃ laɪn/",
+          pos: "noun",
           meaning: "Vạch đích",
           example: "Cross the finish line.",
           illustration: "🏁"
@@ -1740,6 +1868,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Lap",
           phonetic: "/læp/",
+          pos: "noun",
           meaning: "Vòng đua",
           example: "Last lap.",
           illustration: "🔄"
@@ -1753,6 +1882,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Relay",
           phonetic: "/ˈriːleɪ/",
+          pos: "noun",
           meaning: "Tiếp sức",
           example: "Relay race.",
           illustration: "🏃"
@@ -1766,6 +1896,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Endurance",
           phonetic: "/ɪnˈdjʊərəns/",
+          pos: "noun",
           meaning: "Sức bền",
           example: "Endurance race.",
           illustration: "💪"
@@ -1779,6 +1910,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Stamina",
           phonetic: "/ˈstæmɪnə/",
+          pos: "noun",
           meaning: "Thể lực",
           example: "Build stamina.",
           illustration: "💪"
@@ -1792,6 +1924,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Strength",
           phonetic: "/strɛŋθ/",
+          pos: "noun",
           meaning: "Sức mạnh",
           example: "Show strength.",
           illustration: "💪"
@@ -1805,6 +1938,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Skill",
           phonetic: "/skɪl/",
+          pos: "noun",
           meaning: "Kỹ năng",
           example: "Soccer skill.",
           illustration: "⚽"
@@ -1818,6 +1952,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Technique",
           phonetic: "/tɛkˈniːk/",
+          pos: "noun",
           meaning: "Kỹ thuật",
           example: "Good technique.",
           illustration: "🎯"
@@ -1831,6 +1966,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Tactic",
           phonetic: "/ˈtæktɪk/",
+          pos: "noun",
           meaning: "Chiến thuật",
           example: "Winning tactic.",
           illustration: "♟️"
@@ -1844,6 +1980,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Strategy",
           phonetic: "/ˈstrætədʒi/",
+          pos: "noun",
           meaning: "Chiến lược",
           example: "Team strategy.",
           illustration: "🧠"
@@ -1857,6 +1994,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Defense",
           phonetic: "/dɪˈfɛns/",
+          pos: "noun",
           meaning: "Phòng ngự",
           example: "Strong defense.",
           illustration: "🛡️"
@@ -1870,6 +2008,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Offense",
           phonetic: "/əˈfɛns/",
+          pos: "noun",
           meaning: "Tấn công",
           example: "Fast offense.",
           illustration: "⚔️"
@@ -1883,6 +2022,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Attack",
           phonetic: "/əˈtæk/",
+          pos: "noun",
           meaning: "Tấn công",
           example: "Counter attack.",
           illustration: "⚔️"
@@ -1896,6 +2036,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Pass",
           phonetic: "/pæs/",
+          pos: "noun",
           meaning: "Chuyền bóng",
           example: "Great pass.",
           illustration: "⚽"
@@ -1909,6 +2050,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Shoot",
           phonetic: "/ʃuːt/",
+          pos: "verb",
           meaning: "Sút",
           example: "Shoot the ball.",
           illustration: "🎯"
@@ -1922,6 +2064,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Serve",
           phonetic: "/sɜːrv/",
+          pos: "noun",
           meaning: "Giao bóng",
           example: "Strong serve.",
           illustration: "🎾"
@@ -1935,6 +2078,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Dribble",
           phonetic: "/ˈdrɪbl/",
+          pos: "verb",
           meaning: "Rê bóng",
           example: "Dribble past.",
           illustration: "🏀"
@@ -1948,6 +2092,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Tackle",
           phonetic: "/ˈtækl/",
+          pos: "noun",
           meaning: "Đeo cắp bóng",
           example: "A clean tackle.",
           illustration: "🏉"
@@ -1961,6 +2106,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Block",
           phonetic: "/blɒk/",
+          pos: "verb",
           meaning: "Chặn",
           example: "Block the shot.",
           illustration: "🏀"
@@ -1974,6 +2120,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Red card",
           phonetic: "/rɛd kɑːrd/",
+          pos: "noun",
           meaning: "Thẻ đỏ",
           example: "A red card.",
           illustration: "🟥"
@@ -1987,6 +2134,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Yellow card",
           phonetic: "/ˈjɛloʊ kɑːrd/",
+          pos: "noun",
           meaning: "Thẻ vàng",
           example: "Yellow card warning.",
           illustration: "🟨"
@@ -2000,6 +2148,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Award",
           phonetic: "/əˈwɔːrd/",
+          pos: "noun",
           meaning: "Giải thưởng",
           example: "MVP award.",
           illustration: "🏆"
@@ -2013,6 +2162,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Title",
           phonetic: "/ˈtaɪtl/",
+          pos: "noun",
           meaning: "Danh hiệu",
           example: "World title.",
           illustration: "🥇"
@@ -2026,6 +2176,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Rival",
           phonetic: "/ˈraɪvəl/",
+          pos: "noun",
           meaning: "Đối thủ",
           example: "Biggest rival.",
           illustration: "⚔️"
@@ -2039,6 +2190,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Qualify",
           phonetic: "/ˈkwɒlɪfaɪ/",
+          pos: "verb",
           meaning: "Đủ điều kiện",
           example: "Qualify for finals.",
           illustration: "✅"
@@ -2052,6 +2204,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Knockout",
           phonetic: "/ˈnɒkaʊt/",
+          pos: "noun",
           meaning: "Hạ đo ván",
           example: "KO punch.",
           illustration: "🥊"
@@ -2065,6 +2218,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Underdog",
           phonetic: "/ˈʌndərdɒɡ/",
+          pos: "noun",
           meaning: "Kèo dưới",
           example: "Cheer the underdog.",
           illustration: "🐕"
@@ -2078,6 +2232,7 @@ export const SPORTS_TOPIC = {
         {
           word: "Rookie",
           phonetic: "/ˈrʊki/",
+          pos: "noun",
           meaning: "Tân binh",
           example: "A rookie player.",
           illustration: "👶"

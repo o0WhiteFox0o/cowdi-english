@@ -18,6 +18,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Blouse",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo sơ mi nữ",
           "example": "",
           "illustration": "👕"
@@ -25,6 +26,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Cardigan",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo len cài cúc",
           "example": "",
           "illustration": "👕"
@@ -32,6 +34,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Hoodie",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo nỉ có mũ",
           "example": "",
           "illustration": "👕"
@@ -39,6 +42,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Vest",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo ghi-lê",
           "example": "",
           "illustration": "👕"
@@ -46,6 +50,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Turtleneck",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo cổ lọ",
           "example": "",
           "illustration": "👕"
@@ -53,6 +58,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Polo shirt",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo polo có cổ",
           "example": "",
           "illustration": "👕"
@@ -60,6 +66,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Tank top",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo ba lỗ",
           "example": "",
           "illustration": "👕"
@@ -67,6 +74,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Blazer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo khoác vest công sở",
           "example": "",
           "illustration": "👕"
@@ -74,6 +82,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Trench coat",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo măng tô",
           "example": "",
           "illustration": "👕"
@@ -81,6 +90,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Raincoat",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo mưa",
           "example": "",
           "illustration": "👕"
@@ -88,6 +98,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Windbreaker",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo khoác gió",
           "example": "",
           "illustration": "👕"
@@ -95,6 +106,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Parka",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo khoác phao dày",
           "example": "",
           "illustration": "👕"
@@ -102,6 +114,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Trousers",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Quần tây dài",
           "example": "",
           "illustration": "👕"
@@ -109,6 +122,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Leggings",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Quần legging ôm",
           "example": "",
           "illustration": "👕"
@@ -116,6 +130,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Overalls",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Quần yếm",
           "example": "",
           "illustration": "👕"
@@ -123,6 +138,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Jumpsuit",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bộ đồ liền thân",
           "example": "",
           "illustration": "👕"
@@ -130,6 +146,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Tracksuit",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bộ đồ thể thao",
           "example": "",
           "illustration": "👕"
@@ -137,6 +154,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Pajamas",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồ ngủ pyjama",
           "example": "",
           "illustration": "👕"
@@ -144,6 +162,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Bathrobe",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo choàng tắm",
           "example": "",
           "illustration": "👕"
@@ -151,6 +170,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Swimsuit",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồ bơi",
           "example": "",
           "illustration": "👕"
@@ -158,6 +178,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Apron",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tạp dề",
           "example": "",
           "illustration": "👕"
@@ -165,6 +186,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Tuxedo",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bộ lễ phục tuxedo",
           "example": "",
           "illustration": "👕"
@@ -172,6 +194,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Gown",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Váy dạ hội",
           "example": "",
           "illustration": "👕"
@@ -179,6 +202,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Kimono",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo kimono",
           "example": "",
           "illustration": "👕"
@@ -186,6 +210,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Poncho",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo choàng poncho",
           "example": "",
           "illustration": "👕"
@@ -193,6 +218,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Denim jacket",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo khoác bò",
           "example": "",
           "illustration": "👕"
@@ -200,6 +226,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Sweatpants",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Quần nỉ thể thao",
           "example": "",
           "illustration": "👕"
@@ -207,6 +234,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Miniskirt",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chân váy ngắn",
           "example": "",
           "illustration": "👕"
@@ -214,6 +242,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Shirt",
           "phonetic": "/ʃɜːrt/",
+          "pos": "noun",
           "meaning": "Áo sơ mi",
           "example": "Minh wears a clean white shirt.",
           "illustration": "👕",
@@ -222,6 +251,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "T-shirt",
           "phonetic": "/ˈtiː ʃɜːrt/",
+          "pos": "noun",
           "meaning": "Áo thun",
           "example": "I like wearing a cotton T-shirt.",
           "illustration": "👕",
@@ -230,6 +260,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Dress",
           "phonetic": "/dres/",
+          "pos": "noun",
           "meaning": "Váy liền thân",
           "example": "Mai wears a yellow dress today.",
           "illustration": "👕",
@@ -238,6 +269,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Shoes",
           "phonetic": "/ʃuːz/",
+          "pos": "noun",
           "meaning": "Đôi giày",
           "example": "Take off your shoes at the door.",
           "illustration": "👕",
@@ -246,6 +278,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Hat",
           "phonetic": "/hæt/",
+          "pos": "noun",
           "meaning": "Mũ, nón",
           "example": "Wear a hat on sunny days.",
           "illustration": "👕",
@@ -254,6 +287,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Jacket",
           "phonetic": "/ˈdʒækɪt/",
+          "pos": "noun",
           "meaning": "Áo khoác",
           "example": "Put on your jacket before going out.",
           "illustration": "👕",
@@ -262,6 +296,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Jeans",
           "phonetic": "/dʒiːnz/",
+          "pos": "noun",
           "meaning": "Quần jeans",
           "example": "These blue jeans are very comfortable.",
           "illustration": "👕",
@@ -270,6 +305,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Socks",
           "phonetic": "/sɑːks/",
+          "pos": "noun",
           "meaning": "Đôi tất, vớ",
           "example": "My warm socks are in the drawer.",
           "illustration": "👕",
@@ -278,6 +314,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Scarf",
           "phonetic": "/skɑːrf/",
+          "pos": "noun",
           "meaning": "Khăn quàng cổ",
           "example": "She wears a red scarf in winter.",
           "illustration": "👕",
@@ -286,6 +323,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Glasses",
           "phonetic": "/ˈɡlæsɪz/",
+          "pos": "noun",
           "meaning": "Kính mắt",
           "example": "Minh wears glasses when he reads.",
           "illustration": "👕",
@@ -294,6 +332,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Coat",
           "phonetic": "/koʊt/",
+          "pos": "noun",
           "meaning": "Áo choàng, áo khoác dày",
           "example": "Bring a heavy coat to Da Lat.",
           "illustration": "👕",
@@ -310,6 +349,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Sandals",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dép quai hậu",
           "example": "",
           "illustration": "👟"
@@ -317,6 +357,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Flip-flops",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dép xỏ ngón",
           "example": "",
           "illustration": "👟"
@@ -324,6 +365,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Slippers",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dép đi trong nhà",
           "example": "",
           "illustration": "👟"
@@ -331,6 +373,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "High heels",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giày cao gót",
           "example": "",
           "illustration": "👟"
@@ -338,6 +381,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Loafers",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giày lười",
           "example": "",
           "illustration": "👟"
@@ -345,6 +389,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Rain boots",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ủng đi mưa",
           "example": "",
           "illustration": "👟"
@@ -352,6 +397,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Shoelace",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dây giày",
           "example": "",
           "illustration": "👟"
@@ -359,6 +405,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Beanie",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mũ len tròn",
           "example": "",
           "illustration": "👟"
@@ -366,6 +413,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Beret",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mũ nồi",
           "example": "",
           "illustration": "👟"
@@ -373,6 +421,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Sun hat",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mũ rộng vành che nắng",
           "example": "",
           "illustration": "👟"
@@ -380,6 +429,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Mittens",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Găng tay hở ngón ấm",
           "example": "",
           "illustration": "👟"
@@ -387,6 +437,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Bow tie",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nơ đeo cổ",
           "example": "",
           "illustration": "👟"
@@ -394,6 +445,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Necktie",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cà vạt",
           "example": "",
           "illustration": "👟"
@@ -401,6 +453,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Suspenders",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dây đeo quần",
           "example": "",
           "illustration": "👟"
@@ -408,6 +461,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Sunglasses",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kính râm",
           "example": "",
           "illustration": "👟"
@@ -415,6 +469,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Wristwatch",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng hồ đeo tay",
           "example": "",
           "illustration": "👟"
@@ -422,6 +477,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Bracelet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vòng tay",
           "example": "",
           "illustration": "👟"
@@ -429,6 +485,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Necklace",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dây chuyền",
           "example": "",
           "illustration": "👟"
@@ -436,6 +493,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Earrings",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hoa tai",
           "example": "",
           "illustration": "👟"
@@ -443,6 +501,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Brooch",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trâm cài áo",
           "example": "",
           "illustration": "👟"
@@ -450,6 +509,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Hairpin",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kẹp tóc",
           "example": "",
           "illustration": "👟"
@@ -457,6 +517,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Headband",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Băng đô cài tóc",
           "example": "",
           "illustration": "👟"
@@ -464,6 +525,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Handbag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Túi xách tay",
           "example": "",
           "illustration": "👟"
@@ -471,6 +533,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Tote bag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Túi vải tote",
           "example": "",
           "illustration": "👟"
@@ -478,6 +541,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Briefcase",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cặp công sở",
           "example": "",
           "illustration": "👟"
@@ -485,6 +549,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Belt buckle",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khóa thắt lưng",
           "example": "",
           "illustration": "👟"
@@ -492,6 +557,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Handkerchief",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khăn mùi xoa",
           "example": "",
           "illustration": "👟"
@@ -499,6 +565,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Earmuffs",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chụp tai giữ ấm",
           "example": "",
           "illustration": "👟"
@@ -514,6 +581,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Cotton",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vải bông cotton",
           "example": "",
           "illustration": "🧵"
@@ -521,6 +589,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Wool",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Len lông cừu",
           "example": "",
           "illustration": "🧵"
@@ -528,6 +597,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Silk",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Lụa tơ tằm",
           "example": "",
           "illustration": "🧵"
@@ -535,6 +605,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Linen",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vải lanh",
           "example": "",
           "illustration": "🧵"
@@ -542,6 +613,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Velvet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vải nhung",
           "example": "",
           "illustration": "🧵"
@@ -549,6 +621,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Leather",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chất liệu da",
           "example": "",
           "illustration": "🧵"
@@ -556,6 +629,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Denim",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vải bò denim",
           "example": "",
           "illustration": "🧵"
@@ -563,6 +637,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Lace",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Vải ren",
           "example": "",
           "illustration": "🧵"
@@ -570,6 +645,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Suede",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Da lộn",
           "example": "",
           "illustration": "🧵"
@@ -577,6 +653,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Striped",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Họa tiết kẻ sọc",
           "example": "",
           "illustration": "🧵"
@@ -584,6 +661,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Plaid",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Họa tiết ca-rô",
           "example": "",
           "illustration": "🧵"
@@ -591,6 +669,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Polka dot",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Họa tiết chấm bi",
           "example": "",
           "illustration": "🧵"
@@ -598,6 +677,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Floral",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Họa tiết hoa",
           "example": "",
           "illustration": "🧵"
@@ -605,6 +685,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Collar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cổ áo",
           "example": "",
           "illustration": "🧵"
@@ -612,6 +693,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Sleeve",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tay áo",
           "example": "",
           "illustration": "🧵"
@@ -619,6 +701,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Cuff",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cổ tay áo",
           "example": "",
           "illustration": "🧵"
@@ -626,6 +709,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Zipper",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khóa kéo",
           "example": "",
           "illustration": "🧵"
@@ -633,6 +717,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Seam",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đường may",
           "example": "",
           "illustration": "🧵"
@@ -640,6 +725,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Hem",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Gấu áo / gấu quần",
           "example": "",
           "illustration": "🧵"
@@ -647,6 +733,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Embroidery",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thêu tay",
           "example": "",
           "illustration": "🧵"
@@ -654,6 +741,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Sewing machine",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy khâu",
           "example": "",
           "illustration": "🧵"
@@ -661,6 +749,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Thread spool",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cuộn chỉ may",
           "example": "",
           "illustration": "🧵"
@@ -668,6 +757,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Safety pin",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kim băng",
           "example": "",
           "illustration": "🧵"
@@ -675,6 +765,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Mannequin",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ma-nơ-canh",
           "example": "",
           "illustration": "🧵"
@@ -690,6 +781,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Fitting room",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phòng thử đồ",
           "example": "",
           "illustration": "🛍️"
@@ -697,6 +789,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Hanger",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Móc treo quần áo",
           "example": "",
           "illustration": "🛍️"
@@ -704,6 +797,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Price tag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhãn giá",
           "example": "",
           "illustration": "🛍️"
@@ -711,6 +805,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Tailor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thợ may",
           "example": "",
           "illustration": "🛍️"
@@ -718,6 +813,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Measuring tape",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thước dây đo đồ",
           "example": "",
           "illustration": "🛍️"
@@ -725,6 +821,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Dry cleaning",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Giặt khô",
           "example": "",
           "illustration": "🛍️"
@@ -732,6 +829,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Ironing board",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cầu là quần áo",
           "example": "",
           "illustration": "🛍️"
@@ -739,6 +837,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Clothesline",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dây phơi quần áo",
           "example": "",
           "illustration": "🛍️"
@@ -746,6 +845,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Clothespin",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kẹp phơi đồ",
           "example": "",
           "illustration": "🛍️"
@@ -753,6 +853,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Wrinkled",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Nhăn nhúm",
           "example": "",
           "illustration": "🛍️"
@@ -760,6 +861,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Tight",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Chật bó",
           "example": "",
           "illustration": "🛍️"
@@ -767,6 +869,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Baggy",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Rộng thùng thình",
           "example": "",
           "illustration": "🛍️"
@@ -774,6 +877,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Casual",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Phong cách thường ngày",
           "example": "",
           "illustration": "🛍️"
@@ -781,6 +885,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Vintage",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Phong cách cổ điển",
           "example": "",
           "illustration": "🛍️"
@@ -788,6 +893,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Trendy",
           "phonetic": "",
+          "pos": "adjective",
           "meaning": "Hợp thời trang",
           "example": "",
           "illustration": "🛍️"
@@ -795,6 +901,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Outfit",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trang phục phối bộ",
           "example": "",
           "illustration": "🛍️"
@@ -802,6 +909,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Boutique",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cửa hàng thời trang nhỏ",
           "example": "",
           "illustration": "🛍️"
@@ -809,6 +917,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Customer",
           "phonetic": "/ˈkʌstəmər/",
+          "pos": "noun",
           "meaning": "Khách hàng",
           "example": "Helpful staff make every customer smile.",
           "illustration": "🛍️",
@@ -817,6 +926,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Refund",
           "phonetic": "/ˈriːfʌnd/",
+          "pos": "noun",
           "meaning": "Khoản hoàn tiền",
           "example": "Customers can request a refund within seven days.",
           "illustration": "🛍️",
@@ -825,6 +935,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Exchange",
           "phonetic": "/ɪksˈtʃeɪndʒ/",
+          "pos": "verb",
           "meaning": "Đổi hàng",
           "example": "Can I exchange this jacket for a larger size?",
           "illustration": "🛍️",
@@ -833,6 +944,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Brand",
           "phonetic": "/brænd/",
+          "pos": "noun",
           "meaning": "Thương hiệu",
           "example": "This local brand is known for durability.",
           "illustration": "🛍️",
@@ -841,6 +953,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Quality",
           "phonetic": "/ˈkwɑːləti/",
+          "pos": "noun",
           "meaning": "Chất lượng",
           "example": "Good quality matters more than low price.",
           "illustration": "🛍️",
@@ -849,6 +962,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Warranty",
           "phonetic": "/ˈwɔːrənti/",
+          "pos": "noun",
           "meaning": "Chế độ bảo hành",
           "example": "The watch comes with a one-year warranty.",
           "illustration": "🛍️",
@@ -857,6 +971,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Cart",
           "phonetic": "/kɑːrt/",
+          "pos": "noun",
           "meaning": "Giỏ hàng",
           "example": "Add the backpack to your online cart.",
           "illustration": "🛍️",
@@ -865,6 +980,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Checkout",
           "phonetic": "/ˈtʃekaʊt/",
+          "pos": "noun",
           "meaning": "Quầy / bước thanh toán",
           "example": "Please review your items at checkout.",
           "illustration": "🛍️",
@@ -873,6 +989,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Delivery",
           "phonetic": "/dɪˈlɪvəri/",
+          "pos": "noun",
           "meaning": "Giao hàng",
           "example": "Online orders include free home delivery.",
           "illustration": "🛍️",
@@ -881,6 +998,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Try on",
           "phonetic": "/traɪ ɑːn/",
+          "pos": "phrase",
           "meaning": "Mặc thử, đi thử",
           "example": "May I try on these running shoes?",
           "illustration": "🛍️",
@@ -889,6 +1007,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Bargain",
           "phonetic": "/ˈbɑːrɡɪn/",
+          "pos": "noun",
           "meaning": "Món hời (giá rất tốt)",
           "example": "Buying quality shoes on sale is a real bargain.",
           "illustration": "🛍️",
@@ -897,6 +1016,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Consumerism",
           "phonetic": "/kənˈsjuːmərɪzəm/",
+          "pos": "noun",
           "meaning": "Chủ nghĩa tiêu dùng",
           "example": "Consumerism encourages excessive spending.",
           "illustration": "🛍️"
@@ -904,6 +1024,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Brand loyalty",
           "phonetic": "/brænd ˈlɔɪəlti/",
+          "pos": "noun",
           "meaning": "Lòng trung thành thương hiệu",
           "example": "Apple has strong brand loyalty.",
           "illustration": "🛍️"
@@ -911,6 +1032,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "E-commerce",
           "phonetic": "/ˈiːkɒmɜːs/",
+          "pos": "noun",
           "meaning": "Thương mại điện tử",
           "example": "E-commerce changed shopping habits.",
           "illustration": "🛍️"
@@ -918,6 +1040,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Impulse buying",
           "phonetic": "/ˈɪmpʌls ˈbaɪɪŋ/",
+          "pos": "noun",
           "meaning": "Mua bốc đồng",
           "example": "Impulse buying ruins budgets.",
           "illustration": "🛍️"
@@ -925,6 +1048,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Counterfeit",
           "phonetic": "/ˈkaʊntəfɪt/",
+          "pos": "noun",
           "meaning": "Hàng giả",
           "example": "Counterfeit goods damage real brands.",
           "illustration": "🛍️"
@@ -932,6 +1056,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Materialistic",
           "phonetic": "/məˌtɪəriəˈlɪstɪk/",
+          "pos": "adjective",
           "meaning": "Vật chất chủ nghĩa",
           "example": "Society has become materialistic.",
           "illustration": "🛍️"
@@ -939,6 +1064,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Retail therapy",
           "phonetic": "/ˈriːteɪl ˈθerəpi/",
+          "pos": "noun",
           "meaning": "Mua sắm xả stress",
           "example": "She uses retail therapy after a bad week.",
           "illustration": "🛍️"
@@ -946,6 +1072,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Cashier",
           "phonetic": "/kæˈʃɪər/",
+          "pos": "noun",
           "meaning": "Thu ngân",
           "example": "Pay the cashier at the counter.",
           "illustration": "🛍️"
@@ -953,6 +1080,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Inventory",
           "phonetic": "/ˈɪnvəntri/",
+          "pos": "noun",
           "meaning": "Hàng tồn kho",
           "example": "Our inventory is running low.",
           "illustration": "🛍️"
@@ -960,6 +1088,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Out of stock",
           "phonetic": "/aʊt əv stɒk/",
+          "pos": "phrase",
           "meaning": "Hết hàng",
           "example": "That item is out of stock.",
           "illustration": "🛍️"
@@ -967,6 +1096,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Merchandise",
           "phonetic": "/ˈmɜːtʃəndaɪz/",
+          "pos": "noun",
           "meaning": "Hàng hóa",
           "example": "All merchandise must be tagged.",
           "illustration": "🛍️"
@@ -974,6 +1104,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Coupon",
           "phonetic": "/ˈkuːpɒn/",
+          "pos": "noun",
           "meaning": "Phiếu giảm giá",
           "example": "Use this coupon for 10% off.",
           "illustration": "🛍️"
@@ -981,6 +1112,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Refund policy",
           "phonetic": "/ˈriːfʌnd ˈpɒləsi/",
+          "pos": "noun",
           "meaning": "Chính sách hoàn tiền",
           "example": "Read the refund policy first.",
           "illustration": "🛍️"
@@ -988,6 +1120,7 @@ export const CLOTHING_TOPIC = {
         {
           "word": "Aisle",
           "phonetic": "/aɪl/",
+          "pos": "noun",
           "meaning": "Lối đi giữa kệ",
           "example": "Cereals are in aisle 3.",
           "illustration": "🛍️"

@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_SHIPPING_LESSON = {
   icon: "🚚",
   examTag: "toeic",
   vocabulary: [
-    { word: "Shipment", phonetic: "/ˈʃɪpmənt/", meaning: "Lô hàng", example: "The shipment arrived on time.", illustration: "📦" },
-    { word: "Tracking number", phonetic: "/ˈtrækɪŋ ˈnʌmbər/", meaning: "Mã theo dõi", example: "Use the tracking number to check status.", illustration: "🔢" },
-    { word: "Carrier", phonetic: "/ˈkæriər/", meaning: "Đơn vị vận chuyển", example: "Which carrier do you use?", illustration: "🚛" },
-    { word: "Freight", phonetic: "/freɪt/", meaning: "Hàng vận chuyển/cước", example: "Freight charges are extra.", illustration: "📦" },
-    { word: "Customs", phonetic: "/ˈkʌstəmz/", meaning: "Hải quan", example: "The package is held at customs.", illustration: "🛂" },
-    { word: "Delay", phonetic: "/dɪˈleɪ/", meaning: "Chậm trễ", example: "There is a delay due to weather.", illustration: "⏰" },
-    { word: "Invoice", phonetic: "/ˈɪnvɔɪs/", meaning: "Hóa đơn", example: "Send the invoice by email.", illustration: "🧾" },
-    { word: "Order form", phonetic: "/ˈɔːdə fɔːm/", meaning: "Phiếu đặt hàng", example: "Fill out the order form online.", illustration: "📝" },
-    { word: "Backorder", phonetic: "/ˈbækɔːdər/", meaning: "Đơn chờ hàng", example: "The item is on backorder.", illustration: "⏳" },
-    { word: "Express", phonetic: "/ɪkˈspres/", meaning: "Giao nhanh", example: "We offer express shipping for a fee.", illustration: "⚡" }
+    { word: "Shipment", phonetic: "/ˈʃɪpmənt/", pos: "noun", meaning: "Lô hàng", example: "The shipment arrived on time.", illustration: "📦" },
+    { word: "Tracking number", phonetic: "/ˈtrækɪŋ ˈnʌmbər/", pos: "noun", meaning: "Mã theo dõi", example: "Use the tracking number to check status.", illustration: "🔢" },
+    { word: "Carrier", phonetic: "/ˈkæriər/", pos: "noun", meaning: "Đơn vị vận chuyển", example: "Which carrier do you use?", illustration: "🚛" },
+    { word: "Freight", phonetic: "/freɪt/", pos: "noun", meaning: "Hàng vận chuyển/cước", example: "Freight charges are extra.", illustration: "📦" },
+    { word: "Customs", phonetic: "/ˈkʌstəmz/", pos: "noun", meaning: "Hải quan", example: "The package is held at customs.", illustration: "🛂" },
+    { word: "Delay", phonetic: "/dɪˈleɪ/", pos: "noun", meaning: "Chậm trễ", example: "There is a delay due to weather.", illustration: "⏰" },
+    { word: "Invoice", phonetic: "/ˈɪnvɔɪs/", pos: "noun", meaning: "Hóa đơn", example: "Send the invoice by email.", illustration: "🧾" },
+    { word: "Order form", phonetic: "/ˈɔːdə fɔːm/", pos: "noun", meaning: "Phiếu đặt hàng", example: "Fill out the order form online.", illustration: "📝" },
+    { word: "Backorder", phonetic: "/ˈbækɔːdər/", pos: "noun", meaning: "Đơn chờ hàng", example: "The item is on backorder.", illustration: "⏳" },
+    { word: "Express", phonetic: "/ɪkˈspres/", pos: "adjective", meaning: "Giao nhanh", example: "We offer express shipping for a fee.", illustration: "⚡" }
   ],
   grammar: [
     {

@@ -9,16 +9,16 @@ export const TOEIC_GRAMMAR_PASSIVE_LESSON = {
   icon: "🔁",
   examTag: "toeic",
   vocabulary: [
-    { word: "Active voice", phonetic: "/ˈæktɪv vɔɪs/", meaning: "Thể chủ động", example: "Active voice is direct.", illustration: "🟢" },
-    { word: "Passive voice", phonetic: "/ˈpæsɪv vɔɪs/", meaning: "Thể bị động", example: "Passive voice focuses on the object.", illustration: "🔵" },
-    { word: "Agent", phonetic: "/ˈeɪdʒənt/", meaning: "Chủ thể hành động", example: "The agent is shown after 'by'.", illustration: "👤" },
-    { word: "Be approved", phonetic: "/biː əˈpruːvd/", meaning: "Được chấp thuận", example: "The plan was approved.", illustration: "✅" },
-    { word: "Be delivered", phonetic: "/biː dɪˈlɪvəd/", meaning: "Được giao", example: "The package will be delivered tomorrow.", illustration: "📦" },
-    { word: "Be informed", phonetic: "/biː ɪnˈfɔːmd/", meaning: "Được thông báo", example: "Employees were informed by email.", illustration: "📧" },
-    { word: "Be replaced", phonetic: "/biː rɪˈpleɪst/", meaning: "Được thay thế", example: "The CEO was replaced last year.", illustration: "🔄" },
-    { word: "Be conducted", phonetic: "/biː kənˈdʌktɪd/", meaning: "Được thực hiện", example: "A survey was conducted.", illustration: "📊" },
-    { word: "Be canceled", phonetic: "/biː ˈkænsəld/", meaning: "Bị hủy", example: "The flight was canceled.", illustration: "❌" },
-    { word: "Be implemented", phonetic: "/biː ˈɪmplɪmentɪd/", meaning: "Được triển khai", example: "The policy will be implemented.", illustration: "⚙️" }
+    { word: "Active voice", phonetic: "/ˈæktɪv vɔɪs/", pos: "noun", meaning: "Thể chủ động", example: "Active voice is direct.", illustration: "🟢" },
+    { word: "Passive voice", phonetic: "/ˈpæsɪv vɔɪs/", pos: "noun", meaning: "Thể bị động", example: "Passive voice focuses on the object.", illustration: "🔵" },
+    { word: "Agent", phonetic: "/ˈeɪdʒənt/", pos: "noun", meaning: "Chủ thể hành động", example: "The agent is shown after 'by'.", illustration: "👤" },
+    { word: "Be approved", phonetic: "/biː əˈpruːvd/", pos: "phrase", meaning: "Được chấp thuận", example: "The plan was approved.", illustration: "✅" },
+    { word: "Be delivered", phonetic: "/biː dɪˈlɪvəd/", pos: "phrase", meaning: "Được giao", example: "The package will be delivered tomorrow.", illustration: "📦" },
+    { word: "Be informed", phonetic: "/biː ɪnˈfɔːmd/", pos: "phrase", meaning: "Được thông báo", example: "Employees were informed by email.", illustration: "📧" },
+    { word: "Be replaced", phonetic: "/biː rɪˈpleɪst/", pos: "phrase", meaning: "Được thay thế", example: "The CEO was replaced last year.", illustration: "🔄" },
+    { word: "Be conducted", phonetic: "/biː kənˈdʌktɪd/", pos: "phrase", meaning: "Được thực hiện", example: "A survey was conducted.", illustration: "📊" },
+    { word: "Be canceled", phonetic: "/biː ˈkænsəld/", pos: "phrase", meaning: "Bị hủy", example: "The flight was canceled.", illustration: "❌" },
+    { word: "Be implemented", phonetic: "/biː ˈɪmplɪmentɪd/", pos: "phrase", meaning: "Được triển khai", example: "The policy will be implemented.", illustration: "⚙️" }
   ],
   grammar: [
     {

@@ -12,6 +12,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Sustainable",
       phonetic: "/səˈsteɪnəbl/",
+      pos: "adjective",
       meaning: "Bền vững",
       example: "We need sustainable energy sources.",
       illustration: "♻️"
@@ -19,6 +20,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Emission",
       phonetic: "/ɪˈmɪʃən/",
+      pos: "noun",
       meaning: "Khí thải",
       example: "Carbon emissions are rising globally.",
       illustration: "🏭"
@@ -26,6 +28,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Biodiversity",
       phonetic: "/ˌbaɪoʊdaɪˈvɜːrsɪti/",
+      pos: "noun",
       meaning: "Đa dạng sinh học",
       example: "Deforestation threatens biodiversity.",
       illustration: "🌿"
@@ -33,6 +36,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Renewable",
       phonetic: "/rɪˈnjuːəbl/",
+      pos: "adjective",
       meaning: "Tái tạo được",
       example: "Solar power is a renewable energy.",
       illustration: "☀️"
@@ -40,6 +44,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Urbanization",
       phonetic: "/ˌɜːrbənaɪˈzeɪʃən/",
+      pos: "noun",
       meaning: "Đô thị hóa",
       example: "Urbanization is increasing in developing countries.",
       illustration: "🏙️"
@@ -47,6 +52,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Deforestation",
       phonetic: "/diːˌfɒrɪˈsteɪʃən/",
+      pos: "noun",
       meaning: "Phá rừng",
       example: "Deforestation leads to habitat loss.",
       illustration: "🪓"
@@ -54,6 +60,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Congestion",
       phonetic: "/kənˈdʒɛstʃən/",
+      pos: "noun",
       meaning: "Tắc nghẽn",
       example: "Traffic congestion is a major urban problem.",
       illustration: "🚗"
@@ -61,6 +68,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Infrastructure",
       phonetic: "/ˈɪnfrəstrʌktʃər/",
+      pos: "noun",
       meaning: "Cơ sở hạ tầng",
       example: "The government invested in infrastructure.",
       illustration: "🛣️"
@@ -68,6 +76,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Preservation",
       phonetic: "/ˌprɛzərˈveɪʃən/",
+      pos: "noun",
       meaning: "Bảo tồn",
       example: "Cultural preservation is important.",
       illustration: "🏛️"
@@ -75,6 +84,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Contaminate",
       phonetic: "/kənˈtæmɪneɪt/",
+      pos: "verb",
       meaning: "Ô nhiễm / Nhiễm bẩn",
       example: "Factories contaminate nearby rivers.",
       illustration: "☠️"
@@ -82,6 +92,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Ecosystem",
       phonetic: "/ˈiːkoʊsɪstəm/",
+      pos: "noun",
       meaning: "Hệ sinh thái",
       example: "The ecosystem is fragile and complex.",
       illustration: "🌳"
@@ -89,6 +100,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Fossil fuel",
       phonetic: "/ˈfɒsəl fjuːəl/",
+      pos: "noun",
       meaning: "Nhiên liệu hóa thạch",
       example: "Burning fossil fuels causes pollution.",
       illustration: "⛽"
@@ -96,6 +108,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Carbon footprint",
       phonetic: "/ˈkɑːrbən ˈfʊtprɪnt/",
+      pos: "noun",
       meaning: "Dấu chân carbon",
       example: "We should reduce our carbon footprint.",
       illustration: "👣"
@@ -103,6 +116,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Recycle",
       phonetic: "/riːˈsaɪkl/",
+      pos: "verb",
       meaning: "Tái chế",
       example: "Please recycle plastic and paper.",
       illustration: "♻️"
@@ -110,6 +124,7 @@ export const IELTS_VOCAB_ENVIRONMENT_LESSON = {
     {
       word: "Endangered",
       phonetic: "/ɪnˈdeɪndʒərd/",
+      pos: "adjective",
       meaning: "Có nguy cơ tuyệt chủng",
       example: "Pandas are an endangered species.",
       illustration: "🐼"

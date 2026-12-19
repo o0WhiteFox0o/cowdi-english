@@ -12,6 +12,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Make a decision",
       phonetic: "/meɪk ə dɪˈsɪʒən/",
+      pos: "phrase",
       meaning: "Đưa ra quyết định",
       example: "We need to make a decision soon.",
       illustration: "🤔"
@@ -19,6 +20,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Take advantage of",
       phonetic: "/teɪk ədˈvæntɪdʒ ɒv/",
+      pos: "phrase",
       meaning: "Tận dụng",
       example: "Take advantage of this opportunity.",
       illustration: "🎯"
@@ -26,6 +28,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Pay attention to",
       phonetic: "/peɪ əˈtɛnʃən tuː/",
+      pos: "phrase",
       meaning: "Chú ý đến",
       example: "Pay attention to the details.",
       illustration: "👁️"
@@ -33,6 +36,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Come to terms with",
       phonetic: "/kʌm tuː tɜːrmz wɪð/",
+      pos: "phrase",
       meaning: "Chấp nhận",
       example: "She came to terms with the situation.",
       illustration: "🤝"
@@ -40,6 +44,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Get the hang of",
       phonetic: "/ɡɛt ðə hæŋ ɒv/",
+      pos: "phrase",
       meaning: "Bắt đầu quen / Nắm được",
       example: "I'm getting the hang of it now.",
       illustration: "💡"
@@ -47,6 +52,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "By all means",
       phonetic: "/baɪ ɔːl miːnz/",
+      pos: "phrase",
       meaning: "Tất nhiên / Cứ tự nhiên",
       example: "By all means, go ahead and try.",
       illustration: "✅"
@@ -54,6 +60,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "On behalf of",
       phonetic: "/ɒn bɪˈhɑːf ɒv/",
+      pos: "phrase",
       meaning: "Thay mặt cho",
       example: "I'm writing on behalf of the team.",
       illustration: "👥"
@@ -61,6 +68,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "In the long run",
       phonetic: "/ɪn ðə lɒŋ rʌn/",
+      pos: "phrase",
       meaning: "Về lâu dài",
       example: "In the long run, hard work pays off.",
       illustration: "🏃"
@@ -68,6 +76,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "At stake",
       phonetic: "/æt steɪk/",
+      pos: "phrase",
       meaning: "Đang bị đe doạ",
       example: "There's a lot at stake in this election.",
       illustration: "⚠️"
@@ -75,6 +84,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Bear in mind",
       phonetic: "/bɛr ɪn maɪnd/",
+      pos: "phrase",
       meaning: "Ghi nhớ",
       example: "Bear in mind that the deadline is Friday.",
       illustration: "🧠"
@@ -82,6 +92,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "On the verge of",
       phonetic: "/ɒn ðə vɜːrdʒ ɒv/",
+      pos: "phrase",
       meaning: "Sắp sửa",
       example: "The company is on the verge of bankruptcy.",
       illustration: "⚡"
@@ -89,6 +100,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "As a matter of fact",
       phonetic: "/æz ə ˈmætər ɒv fækt/",
+      pos: "phrase",
       meaning: "Thực ra",
       example: "As a matter of fact, I've already finished.",
       illustration: "☝️"
@@ -96,6 +108,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Miss the point",
       phonetic: "/mɪs ðə pɔɪnt/",
+      pos: "phrase",
       meaning: "Không hiểu ý",
       example: "I think you're missing the point.",
       illustration: "❌"
@@ -103,6 +116,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Piece of cake",
       phonetic: "/piːs ɒv keɪk/",
+      pos: "noun",
       meaning: "Dễ như ăn bánh",
       example: "The test was a piece of cake!",
       illustration: "🍰"
@@ -110,6 +124,7 @@ export const B2_VOCAB_COLLOCATIONS_LESSON = {
     {
       word: "Under the weather",
       phonetic: "/ˈʌndər ðə ˈwɛðər/",
+      pos: "adjective",
       meaning: "Không khoẻ",
       example: "I'm feeling a bit under the weather today.",
       illustration: "🤒"

@@ -12,6 +12,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Elaborate",
       phonetic: "/ɪˈlæbəreɪt/",
+      pos: "verb",
       meaning: "Nói chi tiết hơn",
       example: "Could you elaborate on that point?",
       illustration: "🔍"
@@ -19,6 +20,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Justify",
       phonetic: "/ˈdʒʌstɪfaɪ/",
+      pos: "verb",
       meaning: "Biện minh / Giải thích lý do",
       example: "You need to justify your choice.",
       illustration: "⚖️"
@@ -26,6 +28,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Compare and contrast",
       phonetic: "/kəmˈpɛr ənd ˈkɒntræst/",
+      pos: "phrase",
       meaning: "So sánh và đối chiếu",
       example: "Compare and contrast the two pictures.",
       illustration: "🔄"
@@ -33,6 +36,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Speculate",
       phonetic: "/ˈspɛkjʊleɪt/",
+      pos: "verb",
       meaning: "Suy đoán",
       example: "What do you think is happening? Speculate.",
       illustration: "🤔"
@@ -40,6 +44,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Hesitate",
       phonetic: "/ˈhɛzɪteɪt/",
+      pos: "verb",
       meaning: "Do dự",
       example: "Don't hesitate to ask questions.",
       illustration: "⏸️"
@@ -47,6 +52,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Fluency",
       phonetic: "/ˈfluːənsi/",
+      pos: "noun",
       meaning: "Sự trôi chảy",
       example: "Fluency is important in the speaking test.",
       illustration: "🌊"
@@ -54,6 +60,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Pronunciation",
       phonetic: "/prəˌnʌnsiˈeɪʃən/",
+      pos: "noun",
       meaning: "Phát âm",
       example: "Work on your pronunciation of difficult sounds.",
       illustration: "🗣️"
@@ -61,6 +68,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Interact",
       phonetic: "/ˌɪntərˈækt/",
+      pos: "verb",
       meaning: "Tương tác",
       example: "You need to interact with your partner.",
       illustration: "🤝"
@@ -68,6 +76,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Spontaneous",
       phonetic: "/spɒnˈteɪniəs/",
+      pos: "adjective",
       meaning: "Tự phát / Tự nhiên",
       example: "Try to be spontaneous in your responses.",
       illustration: "⚡"
@@ -75,6 +84,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Coherence",
       phonetic: "/koʊˈhɪrəns/",
+      pos: "noun",
       meaning: "Sự mạch lạc",
       example: "Your answer needs more coherence.",
       illustration: "🔗"
@@ -82,6 +92,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Rephrase",
       phonetic: "/riːˈfreɪz/",
+      pos: "verb",
       meaning: "Nói lại bằng cách khác",
       example: "If you don't know a word, rephrase your idea.",
       illustration: "🔁"
@@ -89,6 +100,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Convey",
       phonetic: "/kənˈveɪ/",
+      pos: "verb",
       meaning: "Truyền đạt",
       example: "Convey your opinion clearly.",
       illustration: "📢"
@@ -96,6 +108,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Articulate",
       phonetic: "/ɑːrˈtɪkjʊlɪt/",
+      pos: "adjective",
       meaning: "Phát âm rõ / Diễn đạt rõ ràng",
       example: "She is very articulate in English.",
       illustration: "🎯"
@@ -103,6 +116,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Paraphrase",
       phonetic: "/ˈpærəfreɪz/",
+      pos: "verb",
       meaning: "Diễn đạt lại",
       example: "Paraphrase the question to show understanding.",
       illustration: "📝"
@@ -110,6 +124,7 @@ export const B2_SPEAKING_PART1_LESSON = {
     {
       word: "Discourse",
       phonetic: "/ˈdɪskɔːrs/",
+      pos: "noun",
       meaning: "Diễn ngôn",
       example: "Use discourse markers to organize your speech.",
       illustration: "📊"

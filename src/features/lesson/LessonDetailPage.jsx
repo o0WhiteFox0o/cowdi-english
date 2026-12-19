@@ -21,6 +21,13 @@ import {
 } from '../vocab/wordProgress';
 import Icon from '../../components/Icon';
 import Emoji, { EmojiText } from '../../components/Emoji';
+import { resolveWordCardArt, resolveWordImage } from '../../utils/imageOverrides';
+import {
+  normalizeWordKey,
+  isWordRemembered,
+  isWordMayForget,
+  SEEN_REMEMBER_THRESHOLD,
+} from '../../../shared/notebook-core.js';
 
 /* Lesson is learned as a fixed sequence of parts (Duolingo-style) */
 const LESSON_STEPS = [
@@ -347,7 +354,7 @@ export default function LessonDetailPage() {
   const [searchParams] = useSearchParams();
   const practiceSlot = searchParams.get('practice') || null;
   const { isAdmin } = useAuth();
-  const { userData, addXP, addSkillXP, markLessonCompleted, recordLessonScore, recordLessonStars, incrementQuizzes, setWordStatus, getWordStatus, recordWordEncounter, recordQuestionResult, refreshWallet, completeLessonServer, claimServerReward } = useUser();
+  const { userData, addXP, addSkillXP, markLessonCompleted, recordLessonScore, recordLessonStars, incrementQuizzes, getWordStatus, recordWordEncounter, recordQuestionResult, refreshWallet, completeLessonServer, claimServerReward } = useUser();
   const { config: screenConfig, isTester: isScreenTester, ready: screenConfigReady } = useScreenConfig();
   const { getActivePetWithDecay, onLessonComplete } = usePet();
   const showToast = useToast();
@@ -1566,14 +1573,53 @@ export default function LessonDetailPage() {
           )}
           <div className="row g-3">
             {pagedVocab.map((v) => {
-              const status = getWordStatus(v.word);
+              const nbEntry = userData.notebook?.entries?.[normalizeWordKey(v.word)];
+              const wp = userData.wordProgress?.[getWordId(v)];
+              const memStatus = getWordMemoryStatus(wp, rules);
+              const isRem = isWordRemembered(nbEntry) || memStatus === 'known' || getWordStatus(v.word) === 'learned';
+              const isRev = isWordMayForget(nbEntry) || memStatus === 'review';
+              const cardArt = resolveWordCardArt(v.word);
+              const thumbSrc = v.image || cardArt?.sm || resolveWordImage(v.word);
+
               return (
                 <div className="col-12 col-md-6" key={v.word}>
-                  <div className="card shadow-sm h-100 card-hover vocab-card">
+                  <div className="card shadow-sm h-100 card-hover vocab-card" style={{ borderRadius: 16 }}>
                     <div className="card-body">
-                      <div className="d-flex justify-content-between align-items-start mb-2">
-                        <div className="d-flex align-items-center gap-2">
-                          <span style={{ fontSize: '1.5rem' }}><Emoji e={v.illustration || lesson.icon} size={28} /></span>
+                      <div className="d-flex justify-content-between align-items-start mb-2 gap-2">
+                        <div className="d-flex align-items-center gap-3">
+                          <div
+                            style={{
+                              width: 64,
+                              height: 64,
+                              borderRadius: 14,
+                              background: '#FFFDF7',
+                              border: '1.5px solid #EAE2D3',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              overflow: 'hidden',
+                              flexShrink: 0,
+                              padding: 3,
+                            }}
+                          >
+                            {thumbSrc ? (
+                              <img
+                                src={thumbSrc}
+                                srcSet={!v.image && cardArt?.srcSet ? cardArt.srcSet : undefined}
+                                sizes={!v.image && cardArt?.srcSet ? '64px' : undefined}
+                                alt={v.word}
+                                width={58}
+                                height={58}
+                                loading="lazy"
+                                decoding="async"
+                                style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 10 }}
+                              />
+                            ) : (
+                              <span className="fw-bold" style={{ fontSize: '1.35rem', color: '#6B5D4D' }}>
+                                {String(v.word || '?').charAt(0).toUpperCase()}
+                              </span>
+                            )}
+                          </div>
                           <div>
                             <div className="d-flex align-items-center gap-2 flex-wrap">
                               <h5 className="fw-bold text-cowdi-primary mb-0">{v.word}</h5>
@@ -1582,16 +1628,31 @@ export default function LessonDetailPage() {
                             <small className="text-muted font-monospace">{v.phonetic}</small>
                           </div>
                         </div>
-                        <div className="d-flex gap-1">
-                          <button className="btn btn-sm btn-outline-secondary" onClick={() => speakWord(v.word)} title="Nghe phát âm">
+                        <div className="d-flex align-items-center gap-2">
+                          {isRev ? (
+                            <span
+                              className="rounded-pill px-2 py-1 small fw-bold"
+                              style={{ background: '#FEF3C7', color: '#B45309', border: '1px solid #FCD34D', fontSize: '0.72rem' }}
+                            >
+                              Cần ôn lại
+                            </span>
+                          ) : isRem ? (
+                            <span
+                              className="d-inline-flex align-items-center gap-1 rounded-pill px-2 py-1 small fw-bold"
+                              style={{ background: '#DCFCE7', color: '#15803D', border: '1px solid #86EFAC', fontSize: '0.72rem' }}
+                            >
+                              <Icon name="check" size={12} /> Đã nhớ
+                            </span>
+                          ) : nbEntry ? (
+                            <span
+                              className="rounded-pill px-2 py-1 small fw-bold"
+                              style={{ background: '#F1F5F9', color: '#475569', border: '1px solid #CBD5E1', fontSize: '0.72rem' }}
+                            >
+                              Đã gặp {Math.min(Number(nbEntry.seenCount) || 1, SEEN_REMEMBER_THRESHOLD)}/{SEEN_REMEMBER_THRESHOLD}
+                            </span>
+                          ) : null}
+                          <button className="btn btn-sm btn-outline-secondary rounded-pill" onClick={() => speakWord(v.word)} title="Nghe phát âm">
                             <Icon name="sound" size={14} />
-                          </button>
-                          <button
-                            className={`btn btn-sm ${status === 'learned' ? 'btn-success' : status === 'learning' ? 'btn-outline-warning' : 'btn-outline-secondary'}`}
-                            onClick={() => setWordStatus(v.word, status === 'learned' ? 'new' : status === 'learning' ? 'learned' : 'learning')}
-                            title={status === 'learned' ? 'Đã thuộc' : status === 'learning' ? 'Đang học' : 'Đánh dấu học'}
-                          >
-                            {status === 'learned' ? <Icon name="check" size={14} /> : status === 'learning' ? <Icon name="book" size={14} /> : <Icon name="plus" size={14} />}
                           </button>
                         </div>
                       </div>

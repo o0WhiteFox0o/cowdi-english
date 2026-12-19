@@ -9,16 +9,16 @@ export const IELTS_VOCAB_GLOBALIZATION_LESSON = {
   icon: "🌍",
   examTag: "ielts",
   vocabulary: [
-    { word: "Globalization", phonetic: "/ˌɡləʊbəlaɪˈzeɪʃən/", meaning: "Toàn cầu hóa", example: "Globalization has connected economies worldwide.", illustration: "🌐" },
-    { word: "Multinational", phonetic: "/ˌmʌltiˈnæʃənəl/", meaning: "Đa quốc gia", example: "Multinational corporations dominate global markets.", illustration: "🏢" },
-    { word: "Cultural exchange", phonetic: "/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/", meaning: "Giao lưu văn hóa", example: "Student programs promote cultural exchange.", illustration: "🤝" },
-    { word: "Outsourcing", phonetic: "/ˈaʊtsɔːrsɪŋ/", meaning: "Thuê ngoài", example: "Outsourcing reduces operating costs.", illustration: "📞" },
-    { word: "Homogenization", phonetic: "/həˌmɒdʒənaɪˈzeɪʃən/", meaning: "Đồng nhất hóa", example: "Critics warn against cultural homogenization.", illustration: "🔄" },
-    { word: "Erosion", phonetic: "/ɪˈrəʊʒən/", meaning: "Sự xói mòn", example: "Globalization may cause erosion of local traditions.", illustration: "📉" },
-    { word: "Trade barrier", phonetic: "/treɪd ˈbæriər/", meaning: "Rào cản thương mại", example: "Removing trade barriers boosts exports.", illustration: "🚧" },
-    { word: "Interdependent", phonetic: "/ˌɪntədɪˈpendənt/", meaning: "Phụ thuộc lẫn nhau", example: "Modern economies are deeply interdependent.", illustration: "🔗" },
-    { word: "Westernization", phonetic: "/ˌwestənaɪˈzeɪʃən/", meaning: "Tây phương hóa", example: "Westernization influences fashion worldwide.", illustration: "👔" },
-    { word: "Sovereignty", phonetic: "/ˈsɒvrɪnti/", meaning: "Chủ quyền", example: "Globalization can challenge national sovereignty.", illustration: "🏛️" }
+    { word: "Globalization", phonetic: "/ˌɡləʊbəlaɪˈzeɪʃən/", pos: "noun", meaning: "Toàn cầu hóa", example: "Globalization has connected economies worldwide.", illustration: "🌐" },
+    { word: "Multinational", phonetic: "/ˌmʌltiˈnæʃənəl/", pos: "adjective", meaning: "Đa quốc gia", example: "Multinational corporations dominate global markets.", illustration: "🏢" },
+    { word: "Cultural exchange", phonetic: "/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/", pos: "noun", meaning: "Giao lưu văn hóa", example: "Student programs promote cultural exchange.", illustration: "🤝" },
+    { word: "Outsourcing", phonetic: "/ˈaʊtsɔːrsɪŋ/", pos: "noun", meaning: "Thuê ngoài", example: "Outsourcing reduces operating costs.", illustration: "📞" },
+    { word: "Homogenization", phonetic: "/həˌmɒdʒənaɪˈzeɪʃən/", pos: "noun", meaning: "Đồng nhất hóa", example: "Critics warn against cultural homogenization.", illustration: "🔄" },
+    { word: "Erosion", phonetic: "/ɪˈrəʊʒən/", pos: "noun", meaning: "Sự xói mòn", example: "Globalization may cause erosion of local traditions.", illustration: "📉" },
+    { word: "Trade barrier", phonetic: "/treɪd ˈbæriər/", pos: "noun", meaning: "Rào cản thương mại", example: "Removing trade barriers boosts exports.", illustration: "🚧" },
+    { word: "Interdependent", phonetic: "/ˌɪntədɪˈpendənt/", pos: "adjective", meaning: "Phụ thuộc lẫn nhau", example: "Modern economies are deeply interdependent.", illustration: "🔗" },
+    { word: "Westernization", phonetic: "/ˌwestənaɪˈzeɪʃən/", pos: "noun", meaning: "Tây phương hóa", example: "Westernization influences fashion worldwide.", illustration: "👔" },
+    { word: "Sovereignty", phonetic: "/ˈsɒvrɪnti/", pos: "noun", meaning: "Chủ quyền", example: "Globalization can challenge national sovereignty.", illustration: "🏛️" }
   ],
   grammar: [
     {

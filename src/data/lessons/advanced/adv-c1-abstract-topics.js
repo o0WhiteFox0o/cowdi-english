@@ -9,18 +9,18 @@ export const ADV_C1_ABSTRACT_TOPICS_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Ethics", phonetic: "/ˈeθɪks/", meaning: "Đạo đức học", example: "Medical ethics governs research with humans.", illustration: "⚖️" },
-    { word: "Morality", phonetic: "/məˈrælɪti/", meaning: "Đạo đức", example: "Morality varies across cultures.", illustration: "❤️" },
-    { word: "Justice", phonetic: "/ˈdʒʌstɪs/", meaning: "Công lý", example: "Restorative justice prioritizes healing.", illustration: "⚖️" },
-    { word: "Freedom", phonetic: "/ˈfriːdəm/", meaning: "Tự do", example: "Freedom of speech has limits.", illustration: "🕊️" },
-    { word: "Equality", phonetic: "/ɪˈkwɒlɪti/", meaning: "Bình đẳng", example: "Gender equality is a global issue.", illustration: "🤝" },
-    { word: "Dilemma", phonetic: "/dɪˈlemə/", meaning: "Tình thế tiến thoái lưỡng nan", example: "She faces an ethical dilemma.", illustration: "🤯" },
-    { word: "Paradox", phonetic: "/ˈpærədɒks/", meaning: "Nghịch lý", example: "The paradox of choice limits happiness.", illustration: "🔄" },
-    { word: "Ideology", phonetic: "/ˌaɪdiˈɒlədʒi/", meaning: "Hệ tư tưởng", example: "Ideology shapes public policy.", illustration: "💡" },
-    { word: "Pragmatic", phonetic: "/præɡˈmætɪk/", meaning: "Thực dụng", example: "We need a pragmatic approach.", illustration: "🛠️" },
-    { word: "Idealistic", phonetic: "/aɪˌdiəˈlɪstɪk/", meaning: "Lý tưởng hóa", example: "His view is rather idealistic.", illustration: "🌟" },
-    { word: "Sovereignty", phonetic: "/ˈsɒvrɪnti/", meaning: "Chủ quyền", example: "National sovereignty is contested.", illustration: "🏛️" },
-    { word: "Legitimacy", phonetic: "/lɪˈdʒɪtɪməsi/", meaning: "Tính chính danh", example: "The election's legitimacy was questioned.", illustration: "📜" }
+    { word: "Ethics", phonetic: "/ˈeθɪks/", pos: "noun", meaning: "Đạo đức học", example: "Medical ethics governs research with humans.", illustration: "⚖️" },
+    { word: "Morality", phonetic: "/məˈrælɪti/", pos: "noun", meaning: "Đạo đức", example: "Morality varies across cultures.", illustration: "❤️" },
+    { word: "Justice", phonetic: "/ˈdʒʌstɪs/", pos: "noun", meaning: "Công lý", example: "Restorative justice prioritizes healing.", illustration: "⚖️" },
+    { word: "Freedom", phonetic: "/ˈfriːdəm/", pos: "noun", meaning: "Tự do", example: "Freedom of speech has limits.", illustration: "🕊️" },
+    { word: "Equality", phonetic: "/ɪˈkwɒlɪti/", pos: "noun", meaning: "Bình đẳng", example: "Gender equality is a global issue.", illustration: "🤝" },
+    { word: "Dilemma", phonetic: "/dɪˈlemə/", pos: "noun", meaning: "Tình thế tiến thoái lưỡng nan", example: "She faces an ethical dilemma.", illustration: "🤯" },
+    { word: "Paradox", phonetic: "/ˈpærədɒks/", pos: "noun", meaning: "Nghịch lý", example: "The paradox of choice limits happiness.", illustration: "🔄" },
+    { word: "Ideology", phonetic: "/ˌaɪdiˈɒlədʒi/", pos: "noun", meaning: "Hệ tư tưởng", example: "Ideology shapes public policy.", illustration: "💡" },
+    { word: "Pragmatic", phonetic: "/præɡˈmætɪk/", pos: "adjective", meaning: "Thực dụng", example: "We need a pragmatic approach.", illustration: "🛠️" },
+    { word: "Idealistic", phonetic: "/aɪˌdiəˈlɪstɪk/", pos: "adjective", meaning: "Lý tưởng hóa", example: "His view is rather idealistic.", illustration: "🌟" },
+    { word: "Sovereignty", phonetic: "/ˈsɒvrɪnti/", pos: "noun", meaning: "Chủ quyền", example: "National sovereignty is contested.", illustration: "🏛️" },
+    { word: "Legitimacy", phonetic: "/lɪˈdʒɪtɪməsi/", pos: "noun", meaning: "Tính chính danh", example: "The election's legitimacy was questioned.", illustration: "📜" }
   ],
   grammar: [
     {

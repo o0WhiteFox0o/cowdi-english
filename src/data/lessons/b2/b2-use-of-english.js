@@ -12,6 +12,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Look forward to",
       phonetic: "/lʊk ˈfɔːrwərd tuː/",
+      pos: "phrasal verb",
       meaning: "Mong chờ",
       example: "I look forward to hearing from you.",
       illustration: "🤗"
@@ -19,6 +20,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Come up with",
       phonetic: "/kʌm ʌp wɪð/",
+      pos: "phrasal verb",
       meaning: "Nghĩ ra",
       example: "She came up with a great idea.",
       illustration: "💡"
@@ -26,6 +28,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Put up with",
       phonetic: "/pʊt ʌp wɪð/",
+      pos: "phrasal verb",
       meaning: "Chịu đựng",
       example: "I can't put up with this noise.",
       illustration: "😤"
@@ -33,6 +36,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Carry out",
       phonetic: "/ˈkæri aʊt/",
+      pos: "phrasal verb",
       meaning: "Thực hiện",
       example: "They carried out extensive research.",
       illustration: "🔬"
@@ -40,6 +44,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Break down",
       phonetic: "/breɪk daʊn/",
+      pos: "phrasal verb",
       meaning: "Hỏng / Phân tích",
       example: "The car broke down on the highway.",
       illustration: "🚗"
@@ -47,6 +52,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Turn out",
       phonetic: "/tɜːrn aʊt/",
+      pos: "phrasal verb",
       meaning: "Hoá ra",
       example: "It turned out to be a mistake.",
       illustration: "🔄"
@@ -54,6 +60,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Run out of",
       phonetic: "/rʌn aʊt ɒv/",
+      pos: "phrasal verb",
       meaning: "Hết / Cạn kiệt",
       example: "We ran out of milk this morning.",
       illustration: "🥛"
@@ -61,6 +68,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Make up for",
       phonetic: "/meɪk ʌp fɔːr/",
+      pos: "phrasal verb",
       meaning: "Bù đắp",
       example: "He tried to make up for his mistakes.",
       illustration: "🔧"
@@ -68,6 +76,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Take into account",
       phonetic: "/teɪk ˈɪntə əˈkaʊnt/",
+      pos: "phrase",
       meaning: "Xem xét / Tính đến",
       example: "We must take the cost into account.",
       illustration: "🧮"
@@ -75,6 +84,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Bring about",
       phonetic: "/brɪŋ əˈbaʊt/",
+      pos: "phrasal verb",
       meaning: "Gây ra / Mang lại",
       example: "Technology has brought about many changes.",
       illustration: "🔀"
@@ -82,6 +92,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Give rise to",
       phonetic: "/ɡɪv raɪz tuː/",
+      pos: "phrase",
       meaning: "Dẫn đến",
       example: "Pollution gives rise to health problems.",
       illustration: "📈"
@@ -89,6 +100,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Keep up with",
       phonetic: "/kiːp ʌp wɪð/",
+      pos: "phrasal verb",
       meaning: "Theo kịp",
       example: "It's hard to keep up with technology.",
       illustration: "🏃"
@@ -96,6 +108,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Set up",
       phonetic: "/sɛt ʌp/",
+      pos: "phrasal verb",
       meaning: "Thành lập / Thiết lập",
       example: "She set up her own business.",
       illustration: "🏢"
@@ -103,6 +116,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Figure out",
       phonetic: "/ˈfɪɡər aʊt/",
+      pos: "phrasal verb",
       meaning: "Tìm hiểu / Giải quyết",
       example: "I need to figure out the solution.",
       illustration: "🧩"
@@ -110,6 +124,7 @@ export const B2_USE_OF_ENGLISH_LESSON = {
     {
       word: "Point out",
       phonetic: "/pɔɪnt aʊt/",
+      pos: "phrasal verb",
       meaning: "Chỉ ra",
       example: "She pointed out several errors.",
       illustration: "👆"

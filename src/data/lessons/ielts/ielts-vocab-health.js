@@ -12,6 +12,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Obesity",
       phonetic: "/oʊˈbiːsɪti/",
+      pos: "noun",
       meaning: "Béo phì",
       example: "Childhood obesity is a growing concern.",
       illustration: "⚠️"
@@ -19,6 +20,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Sedentary",
       phonetic: "/ˈsedəntɛri/",
+      pos: "adjective",
       meaning: "Ít vận động",
       example: "A sedentary lifestyle increases health risks.",
       illustration: "🪑"
@@ -26,6 +28,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Well-being",
       phonetic: "/wɛl ˈbiːɪŋ/",
+      pos: "noun",
       meaning: "Sức khỏe tổng thể",
       example: "Exercise improves both physical and mental well-being.",
       illustration: "🧘"
@@ -33,6 +36,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Nutrition",
       phonetic: "/njuˈtrɪʃən/",
+      pos: "noun",
       meaning: "Dinh dưỡng",
       example: "Good nutrition is essential for children.",
       illustration: "🥗"
@@ -40,6 +44,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Chronic",
       phonetic: "/ˈkrɒnɪk/",
+      pos: "adjective",
       meaning: "Mãn tính",
       example: "Diabetes is a chronic disease.",
       illustration: "🏥"
@@ -47,6 +52,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Epidemic",
       phonetic: "/ˌɛpɪˈdɛmɪk/",
+      pos: "noun",
       meaning: "Dịch bệnh",
       example: "The flu epidemic affected millions.",
       illustration: "🦠"
@@ -54,6 +60,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Preventive",
       phonetic: "/prɪˈventɪv/",
+      pos: "adjective",
       meaning: "Phòng ngừa",
       example: "Preventive medicine saves lives and money.",
       illustration: "🛡️"
@@ -61,6 +68,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Life expectancy",
       phonetic: "/laɪf ɪkˈspektənsi/",
+      pos: "noun",
       meaning: "Tuổi thọ trung bình",
       example: "Life expectancy has increased significantly.",
       illustration: "📊"
@@ -68,6 +76,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Burnout",
       phonetic: "/ˈbɜːrnaʊt/",
+      pos: "noun",
       meaning: "Kiệt sức",
       example: "Many workers experience burnout from overwork.",
       illustration: "🔥"
@@ -75,6 +84,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Work-life balance",
       phonetic: "/wɜːrk laɪf ˈbæləns/",
+      pos: "noun",
       meaning: "Cân bằng công việc & cuộc sống",
       example: "Maintaining work-life balance is important.",
       illustration: "⚖️"
@@ -82,6 +92,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Addiction",
       phonetic: "/əˈdɪkʃən/",
+      pos: "noun",
       meaning: "Nghiện",
       example: "Phone addiction is common among teenagers.",
       illustration: "📵"
@@ -89,6 +100,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Therapy",
       phonetic: "/ˈθɛrəpi/",
+      pos: "noun",
       meaning: "Liệu pháp / Trị liệu",
       example: "She goes to therapy once a week.",
       illustration: "🧠"
@@ -96,6 +108,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Immune system",
       phonetic: "/ɪˈmjuːn ˈsɪstəm/",
+      pos: "noun",
       meaning: "Hệ miễn dịch",
       example: "A healthy diet boosts the immune system.",
       illustration: "💪"
@@ -103,6 +116,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Supplement",
       phonetic: "/ˈsʌplɪmənt/",
+      pos: "noun",
       meaning: "Thực phẩm bổ sung",
       example: "Many people take vitamin supplements.",
       illustration: "💊"
@@ -110,6 +124,7 @@ export const IELTS_VOCAB_HEALTH_LESSON = {
     {
       word: "Rehabilitation",
       phonetic: "/ˌriːəˌbɪlɪˈteɪʃən/",
+      pos: "noun",
       meaning: "Phục hồi chức năng",
       example: "He is in rehabilitation after surgery.",
       illustration: "🏋️"

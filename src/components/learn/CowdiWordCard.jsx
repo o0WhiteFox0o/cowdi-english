@@ -1,13 +1,13 @@
 // src/components/learn/CowdiWordCard.jsx — Thẻ từ Cowdi khổ A6 (105:148) dùng chung cho Phần A & Phần B (/w/:key)
 import { useState, useEffect, useRef } from 'react';
-import Emoji from '../Emoji';
+import Icon from '../Icon';
 import { PetAvatar } from '../../pet-rig/PetAvatar';
 import { COWDI_IMAGES } from '../../data/pets';
 import { resolveWordImage, resolveWordCardArt } from '../../utils/imageOverrides';
 import { resolveCardTopicStyle } from '../../data/config/cardTopics';
 import { toCardKey } from '../../../shared/card-key.js';
 import cardKeys from '../../../shared/card-keys.json';
-import { CORRECT_REMEMBER_THRESHOLD, SEEN_REMEMBER_THRESHOLD } from '../../../shared/notebook-core.js';
+import { CORRECT_REMEMBER_THRESHOLD, SEEN_REMEMBER_THRESHOLD, isWordRemembered } from '../../../shared/notebook-core.js';
 import './flashcard.css';
 
 /**
@@ -85,9 +85,9 @@ export default function CowdiWordCard({
   const chars = Math.max(wordText.length, 3);
   const isMultiline = wordText.includes(' ') && wordText.length > 11;
 
-  // Trạng thái sổ tay (chỉ đọc, ẩn nếu chưa có trong sổ)
+  // Trạng thái sổ tay theo công thức v5.0 (chỉ đọc, ẩn nếu chưa có trong sổ)
   const hasNotebook = Boolean(notebookEntry && typeof notebookEntry === 'object');
-  const isMastered = Boolean(notebookEntry?.mastered || notebookEntry?.status === 'mastered');
+  const isMastered = isWordRemembered(notebookEntry) || Boolean(notebookEntry?.mastered || notebookEntry?.status === 'mastered');
   const seenCount = notebookEntry?.seenCount ?? 0;
   const correctCount = notebookEntry?.correctCount ?? 0;
 
@@ -132,7 +132,7 @@ export default function CowdiWordCard({
                   onSpeakWord?.(e);
                 }}
               >
-                🔊
+                <Icon name="sound" size={18} />
               </button>
             </div>
 
@@ -148,11 +148,11 @@ export default function CowdiWordCard({
                   decoding="async"
                   onError={() => setImgFailed(true)}
                 />
-              ) : illus ? (
-                <div className="fc-art-emoji" aria-hidden="true">
-                  <Emoji e={illus} size={96} />
+              ) : (
+                <div className="fc-art-monogram" aria-hidden="true">
+                  {wordText.charAt(0).toUpperCase() || '?'}
                 </div>
-              ) : null}
+              )}
             </div>
 
             <div className="fc-front-bottom">
@@ -201,9 +201,11 @@ export default function CowdiWordCard({
                     loading="lazy"
                     onError={() => setImgFailed(true)}
                   />
-                ) : illus ? (
-                  <Emoji e={illus} size={42} />
-                ) : null}
+                ) : (
+                  <span className="fc-back-monogram" aria-hidden="true">
+                    {wordText.charAt(0).toUpperCase() || '?'}
+                  </span>
+                )}
               </div>
             </div>
 
@@ -236,7 +238,7 @@ export default function CowdiWordCard({
                     onSpeakExample?.(e, primaryEx.en);
                   }}
                 >
-                  <span aria-hidden="true">🔊</span>
+                  <Icon name="sound" size={16} />
                   <span>Nghe Cowdi đọc câu</span>
                 </button>
               </div>

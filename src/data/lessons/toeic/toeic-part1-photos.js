@@ -9,16 +9,16 @@ export const TOEIC_PART1_PHOTOS_LESSON = {
   icon: "📸",
   examTag: "toeic",
   vocabulary: [
-    { word: "Lean against", phonetic: "/liːn əˈɡenst/", meaning: "Tựa vào", example: "He is leaning against the wall.", illustration: "🧍" },
-    { word: "Hand out", phonetic: "/hænd aʊt/", meaning: "Phát tài liệu", example: "She is handing out flyers.", illustration: "📃" },
-    { word: "Stack", phonetic: "/stæk/", meaning: "Xếp chồng", example: "Boxes are stacked in the corner.", illustration: "📦" },
-    { word: "Pour", phonetic: "/pɔːr/", meaning: "Rót", example: "He is pouring coffee.", illustration: "☕" },
-    { word: "Reach for", phonetic: "/riːtʃ fɔːr/", meaning: "Với lấy", example: "She is reaching for a book.", illustration: "🤲" },
-    { word: "Adjust", phonetic: "/əˈdʒʌst/", meaning: "Điều chỉnh", example: "He is adjusting his tie.", illustration: "👔" },
-    { word: "Assemble", phonetic: "/əˈsembl/", meaning: "Lắp ráp", example: "They are assembling a desk.", illustration: "🔧" },
-    { word: "Inspect", phonetic: "/ɪnˈspekt/", meaning: "Kiểm tra", example: "A worker is inspecting the machine.", illustration: "🔍" },
-    { word: "Unload", phonetic: "/ʌnˈləʊd/", meaning: "Dỡ hàng", example: "Workers are unloading a truck.", illustration: "📦" },
-    { word: "Push", phonetic: "/pʊʃ/", meaning: "Đẩy", example: "He is pushing a cart.", illustration: "🛒" }
+    { word: "Lean against", phonetic: "/liːn əˈɡenst/", pos: "phrasal verb", meaning: "Tựa vào", example: "He is leaning against the wall.", illustration: "🧍" },
+    { word: "Hand out", phonetic: "/hænd aʊt/", pos: "phrasal verb", meaning: "Phát tài liệu", example: "She is handing out flyers.", illustration: "📃" },
+    { word: "Stack", phonetic: "/stæk/", pos: "verb", meaning: "Xếp chồng", example: "Boxes are stacked in the corner.", illustration: "📦" },
+    { word: "Pour", phonetic: "/pɔːr/", pos: "verb", meaning: "Rót", example: "He is pouring coffee.", illustration: "☕" },
+    { word: "Reach for", phonetic: "/riːtʃ fɔːr/", pos: "phrasal verb", meaning: "Với lấy", example: "She is reaching for a book.", illustration: "🤲" },
+    { word: "Adjust", phonetic: "/əˈdʒʌst/", pos: "verb", meaning: "Điều chỉnh", example: "He is adjusting his tie.", illustration: "👔" },
+    { word: "Assemble", phonetic: "/əˈsembl/", pos: "verb", meaning: "Lắp ráp", example: "They are assembling a desk.", illustration: "🔧" },
+    { word: "Inspect", phonetic: "/ɪnˈspekt/", pos: "verb", meaning: "Kiểm tra", example: "A worker is inspecting the machine.", illustration: "🔍" },
+    { word: "Unload", phonetic: "/ʌnˈləʊd/", pos: "verb", meaning: "Dỡ hàng", example: "Workers are unloading a truck.", illustration: "📦" },
+    { word: "Push", phonetic: "/pʊʃ/", pos: "verb", meaning: "Đẩy", example: "He is pushing a cart.", illustration: "🛒" }
   ],
   grammar: [
     {

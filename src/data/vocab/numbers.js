@@ -18,6 +18,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Zero",
           phonetic: "/ˈzɪroʊ/",
+          pos: "number",
           meaning: "Số không",
           example: "The temperature is zero degrees.",
           illustration: "0️⃣",
@@ -32,6 +33,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "One",
           phonetic: "/wʌn/",
+          pos: "number",
           meaning: "Một",
           example: "I have one brother.",
           illustration: "1️⃣",
@@ -46,6 +48,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Two",
           phonetic: "/tuː/",
+          pos: "number",
           meaning: "Hai",
           example: "She has two cats.",
           illustration: "2️⃣",
@@ -60,6 +63,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Three",
           phonetic: "/θriː/",
+          pos: "number",
           meaning: "Ba",
           example: "There are three chairs.",
           illustration: "3️⃣",
@@ -74,6 +78,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Four",
           phonetic: "/fɔːr/",
+          pos: "number",
           meaning: "Bốn",
           example: "A year has four seasons.",
           illustration: "4️⃣",
@@ -88,6 +93,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Five",
           phonetic: "/faɪv/",
+          pos: "number",
           meaning: "Năm",
           example: "I have five fingers on each hand.",
           illustration: "5️⃣",
@@ -102,6 +108,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Ten",
           phonetic: "/tɛn/",
+          pos: "number",
           meaning: "Mười",
           example: "Count from one to ten.",
           illustration: "🔟",
@@ -116,6 +123,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Twenty",
           phonetic: "/ˈtwɛnti/",
+          pos: "number",
           meaning: "Hai mươi",
           example: "She is twenty years old.",
           illustration: "2️⃣",
@@ -130,6 +138,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Fifty",
           phonetic: "/ˈfɪfti/",
+          pos: "number",
           meaning: "Năm mươi",
           example: "There are fifty students.",
           illustration: "5️⃣",
@@ -144,6 +153,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Hundred",
           phonetic: "/ˈhʌndrəd/",
+          pos: "number",
           meaning: "Một trăm",
           example: "I ran a hundred meters.",
           illustration: "💯",
@@ -158,6 +168,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Thousand",
           phonetic: "/ˈθaʊzənd/",
+          pos: "number",
           meaning: "Một nghìn",
           example: "A thousand people attended the concert.",
           illustration: "🔢",
@@ -172,6 +183,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Million",
           phonetic: "/ˈmɪljən/",
+          pos: "number",
           meaning: "Một triệu",
           example: "The city has two million people.",
           illustration: "🏙️",
@@ -186,6 +198,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Billion",
           phonetic: "/ˈbɪljən/",
+          pos: "number",
           meaning: "Một tỷ",
           example: "The Earth has eight billion people.",
           illustration: "🌍",
@@ -200,6 +213,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Dozen",
           phonetic: "/ˈdʌzən/",
+          pos: "noun",
           meaning: "Một tá (12)",
           example: "Buy a dozen eggs.",
           illustration: "🥚",
@@ -215,6 +229,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Pair",
           phonetic: "/pɛr/",
+          pos: "noun",
           meaning: "Một đôi / Một cặp",
           example: "I bought a pair of shoes.",
           illustration: "👟",
@@ -237,6 +252,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "First",
           phonetic: "/fɜːrst/",
+          pos: "number",
           meaning: "Thứ nhất",
           example: "She finished first in the race.",
           illustration: "🥇",
@@ -251,6 +267,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Second",
           phonetic: "/ˈsɛkənd/",
+          pos: "number",
           meaning: "Thứ hai",
           example: "He came in second place.",
           illustration: "🥈",
@@ -265,6 +282,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Third",
           phonetic: "/θɜːrd/",
+          pos: "number",
           meaning: "Thứ ba",
           example: "The third floor has the library.",
           illustration: "🥉",
@@ -279,6 +297,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Fourth",
           phonetic: "/fɔːrθ/",
+          pos: "number",
           meaning: "Thứ tư",
           example: "April is the fourth month.",
           illustration: "4️⃣",
@@ -293,6 +312,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Fifth",
           phonetic: "/fɪfθ/",
+          pos: "number",
           meaning: "Thứ năm",
           example: "Friday is the fifth day.",
           illustration: "5️⃣",
@@ -307,6 +327,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Tenth",
           phonetic: "/tɛnθ/",
+          pos: "number",
           meaning: "Thứ mười",
           example: "Today is the tenth of March.",
           illustration: "🔟",
@@ -321,6 +342,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Last",
           phonetic: "/læst/",
+          pos: "adjective",
           meaning: "Cuối cùng",
           example: "He was the last one to leave.",
           illustration: "🔚",
@@ -335,6 +357,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Next",
           phonetic: "/nɛkst/",
+          pos: "adjective",
           meaning: "Kế tiếp",
           example: "The next bus arrives at 3 PM.",
           illustration: "⏭️",
@@ -349,6 +372,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Previous",
           phonetic: "/ˈpriːviəs/",
+          pos: "adjective",
           meaning: "Trước đó",
           example: "Review the previous lesson.",
           illustration: "⏮️",
@@ -363,6 +387,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Half",
           phonetic: "/hæf/",
+          pos: "noun",
           meaning: "Một nửa",
           example: "Cut the apple in half.",
           illustration: "🍎",
@@ -379,6 +404,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Quarter",
           phonetic: "/ˈkwɔːrtər/",
+          pos: "noun",
           meaning: "Một phần tư",
           example: "A quarter of the class is absent.",
           illustration: "🔲",
@@ -393,6 +419,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Double",
           phonetic: "/ˈdʌbəl/",
+          pos: "verb",
           meaning: "Gấp đôi",
           example: "Double the amount of sugar.",
           illustration: "✖️",
@@ -408,6 +435,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Triple",
           phonetic: "/ˈtrɪpəl/",
+          pos: "verb",
           meaning: "Gấp ba",
           example: "The price tripled this year.",
           illustration: "3️⃣",
@@ -431,6 +459,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Add",
           phonetic: "/æd/",
+          pos: "verb",
           meaning: "Cộng",
           example: "Add 5 and 3 to get 8.",
           illustration: "➕",
@@ -446,6 +475,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Subtract",
           phonetic: "/səbˈtrækt/",
+          pos: "verb",
           meaning: "Trừ",
           example: "Subtract 2 from 10.",
           illustration: "➖",
@@ -460,6 +490,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Multiply",
           phonetic: "/ˈmʌltɪplaɪ/",
+          pos: "verb",
           meaning: "Nhân",
           example: "Multiply 4 by 5 to get 20.",
           illustration: "✖️",
@@ -475,6 +506,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Divide",
           phonetic: "/dɪˈvaɪd/",
+          pos: "verb",
           meaning: "Chia",
           example: "Divide 12 by 3 to get 4.",
           illustration: "➗",
@@ -490,6 +522,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Equal",
           phonetic: "/ˈiːkwəl/",
+          pos: "verb",
           meaning: "Bằng",
           example: "Two plus two equals four.",
           illustration: "🟰",
@@ -505,6 +538,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Total",
           phonetic: "/ˈtoʊtəl/",
+          pos: "noun",
           meaning: "Tổng cộng",
           example: "The total cost is 100 dollars.",
           illustration: "🧮",
@@ -519,6 +553,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Average",
           phonetic: "/ˈævərɪdʒ/",
+          pos: "noun",
           meaning: "Trung bình",
           example: "The average score is 75.",
           illustration: "📊",
@@ -533,6 +568,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Percent",
           phonetic: "/pərˈsɛnt/",
+          pos: "noun",
           meaning: "Phần trăm",
           example: "He scored 90 percent on the test.",
           illustration: "%",
@@ -549,6 +585,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Meter",
           phonetic: "/ˈmiːtər/",
+          pos: "noun",
           meaning: "Mét",
           example: "The pool is 50 meters long.",
           illustration: "📏",
@@ -563,6 +600,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Kilogram",
           phonetic: "/ˈkɪləɡræm/",
+          pos: "noun",
           meaning: "Ki-lô-gam",
           example: "The bag weighs 5 kilograms.",
           illustration: "⚖️",
@@ -577,6 +615,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Temperature",
           phonetic: "/ˈtɛmpərətʃər/",
+          pos: "noun",
           meaning: "Nhiệt độ",
           example: "The temperature is 30 degrees.",
           illustration: "🌡️",
@@ -591,6 +630,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Distance",
           phonetic: "/ˈdɪstəns/",
+          pos: "noun",
           meaning: "Khoảng cách",
           example: "The distance to school is 2 km.",
           illustration: "📍",
@@ -614,6 +654,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Six",
           phonetic: "/sɪks/",
+          pos: "number",
           meaning: "Sáu",
           example: "Six eggs.",
           illustration: "6️⃣"
@@ -627,6 +668,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Seven",
           phonetic: "/ˈsɛvən/",
+          pos: "number",
           meaning: "Bảy",
           example: "Seven days.",
           illustration: "7️⃣"
@@ -640,6 +682,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Eight",
           phonetic: "/eɪt/",
+          pos: "number",
           meaning: "Tám",
           example: "Eight legs.",
           illustration: "8️⃣"
@@ -653,6 +696,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Nine",
           phonetic: "/naɪn/",
+          pos: "number",
           meaning: "Chín",
           example: "Nine lives.",
           illustration: "9️⃣"
@@ -666,6 +710,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Eleven",
           phonetic: "/ɪˈlɛvən/",
+          pos: "number",
           meaning: "Mười một",
           example: "Eleven people.",
           illustration: "1️⃣1️⃣"
@@ -679,6 +724,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Twelve",
           phonetic: "/twɛlv/",
+          pos: "number",
           meaning: "Mười hai",
           example: "Twelve months.",
           illustration: "1️⃣2️⃣"
@@ -692,6 +738,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Thirteen",
           phonetic: "/ˌθɜːrˈtiːn/",
+          pos: "number",
           meaning: "Mười ba",
           example: "Lucky thirteen.",
           illustration: "1️⃣3️⃣"
@@ -705,6 +752,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Fourteen",
           phonetic: "/ˌfɔːrˈtiːn/",
+          pos: "number",
           meaning: "Mười bốn",
           example: "Fourteen days.",
           illustration: "1️⃣4️⃣"
@@ -718,6 +766,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Fifteen",
           phonetic: "/ˌfɪfˈtiːn/",
+          pos: "number",
           meaning: "Mười lăm",
           example: "Fifteen minutes.",
           illustration: "1️⃣5️⃣"
@@ -731,6 +780,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Sixteen",
           phonetic: "/ˌsɪksˈtiːn/",
+          pos: "number",
           meaning: "Mười sáu",
           example: "Sixteen candles.",
           illustration: "1️⃣6️⃣"
@@ -744,6 +794,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Seventeen",
           phonetic: "/ˌsɛvənˈtiːn/",
+          pos: "number",
           meaning: "Mười bảy",
           example: "Seventeen years old.",
           illustration: "1️⃣7️⃣"
@@ -757,6 +808,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Eighteen",
           phonetic: "/ˌeɪˈtiːn/",
+          pos: "number",
           meaning: "Mười tám",
           example: "Eighteen is adult.",
           illustration: "1️⃣8️⃣"
@@ -770,6 +822,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Nineteen",
           phonetic: "/ˌnaɪnˈtiːn/",
+          pos: "number",
           meaning: "Mười chín",
           example: "Nineteen students.",
           illustration: "1️⃣9️⃣"
@@ -783,6 +836,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Thirty",
           phonetic: "/ˈθɜːrti/",
+          pos: "number",
           meaning: "Ba mươi",
           example: "Thirty people.",
           illustration: "3️⃣0️⃣"
@@ -796,6 +850,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Forty",
           phonetic: "/ˈfɔːrti/",
+          pos: "number",
           meaning: "Bốn mươi",
           example: "Forty winks.",
           illustration: "4️⃣0️⃣"
@@ -809,6 +864,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Sixty",
           phonetic: "/ˈsɪksti/",
+          pos: "number",
           meaning: "Sáu mươi",
           example: "Sixty seconds.",
           illustration: "6️⃣0️⃣"
@@ -822,6 +878,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Seventy",
           phonetic: "/ˈsɛvənti/",
+          pos: "number",
           meaning: "Bảy mươi",
           example: "Seventy years.",
           illustration: "7️⃣0️⃣"
@@ -835,6 +892,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Eighty",
           phonetic: "/ˈeɪti/",
+          pos: "number",
           meaning: "Tám mươi",
           example: "Eighty percent.",
           illustration: "8️⃣0️⃣"
@@ -848,6 +906,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Ninety",
           phonetic: "/ˈnaɪnti/",
+          pos: "number",
           meaning: "Chín mươi",
           example: "Ninety points.",
           illustration: "9️⃣0️⃣"
@@ -861,6 +920,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Trillion",
           phonetic: "/ˈtrɪljən/",
+          pos: "number",
           meaning: "Nghìn tỷ",
           example: "National debt trillion.",
           illustration: "💴"
@@ -874,6 +934,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Quadruple",
           phonetic: "/kwɒˈdruːpəl/",
+          pos: "adjective",
           meaning: "Gấp bốn",
           example: "Quadruple income.",
           illustration: "🔢"
@@ -887,6 +948,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Couple",
           phonetic: "/ˈkʌpəl/",
+          pos: "noun",
           meaning: "Một vài",
           example: "A couple of hours.",
           illustration: "2️⃣"
@@ -900,6 +962,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Several",
           phonetic: "/ˈsɛvərəl/",
+          pos: "determiner",
           meaning: "Vài",
           example: "Several times.",
           illustration: "🔢"
@@ -913,6 +976,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Few",
           phonetic: "/fjuː/",
+          pos: "determiner",
           meaning: "Ít, vài (đếm được)",
           example: "A few friends.",
           illustration: "🔢"
@@ -926,6 +990,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Many",
           phonetic: "/ˈmɛni/",
+          pos: "determiner",
           meaning: "Nhiều",
           example: "Many people.",
           illustration: "🔢"
@@ -939,6 +1004,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Most",
           phonetic: "/moʊst/",
+          pos: "determiner",
           meaning: "Hầu hết",
           example: "Most students.",
           illustration: "🔢"
@@ -952,6 +1018,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "All",
           phonetic: "/ɔːl/",
+          pos: "determiner",
           meaning: "Tất cả",
           example: "All of us.",
           illustration: "🔢"
@@ -965,6 +1032,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "None",
           phonetic: "/nʌn/",
+          pos: "pronoun",
           meaning: "Không có",
           example: "None of them.",
           illustration: "0️⃣"
@@ -978,6 +1046,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Some",
           phonetic: "/sʌm/",
+          pos: "determiner",
           meaning: "Một số",
           example: "Some money.",
           illustration: "🔢"
@@ -991,6 +1060,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Any",
           phonetic: "/ˈɛni/",
+          pos: "determiner",
           meaning: "Bất kỳ",
           example: "Any questions?",
           illustration: "❓"
@@ -1004,6 +1074,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Each",
           phonetic: "/iːtʃ/",
+          pos: "determiner",
           meaning: "Mỗi",
           example: "Each student.",
           illustration: "👤"
@@ -1017,6 +1088,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Every",
           phonetic: "/ˈɛvri/",
+          pos: "determiner",
           meaning: "Mỗi / hàng",
           example: "Every day.",
           illustration: "🔁"
@@ -1030,6 +1102,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Both",
           phonetic: "/boʊθ/",
+          pos: "determiner",
           meaning: "Cả hai",
           example: "Both of us.",
           illustration: "2️⃣"
@@ -1043,6 +1116,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Either",
           phonetic: "/ˈaɪðər/",
+          pos: "determiner",
           meaning: "Một trong hai",
           example: "Either one.",
           illustration: "↔️"
@@ -1056,6 +1130,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Neither",
           phonetic: "/ˈnaɪðər/",
+          pos: "determiner",
           meaning: "Không ai trong hai",
           example: "Neither option.",
           illustration: "🚫"
@@ -1069,6 +1144,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Sixth",
           phonetic: "/sɪksθ/",
+          pos: "number",
           meaning: "Thứ sáu",
           example: "Sixth sense.",
           illustration: "6️⃣"
@@ -1082,6 +1158,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Seventh",
           phonetic: "/ˈsɛvənθ/",
+          pos: "number",
           meaning: "Thứ bảy",
           example: "Seventh day.",
           illustration: "7️⃣"
@@ -1095,6 +1172,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Eighth",
           phonetic: "/eɪtθ/",
+          pos: "number",
           meaning: "Thứ tám",
           example: "Eighth grade.",
           illustration: "8️⃣"
@@ -1108,6 +1186,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Ninth",
           phonetic: "/naɪnθ/",
+          pos: "number",
           meaning: "Thứ chín",
           example: "Ninth inning.",
           illustration: "9️⃣"
@@ -1121,6 +1200,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Plus",
           phonetic: "/plʌs/",
+          pos: "preposition",
           meaning: "Cộng",
           example: "Two plus two.",
           illustration: "➕"
@@ -1134,6 +1214,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Minus",
           phonetic: "/ˈmaɪnəs/",
+          pos: "preposition",
           meaning: "Trừ",
           example: "Ten minus three.",
           illustration: "➖"
@@ -1147,6 +1228,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Times",
           phonetic: "/taɪmz/",
+          pos: "preposition",
           meaning: "Nhân",
           example: "Three times four.",
           illustration: "✖️"
@@ -1160,6 +1242,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Divided by",
           phonetic: "/dɪˈvaɪdɪd baɪ/",
+          pos: "phrase",
           meaning: "Chia cho",
           example: "Ten divided by two.",
           illustration: "➗"
@@ -1173,6 +1256,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Equals",
           phonetic: "/ˈiːkwəlz/",
+          pos: "verb",
           meaning: "Bằng",
           example: "One plus one equals two.",
           illustration: "🟰"
@@ -1186,6 +1270,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Sum",
           phonetic: "/sʌm/",
+          pos: "noun",
           meaning: "Tổng",
           example: "The sum of numbers.",
           illustration: "➕"
@@ -1199,6 +1284,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Maximum",
           phonetic: "/ˈmæksɪməm/",
+          pos: "adjective",
           meaning: "Tối đa",
           example: "Maximum speed.",
           illustration: "⬆️"
@@ -1212,6 +1298,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Minimum",
           phonetic: "/ˈmɪnɪməm/",
+          pos: "adjective",
           meaning: "Tối thiểu",
           example: "Minimum wage.",
           illustration: "⬇️"
@@ -1225,6 +1312,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Count",
           phonetic: "/kaʊnt/",
+          pos: "verb",
           meaning: "Đếm",
           example: "Count to ten.",
           illustration: "🔢"
@@ -1238,6 +1326,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Number",
           phonetic: "/ˈnʌmbər/",
+          pos: "noun",
           meaning: "Con số",
           example: "My phone number.",
           illustration: "🔢"
@@ -1251,6 +1340,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Digit",
           phonetic: "/ˈdɪdʒɪt/",
+          pos: "noun",
           meaning: "Chữ số",
           example: "A four-digit code.",
           illustration: "🔢"
@@ -1264,6 +1354,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Even",
           phonetic: "/ˈiːvən/",
+          pos: "adjective",
           meaning: "Số chẵn",
           example: "Even numbers.",
           illustration: "2️⃣"
@@ -1277,6 +1368,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Odd",
           phonetic: "/ɒd/",
+          pos: "adjective",
           meaning: "Số lẻ",
           example: "Odd numbers.",
           illustration: "1️⃣"
@@ -1290,6 +1382,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Prime",
           phonetic: "/praɪm/",
+          pos: "adjective",
           meaning: "Số nguyên tố",
           example: "A prime number.",
           illustration: "🔢"
@@ -1303,6 +1396,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Decimal",
           phonetic: "/ˈdɛsɪməl/",
+          pos: "noun",
           meaning: "Số thập phân",
           example: "A decimal point.",
           illustration: "."
@@ -1316,6 +1410,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Fraction",
           phonetic: "/ˈfrækʃən/",
+          pos: "noun",
           meaning: "Phân số",
           example: "A simple fraction.",
           illustration: "½"
@@ -1329,6 +1424,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Percentage",
           phonetic: "/pərˈsɛntɪdʒ/",
+          pos: "noun",
           meaning: "Tỷ lệ phần trăm",
           example: "A high percentage.",
           illustration: "📊"
@@ -1342,6 +1438,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Ratio",
           phonetic: "/ˈreɪʃioʊ/",
+          pos: "noun",
           meaning: "Tỷ lệ",
           example: "A 2:1 ratio.",
           illustration: "⚖️"
@@ -1355,6 +1452,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Statistics",
           phonetic: "/stəˈtɪstɪks/",
+          pos: "noun",
           meaning: "Thống kê",
           example: "Sports statistics.",
           illustration: "📊"
@@ -1368,6 +1466,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Measure",
           phonetic: "/ˈmɛʒər/",
+          pos: "verb",
           meaning: "Đo lường",
           example: "Measure twice.",
           illustration: "📏"
@@ -1381,6 +1480,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Weigh",
           phonetic: "/weɪ/",
+          pos: "verb",
           meaning: "Cân",
           example: "Weigh the fruit.",
           illustration: "⚖️"
@@ -1394,6 +1494,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Length",
           phonetic: "/lɛŋθ/",
+          pos: "noun",
           meaning: "Chiều dài",
           example: "Measure the length.",
           illustration: "📏"
@@ -1407,6 +1508,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Width",
           phonetic: "/wɪdθ/",
+          pos: "noun",
           meaning: "Chiều rộng",
           example: "The width is 5m.",
           illustration: "📐"
@@ -1420,6 +1522,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Height",
           phonetic: "/haɪt/",
+          pos: "noun",
           meaning: "Chiều cao",
           example: "My height is 170cm.",
           illustration: "📏"
@@ -1433,6 +1536,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Weight",
           phonetic: "/weɪt/",
+          pos: "noun",
           meaning: "Cân nặng",
           example: "Check your weight.",
           illustration: "⚖️"
@@ -1446,6 +1550,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Inch",
           phonetic: "/ɪntʃ/",
+          pos: "noun",
           meaning: "Inch",
           example: "One inch.",
           illustration: "📏"
@@ -1459,6 +1564,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Foot",
           phonetic: "/fʊt/",
+          pos: "noun",
           meaning: "Foot (đơn vị)",
           example: "Six feet tall.",
           illustration: "📏"
@@ -1472,6 +1578,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Kilometer",
           phonetic: "/kɪˈlɒmɪtər/",
+          pos: "noun",
           meaning: "Ki-lô-mét",
           example: "Five kilometers.",
           illustration: "🛣️"
@@ -1485,6 +1592,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Mile",
           phonetic: "/maɪl/",
+          pos: "noun",
           meaning: "Dặm",
           example: "One mile.",
           illustration: "🛣️"
@@ -1498,6 +1606,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Gram",
           phonetic: "/ɡræm/",
+          pos: "noun",
           meaning: "Gram",
           example: "Ten grams.",
           illustration: "⚖️"
@@ -1511,6 +1620,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Pound",
           phonetic: "/paʊnd/",
+          pos: "noun",
           meaning: "Pound",
           example: "Five pounds.",
           illustration: "⚖️"
@@ -1524,6 +1634,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Ounce",
           phonetic: "/aʊns/",
+          pos: "noun",
           meaning: "Ounce",
           example: "Eight ounces.",
           illustration: "⚖️"
@@ -1537,6 +1648,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Liter",
           phonetic: "/ˈliːtər/",
+          pos: "noun",
           meaning: "Lít",
           example: "Two liters.",
           illustration: "🧪"
@@ -1550,6 +1662,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Gallon",
           phonetic: "/ˈɡælən/",
+          pos: "noun",
           meaning: "Gallon",
           example: "Gas by the gallon.",
           illustration: "🛢️"
@@ -1563,6 +1676,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Score",
           phonetic: "/skɔːr/",
+          pos: "noun",
           meaning: "Điểm số / (cổ) hai mươi",
           example: "Four score years.",
           illustration: "🔢"
@@ -1576,6 +1690,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Infinite",
           phonetic: "/ˈɪnfɪnɪt/",
+          pos: "adjective",
           meaning: "Vô hạn",
           example: "Infinite possibilities.",
           illustration: "♾️"
@@ -1589,6 +1704,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Unlimited",
           phonetic: "/ʌnˈlɪmɪtɪd/",
+          pos: "adjective",
           meaning: "Không giới hạn",
           example: "Unlimited data.",
           illustration: "♾️"
@@ -1602,6 +1718,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Single",
           phonetic: "/ˈsɪŋɡəl/",
+          pos: "adjective",
           meaning: "Đơn / một",
           example: "A single room.",
           illustration: "1️⃣"
@@ -1615,6 +1732,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Multiple",
           phonetic: "/ˈmʌltɪpəl/",
+          pos: "adjective",
           meaning: "Nhiều",
           example: "Multiple choice.",
           illustration: "🔢"
@@ -1628,6 +1746,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Only",
           phonetic: "/ˈoʊnli/",
+          pos: "adverb",
           meaning: "Chỉ",
           example: "Only one.",
           illustration: "1️⃣"
@@ -1641,6 +1760,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Twice",
           phonetic: "/twaɪs/",
+          pos: "adverb",
           meaning: "Hai lần",
           example: "Come twice a week.",
           illustration: "2️⃣"
@@ -1654,6 +1774,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Thrice",
           phonetic: "/θraɪs/",
+          pos: "adverb",
           meaning: "Ba lần",
           example: "Thrice blessed.",
           illustration: "3️⃣"
@@ -1667,6 +1788,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Once",
           phonetic: "/wʌns/",
+          pos: "adverb",
           meaning: "Một lần",
           example: "Once a day.",
           illustration: "1️⃣"
@@ -1680,6 +1802,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Many times",
           phonetic: "/ˈmɛni taɪmz/",
+          pos: "phrase",
           meaning: "Nhiều lần",
           example: "Been there many times.",
           illustration: "🔁"
@@ -1693,6 +1816,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Few times",
           phonetic: "/fjuː taɪmz/",
+          pos: "phrase",
           meaning: "Vài lần",
           example: "Met a few times.",
           illustration: "🔢"
@@ -1706,6 +1830,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Calculate",
           phonetic: "/ˈkælkjəleɪt/",
+          pos: "verb",
           meaning: "Tính toán",
           example: "Calculate the sum.",
           illustration: "🧮"
@@ -1719,6 +1844,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Estimate",
           phonetic: "/ˈɛstɪmeɪt/",
+          pos: "verb",
           meaning: "Ước tính",
           example: "Estimate the cost.",
           illustration: "📊"
@@ -1732,6 +1858,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Approximate",
           phonetic: "/əˈprɒksɪmət/",
+          pos: "adjective",
           meaning: "Xấp xỉ",
           example: "Approximate value.",
           illustration: "≈"
@@ -1745,6 +1872,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Round",
           phonetic: "/raʊnd/",
+          pos: "verb",
           meaning: "Làm tròn",
           example: "Round to the nearest ten.",
           illustration: "🔢"
@@ -1758,6 +1886,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Equation",
           phonetic: "/ɪˈkweɪʒən/",
+          pos: "noun",
           meaning: "Phương trình",
           example: "Solve the equation.",
           illustration: "📐"
@@ -1771,6 +1900,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Formula",
           phonetic: "/ˈfɔːrmjələ/",
+          pos: "noun",
           meaning: "Công thức",
           example: "A math formula.",
           illustration: "📝"
@@ -1784,6 +1914,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Quantity",
           phonetic: "/ˈkwɒntəti/",
+          pos: "noun",
           meaning: "Số lượng",
           example: "A large quantity.",
           illustration: "📦"
@@ -1797,6 +1928,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Amount",
           phonetic: "/əˈmaʊnt/",
+          pos: "noun",
           meaning: "Lượng",
           example: "The amount of money.",
           illustration: "💰"
@@ -1810,6 +1942,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Size",
           phonetic: "/saɪz/",
+          pos: "noun",
           meaning: "Kích cỡ",
           example: "Small size.",
           illustration: "📏"
@@ -1823,6 +1956,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Big",
           phonetic: "/bɪɡ/",
+          pos: "adjective",
           meaning: "To lớn",
           example: "A big number.",
           illustration: "🔢"
@@ -1836,6 +1970,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Small",
           phonetic: "/smɔːl/",
+          pos: "adjective",
           meaning: "Nhỏ",
           example: "A small amount.",
           illustration: "🔢"
@@ -1849,6 +1984,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Huge",
           phonetic: "/hjuːdʒ/",
+          pos: "adjective",
           meaning: "Khổng lồ",
           example: "A huge crowd.",
           illustration: "🔢"
@@ -1862,6 +1998,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Tiny",
           phonetic: "/ˈtaɪni/",
+          pos: "adjective",
           meaning: "Tí xíu",
           example: "A tiny bit.",
           illustration: "🔢"
@@ -1875,6 +2012,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Enormous",
           phonetic: "/ɪˈnɔːrməs/",
+          pos: "adjective",
           meaning: "Rất lớn",
           example: "An enormous number.",
           illustration: "🔢"
@@ -1888,6 +2026,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Mass",
           phonetic: "/mæs/",
+          pos: "noun",
           meaning: "Khối lượng",
           example: "The mass of objects.",
           illustration: "⚖️"
@@ -1901,6 +2040,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Volume",
           phonetic: "/ˈvɒljuːm/",
+          pos: "noun",
           meaning: "Thể tích",
           example: "High volume.",
           illustration: "🧊"
@@ -1914,6 +2054,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Capacity",
           phonetic: "/kəˈpæsəti/",
+          pos: "noun",
           meaning: "Sức chứa",
           example: "Maximum capacity.",
           illustration: "📦"
@@ -1927,6 +2068,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Range",
           phonetic: "/reɪndʒ/",
+          pos: "noun",
           meaning: "Khoảng",
           example: "Price range.",
           illustration: "↔️"
@@ -1940,6 +2082,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Interval",
           phonetic: "/ˈɪntərvəl/",
+          pos: "noun",
           meaning: "Khoảng (thời gian, giá trị)",
           example: "Every 5-minute interval.",
           illustration: "⏱️"
@@ -1953,6 +2096,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Sequence",
           phonetic: "/ˈsiːkwəns/",
+          pos: "noun",
           meaning: "Chuỗi",
           example: "Number sequence.",
           illustration: "🔢"
@@ -1966,6 +2110,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Series",
           phonetic: "/ˈsɪriːz/",
+          pos: "noun",
           meaning: "Dãy",
           example: "A series of numbers.",
           illustration: "🔢"
@@ -1979,6 +2124,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Pattern",
           phonetic: "/ˈpætərn/",
+          pos: "noun",
           meaning: "Quy luật",
           example: "Find the pattern.",
           illustration: "🔢"
@@ -1992,6 +2138,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Rank",
           phonetic: "/ræŋk/",
+          pos: "noun",
           meaning: "Xếp hạng",
           example: "First rank.",
           illustration: "🥇"
@@ -2005,6 +2152,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Countdown",
           phonetic: "/ˈkaʊntdaʊn/",
+          pos: "noun",
           meaning: "Đếm ngược",
           example: "10-second countdown.",
           illustration: "⏱️"
@@ -2018,6 +2166,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Duo",
           phonetic: "/ˈduːoʊ/",
+          pos: "noun",
           meaning: "Bộ đôi",
           example: "A dynamic duo.",
           illustration: "2️⃣"
@@ -2031,6 +2180,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Trio",
           phonetic: "/ˈtriːoʊ/",
+          pos: "noun",
           meaning: "Bộ ba",
           example: "Music trio.",
           illustration: "3️⃣"
@@ -2044,6 +2194,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Quartet",
           phonetic: "/kwɔːrˈtɛt/",
+          pos: "noun",
           meaning: "Bộ bốn",
           example: "String quartet.",
           illustration: "4️⃣"
@@ -2057,6 +2208,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Quintet",
           phonetic: "/kwɪnˈtɛt/",
+          pos: "noun",
           meaning: "Bộ năm",
           example: "Wind quintet.",
           illustration: "5️⃣"
@@ -2070,6 +2222,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Decade",
           phonetic: "/ˈdɛkeɪd/",
+          pos: "noun",
           meaning: "Thập kỷ",
           example: "A new decade.",
           illustration: "🔟"
@@ -2083,6 +2236,7 @@ export const NUMBERS_TOPIC = {
         {
           word: "Century",
           phonetic: "/ˈsɛntʃəri/",
+          pos: "noun",
           meaning: "Thế kỷ",
           example: "The 21st century.",
           illustration: "💯"

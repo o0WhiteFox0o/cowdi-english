@@ -9,16 +9,16 @@ export const IELTS_VOCAB_CRIME_LESSON = {
   icon: "⚖️",
   examTag: "ielts",
   vocabulary: [
-    { word: "Offender", phonetic: "/əˈfendər/", meaning: "Người phạm tội", example: "Young offenders need rehabilitation, not prison.", illustration: "🚓" },
-    { word: "Deterrent", phonetic: "/dɪˈterənt/", meaning: "Yếu tố răn đe", example: "Heavy fines act as a deterrent to speeding.", illustration: "🚷" },
-    { word: "Rehabilitation", phonetic: "/ˌriːəˌbɪlɪˈteɪʃən/", meaning: "Cải tạo, phục hồi", example: "Prison should focus on rehabilitation.", illustration: "🛠️" },
-    { word: "Capital punishment", phonetic: "/ˈkæpɪtl ˈpʌnɪʃmənt/", meaning: "Án tử hình", example: "Capital punishment remains controversial.", illustration: "⚠️" },
-    { word: "Convict", phonetic: "/ˈkɒnvɪkt/", meaning: "Người bị kết án", example: "The convict was sentenced to ten years.", illustration: "🔒" },
-    { word: "Cybercrime", phonetic: "/ˈsaɪbərkraɪm/", meaning: "Tội phạm mạng", example: "Cybercrime costs billions every year.", illustration: "💻" },
-    { word: "Fraud", phonetic: "/frɔːd/", meaning: "Lừa đảo", example: "Online fraud is rising rapidly.", illustration: "💳" },
-    { word: "Lenient", phonetic: "/ˈliːniənt/", meaning: "Khoan hồng", example: "Some argue the courts are too lenient.", illustration: "🕊️" },
-    { word: "Surveillance", phonetic: "/sərˈveɪləns/", meaning: "Giám sát", example: "CCTV surveillance helps reduce crime.", illustration: "📹" },
-    { word: "Juvenile", phonetic: "/ˈdʒuːvənaɪl/", meaning: "Vị thành niên", example: "Juvenile crime requires special programs.", illustration: "🧒" }
+    { word: "Offender", phonetic: "/əˈfendər/", pos: "noun", meaning: "Người phạm tội", example: "Young offenders need rehabilitation, not prison.", illustration: "🚓" },
+    { word: "Deterrent", phonetic: "/dɪˈterənt/", pos: "noun", meaning: "Yếu tố răn đe", example: "Heavy fines act as a deterrent to speeding.", illustration: "🚷" },
+    { word: "Rehabilitation", phonetic: "/ˌriːəˌbɪlɪˈteɪʃən/", pos: "noun", meaning: "Cải tạo, phục hồi", example: "Prison should focus on rehabilitation.", illustration: "🛠️" },
+    { word: "Capital punishment", phonetic: "/ˈkæpɪtl ˈpʌnɪʃmənt/", pos: "noun", meaning: "Án tử hình", example: "Capital punishment remains controversial.", illustration: "⚠️" },
+    { word: "Convict", phonetic: "/ˈkɒnvɪkt/", pos: "noun", meaning: "Người bị kết án", example: "The convict was sentenced to ten years.", illustration: "🔒" },
+    { word: "Cybercrime", phonetic: "/ˈsaɪbərkraɪm/", pos: "noun", meaning: "Tội phạm mạng", example: "Cybercrime costs billions every year.", illustration: "💻" },
+    { word: "Fraud", phonetic: "/frɔːd/", pos: "noun", meaning: "Lừa đảo", example: "Online fraud is rising rapidly.", illustration: "💳" },
+    { word: "Lenient", phonetic: "/ˈliːniənt/", pos: "adjective", meaning: "Khoan hồng", example: "Some argue the courts are too lenient.", illustration: "🕊️" },
+    { word: "Surveillance", phonetic: "/sərˈveɪləns/", pos: "noun", meaning: "Giám sát", example: "CCTV surveillance helps reduce crime.", illustration: "📹" },
+    { word: "Juvenile", phonetic: "/ˈdʒuːvənaɪl/", pos: "adjective", meaning: "Vị thành niên", example: "Juvenile crime requires special programs.", illustration: "🧒" }
   ],
   grammar: [
     {

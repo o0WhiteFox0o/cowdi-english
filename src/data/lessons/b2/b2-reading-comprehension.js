@@ -12,6 +12,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Extract",
       phonetic: "/ɪkˈstrækt/",
+      pos: "noun",
       meaning: "Trích đoạn / Trích xuất",
       example: "Read the extract and answer the questions.",
       illustration: "📄"
@@ -19,6 +20,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Implication",
       phonetic: "/ˌɪmplɪˈkeɪʃən/",
+      pos: "noun",
       meaning: "Hàm ý",
       example: "What is the implication of this statement?",
       illustration: "💭"
@@ -26,6 +28,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Gist",
       phonetic: "/dʒɪst/",
+      pos: "noun",
       meaning: "Ý chính",
       example: "Read quickly to get the gist of the text.",
       illustration: "🎯"
@@ -33,6 +36,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Inference",
       phonetic: "/ˈɪnfərəns/",
+      pos: "noun",
       meaning: "Suy luận",
       example: "Make an inference based on the evidence.",
       illustration: "🧠"
@@ -40,6 +44,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Paraphrase",
       phonetic: "/ˈpærəfreɪz/",
+      pos: "verb",
       meaning: "Diễn đạt lại",
       example: "Can you paraphrase this sentence?",
       illustration: "🔄"
@@ -47,6 +52,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Context",
       phonetic: "/ˈkɒntɛkst/",
+      pos: "noun",
       meaning: "Ngữ cảnh",
       example: "Use context clues to understand new words.",
       illustration: "🔍"
@@ -54,6 +60,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Coherent",
       phonetic: "/koʊˈhɪrənt/",
+      pos: "adjective",
       meaning: "Mạch lạc",
       example: "The argument is clear and coherent.",
       illustration: "📐"
@@ -61,6 +68,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Contradict",
       phonetic: "/ˌkɒntrəˈdɪkt/",
+      pos: "verb",
       meaning: "Mâu thuẫn",
       example: "The evidence contradicts the theory.",
       illustration: "⚔️"
@@ -68,6 +76,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Interpret",
       phonetic: "/ɪnˈtɜːrprɪt/",
+      pos: "verb",
       meaning: "Diễn giải",
       example: "How do you interpret this data?",
       illustration: "📊"
@@ -75,6 +84,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Summarize",
       phonetic: "/ˈsʌməraɪz/",
+      pos: "verb",
       meaning: "Tóm tắt",
       example: "Summarize the main ideas in your own words.",
       illustration: "📝"
@@ -82,6 +92,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Credible",
       phonetic: "/ˈkrɛdɪbəl/",
+      pos: "adjective",
       meaning: "Đáng tin cậy",
       example: "Is this a credible source?",
       illustration: "✅"
@@ -89,6 +100,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Subjective",
       phonetic: "/səbˈdʒɛktɪv/",
+      pos: "adjective",
       meaning: "Chủ quan",
       example: "This is a subjective opinion, not a fact.",
       illustration: "🤔"
@@ -96,6 +108,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Objective",
       phonetic: "/əbˈdʒɛktɪv/",
+      pos: "adjective",
       meaning: "Khách quan",
       example: "Try to remain objective in your analysis.",
       illustration: "⚖️"
@@ -103,6 +116,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Ambiguous",
       phonetic: "/æmˈbɪɡjuəs/",
+      pos: "adjective",
       meaning: "Mơ hồ / Không rõ ràng",
       example: "The wording is ambiguous.",
       illustration: "❓"
@@ -110,6 +124,7 @@ export const B2_READING_COMPREHENSION_LESSON = {
     {
       word: "Skim",
       phonetic: "/skɪm/",
+      pos: "verb",
       meaning: "Đọc lướt",
       example: "Skim the article to find the main topic.",
       illustration: "👁️"

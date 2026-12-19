@@ -9,18 +9,18 @@ export const ADV_C2_PHILOSOPHY_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Existence", phonetic: "/ɪɡˈzɪstəns/", meaning: "Sự tồn tại", example: "The meaning of existence puzzles many.", illustration: "🌌" },
-    { word: "Consciousness", phonetic: "/ˈkɒnʃəsnəs/", meaning: "Ý thức", example: "Consciousness remains a mystery.", illustration: "🧠" },
-    { word: "Ontology", phonetic: "/ɒnˈtɒlədʒi/", meaning: "Bản thể luận", example: "Ontology studies what exists.", illustration: "🌐" },
-    { word: "Epistemology", phonetic: "/ɪˌpɪstɪˈmɒlədʒi/", meaning: "Nhận thức luận", example: "Epistemology asks how we know.", illustration: "🔍" },
-    { word: "Determinism", phonetic: "/dɪˈtɜːmɪnɪzəm/", meaning: "Thuyết tất định", example: "Determinism denies free will.", illustration: "⛓️" },
-    { word: "Free will", phonetic: "/friː wɪl/", meaning: "Tự do ý chí", example: "Free will is debated by philosophers.", illustration: "🕊️" },
-    { word: "Relativism", phonetic: "/ˈrelətɪvɪzəm/", meaning: "Thuyết tương đối", example: "Moral relativism rejects universals.", illustration: "🔄" },
-    { word: "Absolute", phonetic: "/ˈæbsəluːt/", meaning: "Tuyệt đối", example: "He believes in absolute truths.", illustration: "💎" },
-    { word: "Dualism", phonetic: "/ˈdjuːəlɪzəm/", meaning: "Nhị nguyên luận", example: "Cartesian dualism splits mind and body.", illustration: "☯️" },
-    { word: "Empirical", phonetic: "/ɪmˈpɪrɪkl/", meaning: "Thực nghiệm", example: "Empirical evidence trumps speculation.", illustration: "🔬" },
-    { word: "A priori", phonetic: "/ˌeɪ praɪˈɔːri/", meaning: "Tiên nghiệm", example: "Math is often called a priori knowledge.", illustration: "📐" },
-    { word: "Phenomenology", phonetic: "/fɪˌnɒmɪˈnɒlədʒi/", meaning: "Hiện tượng học", example: "Phenomenology studies lived experience.", illustration: "👁️" }
+    { word: "Existence", phonetic: "/ɪɡˈzɪstəns/", pos: "noun", meaning: "Sự tồn tại", example: "The meaning of existence puzzles many.", illustration: "🌌" },
+    { word: "Consciousness", phonetic: "/ˈkɒnʃəsnəs/", pos: "noun", meaning: "Ý thức", example: "Consciousness remains a mystery.", illustration: "🧠" },
+    { word: "Ontology", phonetic: "/ɒnˈtɒlədʒi/", pos: "noun", meaning: "Bản thể luận", example: "Ontology studies what exists.", illustration: "🌐" },
+    { word: "Epistemology", phonetic: "/ɪˌpɪstɪˈmɒlədʒi/", pos: "noun", meaning: "Nhận thức luận", example: "Epistemology asks how we know.", illustration: "🔍" },
+    { word: "Determinism", phonetic: "/dɪˈtɜːmɪnɪzəm/", pos: "noun", meaning: "Thuyết tất định", example: "Determinism denies free will.", illustration: "⛓️" },
+    { word: "Free will", phonetic: "/friː wɪl/", pos: "noun", meaning: "Tự do ý chí", example: "Free will is debated by philosophers.", illustration: "🕊️" },
+    { word: "Relativism", phonetic: "/ˈrelətɪvɪzəm/", pos: "noun", meaning: "Thuyết tương đối", example: "Moral relativism rejects universals.", illustration: "🔄" },
+    { word: "Absolute", phonetic: "/ˈæbsəluːt/", pos: "adjective", meaning: "Tuyệt đối", example: "He believes in absolute truths.", illustration: "💎" },
+    { word: "Dualism", phonetic: "/ˈdjuːəlɪzəm/", pos: "noun", meaning: "Nhị nguyên luận", example: "Cartesian dualism splits mind and body.", illustration: "☯️" },
+    { word: "Empirical", phonetic: "/ɪmˈpɪrɪkl/", pos: "adjective", meaning: "Thực nghiệm", example: "Empirical evidence trumps speculation.", illustration: "🔬" },
+    { word: "A priori", phonetic: "/ˌeɪ praɪˈɔːri/", pos: "adjective", meaning: "Tiên nghiệm", example: "Math is often called a priori knowledge.", illustration: "📐" },
+    { word: "Phenomenology", phonetic: "/fɪˌnɒmɪˈnɒlədʒi/", pos: "noun", meaning: "Hiện tượng học", example: "Phenomenology studies lived experience.", illustration: "👁️" }
   ],
   grammar: [
     {

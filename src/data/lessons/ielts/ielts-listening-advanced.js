@@ -12,6 +12,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Thesis",
       phonetic: "/ˈθiːsɪs/",
+      pos: "noun",
       meaning: "Luận điểm / Luận văn",
       example: "Her thesis focuses on climate change.",
       illustration: "📜"
@@ -19,6 +20,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Methodology",
       phonetic: "/ˌmɛθəˈdɒlədʒi/",
+      pos: "noun",
       meaning: "Phương pháp luận",
       example: "The methodology of the study was sound.",
       illustration: "🔬"
@@ -26,6 +28,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Literature review",
       phonetic: "/ˈlɪtrətʃər rɪˈvjuː/",
+      pos: "noun",
       meaning: "Tổng quan tài liệu",
       example: "The literature review covers 50 studies.",
       illustration: "📚"
@@ -33,6 +36,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Sample size",
       phonetic: "/ˈsæmpl saɪz/",
+      pos: "noun",
       meaning: "Cỡ mẫu",
       example: "The sample size was 200 participants.",
       illustration: "📊"
@@ -40,6 +44,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Variable",
       phonetic: "/ˈvɛriəbl/",
+      pos: "noun",
       meaning: "Biến số",
       example: "We controlled for all variables in the experiment.",
       illustration: "🔢"
@@ -47,6 +52,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Drawback",
       phonetic: "/ˈdrɔːbæk/",
+      pos: "noun",
       meaning: "Hạn chế / Nhược điểm",
       example: "The main drawback is the high cost.",
       illustration: "⚠️"
@@ -54,6 +60,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Feasibility",
       phonetic: "/ˌfiːzəˈbɪlɪti/",
+      pos: "noun",
       meaning: "Tính khả thi",
       example: "We need to assess the feasibility of the project.",
       illustration: "✅"
@@ -61,6 +68,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Fieldwork",
       phonetic: "/ˈfiːldwɜːrk/",
+      pos: "noun",
       meaning: "Nghiên cứu thực địa",
       example: "Students conducted fieldwork in rural areas.",
       illustration: "🏕️"
@@ -68,6 +76,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Peer review",
       phonetic: "/pɪr rɪˈvjuː/",
+      pos: "noun",
       meaning: "Đánh giá đồng nghiệp",
       example: "The paper went through peer review.",
       illustration: "👥"
@@ -75,6 +84,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Bias",
       phonetic: "/ˈbaɪəs/",
+      pos: "noun",
       meaning: "Thiên lệch / Thiên kiến",
       example: "The study may have selection bias.",
       illustration: "⚖️"
@@ -82,6 +92,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Questionnaire",
       phonetic: "/ˌkwɛstʃəˈnɛr/",
+      pos: "noun",
       meaning: "Bảng câu hỏi",
       example: "Participants completed a questionnaire.",
       illustration: "📝"
@@ -89,6 +100,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Findings",
       phonetic: "/ˈfaɪndɪŋz/",
+      pos: "noun",
       meaning: "Kết quả nghiên cứu",
       example: "The findings suggest a strong link.",
       illustration: "🔍"
@@ -96,6 +108,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Criterion",
       phonetic: "/kraɪˈtɪəriən/",
+      pos: "noun",
       meaning: "Tiêu chí (số ít)",
       example: "The main criterion for selection is experience.",
       illustration: "📏"
@@ -103,6 +116,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Assumption",
       phonetic: "/əˈsʌmpʃən/",
+      pos: "noun",
       meaning: "Giả định",
       example: "This is based on the assumption that costs will fall.",
       illustration: "💭"
@@ -110,6 +124,7 @@ export const IELTS_LISTENING_ADVANCED_LESSON = {
     {
       word: "Symposium",
       phonetic: "/sɪmˈpoʊziəm/",
+      pos: "noun",
       meaning: "Hội nghị chuyên đề",
       example: "She presented her research at the symposium.",
       illustration: "🎤"

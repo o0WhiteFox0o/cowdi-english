@@ -9,18 +9,18 @@ export const ADV_C2_ACADEMIC_PUBLISHING_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Manuscript", phonetic: "/ˈmænjʊskrɪpt/", meaning: "Bản thảo", example: "Submit the manuscript via the portal.", illustration: "📜" },
-    { word: "Submission", phonetic: "/səbˈmɪʃən/", meaning: "Việc nộp bài", example: "Submission deadline is March 15.", illustration: "📤" },
-    { word: "Revision", phonetic: "/rɪˈvɪʒən/", meaning: "Bản chỉnh sửa", example: "Major revisions were requested.", illustration: "✏️" },
-    { word: "Acceptance", phonetic: "/əkˈseptəns/", meaning: "Sự chấp nhận đăng", example: "We received the acceptance letter.", illustration: "✅" },
-    { word: "Rejection", phonetic: "/rɪˈdʒekʃən/", meaning: "Sự từ chối", example: "Rejection is part of academia.", illustration: "❌" },
-    { word: "Reviewer", phonetic: "/rɪˈvjuːə/", meaning: "Người phản biện", example: "Reviewer 2 was harsh.", illustration: "👨‍⚖️" },
-    { word: "Impact factor", phonetic: "/ˈɪmpækt/", meaning: "Hệ số ảnh hưởng", example: "The journal has a high impact factor.", illustration: "📈" },
-    { word: "Open access", phonetic: "/ˈəʊpən ˈækses/", meaning: "Truy cập mở", example: "Open access papers reach more readers.", illustration: "🔓" },
-    { word: "Predatory journal", phonetic: "/ˈpredətəri/", meaning: "Tạp chí săn mồi", example: "Avoid predatory journals.", illustration: "🦈" },
-    { word: "Conflict of interest", phonetic: "/ˈkɒnflɪkt/", meaning: "Xung đột lợi ích", example: "Disclose any conflict of interest.", illustration: "⚠️" },
-    { word: "Authorship", phonetic: "/ˈɔːθəʃɪp/", meaning: "Tác quyền", example: "Authorship order matters.", illustration: "✍️" },
-    { word: "Retraction", phonetic: "/rɪˈtrækʃən/", meaning: "Sự rút lại bài", example: "The paper faced retraction.", illustration: "↩️" }
+    { word: "Manuscript", phonetic: "/ˈmænjʊskrɪpt/", pos: "noun", meaning: "Bản thảo", example: "Submit the manuscript via the portal.", illustration: "📜" },
+    { word: "Submission", phonetic: "/səbˈmɪʃən/", pos: "noun", meaning: "Việc nộp bài", example: "Submission deadline is March 15.", illustration: "📤" },
+    { word: "Revision", phonetic: "/rɪˈvɪʒən/", pos: "noun", meaning: "Bản chỉnh sửa", example: "Major revisions were requested.", illustration: "✏️" },
+    { word: "Acceptance", phonetic: "/əkˈseptəns/", pos: "noun", meaning: "Sự chấp nhận đăng", example: "We received the acceptance letter.", illustration: "✅" },
+    { word: "Rejection", phonetic: "/rɪˈdʒekʃən/", pos: "noun", meaning: "Sự từ chối", example: "Rejection is part of academia.", illustration: "❌" },
+    { word: "Reviewer", phonetic: "/rɪˈvjuːə/", pos: "noun", meaning: "Người phản biện", example: "Reviewer 2 was harsh.", illustration: "👨‍⚖️" },
+    { word: "Impact factor", phonetic: "/ˈɪmpækt/", pos: "noun", meaning: "Hệ số ảnh hưởng", example: "The journal has a high impact factor.", illustration: "📈" },
+    { word: "Open access", phonetic: "/ˈəʊpən ˈækses/", pos: "noun", meaning: "Truy cập mở", example: "Open access papers reach more readers.", illustration: "🔓" },
+    { word: "Predatory journal", phonetic: "/ˈpredətəri/", pos: "noun", meaning: "Tạp chí săn mồi", example: "Avoid predatory journals.", illustration: "🦈" },
+    { word: "Conflict of interest", phonetic: "/ˈkɒnflɪkt/", pos: "noun", meaning: "Xung đột lợi ích", example: "Disclose any conflict of interest.", illustration: "⚠️" },
+    { word: "Authorship", phonetic: "/ˈɔːθəʃɪp/", pos: "noun", meaning: "Tác quyền", example: "Authorship order matters.", illustration: "✍️" },
+    { word: "Retraction", phonetic: "/rɪˈtrækʃən/", pos: "noun", meaning: "Sự rút lại bài", example: "The paper faced retraction.", illustration: "↩️" }
   ],
   grammar: [
     {

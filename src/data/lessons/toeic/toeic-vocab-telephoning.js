@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_TELEPHONING_LESSON = {
   icon: "📞",
   examTag: "toeic",
   vocabulary: [
-    { word: "Hold the line", phonetic: "/həʊld ðə laɪn/", meaning: "Giữ máy", example: "Could you hold the line, please?", illustration: "📞" },
-    { word: "Put through", phonetic: "/pʊt θruː/", meaning: "Nối máy", example: "I'll put you through to Mr. Lee.", illustration: "🔁" },
-    { word: "Voicemail", phonetic: "/ˈvɔɪsmeɪl/", meaning: "Hộp thư thoại", example: "Leave a message on his voicemail.", illustration: "💬" },
-    { word: "Call back", phonetic: "/kɔːl bæk/", meaning: "Gọi lại", example: "I'll call you back in 10 minutes.", illustration: "🔄" },
-    { word: "Take a message", phonetic: "/teɪk ə ˈmesɪdʒ/", meaning: "Nhận lời nhắn", example: "Can I take a message?", illustration: "📝" },
-    { word: "Speaking", phonetic: "/ˈspiːkɪŋ/", meaning: "Đang nói (xác nhận)", example: "John speaking. How can I help?", illustration: "🗣️" },
-    { word: "Extension", phonetic: "/ɪkˈstenʃən/", meaning: "Số máy nhánh", example: "Dial extension 205.", illustration: "🔢" },
-    { word: "Bad connection", phonetic: "/bæd kəˈnekʃən/", meaning: "Kết nối kém", example: "Sorry, we have a bad connection.", illustration: "📶" },
-    { word: "Wrong number", phonetic: "/rɒŋ ˈnʌmbər/", meaning: "Nhầm số", example: "Sorry, you have the wrong number.", illustration: "❌" },
-    { word: "Conference call", phonetic: "/ˈkɒnfərəns kɔːl/", meaning: "Cuộc gọi hội nghị", example: "Join the conference call at 3 PM.", illustration: "📡" }
+    { word: "Hold the line", phonetic: "/həʊld ðə laɪn/", pos: "phrase", meaning: "Giữ máy", example: "Could you hold the line, please?", illustration: "📞" },
+    { word: "Put through", phonetic: "/pʊt θruː/", pos: "phrasal verb", meaning: "Nối máy", example: "I'll put you through to Mr. Lee.", illustration: "🔁" },
+    { word: "Voicemail", phonetic: "/ˈvɔɪsmeɪl/", pos: "noun", meaning: "Hộp thư thoại", example: "Leave a message on his voicemail.", illustration: "💬" },
+    { word: "Call back", phonetic: "/kɔːl bæk/", pos: "phrasal verb", meaning: "Gọi lại", example: "I'll call you back in 10 minutes.", illustration: "🔄" },
+    { word: "Take a message", phonetic: "/teɪk ə ˈmesɪdʒ/", pos: "phrase", meaning: "Nhận lời nhắn", example: "Can I take a message?", illustration: "📝" },
+    { word: "Speaking", phonetic: "/ˈspiːkɪŋ/", pos: "phrase", meaning: "Đang nói (xác nhận)", example: "John speaking. How can I help?", illustration: "🗣️" },
+    { word: "Extension", phonetic: "/ɪkˈstenʃən/", pos: "noun", meaning: "Số máy nhánh", example: "Dial extension 205.", illustration: "🔢" },
+    { word: "Bad connection", phonetic: "/bæd kəˈnekʃən/", pos: "noun", meaning: "Kết nối kém", example: "Sorry, we have a bad connection.", illustration: "📶" },
+    { word: "Wrong number", phonetic: "/rɒŋ ˈnʌmbər/", pos: "noun", meaning: "Nhầm số", example: "Sorry, you have the wrong number.", illustration: "❌" },
+    { word: "Conference call", phonetic: "/ˈkɒnfərəns kɔːl/", pos: "noun", meaning: "Cuộc gọi hội nghị", example: "Join the conference call at 3 PM.", illustration: "📡" }
   ],
   grammar: [
     {

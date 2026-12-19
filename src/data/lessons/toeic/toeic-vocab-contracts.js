@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_CONTRACTS_LESSON = {
   icon: "📜",
   examTag: "toeic",
   vocabulary: [
-    { word: "Clause", phonetic: "/klɔːz/", meaning: "Điều khoản", example: "Read clause 5 carefully.", illustration: "📑" },
-    { word: "Terms", phonetic: "/tɜːmz/", meaning: "Điều khoản/điều kiện", example: "Please review the terms and conditions.", illustration: "📋" },
-    { word: "Sign", phonetic: "/saɪn/", meaning: "Ký", example: "Both parties must sign the contract.", illustration: "✍️" },
-    { word: "Breach", phonetic: "/briːtʃ/", meaning: "Vi phạm", example: "Late payment is a breach of contract.", illustration: "⚠️" },
-    { word: "Renew", phonetic: "/rɪˈnjuː/", meaning: "Gia hạn", example: "The lease will be renewed next month.", illustration: "🔄" },
-    { word: "Terminate", phonetic: "/ˈtɜːmɪneɪt/", meaning: "Chấm dứt", example: "Either party may terminate the agreement.", illustration: "🛑" },
-    { word: "Liability", phonetic: "/ˌlaɪəˈbɪlɪti/", meaning: "Trách nhiệm pháp lý", example: "The company has limited liability.", illustration: "⚖️" },
-    { word: "Confidentiality", phonetic: "/ˌkɒnfɪˌdenʃiˈælɪti/", meaning: "Bảo mật", example: "Sign the confidentiality agreement first.", illustration: "🔐" },
-    { word: "Warranty", phonetic: "/ˈwɒrənti/", meaning: "Bảo hành", example: "The product has a one-year warranty.", illustration: "🛡️" },
-    { word: "Comply", phonetic: "/kəmˈplaɪ/", meaning: "Tuân thủ", example: "All staff must comply with the regulations.", illustration: "✅" }
+    { word: "Clause", phonetic: "/klɔːz/", pos: "noun", meaning: "Điều khoản", example: "Read clause 5 carefully.", illustration: "📑" },
+    { word: "Terms", phonetic: "/tɜːmz/", pos: "noun", meaning: "Điều khoản/điều kiện", example: "Please review the terms and conditions.", illustration: "📋" },
+    { word: "Sign", phonetic: "/saɪn/", pos: "verb", meaning: "Ký", example: "Both parties must sign the contract.", illustration: "✍️" },
+    { word: "Breach", phonetic: "/briːtʃ/", pos: "noun", meaning: "Vi phạm", example: "Late payment is a breach of contract.", illustration: "⚠️" },
+    { word: "Renew", phonetic: "/rɪˈnjuː/", pos: "verb", meaning: "Gia hạn", example: "The lease will be renewed next month.", illustration: "🔄" },
+    { word: "Terminate", phonetic: "/ˈtɜːmɪneɪt/", pos: "verb", meaning: "Chấm dứt", example: "Either party may terminate the agreement.", illustration: "🛑" },
+    { word: "Liability", phonetic: "/ˌlaɪəˈbɪlɪti/", pos: "noun", meaning: "Trách nhiệm pháp lý", example: "The company has limited liability.", illustration: "⚖️" },
+    { word: "Confidentiality", phonetic: "/ˌkɒnfɪˌdenʃiˈælɪti/", pos: "noun", meaning: "Bảo mật", example: "Sign the confidentiality agreement first.", illustration: "🔐" },
+    { word: "Warranty", phonetic: "/ˈwɒrənti/", pos: "noun", meaning: "Bảo hành", example: "The product has a one-year warranty.", illustration: "🛡️" },
+    { word: "Comply", phonetic: "/kəmˈplaɪ/", pos: "verb", meaning: "Tuân thủ", example: "All staff must comply with the regulations.", illustration: "✅" }
   ],
   grammar: [
     {

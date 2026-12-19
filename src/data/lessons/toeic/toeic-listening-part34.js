@@ -12,6 +12,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Itinerary",
       phonetic: "/aɪˈtɪnərɛri/",
+      pos: "noun",
       meaning: "Lịch trình",
       example: "Please check the travel itinerary.",
       illustration: "🗓️"
@@ -19,6 +20,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Venue",
       phonetic: "/ˈvɛnjuː/",
+      pos: "noun",
       meaning: "Địa điểm tổ chức",
       example: "The venue for the conference has changed.",
       illustration: "🏟️"
@@ -26,6 +28,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Supervisor",
       phonetic: "/ˈsuːpərvaɪzər/",
+      pos: "noun",
       meaning: "Người giám sát",
       example: "Ask your supervisor for approval.",
       illustration: "👔"
@@ -33,6 +36,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Commute",
       phonetic: "/kəˈmjuːt/",
+      pos: "verb",
       meaning: "Đi làm hàng ngày",
       example: "My daily commute takes 45 minutes.",
       illustration: "🚇"
@@ -40,6 +44,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Catering",
       phonetic: "/ˈkeɪtərɪŋ/",
+      pos: "noun",
       meaning: "Dịch vụ ăn uống",
       example: "We ordered catering for the event.",
       illustration: "🍽️"
@@ -47,6 +52,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Brochure",
       phonetic: "/broʊˈʃʊr/",
+      pos: "noun",
       meaning: "Tờ rơi quảng cáo",
       example: "Pick up a brochure at the front desk.",
       illustration: "📄"
@@ -54,6 +60,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Overtime",
       phonetic: "/ˈoʊvərtaɪm/",
+      pos: "noun",
       meaning: "Tăng ca",
       example: "I worked overtime to finish the project.",
       illustration: "⏰"
@@ -61,6 +68,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Subsidiary",
       phonetic: "/səbˈsɪdiɛri/",
+      pos: "noun",
       meaning: "Công ty con",
       example: "The subsidiary is based in Singapore.",
       illustration: "🏢"
@@ -68,6 +76,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Keynote",
       phonetic: "/ˈkiːnoʊt/",
+      pos: "noun",
       meaning: "Bài phát biểu chính",
       example: "The CEO will deliver the keynote speech.",
       illustration: "🎤"
@@ -75,6 +84,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Complaint",
       phonetic: "/kəmˈpleɪnt/",
+      pos: "noun",
       meaning: "Khiếu nại",
       example: "We received a complaint from a customer.",
       illustration: "😤"
@@ -82,6 +92,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Résumé",
       phonetic: "/ˈrɛzʊmeɪ/",
+      pos: "noun",
       meaning: "Sơ yếu lý lịch",
       example: "Please attach your résumé to the application.",
       illustration: "📃"
@@ -89,6 +100,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Recruit",
       phonetic: "/rɪˈkruːt/",
+      pos: "verb",
       meaning: "Tuyển dụng",
       example: "We need to recruit three more engineers.",
       illustration: "🧑‍💼"
@@ -96,6 +108,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Shipping",
       phonetic: "/ˈʃɪpɪŋ/",
+      pos: "noun",
       meaning: "Vận chuyển",
       example: "Shipping costs have increased this month.",
       illustration: "🚢"
@@ -103,6 +116,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Warranty claim",
       phonetic: "/ˈwɒrənti kleɪm/",
+      pos: "noun",
       meaning: "Yêu cầu bảo hành",
       example: "Submit a warranty claim for the defective item.",
       illustration: "🛡️"
@@ -110,6 +124,7 @@ export const TOEIC_LISTENING_PART34_LESSON = {
     {
       word: "Reschedule",
       phonetic: "/riːˈʃɛdjuːl/",
+      pos: "verb",
       meaning: "Dời lịch",
       example: "Can we reschedule the meeting to next week?",
       illustration: "📅"

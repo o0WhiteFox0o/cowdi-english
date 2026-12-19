@@ -18,6 +18,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Piggy bank",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống heo tiết kiệm",
           "example": "",
           "illustration": "🏦"
@@ -25,6 +26,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Banknote",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tiền giấy",
           "example": "",
           "illustration": "🏦"
@@ -32,6 +34,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Coin jar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hũ đựng tiền xu",
           "example": "",
           "illustration": "🏦"
@@ -39,6 +42,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Debit card",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thẻ ghi nợ",
           "example": "",
           "illustration": "🏦"
@@ -46,6 +50,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "ATM machine",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy rút tiền ATM",
           "example": "",
           "illustration": "🏦"
@@ -53,6 +58,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Vault",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Két sắt ngân hàng",
           "example": "",
           "illustration": "🏦"
@@ -60,6 +66,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Checkbook",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sổ séc ngân hàng",
           "example": "",
           "illustration": "🏦"
@@ -67,6 +74,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Savings",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tiền tiết kiệm",
           "example": "",
           "illustration": "🏦"
@@ -74,6 +82,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Tax",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thuế",
           "example": "",
           "illustration": "🏦"
@@ -81,6 +90,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Tip jar",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hũ tiền thưởng phục vụ",
           "example": "",
           "illustration": "🏦"
@@ -88,6 +98,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Wallet",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ví tiền",
           "example": "",
           "illustration": "🏦"
@@ -95,6 +106,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Money",
           "phonetic": "/ˈmʌni/",
+          "pos": "noun",
           "meaning": "Tiền bạc",
           "example": "I brought enough money for gifts.",
           "illustration": "🏦",
@@ -103,6 +115,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Cash",
           "phonetic": "/kæʃ/",
+          "pos": "noun",
           "meaning": "Tiền mặt",
           "example": "Can I pay in cash here?",
           "illustration": "🏦",
@@ -111,6 +124,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Coin",
           "phonetic": "/kɔɪn/",
+          "pos": "noun",
           "meaning": "Đồng xu",
           "example": "Keep your small coins in a pouch.",
           "illustration": "🏦",
@@ -119,6 +133,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Price",
           "phonetic": "/praɪs/",
+          "pos": "noun",
           "meaning": "Giá cả",
           "example": "The price is clearly shown on the tag.",
           "illustration": "🏦",
@@ -127,6 +142,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Cheap",
           "phonetic": "/tʃiːp/",
+          "pos": "adjective",
           "meaning": "Rẻ",
           "example": "Fresh fruit at the local market is cheap.",
           "illustration": "🏦",
@@ -135,6 +151,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Expensive",
           "phonetic": "/ɪkˈspensɪv/",
+          "pos": "adjective",
           "meaning": "Đắt tiền",
           "example": "That leather backpack is too expensive.",
           "illustration": "🏦",
@@ -143,6 +160,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Discount",
           "phonetic": "/ˈdɪskaʊnt/",
+          "pos": "noun",
           "meaning": "Khoản giảm giá, chiết khấu",
           "example": "Students get a small discount here.",
           "illustration": "🏦",
@@ -151,6 +169,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Sale",
           "phonetic": "/seɪl/",
+          "pos": "noun",
           "meaning": "Đợt giảm giá",
           "example": "These summer T-shirts are on sale.",
           "illustration": "🏦",
@@ -159,6 +178,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Receipt",
           "phonetic": "/rɪˈsiːt/",
+          "pos": "noun",
           "meaning": "Biên lai, hoá đơn (chữ p câm)",
           "example": "Would you like a printed receipt?",
           "illustration": "🏦",
@@ -167,6 +187,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Change",
           "phonetic": "/tʃeɪndʒ/",
+          "pos": "noun",
           "meaning": "Tiền thối, tiền thừa",
           "example": "Here is your change and your bag.",
           "illustration": "🏦",
@@ -175,6 +196,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Deposit",
           "phonetic": "/dɪˈpɒzɪt/",
+          "pos": "noun",
           "meaning": "Tiền gửi/đặt cọc",
           "example": "Please make a deposit of $500.",
           "illustration": "🏦"
@@ -182,6 +204,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Withdraw",
           "phonetic": "/wɪðˈdrɔː/",
+          "pos": "verb",
           "meaning": "Rút tiền",
           "example": "I'd like to withdraw $100.",
           "illustration": "🏦"
@@ -189,6 +212,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Balance",
           "phonetic": "/ˈbæləns/",
+          "pos": "noun",
           "meaning": "Số dư",
           "example": "Check your account balance online.",
           "illustration": "🏦"
@@ -196,6 +220,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Transfer",
           "phonetic": "/ˈtrænsfɜːr/",
+          "pos": "verb",
           "meaning": "Chuyển khoản",
           "example": "I'll transfer the funds today.",
           "illustration": "🏦"
@@ -203,6 +228,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Loan",
           "phonetic": "/ləʊn/",
+          "pos": "noun",
           "meaning": "Khoản vay",
           "example": "He took out a business loan.",
           "illustration": "🏦"
@@ -210,6 +236,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Interest rate",
           "phonetic": "/ˈɪntrəst reɪt/",
+          "pos": "noun",
           "meaning": "Lãi suất",
           "example": "The interest rate is 4%.",
           "illustration": "🏦"
@@ -217,6 +244,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Statement",
           "phonetic": "/ˈsteɪtmənt/",
+          "pos": "noun",
           "meaning": "Sao kê",
           "example": "I receive a monthly statement.",
           "illustration": "🏦"
@@ -224,6 +252,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Credit card",
           "phonetic": "/ˈkredɪt kɑːd/",
+          "pos": "noun",
           "meaning": "Thẻ tín dụng",
           "example": "I'll pay with my credit card.",
           "illustration": "🏦"
@@ -231,6 +260,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Due date",
           "phonetic": "/djuː deɪt/",
+          "pos": "noun",
           "meaning": "Hạn thanh toán",
           "example": "The due date is May 15.",
           "illustration": "🏦"
@@ -238,6 +268,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Overdue",
           "phonetic": "/ˌəʊvəˈdjuː/",
+          "pos": "adjective",
           "meaning": "Quá hạn",
           "example": "The payment is two weeks overdue.",
           "illustration": "🏦"
@@ -245,6 +276,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Wire transfer",
           "phonetic": "/ˈwaɪər ˈtrænsfɜːr/",
+          "pos": "noun",
           "meaning": "Chuyển khoản điện tử",
           "example": "Pay by wire transfer.",
           "illustration": "🏦"
@@ -252,6 +284,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Late fee",
           "phonetic": "/leɪt fiː/",
+          "pos": "noun",
           "meaning": "Phí trễ hạn",
           "example": "A 5% late fee will apply.",
           "illustration": "🏦"
@@ -259,6 +292,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Itemized",
           "phonetic": "/ˈaɪtəmaɪzd/",
+          "pos": "adjective",
           "meaning": "Liệt kê chi tiết",
           "example": "Send me an itemized bill.",
           "illustration": "🏦"
@@ -266,6 +300,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Net 30",
           "phonetic": "/net ˈθɜːti/",
+          "pos": "phrase",
           "meaning": "Thanh toán trong 30 ngày",
           "example": "Our payment terms are Net 30.",
           "illustration": "🏦"
@@ -273,6 +308,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Outstanding",
           "phonetic": "/aʊtˈstændɪŋ/",
+          "pos": "adjective",
           "meaning": "Chưa thanh toán",
           "example": "There is an outstanding balance.",
           "illustration": "🏦"
@@ -288,6 +324,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Logo",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Biểu trưng thương hiệu",
           "example": "",
           "illustration": "📣"
@@ -295,6 +332,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Poster",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áp phích quảng cáo",
           "example": "",
           "illustration": "📣"
@@ -302,6 +340,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Flyer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tờ rơi quảng bá",
           "example": "",
           "illustration": "📣"
@@ -309,6 +348,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Loyalty card",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thẻ khách hàng thân thiết",
           "example": "",
           "illustration": "📣"
@@ -316,6 +356,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Packaging",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bao bì sản phẩm",
           "example": "",
           "illustration": "📣"
@@ -323,6 +364,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Showcase",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Kệ trưng bày sản phẩm",
           "example": "",
           "illustration": "📣"
@@ -330,6 +372,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Megaphone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Loa cầm tay quảng bá",
           "example": "",
           "illustration": "📣"
@@ -337,6 +380,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Review stars",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đánh giá sao sản phẩm",
           "example": "",
           "illustration": "📣"
@@ -344,6 +388,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Unboxing",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Mở hộp sản phẩm mới",
           "example": "",
           "illustration": "📣"
@@ -351,6 +396,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Campaign",
           "phonetic": "/kæmˈpeɪn/",
+          "pos": "noun",
           "meaning": "Chiến dịch",
           "example": "The marketing campaign was very successful.",
           "illustration": "📣"
@@ -358,6 +404,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Demographics",
           "phonetic": "/ˌdɛməˈɡræfɪks/",
+          "pos": "noun",
           "meaning": "Nhân khẩu học",
           "example": "We analyzed the demographics of our target audience.",
           "illustration": "📣"
@@ -365,6 +412,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Wholesale",
           "phonetic": "/ˈhoʊlseɪl/",
+          "pos": "noun",
           "meaning": "Bán sỉ",
           "example": "We buy products at wholesale prices.",
           "illustration": "📣"
@@ -372,6 +420,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Retail",
           "phonetic": "/ˈriːteɪl/",
+          "pos": "noun",
           "meaning": "Bán lẻ",
           "example": "Our retail stores are located nationwide.",
           "illustration": "📣"
@@ -379,6 +428,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Consignment",
           "phonetic": "/kənˈsaɪnmənt/",
+          "pos": "noun",
           "meaning": "Lô hàng gửi đi",
           "example": "The consignment arrived this morning.",
           "illustration": "📣"
@@ -386,6 +436,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Freight",
           "phonetic": "/freɪt/",
+          "pos": "noun",
           "meaning": "Hàng hóa vận chuyển",
           "example": "Freight charges are included in the price.",
           "illustration": "📣"
@@ -393,6 +444,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Tracking number",
           "phonetic": "/ˈtrækɪŋ ˈnʌmbər/",
+          "pos": "noun",
           "meaning": "Mã theo dõi",
           "example": "Here is your tracking number for the shipment.",
           "illustration": "📣"
@@ -400,6 +452,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Refurbished",
           "phonetic": "/riːˈfɜːrbɪʃt/",
+          "pos": "adjective",
           "meaning": "Tân trang lại",
           "example": "We sell refurbished laptops at lower prices.",
           "illustration": "📣"
@@ -407,6 +460,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Surcharge",
           "phonetic": "/ˈsɜːrtʃɑːrdʒ/",
+          "pos": "noun",
           "meaning": "Phụ phí",
           "example": "There is a surcharge for express delivery.",
           "illustration": "📣"
@@ -414,6 +468,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Flagship",
           "phonetic": "/ˈflæɡʃɪp/",
+          "pos": "noun",
           "meaning": "Cửa hàng / Sản phẩm chủ lực",
           "example": "Our flagship store is on Main Street.",
           "illustration": "📣"
@@ -421,6 +476,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Testimonial",
           "phonetic": "/ˌtɛstɪˈmoʊniəl/",
+          "pos": "noun",
           "meaning": "Lời chứng thực",
           "example": "Customer testimonials help build trust.",
           "illustration": "📣"
@@ -428,6 +484,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Survey",
           "phonetic": "/ˈsɜːrveɪ/",
+          "pos": "noun",
           "meaning": "Khảo sát",
           "example": "Please complete this customer satisfaction survey.",
           "illustration": "📣"
@@ -435,6 +492,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Warranty extension",
           "phonetic": "/ˈwɒrənti ɪkˈstɛnʃən/",
+          "pos": "noun",
           "meaning": "Gia hạn bảo hành",
           "example": "You can purchase a warranty extension for $49.",
           "illustration": "📣"
@@ -442,6 +500,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Dispute",
           "phonetic": "/dɪˈspjuːt/",
+          "pos": "noun",
           "meaning": "Tranh chấp",
           "example": "The billing dispute was resolved quickly.",
           "illustration": "📣"
@@ -449,6 +508,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Complaint",
           "phonetic": "/kəmˈpleɪnt/",
+          "pos": "noun",
           "meaning": "Khiếu nại",
           "example": "We received a complaint from a customer.",
           "illustration": "📣"
@@ -456,6 +516,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Defective",
           "phonetic": "/dɪˈfektɪv/",
+          "pos": "adjective",
           "meaning": "Bị lỗi",
           "example": "The product was defective.",
           "illustration": "📣"
@@ -463,6 +524,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Resolve",
           "phonetic": "/rɪˈzɒlv/",
+          "pos": "verb",
           "meaning": "Giải quyết",
           "example": "We will resolve the issue today.",
           "illustration": "📣"
@@ -470,6 +532,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Hotline",
           "phonetic": "/ˈhɒtlaɪn/",
+          "pos": "noun",
           "meaning": "Đường dây nóng",
           "example": "Call our 24/7 hotline.",
           "illustration": "📣"
@@ -477,6 +540,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Slogan",
           "phonetic": "/ˈsləʊɡən/",
+          "pos": "noun",
           "meaning": "Khẩu hiệu",
           "example": "Their slogan is catchy.",
           "illustration": "📣"
@@ -484,6 +548,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Target audience",
           "phonetic": "/ˈtɑːɡɪt ˈɔːdiəns/",
+          "pos": "noun",
           "meaning": "Đối tượng mục tiêu",
           "example": "Define the target audience first.",
           "illustration": "📣"
@@ -491,6 +556,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Endorsement",
           "phonetic": "/ɪnˈdɔːsmənt/",
+          "pos": "noun",
           "meaning": "Sự ủng hộ/quảng bá",
           "example": "The celebrity endorsement boosted sales.",
           "illustration": "📣"
@@ -498,6 +564,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Press release",
           "phonetic": "/pres rɪˈliːs/",
+          "pos": "noun",
           "meaning": "Thông cáo báo chí",
           "example": "We issued a press release this morning.",
           "illustration": "📣"
@@ -505,6 +572,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Billboard",
           "phonetic": "/ˈbɪlbɔːd/",
+          "pos": "noun",
           "meaning": "Bảng quảng cáo lớn",
           "example": "A new billboard went up downtown.",
           "illustration": "📣"
@@ -512,6 +580,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Banner ad",
           "phonetic": "/ˈbænər æd/",
+          "pos": "noun",
           "meaning": "Quảng cáo banner",
           "example": "Banner ads are clicked rarely.",
           "illustration": "📣"
@@ -519,6 +588,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Reach",
           "phonetic": "/riːtʃ/",
+          "pos": "noun",
           "meaning": "Phạm vi tiếp cận",
           "example": "Social media has a huge reach.",
           "illustration": "📣"
@@ -534,6 +604,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Startup",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Công ty khởi nghiệp",
           "example": "",
           "illustration": "📋"
@@ -541,6 +612,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Co-founder",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng sáng lập",
           "example": "",
           "illustration": "📋"
@@ -548,6 +620,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Boardroom",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phòng họp hội đồng",
           "example": "",
           "illustration": "📋"
@@ -555,6 +628,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Blueprint",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bản kế hoạch chi tiết",
           "example": "",
           "illustration": "📋"
@@ -562,6 +636,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Milestone",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cột mốc dự án",
           "example": "",
           "illustration": "📋"
@@ -569,6 +644,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Expense",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chi phí",
           "example": "",
           "illustration": "📋"
@@ -576,6 +652,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Stock market",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thị trường chứng khoán",
           "example": "",
           "illustration": "📋"
@@ -583,6 +660,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Import",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhập khẩu hàng hóa",
           "example": "",
           "illustration": "📋"
@@ -590,6 +668,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Export",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Xuất khẩu hàng hóa",
           "example": "",
           "illustration": "📋"
@@ -597,6 +676,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Shipping box",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thùng hàng vận chuyển",
           "example": "",
           "illustration": "📋"
@@ -604,6 +684,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Company",
           "phonetic": "/ˈkʌmpəni/",
+          "pos": "noun",
           "meaning": "Công ty",
           "example": "Linh works for a green energy company.",
           "illustration": "📋",
@@ -612,6 +693,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Manager",
           "phonetic": "/ˈmænɪdʒər/",
+          "pos": "noun",
           "meaning": "Người quản lý",
           "example": "A supportive manager listens to every idea.",
           "illustration": "📋",
@@ -620,6 +702,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Employee",
           "phonetic": "/ɪmˈplɔɪiː/",
+          "pos": "noun",
           "meaning": "Nhân viên",
           "example": "Every new employee attends a training week.",
           "illustration": "📋",
@@ -628,6 +711,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Interview",
           "phonetic": "/ˈɪntərvjuː/",
+          "pos": "noun",
           "meaning": "Buổi phỏng vấn xin việc",
           "example": "Prepare thoughtful questions before your interview.",
           "illustration": "📋",
@@ -636,6 +720,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Resume",
           "phonetic": "/ˈrezəmeɪ/",
+          "pos": "noun",
           "meaning": "Hồ sơ xin việc (CV)",
           "example": "Keep your resume clear and well organized.",
           "illustration": "📋",
@@ -644,6 +729,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Salary",
           "phonetic": "/ˈsæləri/",
+          "pos": "noun",
           "meaning": "Mức lương",
           "example": "The role offers a fair monthly salary.",
           "illustration": "📋",
@@ -652,6 +738,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Meeting",
           "phonetic": "/ˈmiːtɪŋ/",
+          "pos": "noun",
           "meaning": "Cuộc họp",
           "example": "Our weekly project meeting starts at nine.",
           "illustration": "📋",
@@ -660,6 +747,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Deadline",
           "phonetic": "/ˈdedlaɪn/",
+          "pos": "noun",
           "meaning": "Hạn chót",
           "example": "Good planning helps teams meet every deadline.",
           "illustration": "📋",
@@ -668,6 +756,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Project",
           "phonetic": "/ˈprɑːdʒekt/",
+          "pos": "noun",
           "meaning": "Dự án",
           "example": "Our team finished the solar project ahead of time.",
           "illustration": "📋",
@@ -676,6 +765,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Client",
           "phonetic": "/ˈklaɪənt/",
+          "pos": "noun",
           "meaning": "Khách hàng (doanh nghiệp)",
           "example": "Clear updates build trust with each client.",
           "illustration": "📋",
@@ -684,6 +774,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Contract",
           "phonetic": "/ˈkɑːntrækt/",
+          "pos": "noun",
           "meaning": "Hợp đồng",
           "example": "Read every line before signing a contract.",
           "illustration": "📋",
@@ -692,6 +783,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Profit",
           "phonetic": "/ˈprɑːfɪt/",
+          "pos": "noun",
           "meaning": "Lợi nhuận",
           "example": "Careful budgeting helped the shop grow its profit.",
           "illustration": "📋",
@@ -700,6 +792,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Budget",
           "phonetic": "/ˈbʌdʒɪt/",
+          "pos": "noun",
           "meaning": "Ngân sách",
           "example": "The manager reviewed our travel budget carefully.",
           "illustration": "📋",
@@ -708,6 +801,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Promotion",
           "phonetic": "/prəˈmoʊʃən/",
+          "pos": "noun",
           "meaning": "Sự thăng chức",
           "example": "Hard work and leadership earned her a promotion.",
           "illustration": "📋",
@@ -716,6 +810,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Teamwork",
           "phonetic": "/ˈtiːmwɜːrk/",
+          "pos": "noun",
           "meaning": "Làm việc nhóm",
           "example": "Strong teamwork solves tough problems faster.",
           "illustration": "📋",
@@ -724,6 +819,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Experience",
           "phonetic": "/ɪkˈspɪriəns/",
+          "pos": "noun",
           "meaning": "Kinh nghiệm",
           "example": "Internships give students valuable work experience.",
           "illustration": "📋",
@@ -732,6 +828,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Apply",
           "phonetic": "/əˈplaɪ/",
+          "pos": "verb",
           "meaning": "Ứng tuyển, nộp đơn",
           "example": "Linh decided to apply for the coordinator role.",
           "illustration": "📋",
@@ -740,6 +837,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Target",
           "phonetic": "/ˈtɑːrɡɪt/",
+          "pos": "noun",
           "meaning": "Mục tiêu cần đạt",
           "example": "The sales team reached its quarterly target.",
           "illustration": "📋",
@@ -748,6 +846,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Revenue",
           "phonetic": "/ˈrɛvənjuː/",
+          "pos": "noun",
           "meaning": "Doanh thu",
           "example": "The company's revenue increased by 15%.",
           "illustration": "📋"
@@ -755,6 +854,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Invoice",
           "phonetic": "/ˈɪnvɔɪs/",
+          "pos": "noun",
           "meaning": "Hoá đơn",
           "example": "Please send the invoice by Friday.",
           "illustration": "📋"
@@ -762,6 +862,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Memo",
           "phonetic": "/ˈmɛmoʊ/",
+          "pos": "noun",
           "meaning": "Bản ghi nhớ",
           "example": "I sent a memo to all staff.",
           "illustration": "📋"
@@ -769,6 +870,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Shareholder",
           "phonetic": "/ˈʃɛrhoʊldər/",
+          "pos": "noun",
           "meaning": "Cổ đông",
           "example": "The shareholders approved the plan.",
           "illustration": "📋"
@@ -776,6 +878,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Quarterly",
           "phonetic": "/ˈkwɔːrtərli/",
+          "pos": "adjective",
           "meaning": "Hàng quý",
           "example": "We publish quarterly reports.",
           "illustration": "📋"
@@ -783,6 +886,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Merge",
           "phonetic": "/mɜːrdʒ/",
+          "pos": "verb",
           "meaning": "Sáp nhập",
           "example": "The two companies will merge next year.",
           "illustration": "📋"
@@ -790,6 +894,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Delegate",
           "phonetic": "/ˈdɛlɪɡeɪt/",
+          "pos": "verb",
           "meaning": "Uỷ thác / Phân công",
           "example": "A good leader knows how to delegate tasks.",
           "illustration": "📋"
@@ -797,6 +902,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Implement",
           "phonetic": "/ˈɪmplɪmɛnt/",
+          "pos": "verb",
           "meaning": "Triển khai / Thực thi",
           "example": "We plan to implement the new system next month.",
           "illustration": "📋"
@@ -804,6 +910,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Comply",
           "phonetic": "/kəmˈplaɪ/",
+          "pos": "verb",
           "meaning": "Tuân thủ",
           "example": "All branches must comply with regulations.",
           "illustration": "📋"
@@ -811,6 +918,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Payroll",
           "phonetic": "/ˈpeɪroʊl/",
+          "pos": "noun",
           "meaning": "Bảng lương",
           "example": "Payroll is processed on the 25th of each month.",
           "illustration": "📋"
@@ -818,6 +926,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Probation",
           "phonetic": "/proʊˈbeɪʃən/",
+          "pos": "noun",
           "meaning": "Thời gian thử việc",
           "example": "New hires have a 3-month probation period.",
           "illustration": "📋"
@@ -825,6 +934,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Severance",
           "phonetic": "/ˈsɛvərəns/",
+          "pos": "noun",
           "meaning": "Trợ cấp thôi việc",
           "example": "He received a generous severance package.",
           "illustration": "📋"
@@ -832,6 +942,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Appraisal",
           "phonetic": "/əˈpreɪzəl/",
+          "pos": "noun",
           "meaning": "Đánh giá (nhân sự)",
           "example": "Annual appraisals are conducted in December.",
           "illustration": "📋"
@@ -839,6 +950,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Turnover rate",
           "phonetic": "/ˈtɜːrnoʊvər reɪt/",
+          "pos": "noun",
           "meaning": "Tỷ lệ nghỉ việc",
           "example": "The turnover rate has decreased by 5%.",
           "illustration": "📋"
@@ -846,6 +958,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Audit",
           "phonetic": "/ˈɔːdɪt/",
+          "pos": "noun",
           "meaning": "Kiểm toán",
           "example": "The company passed the annual audit.",
           "illustration": "📋"
@@ -853,6 +966,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Ledger",
           "phonetic": "/ˈlɛdʒər/",
+          "pos": "noun",
           "meaning": "Sổ cái",
           "example": "Record all transactions in the ledger.",
           "illustration": "📋"
@@ -860,6 +974,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Depreciation",
           "phonetic": "/dɪˌpriːʃiˈeɪʃən/",
+          "pos": "noun",
           "meaning": "Khấu hao",
           "example": "Equipment depreciation is calculated annually.",
           "illustration": "📋"
@@ -867,6 +982,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Overhead",
           "phonetic": "/ˈoʊvərhɛd/",
+          "pos": "noun",
           "meaning": "Chi phí chung",
           "example": "We need to reduce overhead costs.",
           "illustration": "📋"
@@ -874,6 +990,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Dividend",
           "phonetic": "/ˈdɪvɪdɛnd/",
+          "pos": "noun",
           "meaning": "Cổ tức",
           "example": "Shareholders will receive dividends next month.",
           "illustration": "📋"
@@ -881,6 +998,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Outsource",
           "phonetic": "/ˈaʊtsɔːrs/",
+          "pos": "verb",
           "meaning": "Thuê ngoài",
           "example": "We decided to outsource IT support.",
           "illustration": "📋"
@@ -888,6 +1006,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Benchmark",
           "phonetic": "/ˈbɛntʃmɑːrk/",
+          "pos": "noun",
           "meaning": "Tiêu chuẩn đánh giá",
           "example": "This serves as a benchmark for future projects.",
           "illustration": "📋"
@@ -895,6 +1014,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Fringe benefit",
           "phonetic": "/frɪndʒ ˈbɛnɪfɪt/",
+          "pos": "noun",
           "meaning": "Phúc lợi phụ",
           "example": "Fringe benefits include health insurance and gym access.",
           "illustration": "📋"
@@ -902,6 +1022,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Fiscal year",
           "phonetic": "/ˈfɪskəl jɪr/",
+          "pos": "noun",
           "meaning": "Năm tài chính",
           "example": "The fiscal year ends in March.",
           "illustration": "📋"
@@ -909,6 +1030,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Expenditure",
           "phonetic": "/ɪkˈspɛndɪtʃər/",
+          "pos": "noun",
           "meaning": "Chi tiêu / Chi phí",
           "example": "Total expenditure exceeded the budget.",
           "illustration": "📋"
@@ -916,6 +1038,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Stipulate",
           "phonetic": "/ˈstɪpjuleɪt/",
+          "pos": "verb",
           "meaning": "Quy định rõ (hợp đồng)",
           "example": "The contract stipulates a 30-day notice.",
           "illustration": "📋"
@@ -923,6 +1046,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Contingency",
           "phonetic": "/kənˈtɪndʒənsi/",
+          "pos": "noun",
           "meaning": "Tình huống bất ngờ",
           "example": "We need a contingency plan for delays.",
           "illustration": "📋"
@@ -930,6 +1054,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Leverage",
           "phonetic": "/ˈliːvərɪdʒ/",
+          "pos": "verb",
           "meaning": "Tận dụng",
           "example": "We leverage our network to expand.",
           "illustration": "📋"
@@ -937,6 +1062,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Concede",
           "phonetic": "/kənˈsiːd/",
+          "pos": "verb",
           "meaning": "Nhượng bộ",
           "example": "He conceded on the payment terms.",
           "illustration": "📋"
@@ -944,6 +1070,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Mitigate",
           "phonetic": "/ˈmɪtɪɡeɪt/",
+          "pos": "verb",
           "meaning": "Giảm thiểu rủi ro",
           "example": "Insurance mitigates financial risk.",
           "illustration": "📋"
@@ -951,6 +1078,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Scalable",
           "phonetic": "/ˈskeɪləbl/",
+          "pos": "adjective",
           "meaning": "Có khả năng mở rộng",
           "example": "The solution is highly scalable.",
           "illustration": "📋"
@@ -958,6 +1086,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Viable",
           "phonetic": "/ˈvaɪəbl/",
+          "pos": "adjective",
           "meaning": "Khả thi",
           "example": "Is this proposal commercially viable?",
           "illustration": "📋"
@@ -965,6 +1094,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Synergy",
           "phonetic": "/ˈsɪnədʒi/",
+          "pos": "noun",
           "meaning": "Hiệu ứng cộng hưởng",
           "example": "The merger will create strong synergy.",
           "illustration": "📋"
@@ -972,6 +1102,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Paradigm",
           "phonetic": "/ˈpærədaɪm/",
+          "pos": "noun",
           "meaning": "Mô hình tư duy",
           "example": "This marks a paradigm shift in the industry.",
           "illustration": "📋"
@@ -979,6 +1110,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Comprehensive",
           "phonetic": "/ˌkɒmprɪˈhensɪv/",
+          "pos": "adjective",
           "meaning": "Toàn diện",
           "example": "We provide a comprehensive review.",
           "illustration": "📋"
@@ -986,6 +1118,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Reciprocal",
           "phonetic": "/rɪˈsɪprəkl/",
+          "pos": "adjective",
           "meaning": "Có đi có lại",
           "example": "Both parties agreed on a reciprocal arrangement.",
           "illustration": "📋"
@@ -993,6 +1126,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Counteroffer",
           "phonetic": "/ˈkaʊntərɒfə/",
+          "pos": "noun",
           "meaning": "Đề nghị ngược lại",
           "example": "They made a counteroffer of $50,000.",
           "illustration": "📋"
@@ -1000,6 +1134,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Compromise",
           "phonetic": "/ˈkɒmprəmaɪz/",
+          "pos": "noun",
           "meaning": "Thỏa hiệp",
           "example": "We reached a compromise.",
           "illustration": "📋"
@@ -1007,6 +1142,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Concession",
           "phonetic": "/kənˈseʃən/",
+          "pos": "noun",
           "meaning": "Sự nhượng bộ",
           "example": "Both sides made concessions.",
           "illustration": "📋"
@@ -1014,6 +1150,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Stalemate",
           "phonetic": "/ˈsteɪlmeɪt/",
+          "pos": "noun",
           "meaning": "Bế tắc",
           "example": "The talks reached a stalemate.",
           "illustration": "📋"
@@ -1021,6 +1158,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Walk away",
           "phonetic": "/wɔːk əˈweɪ/",
+          "pos": "phrasal verb",
           "meaning": "Bỏ đi (khỏi đàm phán)",
           "example": "We are prepared to walk away.",
           "illustration": "📋"
@@ -1028,6 +1166,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Bottom line",
           "phonetic": "/ˈbɒtəm laɪn/",
+          "pos": "noun",
           "meaning": "Giới hạn cuối",
           "example": "Our bottom line is $1 million.",
           "illustration": "📋"
@@ -1035,6 +1174,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Win-win",
           "phonetic": "/ˌwɪn ˈwɪn/",
+          "pos": "adjective",
           "meaning": "Đôi bên cùng có lợi",
           "example": "It's a win-win deal.",
           "illustration": "📋"
@@ -1042,6 +1182,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Deadlock",
           "phonetic": "/ˈdedlɒk/",
+          "pos": "noun",
           "meaning": "Bế tắc hoàn toàn",
           "example": "Negotiations broke into deadlock.",
           "illustration": "📋"
@@ -1057,6 +1198,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "GDP (Gross Domestic Product)",
           "phonetic": "/dʒiː diː piː/",
+          "pos": "noun",
           "meaning": "Tổng sản phẩm quốc nội",
           "example": "GDP growth reflects economic health.",
           "illustration": "💹"
@@ -1064,6 +1206,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Inflation",
           "phonetic": "/ɪnˈfleɪʃən/",
+          "pos": "noun",
           "meaning": "Lạm phát",
           "example": "High inflation reduces purchasing power.",
           "illustration": "💹"
@@ -1071,6 +1214,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Recession",
           "phonetic": "/rɪˈseʃən/",
+          "pos": "noun",
           "meaning": "Suy thoái",
           "example": "The country entered a recession last year.",
           "illustration": "💹"
@@ -1078,6 +1222,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Subsidy",
           "phonetic": "/ˈsʌbsɪdi/",
+          "pos": "noun",
           "meaning": "Trợ cấp",
           "example": "Farmers receive government subsidies.",
           "illustration": "💹"
@@ -1085,6 +1230,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Stagnation",
           "phonetic": "/stæɡˈneɪʃən/",
+          "pos": "noun",
           "meaning": "Trì trệ",
           "example": "The economy is in stagnation.",
           "illustration": "💹"
@@ -1092,6 +1238,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Privatization",
           "phonetic": "/ˌpraɪvətaɪˈzeɪʃən/",
+          "pos": "noun",
           "meaning": "Tư nhân hóa",
           "example": "Privatization improved efficiency.",
           "illustration": "💹"
@@ -1099,6 +1246,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Income disparity",
           "phonetic": "/ˈɪnkʌm dɪsˈpærəti/",
+          "pos": "noun",
           "meaning": "Chênh lệch thu nhập",
           "example": "Income disparity has widened.",
           "illustration": "💹"
@@ -1106,6 +1254,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Free trade",
           "phonetic": "/friː treɪd/",
+          "pos": "noun",
           "meaning": "Thương mại tự do",
           "example": "Free trade lowers consumer prices.",
           "illustration": "💹"
@@ -1113,6 +1262,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Workforce",
           "phonetic": "/ˈwɜːrkfɔːrs/",
+          "pos": "noun",
           "meaning": "Lực lượng lao động",
           "example": "The workforce is becoming more skilled.",
           "illustration": "💹"
@@ -1120,6 +1270,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Shipment",
           "phonetic": "/ˈʃɪpmənt/",
+          "pos": "noun",
           "meaning": "Lô hàng",
           "example": "The shipment arrived on time.",
           "illustration": "💹"
@@ -1127,6 +1278,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Carrier",
           "phonetic": "/ˈkæriər/",
+          "pos": "noun",
           "meaning": "Đơn vị vận chuyển",
           "example": "Which carrier do you use?",
           "illustration": "💹"
@@ -1134,6 +1286,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Delay",
           "phonetic": "/dɪˈleɪ/",
+          "pos": "noun",
           "meaning": "Chậm trễ",
           "example": "There is a delay due to weather.",
           "illustration": "💹"
@@ -1141,6 +1294,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Order form",
           "phonetic": "/ˈɔːdə fɔːm/",
+          "pos": "noun",
           "meaning": "Phiếu đặt hàng",
           "example": "Fill out the order form online.",
           "illustration": "💹"
@@ -1148,6 +1302,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Backorder",
           "phonetic": "/ˈbækɔːdər/",
+          "pos": "noun",
           "meaning": "Đơn chờ hàng",
           "example": "The item is on backorder.",
           "illustration": "💹"
@@ -1155,6 +1310,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Express",
           "phonetic": "/ɪkˈspres/",
+          "pos": "adjective",
           "meaning": "Giao nhanh",
           "example": "We offer express shipping for a fee.",
           "illustration": "💹"
@@ -1162,6 +1318,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Assembly line",
           "phonetic": "/əˈsembli laɪn/",
+          "pos": "noun",
           "meaning": "Dây chuyền lắp ráp",
           "example": "Cars are built on an assembly line.",
           "illustration": "💹"
@@ -1169,6 +1326,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Productivity",
           "phonetic": "/ˌprɒdʌkˈtɪvɪti/",
+          "pos": "noun",
           "meaning": "Năng suất",
           "example": "Productivity has increased by 15%.",
           "illustration": "💹"
@@ -1176,6 +1334,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Quality control",
           "phonetic": "/ˈkwɒlɪti kənˈtrəʊl/",
+          "pos": "noun",
           "meaning": "Kiểm soát chất lượng",
           "example": "Every item passes quality control.",
           "illustration": "💹"
@@ -1183,6 +1342,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Defect",
           "phonetic": "/ˈdiːfekt/",
+          "pos": "noun",
           "meaning": "Lỗi/khuyết tật",
           "example": "The defect was found during inspection.",
           "illustration": "💹"
@@ -1190,6 +1350,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Output",
           "phonetic": "/ˈaʊtpʊt/",
+          "pos": "noun",
           "meaning": "Sản lượng đầu ra",
           "example": "Daily output is 500 units.",
           "illustration": "💹"
@@ -1197,6 +1358,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Shift",
           "phonetic": "/ʃɪft/",
+          "pos": "noun",
           "meaning": "Ca làm việc",
           "example": "He works the night shift.",
           "illustration": "💹"
@@ -1204,6 +1366,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Foreman",
           "phonetic": "/ˈfɔːmən/",
+          "pos": "noun",
           "meaning": "Quản đốc",
           "example": "Ask the foreman for instructions.",
           "illustration": "💹"
@@ -1211,6 +1374,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Maintenance",
           "phonetic": "/ˈmeɪntənəns/",
+          "pos": "noun",
           "meaning": "Bảo trì",
           "example": "Regular maintenance is required.",
           "illustration": "💹"
@@ -1218,6 +1382,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Safety gear",
           "phonetic": "/ˈseɪfti ɡɪər/",
+          "pos": "noun",
           "meaning": "Đồ bảo hộ",
           "example": "Always wear safety gear in the factory.",
           "illustration": "💹"
@@ -1225,6 +1390,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Raw materials",
           "phonetic": "/rɔː məˈtɪəriəlz/",
+          "pos": "noun",
           "meaning": "Nguyên liệu thô",
           "example": "We import raw materials from abroad.",
           "illustration": "💹"
@@ -1232,6 +1398,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Lease",
           "phonetic": "/liːs/",
+          "pos": "noun",
           "meaning": "Hợp đồng thuê",
           "example": "We signed a 5-year lease.",
           "illustration": "💹"
@@ -1239,6 +1406,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Property",
           "phonetic": "/ˈprɒpəti/",
+          "pos": "noun",
           "meaning": "Bất động sản",
           "example": "He owns several properties.",
           "illustration": "💹"
@@ -1246,6 +1414,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Square meter",
           "phonetic": "/skweər ˈmiːtər/",
+          "pos": "noun",
           "meaning": "Mét vuông",
           "example": "The office is 200 square meters.",
           "illustration": "💹"
@@ -1253,6 +1422,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Utilities",
           "phonetic": "/juːˈtɪlɪtiz/",
+          "pos": "noun",
           "meaning": "Tiện ích (điện, nước)",
           "example": "Utilities are not included in the rent.",
           "illustration": "💹"
@@ -1260,6 +1430,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Premises",
           "phonetic": "/ˈpremɪsɪz/",
+          "pos": "noun",
           "meaning": "Tòa nhà / cơ sở",
           "example": "Smoking is not allowed on the premises.",
           "illustration": "💹"
@@ -1267,6 +1438,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Sublet",
           "phonetic": "/ˌsʌbˈlet/",
+          "pos": "verb",
           "meaning": "Cho thuê lại",
           "example": "He sublet the apartment for the summer.",
           "illustration": "💹"
@@ -1274,6 +1446,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Vacate",
           "phonetic": "/vəˈkeɪt/",
+          "pos": "verb",
           "meaning": "Dọn ra/trả lại nhà",
           "example": "Tenants must vacate by June 1.",
           "illustration": "💹"
@@ -1281,6 +1454,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Fluctuate",
           "phonetic": "/ˈflʌktʃueɪt/",
+          "pos": "verb",
           "meaning": "Dao động",
           "example": "The stock price fluctuated throughout Q4.",
           "illustration": "💹"
@@ -1288,6 +1462,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Surge",
           "phonetic": "/sɜːdʒ/",
+          "pos": "verb",
           "meaning": "Tăng vọt",
           "example": "Demand surged unexpectedly.",
           "illustration": "💹"
@@ -1295,6 +1470,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Plummet",
           "phonetic": "/ˈplʌmɪt/",
+          "pos": "verb",
           "meaning": "Lao dốc",
           "example": "Profits plummeted in January.",
           "illustration": "💹"
@@ -1302,6 +1478,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Offset",
           "phonetic": "/ˈɒfset/",
+          "pos": "verb",
           "meaning": "Bù trừ",
           "example": "Higher revenue offset the cost increase.",
           "illustration": "💹"
@@ -1309,6 +1486,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Margin",
           "phonetic": "/ˈmɑːdʒɪn/",
+          "pos": "noun",
           "meaning": "Biên lợi nhuận",
           "example": "Gross margin rose by two points.",
           "illustration": "💹"
@@ -1316,6 +1494,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Divest",
           "phonetic": "/daɪˈvest/",
+          "pos": "verb",
           "meaning": "Thoái vốn",
           "example": "The firm divested its non-core assets.",
           "illustration": "💹"
@@ -1323,6 +1502,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Amortize",
           "phonetic": "/əˈmɔːtaɪz/",
+          "pos": "verb",
           "meaning": "Khấu hao / phân bổ",
           "example": "The loan is amortized over ten years.",
           "illustration": "💹"
@@ -1330,6 +1510,7 @@ export const BUSINESS_TOPIC = {
         {
           "word": "Consolidate",
           "phonetic": "/kənˈsɒlɪdeɪt/",
+          "pos": "verb",
           "meaning": "Hợp nhất",
           "example": "We will consolidate the two divisions.",
           "illustration": "💹"

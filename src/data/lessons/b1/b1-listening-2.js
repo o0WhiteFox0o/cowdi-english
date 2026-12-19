@@ -12,6 +12,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Accommodation",
       phonetic: "/əˌkɒməˈdeɪʃən/",
+      pos: "noun",
       meaning: "Chỗ ở",
       example: "The accommodation was comfortable.",
       illustration: "🏨"
@@ -19,6 +20,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Audience",
       phonetic: "/ˈɔːdiəns/",
+      pos: "noun",
       meaning: "Khán giả",
       example: "The audience clapped loudly.",
       illustration: "👏"
@@ -26,6 +28,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Equipment",
       phonetic: "/ɪˈkwɪpmənt/",
+      pos: "noun",
       meaning: "Thiết bị",
       example: "We need new sports equipment.",
       illustration: "🏋️"
@@ -33,6 +36,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Exhibition",
       phonetic: "/ˌɛksɪˈbɪʃən/",
+      pos: "noun",
       meaning: "Triển lãm",
       example: "The art exhibition opens on Monday.",
       illustration: "🎨"
@@ -40,6 +44,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Fascinating",
       phonetic: "/ˈfæsɪneɪtɪŋ/",
+      pos: "adjective",
       meaning: "Hấp dẫn",
       example: "The documentary was fascinating.",
       illustration: "✨"
@@ -47,6 +52,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Geography",
       phonetic: "/dʒiˈɒɡrəfi/",
+      pos: "noun",
       meaning: "Địa lý",
       example: "Geography is my favourite subject.",
       illustration: "🌍"
@@ -54,6 +60,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Improve",
       phonetic: "/ɪmˈpruːv/",
+      pos: "verb",
       meaning: "Cải thiện",
       example: "I want to improve my English.",
       illustration: "📈"
@@ -61,6 +68,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Leisure",
       phonetic: "/ˈlɛʒər/",
+      pos: "noun",
       meaning: "Giải trí / Thời gian rảnh",
       example: "What do you do in your leisure time?",
       illustration: "🎡"
@@ -68,6 +76,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Scenery",
       phonetic: "/ˈsiːnəri/",
+      pos: "noun",
       meaning: "Phong cảnh",
       example: "The scenery in the mountains was beautiful.",
       illustration: "🏔️"
@@ -75,6 +84,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Volunteer",
       phonetic: "/ˌvɒlənˈtɪr/",
+      pos: "noun",
       meaning: "Tình nguyện viên",
       example: "She works as a volunteer at the hospital.",
       illustration: "🤝"
@@ -82,6 +92,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Certificate",
       phonetic: "/sərˈtɪfɪkət/",
+      pos: "noun",
       meaning: "Chứng chỉ",
       example: "You will receive a certificate at the end.",
       illustration: "📜"
@@ -89,6 +100,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Competition",
       phonetic: "/ˌkɒmpəˈtɪʃən/",
+      pos: "noun",
       meaning: "Cuộc thi",
       example: "She won first prize in the competition.",
       illustration: "🏆"
@@ -96,6 +108,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Entrance",
       phonetic: "/ˈɛntrəns/",
+      pos: "noun",
       meaning: "Lối vào",
       example: "The entrance is on the left side.",
       illustration: "🚪"
@@ -103,6 +116,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Membership",
       phonetic: "/ˈmɛmbərʃɪp/",
+      pos: "noun",
       meaning: "Tư cách thành viên",
       example: "Annual membership costs £50.",
       illustration: "💳"
@@ -110,6 +124,7 @@ export const B1_LISTENING_2_LESSON = {
     {
       word: "Organize",
       phonetic: "/ˈɔːrɡənaɪz/",
+      pos: "verb",
       meaning: "Tổ chức",
       example: "Who is organizing the school trip?",
       illustration: "📋"

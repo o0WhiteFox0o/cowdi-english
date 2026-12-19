@@ -9,18 +9,18 @@ export const ADV_C2_RHETORIC_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Ethos", phonetic: "/ˈiːθɒs/", meaning: "Uy tín diễn giả", example: "Establish ethos by citing experience.", illustration: "👤" },
-    { word: "Pathos", phonetic: "/ˈpeɪθɒs/", meaning: "Cảm xúc khán giả", example: "Pathos appeals to emotions.", illustration: "💖" },
-    { word: "Logos", phonetic: "/ˈləʊɡɒs/", meaning: "Lập luận logic", example: "Logos relies on reasoning and evidence.", illustration: "🧠" },
-    { word: "Anaphora", phonetic: "/əˈnæfərə/", meaning: "Điệp đầu câu", example: "I have a dream... — repetition for impact.", illustration: "🔁" },
-    { word: "Antithesis", phonetic: "/ænˈtɪθəsɪs/", meaning: "Đối lập", example: "Ask not what your country can do for you...", illustration: "↔️" },
-    { word: "Hyperbole", phonetic: "/haɪˈpɜːbəli/", meaning: "Phóng đại", example: "I've told you a million times.", illustration: "📈" },
-    { word: "Metaphor", phonetic: "/ˈmetəfɔː/", meaning: "Ẩn dụ", example: "Time is a thief.", illustration: "🎨" },
-    { word: "Allusion", phonetic: "/əˈluːʒən/", meaning: "Ám chỉ điển tích", example: "An Achilles' heel — allusion to myth.", illustration: "📚" },
-    { word: "Parallelism", phonetic: "/ˈpærəlelɪzəm/", meaning: "Cấu trúc song hành", example: "Of the people, by the people, for the people.", illustration: "⫽" },
-    { word: "Rhetorical question", phonetic: "/rɪˈtɒrɪkl/", meaning: "Câu hỏi tu từ", example: "Who could refuse such an offer?", illustration: "❓" },
-    { word: "Persuade", phonetic: "/pəˈsweɪd/", meaning: "Thuyết phục", example: "Persuade rather than coerce.", illustration: "🗣️" },
-    { word: "Sway", phonetic: "/sweɪ/", meaning: "Lay chuyển ý kiến", example: "His speech swayed the audience.", illustration: "🌊" }
+    { word: "Ethos", phonetic: "/ˈiːθɒs/", pos: "noun", meaning: "Uy tín diễn giả", example: "Establish ethos by citing experience.", illustration: "👤" },
+    { word: "Pathos", phonetic: "/ˈpeɪθɒs/", pos: "noun", meaning: "Cảm xúc khán giả", example: "Pathos appeals to emotions.", illustration: "💖" },
+    { word: "Logos", phonetic: "/ˈləʊɡɒs/", pos: "noun", meaning: "Lập luận logic", example: "Logos relies on reasoning and evidence.", illustration: "🧠" },
+    { word: "Anaphora", phonetic: "/əˈnæfərə/", pos: "noun", meaning: "Điệp đầu câu", example: "I have a dream... — repetition for impact.", illustration: "🔁" },
+    { word: "Antithesis", phonetic: "/ænˈtɪθəsɪs/", pos: "noun", meaning: "Đối lập", example: "Ask not what your country can do for you...", illustration: "↔️" },
+    { word: "Hyperbole", phonetic: "/haɪˈpɜːbəli/", pos: "noun", meaning: "Phóng đại", example: "I've told you a million times.", illustration: "📈" },
+    { word: "Metaphor", phonetic: "/ˈmetəfɔː/", pos: "noun", meaning: "Ẩn dụ", example: "Time is a thief.", illustration: "🎨" },
+    { word: "Allusion", phonetic: "/əˈluːʒən/", pos: "noun", meaning: "Ám chỉ điển tích", example: "An Achilles' heel — allusion to myth.", illustration: "📚" },
+    { word: "Parallelism", phonetic: "/ˈpærəlelɪzəm/", pos: "noun", meaning: "Cấu trúc song hành", example: "Of the people, by the people, for the people.", illustration: "⫽" },
+    { word: "Rhetorical question", phonetic: "/rɪˈtɒrɪkl/", pos: "noun", meaning: "Câu hỏi tu từ", example: "Who could refuse such an offer?", illustration: "❓" },
+    { word: "Persuade", phonetic: "/pəˈsweɪd/", pos: "verb", meaning: "Thuyết phục", example: "Persuade rather than coerce.", illustration: "🗣️" },
+    { word: "Sway", phonetic: "/sweɪ/", pos: "verb", meaning: "Lay chuyển ý kiến", example: "His speech swayed the audience.", illustration: "🌊" }
   ],
   grammar: [
     {

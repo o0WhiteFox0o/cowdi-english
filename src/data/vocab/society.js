@@ -18,6 +18,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Donation box",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hộp quyên góp từ thiện",
           "example": "",
           "illustration": "🏘️"
@@ -25,6 +26,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Town hall",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tòa thị chính",
           "example": "",
           "illustration": "🏘️"
@@ -32,6 +34,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Streetlamp",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đèn đường",
           "example": "",
           "illustration": "🏘️"
@@ -39,6 +42,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Park bench",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ghế đá công viên",
           "example": "",
           "illustration": "🏘️"
@@ -46,6 +50,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Festival parade",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đoàn diễu hành lễ hội",
           "example": "",
           "illustration": "🏘️"
@@ -53,6 +58,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Megacity",
           "phonetic": "/ˈmeɡəsɪti/",
+          "pos": "noun",
           "meaning": "Siêu đô thị",
           "example": "Tokyo is one of the world's biggest megacities.",
           "illustration": "🏘️"
@@ -60,6 +66,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Slum",
           "phonetic": "/slʌm/",
+          "pos": "noun",
           "meaning": "Khu ổ chuột",
           "example": "Many migrants end up in slums.",
           "illustration": "🏘️"
@@ -67,6 +74,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Overcrowded",
           "phonetic": "/ˌəʊvəˈkraʊdɪd/",
+          "pos": "adjective",
           "meaning": "Quá tải, đông nghẹt",
           "example": "The buses are overcrowded at rush hour.",
           "illustration": "🏘️"
@@ -74,6 +82,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Rural",
           "phonetic": "/ˈrʊərəl/",
+          "pos": "adjective",
           "meaning": "Nông thôn",
           "example": "Rural areas suffer from depopulation.",
           "illustration": "🏘️"
@@ -81,6 +90,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Migration",
           "phonetic": "/maɪˈɡreɪʃən/",
+          "pos": "noun",
           "meaning": "Di cư",
           "example": "Internal migration drives urban growth.",
           "illustration": "🏘️"
@@ -88,6 +98,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Gentrification",
           "phonetic": "/ˌdʒentrɪfɪˈkeɪʃən/",
+          "pos": "noun",
           "meaning": "Cao cấp hóa khu phố",
           "example": "Gentrification displaces low-income residents.",
           "illustration": "🏘️"
@@ -95,6 +106,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Urban sprawl",
           "phonetic": "/ˈɜːbən sprɔːl/",
+          "pos": "noun",
           "meaning": "Mở rộng đô thị tràn lan",
           "example": "Urban sprawl harms the environment.",
           "illustration": "🏘️"
@@ -102,6 +114,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Upbringing",
           "phonetic": "/ˈʌpbrɪŋɪŋ/",
+          "pos": "noun",
           "meaning": "Sự nuôi dạy",
           "example": "She had a strict upbringing.",
           "illustration": "🏘️"
@@ -109,6 +122,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Adolescence",
           "phonetic": "/ˌædəˈlesəns/",
+          "pos": "noun",
           "meaning": "Tuổi vị thành niên",
           "example": "Adolescence is a confusing period.",
           "illustration": "🏘️"
@@ -116,6 +130,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Formative years",
           "phonetic": "/ˈfɔːmətɪv jɪəz/",
+          "pos": "noun",
           "meaning": "Những năm hình thành nhân cách",
           "example": "The formative years shape character.",
           "illustration": "🏘️"
@@ -123,6 +138,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Discipline",
           "phonetic": "/ˈdɪsəplɪn/",
+          "pos": "noun",
           "meaning": "Kỷ luật",
           "example": "Children need consistent discipline.",
           "illustration": "🏘️"
@@ -130,6 +146,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Tantrum",
           "phonetic": "/ˈtæntrəm/",
+          "pos": "noun",
           "meaning": "Cơn cáu giận của trẻ",
           "example": "Toddlers often throw tantrums.",
           "illustration": "🏘️"
@@ -137,6 +154,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Curiosity",
           "phonetic": "/ˌkjʊəriˈɒsəti/",
+          "pos": "noun",
           "meaning": "Sự tò mò",
           "example": "Curiosity drives children to learn.",
           "illustration": "🏘️"
@@ -144,6 +162,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Role model",
           "phonetic": "/rəʊl ˈmɒdl/",
+          "pos": "noun",
           "meaning": "Hình mẫu",
           "example": "Parents are children's first role models.",
           "illustration": "🏘️"
@@ -151,6 +170,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Spoil",
           "phonetic": "/spɔɪl/",
+          "pos": "verb",
           "meaning": "Nuông chiều",
           "example": "Don't spoil your children with too many gifts.",
           "illustration": "🏘️"
@@ -158,6 +178,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Nurture",
           "phonetic": "/ˈnɜːtʃər/",
+          "pos": "verb",
           "meaning": "Nuôi dưỡng (tinh thần/khả năng)",
           "example": "Schools nurture creativity.",
           "illustration": "🏘️"
@@ -165,6 +186,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Peer pressure",
           "phonetic": "/pɪə ˈpreʃər/",
+          "pos": "noun",
           "meaning": "Áp lực bạn bè",
           "example": "Peer pressure affects teenagers' choices.",
           "illustration": "🏘️"
@@ -172,6 +194,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Aging population",
           "phonetic": "/ˈeɪdʒɪŋ ˌpɒpjʊˈleɪʃən/",
+          "pos": "noun",
           "meaning": "Dân số già hóa",
           "example": "Japan has an aging population.",
           "illustration": "🏘️"
@@ -179,6 +202,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Retirement",
           "phonetic": "/rɪˈtaɪəmənt/",
+          "pos": "noun",
           "meaning": "Nghỉ hưu",
           "example": "He is enjoying his retirement.",
           "illustration": "🏘️"
@@ -186,6 +210,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Pension",
           "phonetic": "/ˈpenʃən/",
+          "pos": "noun",
           "meaning": "Lương hưu",
           "example": "Pensions are a major government expense.",
           "illustration": "🏘️"
@@ -193,6 +218,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Senior citizen",
           "phonetic": "/ˈsiːniər ˈsɪtɪzən/",
+          "pos": "noun",
           "meaning": "Công dân cao tuổi",
           "example": "Senior citizens deserve respect and care.",
           "illustration": "🏘️"
@@ -200,6 +226,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Longevity",
           "phonetic": "/lɒnˈdʒevəti/",
+          "pos": "noun",
           "meaning": "Tuổi thọ cao",
           "example": "Healthy diets contribute to longevity.",
           "illustration": "🏘️"
@@ -207,6 +234,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Dementia",
           "phonetic": "/dɪˈmenʃə/",
+          "pos": "noun",
           "meaning": "Sa sút trí tuệ",
           "example": "Dementia affects millions worldwide.",
           "illustration": "🏘️"
@@ -214,6 +242,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Caregiver",
           "phonetic": "/ˈkeəɡɪvər/",
+          "pos": "noun",
           "meaning": "Người chăm sóc",
           "example": "Family caregivers face emotional strain.",
           "illustration": "🏘️"
@@ -221,6 +250,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Nursing home",
           "phonetic": "/ˈnɜːsɪŋ həʊm/",
+          "pos": "noun",
           "meaning": "Nhà dưỡng lão",
           "example": "Some elderly live in nursing homes.",
           "illustration": "🏘️"
@@ -228,6 +258,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Wisdom",
           "phonetic": "/ˈwɪzdəm/",
+          "pos": "noun",
           "meaning": "Sự thông thái",
           "example": "Elders share their wisdom.",
           "illustration": "🏘️"
@@ -235,6 +266,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Burden",
           "phonetic": "/ˈbɜːdn/",
+          "pos": "noun",
           "meaning": "Gánh nặng",
           "example": "Some see aging as a financial burden.",
           "illustration": "🏘️"
@@ -242,6 +274,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Sustainability",
           "phonetic": "/səˌsteɪnəˈbɪlɪti/",
+          "pos": "noun",
           "meaning": "Tính bền vững",
           "example": "Sustainability is our top goal.",
           "illustration": "🏘️"
@@ -249,6 +282,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Eco-friendly",
           "phonetic": "/ˌiːkəʊ ˈfrendli/",
+          "pos": "adjective",
           "meaning": "Thân thiện môi trường",
           "example": "We use eco-friendly packaging.",
           "illustration": "🏘️"
@@ -256,6 +290,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Donation",
           "phonetic": "/dəʊˈneɪʃən/",
+          "pos": "noun",
           "meaning": "Khoản đóng góp",
           "example": "The company made a generous donation.",
           "illustration": "🏘️"
@@ -263,6 +298,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Volunteer",
           "phonetic": "/ˌvɒlənˈtɪər/",
+          "pos": "noun",
           "meaning": "Tình nguyện viên",
           "example": "Employees can volunteer four hours monthly.",
           "illustration": "🏘️"
@@ -270,6 +306,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Charity",
           "phonetic": "/ˈtʃærɪti/",
+          "pos": "noun",
           "meaning": "Tổ chức từ thiện",
           "example": "Proceeds go to a local charity.",
           "illustration": "🏘️"
@@ -277,6 +314,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Ethics",
           "phonetic": "/ˈeθɪks/",
+          "pos": "noun",
           "meaning": "Đạo đức kinh doanh",
           "example": "We follow strict business ethics.",
           "illustration": "🏘️"
@@ -284,6 +322,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Inclusion",
           "phonetic": "/ɪnˈkluːʒən/",
+          "pos": "noun",
           "meaning": "Sự hòa nhập",
           "example": "Promote inclusion in the workplace.",
           "illustration": "🏘️"
@@ -291,6 +330,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Initiative",
           "phonetic": "/ɪˈnɪʃətɪv/",
+          "pos": "noun",
           "meaning": "Sáng kiến",
           "example": "We launched a green initiative.",
           "illustration": "🏘️"
@@ -306,6 +346,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Gavel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Búa gỗ thẩm phán",
           "example": "",
           "illustration": "⚖️"
@@ -313,6 +354,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Scales of justice",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Cán cân công lý",
           "example": "",
           "illustration": "⚖️"
@@ -320,6 +362,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Courtroom",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phòng xử án",
           "example": "",
           "illustration": "⚖️"
@@ -327,6 +370,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Constitution",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Hiến pháp",
           "example": "",
           "illustration": "⚖️"
@@ -334,6 +378,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Ballot box",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thùng phiếu bầu cử",
           "example": "",
           "illustration": "⚖️"
@@ -341,6 +386,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Visa stamp",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dấu thị thực nhập cảnh",
           "example": "",
           "illustration": "⚖️"
@@ -348,6 +394,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Witness",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhân chứng",
           "example": "",
           "illustration": "⚖️"
@@ -355,6 +402,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Jury",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bồi thẩm đoàn",
           "example": "",
           "illustration": "⚖️"
@@ -362,6 +410,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Verdict",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phán quyết tòa án",
           "example": "",
           "illustration": "⚖️"
@@ -369,6 +418,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Peace dove",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chim bồ câu hòa bình",
           "example": "",
           "illustration": "⚖️"
@@ -376,6 +426,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Olive branch",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhành ô-liu hòa bình",
           "example": "",
           "illustration": "⚖️"
@@ -383,6 +434,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Offender",
           "phonetic": "/əˈfendər/",
+          "pos": "noun",
           "meaning": "Người phạm tội",
           "example": "Young offenders need rehabilitation, not prison.",
           "illustration": "⚖️"
@@ -390,6 +442,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Deterrent",
           "phonetic": "/dɪˈterənt/",
+          "pos": "noun",
           "meaning": "Yếu tố răn đe",
           "example": "Heavy fines act as a deterrent to speeding.",
           "illustration": "⚖️"
@@ -397,6 +450,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Capital punishment",
           "phonetic": "/ˈkæpɪtl ˈpʌnɪʃmənt/",
+          "pos": "noun",
           "meaning": "Án tử hình",
           "example": "Capital punishment remains controversial.",
           "illustration": "⚖️"
@@ -404,6 +458,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Convict",
           "phonetic": "/ˈkɒnvɪkt/",
+          "pos": "noun",
           "meaning": "Người bị kết án",
           "example": "The convict was sentenced to ten years.",
           "illustration": "⚖️"
@@ -411,6 +466,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Cybercrime",
           "phonetic": "/ˈsaɪbərkraɪm/",
+          "pos": "noun",
           "meaning": "Tội phạm mạng",
           "example": "Cybercrime costs billions every year.",
           "illustration": "⚖️"
@@ -418,6 +474,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Fraud",
           "phonetic": "/frɔːd/",
+          "pos": "noun",
           "meaning": "Lừa đảo",
           "example": "Online fraud is rising rapidly.",
           "illustration": "⚖️"
@@ -425,6 +482,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Lenient",
           "phonetic": "/ˈliːniənt/",
+          "pos": "adjective",
           "meaning": "Khoan hồng",
           "example": "Some argue the courts are too lenient.",
           "illustration": "⚖️"
@@ -432,6 +490,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Juvenile",
           "phonetic": "/ˈdʒuːvənaɪl/",
+          "pos": "adjective",
           "meaning": "Vị thành niên",
           "example": "Juvenile crime requires special programs.",
           "illustration": "⚖️"
@@ -439,6 +498,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Terms",
           "phonetic": "/tɜːmz/",
+          "pos": "noun",
           "meaning": "Điều khoản/điều kiện",
           "example": "Please review the terms and conditions.",
           "illustration": "⚖️"
@@ -446,6 +506,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Breach",
           "phonetic": "/briːtʃ/",
+          "pos": "noun",
           "meaning": "Vi phạm",
           "example": "Late payment is a breach of contract.",
           "illustration": "⚖️"
@@ -453,6 +514,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Renew",
           "phonetic": "/rɪˈnjuː/",
+          "pos": "verb",
           "meaning": "Gia hạn",
           "example": "The lease will be renewed next month.",
           "illustration": "⚖️"
@@ -460,6 +522,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Terminate",
           "phonetic": "/ˈtɜːmɪneɪt/",
+          "pos": "verb",
           "meaning": "Chấm dứt",
           "example": "Either party may terminate the agreement.",
           "illustration": "⚖️"
@@ -467,6 +530,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Liability",
           "phonetic": "/ˌlaɪəˈbɪlɪti/",
+          "pos": "noun",
           "meaning": "Trách nhiệm pháp lý",
           "example": "The company has limited liability.",
           "illustration": "⚖️"
@@ -474,6 +538,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Confidentiality",
           "phonetic": "/ˌkɒnfɪˌdenʃiˈælɪti/",
+          "pos": "noun",
           "meaning": "Bảo mật",
           "example": "Sign the confidentiality agreement first.",
           "illustration": "⚖️"
@@ -489,6 +554,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Newspaper",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tờ báo giấy",
           "example": "",
           "illustration": "📰"
@@ -496,6 +562,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Magazine",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tạp chí",
           "example": "",
           "illustration": "📰"
@@ -503,6 +570,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "News anchor",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Biên tập viên thời sự",
           "example": "",
           "illustration": "📰"
@@ -510,6 +578,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Press badge",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thẻ nhà báo",
           "example": "",
           "illustration": "📰"
@@ -517,6 +586,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Radio tower",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tháp phát sóng radio",
           "example": "",
           "illustration": "📰"
@@ -524,6 +594,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Satellite dish",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chảo thu phát vệ tinh",
           "example": "",
           "illustration": "📰"
@@ -531,6 +602,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Documentary",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phim tài liệu",
           "example": "",
           "illustration": "📰"
@@ -538,6 +610,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Editorial",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bài xã luận",
           "example": "",
           "illustration": "📰"
@@ -545,6 +618,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Fact-check",
           "phonetic": "",
+          "pos": "verb",
           "meaning": "Kiểm chứng thông tin",
           "example": "",
           "illustration": "📰"
@@ -552,6 +626,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "News",
           "phonetic": "/nuːz/",
+          "pos": "noun",
           "meaning": "Tin tức (danh từ không đếm được)",
           "example": "Good news travels quickly among friends.",
           "illustration": "📰",
@@ -560,6 +635,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Article",
           "phonetic": "/ˈɑːrtɪkəl/",
+          "pos": "noun",
           "meaning": "Bài báo",
           "example": "Read the whole article, not just the title.",
           "illustration": "📰",
@@ -568,6 +644,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Reporter",
           "phonetic": "/rɪˈpɔːrtər/",
+          "pos": "noun",
           "meaning": "Phóng viên",
           "example": "A careful reporter checks every source.",
           "illustration": "📰",
@@ -576,6 +653,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Broadcast",
           "phonetic": "/ˈbrɔːdkæst/",
+          "pos": "verb",
           "meaning": "Phát sóng",
           "example": "The local channel will broadcast the festival live.",
           "illustration": "📰",
@@ -584,6 +662,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Social media",
           "phonetic": "/ˈsoʊʃəl ˈmiːdiə/",
+          "pos": "noun",
           "meaning": "Mạng xã hội",
           "example": "Social media helps classmates share study tips.",
           "illustration": "📰",
@@ -592,6 +671,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Follower",
           "phonetic": "/ˈfɑːloʊər/",
+          "pos": "noun",
           "meaning": "Người theo dõi",
           "example": "The science page gained many young followers.",
           "illustration": "📰",
@@ -600,6 +680,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Post",
           "phonetic": "/poʊst/",
+          "pos": "verb",
           "meaning": "Đăng bài",
           "example": "Think carefully before you post personal photos.",
           "illustration": "📰",
@@ -608,6 +689,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Share",
           "phonetic": "/ʃer/",
+          "pos": "verb",
           "meaning": "Chia sẻ",
           "example": "Verify facts before you share an online story.",
           "illustration": "📰",
@@ -616,6 +698,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Trending",
           "phonetic": "/ˈtrendɪŋ/",
+          "pos": "adjective",
           "meaning": "Đang thịnh hành, xu hướng",
           "example": "That study-hack video is trending today.",
           "illustration": "📰",
@@ -624,6 +707,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Comment",
           "phonetic": "/ˈkɑːment/",
+          "pos": "noun",
           "meaning": "Lời bình luận",
           "example": "Write a respectful comment under the post.",
           "illustration": "📰",
@@ -632,6 +716,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Subscribe",
           "phonetic": "/səbˈskraɪb/",
+          "pos": "verb",
           "meaning": "Đăng ký theo dõi kênh",
           "example": "I subscribed to two English listening channels.",
           "illustration": "📰",
@@ -640,6 +725,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Viral",
           "phonetic": "/ˈvaɪrəl/",
+          "pos": "adjective",
           "meaning": "Lan truyền nhanh chóng",
           "example": "Her clever drawing clip went viral overnight.",
           "illustration": "📰",
@@ -648,6 +734,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Headline",
           "phonetic": "/ˈhedlaɪn/",
+          "pos": "noun",
           "meaning": "Tiêu đề bài báo",
           "example": "Dramatic headlines can sometimes be misleading.",
           "illustration": "📰",
@@ -656,6 +743,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Podcast",
           "phonetic": "/ˈpɑːdkæst/",
+          "pos": "noun",
           "meaning": "Chương trình âm thanh podcast",
           "example": "Minh listens to a short podcast while walking.",
           "illustration": "📰",
@@ -664,6 +752,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Privacy",
           "phonetic": "/ˈprɪvəsi/",
+          "pos": "noun",
           "meaning": "Quyền riêng tư",
           "example": "Adjust your privacy settings on every platform.",
           "illustration": "📰",
@@ -672,6 +761,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Fake news",
           "phonetic": "/feɪk nuːz/",
+          "pos": "noun",
           "meaning": "Tin giả",
           "example": "Check reliable websites to spot fake news.",
           "illustration": "📰",
@@ -680,6 +770,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Notification",
           "phonetic": "/ˌnoʊtɪfɪˈkeɪʃən/",
+          "pos": "noun",
           "meaning": "Thông báo trên máy",
           "example": "Mute phone notifications while doing homework.",
           "illustration": "📰",
@@ -688,6 +779,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Digital",
           "phonetic": "/ˈdɪdʒɪtəl/",
+          "pos": "adjective",
           "meaning": "Kỹ thuật số",
           "example": "Digital literacy is vital for modern students.",
           "illustration": "📰",
@@ -696,6 +788,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Mass media",
           "phonetic": "/mæs ˈmiːdiə/",
+          "pos": "noun",
           "meaning": "Truyền thông đại chúng",
           "example": "Mass media shapes public opinion.",
           "illustration": "📰"
@@ -703,6 +796,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Bias",
           "phonetic": "/ˈbaɪəs/",
+          "pos": "noun",
           "meaning": "Thiên vị",
           "example": "Some news outlets show clear political bias.",
           "illustration": "📰"
@@ -710,6 +804,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Censorship",
           "phonetic": "/ˈsensəʃɪp/",
+          "pos": "noun",
           "meaning": "Kiểm duyệt",
           "example": "Government censorship limits free speech.",
           "illustration": "📰"
@@ -717,6 +812,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Misinformation",
           "phonetic": "/ˌmɪsɪnfəˈmeɪʃən/",
+          "pos": "noun",
           "meaning": "Thông tin sai lệch",
           "example": "Misinformation spreads quickly online.",
           "illustration": "📰"
@@ -724,6 +820,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Influencer",
           "phonetic": "/ˈɪnfluənsər/",
+          "pos": "noun",
           "meaning": "Người ảnh hưởng",
           "example": "Influencers shape consumer behavior.",
           "illustration": "📰"
@@ -731,6 +828,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Sensational",
           "phonetic": "/senˈseɪʃənl/",
+          "pos": "adjective",
           "meaning": "Giật gân",
           "example": "Tabloids often publish sensational stories.",
           "illustration": "📰"
@@ -738,6 +836,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Coverage",
           "phonetic": "/ˈkʌvərɪdʒ/",
+          "pos": "noun",
           "meaning": "Phạm vi đưa tin",
           "example": "The election received extensive coverage.",
           "illustration": "📰"
@@ -745,6 +844,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Anonymity",
           "phonetic": "/ˌænəˈnɪmɪti/",
+          "pos": "noun",
           "meaning": "Sự ẩn danh",
           "example": "Online anonymity encourages cyberbullying.",
           "illustration": "📰"
@@ -752,6 +852,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Echo chamber",
           "phonetic": "/ˈekoʊ ˈtʃeɪmbər/",
+          "pos": "noun",
           "meaning": "Buồng vang (chỉ thấy ý kiến giống mình)",
           "example": "Social media creates echo chambers.",
           "illustration": "📰"
@@ -759,6 +860,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Propaganda",
           "phonetic": "/ˌprɒpəˈɡændə/",
+          "pos": "noun",
           "meaning": "Tuyên truyền",
           "example": "Wartime propaganda manipulated public opinion.",
           "illustration": "📰"
@@ -766,6 +868,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Merger",
           "phonetic": "/ˈmɜːdʒər/",
+          "pos": "noun",
           "meaning": "Sáp nhập",
           "example": "The merger was announced today.",
           "illustration": "📰"
@@ -773,6 +876,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Acquisition",
           "phonetic": "/ˌækwɪˈzɪʃən/",
+          "pos": "noun",
           "meaning": "Mua lại",
           "example": "Microsoft's acquisition of LinkedIn.",
           "illustration": "📰"
@@ -780,6 +884,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Stakeholder",
           "phonetic": "/ˈsteɪkˌhəʊldər/",
+          "pos": "noun",
           "meaning": "Bên liên quan",
           "example": "Inform all stakeholders.",
           "illustration": "📰"
@@ -787,6 +892,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Profit margin",
           "phonetic": "/ˈprɒfɪt ˈmɑːdʒɪn/",
+          "pos": "noun",
           "meaning": "Biên lợi nhuận",
           "example": "Profit margins are shrinking.",
           "illustration": "📰"
@@ -794,6 +900,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Forecast",
           "phonetic": "/ˈfɔːkɑːst/",
+          "pos": "verb",
           "meaning": "Dự báo",
           "example": "Analysts forecast growth of 5%.",
           "illustration": "📰"
@@ -801,6 +908,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "IPO",
           "phonetic": "/aɪ piː əʊ/",
+          "pos": "noun",
           "meaning": "Phát hành cổ phiếu lần đầu",
           "example": "The startup is planning an IPO.",
           "illustration": "📰"
@@ -808,6 +916,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Layoffs",
           "phonetic": "/ˈleɪɒfs/",
+          "pos": "noun",
           "meaning": "Sa thải hàng loạt",
           "example": "The company announced layoffs.",
           "illustration": "📰"
@@ -823,6 +932,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Unity",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Sự đoàn kết",
           "example": "",
           "illustration": "🌍"
@@ -830,6 +940,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Literacy",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khả năng đọc viết",
           "example": "",
           "illustration": "🌍"
@@ -837,6 +948,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Clean water",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nước sạch",
           "example": "",
           "illustration": "🌍"
@@ -844,6 +956,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Food bank",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ngân hàng thực phẩm cứu trợ",
           "example": "",
           "illustration": "🌍"
@@ -851,6 +964,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Shelter",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nơi trú ẩn an toàn",
           "example": "",
           "illustration": "🌍"
@@ -858,6 +972,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Globalization",
           "phonetic": "/ˌɡləʊbəlaɪˈzeɪʃən/",
+          "pos": "noun",
           "meaning": "Toàn cầu hóa",
           "example": "Globalization has connected economies worldwide.",
           "illustration": "🌍"
@@ -865,6 +980,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Multinational",
           "phonetic": "/ˌmʌltiˈnæʃənəl/",
+          "pos": "adjective",
           "meaning": "Đa quốc gia",
           "example": "Multinational corporations dominate global markets.",
           "illustration": "🌍"
@@ -872,6 +988,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Cultural exchange",
           "phonetic": "/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/",
+          "pos": "noun",
           "meaning": "Giao lưu văn hóa",
           "example": "Student programs promote cultural exchange.",
           "illustration": "🌍"
@@ -879,6 +996,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Outsourcing",
           "phonetic": "/ˈaʊtsɔːrsɪŋ/",
+          "pos": "noun",
           "meaning": "Thuê ngoài",
           "example": "Outsourcing reduces operating costs.",
           "illustration": "🌍"
@@ -886,6 +1004,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Homogenization",
           "phonetic": "/həˌmɒdʒənaɪˈzeɪʃən/",
+          "pos": "noun",
           "meaning": "Đồng nhất hóa",
           "example": "Critics warn against cultural homogenization.",
           "illustration": "🌍"
@@ -893,6 +1012,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Erosion",
           "phonetic": "/ɪˈrəʊʒən/",
+          "pos": "noun",
           "meaning": "Sự xói mòn",
           "example": "Globalization may cause erosion of local traditions.",
           "illustration": "🌍"
@@ -900,6 +1020,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Trade barrier",
           "phonetic": "/treɪd ˈbæriər/",
+          "pos": "noun",
           "meaning": "Rào cản thương mại",
           "example": "Removing trade barriers boosts exports.",
           "illustration": "🌍"
@@ -907,6 +1028,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Interdependent",
           "phonetic": "/ˌɪntədɪˈpendənt/",
+          "pos": "adjective",
           "meaning": "Phụ thuộc lẫn nhau",
           "example": "Modern economies are deeply interdependent.",
           "illustration": "🌍"
@@ -914,6 +1036,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Westernization",
           "phonetic": "/ˌwestənaɪˈzeɪʃən/",
+          "pos": "noun",
           "meaning": "Tây phương hóa",
           "example": "Westernization influences fashion worldwide.",
           "illustration": "🌍"
@@ -921,6 +1044,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Sovereignty",
           "phonetic": "/ˈsɒvrɪnti/",
+          "pos": "noun",
           "meaning": "Chủ quyền",
           "example": "Globalization can challenge national sovereignty.",
           "illustration": "🌍"
@@ -928,6 +1052,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Policy",
           "phonetic": "/ˈpɒləsi/",
+          "pos": "noun",
           "meaning": "Chính sách",
           "example": "The new policy reduces emissions.",
           "illustration": "🌍"
@@ -935,6 +1060,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Legislation",
           "phonetic": "/ˌledʒɪsˈleɪʃən/",
+          "pos": "noun",
           "meaning": "Pháp luật",
           "example": "New legislation protects consumers.",
           "illustration": "🌍"
@@ -942,6 +1068,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Tax revenue",
           "phonetic": "/tæks ˈrevənuː/",
+          "pos": "noun",
           "meaning": "Nguồn thu thuế",
           "example": "Tax revenue funds public services.",
           "illustration": "🌍"
@@ -949,6 +1076,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Welfare",
           "phonetic": "/ˈwelfeər/",
+          "pos": "noun",
           "meaning": "Phúc lợi",
           "example": "Welfare programs help the poor.",
           "illustration": "🌍"
@@ -956,6 +1084,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Bureaucracy",
           "phonetic": "/bjʊəˈrɒkrəsi/",
+          "pos": "noun",
           "meaning": "Bộ máy quan liêu",
           "example": "Excessive bureaucracy slows progress.",
           "illustration": "🌍"
@@ -963,6 +1092,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Election",
           "phonetic": "/ɪˈlekʃən/",
+          "pos": "noun",
           "meaning": "Bầu cử",
           "example": "Citizens vote in national elections.",
           "illustration": "🌍"
@@ -970,6 +1100,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Corruption",
           "phonetic": "/kəˈrʌpʃən/",
+          "pos": "noun",
           "meaning": "Tham nhũng",
           "example": "Corruption undermines public trust.",
           "illustration": "🌍"
@@ -977,6 +1108,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Reform",
           "phonetic": "/rɪˈfɔːm/",
+          "pos": "noun",
           "meaning": "Cải cách",
           "example": "Education reform takes years.",
           "illustration": "🌍"
@@ -984,6 +1116,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Allocate",
           "phonetic": "/ˈæləkeɪt/",
+          "pos": "verb",
           "meaning": "Phân bổ",
           "example": "The government allocates funds to healthcare.",
           "illustration": "🌍"
@@ -991,6 +1124,7 @@ export const SOCIETY_TOPIC = {
         {
           "word": "Public services",
           "phonetic": "/ˈpʌblɪk ˈsɜːvɪsɪz/",
+          "pos": "noun",
           "meaning": "Dịch vụ công",
           "example": "Public services include education and health.",
           "illustration": "🌍"

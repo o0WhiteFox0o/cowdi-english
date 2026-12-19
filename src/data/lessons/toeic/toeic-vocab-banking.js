@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_BANKING_LESSON = {
   icon: "🏦",
   examTag: "toeic",
   vocabulary: [
-    { word: "Deposit", phonetic: "/dɪˈpɒzɪt/", meaning: "Tiền gửi/đặt cọc", example: "Please make a deposit of $500.", illustration: "💰" },
-    { word: "Withdraw", phonetic: "/wɪðˈdrɔː/", meaning: "Rút tiền", example: "I'd like to withdraw $100.", illustration: "💵" },
-    { word: "Balance", phonetic: "/ˈbæləns/", meaning: "Số dư", example: "Check your account balance online.", illustration: "📊" },
-    { word: "Transfer", phonetic: "/ˈtrænsfɜːr/", meaning: "Chuyển khoản", example: "I'll transfer the funds today.", illustration: "🔁" },
-    { word: "Loan", phonetic: "/ləʊn/", meaning: "Khoản vay", example: "He took out a business loan.", illustration: "📑" },
-    { word: "Mortgage", phonetic: "/ˈmɔːɡɪdʒ/", meaning: "Thế chấp/vay mua nhà", example: "We're paying off our mortgage.", illustration: "🏠" },
-    { word: "Interest rate", phonetic: "/ˈɪntrəst reɪt/", meaning: "Lãi suất", example: "The interest rate is 4%.", illustration: "📈" },
-    { word: "Statement", phonetic: "/ˈsteɪtmənt/", meaning: "Sao kê", example: "I receive a monthly statement.", illustration: "🧾" },
-    { word: "ATM", phonetic: "/ˌeɪ tiː ˈem/", meaning: "Máy rút tiền tự động", example: "There's an ATM near the office.", illustration: "🏧" },
-    { word: "Credit card", phonetic: "/ˈkredɪt kɑːd/", meaning: "Thẻ tín dụng", example: "I'll pay with my credit card.", illustration: "💳" }
+    { word: "Deposit", phonetic: "/dɪˈpɒzɪt/", pos: "noun", meaning: "Tiền gửi/đặt cọc", example: "Please make a deposit of $500.", illustration: "💰" },
+    { word: "Withdraw", phonetic: "/wɪðˈdrɔː/", pos: "verb", meaning: "Rút tiền", example: "I'd like to withdraw $100.", illustration: "💵" },
+    { word: "Balance", phonetic: "/ˈbæləns/", pos: "noun", meaning: "Số dư", example: "Check your account balance online.", illustration: "📊" },
+    { word: "Transfer", phonetic: "/ˈtrænsfɜːr/", pos: "verb", meaning: "Chuyển khoản", example: "I'll transfer the funds today.", illustration: "🔁" },
+    { word: "Loan", phonetic: "/ləʊn/", pos: "noun", meaning: "Khoản vay", example: "He took out a business loan.", illustration: "📑" },
+    { word: "Mortgage", phonetic: "/ˈmɔːɡɪdʒ/", pos: "noun", meaning: "Thế chấp/vay mua nhà", example: "We're paying off our mortgage.", illustration: "🏠" },
+    { word: "Interest rate", phonetic: "/ˈɪntrəst reɪt/", pos: "noun", meaning: "Lãi suất", example: "The interest rate is 4%.", illustration: "📈" },
+    { word: "Statement", phonetic: "/ˈsteɪtmənt/", pos: "noun", meaning: "Sao kê", example: "I receive a monthly statement.", illustration: "🧾" },
+    { word: "ATM", phonetic: "/ˌeɪ tiː ˈem/", pos: "noun", meaning: "Máy rút tiền tự động", example: "There's an ATM near the office.", illustration: "🏧" },
+    { word: "Credit card", phonetic: "/ˈkredɪt kɑːd/", pos: "noun", meaning: "Thẻ tín dụng", example: "I'll pay with my credit card.", illustration: "💳" }
   ],
   grammar: [
     {

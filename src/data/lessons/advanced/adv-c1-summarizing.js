@@ -9,18 +9,18 @@ export const ADV_C1_SUMMARIZING_LESSON = {
   cefrLevel: "C1",
   vstepLevel: "C1",
   vocabulary: [
-    { word: "Main idea", phonetic: "/meɪn aɪˈdiə/", meaning: "Ý chính", example: "Identify the main idea first.", illustration: "🎯" },
-    { word: "Supporting detail", phonetic: "/səˈpɔːtɪŋ/", meaning: "Chi tiết phụ trợ", example: "Drop minor supporting details when summarizing.", illustration: "📍" },
-    { word: "Gist", phonetic: "/dʒɪst/", meaning: "Ý cốt lõi", example: "Get the gist of the article.", illustration: "💡" },
-    { word: "Skim", phonetic: "/skɪm/", meaning: "Đọc lướt", example: "Skim to find the topic sentence.", illustration: "⚡" },
-    { word: "Scan", phonetic: "/skæn/", meaning: "Đọc tìm thông tin", example: "Scan for keywords related to dates.", illustration: "🔍" },
-    { word: "Topic sentence", phonetic: "/ˈtɒpɪk ˈsentəns/", meaning: "Câu chủ đề", example: "Each paragraph has a topic sentence.", illustration: "📌" },
-    { word: "Conclusion", phonetic: "/kənˈkluːʒən/", meaning: "Kết luận", example: "The conclusion echoes the thesis.", illustration: "🏁" },
-    { word: "Condense", phonetic: "/kənˈdens/", meaning: "Cô đọng", example: "Condense the article to one paragraph.", illustration: "🗜️" },
-    { word: "Outline", phonetic: "/ˈaʊtlaɪn/", meaning: "Đề cương", example: "Create an outline before summarizing.", illustration: "🗂️" },
-    { word: "Excerpt", phonetic: "/ˈeksɜːpt/", meaning: "Trích đoạn", example: "The excerpt captures the author's tone.", illustration: "📑" },
-    { word: "Distill", phonetic: "/dɪˈstɪl/", meaning: "Cô đặc, chiết xuất ý", example: "Distill the chapter into 3 bullet points.", illustration: "🧪" },
-    { word: "Overview", phonetic: "/ˈəʊvəvjuː/", meaning: "Cái nhìn tổng quan", example: "Provide an overview before details.", illustration: "🌐" }
+    { word: "Main idea", phonetic: "/meɪn aɪˈdiə/", pos: "noun", meaning: "Ý chính", example: "Identify the main idea first.", illustration: "🎯" },
+    { word: "Supporting detail", phonetic: "/səˈpɔːtɪŋ/", pos: "noun", meaning: "Chi tiết phụ trợ", example: "Drop minor supporting details when summarizing.", illustration: "📍" },
+    { word: "Gist", phonetic: "/dʒɪst/", pos: "noun", meaning: "Ý cốt lõi", example: "Get the gist of the article.", illustration: "💡" },
+    { word: "Skim", phonetic: "/skɪm/", pos: "verb", meaning: "Đọc lướt", example: "Skim to find the topic sentence.", illustration: "⚡" },
+    { word: "Scan", phonetic: "/skæn/", pos: "verb", meaning: "Đọc tìm thông tin", example: "Scan for keywords related to dates.", illustration: "🔍" },
+    { word: "Topic sentence", phonetic: "/ˈtɒpɪk ˈsentəns/", pos: "noun", meaning: "Câu chủ đề", example: "Each paragraph has a topic sentence.", illustration: "📌" },
+    { word: "Conclusion", phonetic: "/kənˈkluːʒən/", pos: "noun", meaning: "Kết luận", example: "The conclusion echoes the thesis.", illustration: "🏁" },
+    { word: "Condense", phonetic: "/kənˈdens/", pos: "verb", meaning: "Cô đọng", example: "Condense the article to one paragraph.", illustration: "🗜️" },
+    { word: "Outline", phonetic: "/ˈaʊtlaɪn/", pos: "verb", meaning: "Đề cương", example: "Create an outline before summarizing.", illustration: "🗂️" },
+    { word: "Excerpt", phonetic: "/ˈeksɜːpt/", pos: "noun", meaning: "Trích đoạn", example: "The excerpt captures the author's tone.", illustration: "📑" },
+    { word: "Distill", phonetic: "/dɪˈstɪl/", pos: "verb", meaning: "Cô đặc, chiết xuất ý", example: "Distill the chapter into 3 bullet points.", illustration: "🧪" },
+    { word: "Overview", phonetic: "/ˈəʊvəvjuː/", pos: "noun", meaning: "Cái nhìn tổng quan", example: "Provide an overview before details.", illustration: "🌐" }
   ],
   grammar: [
     {

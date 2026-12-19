@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_HOTEL_LESSON = {
   icon: "🏨",
   examTag: "toeic",
   vocabulary: [
-    { word: "Vacancy", phonetic: "/ˈveɪkənsi/", meaning: "Phòng trống", example: "Sorry, we have no vacancies tonight.", illustration: "🛏️" },
-    { word: "Suite", phonetic: "/swiːt/", meaning: "Phòng cao cấp", example: "We booked an executive suite.", illustration: "🛋️" },
-    { word: "Concierge", phonetic: "/ˌkɒnsiˈɛəʒ/", meaning: "Tiếp tân hỗ trợ", example: "Ask the concierge for restaurant recommendations.", illustration: "🛎️" },
-    { word: "Amenities", phonetic: "/əˈmiːnɪtiz/", meaning: "Tiện nghi", example: "The hotel offers great amenities.", illustration: "🏊" },
-    { word: "Front desk", phonetic: "/frʌnt desk/", meaning: "Quầy lễ tân", example: "Please leave the key at the front desk.", illustration: "🪪" },
-    { word: "Check out", phonetic: "/tʃek aʊt/", meaning: "Trả phòng", example: "Check-out time is 12 PM.", illustration: "🚪" },
-    { word: "Voucher", phonetic: "/ˈvaʊtʃər/", meaning: "Phiếu", example: "Use this voucher for free breakfast.", illustration: "🎟️" },
-    { word: "Complimentary", phonetic: "/ˌkɒmplɪˈmentəri/", meaning: "Miễn phí (tặng kèm)", example: "Wi-Fi is complimentary.", illustration: "🆓" },
-    { word: "Booking", phonetic: "/ˈbʊkɪŋ/", meaning: "Việc đặt chỗ", example: "I'd like to confirm my booking.", illustration: "📅" },
-    { word: "Cancel", phonetic: "/ˈkænsəl/", meaning: "Hủy", example: "I need to cancel my reservation.", illustration: "❌" }
+    { word: "Vacancy", phonetic: "/ˈveɪkənsi/", pos: "noun", meaning: "Phòng trống", example: "Sorry, we have no vacancies tonight.", illustration: "🛏️" },
+    { word: "Suite", phonetic: "/swiːt/", pos: "noun", meaning: "Phòng cao cấp", example: "We booked an executive suite.", illustration: "🛋️" },
+    { word: "Concierge", phonetic: "/ˌkɒnsiˈɛəʒ/", pos: "noun", meaning: "Tiếp tân hỗ trợ", example: "Ask the concierge for restaurant recommendations.", illustration: "🛎️" },
+    { word: "Amenities", phonetic: "/əˈmiːnɪtiz/", pos: "noun", meaning: "Tiện nghi", example: "The hotel offers great amenities.", illustration: "🏊" },
+    { word: "Front desk", phonetic: "/frʌnt desk/", pos: "noun", meaning: "Quầy lễ tân", example: "Please leave the key at the front desk.", illustration: "🪪" },
+    { word: "Check out", phonetic: "/tʃek aʊt/", pos: "phrasal verb", meaning: "Trả phòng", example: "Check-out time is 12 PM.", illustration: "🚪" },
+    { word: "Voucher", phonetic: "/ˈvaʊtʃər/", pos: "noun", meaning: "Phiếu", example: "Use this voucher for free breakfast.", illustration: "🎟️" },
+    { word: "Complimentary", phonetic: "/ˌkɒmplɪˈmentəri/", pos: "adjective", meaning: "Miễn phí (tặng kèm)", example: "Wi-Fi is complimentary.", illustration: "🆓" },
+    { word: "Booking", phonetic: "/ˈbʊkɪŋ/", pos: "noun", meaning: "Việc đặt chỗ", example: "I'd like to confirm my booking.", illustration: "📅" },
+    { word: "Cancel", phonetic: "/ˈkænsəl/", pos: "verb", meaning: "Hủy", example: "I need to cancel my reservation.", illustration: "❌" }
   ],
   grammar: [
     {

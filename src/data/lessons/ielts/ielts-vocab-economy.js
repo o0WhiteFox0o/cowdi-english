@@ -9,16 +9,16 @@ export const IELTS_VOCAB_ECONOMY_LESSON = {
   icon: "💰",
   examTag: "ielts",
   vocabulary: [
-    { word: "GDP (Gross Domestic Product)", phonetic: "/dʒiː diː piː/", meaning: "Tổng sản phẩm quốc nội", example: "GDP growth reflects economic health.", illustration: "📊" },
-    { word: "Inflation", phonetic: "/ɪnˈfleɪʃən/", meaning: "Lạm phát", example: "High inflation reduces purchasing power.", illustration: "📈" },
-    { word: "Recession", phonetic: "/rɪˈseʃən/", meaning: "Suy thoái", example: "The country entered a recession last year.", illustration: "📉" },
-    { word: "Subsidy", phonetic: "/ˈsʌbsɪdi/", meaning: "Trợ cấp", example: "Farmers receive government subsidies.", illustration: "🏷️" },
-    { word: "Stagnation", phonetic: "/stæɡˈneɪʃən/", meaning: "Trì trệ", example: "The economy is in stagnation.", illustration: "🛑" },
-    { word: "Privatization", phonetic: "/ˌpraɪvətaɪˈzeɪʃən/", meaning: "Tư nhân hóa", example: "Privatization improved efficiency.", illustration: "🏢" },
-    { word: "Income disparity", phonetic: "/ˈɪnkʌm dɪsˈpærəti/", meaning: "Chênh lệch thu nhập", example: "Income disparity has widened.", illustration: "💵" },
-    { word: "Sustainable", phonetic: "/səˈsteɪnəbl/", meaning: "Bền vững", example: "We need sustainable economic growth.", illustration: "🌱" },
-    { word: "Free trade", phonetic: "/friː treɪd/", meaning: "Thương mại tự do", example: "Free trade lowers consumer prices.", illustration: "🚢" },
-    { word: "Workforce", phonetic: "/ˈwɜːrkfɔːrs/", meaning: "Lực lượng lao động", example: "The workforce is becoming more skilled.", illustration: "👷" }
+    { word: "GDP (Gross Domestic Product)", phonetic: "/dʒiː diː piː/", pos: "noun", meaning: "Tổng sản phẩm quốc nội", example: "GDP growth reflects economic health.", illustration: "📊" },
+    { word: "Inflation", phonetic: "/ɪnˈfleɪʃən/", pos: "noun", meaning: "Lạm phát", example: "High inflation reduces purchasing power.", illustration: "📈" },
+    { word: "Recession", phonetic: "/rɪˈseʃən/", pos: "noun", meaning: "Suy thoái", example: "The country entered a recession last year.", illustration: "📉" },
+    { word: "Subsidy", phonetic: "/ˈsʌbsɪdi/", pos: "noun", meaning: "Trợ cấp", example: "Farmers receive government subsidies.", illustration: "🏷️" },
+    { word: "Stagnation", phonetic: "/stæɡˈneɪʃən/", pos: "noun", meaning: "Trì trệ", example: "The economy is in stagnation.", illustration: "🛑" },
+    { word: "Privatization", phonetic: "/ˌpraɪvətaɪˈzeɪʃən/", pos: "noun", meaning: "Tư nhân hóa", example: "Privatization improved efficiency.", illustration: "🏢" },
+    { word: "Income disparity", phonetic: "/ˈɪnkʌm dɪsˈpærəti/", pos: "noun", meaning: "Chênh lệch thu nhập", example: "Income disparity has widened.", illustration: "💵" },
+    { word: "Sustainable", phonetic: "/səˈsteɪnəbl/", pos: "adjective", meaning: "Bền vững", example: "We need sustainable economic growth.", illustration: "🌱" },
+    { word: "Free trade", phonetic: "/friː treɪd/", pos: "noun", meaning: "Thương mại tự do", example: "Free trade lowers consumer prices.", illustration: "🚢" },
+    { word: "Workforce", phonetic: "/ˈwɜːrkfɔːrs/", pos: "noun", meaning: "Lực lượng lao động", example: "The workforce is becoming more skilled.", illustration: "👷" }
   ],
   grammar: [
     {

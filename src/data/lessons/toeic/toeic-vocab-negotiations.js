@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_NEGOTIATIONS_LESSON = {
   icon: "🤝",
   examTag: "toeic",
   vocabulary: [
-    { word: "Counteroffer", phonetic: "/ˈkaʊntərɒfə/", meaning: "Đề nghị ngược lại", example: "They made a counteroffer of $50,000.", illustration: "↔️" },
-    { word: "Compromise", phonetic: "/ˈkɒmprəmaɪz/", meaning: "Thỏa hiệp", example: "We reached a compromise.", illustration: "⚖️" },
-    { word: "Bargain", phonetic: "/ˈbɑːɡɪn/", meaning: "Mặc cả", example: "He bargained for a better price.", illustration: "💰" },
-    { word: "Concession", phonetic: "/kənˈseʃən/", meaning: "Sự nhượng bộ", example: "Both sides made concessions.", illustration: "🤲" },
-    { word: "Stalemate", phonetic: "/ˈsteɪlmeɪt/", meaning: "Bế tắc", example: "The talks reached a stalemate.", illustration: "🛑" },
-    { word: "Leverage", phonetic: "/ˈliːvərɪdʒ/", meaning: "Đòn bẩy/lợi thế", example: "Use your experience as leverage.", illustration: "🪜" },
-    { word: "Walk away", phonetic: "/wɔːk əˈweɪ/", meaning: "Bỏ đi (khỏi đàm phán)", example: "We are prepared to walk away.", illustration: "🚶" },
-    { word: "Bottom line", phonetic: "/ˈbɒtəm laɪn/", meaning: "Giới hạn cuối", example: "Our bottom line is $1 million.", illustration: "🔻" },
-    { word: "Win-win", phonetic: "/ˌwɪn ˈwɪn/", meaning: "Đôi bên cùng có lợi", example: "It's a win-win deal.", illustration: "🏆" },
-    { word: "Deadlock", phonetic: "/ˈdedlɒk/", meaning: "Bế tắc hoàn toàn", example: "Negotiations broke into deadlock.", illustration: "🔒" }
+    { word: "Counteroffer", phonetic: "/ˈkaʊntərɒfə/", pos: "noun", meaning: "Đề nghị ngược lại", example: "They made a counteroffer of $50,000.", illustration: "↔️" },
+    { word: "Compromise", phonetic: "/ˈkɒmprəmaɪz/", pos: "noun", meaning: "Thỏa hiệp", example: "We reached a compromise.", illustration: "⚖️" },
+    { word: "Bargain", phonetic: "/ˈbɑːɡɪn/", pos: "verb", meaning: "Mặc cả", example: "He bargained for a better price.", illustration: "💰" },
+    { word: "Concession", phonetic: "/kənˈseʃən/", pos: "noun", meaning: "Sự nhượng bộ", example: "Both sides made concessions.", illustration: "🤲" },
+    { word: "Stalemate", phonetic: "/ˈsteɪlmeɪt/", pos: "noun", meaning: "Bế tắc", example: "The talks reached a stalemate.", illustration: "🛑" },
+    { word: "Leverage", phonetic: "/ˈliːvərɪdʒ/", pos: "noun", meaning: "Đòn bẩy/lợi thế", example: "Use your experience as leverage.", illustration: "🪜" },
+    { word: "Walk away", phonetic: "/wɔːk əˈweɪ/", pos: "phrasal verb", meaning: "Bỏ đi (khỏi đàm phán)", example: "We are prepared to walk away.", illustration: "🚶" },
+    { word: "Bottom line", phonetic: "/ˈbɒtəm laɪn/", pos: "noun", meaning: "Giới hạn cuối", example: "Our bottom line is $1 million.", illustration: "🔻" },
+    { word: "Win-win", phonetic: "/ˌwɪn ˈwɪn/", pos: "adjective", meaning: "Đôi bên cùng có lợi", example: "It's a win-win deal.", illustration: "🏆" },
+    { word: "Deadlock", phonetic: "/ˈdedlɒk/", pos: "noun", meaning: "Bế tắc hoàn toàn", example: "Negotiations broke into deadlock.", illustration: "🔒" }
   ],
   grammar: [
     {

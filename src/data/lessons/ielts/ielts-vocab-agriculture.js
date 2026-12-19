@@ -9,16 +9,16 @@ export const IELTS_VOCAB_AGRICULTURE_LESSON = {
   icon: "🌾",
   examTag: "ielts",
   vocabulary: [
-    { word: "Cultivate", phonetic: "/ˈkʌltɪveɪt/", meaning: "Canh tác", example: "Farmers cultivate rice in the delta.", illustration: "🚜" },
-    { word: "Yield", phonetic: "/jiːld/", meaning: "Sản lượng", example: "New seeds increase crop yield.", illustration: "📦" },
-    { word: "Pesticide", phonetic: "/ˈpestɪsaɪd/", meaning: "Thuốc trừ sâu", example: "Pesticide overuse harms wildlife.", illustration: "🐛" },
-    { word: "Irrigation", phonetic: "/ˌɪrɪˈɡeɪʃən/", meaning: "Tưới tiêu", example: "Modern irrigation saves water.", illustration: "💧" },
-    { word: "Livestock", phonetic: "/ˈlaɪvstɒk/", meaning: "Gia súc", example: "Livestock farming requires large areas.", illustration: "🐄" },
-    { word: "GMO", phonetic: "/dʒiː em əʊ/", meaning: "Sinh vật biến đổi gen", example: "GMO crops resist diseases.", illustration: "🧬" },
-    { word: "Organic farming", phonetic: "/ɔːˈɡænɪk ˈfɑːmɪŋ/", meaning: "Nông nghiệp hữu cơ", example: "Organic farming avoids chemicals.", illustration: "🌱" },
-    { word: "Famine", phonetic: "/ˈfæmɪn/", meaning: "Nạn đói", example: "Drought caused widespread famine.", illustration: "🥺" },
-    { word: "Self-sufficient", phonetic: "/ˌself səˈfɪʃənt/", meaning: "Tự cung tự cấp", example: "The country is self-sufficient in rice.", illustration: "🏡" },
-    { word: "Soil erosion", phonetic: "/sɔɪl ɪˈrəʊʒən/", meaning: "Xói mòn đất", example: "Soil erosion threatens farmland.", illustration: "🪨" }
+    { word: "Cultivate", phonetic: "/ˈkʌltɪveɪt/", pos: "verb", meaning: "Canh tác", example: "Farmers cultivate rice in the delta.", illustration: "🚜" },
+    { word: "Yield", phonetic: "/jiːld/", pos: "noun", meaning: "Sản lượng", example: "New seeds increase crop yield.", illustration: "📦" },
+    { word: "Pesticide", phonetic: "/ˈpestɪsaɪd/", pos: "noun", meaning: "Thuốc trừ sâu", example: "Pesticide overuse harms wildlife.", illustration: "🐛" },
+    { word: "Irrigation", phonetic: "/ˌɪrɪˈɡeɪʃən/", pos: "noun", meaning: "Tưới tiêu", example: "Modern irrigation saves water.", illustration: "💧" },
+    { word: "Livestock", phonetic: "/ˈlaɪvstɒk/", pos: "noun", meaning: "Gia súc", example: "Livestock farming requires large areas.", illustration: "🐄" },
+    { word: "GMO", phonetic: "/dʒiː em əʊ/", pos: "noun", meaning: "Sinh vật biến đổi gen", example: "GMO crops resist diseases.", illustration: "🧬" },
+    { word: "Organic farming", phonetic: "/ɔːˈɡænɪk ˈfɑːmɪŋ/", pos: "noun", meaning: "Nông nghiệp hữu cơ", example: "Organic farming avoids chemicals.", illustration: "🌱" },
+    { word: "Famine", phonetic: "/ˈfæmɪn/", pos: "noun", meaning: "Nạn đói", example: "Drought caused widespread famine.", illustration: "🥺" },
+    { word: "Self-sufficient", phonetic: "/ˌself səˈfɪʃənt/", pos: "adjective", meaning: "Tự cung tự cấp", example: "The country is self-sufficient in rice.", illustration: "🏡" },
+    { word: "Soil erosion", phonetic: "/sɔɪl ɪˈrəʊʒən/", pos: "noun", meaning: "Xói mòn đất", example: "Soil erosion threatens farmland.", illustration: "🪨" }
   ],
   grammar: [
     {

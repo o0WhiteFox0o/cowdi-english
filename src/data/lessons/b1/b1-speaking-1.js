@@ -12,6 +12,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "In my opinion",
       phonetic: "/ɪn maɪ əˈpɪnjən/",
+      pos: "phrase",
       meaning: "Theo ý kiến tôi",
       example: "In my opinion, parks are important.",
       illustration: "🗣️"
@@ -19,6 +20,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "I think",
       phonetic: "/aɪ θɪŋk/",
+      pos: "phrase",
       meaning: "Tôi nghĩ",
       example: "I think this is a good choice.",
       illustration: "💭"
@@ -26,6 +28,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "It seems like",
       phonetic: "/ɪt siːmz laɪk/",
+      pos: "phrase",
       meaning: "Có vẻ như",
       example: "It seems like they are having a picnic.",
       illustration: "👀"
@@ -33,6 +36,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "Probably",
       phonetic: "/ˈprɒbəbli/",
+      pos: "adverb",
       meaning: "Có lẽ",
       example: "They are probably students.",
       illustration: "🤔"
@@ -40,6 +44,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "I agree",
       phonetic: "/aɪ əˈɡriː/",
+      pos: "phrase",
       meaning: "Tôi đồng ý",
       example: "I agree with you on that point.",
       illustration: "👍"
@@ -47,6 +52,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "I disagree",
       phonetic: "/aɪ ˌdɪsəˈɡriː/",
+      pos: "phrase",
       meaning: "Tôi không đồng ý",
       example: "I disagree because it's too expensive.",
       illustration: "👎"
@@ -54,6 +60,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "What about...?",
       phonetic: "/wɒt əˈbaʊt/",
+      pos: "phrase",
       meaning: "Còn ... thì sao?",
       example: "What about going to the cinema?",
       illustration: "❓"
@@ -61,6 +68,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "Shall we...?",
       phonetic: "/ʃæl wiː/",
+      pos: "phrase",
       meaning: "Chúng ta ... nhé?",
       example: "Shall we start with this one?",
       illustration: "🤝"
@@ -68,6 +76,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "Background",
       phonetic: "/ˈbækɡraʊnd/",
+      pos: "noun",
       meaning: "Phía sau / Hậu cảnh",
       example: "In the background, there are trees.",
       illustration: "🌳"
@@ -75,6 +84,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "Foreground",
       phonetic: "/ˈfɔːrɡraʊnd/",
+      pos: "noun",
       meaning: "Phía trước / Tiền cảnh",
       example: "In the foreground, a woman is sitting.",
       illustration: "👩"
@@ -82,6 +92,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "It looks like",
       phonetic: "/ɪt lʊks laɪk/",
+      pos: "phrase",
       meaning: "Trông giống như",
       example: "It looks like a birthday party.",
       illustration: "🎂"
@@ -89,6 +100,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "Perhaps",
       phonetic: "/pərˈhæps/",
+      pos: "adverb",
       meaning: "Có thể / Có lẽ",
       example: "Perhaps they are on holiday.",
       illustration: "🏖️"
@@ -96,6 +108,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "Whereas",
       phonetic: "/wɛərˈæz/",
+      pos: "conjunction",
       meaning: "Trong khi",
       example: "The first photo shows a city, whereas the second shows the countryside.",
       illustration: "↔️"
@@ -103,6 +116,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "On the other hand",
       phonetic: "/ɒn ðə ˈʌðər hænd/",
+      pos: "phrase",
       meaning: "Mặt khác",
       example: "It's fun. On the other hand, it can be tiring.",
       illustration: "🤲"
@@ -110,6 +124,7 @@ export const B1_SPEAKING_1_LESSON = {
     {
       word: "For instance",
       phonetic: "/fɔːr ˈɪnstəns/",
+      pos: "phrase",
       meaning: "Ví dụ",
       example: "There are many options, for instance, swimming or cycling.",
       illustration: "📌"

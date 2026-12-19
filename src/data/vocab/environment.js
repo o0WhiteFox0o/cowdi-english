@@ -18,6 +18,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Greenhouse",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà kính trồng cây",
           "example": "",
           "illustration": "🌤️"
@@ -25,6 +26,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Ozone layer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tầng ô-zôn bảo vệ",
           "example": "",
           "illustration": "🌤️"
@@ -32,6 +34,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Smog",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khói bụi ô nhiễm",
           "example": "",
           "illustration": "🌤️"
@@ -39,6 +42,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Air purifier",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Máy lọc không khí",
           "example": "",
           "illustration": "🌤️"
@@ -46,6 +50,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Rain gauge",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Dụng cụ đo lượng mưa",
           "example": "",
           "illustration": "🌤️"
@@ -53,6 +58,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Wind vane",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Chong chóng đo hướng gió",
           "example": "",
           "illustration": "🌤️"
@@ -60,6 +66,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Barometer",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khí áp kế",
           "example": "",
           "illustration": "🌤️"
@@ -67,6 +74,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Deforestation",
           "phonetic": "/ˌdiːˌfɔːrɪˈsteɪʃən/",
+          "pos": "noun",
           "meaning": "Nạn phá rừng",
           "example": "Deforestation threatens many forest animals.",
           "illustration": "🌤️",
@@ -75,6 +83,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Renewable",
           "phonetic": "/rɪˈnuːəbəl/",
+          "pos": "adjective",
           "meaning": "Có thể tái tạo (năng lượng)",
           "example": "Solar and wind are renewable energy sources.",
           "illustration": "🌤️",
@@ -83,6 +92,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Fossil fuel",
           "phonetic": "/ˈfɑːsəl fjuːəl/",
+          "pos": "noun",
           "meaning": "Nhiên liệu hoá thạch",
           "example": "Burning fossil fuel releases harmful gases.",
           "illustration": "🌤️",
@@ -91,6 +101,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Carbon",
           "phonetic": "/ˈkɑːrbən/",
+          "pos": "noun",
           "meaning": "Cacbon",
           "example": "Cycling to school lowers your carbon footprint.",
           "illustration": "🌤️",
@@ -99,6 +110,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Waste",
           "phonetic": "/weɪst/",
+          "pos": "noun",
           "meaning": "Rác thải, sự lãng phí",
           "example": "Sorting trash cuts household waste in half.",
           "illustration": "🌤️",
@@ -107,6 +119,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Sustainable",
           "phonetic": "/səˈsteɪnəbəl/",
+          "pos": "adjective",
           "meaning": "Bền vững",
           "example": "Cities are building more sustainable transport.",
           "illustration": "🌤️",
@@ -115,6 +128,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Emission",
           "phonetic": "/ɪˈmɪʃən/",
+          "pos": "noun",
           "meaning": "Khí thải",
           "example": "Electric buses produce zero tailpipe emissions.",
           "illustration": "🌤️",
@@ -123,6 +137,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Plastic",
           "phonetic": "/ˈplæstɪk/",
+          "pos": "noun",
           "meaning": "Nhựa",
           "example": "Avoid single-use plastic cups whenever possible.",
           "illustration": "🌤️",
@@ -131,6 +146,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Reusable",
           "phonetic": "/riːˈjuːzəbəl/",
+          "pos": "adjective",
           "meaning": "Tái sử dụng được",
           "example": "Carry a reusable bottle and cloth bag.",
           "illustration": "🌤️",
@@ -139,6 +155,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Canopy",
           "phonetic": "/ˈkænəpi/",
+          "pos": "noun",
           "meaning": "Tán cây",
           "example": "A healthy canopy cools crowded city streets.",
           "illustration": "🌤️",
@@ -147,6 +164,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Intercept",
           "phonetic": "/ˌɪntərˈsept/",
+          "pos": "verb",
           "meaning": "Chặn lại, ngăn giữa chừng",
           "example": "Broad leaves intercept direct sunlight before it hits asphalt.",
           "illustration": "🌤️",
@@ -155,6 +173,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Excessive",
           "phonetic": "/ɪkˈsesɪv/",
+          "pos": "adjective",
           "meaning": "Quá mức",
           "example": "Shade prevents pavements from storing excessive heat.",
           "illustration": "🌤️",
@@ -163,6 +182,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Runoff",
           "phonetic": "/ˈrʌnɔːf/",
+          "pos": "noun",
           "meaning": "Nước mưa chảy tràn",
           "example": "Soil around the roots can soak up runoff.",
           "illustration": "🌤️",
@@ -171,6 +191,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Compacted",
           "phonetic": "/kəmˈpæktɪd/",
+          "pos": "adjective",
           "meaning": "Bị nén chặt",
           "example": "Compacted gravel restricts air and water flow.",
           "illustration": "🌤️",
@@ -179,6 +200,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Diverse",
           "phonetic": "/daɪˈvɜːrs/",
+          "pos": "adjective",
           "meaning": "Đa dạng",
           "example": "Modern guidelines favour a diverse mix of species.",
           "illustration": "🌤️",
@@ -187,6 +209,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Sapling",
           "phonetic": "/ˈsæplɪŋ/",
+          "pos": "noun",
           "meaning": "Cây non",
           "example": "Planting a sapling is only the beginning.",
           "illustration": "🌤️",
@@ -195,6 +218,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Periodic",
           "phonetic": "/ˌpɪriˈɑːdɪk/",
+          "pos": "adjective",
           "meaning": "Định kỳ",
           "example": "Branches need periodic inspection near wires.",
           "illustration": "🌤️",
@@ -203,6 +227,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Commitment",
           "phonetic": "/kəˈmɪtmənt/",
+          "pos": "noun",
           "meaning": "Sự cam kết lâu dài",
           "example": "Cities should treat maintenance budgets as permanent commitments.",
           "illustration": "🌤️",
@@ -219,6 +244,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Solar panel",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tấm pin mặt trời",
           "example": "",
           "illustration": "🔋"
@@ -226,6 +252,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Hydroelectric dam",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đập thủy điện",
           "example": "",
           "illustration": "🔋"
@@ -233,6 +260,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Electric car",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Xe ô tô điện",
           "example": "",
           "illustration": "🔋"
@@ -240,6 +268,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Charging station",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trạm sạc xe điện",
           "example": "",
           "illustration": "🔋"
@@ -247,6 +276,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "LED bulb",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bóng đèn LED tiết kiệm điện",
           "example": "",
           "illustration": "🔋"
@@ -254,6 +284,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Smart meter",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đồng hồ đo điện thông minh",
           "example": "",
           "illustration": "🔋"
@@ -261,6 +292,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Biomass",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Năng lượng sinh khối",
           "example": "",
           "illustration": "🔋"
@@ -268,6 +300,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Renewable energy",
           "phonetic": "/rɪˈnjuːəbl ˈenədʒi/",
+          "pos": "noun",
           "meaning": "Năng lượng tái tạo",
           "example": "Renewable energy reduces emissions.",
           "illustration": "🔋"
@@ -275,6 +308,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Solar power",
           "phonetic": "/ˈsəʊlər ˈpaʊər/",
+          "pos": "noun",
           "meaning": "Năng lượng mặt trời",
           "example": "Solar power is becoming cheaper.",
           "illustration": "🔋"
@@ -282,6 +316,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Wind turbine",
           "phonetic": "/wɪnd ˈtɜːbaɪn/",
+          "pos": "noun",
           "meaning": "Tua-bin gió",
           "example": "Wind turbines line the coast.",
           "illustration": "🔋"
@@ -289,6 +324,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Hydroelectric",
           "phonetic": "/ˌhaɪdrəʊɪˈlektrɪk/",
+          "pos": "adjective",
           "meaning": "Thủy điện",
           "example": "Hydroelectric dams generate clean power.",
           "illustration": "🔋"
@@ -296,6 +332,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Nuclear",
           "phonetic": "/ˈnjuːkliər/",
+          "pos": "adjective",
           "meaning": "Hạt nhân",
           "example": "Nuclear energy is controversial.",
           "illustration": "🔋"
@@ -303,6 +340,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Energy consumption",
           "phonetic": "/ˈenədʒi kənˈsʌmpʃən/",
+          "pos": "noun",
           "meaning": "Tiêu thụ năng lượng",
           "example": "Energy consumption rises with population.",
           "illustration": "🔋"
@@ -310,6 +348,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Conserve",
           "phonetic": "/kənˈsɜːv/",
+          "pos": "verb",
           "meaning": "Bảo tồn",
           "example": "We must conserve natural resources.",
           "illustration": "🔋"
@@ -317,6 +356,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Depletion",
           "phonetic": "/dɪˈpliːʃən/",
+          "pos": "noun",
           "meaning": "Sự cạn kiệt",
           "example": "Resource depletion is a global concern.",
           "illustration": "🔋"
@@ -332,6 +372,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Recycle bin",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Thùng rác tái chế",
           "example": "",
           "illustration": "♻️"
@@ -339,6 +380,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Compost",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Phân hữu cơ ủ từ rác",
           "example": "",
           "illustration": "♻️"
@@ -346,6 +388,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Reusable bag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Túi vải dùng nhiều lần",
           "example": "",
           "illustration": "♻️"
@@ -353,6 +396,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Bamboo straw",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ống hút tre thân thiện",
           "example": "",
           "illustration": "♻️"
@@ -360,6 +404,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Reforestation",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Trồng lại rừng xanh",
           "example": "",
           "illustration": "♻️"
@@ -367,6 +412,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Wildlife reserve",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Khu bảo tồn thiên nhiên",
           "example": "",
           "illustration": "♻️"
@@ -374,6 +420,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Birdhouse",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nhà gỗ cho chim",
           "example": "",
           "illustration": "♻️"
@@ -381,6 +428,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Beehive",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tổ ong thụ phấn",
           "example": "",
           "illustration": "♻️"
@@ -388,6 +436,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Seed bank",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Ngân hàng hạt giống",
           "example": "",
           "illustration": "♻️"
@@ -395,6 +444,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Organic farm",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Nông trại hữu cơ",
           "example": "",
           "illustration": "♻️"
@@ -402,6 +452,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Biodiversity",
           "phonetic": "/ˌbaɪoʊdaɪˈvɜːrsɪti/",
+          "pos": "noun",
           "meaning": "Đa dạng sinh học",
           "example": "Deforestation threatens biodiversity.",
           "illustration": "♻️"
@@ -409,6 +460,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Urbanization",
           "phonetic": "/ˌɜːrbənaɪˈzeɪʃən/",
+          "pos": "noun",
           "meaning": "Đô thị hóa",
           "example": "Urbanization is increasing in developing countries.",
           "illustration": "♻️"
@@ -416,6 +468,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Congestion",
           "phonetic": "/kənˈdʒɛstʃən/",
+          "pos": "noun",
           "meaning": "Tắc nghẽn",
           "example": "Traffic congestion is a major urban problem.",
           "illustration": "♻️"
@@ -423,6 +476,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Infrastructure",
           "phonetic": "/ˈɪnfrəstrʌktʃər/",
+          "pos": "noun",
           "meaning": "Cơ sở hạ tầng",
           "example": "The government invested in infrastructure.",
           "illustration": "♻️"
@@ -430,6 +484,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Preservation",
           "phonetic": "/ˌprɛzərˈveɪʃən/",
+          "pos": "noun",
           "meaning": "Bảo tồn",
           "example": "Cultural preservation is important.",
           "illustration": "♻️"
@@ -437,6 +492,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Contaminate",
           "phonetic": "/kənˈtæmɪneɪt/",
+          "pos": "verb",
           "meaning": "Ô nhiễm / Nhiễm bẩn",
           "example": "Factories contaminate nearby rivers.",
           "illustration": "♻️"
@@ -444,6 +500,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Carbon footprint",
           "phonetic": "/ˈkɑːrbən ˈfʊtprɪnt/",
+          "pos": "noun",
           "meaning": "Dấu chân carbon",
           "example": "We should reduce our carbon footprint.",
           "illustration": "♻️"
@@ -451,6 +508,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Cultivate",
           "phonetic": "/ˈkʌltɪveɪt/",
+          "pos": "verb",
           "meaning": "Canh tác",
           "example": "Farmers cultivate rice in the delta.",
           "illustration": "♻️"
@@ -458,6 +516,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Yield",
           "phonetic": "/jiːld/",
+          "pos": "noun",
           "meaning": "Sản lượng",
           "example": "New seeds increase crop yield.",
           "illustration": "♻️"
@@ -465,6 +524,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Pesticide",
           "phonetic": "/ˈpestɪsaɪd/",
+          "pos": "noun",
           "meaning": "Thuốc trừ sâu",
           "example": "Pesticide overuse harms wildlife.",
           "illustration": "♻️"
@@ -472,6 +532,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Irrigation",
           "phonetic": "/ˌɪrɪˈɡeɪʃən/",
+          "pos": "noun",
           "meaning": "Tưới tiêu",
           "example": "Modern irrigation saves water.",
           "illustration": "♻️"
@@ -479,6 +540,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Livestock",
           "phonetic": "/ˈlaɪvstɒk/",
+          "pos": "noun",
           "meaning": "Gia súc",
           "example": "Livestock farming requires large areas.",
           "illustration": "♻️"
@@ -486,6 +548,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "GMO",
           "phonetic": "/dʒiː em əʊ/",
+          "pos": "noun",
           "meaning": "Sinh vật biến đổi gen",
           "example": "GMO crops resist diseases.",
           "illustration": "♻️"
@@ -493,6 +556,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Organic farming",
           "phonetic": "/ɔːˈɡænɪk ˈfɑːmɪŋ/",
+          "pos": "noun",
           "meaning": "Nông nghiệp hữu cơ",
           "example": "Organic farming avoids chemicals.",
           "illustration": "♻️"
@@ -500,6 +564,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Famine",
           "phonetic": "/ˈfæmɪn/",
+          "pos": "noun",
           "meaning": "Nạn đói",
           "example": "Drought caused widespread famine.",
           "illustration": "♻️"
@@ -507,6 +572,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Self-sufficient",
           "phonetic": "/ˌself səˈfɪʃənt/",
+          "pos": "adjective",
           "meaning": "Tự cung tự cấp",
           "example": "The country is self-sufficient in rice.",
           "illustration": "♻️"
@@ -514,6 +580,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Soil erosion",
           "phonetic": "/sɔɪl ɪˈrəʊʒən/",
+          "pos": "noun",
           "meaning": "Xói mòn đất",
           "example": "Soil erosion threatens farmland.",
           "illustration": "♻️"
@@ -521,6 +588,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Productive",
           "phonetic": "/prəˈdʌktɪv/",
+          "pos": "adjective",
           "meaning": "Cho năng suất, hiệu quả",
           "example": "These surfaces could be turned into productive gardens.",
           "illustration": "♻️",
@@ -529,6 +597,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Considerable",
           "phonetic": "/kənˈsɪdərəbl/",
+          "pos": "adjective",
           "meaning": "Đáng kể",
           "example": "Critics point to the considerable cost of construction.",
           "illustration": "♻️",
@@ -537,6 +606,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Informal",
           "phonetic": "/ɪnˈfɔːrml/",
+          "pos": "adjective",
           "meaning": "Không chính thức, tự phát",
           "example": "The earliest rooftop gardens were largely informal projects.",
           "illustration": "♻️",
@@ -545,6 +615,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Enriched",
           "phonetic": "/ɪnˈrɪtʃt/",
+          "pos": "adjective",
           "meaning": "Được bổ sung (dưỡng chất)",
           "example": "Plants grow in water enriched with nutrients.",
           "illustration": "♻️",
@@ -553,6 +624,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Insulate",
           "phonetic": "/ˈɪnsəleɪt/",
+          "pos": "verb",
           "meaning": "Cách nhiệt, cách ly",
           "example": "A layer of plants can insulate the building beneath it.",
           "illustration": "♻️",
@@ -561,6 +633,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Absorb",
           "phonetic": "/əbˈzɔːrb/",
+          "pos": "verb",
           "meaning": "Hấp thụ",
           "example": "Green roofs absorb a portion of rainwater.",
           "illustration": "♻️",
@@ -569,6 +642,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Ease",
           "phonetic": "/iːz/",
+          "pos": "verb",
           "meaning": "Làm giảm, xoa dịu",
           "example": "This eases pressure on drainage systems.",
           "illustration": "♻️",
@@ -577,6 +651,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Straightforward",
           "phonetic": "/ˌstreɪtˈfɔːrwərd/",
+          "pos": "adjective",
           "meaning": "Đơn giản, dễ hiểu",
           "example": "The economics are less straightforward.",
           "illustration": "♻️",
@@ -585,6 +660,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Premium",
           "phonetic": "/ˈpriːmiəm/",
+          "pos": "noun",
           "meaning": "Giá cao hơn bình thường",
           "example": "Microgreens sell at a premium to restaurants.",
           "illustration": "♻️",
@@ -593,6 +669,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Staple",
           "phonetic": "/ˈsteɪpl/",
+          "pos": "adjective",
           "meaning": "Chủ yếu, thiết yếu (lương thực)",
           "example": "Rice is a staple food in Viet Nam.",
           "illustration": "♻️",
@@ -609,6 +686,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Life vest",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Áo phao cứu sinh",
           "example": "",
           "illustration": "🌪️"
@@ -616,6 +694,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Flashlight",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Đèn pin dự phòng",
           "example": "",
           "illustration": "🌪️"
@@ -623,6 +702,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Emergency whistle",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Còi báo hiệu khẩn cấp",
           "example": "",
           "illustration": "🌪️"
@@ -630,6 +710,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Sandbag",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Bao cát chắn lũ",
           "example": "",
           "illustration": "🌪️"
@@ -637,6 +718,7 @@ export const ENVIRONMENT_TOPIC = {
         {
           "word": "Avalanche",
           "phonetic": "",
+          "pos": "noun",
           "meaning": "Tuyết lở",
           "example": "",
           "illustration": "🌪️"

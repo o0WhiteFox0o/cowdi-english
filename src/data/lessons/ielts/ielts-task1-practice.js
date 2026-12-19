@@ -12,6 +12,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Illustrate",
       phonetic: "/ˈɪləstreɪt/",
+      pos: "verb",
       meaning: "Minh họa",
       example: "The chart illustrates changes in population.",
       illustration: "📈"
@@ -19,6 +20,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Comprise",
       phonetic: "/kəmˈpraɪz/",
+      pos: "verb",
       meaning: "Bao gồm",
       example: "The survey comprised 500 participants.",
       illustration: "🧮"
@@ -26,6 +28,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Account for",
       phonetic: "/əˈkaʊnt fɔːr/",
+      pos: "phrasal verb",
       meaning: "Chiếm (tỉ lệ)",
       example: "Asia accounts for 60% of the world population.",
       illustration: "🥧"
@@ -33,6 +36,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Surpass",
       phonetic: "/sərˈpæs/",
+      pos: "verb",
       meaning: "Vượt qua",
       example: "Exports surpassed imports in 2020.",
       illustration: "🏆"
@@ -40,6 +44,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Remain stable",
       phonetic: "/rɪˈmeɪn ˈsteɪbl/",
+      pos: "phrase",
       meaning: "Giữ ổn định",
       example: "Prices remained stable throughout the year.",
       illustration: "➖"
@@ -47,6 +52,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Plummet",
       phonetic: "/ˈplʌmɪt/",
+      pos: "verb",
       meaning: "Giảm mạnh",
       example: "Sales plummeted during the recession.",
       illustration: "📉"
@@ -54,6 +60,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Soar",
       phonetic: "/sɔːr/",
+      pos: "verb",
       meaning: "Tăng vọt",
       example: "House prices soared by 40%.",
       illustration: "🚀"
@@ -61,6 +68,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Gradual",
       phonetic: "/ˈɡrædʒuəl/",
+      pos: "adjective",
       meaning: "Từ từ",
       example: "There was a gradual increase in temperature.",
       illustration: "📶"
@@ -68,6 +76,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Negligible",
       phonetic: "/ˈnɛɡlɪdʒəbl/",
+      pos: "adjective",
       meaning: "Không đáng kể",
       example: "The difference was negligible.",
       illustration: "🔍"
@@ -75,6 +84,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Plateau",
       phonetic: "/plæˈtoʊ/",
+      pos: "verb",
       meaning: "Đạt mức ổn định",
       example: "Growth plateaued after 2018.",
       illustration: "🔳"
@@ -82,6 +92,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Twofold",
       phonetic: "/ˈtuːfoʊld/",
+      pos: "adverb",
       meaning: "Gấp đôi",
       example: "Production increased twofold.",
       illustration: "✖️"
@@ -89,6 +100,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Marginal",
       phonetic: "/ˈmɑːrdʒɪnəl/",
+      pos: "adjective",
       meaning: "Nhỏ / Biên",
       example: "There was a marginal growth of 2%.",
       illustration: "📌"
@@ -96,6 +108,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Thereafter",
       phonetic: "/ˌðɛərˈæftər/",
+      pos: "adverb",
       meaning: "Sau đó",
       example: "Numbers rose; thereafter, they declined.",
       illustration: "⏩"
@@ -103,6 +116,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Respectively",
       phonetic: "/rɪˈspɛktɪvli/",
+      pos: "adverb",
       meaning: "Lần lượt",
       example: "The US and UK spent $50m and $30m, respectively.",
       illustration: "1️⃣"
@@ -110,6 +124,7 @@ export const IELTS_TASK1_PRACTICE_LESSON = {
     {
       word: "Notably",
       phonetic: "/ˈnoʊtəbli/",
+      pos: "adverb",
       meaning: "Đáng chú ý",
       example: "Notably, China showed the fastest growth.",
       illustration: "⭐"

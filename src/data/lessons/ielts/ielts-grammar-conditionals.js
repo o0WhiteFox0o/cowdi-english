@@ -9,16 +9,16 @@ export const IELTS_GRAMMAR_CONDITIONALS_LESSON = {
   icon: "🔀",
   examTag: "ielts",
   vocabulary: [
-    { word: "Hypothetical", phonetic: "/ˌhaɪpəˈθetɪkəl/", meaning: "Mang tính giả thuyết", example: "Type 2 conditionals describe hypothetical situations.", illustration: "💭" },
-    { word: "Outcome", phonetic: "/ˈaʊtkʌm/", meaning: "Kết quả", example: "The outcome depends on our actions.", illustration: "🎯" },
-    { word: "Implication", phonetic: "/ˌɪmplɪˈkeɪʃən/", meaning: "Hệ lụy", example: "Climate change has serious implications.", illustration: "📌" },
-    { word: "Consequence", phonetic: "/ˈkɒnsɪkwəns/", meaning: "Hậu quả", example: "Every choice has a consequence.", illustration: "➡️" },
-    { word: "Probability", phonetic: "/ˌprɒbəˈbɪləti/", meaning: "Xác suất", example: "There is a high probability of rain.", illustration: "🎲" },
-    { word: "Inevitable", phonetic: "/ɪnˈevɪtəbl/", meaning: "Không thể tránh khỏi", example: "Change is inevitable.", illustration: "⏳" },
-    { word: "Speculate", phonetic: "/ˈspekjəleɪt/", meaning: "Suy đoán", example: "Economists speculate about future trends.", illustration: "🔮" },
-    { word: "Counterfactual", phonetic: "/ˌkaʊntəˈfæktʃuəl/", meaning: "Phản thực tế", example: "Type 3 conditionals are counterfactual.", illustration: "↩️" },
-    { word: "Provided that", phonetic: "/prəˈvaɪdɪd ðæt/", meaning: "Miễn là", example: "I'll go provided that you join me.", illustration: "✅" },
-    { word: "Unless", phonetic: "/ənˈles/", meaning: "Trừ khi", example: "Unless we act now, it will be too late.", illustration: "🚷" }
+    { word: "Hypothetical", phonetic: "/ˌhaɪpəˈθetɪkəl/", pos: "adjective", meaning: "Mang tính giả thuyết", example: "Type 2 conditionals describe hypothetical situations.", illustration: "💭" },
+    { word: "Outcome", phonetic: "/ˈaʊtkʌm/", pos: "noun", meaning: "Kết quả", example: "The outcome depends on our actions.", illustration: "🎯" },
+    { word: "Implication", phonetic: "/ˌɪmplɪˈkeɪʃən/", pos: "noun", meaning: "Hệ lụy", example: "Climate change has serious implications.", illustration: "📌" },
+    { word: "Consequence", phonetic: "/ˈkɒnsɪkwəns/", pos: "noun", meaning: "Hậu quả", example: "Every choice has a consequence.", illustration: "➡️" },
+    { word: "Probability", phonetic: "/ˌprɒbəˈbɪləti/", pos: "noun", meaning: "Xác suất", example: "There is a high probability of rain.", illustration: "🎲" },
+    { word: "Inevitable", phonetic: "/ɪnˈevɪtəbl/", pos: "adjective", meaning: "Không thể tránh khỏi", example: "Change is inevitable.", illustration: "⏳" },
+    { word: "Speculate", phonetic: "/ˈspekjəleɪt/", pos: "verb", meaning: "Suy đoán", example: "Economists speculate about future trends.", illustration: "🔮" },
+    { word: "Counterfactual", phonetic: "/ˌkaʊntəˈfæktʃuəl/", pos: "adjective", meaning: "Phản thực tế", example: "Type 3 conditionals are counterfactual.", illustration: "↩️" },
+    { word: "Provided that", phonetic: "/prəˈvaɪdɪd ðæt/", pos: "conjunction", meaning: "Miễn là", example: "I'll go provided that you join me.", illustration: "✅" },
+    { word: "Unless", phonetic: "/ənˈles/", pos: "conjunction", meaning: "Trừ khi", example: "Unless we act now, it will be too late.", illustration: "🚷" }
   ],
   grammar: [
     {

@@ -12,6 +12,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Highly recommended",
       phonetic: "/ˈhaɪli ˌrɛkəˈmɛndɪd/",
+      pos: "phrase",
       meaning: "Rất đáng giới thiệu",
       example: "This restaurant is highly recommended.",
       illustration: "⭐"
@@ -19,6 +20,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Worth (V-ing)",
       phonetic: "/wɜːrθ/",
+      pos: "adjective",
       meaning: "Đáng (làm gì)",
       example: "The movie is worth watching.",
       illustration: "🎬"
@@ -26,6 +28,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Impressive",
       phonetic: "/ɪmˈprɛsɪv/",
+      pos: "adjective",
       meaning: "Ấn tượng",
       example: "The performance was truly impressive.",
       illustration: "🤩"
@@ -33,6 +36,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Disappointing",
       phonetic: "/ˌdɪsəˈpɔɪntɪŋ/",
+      pos: "adjective",
       meaning: "Đáng thất vọng",
       example: "The ending was rather disappointing.",
       illustration: "😞"
@@ -40,6 +44,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Findings",
       phonetic: "/ˈfaɪndɪŋz/",
+      pos: "noun",
       meaning: "Kết quả (nghiên cứu)",
       example: "The findings of the survey are below.",
       illustration: "📊"
@@ -47,6 +52,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Recommendation",
       phonetic: "/ˌrɛkəmɛnˈdeɪʃən/",
+      pos: "noun",
       meaning: "Khuyến nghị",
       example: "My recommendation is to invest in training.",
       illustration: "💡"
@@ -54,6 +60,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Purpose",
       phonetic: "/ˈpɜːrpəs/",
+      pos: "noun",
       meaning: "Mục đích",
       example: "The purpose of this report is to...",
       illustration: "🎯"
@@ -61,6 +68,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Reveal",
       phonetic: "/rɪˈviːl/",
+      pos: "verb",
       meaning: "Tiết lộ / Cho thấy",
       example: "The data reveals an interesting trend.",
       illustration: "🔍"
@@ -68,6 +76,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Captivating",
       phonetic: "/ˈkæptɪveɪtɪŋ/",
+      pos: "adjective",
       meaning: "Quyến rũ / Hấp dẫn",
       example: "The book is captivating from start to finish.",
       illustration: "📖"
@@ -75,6 +84,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Mediocre",
       phonetic: "/ˌmiːdiˈoʊkər/",
+      pos: "adjective",
       meaning: "Tầm thường",
       example: "The food was mediocre at best.",
       illustration: "😐"
@@ -82,6 +92,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Atmosphere",
       phonetic: "/ˈætməsfɪr/",
+      pos: "noun",
       meaning: "Bầu không khí",
       example: "The restaurant has a lovely atmosphere.",
       illustration: "🕯️"
@@ -89,6 +100,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Overall",
       phonetic: "/ˌoʊvərˈɔːl/",
+      pos: "adverb",
       meaning: "Nhìn chung",
       example: "Overall, it was a great experience.",
       illustration: "📋"
@@ -96,6 +108,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Suggest",
       phonetic: "/səˈdʒɛst/",
+      pos: "verb",
       meaning: "Gợi ý",
       example: "I would suggest improving the facilities.",
       illustration: "💭"
@@ -103,6 +116,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Outline",
       phonetic: "/ˈaʊtlaɪn/",
+      pos: "verb",
       meaning: "Phác thảo",
       example: "This report outlines the key issues.",
       illustration: "📝"
@@ -110,6 +124,7 @@ export const B2_WRITING_REVIEW_REPORT_LESSON = {
     {
       word: "Noteworthy",
       phonetic: "/ˈnoʊtwɜːrði/",
+      pos: "adjective",
       meaning: "Đáng chú ý",
       example: "One noteworthy aspect is the design.",
       illustration: "📌"

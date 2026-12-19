@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_MEETINGS_LESSON = {
   icon: "📊",
   examTag: "toeic",
   vocabulary: [
-    { word: "Agenda", phonetic: "/əˈdʒendə/", meaning: "Chương trình họp", example: "Please review the agenda before the meeting.", illustration: "📋" },
-    { word: "Minutes", phonetic: "/ˈmɪnɪts/", meaning: "Biên bản họp", example: "Sarah will take the minutes.", illustration: "📝" },
-    { word: "Adjourn", phonetic: "/əˈdʒɜːn/", meaning: "Hoãn / kết thúc cuộc họp", example: "Let's adjourn the meeting until tomorrow.", illustration: "🛑" },
-    { word: "Postpone", phonetic: "/pəʊstˈpəʊn/", meaning: "Hoãn lại", example: "We need to postpone the presentation.", illustration: "⏰" },
-    { word: "Brainstorm", phonetic: "/ˈbreɪnstɔːm/", meaning: "Động não", example: "Let's brainstorm new ideas.", illustration: "💡" },
-    { word: "Consensus", phonetic: "/kənˈsensəs/", meaning: "Sự đồng thuận", example: "We reached a consensus on the plan.", illustration: "🤝" },
-    { word: "Handout", phonetic: "/ˈhændaʊt/", meaning: "Tài liệu phát tay", example: "Please take a handout from the table.", illustration: "📑" },
-    { word: "Slide", phonetic: "/slaɪd/", meaning: "Slide trình chiếu", example: "Move on to the next slide.", illustration: "🖥️" },
-    { word: "Q&A session", phonetic: "/kjuː ən eɪ ˈseʃən/", meaning: "Phần hỏi đáp", example: "We'll have a Q&A session at the end.", illustration: "❓" },
-    { word: "Conference room", phonetic: "/ˈkɒnfərəns ruːm/", meaning: "Phòng họp", example: "The meeting is in conference room B.", illustration: "🏢" }
+    { word: "Agenda", phonetic: "/əˈdʒendə/", pos: "noun", meaning: "Chương trình họp", example: "Please review the agenda before the meeting.", illustration: "📋" },
+    { word: "Minutes", phonetic: "/ˈmɪnɪts/", pos: "noun", meaning: "Biên bản họp", example: "Sarah will take the minutes.", illustration: "📝" },
+    { word: "Adjourn", phonetic: "/əˈdʒɜːn/", pos: "verb", meaning: "Hoãn / kết thúc cuộc họp", example: "Let's adjourn the meeting until tomorrow.", illustration: "🛑" },
+    { word: "Postpone", phonetic: "/pəʊstˈpəʊn/", pos: "verb", meaning: "Hoãn lại", example: "We need to postpone the presentation.", illustration: "⏰" },
+    { word: "Brainstorm", phonetic: "/ˈbreɪnstɔːm/", pos: "verb", meaning: "Động não", example: "Let's brainstorm new ideas.", illustration: "💡" },
+    { word: "Consensus", phonetic: "/kənˈsensəs/", pos: "noun", meaning: "Sự đồng thuận", example: "We reached a consensus on the plan.", illustration: "🤝" },
+    { word: "Handout", phonetic: "/ˈhændaʊt/", pos: "noun", meaning: "Tài liệu phát tay", example: "Please take a handout from the table.", illustration: "📑" },
+    { word: "Slide", phonetic: "/slaɪd/", pos: "noun", meaning: "Slide trình chiếu", example: "Move on to the next slide.", illustration: "🖥️" },
+    { word: "Q&A session", phonetic: "/kjuː ən eɪ ˈseʃən/", pos: "noun", meaning: "Phần hỏi đáp", example: "We'll have a Q&A session at the end.", illustration: "❓" },
+    { word: "Conference room", phonetic: "/ˈkɒnfərəns ruːm/", pos: "noun", meaning: "Phòng họp", example: "The meeting is in conference room B.", illustration: "🏢" }
   ],
   grammar: [
     {

@@ -9,18 +9,18 @@ export const ADV_C2_ETYMOLOGY_LESSON = {
   cefrLevel: "C2",
   vstepLevel: "C2",
   vocabulary: [
-    { word: "Etymology", phonetic: "/ˌetɪˈmɒlədʒi/", meaning: "Từ nguyên học", example: "Etymology reveals word origins.", illustration: "📚" },
-    { word: "Root", phonetic: "/ruːt/", meaning: "Gốc từ", example: "\"Bio\" is a Greek root meaning life.", illustration: "🌱" },
-    { word: "Prefix", phonetic: "/ˈpriːfɪks/", meaning: "Tiền tố", example: "\"Un-\" is a negative prefix.", illustration: "➕" },
-    { word: "Suffix", phonetic: "/ˈsʌfɪks/", meaning: "Hậu tố", example: "\"-tion\" turns verbs into nouns.", illustration: "➖" },
-    { word: "Cognate", phonetic: "/ˈkɒɡneɪt/", meaning: "Từ cùng gốc", example: "\"Night\" and German \"Nacht\" are cognates.", illustration: "🤝" },
-    { word: "Loanword", phonetic: "/ˈləʊnwɜːd/", meaning: "Từ vay mượn", example: "\"Sushi\" is a loanword from Japanese.", illustration: "🛂" },
-    { word: "Calque", phonetic: "/kælk/", meaning: "Dịch sao phỏng", example: "\"Skyscraper\" → French \"gratte-ciel\" is a calque.", illustration: "🪞" },
-    { word: "Archaic", phonetic: "/ɑːˈkeɪɪk/", meaning: "Cổ xưa", example: "\"Thou\" is an archaic pronoun.", illustration: "📜" },
-    { word: "Neologism", phonetic: "/niˈɒlədʒɪzəm/", meaning: "Từ mới sáng tạo", example: "\"Selfie\" was a recent neologism.", illustration: "✨" },
-    { word: "Semantic shift", phonetic: "/sɪˈmæntɪk/", meaning: "Biến đổi nghĩa", example: "\"Awful\" once meant \"awe-inspiring\".", illustration: "🔄" },
-    { word: "Indo-European", phonetic: "/ˌɪndəʊ jʊərəˈpiːən/", meaning: "Họ ngôn ngữ Ấn-Âu", example: "English belongs to the Indo-European family.", illustration: "🌍" },
-    { word: "Latinate", phonetic: "/ˈlætɪneɪt/", meaning: "Có gốc Latin", example: "Latinate words sound formal.", illustration: "🏛️" }
+    { word: "Etymology", phonetic: "/ˌetɪˈmɒlədʒi/", pos: "noun", meaning: "Từ nguyên học", example: "Etymology reveals word origins.", illustration: "📚" },
+    { word: "Root", phonetic: "/ruːt/", pos: "noun", meaning: "Gốc từ", example: "\"Bio\" is a Greek root meaning life.", illustration: "🌱" },
+    { word: "Prefix", phonetic: "/ˈpriːfɪks/", pos: "noun", meaning: "Tiền tố", example: "\"Un-\" is a negative prefix.", illustration: "➕" },
+    { word: "Suffix", phonetic: "/ˈsʌfɪks/", pos: "noun", meaning: "Hậu tố", example: "\"-tion\" turns verbs into nouns.", illustration: "➖" },
+    { word: "Cognate", phonetic: "/ˈkɒɡneɪt/", pos: "noun", meaning: "Từ cùng gốc", example: "\"Night\" and German \"Nacht\" are cognates.", illustration: "🤝" },
+    { word: "Loanword", phonetic: "/ˈləʊnwɜːd/", pos: "noun", meaning: "Từ vay mượn", example: "\"Sushi\" is a loanword from Japanese.", illustration: "🛂" },
+    { word: "Calque", phonetic: "/kælk/", pos: "noun", meaning: "Dịch sao phỏng", example: "\"Skyscraper\" → French \"gratte-ciel\" is a calque.", illustration: "🪞" },
+    { word: "Archaic", phonetic: "/ɑːˈkeɪɪk/", pos: "adjective", meaning: "Cổ xưa", example: "\"Thou\" is an archaic pronoun.", illustration: "📜" },
+    { word: "Neologism", phonetic: "/niˈɒlədʒɪzəm/", pos: "noun", meaning: "Từ mới sáng tạo", example: "\"Selfie\" was a recent neologism.", illustration: "✨" },
+    { word: "Semantic shift", phonetic: "/sɪˈmæntɪk/", pos: "noun", meaning: "Biến đổi nghĩa", example: "\"Awful\" once meant \"awe-inspiring\".", illustration: "🔄" },
+    { word: "Indo-European", phonetic: "/ˌɪndəʊ jʊərəˈpiːən/", pos: "adjective", meaning: "Họ ngôn ngữ Ấn-Âu", example: "English belongs to the Indo-European family.", illustration: "🌍" },
+    { word: "Latinate", phonetic: "/ˈlætɪneɪt/", pos: "adjective", meaning: "Có gốc Latin", example: "Latinate words sound formal.", illustration: "🏛️" }
   ],
   grammar: [
     {

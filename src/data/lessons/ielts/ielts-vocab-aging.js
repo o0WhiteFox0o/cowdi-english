@@ -9,16 +9,16 @@ export const IELTS_VOCAB_AGING_LESSON = {
   icon: "👴",
   examTag: "ielts",
   vocabulary: [
-    { word: "Aging population", phonetic: "/ˈeɪdʒɪŋ ˌpɒpjʊˈleɪʃən/", meaning: "Dân số già hóa", example: "Japan has an aging population.", illustration: "📊" },
-    { word: "Retirement", phonetic: "/rɪˈtaɪəmənt/", meaning: "Nghỉ hưu", example: "He is enjoying his retirement.", illustration: "🏖️" },
-    { word: "Pension", phonetic: "/ˈpenʃən/", meaning: "Lương hưu", example: "Pensions are a major government expense.", illustration: "💵" },
-    { word: "Senior citizen", phonetic: "/ˈsiːniər ˈsɪtɪzən/", meaning: "Công dân cao tuổi", example: "Senior citizens deserve respect and care.", illustration: "🧓" },
-    { word: "Longevity", phonetic: "/lɒnˈdʒevəti/", meaning: "Tuổi thọ cao", example: "Healthy diets contribute to longevity.", illustration: "🎂" },
-    { word: "Dementia", phonetic: "/dɪˈmenʃə/", meaning: "Sa sút trí tuệ", example: "Dementia affects millions worldwide.", illustration: "🧠" },
-    { word: "Caregiver", phonetic: "/ˈkeəɡɪvər/", meaning: "Người chăm sóc", example: "Family caregivers face emotional strain.", illustration: "🤲" },
-    { word: "Nursing home", phonetic: "/ˈnɜːsɪŋ həʊm/", meaning: "Nhà dưỡng lão", example: "Some elderly live in nursing homes.", illustration: "🏥" },
-    { word: "Wisdom", phonetic: "/ˈwɪzdəm/", meaning: "Sự thông thái", example: "Elders share their wisdom.", illustration: "📖" },
-    { word: "Burden", phonetic: "/ˈbɜːdn/", meaning: "Gánh nặng", example: "Some see aging as a financial burden.", illustration: "🪨" }
+    { word: "Aging population", phonetic: "/ˈeɪdʒɪŋ ˌpɒpjʊˈleɪʃən/", pos: "noun", meaning: "Dân số già hóa", example: "Japan has an aging population.", illustration: "📊" },
+    { word: "Retirement", phonetic: "/rɪˈtaɪəmənt/", pos: "noun", meaning: "Nghỉ hưu", example: "He is enjoying his retirement.", illustration: "🏖️" },
+    { word: "Pension", phonetic: "/ˈpenʃən/", pos: "noun", meaning: "Lương hưu", example: "Pensions are a major government expense.", illustration: "💵" },
+    { word: "Senior citizen", phonetic: "/ˈsiːniər ˈsɪtɪzən/", pos: "noun", meaning: "Công dân cao tuổi", example: "Senior citizens deserve respect and care.", illustration: "🧓" },
+    { word: "Longevity", phonetic: "/lɒnˈdʒevəti/", pos: "noun", meaning: "Tuổi thọ cao", example: "Healthy diets contribute to longevity.", illustration: "🎂" },
+    { word: "Dementia", phonetic: "/dɪˈmenʃə/", pos: "noun", meaning: "Sa sút trí tuệ", example: "Dementia affects millions worldwide.", illustration: "🧠" },
+    { word: "Caregiver", phonetic: "/ˈkeəɡɪvər/", pos: "noun", meaning: "Người chăm sóc", example: "Family caregivers face emotional strain.", illustration: "🤲" },
+    { word: "Nursing home", phonetic: "/ˈnɜːsɪŋ həʊm/", pos: "noun", meaning: "Nhà dưỡng lão", example: "Some elderly live in nursing homes.", illustration: "🏥" },
+    { word: "Wisdom", phonetic: "/ˈwɪzdəm/", pos: "noun", meaning: "Sự thông thái", example: "Elders share their wisdom.", illustration: "📖" },
+    { word: "Burden", phonetic: "/ˈbɜːdn/", pos: "noun", meaning: "Gánh nặng", example: "Some see aging as a financial burden.", illustration: "🪨" }
   ],
   grammar: [
     {

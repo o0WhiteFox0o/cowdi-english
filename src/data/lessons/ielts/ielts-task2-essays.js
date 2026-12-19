@@ -12,6 +12,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "To what extent",
       phonetic: "/tuː wɒt ɪkˈstɛnt/",
+      pos: "phrase",
       meaning: "Ở mức độ nào",
       example: "To what extent do you agree?",
       illustration: "📏"
@@ -19,6 +20,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Proponent",
       phonetic: "/prəˈpoʊnənt/",
+      pos: "noun",
       meaning: "Người ủng hộ",
       example: "Proponents argue that this policy works.",
       illustration: "👍"
@@ -26,6 +28,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Opponent",
       phonetic: "/əˈpoʊnənt/",
+      pos: "noun",
       meaning: "Người phản đối",
       example: "Opponents claim it is too expensive.",
       illustration: "👎"
@@ -33,6 +36,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Viable",
       phonetic: "/ˈvaɪəbl/",
+      pos: "adjective",
       meaning: "Khả thi",
       example: "Is this a viable solution?",
       illustration: "✅"
@@ -40,6 +44,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Implement",
       phonetic: "/ˈɪmplɪmɛnt/",
+      pos: "verb",
       meaning: "Thực hiện / Triển khai",
       example: "The government should implement new policies.",
       illustration: "⚙️"
@@ -47,6 +52,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Exacerbate",
       phonetic: "/ɪɡˈzæsərbeɪt/",
+      pos: "verb",
       meaning: "Làm trầm trọng hơn",
       example: "Poverty exacerbates health problems.",
       illustration: "📉"
@@ -54,6 +60,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Alleviate",
       phonetic: "/əˈliːvieɪt/",
+      pos: "verb",
       meaning: "Giảm bớt",
       example: "Exercise can alleviate stress.",
       illustration: "😌"
@@ -61,6 +68,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Compelling",
       phonetic: "/kəmˈpɛlɪŋ/",
+      pos: "adjective",
       meaning: "Thuyết phục",
       example: "She presented a compelling argument.",
       illustration: "💪"
@@ -68,6 +76,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Detrimental",
       phonetic: "/ˌdɛtrɪˈmɛntəl/",
+      pos: "adjective",
       meaning: "Có hại",
       example: "Smoking is detrimental to health.",
       illustration: "⚠️"
@@ -75,6 +84,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Paramount",
       phonetic: "/ˈpærəmaʊnt/",
+      pos: "adjective",
       meaning: "Tối quan trọng",
       example: "Safety is of paramount importance.",
       illustration: "🔝"
@@ -82,6 +92,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Facilitate",
       phonetic: "/fəˈsɪlɪteɪt/",
+      pos: "verb",
       meaning: "Tạo điều kiện",
       example: "Technology facilitates communication.",
       illustration: "🤝"
@@ -89,6 +100,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Underpin",
       phonetic: "/ˌʌndərˈpɪn/",
+      pos: "verb",
       meaning: "Làm nền tảng",
       example: "Education underpins economic development.",
       illustration: "🏗️"
@@ -96,6 +108,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Consensus",
       phonetic: "/kənˈsɛnsəs/",
+      pos: "noun",
       meaning: "Sự đồng thuận",
       example: "There is a growing consensus on this issue.",
       illustration: "🤝"
@@ -103,6 +116,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Pragmatic",
       phonetic: "/præɡˈmætɪk/",
+      pos: "adjective",
       meaning: "Thực dụng / Thực tế",
       example: "We need a pragmatic approach to the problem.",
       illustration: "🎯"
@@ -110,6 +124,7 @@ export const IELTS_TASK2_ESSAYS_LESSON = {
     {
       word: "Counterargument",
       phonetic: "/ˈkaʊntərˌɑːrɡjʊmənt/",
+      pos: "noun",
       meaning: "Lập luận phản bác",
       example: "A strong counterargument weakens the thesis.",
       illustration: "↩️"

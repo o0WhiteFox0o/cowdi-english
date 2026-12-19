@@ -18,6 +18,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Hospital",
           phonetic: "/ˈhɒspɪtəl/",
+          pos: "noun",
           meaning: "Bệnh viện",
           example: "She went to the hospital.",
           illustration: "🏥",
@@ -33,6 +34,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "School",
           phonetic: "/skuːl/",
+          pos: "noun",
           meaning: "Trường học",
           example: "The school opens at 7 AM.",
           illustration: "🏫",
@@ -48,6 +50,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Bank",
           phonetic: "/bæŋk/",
+          pos: "noun",
           meaning: "Ngân hàng",
           example: "I need to go to the bank.",
           illustration: "🏦",
@@ -63,6 +66,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Post office",
           phonetic: "/poʊst ˈɒfɪs/",
+          pos: "noun",
           meaning: "Bưu điện",
           example: "Send the letter at the post office.",
           illustration: "🏤",
@@ -77,6 +81,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Police station",
           phonetic: "/pəˈliːs ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Đồn cảnh sát",
           example: "Report the accident at the police station.",
           illustration: "🚔",
@@ -91,6 +96,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Fire station",
           phonetic: "/faɪər ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Trạm cứu hỏa",
           example: "The fire station is nearby.",
           illustration: "🚒",
@@ -105,6 +111,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Library",
           phonetic: "/ˈlaɪbrəri/",
+          pos: "noun",
           meaning: "Thư viện",
           example: "She reads books at the library.",
           illustration: "📚",
@@ -120,6 +127,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Church",
           phonetic: "/tʃɜːrtʃ/",
+          pos: "noun",
           meaning: "Nhà thờ",
           example: "They go to church on Sundays.",
           illustration: "⛪",
@@ -134,6 +142,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Temple",
           phonetic: "/ˈtɛmpəl/",
+          pos: "noun",
           meaning: "Chùa / Đền",
           example: "We visited an ancient temple.",
           illustration: "🛕",
@@ -148,6 +157,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Government",
           phonetic: "/ˈɡʌvərmənt/",
+          pos: "noun",
           meaning: "Chính phủ / Cơ quan",
           example: "The government building is downtown.",
           illustration: "🏛️",
@@ -162,6 +172,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Embassy",
           phonetic: "/ˈɛmbəsi/",
+          pos: "noun",
           meaning: "Đại sứ quán",
           example: "Get a visa at the embassy.",
           illustration: "🏢",
@@ -177,6 +188,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Court",
           phonetic: "/kɔːrt/",
+          pos: "noun",
           meaning: "Tòa án",
           example: "The case was heard in court.",
           illustration: "⚖️",
@@ -199,6 +211,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Supermarket",
           phonetic: "/ˈsuːpərmɑːrkɪt/",
+          pos: "noun",
           meaning: "Siêu thị",
           example: "Buy groceries at the supermarket.",
           illustration: "🛒",
@@ -215,6 +228,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Market",
           phonetic: "/ˈmɑːrkɪt/",
+          pos: "noun",
           meaning: "Chợ",
           example: "The market sells fresh vegetables.",
           illustration: "🏪",
@@ -229,6 +243,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Restaurant",
           phonetic: "/ˈrɛstərɒnt/",
+          pos: "noun",
           meaning: "Nhà hàng",
           example: "We had dinner at a restaurant.",
           illustration: "🍽️",
@@ -243,6 +258,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Café",
           phonetic: "/kæˈfeɪ/",
+          pos: "noun",
           meaning: "Quán cà phê",
           example: "Meet me at the café.",
           illustration: "☕",
@@ -258,6 +274,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Bakery",
           phonetic: "/ˈbeɪkəri/",
+          pos: "noun",
           meaning: "Tiệm bánh",
           example: "The bakery sells fresh bread.",
           illustration: "🍞",
@@ -273,6 +290,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Pharmacy",
           phonetic: "/ˈfɑːrməsi/",
+          pos: "noun",
           meaning: "Nhà thuốc",
           example: "Buy medicine at the pharmacy.",
           illustration: "💊",
@@ -287,6 +305,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Bookstore",
           phonetic: "/ˈbʊkstɔːr/",
+          pos: "noun",
           meaning: "Nhà sách",
           example: "I bought a novel at the bookstore.",
           illustration: "📖",
@@ -301,6 +320,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Mall",
           phonetic: "/mɔːl/",
+          pos: "noun",
           meaning: "Trung tâm thương mại",
           example: "She likes shopping at the mall.",
           illustration: "🏬",
@@ -315,6 +335,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Gas station",
           phonetic: "/ɡæs ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Trạm xăng",
           example: "Fill up the car at the gas station.",
           illustration: "⛽",
@@ -329,6 +350,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Hotel",
           phonetic: "/hoʊˈtɛl/",
+          pos: "noun",
           meaning: "Khách sạn",
           example: "We stayed at a nice hotel.",
           illustration: "🏨",
@@ -343,6 +365,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Barbershop",
           phonetic: "/ˈbɑːrbərʃɒp/",
+          pos: "noun",
           meaning: "Tiệm cắt tóc",
           example: "He gets a haircut at the barbershop.",
           illustration: "💈",
@@ -357,6 +380,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Laundromat",
           phonetic: "/ˈlɔːndrəmæt/",
+          pos: "noun",
           meaning: "Tiệm giặt ủi",
           example: "She does laundry at the laundromat.",
           illustration: "🧺",
@@ -379,6 +403,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Cinema",
           phonetic: "/ˈsɪnɪmə/",
+          pos: "noun",
           meaning: "Rạp chiếu phim",
           example: "We watched a movie at the cinema.",
           illustration: "🎬",
@@ -393,6 +418,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Theater",
           phonetic: "/ˈθɪətər/",
+          pos: "noun",
           meaning: "Nhà hát",
           example: "The play is at the theater tonight.",
           illustration: "🎭",
@@ -407,6 +433,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Museum",
           phonetic: "/mjuˈziːəm/",
+          pos: "noun",
           meaning: "Bảo tàng",
           example: "The museum has ancient artifacts.",
           illustration: "🏛️",
@@ -421,6 +448,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Zoo",
           phonetic: "/zuː/",
+          pos: "noun",
           meaning: "Sở thú",
           example: "Children love visiting the zoo.",
           illustration: "🦁",
@@ -437,6 +465,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Amusement park",
           phonetic: "/əˈmjuːzmənt pɑːrk/",
+          pos: "noun",
           meaning: "Công viên giải trí",
           example: "We had fun at the amusement park.",
           illustration: "🎢",
@@ -451,6 +480,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Gym",
           phonetic: "/dʒɪm/",
+          pos: "noun",
           meaning: "Phòng tập",
           example: "He goes to the gym every morning.",
           illustration: "🏋️",
@@ -466,6 +496,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Park",
           phonetic: "/pɑːrk/",
+          pos: "noun",
           meaning: "Công viên",
           example: "Families enjoy the park on weekends.",
           illustration: "🌳",
@@ -480,6 +511,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Playground",
           phonetic: "/ˈpleɪɡraʊnd/",
+          pos: "noun",
           meaning: "Sân chơi",
           example: "Children play on the playground.",
           illustration: "🛝",
@@ -494,6 +526,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Swimming pool",
           phonetic: "/ˈswɪmɪŋ puːl/",
+          pos: "noun",
           meaning: "Hồ bơi",
           example: "The swimming pool is open all year.",
           illustration: "🏊",
@@ -508,6 +541,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Airport",
           phonetic: "/ˈɛrpɔːrt/",
+          pos: "noun",
           meaning: "Sân bay",
           example: "We arrived at the airport early.",
           illustration: "✈️",
@@ -522,6 +556,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Harbor",
           phonetic: "/ˈhɑːrbər/",
+          pos: "noun",
           meaning: "Bến cảng",
           example: "The boats are at the harbor.",
           illustration: "⚓",
@@ -536,6 +571,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Bus stop",
           phonetic: "/bʌs stɒp/",
+          pos: "noun",
           meaning: "Trạm xe buýt",
           example: "Wait at the bus stop.",
           illustration: "🚏",
@@ -558,6 +594,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "University",
           phonetic: "/ˌjuːnɪˈvɜːrsəti/",
+          pos: "noun",
           meaning: "Đại học",
           example: "Study at university.",
           illustration: "🎓"
@@ -571,6 +608,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "College",
           phonetic: "/ˈkɒlɪdʒ/",
+          pos: "noun",
           meaning: "Cao đẳng",
           example: "College campus.",
           illustration: "🎓"
@@ -584,6 +622,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Clinic",
           phonetic: "/ˈklɪnɪk/",
+          pos: "noun",
           meaning: "Phòng khám",
           example: "Health clinic.",
           illustration: "🏥"
@@ -597,6 +636,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Dentist",
           phonetic: "/ˈdɛntɪst/",
+          pos: "noun",
           meaning: "Nha sĩ / phòng răng",
           example: "Dentist office.",
           illustration: "🦷"
@@ -610,6 +650,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "ATM",
           phonetic: "/ˌeɪ tiː ˈɛm/",
+          pos: "noun",
           meaning: "Máy rút tiền",
           example: "Use the ATM.",
           illustration: "💳"
@@ -623,6 +664,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "City hall",
           phonetic: "/ˈsɪti hɔːl/",
+          pos: "noun",
           meaning: "Tòa thị chính",
           example: "Visit city hall.",
           illustration: "🏛️"
@@ -636,6 +678,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Courthouse",
           phonetic: "/ˈkɔːrthaʊs/",
+          pos: "noun",
           meaning: "Tòa án",
           example: "County courthouse.",
           illustration: "⚖️"
@@ -649,6 +692,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Consulate",
           phonetic: "/ˈkɒnsələt/",
+          pos: "noun",
           meaning: "Lãnh sự quán",
           example: "Consulate general.",
           illustration: "🏛️"
@@ -662,6 +706,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Gallery",
           phonetic: "/ˈɡæləri/",
+          pos: "noun",
           meaning: "Phòng trưng bày",
           example: "Art gallery.",
           illustration: "🎨"
@@ -675,6 +720,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Movie theater",
           phonetic: "/ˈmuːvi ˈθiːətər/",
+          pos: "noun",
           meaning: "Rạp chiếu phim",
           example: "New movie theater.",
           illustration: "🎬"
@@ -688,6 +734,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Concert hall",
           phonetic: "/ˈkɒnsərt hɔːl/",
+          pos: "noun",
           meaning: "Phòng hòa nhạc",
           example: "Grand concert hall.",
           illustration: "🎼"
@@ -701,6 +748,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Opera house",
           phonetic: "/ˈɒprə haʊs/",
+          pos: "noun",
           meaning: "Nhà hát opera",
           example: "Sydney Opera House.",
           illustration: "🎭"
@@ -714,6 +762,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Stadium",
           phonetic: "/ˈsteɪdiəm/",
+          pos: "noun",
           meaning: "Sân vận động",
           example: "Packed stadium.",
           illustration: "🏟️"
@@ -727,6 +776,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Arena",
           phonetic: "/əˈriːnə/",
+          pos: "noun",
           meaning: "Nhà thi đấu / Đấu trường",
           example: "Indoor arena.",
           illustration: "🏟️"
@@ -740,6 +790,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Aquarium",
           phonetic: "/əˈkwɛəriəm/",
+          pos: "noun",
           meaning: "Thủy cung",
           example: "City aquarium.",
           illustration: "🐠"
@@ -753,6 +804,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Theme park",
           phonetic: "/θiːm pɑːrk/",
+          pos: "noun",
           meaning: "Công viên chủ đề",
           example: "Disney theme park.",
           illustration: "🎡"
@@ -766,6 +818,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Beach",
           phonetic: "/biːtʃ/",
+          pos: "noun",
           meaning: "Bãi biển",
           example: "Sunny beach.",
           illustration: "🏖️"
@@ -779,6 +832,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Shopping center",
           phonetic: "/ˈʃɒpɪŋ ˈsɛntər/",
+          pos: "noun",
           meaning: "Trung tâm mua sắm",
           example: "New shopping center.",
           illustration: "🏬"
@@ -792,6 +846,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Store",
           phonetic: "/stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng",
           example: "Department store.",
           illustration: "🏪"
@@ -805,6 +860,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Shop",
           phonetic: "/ʃɒp/",
+          pos: "noun",
           meaning: "Cửa hiệu",
           example: "Flower shop.",
           illustration: "🏪"
@@ -818,6 +874,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Convenience store",
           phonetic: "/kənˈviːniəns stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng tiện lợi",
           example: "24-hour convenience store.",
           illustration: "🏪"
@@ -831,6 +888,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Grocery",
           phonetic: "/ˈɡroʊsəri/",
+          pos: "noun",
           meaning: "Tiệm tạp hóa",
           example: "Buy at the grocery.",
           illustration: "🥬"
@@ -844,6 +902,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Butcher",
           phonetic: "/ˈbʊtʃər/",
+          pos: "noun",
           meaning: "Tiệm thịt",
           example: "Meat butcher.",
           illustration: "🥩"
@@ -857,6 +916,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Coffee shop",
           phonetic: "/ˈkɒfi ʃɒp/",
+          pos: "noun",
           meaning: "Quán cà phê",
           example: "Starbucks coffee shop.",
           illustration: "☕"
@@ -869,6 +929,7 @@ export const PUBLIC_PLACES_TOPIC = {
         },
         {
           word: "Bar",
+          pos: "noun",
           rating: "adult",
           phonetic: "/bɑːr/",
           meaning: "Quán bar",
@@ -883,6 +944,7 @@ export const PUBLIC_PLACES_TOPIC = {
         },
         {
           word: "Pub",
+          pos: "noun",
           rating: "adult",
           phonetic: "/pʌb/",
           meaning: "Quán rượu",
@@ -898,6 +960,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Nightclub",
           phonetic: "/ˈnaɪtklʌb/",
+          pos: "noun",
           meaning: "Hộp đêm",
           example: "Busy nightclub.",
           illustration: "🎵"
@@ -911,6 +974,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Motel",
           phonetic: "/moʊˈtɛl/",
+          pos: "noun",
           meaning: "Nhà nghỉ",
           example: "Roadside motel.",
           illustration: "🏩"
@@ -924,6 +988,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Hostel",
           phonetic: "/ˈhɒstəl/",
+          pos: "noun",
           meaning: "Nhà trọ",
           example: "Youth hostel.",
           illustration: "🛏️"
@@ -937,6 +1002,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Inn",
           phonetic: "/ɪn/",
+          pos: "noun",
           meaning: "Quán trọ",
           example: "Country inn.",
           illustration: "🏨"
@@ -950,6 +1016,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Resort",
           phonetic: "/rɪˈzɔːrt/",
+          pos: "noun",
           meaning: "Khu nghỉ dưỡng",
           example: "Beach resort.",
           illustration: "🏖️"
@@ -963,6 +1030,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Spa",
           phonetic: "/spɑː/",
+          pos: "noun",
           meaning: "Spa",
           example: "Relax at the spa.",
           illustration: "💆"
@@ -976,6 +1044,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Salon",
           phonetic: "/səˈlɒn/",
+          pos: "noun",
           meaning: "Tiệm làm tóc",
           example: "Hair salon.",
           illustration: "💇"
@@ -989,6 +1058,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Barber",
           phonetic: "/ˈbɑːrbər/",
+          pos: "noun",
           meaning: "Tiệm hớt tóc",
           example: "Barber shop.",
           illustration: "💈"
@@ -1002,6 +1072,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Train station",
           phonetic: "/treɪn ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Ga tàu hỏa",
           example: "Busy train station.",
           illustration: "🚉"
@@ -1015,6 +1086,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Bus station",
           phonetic: "/bʌs ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Bến xe buýt",
           example: "Central bus station.",
           illustration: "🚌"
@@ -1028,6 +1100,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Subway station",
           phonetic: "/ˈsʌbweɪ ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Ga tàu điện ngầm",
           example: "Subway station.",
           illustration: "🚇"
@@ -1041,6 +1114,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Port",
           phonetic: "/pɔːrt/",
+          pos: "noun",
           meaning: "Cảng",
           example: "Ocean port.",
           illustration: "⚓"
@@ -1054,6 +1128,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Pier",
           phonetic: "/pɪr/",
+          pos: "noun",
           meaning: "Cầu cảng",
           example: "Fishing pier.",
           illustration: "🌊"
@@ -1067,6 +1142,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Parking lot",
           phonetic: "/ˈpɑːrkɪŋ lɒt/",
+          pos: "noun",
           meaning: "Bãi đỗ xe",
           example: "Huge parking lot.",
           illustration: "🅿️"
@@ -1080,6 +1156,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Garage",
           phonetic: "/ɡəˈrɑːʒ/",
+          pos: "noun",
           meaning: "Gara",
           example: "Car garage.",
           illustration: "🚗"
@@ -1093,6 +1170,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Factory",
           phonetic: "/ˈfæktəri/",
+          pos: "noun",
           meaning: "Nhà máy",
           example: "Car factory.",
           illustration: "🏭"
@@ -1106,6 +1184,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Office",
           phonetic: "/ˈɒfɪs/",
+          pos: "noun",
           meaning: "Văn phòng",
           example: "New office.",
           illustration: "🏢"
@@ -1119,6 +1198,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Office building",
           phonetic: "/ˈɒfɪs ˈbɪldɪŋ/",
+          pos: "noun",
           meaning: "Tòa nhà văn phòng",
           example: "Tall office building.",
           illustration: "🏢"
@@ -1132,6 +1212,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Skyscraper",
           phonetic: "/ˈskaɪskreɪpər/",
+          pos: "noun",
           meaning: "Tòa nhà chọc trời",
           example: "New York skyscraper.",
           illustration: "🏙️"
@@ -1145,6 +1226,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Apartment",
           phonetic: "/əˈpɑːrtmənt/",
+          pos: "noun",
           meaning: "Căn hộ / chung cư",
           example: "Apartment complex.",
           illustration: "🏢"
@@ -1158,6 +1240,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Pagoda",
           phonetic: "/pəˈɡoʊdə/",
+          pos: "noun",
           meaning: "Chùa tháp",
           example: "Ancient pagoda.",
           illustration: "🛕"
@@ -1171,6 +1254,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Mosque",
           phonetic: "/mɒsk/",
+          pos: "noun",
           meaning: "Thánh đường Hồi giáo",
           example: "Grand mosque.",
           illustration: "🕌"
@@ -1184,6 +1268,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Shrine",
           phonetic: "/ʃraɪn/",
+          pos: "noun",
           meaning: "Đền thờ",
           example: "Japanese shrine.",
           illustration: "⛩️"
@@ -1197,6 +1282,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Synagogue",
           phonetic: "/ˈsɪnəɡɒɡ/",
+          pos: "noun",
           meaning: "Nhà nguyện Do Thái",
           example: "Old synagogue.",
           illustration: "🕍"
@@ -1210,6 +1296,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Cathedral",
           phonetic: "/kəˈθiːdrəl/",
+          pos: "noun",
           meaning: "Nhà thờ lớn",
           example: "Notre Dame cathedral.",
           illustration: "⛪"
@@ -1223,6 +1310,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Monastery",
           phonetic: "/ˈmɒnəstəri/",
+          pos: "noun",
           meaning: "Tu viện",
           example: "Mountain monastery.",
           illustration: "⛪"
@@ -1236,6 +1324,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Cemetery",
           phonetic: "/ˈsɛmɪtri/",
+          pos: "noun",
           meaning: "Nghĩa trang",
           example: "Old cemetery.",
           illustration: "⚰️"
@@ -1249,6 +1338,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Graveyard",
           phonetic: "/ˈɡreɪvjɑːrd/",
+          pos: "noun",
           meaning: "Nghĩa địa",
           example: "Church graveyard.",
           illustration: "⚰️"
@@ -1262,6 +1352,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Monument",
           phonetic: "/ˈmɒnjəmənt/",
+          pos: "noun",
           meaning: "Đài tưởng niệm",
           example: "War monument.",
           illustration: "🗿"
@@ -1275,6 +1366,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Statue",
           phonetic: "/ˈstætʃuː/",
+          pos: "noun",
           meaning: "Tượng",
           example: "Statue of Liberty.",
           illustration: "🗽"
@@ -1288,6 +1380,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Fountain",
           phonetic: "/ˈfaʊntən/",
+          pos: "noun",
           meaning: "Đài phun nước",
           example: "City fountain.",
           illustration: "⛲"
@@ -1301,6 +1394,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Plaza",
           phonetic: "/ˈplɑːzə/",
+          pos: "noun",
           meaning: "Quảng trường",
           example: "Main plaza.",
           illustration: "🏟️"
@@ -1314,6 +1408,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Square",
           phonetic: "/skwɛr/",
+          pos: "noun",
           meaning: "Quảng trường",
           example: "Times Square.",
           illustration: "🔲"
@@ -1327,6 +1422,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Bridge",
           phonetic: "/brɪdʒ/",
+          pos: "noun",
           meaning: "Cầu",
           example: "Golden Gate Bridge.",
           illustration: "🌉"
@@ -1340,6 +1436,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Castle",
           phonetic: "/ˈkæsəl/",
+          pos: "noun",
           meaning: "Lâu đài",
           example: "Medieval castle.",
           illustration: "🏰"
@@ -1353,6 +1450,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Palace",
           phonetic: "/ˈpæləs/",
+          pos: "noun",
           meaning: "Cung điện",
           example: "Royal palace.",
           illustration: "🏰"
@@ -1366,6 +1464,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Fort",
           phonetic: "/fɔːrt/",
+          pos: "noun",
           meaning: "Pháo đài",
           example: "Old fort.",
           illustration: "🏰"
@@ -1379,6 +1478,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Tower",
           phonetic: "/ˈtaʊər/",
+          pos: "noun",
           meaning: "Tháp",
           example: "Eiffel Tower.",
           illustration: "🗼"
@@ -1392,6 +1492,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Farm",
           phonetic: "/fɑːrm/",
+          pos: "noun",
           meaning: "Nông trại",
           example: "Family farm.",
           illustration: "🚜"
@@ -1405,6 +1506,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Ranch",
           phonetic: "/rɑːntʃ/",
+          pos: "noun",
           meaning: "Trang trại lớn",
           example: "Cattle ranch.",
           illustration: "🐄"
@@ -1418,6 +1520,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Village",
           phonetic: "/ˈvɪlɪdʒ/",
+          pos: "noun",
           meaning: "Làng",
           example: "Small village.",
           illustration: "🏘️"
@@ -1431,6 +1534,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Town",
           phonetic: "/taʊn/",
+          pos: "noun",
           meaning: "Thị trấn",
           example: "Quiet town.",
           illustration: "🏘️"
@@ -1444,6 +1548,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "City",
           phonetic: "/ˈsɪti/",
+          pos: "noun",
           meaning: "Thành phố",
           example: "Big city.",
           illustration: "🏙️"
@@ -1457,6 +1562,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Capital",
           phonetic: "/ˈkæpɪtəl/",
+          pos: "noun",
           meaning: "Thủ đô",
           example: "Capital city.",
           illustration: "🏙️"
@@ -1470,6 +1576,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Suburb",
           phonetic: "/ˈsʌbɜːrb/",
+          pos: "noun",
           meaning: "Ngoại ô",
           example: "Peaceful suburb.",
           illustration: "🏘️"
@@ -1483,6 +1590,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Downtown",
           phonetic: "/ˈdaʊntaʊn/",
+          pos: "noun",
           meaning: "Trung tâm",
           example: "Downtown area.",
           illustration: "🏙️"
@@ -1496,6 +1604,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "District",
           phonetic: "/ˈdɪstrɪkt/",
+          pos: "noun",
           meaning: "Quận",
           example: "Business district.",
           illustration: "🗺️"
@@ -1509,6 +1618,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Neighborhood",
           phonetic: "/ˈneɪbərhʊd/",
+          pos: "noun",
           meaning: "Khu phố",
           example: "Safe neighborhood.",
           illustration: "🏘️"
@@ -1522,6 +1632,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Community",
           phonetic: "/kəˈmjuːnəti/",
+          pos: "noun",
           meaning: "Cộng đồng",
           example: "Local community.",
           illustration: "👥"
@@ -1535,6 +1646,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Pet shop",
           phonetic: "/pɛt ʃɒp/",
+          pos: "noun",
           meaning: "Tiệm thú cưng",
           example: "Buy at pet shop.",
           illustration: "🐶"
@@ -1548,6 +1660,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Florist",
           phonetic: "/ˈflɒrɪst/",
+          pos: "noun",
           meaning: "Tiệm hoa",
           example: "Local florist.",
           illustration: "💐"
@@ -1561,6 +1674,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Jewelry store",
           phonetic: "/ˈdʒuːəlri stɔːr/",
+          pos: "noun",
           meaning: "Tiệm trang sức",
           example: "Gold jewelry store.",
           illustration: "💍"
@@ -1574,6 +1688,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Toy store",
           phonetic: "/tɔɪ stɔːr/",
+          pos: "noun",
           meaning: "Tiệm đồ chơi",
           example: "Kids love toy store.",
           illustration: "🧸"
@@ -1587,6 +1702,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Electronics store",
           phonetic: "/ɪˌlɛkˈtrɒnɪks stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng điện tử",
           example: "Buy phones at electronics store.",
           illustration: "📱"
@@ -1600,6 +1716,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Car wash",
           phonetic: "/kɑːr wɒʃ/",
+          pos: "noun",
           meaning: "Tiệm rửa xe",
           example: "Quick car wash.",
           illustration: "🚗"
@@ -1613,6 +1730,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Dry cleaner",
           phonetic: "/draɪ ˈkliːnər/",
+          pos: "noun",
           meaning: "Tiệm giặt khô",
           example: "Suit at dry cleaner.",
           illustration: "🧥"
@@ -1626,6 +1744,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Stationery",
           phonetic: "/ˈsteɪʃənəri/",
+          pos: "noun",
           meaning: "Cửa hàng văn phòng phẩm",
           example: "Stationery shop.",
           illustration: "📝"
@@ -1639,6 +1758,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Furniture store",
           phonetic: "/ˈfɜːrnɪtʃər stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng nội thất",
           example: "IKEA furniture store.",
           illustration: "🛋️"
@@ -1652,6 +1772,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Hardware store",
           phonetic: "/ˈhɑːrdwɛr stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng dụng cụ",
           example: "Tools at hardware store.",
           illustration: "🔨"
@@ -1665,6 +1786,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Optician",
           phonetic: "/ɒpˈtɪʃən/",
+          pos: "noun",
           meaning: "Cửa hàng kính",
           example: "Optician shop.",
           illustration: "👓"
@@ -1678,6 +1800,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Music store",
           phonetic: "/ˈmjuːzɪk stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng nhạc cụ",
           example: "Music instrument store.",
           illustration: "🎸"
@@ -1691,6 +1814,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Sports store",
           phonetic: "/spɔːrts stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng đồ thể thao",
           example: "Buy shoes at sports store.",
           illustration: "👟"
@@ -1704,6 +1828,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Clothing store",
           phonetic: "/ˈkloʊðɪŋ stɔːr/",
+          pos: "noun",
           meaning: "Cửa hàng quần áo",
           example: "New clothing store.",
           illustration: "👕"
@@ -1717,6 +1842,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Shoe store",
           phonetic: "/ʃuː stɔːr/",
+          pos: "noun",
           meaning: "Tiệm giày",
           example: "Shoe store sale.",
           illustration: "👠"
@@ -1730,6 +1856,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Gift shop",
           phonetic: "/ɡɪft ʃɒp/",
+          pos: "noun",
           meaning: "Tiệm quà",
           example: "Airport gift shop.",
           illustration: "🎁"
@@ -1743,6 +1870,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Souvenir shop",
           phonetic: "/ˌsuːvəˈnɪr ʃɒp/",
+          pos: "noun",
           meaning: "Tiệm lưu niệm",
           example: "Tourist souvenir shop.",
           illustration: "🛍️"
@@ -1756,6 +1884,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Antique shop",
           phonetic: "/ænˈtiːk ʃɒp/",
+          pos: "noun",
           meaning: "Tiệm đồ cổ",
           example: "Old antique shop.",
           illustration: "🏺"
@@ -1769,6 +1898,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Art studio",
           phonetic: "/ɑːrt ˈstjuːdioʊ/",
+          pos: "noun",
           meaning: "Xưởng nghệ thuật",
           example: "Private art studio.",
           illustration: "🎨"
@@ -1782,6 +1912,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Dance studio",
           phonetic: "/dæns ˈstjuːdioʊ/",
+          pos: "noun",
           meaning: "Phòng tập múa",
           example: "Ballet dance studio.",
           illustration: "💃"
@@ -1795,6 +1926,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Photo studio",
           phonetic: "/ˈfoʊtoʊ ˈstjuːdioʊ/",
+          pos: "noun",
           meaning: "Tiệm ảnh",
           example: "Wedding photo studio.",
           illustration: "📸"
@@ -1808,6 +1940,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Warehouse",
           phonetic: "/ˈwɛrhaʊs/",
+          pos: "noun",
           meaning: "Nhà kho",
           example: "Amazon warehouse.",
           illustration: "📦"
@@ -1821,6 +1954,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Construction site",
           phonetic: "/kənˈstrʌkʃən saɪt/",
+          pos: "noun",
           meaning: "Công trường",
           example: "Dangerous construction site.",
           illustration: "🏗️"
@@ -1834,6 +1968,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Nursery",
           phonetic: "/ˈnɜːrsəri/",
+          pos: "noun",
           meaning: "Nhà trẻ / vườn ươm",
           example: "Plant nursery.",
           illustration: "👶"
@@ -1847,6 +1982,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Kindergarten",
           phonetic: "/ˈkɪndərɡɑːrtən/",
+          pos: "noun",
           meaning: "Mẫu giáo",
           example: "Local kindergarten.",
           illustration: "🎒"
@@ -1860,6 +1996,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Elementary school",
           phonetic: "/ˌɛlɪˈmɛntəri skuːl/",
+          pos: "noun",
           meaning: "Trường tiểu học",
           example: "Elementary school.",
           illustration: "🏫"
@@ -1873,6 +2010,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Middle school",
           phonetic: "/ˈmɪdl skuːl/",
+          pos: "noun",
           meaning: "Trường trung học cơ sở",
           example: "Middle school.",
           illustration: "🏫"
@@ -1886,6 +2024,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "High school",
           phonetic: "/haɪ skuːl/",
+          pos: "noun",
           meaning: "Trường THPT",
           example: "Public high school.",
           illustration: "🏫"
@@ -1899,6 +2038,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Research center",
           phonetic: "/rɪˈsɜːrtʃ ˈsɛntər/",
+          pos: "noun",
           meaning: "Trung tâm nghiên cứu",
           example: "Research center.",
           illustration: "🔬"
@@ -1912,6 +2052,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Observatory",
           phonetic: "/əbˈzɜːrvətəri/",
+          pos: "noun",
           meaning: "Đài thiên văn",
           example: "Stars at the observatory.",
           illustration: "🔭"
@@ -1925,6 +2066,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Planetarium",
           phonetic: "/ˌplænəˈtɛəriəm/",
+          pos: "noun",
           meaning: "Cung thiên văn",
           example: "Visit the planetarium.",
           illustration: "🌌"
@@ -1938,6 +2080,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Lighthouse",
           phonetic: "/ˈlaɪthaʊs/",
+          pos: "noun",
           meaning: "Hải đăng",
           example: "Old lighthouse.",
           illustration: "🗼"
@@ -1951,6 +2094,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Ruins",
           phonetic: "/ˈruːɪnz/",
+          pos: "noun",
           meaning: "Di tích",
           example: "Ancient ruins.",
           illustration: "🏛️"
@@ -1964,6 +2108,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Historic site",
           phonetic: "/hɪˈstɒrɪk saɪt/",
+          pos: "noun",
           meaning: "Di tích lịch sử",
           example: "Historic site tour.",
           illustration: "🏛️"
@@ -1977,6 +2122,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Tomb",
           phonetic: "/tuːm/",
+          pos: "noun",
           meaning: "Lăng mộ",
           example: "Royal tomb.",
           illustration: "⚰️"
@@ -1990,6 +2136,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Mausoleum",
           phonetic: "/ˌmɔːsəˈliːəm/",
+          pos: "noun",
           meaning: "Lăng",
           example: "Ho Chi Minh Mausoleum.",
           illustration: "🏛️"
@@ -2003,6 +2150,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "War memorial",
           phonetic: "/wɔːr məˈmɔːriəl/",
+          pos: "noun",
           meaning: "Đài tưởng niệm chiến tranh",
           example: "War memorial park.",
           illustration: "🎖️"
@@ -2016,6 +2164,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Landmark",
           phonetic: "/ˈlændmɑːrk/",
+          pos: "noun",
           meaning: "Địa danh",
           example: "Famous landmark.",
           illustration: "🗽"
@@ -2029,6 +2178,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Courtyard",
           phonetic: "/ˈkɔːrtjɑːrd/",
+          pos: "noun",
           meaning: "Sân trong",
           example: "Inner courtyard.",
           illustration: "🏛️"
@@ -2042,6 +2192,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Lobby",
           phonetic: "/ˈlɒbi/",
+          pos: "noun",
           meaning: "Sảnh",
           example: "Hotel lobby.",
           illustration: "🏨"
@@ -2055,6 +2206,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Reception",
           phonetic: "/rɪˈsɛpʃən/",
+          pos: "noun",
           meaning: "Quầy lễ tân",
           example: "Hotel reception.",
           illustration: "🛎️"
@@ -2068,6 +2220,7 @@ export const PUBLIC_PLACES_TOPIC = {
         {
           word: "Hall",
           phonetic: "/hɔːl/",
+          pos: "noun",
           meaning: "Sảnh lớn",
           example: "Concert hall.",
           illustration: "🏛️"

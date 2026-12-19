@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_CSR_LESSON = {
   icon: "🌱",
   examTag: "toeic",
   vocabulary: [
-    { word: "Sustainability", phonetic: "/səˌsteɪnəˈbɪlɪti/", meaning: "Tính bền vững", example: "Sustainability is our top goal.", illustration: "♻️" },
-    { word: "Eco-friendly", phonetic: "/ˌiːkəʊ ˈfrendli/", meaning: "Thân thiện môi trường", example: "We use eco-friendly packaging.", illustration: "🌿" },
-    { word: "Carbon footprint", phonetic: "/ˈkɑːbən ˈfʊtprɪnt/", meaning: "Dấu chân carbon", example: "We aim to reduce our carbon footprint.", illustration: "👣" },
-    { word: "Donation", phonetic: "/dəʊˈneɪʃən/", meaning: "Khoản đóng góp", example: "The company made a generous donation.", illustration: "🎁" },
-    { word: "Volunteer", phonetic: "/ˌvɒlənˈtɪər/", meaning: "Tình nguyện viên", example: "Employees can volunteer four hours monthly.", illustration: "🙌" },
-    { word: "Charity", phonetic: "/ˈtʃærɪti/", meaning: "Tổ chức từ thiện", example: "Proceeds go to a local charity.", illustration: "❤️" },
-    { word: "Ethics", phonetic: "/ˈeθɪks/", meaning: "Đạo đức kinh doanh", example: "We follow strict business ethics.", illustration: "⚖️" },
-    { word: "Diversity", phonetic: "/daɪˈvɜːsɪti/", meaning: "Đa dạng", example: "Diversity strengthens teams.", illustration: "🌍" },
-    { word: "Inclusion", phonetic: "/ɪnˈkluːʒən/", meaning: "Sự hòa nhập", example: "Promote inclusion in the workplace.", illustration: "🤝" },
-    { word: "Initiative", phonetic: "/ɪˈnɪʃətɪv/", meaning: "Sáng kiến", example: "We launched a green initiative.", illustration: "💡" }
+    { word: "Sustainability", phonetic: "/səˌsteɪnəˈbɪlɪti/", pos: "noun", meaning: "Tính bền vững", example: "Sustainability is our top goal.", illustration: "♻️" },
+    { word: "Eco-friendly", phonetic: "/ˌiːkəʊ ˈfrendli/", pos: "adjective", meaning: "Thân thiện môi trường", example: "We use eco-friendly packaging.", illustration: "🌿" },
+    { word: "Carbon footprint", phonetic: "/ˈkɑːbən ˈfʊtprɪnt/", pos: "noun", meaning: "Dấu chân carbon", example: "We aim to reduce our carbon footprint.", illustration: "👣" },
+    { word: "Donation", phonetic: "/dəʊˈneɪʃən/", pos: "noun", meaning: "Khoản đóng góp", example: "The company made a generous donation.", illustration: "🎁" },
+    { word: "Volunteer", phonetic: "/ˌvɒlənˈtɪər/", pos: "noun", meaning: "Tình nguyện viên", example: "Employees can volunteer four hours monthly.", illustration: "🙌" },
+    { word: "Charity", phonetic: "/ˈtʃærɪti/", pos: "noun", meaning: "Tổ chức từ thiện", example: "Proceeds go to a local charity.", illustration: "❤️" },
+    { word: "Ethics", phonetic: "/ˈeθɪks/", pos: "noun", meaning: "Đạo đức kinh doanh", example: "We follow strict business ethics.", illustration: "⚖️" },
+    { word: "Diversity", phonetic: "/daɪˈvɜːsɪti/", pos: "noun", meaning: "Đa dạng", example: "Diversity strengthens teams.", illustration: "🌍" },
+    { word: "Inclusion", phonetic: "/ɪnˈkluːʒən/", pos: "noun", meaning: "Sự hòa nhập", example: "Promote inclusion in the workplace.", illustration: "🤝" },
+    { word: "Initiative", phonetic: "/ɪˈnɪʃətɪv/", pos: "noun", meaning: "Sáng kiến", example: "We launched a green initiative.", illustration: "💡" }
   ],
   grammar: [
     {

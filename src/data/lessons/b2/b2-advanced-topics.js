@@ -12,6 +12,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Globalization",
       phonetic: "/ˌɡloʊbəlaɪˈzeɪʃən/",
+      pos: "noun",
       meaning: "Toàn cầu hoá",
       example: "Globalization affects every country.",
       illustration: "🌐"
@@ -19,6 +20,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Sustainability",
       phonetic: "/səˌsteɪnəˈbɪlɪti/",
+      pos: "noun",
       meaning: "Sự bền vững",
       example: "Sustainability is key to the future.",
       illustration: "♻️"
@@ -26,6 +28,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Inequality",
       phonetic: "/ˌɪnɪˈkwɒlɪti/",
+      pos: "noun",
       meaning: "Bất bình đẳng",
       example: "Income inequality is a global issue.",
       illustration: "⚖️"
@@ -33,6 +36,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Autonomy",
       phonetic: "/ɔːˈtɒnəmi/",
+      pos: "noun",
       meaning: "Tự chủ / Quyền tự trị",
       example: "Students need more autonomy in learning.",
       illustration: "🗽"
@@ -40,6 +44,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Prejudice",
       phonetic: "/ˈprɛdʒʊdɪs/",
+      pos: "noun",
       meaning: "Định kiến",
       example: "We must fight against prejudice.",
       illustration: "🚫"
@@ -47,6 +52,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Discrimination",
       phonetic: "/dɪˌskrɪmɪˈneɪʃən/",
+      pos: "noun",
       meaning: "Phân biệt đối xử",
       example: "Discrimination based on gender is illegal.",
       illustration: "⛔"
@@ -54,6 +60,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Perspective",
       phonetic: "/pərˈspɛktɪv/",
+      pos: "noun",
       meaning: "Góc nhìn / Quan điểm",
       example: "Let's look at this from a different perspective.",
       illustration: "👁️"
@@ -61,6 +68,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Innovation",
       phonetic: "/ˌɪnəˈveɪʃən/",
+      pos: "noun",
       meaning: "Đổi mới / Sáng tạo",
       example: "Innovation drives economic growth.",
       illustration: "💡"
@@ -68,6 +76,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Controversy",
       phonetic: "/ˈkɒntrəvɜːrsi/",
+      pos: "noun",
       meaning: "Tranh cãi",
       example: "The decision caused a lot of controversy.",
       illustration: "🔥"
@@ -75,6 +84,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Awareness",
       phonetic: "/əˈwɛrnəs/",
+      pos: "noun",
       meaning: "Nhận thức",
       example: "We need to raise awareness about climate change.",
       illustration: "👁️‍🗨️"
@@ -82,6 +92,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Compromise",
       phonetic: "/ˈkɒmprəmaɪz/",
+      pos: "verb",
       meaning: "Thoả hiệp",
       example: "Both sides need to compromise.",
       illustration: "🤝"
@@ -89,6 +100,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Bureaucracy",
       phonetic: "/bjʊˈrɒkrəsi/",
+      pos: "noun",
       meaning: "Bộ máy hành chính",
       example: "Bureaucracy can slow down progress.",
       illustration: "🏛️"
@@ -96,6 +108,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Accountability",
       phonetic: "/əˌkaʊntəˈbɪlɪti/",
+      pos: "noun",
       meaning: "Trách nhiệm giải trình",
       example: "Leaders must show accountability.",
       illustration: "📊"
@@ -103,6 +116,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Ethical",
       phonetic: "/ˈɛθɪkəl/",
+      pos: "adjective",
       meaning: "Có đạo đức",
       example: "Is it ethical to test on animals?",
       illustration: "⚖️"
@@ -110,6 +124,7 @@ export const B2_ADVANCED_TOPICS_LESSON = {
     {
       word: "Demographic",
       phonetic: "/ˌdɛməˈɡræfɪk/",
+      pos: "noun",
       meaning: "Nhân khẩu học",
       example: "The demographic profile of the country is changing.",
       illustration: "📊"

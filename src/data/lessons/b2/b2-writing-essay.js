@@ -12,6 +12,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Thesis statement",
       phonetic: "/ˈθiːsɪs ˈsteɪtmənt/",
+      pos: "noun",
       meaning: "Câu chủ đề / Luận điểm chính",
       example: "Your essay needs a clear thesis statement.",
       illustration: "📌"
@@ -19,6 +20,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Body paragraph",
       phonetic: "/ˈbɒdi ˈpærəɡrɑːf/",
+      pos: "noun",
       meaning: "Đoạn thân bài",
       example: "Each body paragraph should have one main idea.",
       illustration: "📄"
@@ -26,6 +28,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Counter-argument",
       phonetic: "/ˈkaʊntər ˈɑːrɡjʊmənt/",
+      pos: "noun",
       meaning: "Luận điểm phản bác",
       example: "Address the counter-argument in your essay.",
       illustration: "⚔️"
@@ -33,6 +36,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "In conclusion",
       phonetic: "/ɪn kənˈkluːʒən/",
+      pos: "phrase",
       meaning: "Tóm lại",
       example: "In conclusion, education is vital for progress.",
       illustration: "🏁"
@@ -40,6 +44,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "On the other hand",
       phonetic: "/ɒn ðə ˈʌðər hænd/",
+      pos: "phrase",
       meaning: "Mặt khác",
       example: "On the other hand, there are some disadvantages.",
       illustration: "🔄"
@@ -47,6 +52,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "To a certain extent",
       phonetic: "/tuː ə ˈsɜːrtən ɪkˈstɛnt/",
+      pos: "phrase",
       meaning: "Ở một mức độ nào đó",
       example: "To a certain extent, I agree with this view.",
       illustration: "📏"
@@ -54,6 +60,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Drawback",
       phonetic: "/ˈdrɔːbæk/",
+      pos: "noun",
       meaning: "Hạn chế",
       example: "One major drawback is the cost.",
       illustration: "📉"
@@ -61,6 +68,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Beneficial",
       phonetic: "/ˌbɛnɪˈfɪʃəl/",
+      pos: "adjective",
       meaning: "Có lợi",
       example: "Exercise is beneficial to health.",
       illustration: "💚"
@@ -68,6 +76,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Detrimental",
       phonetic: "/ˌdɛtrɪˈmɛntəl/",
+      pos: "adjective",
       meaning: "Có hại",
       example: "Smoking is detrimental to your health.",
       illustration: "⚠️"
@@ -75,6 +84,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Tackle",
       phonetic: "/ˈtækəl/",
+      pos: "verb",
       meaning: "Giải quyết",
       example: "We need to tackle this issue urgently.",
       illustration: "💪"
@@ -82,6 +92,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Advocate",
       phonetic: "/ˈædvəkeɪt/",
+      pos: "verb",
       meaning: "Ủng hộ / Người ủng hộ",
       example: "She advocates for better education.",
       illustration: "📣"
@@ -89,6 +100,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Likewise",
       phonetic: "/ˈlaɪkwaɪz/",
+      pos: "adverb",
       meaning: "Tương tự",
       example: "He works hard; likewise, his sister is dedicated.",
       illustration: "🔗"
@@ -96,6 +108,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "In contrast",
       phonetic: "/ɪn ˈkɒntræst/",
+      pos: "phrase",
       meaning: "Ngược lại",
       example: "In contrast, the second option is cheaper.",
       illustration: "↔️"
@@ -103,6 +116,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Overwhelming",
       phonetic: "/ˌoʊvərˈwɛlmɪŋ/",
+      pos: "adjective",
       meaning: "Áp đảo",
       example: "The evidence is overwhelming.",
       illustration: "🌊"
@@ -110,6 +124,7 @@ export const B2_WRITING_ESSAY_LESSON = {
     {
       word: "Ultimately",
       phonetic: "/ˈʌltɪmətli/",
+      pos: "adverb",
       meaning: "Cuối cùng / Rốt cuộc",
       example: "Ultimately, it comes down to personal choice.",
       illustration: "🎯"

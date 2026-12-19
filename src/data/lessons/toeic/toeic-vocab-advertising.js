@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_ADVERTISING_LESSON = {
   icon: "📣",
   examTag: "toeic",
   vocabulary: [
-    { word: "Campaign", phonetic: "/kæmˈpeɪn/", meaning: "Chiến dịch", example: "We launched a new ad campaign.", illustration: "🎯" },
-    { word: "Slogan", phonetic: "/ˈsləʊɡən/", meaning: "Khẩu hiệu", example: "Their slogan is catchy.", illustration: "💬" },
-    { word: "Target audience", phonetic: "/ˈtɑːɡɪt ˈɔːdiəns/", meaning: "Đối tượng mục tiêu", example: "Define the target audience first.", illustration: "🎯" },
-    { word: "Brand", phonetic: "/brænd/", meaning: "Thương hiệu", example: "We're building a strong brand.", illustration: "🏷️" },
-    { word: "Endorsement", phonetic: "/ɪnˈdɔːsmənt/", meaning: "Sự ủng hộ/quảng bá", example: "The celebrity endorsement boosted sales.", illustration: "⭐" },
-    { word: "Press release", phonetic: "/pres rɪˈliːs/", meaning: "Thông cáo báo chí", example: "We issued a press release this morning.", illustration: "📰" },
-    { word: "Billboard", phonetic: "/ˈbɪlbɔːd/", meaning: "Bảng quảng cáo lớn", example: "A new billboard went up downtown.", illustration: "🪧" },
-    { word: "Banner ad", phonetic: "/ˈbænər æd/", meaning: "Quảng cáo banner", example: "Banner ads are clicked rarely.", illustration: "📢" },
-    { word: "Reach", phonetic: "/riːtʃ/", meaning: "Phạm vi tiếp cận", example: "Social media has a huge reach.", illustration: "🌍" },
-    { word: "Engagement", phonetic: "/ɪnˈɡeɪdʒmənt/", meaning: "Tương tác", example: "We track engagement on each post.", illustration: "❤️" }
+    { word: "Campaign", phonetic: "/kæmˈpeɪn/", pos: "noun", meaning: "Chiến dịch", example: "We launched a new ad campaign.", illustration: "🎯" },
+    { word: "Slogan", phonetic: "/ˈsləʊɡən/", pos: "noun", meaning: "Khẩu hiệu", example: "Their slogan is catchy.", illustration: "💬" },
+    { word: "Target audience", phonetic: "/ˈtɑːɡɪt ˈɔːdiəns/", pos: "noun", meaning: "Đối tượng mục tiêu", example: "Define the target audience first.", illustration: "🎯" },
+    { word: "Brand", phonetic: "/brænd/", pos: "noun", meaning: "Thương hiệu", example: "We're building a strong brand.", illustration: "🏷️" },
+    { word: "Endorsement", phonetic: "/ɪnˈdɔːsmənt/", pos: "noun", meaning: "Sự ủng hộ/quảng bá", example: "The celebrity endorsement boosted sales.", illustration: "⭐" },
+    { word: "Press release", phonetic: "/pres rɪˈliːs/", pos: "noun", meaning: "Thông cáo báo chí", example: "We issued a press release this morning.", illustration: "📰" },
+    { word: "Billboard", phonetic: "/ˈbɪlbɔːd/", pos: "noun", meaning: "Bảng quảng cáo lớn", example: "A new billboard went up downtown.", illustration: "🪧" },
+    { word: "Banner ad", phonetic: "/ˈbænər æd/", pos: "noun", meaning: "Quảng cáo banner", example: "Banner ads are clicked rarely.", illustration: "📢" },
+    { word: "Reach", phonetic: "/riːtʃ/", pos: "noun", meaning: "Phạm vi tiếp cận", example: "Social media has a huge reach.", illustration: "🌍" },
+    { word: "Engagement", phonetic: "/ɪnˈɡeɪdʒmənt/", pos: "noun", meaning: "Tương tác", example: "We track engagement on each post.", illustration: "❤️" }
   ],
   grammar: [
     {

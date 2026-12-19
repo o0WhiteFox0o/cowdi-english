@@ -10,12 +10,20 @@ import { usePet } from '../hooks/usePet';
 import { useToast } from '../components/layout/Toast';
 import { useSound } from '../hooks/useSound';
 import Icon from '../components/Icon';
-import Emoji from '../components/Emoji';
 import { SpeechRecognitionAPI, scorePronunciation, getScoreLabel } from '../utils/speech';
 import { speakQuiet, stopSpeaking } from '../audio/speak';
-import { resolveImage, resolveTitle } from '../utils/imageOverrides';
+import { resolveImage, resolveTitle, resolveWordCardArt, wordMediaKey } from '../utils/imageOverrides';
 import { getGroup, getGroupOfPath } from '../data/config/groups';
 import Flashcard from '../components/learn/Flashcard';
+import {
+  recordSeen,
+  todayDateStr,
+  normalizeWordKey,
+  isWordRemembered,
+  isWordMayForget,
+  SEEN_REMEMBER_THRESHOLD,
+  CORRECT_REMEMBER_THRESHOLD,
+} from '../../shared/notebook-core.js';
 import {
   orderCards,
   wordStatus as getWordMemoryStatus,
@@ -508,9 +516,115 @@ const SUBTOPIC_DISPLAY_NAMES = {
   'countries-more': { en: 'More', vi: 'Mở rộng' },
 };
 
+function VocabWordArtThumb({ word, directImage = null, eager = false, size = 80 }) {
+  const [failed, setFailed] = useState(false);
+  const wordText = String(word || '').trim();
+  const customOverride = directImage || resolveImage(wordMediaKey(wordText), null);
+  const cardArt = customOverride ? null : resolveWordCardArt(wordText);
+  const imgSrc = customOverride || cardArt?.sm || cardArt?.src || null;
+
+  useEffect(() => {
+    setFailed(false);
+  }, [wordText, imgSrc]);
+
+  return (
+    <div
+      style={{
+        width: size,
+        height: size,
+        borderRadius: 16,
+        background: '#FFFDF7',
+        border: '1.5px solid #EAE2D3',
+        boxShadow: '0 2px 6px rgba(58, 48, 64, 0.05)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+        flexShrink: 0,
+        padding: 4,
+      }}
+    >
+      {imgSrc && !failed ? (
+        <img
+          src={imgSrc}
+          srcSet={cardArt?.srcSet || undefined}
+          sizes={cardArt?.srcSet ? `${size}px` : undefined}
+          alt={wordText}
+          width={size - 8}
+          height={size - 8}
+          loading={eager ? undefined : 'lazy'}
+          decoding="async"
+          onError={() => setFailed(true)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            borderRadius: 12,
+          }}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          style={{
+            fontSize: '1.6rem',
+            fontWeight: 800,
+            color: '#6B5D4D',
+            lineHeight: 1,
+          }}
+        >
+          {wordText.charAt(0).toUpperCase() || '?'}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function getFormulaMemoryBadge(wordObj, notebookEntries, wordProgressMap, groupRules, legacyStatus) {
+  const nbEntry = notebookEntries?.[normalizeWordKey(wordObj.word)];
+  const wp = wordProgressMap?.[getWordId(wordObj)];
+  const memStatus = getWordMemoryStatus(wp, groupRules);
+
+  if (isWordMayForget(nbEntry) || memStatus === 'review') {
+    return {
+      state: 'review',
+      label: 'Cần ôn lại',
+      bg: '#FEF3C7',
+      color: '#B45309',
+      border: '#FCD34D',
+      cardBorder: '#F59E0B',
+    };
+  }
+  if (isWordRemembered(nbEntry) || memStatus === 'known' || legacyStatus === 'learned') {
+    return {
+      state: 'remembered',
+      label: 'Đã nhớ',
+      bg: '#DCFCE7',
+      color: '#15803D',
+      border: '#86EFAC',
+      cardBorder: '#22C55E',
+    };
+  }
+  if (nbEntry || memStatus === 'learning' || legacyStatus === 'learning') {
+    const seen = Math.min(
+      Number(nbEntry?.seenCount) || Number(wp?.encounterTotal) || 1,
+      SEEN_REMEMBER_THRESHOLD,
+    );
+    const correct = Number(nbEntry?.correctCount) || Number(wp?.correctTotal) || 0;
+    return {
+      state: 'learning',
+      label: `Đã gặp ${seen}/${SEEN_REMEMBER_THRESHOLD}${correct > 0 ? ` · Đúng ${correct}/${CORRECT_REMEMBER_THRESHOLD}` : ''}`,
+      bg: '#F1F5F9',
+      color: '#475569',
+      border: '#CBD5E1',
+      cardBorder: '',
+    };
+  }
+  return null;
+}
+
 export default function VocabularyPage() {
   useSEO(SEO_CONFIGS['/vocabulary']);
-  const { userData, setWordStatus, getWordStatus, recordWordEncounter } = useUser();
+  const { userData, getWordStatus, recordWordEncounter, updateNotebook } = useUser();
   const { onVocabReview } = usePet();
   const showToast = useToast();
   const { play, muted } = useSound();
@@ -567,12 +681,21 @@ export default function VocabularyPage() {
   const [flipped, setFlipped] = useState(false);
   const [search, setSearch] = useState('');
 
-  // Speech Recognition State
+  // Speech Recognition State (gắn theo từ đang bấm mic ở chế độ Danh sách)
   const [isRecording, setIsRecording] = useState(false);
+  const [activeMicWord, setActiveMicWord] = useState('');
   const [transcript, setTranscript] = useState('');
   const [speakResult, setSpeakResult] = useState(null);
   const [recError, setRecError] = useState('');
   const recognitionRef = useRef(null);
+  const listRunSetRef = useRef(new Set());
+
+  useEffect(() => {
+    listRunSetRef.current = new Set();
+    setActiveMicWord('');
+    setSpeakResult(null);
+    setRecError('');
+  }, [selectedSub?.id]);
 
   // Lesson-based words (original)
   const lessonWords = useMemo(() => LESSONS.flatMap((l) => l.vocabulary), []);
@@ -627,11 +750,35 @@ export default function VocabularyPage() {
     };
   }, [userData.wordProgress, groupRules]);
 
-  // Progress helpers
+  const recordListStudy = useCallback((cardObj) => {
+    if (!cardObj?.word) return;
+    recordWordEncounter(cardObj, listRunSetRef.current, groupRules);
+    updateNotebook?.((nb) =>
+      recordSeen(nb, cardObj.word, todayDateStr(), {
+        meaning: cardObj.meaning || '',
+        pos: cardObj.pos || cardObj.partOfSpeech || '',
+        illustration: cardObj.illustration || '',
+        source: 'lesson',
+      }).nextState
+    );
+  }, [recordWordEncounter, updateNotebook, groupRules]);
+
+  const notebookEntries = userData.notebook?.entries || {};
+  const wordProgressMap = userData.wordProgress || {};
+
+  const isFormulaRemembered = useCallback((w) => {
+    const nbEntry = notebookEntries[normalizeWordKey(w.word)];
+    const wp = wordProgressMap[getWordId(w)];
+    return isWordRemembered(nbEntry)
+      || getWordMemoryStatus(wp, groupRules) === 'known'
+      || getWordStatus(w.word) === 'learned';
+  }, [notebookEntries, wordProgressMap, groupRules, getWordStatus]);
+
+  // Progress helpers (tự động tính theo công thức ghi nhớ, không cần bấm tay)
   const getSubtopicProgress = useCallback((sub) => {
-    const learned = sub.words.filter((w) => getWordStatus(w.word) === 'learned').length;
+    const learned = sub.words.filter((w) => isFormulaRemembered(w)).length;
     return { learned, total: sub.words.length };
-  }, [getWordStatus]);
+  }, [isFormulaRemembered]);
 
   const getTopicProgress = useCallback((topic) => {
     let learned = 0, total = 0;
@@ -643,14 +790,17 @@ export default function VocabularyPage() {
     return { learned, total };
   }, [getSubtopicProgress]);
 
-  const speakWord = useCallback((text, rate = 0.85) => {
+  const speakWord = useCallback((text, rate = 0.85, cardObj = null) => {
     if (!text) return;
+    if (cardObj) recordListStudy(cardObj);
     speakQuiet(text, { lang: 'en', rate });
-  }, []);
+  }, [recordListStudy]);
 
-  const speakSlow = useCallback((text) => speakWord(text, 0.55), [speakWord]);
+  const speakSlow = useCallback((text, cardObj = null) => speakWord(text, 0.55, cardObj), [speakWord]);
 
-  const startRecording = useCallback((expectedText) => {
+  const startRecording = useCallback((expectedText, cardObj = null) => {
+    if (cardObj) recordListStudy(cardObj);
+    setActiveMicWord(expectedText);
     if (!SpeechRecognitionAPI) {
       setRecError('Trình duyệt không hỗ trợ nhận diện giọng nói. Vui lòng dùng Chrome hoặc Edge.');
       return;
@@ -763,15 +913,16 @@ export default function VocabularyPage() {
     setCardIndex((i) => (i - 1 + filteredWords.length) % filteredWords.length);
   }
 
-  function markWord(word, status) {
-    setWordStatus(word, status);
-    onVocabReview();
-    if (status === 'learned') play('wordLearned'); else play('click');
-    showToast(
-      status === 'learned' ? `Đã đánh dấu "${word}" là đã thuộc! ✅` : `Đã đánh dấu "${word}" cần ôn lại 📝`,
-      'success'
-    );
-  }
+  const formulaRememberedTotal = useMemo(() => {
+    const set = new Set();
+    for (const [k, entry] of Object.entries(notebookEntries)) {
+      if (isWordRemembered(entry)) set.add(k);
+    }
+    for (const [wid, wp] of Object.entries(wordProgressMap)) {
+      if (getWordMemoryStatus(wp, groupRules) === 'known') set.add(wid);
+    }
+    return Math.max(set.size, userData.wordsLearned || 0);
+  }, [notebookEntries, wordProgressMap, groupRules, userData.wordsLearned]);
 
   // ─── Topics Mind Map ───────────────────────────────────────────────────
   if (view === 'topics') {
@@ -782,7 +933,7 @@ export default function VocabularyPage() {
             <i className="fas fa-language text-cowdi me-2"></i>Từ vựng
           </h2>
           <p className="text-muted">
-            {topicWordCount + lessonWords.length} từ ({visibleTopics.length} chủ đề + {lessonWords.length} từ bài học) | Đã thuộc: {userData.wordsLearned}
+            {topicWordCount + lessonWords.length} từ ({visibleTopics.length} chủ đề + {lessonWords.length} từ bài học) | Đã nhớ: {formulaRememberedTotal}
           </p>
         </div>
 
@@ -793,7 +944,7 @@ export default function VocabularyPage() {
               src="/assets/images/pets/Cowdi/Cowdi_super.webp"
               alt="Cowdi Super"
               className="vocab-hero-img"
-              loading="lazy"
+              fetchpriority="high"
             />
             <div className="vocab-hero-ring" aria-hidden />
             <div className="vocab-hero-caption">
@@ -903,15 +1054,17 @@ export default function VocabularyPage() {
         <div className="text-center mb-4">
           <div className="mb-2 text-center">
             {(() => {
-              const headerIconUrl = resolveImage(selectedTopic.id + '-icon', TOPIC_HEADER_ICONS[selectedTopic.id]);
+              const headerIconUrl = resolveImage(selectedTopic.id + '-icon', TOPIC_HEADER_ICONS[selectedTopic.id])
+                || resolveImage(selectedTopic.id, TOPIC_ART_IMAGES[selectedTopic.id]);
               if (headerIconUrl) {
                 return (
                   <img
                     src={headerIconUrl}
                     alt={selectedTopic.name}
+                    fetchpriority="high"
                     style={{
-                      width: 200,
-                      height: 200,
+                      width: 180,
+                      height: 180,
                       objectFit: 'contain',
                       filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.15))',
                       display: 'inline-block',
@@ -919,11 +1072,7 @@ export default function VocabularyPage() {
                   />
                 );
               }
-              return (
-                <div style={{ fontSize: '3rem' }} className="emoji-big">
-                  <Emoji e={selectedTopic.icon} size={56} />
-                </div>
-              );
+              return null;
             })()}
           </div>
           <h2 className="fw-bold" style={{ color: selectedTopic.color }}>
@@ -984,8 +1133,8 @@ export default function VocabularyPage() {
                       loading="lazy"
                     />
                   ) : (
-                    <div className="d-flex align-items-center justify-content-center h-100 fs-1">
-                      <Emoji e={sub.icon} size={48} />
+                    <div className="d-flex align-items-center justify-content-center h-100">
+                      <VocabWordArtThumb word={sub.words?.[0]?.word || sub.name} size={96} />
                     </div>
                   )}
                 </div>
@@ -1029,6 +1178,15 @@ export default function VocabularyPage() {
   }
 
   // ─── Words View (flashcard / list) ─────────────────────────────────────
+  const subHeaderArt = selectedSub
+    ? (resolveImage(selectedSub.id, SUBTOPIC_ART_IMAGES[selectedSub.id])
+      || (selectedTopic ? resolveImage(selectedTopic.id + '-icon', TOPIC_HEADER_ICONS[selectedTopic.id]) : null))
+    : null;
+  const subDisplay = (selectedSub && SUBTOPIC_DISPLAY_NAMES[selectedSub.id])
+    || { en: selectedSub?.name || '', vi: selectedSub?.nameVi || '' };
+  const subTitleEn = selectedSub ? resolveTitle(selectedSub.id, 'en', subDisplay.en) : '';
+  const subTitleVi = selectedSub ? resolveTitle(selectedSub.id, 'vi', subDisplay.vi) : '';
+
   return (
     <div className="fade-in">
       <button className="btn btn-sm btn-outline-secondary mb-3" onClick={goBack}>
@@ -1036,9 +1194,28 @@ export default function VocabularyPage() {
       </button>
 
       <div className="text-center mb-3">
-        <div style={{ fontSize: '2rem' }} className="emoji-big"><Emoji e={selectedSub?.icon} size={36} /></div>
-        <h3 className="fw-bold">{selectedSub?.name}</h3>
-        <p className="text-muted small">{selectedSub?.nameVi} — {filteredWords.length} từ</p>
+        {subHeaderArt && (
+          <div className="mb-2 d-flex justify-content-center">
+            <img
+              src={subHeaderArt}
+              alt={subTitleEn}
+              fetchpriority="high"
+              width={88}
+              height={112}
+              style={{
+                width: 88,
+                height: 112,
+                objectFit: 'cover',
+                borderRadius: 16,
+                border: '2px solid rgba(58, 48, 64, 0.14)',
+                boxShadow: '0 6px 16px rgba(58, 48, 64, 0.10)',
+                background: '#FFFDF7',
+              }}
+            />
+          </div>
+        )}
+        <h3 className="fw-bold mb-1">{subTitleEn}</h3>
+        <p className="text-muted small mb-0">{subTitleVi} — {filteredWords.length} từ</p>
       </div>
 
       {/* Controls */}
@@ -1057,14 +1234,22 @@ export default function VocabularyPage() {
             <Icon name="clipboard" size={14} /> Danh sách
           </button>
         </div>
-        <input
-          type="text"
-          className="form-control"
-          style={{ maxWidth: '280px' }}
-          placeholder="🔍 Tìm từ vựng..."
-          value={search}
-          onChange={(e) => { setSearch(e.target.value); setCardIndex(0); setFlipped(false); }}
-        />
+        <div className="position-relative" style={{ maxWidth: 280, width: '100%' }}>
+          <span
+            className="position-absolute top-50 translate-middle-y d-inline-flex align-items-center"
+            style={{ left: 12, pointerEvents: 'none' }}
+          >
+            <Icon name="search" size={15} />
+          </span>
+          <input
+            type="text"
+            className="form-control"
+            style={{ paddingLeft: 36 }}
+            placeholder="Tìm từ vựng..."
+            value={search}
+            onChange={(e) => { setSearch(e.target.value); setCardIndex(0); setFlipped(false); }}
+          />
+        </div>
       </div>
 
       {/* Flashcard mode (SDD-FLASHCARD-AUDIO-UX v1.4) */}
@@ -1105,61 +1290,185 @@ export default function VocabularyPage() {
         </div>
       )}
 
-      {/* List mode */}
+      {/* List mode — Ảnh thẻ minh hoạ chuẩn + Trạng thái ghi nhớ tự động theo công thức (không dùng 2 nút xác nhận) */}
       {mode === 'list' && (
-        <div className="row g-2">
-          {filteredWords.map((w) => {
-            const status = getWordStatus(w.word);
+        <div className="row g-3">
+          {filteredWords.map((w, idx) => {
+            const badge = getFormulaMemoryBadge(
+              w,
+              notebookEntries,
+              wordProgressMap,
+              groupRules,
+              getWordStatus(w.word),
+            );
+            const isMicHere = isRecording && activeMicWord === w.word;
+            const showMicFeedback = activeMicWord === w.word && (speakResult || recError);
+            const examplesList = Array.isArray(w.examples) && w.examples.length > 0
+              ? w.examples
+              : (w.example ? [{ en: w.example, vi: w.exampleVi || '' }] : []);
+
             return (
               <div className="col-12" key={w.word}>
-                <div className={`card shadow-sm ${status === 'learned' ? 'border-success' : status === 'learning' ? 'border-warning' : ''}`}>
-                  <div className="card-body d-flex align-items-start gap-3 flex-wrap py-2">
-                    <div className="me-2" style={{ fontSize: '1.5rem' }}><Emoji e={w.illustration} size={28} /></div>
-                    <div className="flex-grow-1">
-                      <span className="fw-bold text-cowdi-primary me-2">{w.word}</span>
-                      <span className="text-muted font-monospace small me-2">{w.phonetic}</span>
-                      <button className="btn btn-sm btn-outline-secondary me-1" title="Đọc từ" onClick={() => speakWord(w.word)}><Icon name="sound" size={14} /></button>
-                      <button className="btn btn-sm btn-outline-secondary me-1" title="Đọc chậm" onClick={() => speakSlow(w.word)}><Icon name="snail" size={14} /></button>
-                      <button 
-                        className={`btn btn-sm ${isRecording && transcript === '' ? 'btn-danger' : 'btn-outline-secondary'}`} 
-                        title="Phát âm" 
-                        onClick={() => { if (isRecording) stopRecording(); else startRecording(w.word); }}
-                      ><Icon name="mic" size={14} /></button>
-                      <div className="mt-1">{w.meaning}</div>
-                      {(() => {
-                        const list = Array.isArray(w.examples) && w.examples.length > 0
-                          ? w.examples
-                          : (w.example ? [{ en: w.example, vi: '' }] : []);
-                        return list.map((ex, i) => (
-                          <div key={i} className="mt-1 d-flex align-items-start gap-1 flex-wrap">
-                            <div className="text-muted small fst-italic flex-grow-1">
-                              {ex.context && <span className="badge bg-info-subtle text-info me-1" style={{ fontSize: '0.65rem' }}>{ex.context}</span>}
-                              "{ex.en}"
-                              {ex.vi && <span className="text-muted ms-1" style={{ fontStyle: 'normal' }}>— {ex.vi}</span>}
-                            </div>
-                            <button className="btn btn-sm btn-link p-0 text-decoration-none" title="Đọc câu" onClick={() => speakWord(ex.en)}><Icon name="sound" size={14} /></button>
-                            <button className="btn btn-sm btn-link p-0 text-decoration-none" title="Đọc chậm" onClick={() => speakSlow(ex.en)}><Icon name="snail" size={14} /></button>
+                <div
+                  className="card shadow-sm"
+                  style={{
+                    borderRadius: 18,
+                    borderColor: badge?.cardBorder || 'rgba(58, 48, 64, 0.12)',
+                    borderWidth: badge?.cardBorder ? 1.5 : 1,
+                    background: '#FFFFFF',
+                  }}
+                >
+                  <div className="card-body d-flex align-items-start gap-3 py-3 px-3">
+                    <VocabWordArtThumb
+                      word={w.word}
+                      directImage={w.image}
+                      eager={idx < 4}
+                      size={80}
+                    />
+
+                    <div className="flex-grow-1" style={{ minWidth: 0 }}>
+                      <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+                        <div className="d-flex align-items-center gap-2 flex-wrap">
+                          <span className="fw-bold text-cowdi-primary" style={{ fontSize: '1.12rem' }}>
+                            {w.word}
+                          </span>
+                          {(w.pos || w.partOfSpeech) && (
+                            <span
+                              className="badge bg-light text-secondary border"
+                              style={{ fontSize: '0.7rem', fontWeight: 600 }}
+                            >
+                              {w.pos || w.partOfSpeech}
+                            </span>
+                          )}
+                          {w.phonetic && (
+                            <span className="text-muted font-monospace small">{w.phonetic}</span>
+                          )}
+                          <div className="d-inline-flex align-items-center gap-1">
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1"
+                              title="Đọc từ"
+                              aria-label={`Đọc từ ${w.word}`}
+                              onClick={() => speakWord(w.word, 0.85, w)}
+                            >
+                              <Icon name="sound" size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1"
+                              title="Đọc chậm"
+                              aria-label={`Đọc chậm từ ${w.word}`}
+                              onClick={() => speakSlow(w.word, w)}
+                            >
+                              <Icon name="snail" size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              className={`btn btn-sm rounded-pill px-2 py-1 ${isMicHere ? 'btn-danger' : 'btn-outline-secondary'}`}
+                              title="Luyện phát âm"
+                              aria-label={`Luyện phát âm từ ${w.word}`}
+                              onClick={() => {
+                                if (isMicHere) stopRecording();
+                                else startRecording(w.word, w);
+                              }}
+                            >
+                              <Icon name="mic" size={14} />
+                            </button>
                           </div>
-                        ));
-                      })()}
+                        </div>
+
+                        {badge && (
+                          <span
+                            className="d-inline-flex align-items-center gap-1 rounded-pill px-2 py-1 small fw-bold"
+                            style={{
+                              backgroundColor: badge.bg,
+                              color: badge.color,
+                              border: `1px solid ${badge.border}`,
+                              fontSize: '0.73rem',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {badge.state === 'remembered' && <Icon name="check" size={13} />}
+                            <span>{badge.label}</span>
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="fw-semibold mt-1" style={{ color: '#2D2632', fontSize: '0.98rem' }}>
+                        {w.meaning}
+                      </div>
+
+                      {showMicFeedback && (
+                        <div className="mt-2 small">
+                          {recError ? (
+                            <span className="text-danger">{recError}</span>
+                          ) : speakResult ? (
+                            <span className="badge bg-light text-dark border">
+                              Bạn đọc: "{transcript}" — {speakResult.score}% ({getScoreLabel(speakResult.score)?.text || ''})
+                            </span>
+                          ) : null}
+                        </div>
+                      )}
+
+                      {examplesList.length > 0 && (
+                        <div className="mt-2 d-flex flex-column gap-1">
+                          {examplesList.map((ex, i) => (
+                            <div
+                              key={i}
+                              className="d-flex align-items-center justify-content-between gap-2 rounded-3 px-2 py-1"
+                              style={{ background: '#FAF8F3' }}
+                            >
+                              <div className="text-muted small fst-italic" style={{ minWidth: 0 }}>
+                                {ex.context && (
+                                  <span
+                                    className="badge bg-info-subtle text-info me-1"
+                                    style={{ fontSize: '0.65rem', fontStyle: 'normal' }}
+                                  >
+                                    {ex.context}
+                                  </span>
+                                )}
+                                "{ex.en}"
+                                {ex.vi && (
+                                  <span className="text-muted ms-1" style={{ fontStyle: 'normal' }}>
+                                    — {ex.vi}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="d-inline-flex align-items-center gap-1" style={{ flexShrink: 0 }}>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-link p-1 text-decoration-none"
+                                  title="Đọc câu"
+                                  aria-label="Đọc câu ví dụ"
+                                  onClick={() => speakWord(ex.en, 0.85, w)}
+                                >
+                                  <Icon name="sound" size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-link p-1 text-decoration-none"
+                                  title="Đọc chậm"
+                                  aria-label="Đọc chậm câu ví dụ"
+                                  onClick={() => speakSlow(ex.en, w)}
+                                >
+                                  <Icon name="snail" size={14} />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
                       {w.memoryTip && (
-                        <div className="mt-1 small" style={{ color: '#b8860b' }}><Icon name="bulb" size={13} /> {w.memoryTip}</div>
+                        <div className="mt-2 small" style={{ color: '#b8860b' }}>
+                          <Icon name="bulb" size={13} /> {w.memoryTip}
+                        </div>
                       )}
                       {w.related && (
-                        <div className="mt-1 small" style={{ color: '#0d6efd' }}><Icon name="link" size={13} /> {w.related}</div>
+                        <div className="mt-1 small" style={{ color: '#0d6efd' }}>
+                          <Icon name="link" size={13} /> {w.related}
+                        </div>
                       )}
-                    </div>
-                    <div className="d-flex gap-2 align-self-center">
-                      <button
-                        className={`btn btn-sm ${status === 'learned' ? 'btn-success' : 'btn-outline-success'}`}
-                        onClick={() => markWord(w.word, 'learned')}
-                        title="Đã thuộc"
-                      ><Icon name="check" size={14} /></button>
-                      <button
-                        className={`btn btn-sm ${status === 'learning' ? 'btn-warning' : 'btn-outline-warning'}`}
-                        onClick={() => markWord(w.word, 'learning')}
-                        title="Đang học"
-                      ><Icon name="note" size={14} /></button>
                     </div>
                   </div>
                 </div>

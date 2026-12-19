@@ -12,6 +12,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Gist listening",
       phonetic: "/dʒɪst ˈlɪsənɪŋ/",
+      pos: "noun",
       meaning: "Nghe lấy ý chính",
       example: "Use gist listening to understand the main idea.",
       illustration: "🎯"
@@ -19,6 +20,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Filler",
       phonetic: "/ˈfɪlər/",
+      pos: "noun",
       meaning: "Từ đệm (um, well, you know)",
       example: "\"Um\" and \"well\" are common fillers.",
       illustration: "💬"
@@ -26,6 +28,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Intonation",
       phonetic: "/ˌɪntəˈneɪʃən/",
+      pos: "noun",
       meaning: "Ngữ điệu",
       example: "Rising intonation indicates a question.",
       illustration: "📈"
@@ -33,6 +36,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Distractor",
       phonetic: "/dɪˈstræktər/",
+      pos: "noun",
       meaning: "Đáp án gây nhiễu",
       example: "Watch out for distractors in listening tests.",
       illustration: "⚠️"
@@ -40,6 +44,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Monologue",
       phonetic: "/ˈmɒnəlɒɡ/",
+      pos: "noun",
       meaning: "Độc thoại",
       example: "Part 2 is a monologue about a topic.",
       illustration: "🎤"
@@ -47,6 +52,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Dialogue",
       phonetic: "/ˈdaɪəlɒɡ/",
+      pos: "noun",
       meaning: "Đối thoại",
       example: "Part 1 consists of short dialogues.",
       illustration: "🗣️"
@@ -54,6 +60,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Cue",
       phonetic: "/kjuː/",
+      pos: "noun",
       meaning: "Gợi ý / Dấu hiệu",
       example: "Listen for cues that signal the answer.",
       illustration: "🔔"
@@ -61,6 +68,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Pace",
       phonetic: "/peɪs/",
+      pos: "noun",
       meaning: "Tốc độ / Nhịp độ",
       example: "The speaker talks at a fast pace.",
       illustration: "⏩"
@@ -68,6 +76,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Hesitation",
       phonetic: "/ˌhɛzɪˈteɪʃən/",
+      pos: "noun",
       meaning: "Sự do dự",
       example: "His hesitation suggested he was unsure.",
       illustration: "🤔"
@@ -75,6 +84,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Colloquial",
       phonetic: "/kəˈloʊkwiəl/",
+      pos: "adjective",
       meaning: "Thông tục / Khẩu ngữ",
       example: "\"Gonna\" is a colloquial form of \"going to\".",
       illustration: "💬"
@@ -82,6 +92,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Accent",
       phonetic: "/ˈæksɛnt/",
+      pos: "noun",
       meaning: "Giọng",
       example: "She speaks with a British accent.",
       illustration: "🇬🇧"
@@ -89,6 +100,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Emphasize",
       phonetic: "/ˈɛmfəsaɪz/",
+      pos: "verb",
       meaning: "Nhấn mạnh",
       example: "The speaker emphasized the key point.",
       illustration: "❗"
@@ -96,6 +108,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Rephrase",
       phonetic: "/riːˈfreɪz/",
+      pos: "verb",
       meaning: "Nói lại / Diễn đạt lại",
       example: "The answer is often rephrased in the recording.",
       illustration: "🔁"
@@ -103,6 +116,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Note-taking",
       phonetic: "/noʊt ˈteɪkɪŋ/",
+      pos: "noun",
       meaning: "Ghi chú",
       example: "Good note-taking helps in listening tasks.",
       illustration: "📝"
@@ -110,6 +124,7 @@ export const B2_LISTENING_SKILLS_LESSON = {
     {
       word: "Predict",
       phonetic: "/prɪˈdɪkt/",
+      pos: "verb",
       meaning: "Dự đoán",
       example: "Predict the answer before you listen.",
       illustration: "🔮"

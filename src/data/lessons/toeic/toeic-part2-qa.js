@@ -9,16 +9,16 @@ export const TOEIC_PART2_QA_LESSON = {
   icon: "❓",
   examTag: "toeic",
   vocabulary: [
-    { word: "Tag question", phonetic: "/tæɡ ˈkwestʃən/", meaning: "Câu hỏi đuôi", example: "It's hot today, isn't it?", illustration: "❔" },
-    { word: "Wh-question", phonetic: "/dʌbljuː eɪtʃ/", meaning: "Câu hỏi với What/Where...", example: "Where is the meeting room?", illustration: "🔎" },
-    { word: "Yes-no question", phonetic: "/jes nəʊ/", meaning: "Câu hỏi có/không", example: "Did you finish the report?", illustration: "✅" },
-    { word: "Indirect question", phonetic: "/ˌɪndəˈrekt/", meaning: "Câu hỏi gián tiếp", example: "Could you tell me where the ATM is?", illustration: "↪️" },
-    { word: "Either ... or", phonetic: "/ˈaɪðər/", meaning: "Hoặc ... hoặc", example: "We can meet either today or tomorrow.", illustration: "🔀" },
-    { word: "Suggestion", phonetic: "/səˈdʒestʃən/", meaning: "Lời đề nghị", example: "Why don't we take a break?", illustration: "💡" },
-    { word: "Confirm", phonetic: "/kənˈfɜːm/", meaning: "Xác nhận", example: "Could you confirm the time?", illustration: "✔️" },
-    { word: "Disagree", phonetic: "/ˌdɪsəˈɡriː/", meaning: "Không đồng ý", example: "I disagree with that suggestion.", illustration: "❌" },
-    { word: "Clarify", phonetic: "/ˈklærɪfaɪ/", meaning: "Làm rõ", example: "Could you clarify your point?", illustration: "🧐" },
-    { word: "Reply", phonetic: "/rɪˈplaɪ/", meaning: "Trả lời", example: "Please reply by 5 PM.", illustration: "💬" }
+    { word: "Tag question", phonetic: "/tæɡ ˈkwestʃən/", pos: "noun", meaning: "Câu hỏi đuôi", example: "It's hot today, isn't it?", illustration: "❔" },
+    { word: "Wh-question", phonetic: "/dʌbljuː eɪtʃ/", pos: "noun", meaning: "Câu hỏi với What/Where...", example: "Where is the meeting room?", illustration: "🔎" },
+    { word: "Yes-no question", phonetic: "/jes nəʊ/", pos: "noun", meaning: "Câu hỏi có/không", example: "Did you finish the report?", illustration: "✅" },
+    { word: "Indirect question", phonetic: "/ˌɪndəˈrekt/", pos: "noun", meaning: "Câu hỏi gián tiếp", example: "Could you tell me where the ATM is?", illustration: "↪️" },
+    { word: "Either ... or", phonetic: "/ˈaɪðər/", pos: "conjunction", meaning: "Hoặc ... hoặc", example: "We can meet either today or tomorrow.", illustration: "🔀" },
+    { word: "Suggestion", phonetic: "/səˈdʒestʃən/", pos: "noun", meaning: "Lời đề nghị", example: "Why don't we take a break?", illustration: "💡" },
+    { word: "Confirm", phonetic: "/kənˈfɜːm/", pos: "verb", meaning: "Xác nhận", example: "Could you confirm the time?", illustration: "✔️" },
+    { word: "Disagree", phonetic: "/ˌdɪsəˈɡriː/", pos: "verb", meaning: "Không đồng ý", example: "I disagree with that suggestion.", illustration: "❌" },
+    { word: "Clarify", phonetic: "/ˈklærɪfaɪ/", pos: "verb", meaning: "Làm rõ", example: "Could you clarify your point?", illustration: "🧐" },
+    { word: "Reply", phonetic: "/rɪˈplaɪ/", pos: "verb", meaning: "Trả lời", example: "Please reply by 5 PM.", illustration: "💬" }
   ],
   grammar: [
     {

@@ -12,6 +12,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Payroll",
       phonetic: "/ˈpeɪroʊl/",
+      pos: "noun",
       meaning: "Bảng lương",
       example: "Payroll is processed on the 25th of each month.",
       illustration: "💰"
@@ -19,6 +20,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Probation",
       phonetic: "/proʊˈbeɪʃən/",
+      pos: "noun",
       meaning: "Thời gian thử việc",
       example: "New hires have a 3-month probation period.",
       illustration: "📋"
@@ -26,6 +28,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Severance",
       phonetic: "/ˈsɛvərəns/",
+      pos: "noun",
       meaning: "Trợ cấp thôi việc",
       example: "He received a generous severance package.",
       illustration: "📦"
@@ -33,6 +36,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Appraisal",
       phonetic: "/əˈpreɪzəl/",
+      pos: "noun",
       meaning: "Đánh giá (nhân sự)",
       example: "Annual appraisals are conducted in December.",
       illustration: "📊"
@@ -40,6 +44,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Turnover rate",
       phonetic: "/ˈtɜːrnoʊvər reɪt/",
+      pos: "noun",
       meaning: "Tỷ lệ nghỉ việc",
       example: "The turnover rate has decreased by 5%.",
       illustration: "📉"
@@ -47,6 +52,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Audit",
       phonetic: "/ˈɔːdɪt/",
+      pos: "noun",
       meaning: "Kiểm toán",
       example: "The company passed the annual audit.",
       illustration: "🔍"
@@ -54,6 +60,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Ledger",
       phonetic: "/ˈlɛdʒər/",
+      pos: "noun",
       meaning: "Sổ cái",
       example: "Record all transactions in the ledger.",
       illustration: "📒"
@@ -61,6 +68,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Depreciation",
       phonetic: "/dɪˌpriːʃiˈeɪʃən/",
+      pos: "noun",
       meaning: "Khấu hao",
       example: "Equipment depreciation is calculated annually.",
       illustration: "📉"
@@ -68,6 +76,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Overhead",
       phonetic: "/ˈoʊvərhɛd/",
+      pos: "noun",
       meaning: "Chi phí chung",
       example: "We need to reduce overhead costs.",
       illustration: "🏢"
@@ -75,6 +84,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Dividend",
       phonetic: "/ˈdɪvɪdɛnd/",
+      pos: "noun",
       meaning: "Cổ tức",
       example: "Shareholders will receive dividends next month.",
       illustration: "💵"
@@ -82,6 +92,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Outsource",
       phonetic: "/ˈaʊtsɔːrs/",
+      pos: "verb",
       meaning: "Thuê ngoài",
       example: "We decided to outsource IT support.",
       illustration: "🌐"
@@ -89,6 +100,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Benchmark",
       phonetic: "/ˈbɛntʃmɑːrk/",
+      pos: "noun",
       meaning: "Tiêu chuẩn đánh giá",
       example: "This serves as a benchmark for future projects.",
       illustration: "📏"
@@ -96,6 +108,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Fringe benefit",
       phonetic: "/frɪndʒ ˈbɛnɪfɪt/",
+      pos: "noun",
       meaning: "Phúc lợi phụ",
       example: "Fringe benefits include health insurance and gym access.",
       illustration: "🎁"
@@ -103,6 +116,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Fiscal year",
       phonetic: "/ˈfɪskəl jɪr/",
+      pos: "noun",
       meaning: "Năm tài chính",
       example: "The fiscal year ends in March.",
       illustration: "📅"
@@ -110,6 +124,7 @@ export const TOEIC_VOCAB_HR_FINANCE_LESSON = {
     {
       word: "Expenditure",
       phonetic: "/ɪkˈspɛndɪtʃər/",
+      pos: "noun",
       meaning: "Chi tiêu / Chi phí",
       example: "Total expenditure exceeded the budget.",
       illustration: "💸"

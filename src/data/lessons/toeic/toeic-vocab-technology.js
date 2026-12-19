@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_TECHNOLOGY_LESSON = {
   icon: "💻",
   examTag: "toeic",
   vocabulary: [
-    { word: "Software", phonetic: "/ˈsɒftweər/", meaning: "Phần mềm", example: "Update the software regularly.", illustration: "💾" },
-    { word: "Hardware", phonetic: "/ˈhɑːdweər/", meaning: "Phần cứng", example: "We need to replace the hardware.", illustration: "🖥️" },
-    { word: "Network", phonetic: "/ˈnetwɜːk/", meaning: "Mạng", example: "The network is down.", illustration: "🌐" },
-    { word: "Server", phonetic: "/ˈsɜːvər/", meaning: "Máy chủ", example: "The server crashed last night.", illustration: "🗄️" },
-    { word: "Backup", phonetic: "/ˈbækʌp/", meaning: "Sao lưu", example: "Make a backup of the files.", illustration: "📂" },
-    { word: "Database", phonetic: "/ˈdeɪtəbeɪs/", meaning: "Cơ sở dữ liệu", example: "The customer database was updated.", illustration: "🗃️" },
-    { word: "Glitch", phonetic: "/ɡlɪtʃ/", meaning: "Lỗi nhỏ", example: "There's a minor glitch in the system.", illustration: "⚠️" },
-    { word: "Upgrade", phonetic: "/ˌʌpˈɡreɪd/", meaning: "Nâng cấp", example: "We will upgrade to version 5.", illustration: "🔼" },
-    { word: "Cybersecurity", phonetic: "/ˈsaɪbəsɪˌkjʊərɪti/", meaning: "An ninh mạng", example: "Cybersecurity is a top priority.", illustration: "🔒" },
-    { word: "Bandwidth", phonetic: "/ˈbændwɪdθ/", meaning: "Băng thông", example: "We need more bandwidth for video calls.", illustration: "📶" }
+    { word: "Software", phonetic: "/ˈsɒftweər/", pos: "noun", meaning: "Phần mềm", example: "Update the software regularly.", illustration: "💾" },
+    { word: "Hardware", phonetic: "/ˈhɑːdweər/", pos: "noun", meaning: "Phần cứng", example: "We need to replace the hardware.", illustration: "🖥️" },
+    { word: "Network", phonetic: "/ˈnetwɜːk/", pos: "noun", meaning: "Mạng", example: "The network is down.", illustration: "🌐" },
+    { word: "Server", phonetic: "/ˈsɜːvər/", pos: "noun", meaning: "Máy chủ", example: "The server crashed last night.", illustration: "🗄️" },
+    { word: "Backup", phonetic: "/ˈbækʌp/", pos: "noun", meaning: "Sao lưu", example: "Make a backup of the files.", illustration: "📂" },
+    { word: "Database", phonetic: "/ˈdeɪtəbeɪs/", pos: "noun", meaning: "Cơ sở dữ liệu", example: "The customer database was updated.", illustration: "🗃️" },
+    { word: "Glitch", phonetic: "/ɡlɪtʃ/", pos: "noun", meaning: "Lỗi nhỏ", example: "There's a minor glitch in the system.", illustration: "⚠️" },
+    { word: "Upgrade", phonetic: "/ˌʌpˈɡreɪd/", pos: "verb", meaning: "Nâng cấp", example: "We will upgrade to version 5.", illustration: "🔼" },
+    { word: "Cybersecurity", phonetic: "/ˈsaɪbəsɪˌkjʊərɪti/", pos: "noun", meaning: "An ninh mạng", example: "Cybersecurity is a top priority.", illustration: "🔒" },
+    { word: "Bandwidth", phonetic: "/ˈbændwɪdθ/", pos: "noun", meaning: "Băng thông", example: "We need more bandwidth for video calls.", illustration: "📶" }
   ],
   grammar: [
     {

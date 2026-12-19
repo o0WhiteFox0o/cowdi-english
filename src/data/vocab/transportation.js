@@ -18,6 +18,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Car",
           phonetic: "/kɑːr/",
+          pos: "noun",
           meaning: "Ô tô",
           example: "He drives a red car to work.",
           illustration: "🚗",
@@ -33,6 +34,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Bus",
           phonetic: "/bʌs/",
+          pos: "noun",
           meaning: "Xe buýt",
           example: "I take the bus to school.",
           illustration: "🚌",
@@ -48,6 +50,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Train",
           phonetic: "/treɪn/",
+          pos: "noun",
           meaning: "Tàu hỏa",
           example: "The train arrives at 9 AM.",
           illustration: "🚆",
@@ -63,6 +66,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Bicycle",
           phonetic: "/ˈbaɪsɪkəl/",
+          pos: "noun",
           meaning: "Xe đạp",
           example: "She rides her bicycle to the park.",
           illustration: "🚲",
@@ -78,6 +82,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Motorcycle",
           phonetic: "/ˈmoʊtərsaɪkəl/",
+          pos: "noun",
           meaning: "Xe máy",
           example: "He bought a new motorcycle.",
           illustration: "🏍️",
@@ -92,6 +97,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Airplane",
           phonetic: "/ˈɛrpleɪn/",
+          pos: "noun",
           meaning: "Máy bay",
           example: "The airplane is flying above the clouds.",
           illustration: "✈️",
@@ -107,6 +113,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Ship",
           phonetic: "/ʃɪp/",
+          pos: "noun",
           meaning: "Tàu thủy",
           example: "The ship sailed across the ocean.",
           illustration: "🚢",
@@ -121,6 +128,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Boat",
           phonetic: "/boʊt/",
+          pos: "noun",
           meaning: "Thuyền",
           example: "We rowed a boat on the lake.",
           illustration: "⛵",
@@ -135,6 +143,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Taxi",
           phonetic: "/ˈtæksi/",
+          pos: "noun",
           meaning: "Xe taxi",
           example: "Call a taxi to the airport.",
           illustration: "🚕",
@@ -149,6 +158,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Truck",
           phonetic: "/trʌk/",
+          pos: "noun",
           meaning: "Xe tải",
           example: "The truck carries heavy goods.",
           illustration: "🚛",
@@ -163,6 +173,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Subway",
           phonetic: "/ˈsʌbweɪ/",
+          pos: "noun",
           meaning: "Tàu điện ngầm",
           example: "Take the subway to downtown.",
           illustration: "🚇",
@@ -177,6 +188,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Helicopter",
           phonetic: "/ˈhɛlɪkɒptər/",
+          pos: "noun",
           meaning: "Trực thăng",
           example: "The helicopter landed on the rooftop.",
           illustration: "🚁",
@@ -191,6 +203,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Scooter",
           phonetic: "/ˈskuːtər/",
+          pos: "noun",
           meaning: "Xe tay ga",
           example: "She rides a scooter in the city.",
           illustration: "🛵",
@@ -205,6 +218,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Ambulance",
           phonetic: "/ˈæmbjʊləns/",
+          pos: "noun",
           meaning: "Xe cứu thương",
           example: "Call an ambulance quickly!",
           illustration: "🚑",
@@ -219,6 +233,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Fire truck",
           phonetic: "/faɪər trʌk/",
+          pos: "noun",
           meaning: "Xe cứu hỏa",
           example: "The fire truck raced to the fire.",
           illustration: "🚒",
@@ -241,6 +256,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Road",
           phonetic: "/roʊd/",
+          pos: "noun",
           meaning: "Đường",
           example: "The road is long and straight.",
           illustration: "🛣️",
@@ -256,6 +272,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Street",
           phonetic: "/striːt/",
+          pos: "noun",
           meaning: "Phố / Đường phố",
           example: "She lives on a quiet street.",
           illustration: "🏘️",
@@ -271,6 +288,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Highway",
           phonetic: "/ˈhaɪweɪ/",
+          pos: "noun",
           meaning: "Đường cao tốc",
           example: "The highway is very busy today.",
           illustration: "🛤️",
@@ -286,6 +304,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Bridge",
           phonetic: "/brɪdʒ/",
+          pos: "noun",
           meaning: "Cầu",
           example: "The bridge crosses the river.",
           illustration: "🌉",
@@ -301,6 +320,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Intersection",
           phonetic: "/ˌɪntərˈsɛkʃən/",
+          pos: "noun",
           meaning: "Ngã tư",
           example: "Turn left at the intersection.",
           illustration: "🔀",
@@ -315,6 +335,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Sidewalk",
           phonetic: "/ˈsaɪdwɔːk/",
+          pos: "noun",
           meaning: "Vỉa hè",
           example: "Walk on the sidewalk, not the road.",
           illustration: "🚶",
@@ -329,6 +350,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Traffic light",
           phonetic: "/ˈtræfɪk laɪt/",
+          pos: "noun",
           meaning: "Đèn giao thông",
           example: "Stop at the red traffic light.",
           illustration: "🚦",
@@ -343,6 +365,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Parking lot",
           phonetic: "/ˈpɑːrkɪŋ lɒt/",
+          pos: "noun",
           meaning: "Bãi đỗ xe",
           example: "The parking lot is full.",
           illustration: "🅿️",
@@ -357,6 +380,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Crosswalk",
           phonetic: "/ˈkrɒswɔːk/",
+          pos: "noun",
           meaning: "Vạch sang đường",
           example: "Use the crosswalk to cross safely.",
           illustration: "🚸",
@@ -371,6 +395,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Speed limit",
           phonetic: "/spiːd ˈlɪmɪt/",
+          pos: "noun",
           meaning: "Giới hạn tốc độ",
           example: "The speed limit here is 60 km/h.",
           illustration: "🚫",
@@ -385,6 +410,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Traffic jam",
           phonetic: "/ˈtræfɪk dʒæm/",
+          pos: "noun",
           meaning: "Tắc đường",
           example: "We were stuck in a traffic jam.",
           illustration: "🚗",
@@ -400,6 +426,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Roundabout",
           phonetic: "/ˈraʊndəbaʊt/",
+          pos: "noun",
           meaning: "Bùng binh",
           example: "Go around the roundabout.",
           illustration: "🔄",
@@ -423,6 +450,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Drive",
           phonetic: "/draɪv/",
+          pos: "verb",
           meaning: "Lái xe",
           example: "He drives to work every day.",
           illustration: "🚗",
@@ -438,6 +466,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Ride",
           phonetic: "/raɪd/",
+          pos: "verb",
           meaning: "Đi / Cưỡi",
           example: "She rides the bus to school.",
           illustration: "🚌",
@@ -452,6 +481,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Fly",
           phonetic: "/flaɪ/",
+          pos: "verb",
           meaning: "Bay",
           example: "We fly to Japan next week.",
           illustration: "✈️",
@@ -466,6 +496,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Sail",
           phonetic: "/seɪl/",
+          pos: "verb",
           meaning: "Chèo thuyền / Đi thuyền",
           example: "They sailed around the island.",
           illustration: "⛵",
@@ -480,6 +511,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Park",
           phonetic: "/pɑːrk/",
+          pos: "verb",
           meaning: "Đỗ xe",
           example: "Park the car near the entrance.",
           illustration: "🅿️",
@@ -494,6 +526,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Depart",
           phonetic: "/dɪˈpɑːrt/",
+          pos: "verb",
           meaning: "Khởi hành",
           example: "The flight departs at noon.",
           illustration: "🛫",
@@ -508,6 +541,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Arrive",
           phonetic: "/əˈraɪv/",
+          pos: "verb",
           meaning: "Đến nơi",
           example: "We arrive at 6 PM.",
           illustration: "🛬",
@@ -522,6 +556,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Board",
           phonetic: "/bɔːrd/",
+          pos: "verb",
           meaning: "Lên (tàu/xe/máy bay)",
           example: "Please board the plane now.",
           illustration: "🎫",
@@ -536,6 +571,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Commute",
           phonetic: "/kəˈmjuːt/",
+          pos: "verb",
           meaning: "Đi làm hàng ngày",
           example: "She commutes by train.",
           illustration: "🚆",
@@ -551,6 +587,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Navigate",
           phonetic: "/ˈnævɪɡeɪt/",
+          pos: "verb",
           meaning: "Dẫn đường / Định hướng",
           example: "Use the map to navigate.",
           illustration: "🗺️",
@@ -565,6 +602,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Passenger",
           phonetic: "/ˈpæsɪndʒər/",
+          pos: "noun",
           meaning: "Hành khách",
           example: "The bus has 40 passengers.",
           illustration: "🧑‍🤝‍🧑",
@@ -579,6 +617,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Ticket",
           phonetic: "/ˈtɪkɪt/",
+          pos: "noun",
           meaning: "Vé",
           example: "Buy a ticket before boarding.",
           illustration: "🎟️",
@@ -593,6 +632,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Station",
           phonetic: "/ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Nhà ga / Trạm",
           example: "Meet me at the train station.",
           illustration: "🚉",
@@ -615,6 +655,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Plane",
           phonetic: "/pleɪn/",
+          pos: "noun",
           meaning: "Máy bay",
           example: "Fly a plane.",
           illustration: "✈️"
@@ -628,6 +669,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Bike",
           phonetic: "/baɪk/",
+          pos: "noun",
           meaning: "Xe đạp / xe máy",
           example: "A new bike.",
           illustration: "🚲"
@@ -641,6 +683,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Van",
           phonetic: "/væn/",
+          pos: "noun",
           meaning: "Xe tải nhỏ",
           example: "A delivery van.",
           illustration: "🚐"
@@ -654,6 +697,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Police car",
           phonetic: "/pəˈliːs kɑːr/",
+          pos: "noun",
           meaning: "Xe cảnh sát",
           example: "The police car.",
           illustration: "🚓"
@@ -667,6 +711,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Metro",
           phonetic: "/ˈmɛtroʊ/",
+          pos: "noun",
           meaning: "Tàu điện ngầm",
           example: "The metro station.",
           illustration: "🚇"
@@ -680,6 +725,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Tram",
           phonetic: "/træm/",
+          pos: "noun",
           meaning: "Xe điện",
           example: "A vintage tram.",
           illustration: "🚋"
@@ -693,6 +739,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Ferry",
           phonetic: "/ˈfɛri/",
+          pos: "noun",
           meaning: "Phà",
           example: "Take the ferry.",
           illustration: "⛴️"
@@ -706,6 +753,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Yacht",
           phonetic: "/jɒt/",
+          pos: "noun",
           meaning: "Du thuyền",
           example: "A luxury yacht.",
           illustration: "🛥️"
@@ -719,6 +767,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Sailboat",
           phonetic: "/ˈseɪlboʊt/",
+          pos: "noun",
           meaning: "Thuyền buồm",
           example: "A sailboat on the sea.",
           illustration: "⛵"
@@ -732,6 +781,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Submarine",
           phonetic: "/ˌsʌbməˈriːn/",
+          pos: "noun",
           meaning: "Tàu ngầm",
           example: "A navy submarine.",
           illustration: "🚢"
@@ -745,6 +795,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Rocket",
           phonetic: "/ˈrɒkɪt/",
+          pos: "noun",
           meaning: "Tên lửa",
           example: "Launch a rocket.",
           illustration: "🚀"
@@ -758,6 +809,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Spaceship",
           phonetic: "/ˈspeɪsʃɪp/",
+          pos: "noun",
           meaning: "Tàu vũ trụ",
           example: "A futuristic spaceship.",
           illustration: "🛸"
@@ -771,6 +823,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Cable car",
           phonetic: "/ˈkeɪbəl kɑːr/",
+          pos: "noun",
           meaning: "Cáp treo",
           example: "Ride the cable car.",
           illustration: "🚡"
@@ -784,6 +837,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Skateboard",
           phonetic: "/ˈskeɪtbɔːrd/",
+          pos: "noun",
           meaning: "Ván trượt",
           example: "Ride a skateboard.",
           illustration: "🛹"
@@ -797,6 +851,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Rollerblade",
           phonetic: "/ˈroʊlərbleɪd/",
+          pos: "noun",
           meaning: "Giày patin",
           example: "Wear rollerblades.",
           illustration: "🛼"
@@ -810,6 +865,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Canoe",
           phonetic: "/kəˈnuː/",
+          pos: "noun",
           meaning: "Xuồng ca-nô",
           example: "Paddle a canoe.",
           illustration: "🛶"
@@ -823,6 +879,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Kayak",
           phonetic: "/ˈkaɪæk/",
+          pos: "noun",
           meaning: "Thuyền kayak",
           example: "A single kayak.",
           illustration: "🛶"
@@ -836,6 +893,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Jet",
           phonetic: "/dʒɛt/",
+          pos: "noun",
           meaning: "Máy bay phản lực",
           example: "A private jet.",
           illustration: "✈️"
@@ -849,6 +907,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Airliner",
           phonetic: "/ˈɛrlaɪnər/",
+          pos: "noun",
           meaning: "Máy bay dân dụng",
           example: "A commercial airliner.",
           illustration: "✈️"
@@ -862,6 +921,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Cargo plane",
           phonetic: "/ˈkɑːrɡoʊ pleɪn/",
+          pos: "noun",
           meaning: "Máy bay chở hàng",
           example: "A cargo plane.",
           illustration: "✈️"
@@ -875,6 +935,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Airport",
           phonetic: "/ˈɛrpɔːrt/",
+          pos: "noun",
           meaning: "Sân bay",
           example: "International airport.",
           illustration: "🛫"
@@ -888,6 +949,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Harbor",
           phonetic: "/ˈhɑːrbər/",
+          pos: "noun",
           meaning: "Bến cảng",
           example: "A busy harbor.",
           illustration: "⚓"
@@ -901,6 +963,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Port",
           phonetic: "/pɔːrt/",
+          pos: "noun",
           meaning: "Cảng",
           example: "The port city.",
           illustration: "⚓"
@@ -914,6 +977,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Dock",
           phonetic: "/dɒk/",
+          pos: "noun",
           meaning: "Bến tàu",
           example: "Dock the ship.",
           illustration: "🚢"
@@ -927,6 +991,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Terminal",
           phonetic: "/ˈtɜːrmɪnəl/",
+          pos: "noun",
           meaning: "Nhà ga / bến",
           example: "Terminal 1.",
           illustration: "🛫"
@@ -940,6 +1005,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Platform",
           phonetic: "/ˈplætfɔːrm/",
+          pos: "noun",
           meaning: "Sân ga",
           example: "Platform 9.",
           illustration: "🚉"
@@ -953,6 +1019,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Runway",
           phonetic: "/ˈrʌnweɪ/",
+          pos: "noun",
           meaning: "Đường băng",
           example: "A long runway.",
           illustration: "✈️"
@@ -966,6 +1033,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Freeway",
           phonetic: "/ˈfriːweɪ/",
+          pos: "noun",
           meaning: "Đường cao tốc miễn phí",
           example: "A fast freeway.",
           illustration: "🛣️"
@@ -979,6 +1047,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Tunnel",
           phonetic: "/ˈtʌnəl/",
+          pos: "noun",
           meaning: "Đường hầm",
           example: "A long tunnel.",
           illustration: "⛰️"
@@ -992,6 +1061,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Crossroads",
           phonetic: "/ˈkrɒsroʊdz/",
+          pos: "noun",
           meaning: "Ngã tư",
           example: "At the crossroads.",
           illustration: "🛣️"
@@ -1005,6 +1075,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Lane",
           phonetic: "/leɪn/",
+          pos: "noun",
           meaning: "Làn đường",
           example: "The fast lane.",
           illustration: "🛣️"
@@ -1018,6 +1089,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Route",
           phonetic: "/ruːt/",
+          pos: "noun",
           meaning: "Tuyến đường",
           example: "Bus route 5.",
           illustration: "🛣️"
@@ -1031,6 +1103,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Traffic",
           phonetic: "/ˈtræfɪk/",
+          pos: "noun",
           meaning: "Giao thông",
           example: "Heavy traffic.",
           illustration: "🚗"
@@ -1044,6 +1117,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Signal",
           phonetic: "/ˈsɪɡnəl/",
+          pos: "noun",
           meaning: "Tín hiệu",
           example: "Turn signal.",
           illustration: "🚥"
@@ -1057,6 +1131,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Sign",
           phonetic: "/saɪn/",
+          pos: "noun",
           meaning: "Biển báo",
           example: "Stop sign.",
           illustration: "🛑"
@@ -1070,6 +1145,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Parking",
           phonetic: "/ˈpɑːrkɪŋ/",
+          pos: "noun",
           meaning: "Bãi đỗ xe",
           example: "Free parking.",
           illustration: "🅿️"
@@ -1083,6 +1159,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Garage",
           phonetic: "/ɡəˈrɑːʒ/",
+          pos: "noun",
           meaning: "Gara",
           example: "Park in the garage.",
           illustration: "🚗"
@@ -1096,6 +1173,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Fuel",
           phonetic: "/fjuːəl/",
+          pos: "noun",
           meaning: "Nhiên liệu",
           example: "Low on fuel.",
           illustration: "⛽"
@@ -1109,6 +1187,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Gas",
           phonetic: "/ɡæs/",
+          pos: "noun",
           meaning: "Xăng",
           example: "Fill up the gas.",
           illustration: "⛽"
@@ -1122,6 +1201,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Petrol",
           phonetic: "/ˈpɛtrəl/",
+          pos: "noun",
           meaning: "Xăng",
           example: "Expensive petrol.",
           illustration: "⛽"
@@ -1135,6 +1215,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Gas station",
           phonetic: "/ɡæs ˈsteɪʃən/",
+          pos: "noun",
           meaning: "Trạm xăng",
           example: "Stop at the gas station.",
           illustration: "⛽"
@@ -1148,6 +1229,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Engine",
           phonetic: "/ˈɛndʒɪn/",
+          pos: "noun",
           meaning: "Động cơ",
           example: "The engine started.",
           illustration: "⚙️"
@@ -1161,6 +1243,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Wheel",
           phonetic: "/wiːl/",
+          pos: "noun",
           meaning: "Bánh xe",
           example: "Four wheels.",
           illustration: "🎡"
@@ -1174,6 +1257,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Tire",
           phonetic: "/ˈtaɪər/",
+          pos: "noun",
           meaning: "Lốp xe",
           example: "Flat tire.",
           illustration: "🛞"
@@ -1187,6 +1271,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Brake",
           phonetic: "/breɪk/",
+          pos: "noun",
           meaning: "Phanh",
           example: "Hit the brake.",
           illustration: "🛑"
@@ -1200,6 +1285,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Steering wheel",
           phonetic: "/ˈstɪrɪŋ wiːl/",
+          pos: "noun",
           meaning: "Vô lăng",
           example: "Hold the steering wheel.",
           illustration: "🎡"
@@ -1213,6 +1299,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Seat",
           phonetic: "/siːt/",
+          pos: "noun",
           meaning: "Ghế ngồi",
           example: "Take a seat.",
           illustration: "💺"
@@ -1226,6 +1313,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Seatbelt",
           phonetic: "/ˈsiːtbɛlt/",
+          pos: "noun",
           meaning: "Dây an toàn",
           example: "Fasten your seatbelt.",
           illustration: "🎗️"
@@ -1239,6 +1327,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Helmet",
           phonetic: "/ˈhɛlmɪt/",
+          pos: "noun",
           meaning: "Mũ bảo hiểm",
           example: "Wear a helmet.",
           illustration: "⛑️"
@@ -1252,6 +1341,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "License",
           phonetic: "/ˈlaɪsəns/",
+          pos: "noun",
           meaning: "Bằng lái",
           example: "Driver's license.",
           illustration: "🆔"
@@ -1265,6 +1355,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Driver",
           phonetic: "/ˈdraɪvər/",
+          pos: "noun",
           meaning: "Tài xế",
           example: "A safe driver.",
           illustration: "👨"
@@ -1278,6 +1369,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Pilot",
           phonetic: "/ˈpaɪlət/",
+          pos: "noun",
           meaning: "Phi công",
           example: "A skilled pilot.",
           illustration: "🧑‍✈️"
@@ -1291,6 +1383,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Captain",
           phonetic: "/ˈkæptɪn/",
+          pos: "noun",
           meaning: "Thuyền trưởng",
           example: "The ship captain.",
           illustration: "🧑‍✈️"
@@ -1304,6 +1397,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Conductor",
           phonetic: "/kənˈdʌktər/",
+          pos: "noun",
           meaning: "Người soát vé",
           example: "A train conductor.",
           illustration: "🧑‍🔧"
@@ -1317,6 +1411,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Boarding pass",
           phonetic: "/ˈbɔːrdɪŋ pæs/",
+          pos: "noun",
           meaning: "Thẻ lên máy bay",
           example: "Your boarding pass.",
           illustration: "🎫"
@@ -1330,6 +1425,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Luggage",
           phonetic: "/ˈlʌɡɪdʒ/",
+          pos: "noun",
           meaning: "Hành lý",
           example: "Check your luggage.",
           illustration: "🧳"
@@ -1343,6 +1439,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Suitcase",
           phonetic: "/ˈsuːtkeɪs/",
+          pos: "noun",
           meaning: "Vali",
           example: "A big suitcase.",
           illustration: "🧳"
@@ -1356,6 +1453,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Backpack",
           phonetic: "/ˈbækpæk/",
+          pos: "noun",
           meaning: "Ba lô",
           example: "A travel backpack.",
           illustration: "🎒"
@@ -1369,6 +1467,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Trip",
           phonetic: "/trɪp/",
+          pos: "noun",
           meaning: "Chuyến đi",
           example: "A business trip.",
           illustration: "✈️"
@@ -1382,6 +1481,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Journey",
           phonetic: "/ˈdʒɜːrni/",
+          pos: "noun",
           meaning: "Cuộc hành trình",
           example: "A long journey.",
           illustration: "🗺️"
@@ -1395,6 +1495,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Travel",
           phonetic: "/ˈtrævəl/",
+          pos: "verb",
           meaning: "Du lịch",
           example: "I love to travel.",
           illustration: "✈️"
@@ -1408,6 +1509,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Tour",
           phonetic: "/tʊr/",
+          pos: "noun",
           meaning: "Tour du lịch",
           example: "A city tour.",
           illustration: "🚌"
@@ -1421,6 +1523,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Walk",
           phonetic: "/wɔːk/",
+          pos: "verb",
           meaning: "Đi bộ",
           example: "Walk to school.",
           illustration: "🚶"
@@ -1434,6 +1537,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Run",
           phonetic: "/rʌn/",
+          pos: "verb",
           meaning: "Chạy",
           example: "Run fast.",
           illustration: "🏃"
@@ -1447,6 +1551,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Speed",
           phonetic: "/spiːd/",
+          pos: "noun",
           meaning: "Tốc độ",
           example: "High speed.",
           illustration: "💨"
@@ -1460,6 +1565,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Distance",
           phonetic: "/ˈdɪstəns/",
+          pos: "noun",
           meaning: "Khoảng cách",
           example: "A long distance.",
           illustration: "📏"
@@ -1473,6 +1579,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Direction",
           phonetic: "/dɪˈrɛkʃən/",
+          pos: "noun",
           meaning: "Hướng",
           example: "Which direction?",
           illustration: "🧭"
@@ -1486,6 +1593,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Map",
           phonetic: "/mæp/",
+          pos: "noun",
           meaning: "Bản đồ",
           example: "Read the map.",
           illustration: "🗺️"
@@ -1499,6 +1607,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "GPS",
           phonetic: "/ˌdʒiː piː ˈɛs/",
+          pos: "noun",
           meaning: "Định vị",
           example: "Use the GPS.",
           illustration: "📡"
@@ -1512,6 +1621,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Compass",
           phonetic: "/ˈkʌmpəs/",
+          pos: "noun",
           meaning: "La bàn",
           example: "A magnetic compass.",
           illustration: "🧭"
@@ -1525,6 +1635,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "North",
           phonetic: "/nɔːrθ/",
+          pos: "noun",
           meaning: "Hướng Bắc",
           example: "Go north.",
           illustration: "⬆️"
@@ -1538,6 +1649,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "South",
           phonetic: "/saʊθ/",
+          pos: "noun",
           meaning: "Hướng Nam",
           example: "Travel south.",
           illustration: "⬇️"
@@ -1551,6 +1663,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "East",
           phonetic: "/iːst/",
+          pos: "noun",
           meaning: "Hướng Đông",
           example: "Face east.",
           illustration: "➡️"
@@ -1564,6 +1677,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "West",
           phonetic: "/wɛst/",
+          pos: "noun",
           meaning: "Hướng Tây",
           example: "West coast.",
           illustration: "⬅️"
@@ -1577,6 +1691,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Fast",
           phonetic: "/fæst/",
+          pos: "adjective",
           meaning: "Nhanh",
           example: "A fast car.",
           illustration: "💨"
@@ -1590,6 +1705,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Slow",
           phonetic: "/sloʊ/",
+          pos: "adjective",
           meaning: "Chậm",
           example: "A slow bus.",
           illustration: "🐢"
@@ -1603,6 +1719,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Pedestrian",
           phonetic: "/pəˈdɛstriən/",
+          pos: "noun",
           meaning: "Người đi bộ",
           example: "Pedestrian crossing.",
           illustration: "🚶"
@@ -1616,6 +1733,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Rush hour",
           phonetic: "/rʌʃ ˈaʊər/",
+          pos: "noun",
           meaning: "Giờ cao điểm",
           example: "Avoid rush hour.",
           illustration: "⏰"
@@ -1629,6 +1747,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Fare",
           phonetic: "/fɛr/",
+          pos: "noun",
           meaning: "Giá vé",
           example: "Bus fare.",
           illustration: "💵"
@@ -1642,6 +1761,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Toll",
           phonetic: "/toʊl/",
+          pos: "noun",
           meaning: "Phí đường",
           example: "Pay the toll.",
           illustration: "💰"
@@ -1655,6 +1775,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Expressway",
           phonetic: "/ɪkˈsprɛsweɪ/",
+          pos: "noun",
           meaning: "Đường cao tốc",
           example: "Busy expressway.",
           illustration: "🛣️"
@@ -1668,6 +1789,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Overpass",
           phonetic: "/ˈoʊvərpæs/",
+          pos: "noun",
           meaning: "Cầu vượt",
           example: "Walk the overpass.",
           illustration: "🌉"
@@ -1681,6 +1803,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Underpass",
           phonetic: "/ˈʌndərpæs/",
+          pos: "noun",
           meaning: "Hầm chui",
           example: "Use the underpass.",
           illustration: "🚇"
@@ -1694,6 +1817,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Detour",
           phonetic: "/ˈdiːtʊr/",
+          pos: "noun",
           meaning: "Đường vòng",
           example: "Take a detour.",
           illustration: "🔁"
@@ -1707,6 +1831,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Shortcut",
           phonetic: "/ˈʃɔːrtkʌt/",
+          pos: "noun",
           meaning: "Đường tắt",
           example: "Know a shortcut.",
           illustration: "➡️"
@@ -1720,6 +1845,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "One-way",
           phonetic: "/wʌn weɪ/",
+          pos: "adjective",
           meaning: "Một chiều",
           example: "One-way street.",
           illustration: "↗️"
@@ -1733,6 +1859,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Two-way",
           phonetic: "/tuː weɪ/",
+          pos: "adjective",
           meaning: "Hai chiều",
           example: "Two-way traffic.",
           illustration: "↔️"
@@ -1746,6 +1873,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Roadside",
           phonetic: "/ˈroʊdsaɪd/",
+          pos: "noun",
           meaning: "Bên đường",
           example: "Roadside stand.",
           illustration: "🛣️"
@@ -1759,6 +1887,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Curb",
           phonetic: "/kɜːrb/",
+          pos: "noun",
           meaning: "Lề đường",
           example: "Park by the curb.",
           illustration: "🛣️"
@@ -1772,6 +1901,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Median",
           phonetic: "/ˈmiːdiən/",
+          pos: "noun",
           meaning: "Dải phân cách",
           example: "Road median.",
           illustration: "🚸"
@@ -1785,6 +1915,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Shoulder",
           phonetic: "/ˈʃoʊldər/",
+          pos: "noun",
           meaning: "Vai đường",
           example: "Pull over to the shoulder.",
           illustration: "🛣️"
@@ -1798,6 +1929,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Breakdown",
           phonetic: "/ˈbreɪkdaʊn/",
+          pos: "noun",
           meaning: "Hỏng xe",
           example: "Car breakdown.",
           illustration: "🔧"
@@ -1811,6 +1943,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Tow truck",
           phonetic: "/toʊ trʌk/",
+          pos: "noun",
           meaning: "Xe kéo",
           example: "Call a tow truck.",
           illustration: "🚛"
@@ -1824,6 +1957,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Mechanic",
           phonetic: "/məˈkænɪk/",
+          pos: "noun",
           meaning: "Thợ máy",
           example: "Car mechanic.",
           illustration: "🧑‍🔧"
@@ -1837,6 +1971,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Repair",
           phonetic: "/rɪˈpɛr/",
+          pos: "noun",
           meaning: "Sửa chữa",
           example: "Car repair shop.",
           illustration: "🔧"
@@ -1850,6 +1985,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Insurance",
           phonetic: "/ɪnˈʃʊrəns/",
+          pos: "noun",
           meaning: "Bảo hiểm",
           example: "Car insurance.",
           illustration: "📄"
@@ -1863,6 +1999,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Registration",
           phonetic: "/ˌrɛdʒɪˈstreɪʃən/",
+          pos: "noun",
           meaning: "Đăng ký",
           example: "Vehicle registration.",
           illustration: "📄"
@@ -1876,6 +2013,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Plate",
           phonetic: "/pleɪt/",
+          pos: "noun",
           meaning: "Biển số",
           example: "License plate.",
           illustration: "🚗"
@@ -1889,6 +2027,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Speedometer",
           phonetic: "/spiːˈdɒmɪtər/",
+          pos: "noun",
           meaning: "Đồng hồ tốc độ",
           example: "Check the speedometer.",
           illustration: "⏱️"
@@ -1902,6 +2041,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Odometer",
           phonetic: "/oʊˈdɒmɪtər/",
+          pos: "noun",
           meaning: "Đồng hồ quãng đường",
           example: "High odometer reading.",
           illustration: "📏"
@@ -1915,6 +2055,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Gear",
           phonetic: "/ɡɪr/",
+          pos: "noun",
           meaning: "Số (xe)",
           example: "Shift gear.",
           illustration: "⚙️"
@@ -1928,6 +2069,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Clutch",
           phonetic: "/klʌtʃ/",
+          pos: "noun",
           meaning: "Ly hợp",
           example: "Press the clutch.",
           illustration: "⚙️"
@@ -1941,6 +2083,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Horn",
           phonetic: "/hɔːrn/",
+          pos: "noun",
           meaning: "Còi xe",
           example: "Honk the horn.",
           illustration: "📢"
@@ -1954,6 +2097,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Windshield",
           phonetic: "/ˈwɪndʃiːld/",
+          pos: "noun",
           meaning: "Kính chắn gió",
           example: "Clean the windshield.",
           illustration: "🚗"
@@ -1967,6 +2111,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Wiper",
           phonetic: "/ˈwaɪpər/",
+          pos: "noun",
           meaning: "Gạt nước",
           example: "Windshield wiper.",
           illustration: "💧"
@@ -1980,6 +2125,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Trunk",
           phonetic: "/trʌŋk/",
+          pos: "noun",
           meaning: "Cốp xe",
           example: "Open the trunk.",
           illustration: "🚗"
@@ -1993,6 +2139,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Hood",
           phonetic: "/hʊd/",
+          pos: "noun",
           meaning: "Nắp capo",
           example: "Open the hood.",
           illustration: "🚗"
@@ -2006,6 +2153,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Bumper",
           phonetic: "/ˈbʌmpər/",
+          pos: "noun",
           meaning: "Cản xe",
           example: "Front bumper.",
           illustration: "🚗"
@@ -2019,6 +2167,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Mirror",
           phonetic: "/ˈmɪrər/",
+          pos: "noun",
           meaning: "Gương",
           example: "Side mirror.",
           illustration: "🪞"
@@ -2032,6 +2181,7 @@ export const TRANSPORTATION_TOPIC = {
         {
           word: "Headlight",
           phonetic: "/ˈhɛdlaɪt/",
+          pos: "noun",
           meaning: "Đèn pha",
           example: "Turn on headlights.",
           illustration: "💡"

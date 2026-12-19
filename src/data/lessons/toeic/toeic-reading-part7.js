@@ -12,6 +12,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Testimonial",
       phonetic: "/ˌtɛstɪˈmoʊniəl/",
+      pos: "noun",
       meaning: "Lời chứng thực",
       example: "Read customer testimonials on our website.",
       illustration: "⭐"
@@ -19,6 +20,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Pertaining to",
       phonetic: "/pərˈteɪnɪŋ tuː/",
+      pos: "preposition",
       meaning: "Liên quan đến",
       example: "Questions pertaining to billing should be directed to accounting.",
       illustration: "🔗"
@@ -26,6 +28,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Endorsement",
       phonetic: "/ɪnˈdɔːrsmənt/",
+      pos: "noun",
       meaning: "Sự xác nhận / Chứng thực",
       example: "The product has the endorsement of leading experts.",
       illustration: "✅"
@@ -33,6 +36,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Compliant",
       phonetic: "/kəmˈplaɪənt/",
+      pos: "adjective",
       meaning: "Tuân thủ (quy định)",
       example: "All products must be safety compliant.",
       illustration: "🛡️"
@@ -40,6 +44,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Tenure",
       phonetic: "/ˈtɛnjʊr/",
+      pos: "noun",
       meaning: "Nhiệm kỳ / Thời gian công tác",
       example: "During his tenure, the company grew significantly.",
       illustration: "📅"
@@ -47,6 +52,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Stipulate",
       phonetic: "/ˈstɪpjʊleɪt/",
+      pos: "verb",
       meaning: "Quy định rõ ràng",
       example: "The contract stipulates a 30-day notice period.",
       illustration: "📜"
@@ -54,6 +60,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Prospectus",
       phonetic: "/prəˈspɛktəs/",
+      pos: "noun",
       meaning: "Bản cáo bạch",
       example: "Please review the investment prospectus.",
       illustration: "📊"
@@ -61,6 +68,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Procurement",
       phonetic: "/prəˈkjʊrmənt/",
+      pos: "noun",
       meaning: "Mua sắm / Thu mua",
       example: "The procurement department handles all purchases.",
       illustration: "🛒"
@@ -68,6 +76,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Turnover",
       phonetic: "/ˈtɜːrnoʊvər/",
+      pos: "noun",
       meaning: "Doanh số / Tỷ lệ nghỉ việc",
       example: "Staff turnover has been high this year.",
       illustration: "🔄"
@@ -75,6 +84,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Amendment",
       phonetic: "/əˈmɛndmənt/",
+      pos: "noun",
       meaning: "Sửa đổi / Bổ sung",
       example: "An amendment to the contract was proposed.",
       illustration: "📝"
@@ -82,6 +92,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Lucrative",
       phonetic: "/ˈluːkrətɪv/",
+      pos: "adjective",
       meaning: "Sinh lời / Hấp dẫn",
       example: "This is a lucrative business opportunity.",
       illustration: "💰"
@@ -89,6 +100,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Clause",
       phonetic: "/klɔːz/",
+      pos: "noun",
       meaning: "Điều khoản",
       example: "Review every clause before signing.",
       illustration: "📄"
@@ -96,6 +108,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Outweigh",
       phonetic: "/aʊtˈweɪ/",
+      pos: "verb",
       meaning: "Vượt trội hơn",
       example: "The benefits outweigh the risks.",
       illustration: "⚖️"
@@ -103,6 +116,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Reputable",
       phonetic: "/ˈrɛpjʊtəbl/",
+      pos: "adjective",
       meaning: "Có uy tín",
       example: "We work with reputable suppliers only.",
       illustration: "🏅"
@@ -110,6 +124,7 @@ export const TOEIC_READING_PART7_LESSON = {
     {
       word: "Comprehensive",
       phonetic: "/ˌkɒmprɪˈhɛnsɪv/",
+      pos: "adjective",
       meaning: "Toàn diện",
       example: "We offer comprehensive insurance plans.",
       illustration: "🔒"

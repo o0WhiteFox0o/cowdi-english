@@ -9,16 +9,16 @@ export const TOEIC_GRAMMAR_RELATIVE_LESSON = {
   icon: "🧩",
   examTag: "toeic",
   vocabulary: [
-    { word: "Who", phonetic: "/huː/", meaning: "Đại từ chỉ người", example: "The manager who hired me is leaving.", illustration: "🧑" },
-    { word: "Which", phonetic: "/wɪtʃ/", meaning: "Đại từ chỉ vật", example: "The product, which was launched last year, is popular.", illustration: "📦" },
-    { word: "That", phonetic: "/ðæt/", meaning: "Người hoặc vật (xác định)", example: "The report that he wrote is detailed.", illustration: "📄" },
-    { word: "Whose", phonetic: "/huːz/", meaning: "Sở hữu", example: "The employee whose laptop was stolen filed a report.", illustration: "💼" },
-    { word: "Where", phonetic: "/weər/", meaning: "Nơi chốn", example: "The office where I worked closed.", illustration: "🏢" },
-    { word: "When", phonetic: "/wen/", meaning: "Thời gian", example: "The day when we launched the app was busy.", illustration: "📅" },
-    { word: "Defining", phonetic: "/dɪˈfaɪnɪŋ/", meaning: "Xác định (không tách phẩy)", example: "Defining clauses identify the noun.", illustration: "🎯" },
-    { word: "Non-defining", phonetic: "/nɒn dɪˈfaɪnɪŋ/", meaning: "Không xác định (có phẩy)", example: "Non-defining clauses add extra info.", illustration: "✏️" },
-    { word: "Antecedent", phonetic: "/ˌæntɪˈsiːdənt/", meaning: "Tiền ngữ", example: "The noun before the clause is the antecedent.", illustration: "↩️" },
-    { word: "Reduced clause", phonetic: "/rɪˈdjuːst klɔːz/", meaning: "Mệnh đề rút gọn", example: "Reduced clauses use V-ing or V3.", illustration: "✂️" }
+    { word: "Who", phonetic: "/huː/", pos: "pronoun", meaning: "Đại từ chỉ người", example: "The manager who hired me is leaving.", illustration: "🧑" },
+    { word: "Which", phonetic: "/wɪtʃ/", pos: "pronoun", meaning: "Đại từ chỉ vật", example: "The product, which was launched last year, is popular.", illustration: "📦" },
+    { word: "That", phonetic: "/ðæt/", pos: "pronoun", meaning: "Người hoặc vật (xác định)", example: "The report that he wrote is detailed.", illustration: "📄" },
+    { word: "Whose", phonetic: "/huːz/", pos: "pronoun", meaning: "Sở hữu", example: "The employee whose laptop was stolen filed a report.", illustration: "💼" },
+    { word: "Where", phonetic: "/weər/", pos: "adverb", meaning: "Nơi chốn", example: "The office where I worked closed.", illustration: "🏢" },
+    { word: "When", phonetic: "/wen/", pos: "adverb", meaning: "Thời gian", example: "The day when we launched the app was busy.", illustration: "📅" },
+    { word: "Defining", phonetic: "/dɪˈfaɪnɪŋ/", pos: "adjective", meaning: "Xác định (không tách phẩy)", example: "Defining clauses identify the noun.", illustration: "🎯" },
+    { word: "Non-defining", phonetic: "/nɒn dɪˈfaɪnɪŋ/", pos: "adjective", meaning: "Không xác định (có phẩy)", example: "Non-defining clauses add extra info.", illustration: "✏️" },
+    { word: "Antecedent", phonetic: "/ˌæntɪˈsiːdənt/", pos: "noun", meaning: "Tiền ngữ", example: "The noun before the clause is the antecedent.", illustration: "↩️" },
+    { word: "Reduced clause", phonetic: "/rɪˈdjuːst klɔːz/", pos: "noun", meaning: "Mệnh đề rút gọn", example: "Reduced clauses use V-ing or V3.", illustration: "✂️" }
   ],
   grammar: [
     {

@@ -9,16 +9,16 @@ export const TOEIC_VOCAB_EVENTS_LESSON = {
   icon: "🎉",
   examTag: "toeic",
   vocabulary: [
-    { word: "Conference", phonetic: "/ˈkɒnfərəns/", meaning: "Hội nghị", example: "The annual conference is in May.", illustration: "🏛️" },
-    { word: "Keynote speaker", phonetic: "/ˈkiːnəʊt ˈspiːkər/", meaning: "Diễn giả chính", example: "The keynote speaker is famous.", illustration: "🎤" },
-    { word: "Venue", phonetic: "/ˈvenjuː/", meaning: "Địa điểm tổ chức", example: "The venue can hold 500 people.", illustration: "🏢" },
-    { word: "RSVP", phonetic: "/ˌɑːr es viː ˈpiː/", meaning: "Phản hồi tham dự", example: "Please RSVP by Friday.", illustration: "✉️" },
-    { word: "Attendee", phonetic: "/əˌtenˈdiː/", meaning: "Người tham dự", example: "All attendees will receive a kit.", illustration: "👥" },
-    { word: "Sponsor", phonetic: "/ˈspɒnsər/", meaning: "Nhà tài trợ", example: "Three companies sponsored the event.", illustration: "💼" },
-    { word: "Exhibition", phonetic: "/ˌeksɪˈbɪʃən/", meaning: "Triển lãm", example: "Visit our booth at the exhibition.", illustration: "🖼️" },
-    { word: "Networking", phonetic: "/ˈnetwɜːkɪŋ/", meaning: "Mở rộng quan hệ", example: "Networking is key at conferences.", illustration: "🌐" },
-    { word: "Catering", phonetic: "/ˈkeɪtərɪŋ/", meaning: "Dịch vụ ẩm thực", example: "Catering will be provided.", illustration: "🍽️" },
-    { word: "Banquet", phonetic: "/ˈbæŋkwɪt/", meaning: "Tiệc lớn", example: "The awards banquet is tonight.", illustration: "🍷" }
+    { word: "Conference", phonetic: "/ˈkɒnfərəns/", pos: "noun", meaning: "Hội nghị", example: "The annual conference is in May.", illustration: "🏛️" },
+    { word: "Keynote speaker", phonetic: "/ˈkiːnəʊt ˈspiːkər/", pos: "noun", meaning: "Diễn giả chính", example: "The keynote speaker is famous.", illustration: "🎤" },
+    { word: "Venue", phonetic: "/ˈvenjuː/", pos: "noun", meaning: "Địa điểm tổ chức", example: "The venue can hold 500 people.", illustration: "🏢" },
+    { word: "RSVP", phonetic: "/ˌɑːr es viː ˈpiː/", pos: "verb", meaning: "Phản hồi tham dự", example: "Please RSVP by Friday.", illustration: "✉️" },
+    { word: "Attendee", phonetic: "/əˌtenˈdiː/", pos: "noun", meaning: "Người tham dự", example: "All attendees will receive a kit.", illustration: "👥" },
+    { word: "Sponsor", phonetic: "/ˈspɒnsər/", pos: "noun", meaning: "Nhà tài trợ", example: "Three companies sponsored the event.", illustration: "💼" },
+    { word: "Exhibition", phonetic: "/ˌeksɪˈbɪʃən/", pos: "noun", meaning: "Triển lãm", example: "Visit our booth at the exhibition.", illustration: "🖼️" },
+    { word: "Networking", phonetic: "/ˈnetwɜːkɪŋ/", pos: "noun", meaning: "Mở rộng quan hệ", example: "Networking is key at conferences.", illustration: "🌐" },
+    { word: "Catering", phonetic: "/ˈkeɪtərɪŋ/", pos: "noun", meaning: "Dịch vụ ẩm thực", example: "Catering will be provided.", illustration: "🍽️" },
+    { word: "Banquet", phonetic: "/ˈbæŋkwɪt/", pos: "noun", meaning: "Tiệc lớn", example: "The awards banquet is tonight.", illustration: "🍷" }
   ],
   grammar: [
     {

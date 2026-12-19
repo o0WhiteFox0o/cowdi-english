@@ -12,6 +12,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Accommodation",
       phonetic: "/əˌkɒməˈdeɪʃən/",
+      pos: "noun",
       meaning: "Chỗ ở",
       example: "The accommodation includes breakfast.",
       illustration: "🏨"
@@ -19,6 +20,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Appointment",
       phonetic: "/əˈpɔɪntmənt/",
+      pos: "noun",
       meaning: "Cuộc hẹn",
       example: "I have a doctor's appointment at 3 PM.",
       illustration: "📅"
@@ -26,6 +28,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Registration",
       phonetic: "/ˌredʒɪˈstreɪʃən/",
+      pos: "noun",
       meaning: "Đăng ký",
       example: "Registration closes on Friday.",
       illustration: "📝"
@@ -33,6 +36,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Deadline",
       phonetic: "/ˈdɛdlaɪn/",
+      pos: "noun",
       meaning: "Hạn chót",
       example: "The deadline for submission is next Monday.",
       illustration: "⏰"
@@ -40,6 +44,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Facilities",
       phonetic: "/fəˈsɪlɪtiz/",
+      pos: "noun",
       meaning: "Cơ sở vật chất",
       example: "The campus has excellent facilities.",
       illustration: "🏢"
@@ -47,6 +52,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Enrolment",
       phonetic: "/ɪnˈroʊlmənt/",
+      pos: "noun",
       meaning: "Ghi danh",
       example: "Enrolment begins in September.",
       illustration: "🎓"
@@ -54,6 +60,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Tuition",
       phonetic: "/tuˈɪʃən/",
+      pos: "noun",
       meaning: "Học phí",
       example: "Tuition fees have increased this year.",
       illustration: "💰"
@@ -61,6 +68,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Refund",
       phonetic: "/ˈriːfʌnd/",
+      pos: "noun",
       meaning: "Hoàn tiền",
       example: "You can get a full refund within 30 days.",
       illustration: "💸"
@@ -68,6 +76,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Available",
       phonetic: "/əˈveɪləbl/",
+      pos: "adjective",
       meaning: "Có sẵn / Rảnh",
       example: "Is the room available on Saturday?",
       illustration: "✅"
@@ -75,6 +84,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Enquiry",
       phonetic: "/ɪnˈkwaɪəri/",
+      pos: "noun",
       meaning: "Thắc mắc / Hỏi thăm",
       example: "For any enquiries, please call this number.",
       illustration: "❓"
@@ -82,6 +92,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Lecture",
       phonetic: "/ˈlɛktʃər/",
+      pos: "noun",
       meaning: "Bài giảng",
       example: "The lecture starts at 10 AM.",
       illustration: "🎤"
@@ -89,6 +100,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Assignment",
       phonetic: "/əˈsaɪnmənt/",
+      pos: "noun",
       meaning: "Bài tập lớn",
       example: "The assignment is due next week.",
       illustration: "📄"
@@ -96,6 +108,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Seminar",
       phonetic: "/ˈsɛmɪnɑːr/",
+      pos: "noun",
       meaning: "Hội thảo",
       example: "We have a seminar on Thursday.",
       illustration: "👥"
@@ -103,6 +116,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Dissertation",
       phonetic: "/ˌdɪsərˈteɪʃən/",
+      pos: "noun",
       meaning: "Luận văn",
       example: "She is writing her dissertation on linguistics.",
       illustration: "📖"
@@ -110,6 +124,7 @@ export const IELTS_LISTENING_LESSON = {
     {
       word: "Syllabus",
       phonetic: "/ˈsɪləbəs/",
+      pos: "noun",
       meaning: "Giáo trình / Đề cương",
       example: "The syllabus covers 12 modules.",
       illustration: "📋"

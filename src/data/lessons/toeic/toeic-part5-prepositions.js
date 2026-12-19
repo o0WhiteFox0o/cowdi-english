@@ -9,16 +9,16 @@ export const TOEIC_PART5_PREPOSITIONS_LESSON = {
   icon: "🔗",
   examTag: "toeic",
   vocabulary: [
-    { word: "On time", phonetic: "/ɒn taɪm/", meaning: "Đúng giờ", example: "The train arrived on time.", illustration: "⏰" },
-    { word: "In time", phonetic: "/ɪn taɪm/", meaning: "Kịp lúc", example: "We arrived in time for dinner.", illustration: "⏲️" },
-    { word: "At work", phonetic: "/æt wɜːk/", meaning: "Ở chỗ làm", example: "He's at work right now.", illustration: "💼" },
-    { word: "In charge of", phonetic: "/ɪn tʃɑːdʒ ɒv/", meaning: "Phụ trách", example: "She's in charge of marketing.", illustration: "🧑‍💼" },
-    { word: "Responsible for", phonetic: "/rɪˈspɒnsəbl fɔːr/", meaning: "Chịu trách nhiệm cho", example: "He is responsible for sales.", illustration: "🎯" },
-    { word: "According to", phonetic: "/əˈkɔːdɪŋ tə/", meaning: "Theo (nguồn)", example: "According to the report, sales rose.", illustration: "📑" },
-    { word: "Due to", phonetic: "/djuː tə/", meaning: "Do, vì", example: "Flights are delayed due to weather.", illustration: "⚠️" },
-    { word: "Instead of", phonetic: "/ɪnˈsted ɒv/", meaning: "Thay vì", example: "Use email instead of phone.", illustration: "🔄" },
-    { word: "By means of", phonetic: "/baɪ miːnz ɒv/", meaning: "Bằng cách", example: "Pay by means of credit card.", illustration: "💳" },
-    { word: "On behalf of", phonetic: "/ɒn bɪˈhɑːf ɒv/", meaning: "Thay mặt", example: "I'm calling on behalf of Mr. Lee.", illustration: "🙋" }
+    { word: "On time", phonetic: "/ɒn taɪm/", pos: "phrase", meaning: "Đúng giờ", example: "The train arrived on time.", illustration: "⏰" },
+    { word: "In time", phonetic: "/ɪn taɪm/", pos: "phrase", meaning: "Kịp lúc", example: "We arrived in time for dinner.", illustration: "⏲️" },
+    { word: "At work", phonetic: "/æt wɜːk/", pos: "phrase", meaning: "Ở chỗ làm", example: "He's at work right now.", illustration: "💼" },
+    { word: "In charge of", phonetic: "/ɪn tʃɑːdʒ ɒv/", pos: "phrase", meaning: "Phụ trách", example: "She's in charge of marketing.", illustration: "🧑‍💼" },
+    { word: "Responsible for", phonetic: "/rɪˈspɒnsəbl fɔːr/", pos: "phrase", meaning: "Chịu trách nhiệm cho", example: "He is responsible for sales.", illustration: "🎯" },
+    { word: "According to", phonetic: "/əˈkɔːdɪŋ tə/", pos: "preposition", meaning: "Theo (nguồn)", example: "According to the report, sales rose.", illustration: "📑" },
+    { word: "Due to", phonetic: "/djuː tə/", pos: "preposition", meaning: "Do, vì", example: "Flights are delayed due to weather.", illustration: "⚠️" },
+    { word: "Instead of", phonetic: "/ɪnˈsted ɒv/", pos: "preposition", meaning: "Thay vì", example: "Use email instead of phone.", illustration: "🔄" },
+    { word: "By means of", phonetic: "/baɪ miːnz ɒv/", pos: "preposition", meaning: "Bằng cách", example: "Pay by means of credit card.", illustration: "💳" },
+    { word: "On behalf of", phonetic: "/ɒn bɪˈhɑːf ɒv/", pos: "preposition", meaning: "Thay mặt", example: "I'm calling on behalf of Mr. Lee.", illustration: "🙋" }
   ],
   grammar: [
     {
